@@ -1,0 +1,8 @@
+# S1: S0 plus the fixed-priority acquisition policy (missing facet > full-text reread > counterevidence).
+extends = "s0.toml"
+name = "s1-qwen3-0.6b"
+submission_id = "medharness-s1"
+
+[policy]
+name = "s1"
+max_rounds = 2

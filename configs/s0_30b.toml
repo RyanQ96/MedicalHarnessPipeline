@@ -1,0 +1,7 @@
+# S0 with the larger writer (same model family as the judge: expect some self-preference bias).
+extends = "s0.toml"
+name = "s0-qwen3-30b-a3b"
+
+[llm]
+base_url = "http://127.0.0.1:30001"
+model = "Qwen/Qwen3-30B-A3B-Instruct-2507"

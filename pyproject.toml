@@ -1,0 +1,16 @@
+[project]
+name = "medharness"
+version = "0.1.0"
+description = "Evidence-synthesis harness and research framework for the NIH SPARK PubMed/PMC Task 2"
+requires-python = ">=3.11"
+dependencies = ["tantivy>=0.25"]
+
+[project.scripts]
+medharness = "medharness.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["medharness"]

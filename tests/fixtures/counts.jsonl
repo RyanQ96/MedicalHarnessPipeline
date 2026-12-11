@@ -1,0 +1,2 @@
+{"q":"a","output":4,"matched":3,"reference":5,"covered":3,"tp":1,"fp":1,"fn":0}
+{"q":"b","output":2,"matched":1,"reference":2,"covered":1,"tp":0,"fp":0,"fn":0}

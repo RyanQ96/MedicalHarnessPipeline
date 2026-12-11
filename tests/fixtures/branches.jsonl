@@ -1,0 +1,3 @@
+{"q":"a","state":"s1","seed":1,"action":"STOP","cost":1,"output":2,"matched":2,"reference":4,"covered":2,"tp":0,"fp":0,"fn":1}
+{"q":"a","state":"s1","seed":1,"action":"REREAD","cost":3,"output":4,"matched":4,"reference":4,"covered":4,"tp":1,"fp":0,"fn":0}
+{"q":"a","state":"s1","seed":1,"action":"SEARCH","cost":5,"output":2,"matched":2,"reference":4,"covered":2,"tp":0,"fp":0,"fn":1}

@@ -1,0 +1,44 @@
+# S0: strong evidence-grounded baseline (no acquisition actions).
+name = "s0-qwen3-0.6b"
+team_id = "my_team-id"
+submission_id = "medharness-s0"
+
+[paths]
+pubmed_index = "data/index/pubmed"
+pmc_index = "data/index/pmc"
+
+[llm]
+base_url = "http://127.0.0.1:30000"
+model = "Qwen/Qwen3-0.6B"
+temperature = 0.0
+max_tokens = 1500
+seed = 0
+
+[retrieval]
+k_per_query = 50
+pmc_passages_per_query = 30
+docs = 30
+use_pmc = true
+exclude_retracted = true
+
+[select]
+spans = 24
+max_per_doc = 3
+doc_prior = 0.5
+
+[compose]
+min_sentences = 3
+max_sentences = 7
+max_tokens = 1500
+verify = "none"    # none | llm
+
+[policy]
+name = "s0"        # s0 = stop after the first answer; s1 = fixed-priority acquisition
+max_rounds = 0
+fulltext_passages = 8
+
+[export]
+citation_field = "record_id"   # the guideline says "citation"; the official sample uses "record_id"
+
+[run]
+workers = 6

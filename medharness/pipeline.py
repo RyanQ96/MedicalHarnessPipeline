@@ -1,0 +1,268 @@
+"""Harness core: per-question State, the S0 stages, and the action loop that S1/S2 policies plug into.
+
+plan -> retrieve (BM25 over PubMed + PMC passages, RRF) -> select sentence spans -> compose (LLM,
+cites span IDs) -> [policy actions -> select -> compose]* -> verify -> export.
+Every stage logs its cost and outputs to State.events, which is the trace used for research.
+"""
+import copy
+import math
+import re
+import time
+from collections import Counter
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+from . import index, policy, prompts
+from .corpus import sentences
+from .llm import LLM
+
+
+@dataclass
+class State:
+    qid: str
+    question: str
+    plan: dict = field(default_factory=dict)
+    docs: dict = field(default_factory=dict)      # article key -> doc fields + rrf + passages
+    spans: dict = field(default_factory=dict)     # span id -> {id, key, view, section, text}
+    evidence: list = field(default_factory=list)  # span ids shown to the writer, in display order
+    answer: list = field(default_factory=list)    # [{"text", "spans"}]
+    done: list = field(default_factory=list)      # executed action signatures
+    events: list = field(default_factory=list)
+
+    def log(self, stage, t0, usage=None, **detail):
+        self.events.append(dict(stage=stage, seconds=round(time.time() - t0, 3), usage=usage, **detail))
+
+    def cost(self):
+        u = [e["usage"] for e in self.events if e.get("usage")]
+        return dict(llm_calls=len(u), prompt_tokens=sum(x["prompt"] for x in u),
+                    completion_tokens=sum(x["completion"] for x in u),
+                    llm_seconds=round(sum(x["seconds"] for x in u), 2),
+                    seconds=round(sum(e["seconds"] for e in self.events), 2))
+
+    def to_json(self):
+        return asdict(self)
+
+
+# ---------------------------------------------------------------- lexical helpers
+def stem(w):
+    for suf in ("ations", "ation", "ings", "ing", "edly", "ed", "ies", "es", "s"):
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            return w[: -len(suf)] + ("y" if suf == "ies" else "")
+    return w
+
+
+def stems(text):
+    return [stem(t) for t in index.terms(text)]
+
+
+def _evidence_ids(raw):
+    out = []
+    for e in raw:
+        m = re.search(r"\d+", str(e))
+        if m and f"E{m.group()}" not in out:
+            out.append(f"E{m.group()}")
+    return out
+
+
+_MARKERS = re.compile(r"\s*[\[(]\s*(?:E\d+|\d+)(?:\s*[,;-]\s*(?:E\d+|\d+))*\s*[\])]")
+
+
+class Harness:
+    def __init__(self, cfg):
+        self.cfg = cfg
+        paths = cfg["paths"]
+        self.pubmed = index.pubmed(paths["pubmed_index"])
+        pmc_path = Path(paths.get("pmc_index", ""))
+        self.pmc = index.pmc(pmc_path) if cfg["retrieval"].get("use_pmc", True) and (pmc_path / "meta.json").exists() else None
+        self.llm = LLM(**cfg["llm"])
+
+    # ------------------------------------------------------------ stages
+    def plan(self, s):
+        t0 = time.time()
+        out, usage = self.llm.chat([{"role": "system", "content": prompts.PLAN_SYSTEM},
+                                    {"role": "user", "content": prompts.PLAN_USER.format(question=s.question)}],
+                                   prompts.PLAN_SCHEMA, max_tokens=512)
+        out = out or {}
+        queries = [q for q in out.get("queries", []) if index.terms(q)][:5]
+        facets = [f for f in out.get("facets", []) if f.strip()][:6]
+        year = out.get("min_year")
+        if not (isinstance(year, int) and 1900 < year <= 2030 and re.search(rf"\b{year}\b", s.question)):
+            year = None  # only trust a year the question actually states
+        s.plan = dict(queries=queries or [s.question], facets=facets, min_year=year)
+        s.log("plan", t0, usage, plan=s.plan)
+
+    def _doc(self, h):
+        return dict(key=h["pmid"], pmid=h["pmid"], pmcid=h.get("pmcid"), doi=h.get("doi"), title=h.get("title", ""),
+                    abstract=h.get("abstract", ""), year=h.get("year"), journal=h.get("journal", ""),
+                    authors=h.get("authors", []), pub_types=h.get("pub_types", []), rrf=0.0, passages={})
+
+    def _eligible(self, doc, min_year):
+        if self.cfg["retrieval"].get("exclude_retracted", True) and "Retracted Publication" in doc["pub_types"]:
+            return False
+        return not (min_year and doc.get("year") and doc["year"] < min_year)
+
+    def retrieve(self, s, queries, tag, rrf_k=60):
+        """BM25 per query over article and passage indexes, fused into s.docs by reciprocal rank."""
+        t0, cfg, min_year = time.time(), self.cfg["retrieval"], s.plan.get("min_year")
+        must = [index.year_range(self.pubmed, min_year)] if min_year else []
+        added = 0
+        for q in queries:
+            ranked = []
+            for h in self.pubmed.search(q, cfg["k_per_query"], must):
+                doc = self._doc(h)
+                if self._eligible(doc, min_year):
+                    ranked.append(doc)
+            if self.pmc:
+                seen = set()
+                for p in self.pmc.search(q, cfg["pmc_passages_per_query"]):
+                    key = p.get("pmid") or p["pmcid"]
+                    doc = s.docs.get(key) or next((d for d in ranked if d["key"] == key), None)
+                    if doc is None:
+                        h = self.pubmed.get("pmid", key) if p.get("pmid") else None
+                        doc = self._doc(h) if h else dict(key=key, pmid=None, pmcid=p["pmcid"], title="", abstract="",
+                                                         year=None, journal="", authors=[], pub_types=[], rrf=0.0, passages={})
+                        if not self._eligible(doc, min_year):
+                            continue
+                    doc["passages"][p["pid"]] = dict(section=p.get("section", ""), kind=p.get("kind"), text=p["text"])
+                    if key not in seen:
+                        seen.add(key)
+                        ranked.append(doc)
+            for rank, doc in enumerate(ranked):
+                if doc["key"] not in s.docs:
+                    s.docs[doc["key"]] = doc
+                    added += 1
+                kept = s.docs[doc["key"]]
+                kept["passages"].update(doc["passages"])
+                kept["rrf"] += 1.0 / (rrf_k + rank + 1)
+        s.log("retrieve", t0, tag=tag, queries=list(queries), new_docs=added, total_docs=len(s.docs),
+              top=[(d["key"], round(d["rrf"], 4)) for d in sorted(s.docs.values(), key=lambda d: -d["rrf"])[:30]])
+
+    def spans_of(self, doc):
+        key, out = doc["key"], []
+        if doc.get("title"):
+            out.append(dict(id=f"{key}#t", key=key, view="title", section="Title", text=doc["title"]))
+        for i, sent in enumerate(sentences(doc.get("abstract") or "")):
+            out.append(dict(id=f"{key}#a{i}", key=key, view="abstract", section="Abstract", text=sent))
+        for pid, p in doc.get("passages", {}).items():
+            for j, sent in enumerate(sentences(p["text"])):
+                out.append(dict(id=f"{pid}.s{j}", key=key, view="fulltext", section=p["section"], text=sent))
+        return out
+
+    def select(self, s):
+        """Score candidate sentences against the information need; keep the best few per article."""
+        t0, cfg = time.time(), self.cfg["select"]
+        docs = sorted(s.docs.values(), key=lambda d: -d["rrf"])[: self.cfg["retrieval"]["docs"]]
+        cands = [sp for d in docs for sp in self.spans_of(d) if len(sp["text"]) >= 30]
+        weights = {}
+        for text, w in ([(f, 1.0) for f in s.plan["facets"]] + [(q, 1.0) for q in s.plan["queries"]] + [(s.question, 2.0)]):
+            for t in stems(text):
+                weights[t] = max(weights.get(t, 0), w)
+        toks = {sp["id"]: set(stems(sp["text"])) for sp in cands}
+        df = Counter(t for ts in toks.values() for t in ts)
+        n, avg = len(cands) or 1, (sum(len(t) for t in toks.values()) / len(cands)) if cands else 1
+        top_rrf = max((d["rrf"] for d in docs), default=1.0)
+
+        def score(sp):
+            ts = toks[sp["id"]]
+            lex = sum(weights[t] * math.log(1 + n / df[t]) for t in ts if t in weights)
+            prior = s.docs[sp["key"]]["rrf"] / top_rrf
+            return lex / (0.5 + 0.5 * len(ts) / avg) * (1 + cfg.get("doc_prior", 0.5) * prior)
+
+        per_doc, chosen = Counter(), []
+        for sp in sorted(cands, key=score, reverse=True):
+            if per_doc[sp["key"]] < cfg["max_per_doc"] and score(sp) > 0:
+                per_doc[sp["key"]] += 1
+                chosen.append(sp)
+            if len(chosen) >= cfg["spans"]:
+                break
+        order = {d["key"]: i for i, d in enumerate(docs)}
+        chosen.sort(key=lambda sp: (order[sp["key"]], sp["id"]))
+        for sp in chosen:
+            s.spans[sp["id"]] = sp
+        s.evidence = [sp["id"] for sp in chosen]
+        s.log("select", t0, candidates=len(cands), spans=s.evidence)
+
+    def evidence_block(self, s):
+        lines, emap, last = [], {}, None
+        for i, sid in enumerate(s.evidence, 1):
+            sp = s.spans[sid]
+            if sp["key"] != last:
+                d, last = s.docs[sp["key"]], sp["key"]
+                au = (d["authors"][0] + " et al.") if d.get("authors") else "Anon."
+                kinds = ", ".join(t for t in d.get("pub_types", []) if t != "Journal Article")[:60]
+                lines.append(f"Article: {au} {d.get('year') or ''}. {d.get('journal', '')}. \"{d.get('title', '')}\""
+                             + (f" [{kinds}]" if kinds else ""))
+            where = f" ({sp['section']})" if sp["view"] == "fulltext" and sp["section"] else ""
+            lines.append(f"  [E{i}]{where} {sp['text']}")
+            emap[f"E{i}"] = sid
+        return "\n".join(lines), emap
+
+    def compose(self, s):
+        t0, cfg = time.time(), self.cfg["compose"]
+        if not s.evidence:
+            s.answer = []
+            s.log("compose", t0, sentences=0, note="no evidence")
+            return
+        block, emap = self.evidence_block(s)
+        user = prompts.COMPOSE_USER.format(question=s.question, facets="; ".join(s.plan["facets"]) or "n/a",
+                                           evidence=block, min_sentences=cfg["min_sentences"],
+                                           max_sentences=cfg["max_sentences"])
+        schema = copy.deepcopy(prompts.COMPOSE_SCHEMA)  # decoding enforces the sentence-count range
+        schema["properties"]["sentences"].update(minItems=cfg["min_sentences"], maxItems=cfg["max_sentences"])
+        msgs = [{"role": "system", "content": prompts.COMPOSE_SYSTEM}, {"role": "user", "content": user}]
+        out, usage = self.llm.chat(msgs, schema, max_tokens=cfg.get("max_tokens", 1500))
+        if out is None:  # truncated/degenerate JSON: one sampled retry escapes greedy repetition loops
+            out, retry = self.llm.chat(msgs, schema, max_tokens=cfg.get("max_tokens", 1500), temperature=0.7)
+            usage = dict(retry, prompt=usage["prompt"] + retry["prompt"], completion=usage["completion"] + retry["completion"],
+                         seconds=round(usage["seconds"] + retry["seconds"], 3), retried=True)
+        answer, dropped = [], 0
+        for item in (out or {}).get("sentences", []):
+            text = _MARKERS.sub("", item.get("text", "")).strip()
+            ids = [emap[e] for e in _evidence_ids(item.get("evidence", [])) if e in emap]
+            if text and ids and text not in {a["text"] for a in answer}:
+                answer.append(dict(text=text, spans=ids))
+            else:
+                dropped += 1
+        kept = not answer and bool(s.answer)  # never replace a valid answer with an empty one
+        if not kept:
+            s.answer = answer[: cfg["max_sentences"]]
+        s.log("compose", t0, usage, sentences=len(s.answer), dropped=dropped, kept_previous=kept, answer=s.answer)
+
+    def verify(self, s):
+        t0 = time.time()
+        if self.cfg["compose"].get("verify", "none") != "llm" or not s.answer:
+            return
+        kept, usages = [], []
+        for a in s.answer:
+            ev = "\n".join(f"- {s.spans[i]['text']}" for i in a["spans"])
+            out, usage = self.llm.chat([{"role": "system", "content": prompts.VERIFY_SYSTEM},
+                                        {"role": "user", "content": prompts.VERIFY_USER.format(claim=a["text"], evidence=ev)}],
+                                       prompts.VERIFY_SCHEMA, max_tokens=20)
+            usages.append(usage)
+            if out is None or out.get("supported", True):
+                kept.append(a)
+        removed = len(s.answer) - len(kept)
+        s.answer = kept or s.answer  # never return an empty answer because the verifier rejected everything
+        total = {k: sum(u[k] for u in usages) for k in ("prompt", "completion", "seconds")}
+        s.log("verify", t0, dict(model=self.llm.model, **total), removed=removed)
+
+    # ------------------------------------------------------------ loop
+    def run(self, qid, question):
+        s = State(qid, question)
+        self.plan(s)
+        self.retrieve(s, s.plan["queries"] + [question], tag="initial")
+        self.select(s)
+        self.compose(s)
+        choose = policy.POLICIES[self.cfg["policy"]["name"]]
+        for _ in range(self.cfg["policy"].get("max_rounds", 0)):
+            t0 = time.time()
+            candidates = policy.propose(self, s)
+            action = choose(self, s, candidates)
+            s.log("policy", t0, candidates=candidates, chosen=action)
+            if action["kind"] == "STOP":
+                break
+            policy.execute(self, s, action)
+            self.select(s)
+            self.compose(s)
+        self.verify(s)
+        return s
