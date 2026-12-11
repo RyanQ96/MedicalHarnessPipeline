@@ -99,9 +99,12 @@ Up to **3 submissions per task**. Using multiple accounts to get around the limi
 | PMC passages | 22,517,875 (abstract paragraphs, body paragraphs, table text, figure captions) |
 | ID crosswalk | `ftp.ncbi.nlm.nih.gov/pub/pmc/PMC-ids.csv.gz` (downloaded, not yet used) |
 
-Demo references: all 12 example PMIDs are in the snapshot. 11 have PMCIDs and 9 of those are
+Demo references: 11 of the 12 example PMIDs are in the snapshot. 11 have PMCIDs and 9 of those are
 whitelisted. **PMT2_6's references PMC12511246 and PMC13017459 are not on the whitelist**, so
-only their abstracts are eligible. PMT2_5's USPSTF report (PMID 35544666) has no PMCID.
+only their abstracts are eligible. **PMT2_5's USPSTF evidence report (PMID 35544666) is not in the
+snapshot at all**: no shard contains it (it is a Bookshelf report, and the snapshot has 0
+`PubmedBookArticle` records), even though the demo answer cites it and the guideline requires
+corpus-only citations.
 
 ## Demo file facts (`medharness audit`)
 
@@ -129,3 +132,5 @@ sentences have no citation; PMT2_4 even splits "Guo et al." into its own sentenc
 7. AWS instance types, GPU, memory, disk and wall-clock limits; the list of allowed endpoints;
    how multiple runs are registered.
 8. May review articles that directly answer a question be cited? (We assume yes.)
+9. The PMT2_5 demo cites PMID 35544666, which is outside the corpus. Are NCBI Bookshelf
+   records citable, and will reference answers be restricted to the snapshot?
