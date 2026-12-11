@@ -1,0 +1,75 @@
+{
+ "config": {
+  "name": "s0-qwen3-0.6b",
+  "team_id": "my_team-id",
+  "submission_id": "medharness-s0",
+  "paths": {
+   "pubmed_index": "data/index/pubmed",
+   "pmc_index": "data/index/pmc"
+  },
+  "llm": {
+   "base_url": "http://127.0.0.1:30000",
+   "model": "Qwen/Qwen3-0.6B",
+   "temperature": 0.0,
+   "max_tokens": 1500,
+   "seed": 0
+  },
+  "retrieval": {
+   "k_per_query": 50,
+   "pmc_passages_per_query": 30,
+   "docs": 30,
+   "use_pmc": true,
+   "exclude_retracted": true
+  },
+  "select": {
+   "spans": 24,
+   "max_per_doc": 3,
+   "doc_prior": 0.5
+  },
+  "compose": {
+   "min_sentences": 3,
+   "max_sentences": 7,
+   "max_tokens": 1500,
+   "verify": "none"
+  },
+  "policy": {
+   "name": "s0",
+   "max_rounds": 0,
+   "fulltext_passages": 8
+  },
+  "export": {
+   "citation_field": "record_id"
+  },
+  "run": {
+   "workers": 6
+  }
+ },
+ "config_path": "configs/s0.toml",
+ "questions": "eval/demo_questions.jsonl",
+ "n": 6,
+ "errors": 0,
+ "seconds": 3.8,
+ "started": "2026-12-10T23:37:33",
+ "git": {
+  "commit": "fe514fc357e236944ffa52ab294f224452600453",
+  "dirty": true
+ },
+ "indexes": {
+  "pubmed_index": {
+   "docs": 39166107,
+   "shards": 1306,
+   "seconds": 1544
+  },
+  "pmc_index": {
+   "articles": 532132,
+   "passages": 22517875,
+   "seconds": 476
+  }
+ },
+ "audit": {
+  "questions": 6,
+  "references": 36,
+  "record_id": 36,
+  "sentence_entries": 18
+ }
+}

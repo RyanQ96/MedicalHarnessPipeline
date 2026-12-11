@@ -1,0 +1,221 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Lidocaine regulates VEGF-A expression in malignant tumors.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Lidocaine inhibits VEGF-A expression in malignant tumors.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Propofol regulates VEGF-A targeted therapy in malignant tumors.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Propofol inhibits VEGF-A targeted therapy in malignant tumors.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Propofol disrupts tumor angiogenesis by suppressing VEGF/VEGFR signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Propofol disrupts tumor angiogenesis by suppressing mTOR/eIF4E signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "VEGF plays a role in tumor angiogenesis.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Exosomes impact tumor vasculogenesis.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "The GABPα-VEGF axis is involved in tumor progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "The GABPα-VEGF axis is involved in tumor angiogenesis.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "IKBKE regulates angiogenesis through VEGF expression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "IKBKE regulates angiogenesis through MMP9 expression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "F13B inhibits tumor angiogenesis via the VEGF/ERK pathway.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Gecko protein F2 inhibits tumor angiogenesis via the VEGF/ERK pathway.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "AATs facilitate tumor vasculogenesis.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Exosomes facilitate tumor vasculogenesis.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The GABPα-VEGF axis is critical for tumor progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "The GABPα-VEGF axis is critical for tumor angiogenesis.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "ZM-32 inhibits tumor angiogenesis.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "F13B inhibits tumor angiogenesis.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Propofol suppresses tumor angiogenesis through VEGF/VEGFR signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Propofol suppresses tumor angiogenesis through mTOR/eIF4E signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Gecko protein F2 suppresses tumor angiogenesis via the VEGF/ERK pathway.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ZM-32 inhibits tumor angiogenesis by suppressing VEGF expression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "F13B inhibits tumor angiogenesis by suppressing MMP9 expression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "IKBKE regulates angiogenesis through VEGF expression.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "F13B regulates angiogenesis through the VEGF/ERK pathway.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Propofol has anti-angiogenic properties.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Gecko protein F2 has anti-angiogenic properties.",
+   "nuggets": [],
+   "supported": false
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 29,
+  "matched": 0,
+  "reference": 5,
+  "covered": 0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 466,
+   "completion": 710,
+   "seconds": 6.975,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 854,
+   "completion": 6,
+   "seconds": 0.092,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 5412,
+   "completion": 344,
+   "seconds": 4.085,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 531,
+   "completion": 23,
+   "seconds": 0.199,
+   "finish": "stop"
+  }
+ ],
+ "key": "493f62d655f47209a5dff08b68699bc9eb726b7ef630da26fcab577e331f8e3a",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

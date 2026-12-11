@@ -1,0 +1,136 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Multiple randomized clinical trials have failed to demonstrate a net clinical benefit of aspirin for primary prevention.",
+   "nuggets": [
+    "n8",
+    "n9"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Multiple meta-analyses have failed to demonstrate a net clinical benefit of aspirin for primary prevention.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "The reduction in atherothrombotic events from aspirin in primary prevention is counterbalanced by increased bleeding risk.",
+   "nuggets": [
+    "n3",
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Some evidence suggests a lack of net clinical benefit of aspirin for primary prevention in adults with diabetes.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The net benefit of aspirin for primary prevention in adults with diabetes who are at high risk for cardiovascular disease remains largely unknown.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The net benefit of aspirin for primary prevention in adults with diabetes and uncontrolled diabetes remains largely unknown.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "A decision-analytic study indicated that aspirin treatment strategies recommended by updated guidelines showed a net benefit for high-risk Chinese adults from developed areas.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Clinical decision-making for aspirin use in primary prevention requires careful individual assessment of risks and benefits.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Conflicting recommendations exist regarding aspirin use in primary prevention.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The use of aspirin in primary prevention requires balancing cardiovascular benefits against bleeding risks.",
+   "nuggets": [
+    "n3",
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Informed shared decision-making between clinicians and patients is considered a suitable approach for aspirin use in primary prevention.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Tools such as benefit-harm charts are supported for individualized assessments of aspirin use in primary prevention.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 12,
+  "matched": 6,
+  "reference": 9,
+  "covered": 5,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 260,
+   "completion": 385,
+   "seconds": 3.423,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 798,
+   "completion": 129,
+   "seconds": 1.315,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1861,
+   "completion": 140,
+   "seconds": 1.549,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 422,
+   "completion": 23,
+   "seconds": 0.268,
+   "finish": "stop"
+  }
+ ],
+ "key": "ff3f2d1be1e49f79937ed8f5514a70e43012a2427a4d96c8a234b261871d18e7",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

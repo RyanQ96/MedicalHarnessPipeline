@@ -1,0 +1,366 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy (HT) has been associated with a reduced risk of cardiovascular disease (CVD) in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Studies have shown lower rates of coronary heart disease in postmenopausal women using menopausal hormone therapy (HT).",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Studies have shown lower rates of hypertension in postmenopausal women using menopausal hormone therapy (HT).",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Studies have shown lower rates of stroke in postmenopausal women using menopausal hormone therapy (HT).",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "E1 highlights the relationship between menopausal hormone therapy (HT) and reduced cardiovascular risk in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "E4 notes a marked decrease in estrogen levels linked to menopausal symptoms in postmenopausal women.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "E1 discusses the impact of menopausal hormone therapy (HT) on cardiovascular risk in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "E4 emphasizes the hormonal effects of menopausal hormone therapy (HT) on heart health in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "E4 notes that menopausal hormone therapy (HT) may reduce ADMA concentrations in postmenopausal women.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Reduced ADMA concentrations in postmenopausal women due to menopausal hormone therapy (HT) contribute to cardiovascular benefits.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "E1 and E4 together support the conclusion that menopausal hormone therapy (HT) can lower cardiovascular risks in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Further research is needed to confirm the long-term effects of menopausal hormone therapy (HT) on cardiovascular risk in postmenopausal women.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "E10 and E15 clarify the benefits and risks of menopausal hormone therapy (HT) in postmenopausal women, including age-related differences.",
+   "nuggets": [
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "E12 and E13 provide evidence of menopausal hormone therapy (HT)'s effectiveness in managing menopausal symptoms in postmenopausal women.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "E19 and E20 discuss the historical context of menopausal hormone therapy (HT)'s impact on cardiovascular health in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E1 and E4 together demonstrate that menopausal hormone therapy (HT) can lower cardiovascular risks in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E4 specifically highlights the hormonal effects of menopausal hormone therapy (HT) on heart health in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E1 discusses the impact of menopausal hormone therapy (HT) on cardiovascular risk in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "E4 emphasizes the reduction in estrogen levels linked to menopausal symptoms in postmenopausal women.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "E4 notes that menopausal hormone therapy (HT) may reduce ADMA concentrations in postmenopausal women.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Reduced ADMA concentrations in postmenopausal women due to menopausal hormone therapy (HT) contribute to cardiovascular benefits.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E1 and E4 together support the conclusion that menopausal hormone therapy (HT) can lower cardiovascular risks in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Further research is needed to confirm the long-term effects of menopausal hormone therapy (HT) on cardiovascular risk in postmenopausal women.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E10 and E15 clarify the benefits and risks of menopausal hormone therapy (HT) in postmenopausal women, including age-related differences.",
+   "nuggets": [
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E12 and E13 provide evidence of menopausal hormone therapy (HT)'s effectiveness in managing menopausal symptoms in postmenopausal women.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E19 and E20 discuss the historical context of menopausal hormone therapy (HT)'s impact on cardiovascular health in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "E1 and E4 together show that menopausal hormone therapy (HT) has been linked to reduced cardiovascular risks in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "E4 specifically highlights the hormonal effects of menopausal hormone therapy (HT) on heart health in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "E1 discusses the impact of menopausal hormone therapy (HT) on cardiovascular risk in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "E4 emphasizes the reduction in estrogen levels linked to menopausal symptoms in postmenopausal women.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "E4 notes that menopausal hormone therapy (HT) may reduce ADMA concentrations in postmenopausal women.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Reduced ADMA concentrations in postmenopausal women due to menopausal hormone therapy (HT) contribute to cardiovascular benefits.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "E1 and E4 together support the conclusion that menopausal hormone therapy (HT) can lower cardiovascular risks in postmenopausal women.",
+   "nuggets": [
+    "n1",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Further research is needed to confirm the long-term effects of menopausal hormone therapy (HT) on cardiovascular risk in postmenopausal women.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "E10 and E15 clarify the benefits and risks of menopausal hormone therapy (HT) in postmenopausal women, including age-related differences.",
+   "nuggets": [
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "E12 and E13 provide evidence of menopausal hormone therapy (HT)'s effectiveness in managing menopausal symptoms in postmenopausal women.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "E19 and E20 discuss the historical context of menopausal hormone therapy (HT)'s impact on cardiovascular health in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": false
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 37,
+  "matched": 3,
+  "reference": 6,
+  "covered": 4,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 654,
+   "completion": 1390,
+   "seconds": 13.84,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1511,
+   "completion": 783,
+   "seconds": 4.433,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 2860,
+   "completion": 440,
+   "seconds": 1.431,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 791,
+   "completion": 23,
+   "seconds": 0.095,
+   "finish": "stop"
+  }
+ ],
+ "key": "89a0b38ed2e37291d2911bcaf589d01df778833c95e28acec75ca9ea68f51e34",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

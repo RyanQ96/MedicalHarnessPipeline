@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Human apolipoprotein E (apoE) is present on the envelope of infectious hepatitis B virus (HBV).",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Apolipoprotein E (apoE) plays an important role in hepatitis B virus (HBV) infection.",
+   "nuggets": [
+    "n2",
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Apolipoprotein E (apoE) plays an important role in hepatitis B virus (HBV) morphogenesis.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The interaction between apolipoprotein E (apoE) and the hepatitis B virus (HBV) preS1 protein occurs.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The interaction between apolipoprotein E (apoE) and the hepatitis B virus (HBV) preS1 protein promotes HBV attachment.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The interaction between apolipoprotein E (apoE) and the hepatitis B virus (HBV) preS1 protein facilitates binding to cell surface heparan sulfate proteoglycans (HSPGs).",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Apolipoprotein E (apoE) binding to its receptors on the cell surface may promote hepatitis B virus (HBV) endocytosis.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "Clinical investigations are needed to determine if circulating apolipoprotein E (apoE) levels in chronic hepatitis B patients correlate with hepatitis B virus (HBV) viremia.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Clinical investigations are needed to determine if circulating apolipoprotein E (apoE) levels in chronic hepatitis B patients correlate with liver disease severity.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Studies have investigated the relationship between apolipoprotein E gene polymorphisms and hepatitis B virus (HBV) infection.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Studies have investigated the association between apolipoprotein E genotype and the progression of HBV-related liver disease.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 11,
+  "matched": 5,
+  "reference": 6,
+  "covered": 3,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 256,
+   "completion": 441,
+   "seconds": 3.975,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 725,
+   "completion": 133,
+   "seconds": 1.492,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1213,
+   "completion": 128,
+   "seconds": 1.388,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 322,
+   "completion": 23,
+   "seconds": 0.443,
+   "finish": "stop"
+  }
+ ],
+ "key": "c76d86f602b7ce4958adfe7399a329194610daee9c4bf64142d45a9fd7d04212",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

@@ -1,0 +1,233 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Lung macrophage populations are heterogeneous.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage populations consist of multiple subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets have varied localization.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets have varied functions.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets have varied transcriptional profiles.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Single-cell RNA sequencing has been performed on healthy human lung samples.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Single-cell RNA sequencing of healthy human lung samples has revealed transcriptionally distinct subsets of airspace macrophages.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Single-cell RNA sequencing of healthy human lung samples has revealed transcriptionally distinct subsets of monocytes.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Gpnmb is a marker gene that marks conserved macrophage injury responses.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Spp1 is a marker gene that marks conserved macrophage injury responses.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Specific subsets of macrophages are distinguished by surface proteins.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "CD14 is a surface protein used to distinguish macrophage subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "CD163 is a surface protein used to distinguish macrophage subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "CD123 is a surface protein used to distinguish macrophage subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "CD71 is a surface protein used to distinguish macrophage subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "CD48 is a surface protein used to distinguish macrophage subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "CD86 is a surface protein used to distinguish macrophage subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "CD44 is a surface protein used to distinguish macrophage subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Distinct subsets in healthy volunteers have been characterized.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "MIP-1 is a marker gene expressed in distinct subsets of healthy volunteers.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "Metallothionein is a marker gene expressed in distinct subsets of healthy volunteers.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "CD163 is a marker gene expressed in distinct subsets of healthy volunteers.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "LGMN is a marker gene expressed in distinct subsets of healthy volunteers.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Subpopulations of CD206+ macrophages exist in bronchoalveolar lavage fluid.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Subpopulations of CD206+ macrophages in bronchoalveolar lavage fluid can be distinguished based on their degree of autofluorescence.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "Monocytes recruited during inflammation differentiate into recruited macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "Monocytes recruited during inflammation differentiate into recruited macrophages with distinct transcriptional profiles.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "The specific number of macrophage subsets in healthy lungs remains an area of ongoing investigation.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 7,
+   "text": "Developmental origins contribute to macrophage diversity.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 7,
+   "text": "The extent of developmental origins' contribution to distinct subsets within the healthy human lung is not fully understood.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 30,
+  "matched": 2,
+  "reference": 8,
+  "covered": 2,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 344,
+   "completion": 801,
+   "seconds": 8.249,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 986,
+   "completion": 422,
+   "seconds": 4.355,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 3747,
+   "completion": 356,
+   "seconds": 2.534,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 459,
+   "completion": 23,
+   "seconds": 0.167,
+   "finish": "stop"
+  }
+ ],
+ "key": "5bd85ddf67ed653d1fc4b53ef3be5a1a4f5f098c4bb6ecad791bf72111e92171",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

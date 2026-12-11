@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Every commit carries the newest N runs (by start time); older runs are untracked but stay on disk and in history.
+# Enable once per clone: git config core.hooksPath scripts/git-hooks   (N = $MEDHARNESS_KEEP_RUNS, default 5)
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+[ -d runs ] || exit 0
+# A failure here aborts the commit instead of yielding an empty list that would untrack every run.
+out=$(python3 - "${MEDHARNESS_KEEP_RUNS:-5}" <<'EOF'
+import json, sys, time
+from pathlib import Path
+
+def started(d):
+    m = d / "manifest.json"
+    if m.exists():
+        return json.loads(m.read_text())["started"]
+    newest = max((p.stat().st_mtime for p in d.rglob("*") if p.is_file()), default=0)
+    return time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(newest))
+
+runs = sorted((d for d in Path("runs").iterdir() if d.is_dir()), key=lambda d: (started(d), d.name), reverse=True)
+print("\n".join(str(d) for d in runs[: int(sys.argv[1])]))
+EOF
+)
+[ -n "$out" ] || exit 0
+mapfile -t keep <<< "$out"
+for d in $(git ls-files runs | cut -d/ -f1-2 | sort -u); do
+  [[ " ${keep[*]} " == *" $d "* ]] || git rm -r -q --cached -- "$d"
+done
+git add -f -- "${keep[@]}"

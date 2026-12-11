@@ -1,0 +1,273 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "ApoE promotes HBV infection.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE influences viral replication in HBV infection.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE influences pathogenesis in HBV infection.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE is associated with chronic hepatitis B.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE plays a role in immune response mechanisms in HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E1 and E4 show a link between ApoE and HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E1 and E4 show a link between ApoE and immune interference in viral activity.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E15 and E17 indicate that ApoE plays a key role in HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E15 and E17 indicate that ApoE plays a key role in virion formation in HBV infection.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E16 and E19 confirm that ApoE promotes HBV infection.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E16 and E19 confirm that ApoE promotes HBV production.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E20 and E21 further support the promotion of HBV infection by ApoE.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E22 highlights the importance of HBV and HIV coinfection in disease progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E23 and E24 provide the broader context of HBV's role in liver disease.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "ApoE is a common genetic variant associated with HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "ApoE E11 indicates a role of ApoE in asymptomatic coronary artery disease.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "ApoE E19 emphasizes a role of ApoE in HBV infection and production.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "ApoE E20 and E21 further confirm the promotion of HBV infection by ApoE.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "ApoE E20 and E21 indicate that ApoE impacts liver disease progression in HBV infection.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E3 and E5 show that maternal transmission of HBV is influenced by ApoE.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E4 and E5 indicate that ApoE plays a role in HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E4 and E5 indicate that ApoE is involved in immune interference in HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E7 and E12 support the idea that ApoE influences HBV replication in patients with chronic hepatitis B.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E13 and E14 highlight the immunopathogenic aspects of HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E15 and E16 emphasize that ApoE plays a role in immune regulation in HBV infection.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E15 and E16 emphasize that ApoE plays a role in viral interaction in HBV infection.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": false
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 26,
+  "matched": 6,
+  "reference": 6,
+  "covered": 6,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 408,
+   "completion": 789,
+   "seconds": 8.055,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 977,
+   "completion": 373,
+   "seconds": 3.924,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 6911,
+   "completion": 308,
+   "seconds": 2.417,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 478,
+   "completion": 23,
+   "seconds": 0.174,
+   "finish": "stop"
+  }
+ ],
+ "key": "e5e2a7f9029b314db00aacc0dc0b915dfa354ce888ee1a607a80a3f2a3e4f8d2",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

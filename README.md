@@ -89,5 +89,10 @@ configs/   run configs (TOML, `extends` for inheritance) and the judge config
 docs/      SPARK_v02.md (research plan), rules.md (competition digest), results/ (iteration reports)
 eval/      demo_questions.jsonl, demo_gold.jsonl (internal proxy gold)
 medharness/ package    scripts/ data + serving helpers    tests/ unit tests (python -m unittest)
-data/      raw, parsed corpus, indexes, logs (gitignored)    runs/ outputs (gitignored)
+data/      raw, parsed corpus, indexes, logs (gitignored)    runs/ outputs (gitignored, see below)
 ```
+
+`runs/` is gitignored, but the pre-commit hook `scripts/git-hooks/pre-commit` force-adds the newest 5 runs (by
+start time in `manifest.json`) to every commit and untracks older ones, which stay on disk and in git history.
+Enable it once per clone with `git config core.hooksPath scripts/git-hooks`; change the count with
+`MEDHARNESS_KEEP_RUNS=N`, or skip it for one commit with `git commit --no-verify`.

@@ -1,0 +1,152 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy is associated with an increased risk of coronary heart disease in women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy is associated with an increased risk of hypertension in women.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy is associated with an increased risk of stroke in women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The cardiovascular effects of hormone therapy depend on the timing of initiation.",
+   "nuggets": [
+    "n4",
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "More favorable relative effects of hormone therapy on cardiovascular outcomes are observed in younger women compared to older women.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "More favorable relative effects of hormone therapy on cardiovascular outcomes are observed in recently menopausal women compared to women further past the menopausal transition.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The effects of hormone replacement therapy on cardiovascular outcomes are determined by the timing of initiation according to age.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The effects of hormone replacement therapy on cardiovascular outcomes are determined by the timing of initiation according to time since menopause.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The effects of hormone replacement therapy on cardiovascular outcomes are determined by the underlying health of target tissue.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The effects of hormone replacement therapy on cardiovascular outcomes are determined by the duration of therapy.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Menopausal hormone therapy is not indicated for the primary prevention of coronary heart disease in women.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Menopausal hormone therapy is not indicated for the primary prevention of cardiovascular disease in women.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "The effects of hormone replacement therapy on cardiovascular morbidity in postmenopausal women remain controversial.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "The effects of hormone replacement therapy on cardiovascular mortality in postmenopausal women remain controversial.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 1,
+ "counts": {
+  "output": 14,
+  "matched": 9,
+  "reference": 6,
+  "covered": 4,
+  "tp": 1,
+  "fp": 1,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 241,
+   "completion": 424,
+   "seconds": 3.798,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 700,
+   "completion": 223,
+   "seconds": 2.385,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1197,
+   "completion": 164,
+   "seconds": 2.257,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 374,
+   "completion": 23,
+   "seconds": 0.352,
+   "finish": "stop"
+  }
+ ],
+ "key": "a0064b9cc80aff12bc281090214da9e3e92c910bc567155ba4fb5d973077f7a2",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

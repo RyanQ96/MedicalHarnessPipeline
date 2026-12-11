@@ -1,0 +1,151 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "VEGF signaling regulates tumor angiogenesis in the tumor microenvironment.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "VEGF signaling regulates immune evasion in the tumor microenvironment.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Vascular normalization is being explored as a strategy to overcome resistance in tumor angiogenesis.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Combination of vascular normalization with immune checkpoint inhibitors is being explored to overcome resistance in tumor angiogenesis.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Elevated serum Ang2 levels limit bevacizumab response in colorectal cancer.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "VEGF/NRP-mediated regulation of P-Rex1 in cancer stem cells contributes to therapy resistance.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Propofol inhibits VEGF/VEGFR signaling.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Propofol inhibits mTOR/eIF4E signaling.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Gecko protein F2 suppresses the VEGF/MAPK/ERK pathway.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Betulin inhibits the PAX2/VEGF-A/VEGFR2 pathway in non-small cell lung cancer.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "F13B regulates angiogenesis via the HIF-1α/VEGF pathway in hepatocellular carcinoma.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Diosgenin acts through GRP78-mediated regulation of HIF-1α in angiogenesis.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "Diosgenin acts through GRP78-mediated regulation of VEGF/VEGFR signaling in angiogenesis.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 5,
+   "text": "Diverse mechanisms in various tumors regulate VEGF-A expression to promote angiogenesis.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Anti-angiogenic therapy is expected to improve immune status in the tumor microenvironment.",
+   "nuggets": [
+    "n4",
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Anti-angiogenic therapy is expected to counter the immunosuppressive tumor microenvironment formed by VEGF.",
+   "nuggets": [
+    "n4",
+    "n5"
+   ],
+   "supported": true
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 16,
+  "matched": 3,
+  "reference": 5,
+  "covered": 3,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 355,
+   "completion": 467,
+   "seconds": 4.264,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 703,
+   "completion": 237,
+   "seconds": 2.589,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1955,
+   "completion": 188,
+   "seconds": 2.572,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 416,
+   "completion": 23,
+   "seconds": 0.315,
+   "finish": "stop"
+  }
+ ],
+ "key": "eb341751b1f0029fe1d046a77c9302a12130ddbde4f1b79e3b7dcb55b1676185",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

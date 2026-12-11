@@ -1,0 +1,203 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Shp2 is involved in regulating macrophage phenotypes in acute lung injury.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Sex differences in lung cancer development are observed.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Shp2 is expressed in ALI rat models.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "M1 biomarkers are measured in lung tissues and macrophages.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "M2 biomarkers are measured in lung tissues and macrophages.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Measurement of M1 and M2 biomarkers distinguishes between macrophage subsets.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Interstitial macrophages are present in lung tissue.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Androgens play a role in lung disease.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "A guide exists for identifying macrophage types.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "TAMs can differentiate into M1 subtypes.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "TAMs can differentiate into M2 subtypes.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "MAFB is a prognostic biomarker for lung cancer.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Transcriptional dynamics of macrophage subtypes occur in lung cancer microenvironments.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "CCL2 is a key biomarker in asthma.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Lung macrophages play a central role in monocyte recruitment in asthma.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Lung macrophage populations are heterogeneous.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Lung macrophage populations have diverse transcriptional profiles.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Type 2 stimulated macrophages have a specific chemokine profile.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Type 1 stimulated macrophages have a specific chemokine profile.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "M1/M2 subtypes exhibit plasticity in lung cancer treatment.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Lung macrophages in fibrotic lungs are M2 polarized.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Interstitial macrophages are distinct from adult macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Macrophage populations exhibit heterogeneity.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Macrophage populations have diverse transcriptional features.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 24,
+  "matched": 4,
+  "reference": 8,
+  "covered": 1,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 434,
+   "completion": 549,
+   "seconds": 5.194,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 807,
+   "completion": 347,
+   "seconds": 4.298,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1993,
+   "completion": 284,
+   "seconds": 2.791,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 556,
+   "completion": 23,
+   "seconds": 0.199,
+   "finish": "stop"
+  }
+ ],
+ "key": "0700fa61638afe65d86520d11c61b0c1a75ebae13fdb5e92dabe82047e3c5a25",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

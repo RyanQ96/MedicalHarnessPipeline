@@ -1,0 +1,293 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "ApoE is associated with HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE contributes to the pathogenesis of chronic hepatitis B.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE has a role in immune response related to HBV.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE has a role in viral interference related to HBV.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E1 allele influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E1 allele contributes to HBV disease progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E4 allele influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E4 allele contributes to HBV disease progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E3 allele affects HBV replication by interfering with its replication process.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E5 allele is a key factor in HBV-related liver disease.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E23 allele is a key factor in HBV-related liver disease.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E12 allele is a common genetic variant associated with HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E14 allele is a common genetic variant associated with HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E11 allele plays a role in immune-mediated control of HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "ApoE E15 allele plays a role in immune-mediated control of HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "ApoE is a common genetic variant associated with HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "ApoE is associated with HBV viral replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "ApoE is associated with HBV disease progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Multiple studies support the association between ApoE and HBV viral replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Multiple studies support the association between ApoE and HBV disease progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E1 study indicates that ApoE influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E4 study indicates that ApoE influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E3 study indicates that ApoE influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E5 study indicates that ApoE influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E23 study indicates that ApoE influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E12 study indicates that ApoE influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E11 study supports ApoE's role in immune control of HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "E15 study supports ApoE's role in immune control of HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE is a key factor in the progression of chronic hepatitis B.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE has a role in immune response related to HBV.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE has a role in viral interference related to HBV.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E3 allele influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E3 allele contributes to HBV disease progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E23 allele influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E23 allele contributes to HBV disease progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E1 allele influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E1 allele contributes to HBV disease progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E4 allele influences HBV replication.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E4 allele contributes to HBV disease progression.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E12 allele is a common genetic variant associated with HBV infection.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE E14 allele is a common genetic variant associated with HBV infection.",
+   "nuggets": [],
+   "supported": false
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 41,
+  "matched": 0,
+  "reference": 6,
+  "covered": 0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 389,
+   "completion": 1001,
+   "seconds": 10.609,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1084,
+   "completion": 570,
+   "seconds": 4.38,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 4884,
+   "completion": 488,
+   "seconds": 2.809,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 459,
+   "completion": 23,
+   "seconds": 0.142,
+   "finish": "stop"
+  }
+ ],
+ "key": "a81f0b911f2fc01047d2e7bdb83fb06bfc35d62b8ecf5ca70328f407539ba087",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

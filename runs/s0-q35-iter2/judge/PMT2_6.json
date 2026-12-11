@@ -1,0 +1,172 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy is associated with an increased risk of coronary heart disease in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy is associated with an increased risk of stroke in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy is associated with an increased risk of venous thromboembolism in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "The association between menopausal hormone therapy and increased risk of coronary heart disease, stroke, and venous thromboembolism in postmenopausal women is confirmed by recent randomized clinical trial data.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The cardiovascular effects of hormone therapy depend significantly on the timing of initiation.",
+   "nuggets": [
+    "n4",
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "More favorable relative effects of hormone therapy on cardiovascular outcomes are observed in younger postmenopausal women compared to older women.",
+   "nuggets": [
+    "n4",
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "More favorable relative effects of hormone therapy on cardiovascular outcomes are observed in recently menopausal women compared to older women.",
+   "nuggets": [
+    "n4",
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Initiating hormone therapy early in the menopausal transition may maximize potential cardiovascular protection.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Later initiation of hormone therapy is linked to higher risks of cardiovascular events in postmenopausal women.",
+   "nuggets": [
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Estrogen replacement may lower LDL cholesterol levels in women with existing coronary disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Estrogen replacement may increase HDL cholesterol levels in women with existing coronary disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Estrogen replacement is associated with a greater incidence of coronary events in the general postmenopausal population.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Estrogen replacement is associated with a greater incidence of thromboembolisms in the general postmenopausal population.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "The overall risk-benefit balance of hormone therapy is determined by the timing of initiation.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "The overall risk-benefit balance of hormone therapy is determined by the duration of therapy.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 5,
+   "text": "The overall risk-benefit balance of hormone therapy is determined by the underlying health of the target tissue.",
+   "nuggets": [],
+   "supported": false
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 16,
+  "matched": 12,
+  "reference": 6,
+  "covered": 4,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 274,
+   "completion": 520,
+   "seconds": 4.815,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 778,
+   "completion": 268,
+   "seconds": 3.222,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 2964,
+   "completion": 188,
+   "seconds": 2.312,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 407,
+   "completion": 23,
+   "seconds": 0.25,
+   "finish": "stop"
+  }
+ ],
+ "key": "b4151f7c7969b5bb5b4aed3ff29f0d2bd2fdab302e959059fc793b929adad6c2",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

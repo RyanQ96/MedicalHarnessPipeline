@@ -1,0 +1,153 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Disease progression in chronic lymphocytic leukemia (CLL) patients treated with ibrutinib is attributed to acquired mutations in BTK.",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Disease progression in chronic lymphocytic leukemia (CLL) patients treated with ibrutinib is attributed to acquired mutations in PLCG2.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Disease progression in chronic lymphocytic leukemia (CLL) patients treated with ibrutinib is attributed to histologic transformation.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Mutations in BTK are found in approximately 80% of CLL patients with acquired resistance to ibrutinib.",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Mutations in PLCG2 are found in approximately 80% of CLL patients with acquired resistance to ibrutinib.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "It remains unclear if mutations in BTK directly cause resistance to ibrutinib in CLL patients.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "It remains unclear if mutations in PLCG2 directly cause resistance to ibrutinib in CLL patients.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Ibrutinib therapy favors the selection of rare subclones in CLL patients that are already present before treatment.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Ibrutinib therapy promotes the expansion of rare subclones in CLL patients that are already present before treatment.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Ibrutinib therapy contributes to the heterogeneity of genetic changes associated with resistance in CLL patients.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Transcriptional changes have been identified in CLL patients treated with ibrutinib.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Early clonal shifts have been identified in CLL patients treated with ibrutinib.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Transcriptional changes in CLL patients treated with ibrutinib are associated with the evolution of resistant clones.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Early clonal shifts in CLL patients treated with ibrutinib are associated with the evolution of resistant clones.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Patients with CLL who experience disease progression on ibrutinib have worse clinical outcomes than patients who stop the drug due to toxicity.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {},
+ "extra": 1,
+ "counts": {
+  "output": 15,
+  "matched": 8,
+  "reference": 6,
+  "covered": 3,
+  "tp": 0,
+  "fp": 1,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 278,
+   "completion": 535,
+   "seconds": 5.03,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 807,
+   "completion": 135,
+   "seconds": 1.417,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1259,
+   "completion": 176,
+   "seconds": 2.456,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 358,
+   "completion": 23,
+   "seconds": 0.338,
+   "finish": "stop"
+  }
+ ],
+ "key": "941894a09159f1e9cd0192aaa596a8c5549f3b120377ab2e2a9884914d01921a",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

@@ -1,0 +1,248 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Lung macrophage populations are heterogeneous.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage populations consist of multiple subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets have varied localization.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets have varied functions.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets have varied transcriptional profiles.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Single-cell RNA sequencing has confirmed the existence of airspace macrophages in healthy adults.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Single-cell RNA sequencing has confirmed the existence of monocytes in healthy adults.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Airspace macrophages in healthy adults exist in transcriptionally distinct subsets.",
+   "nuggets": [
+    "n3",
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Monocytes in healthy adults exist in transcriptionally distinct subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "In healthy volunteers, single-cell analysis of BAL fluid was performed.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Single-cell analysis of BAL fluid in healthy volunteers confirmed the expression of marker genes defining cell types.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Single-cell analysis of BAL fluid in healthy volunteers identified a novel MIP-1-expressing macrophage subtype.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "Transcriptional profiles of alveolar macrophage subsets in healthy participants include Metallothionein.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Transcriptional profiles of alveolar macrophage subsets in healthy participants include CD163.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Transcriptional profiles of alveolar macrophage subsets in healthy participants include LGMN.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Other alveolar macrophage subsets in healthy participants share transcriptional profiles with disease states.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "CD14 is a cell-surface protein that distinguishes transcriptional subsets of macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "CD163 is a cell-surface protein that distinguishes transcriptional subsets of macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "CD123 is a cell-surface protein that distinguishes transcriptional subsets of macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "CD71 is a cell-surface protein that distinguishes transcriptional subsets of macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "CD48 is a cell-surface protein that distinguishes transcriptional subsets of macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "CD86 is a cell-surface protein that distinguishes transcriptional subsets of macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "CD44 is a cell-surface protein that distinguishes transcriptional subsets of macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "CD11b is a marker that distinguishes distinct macrophage subsets.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 6,
+   "text": "I-A[b] is a marker that distinguishes distinct macrophage subsets.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 6,
+   "text": "CD11c is a marker that distinguishes distinct macrophage subsets.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 6,
+   "text": "Ly6C is a marker that distinguishes distinct macrophage subsets.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 6,
+   "text": "CD64 is a marker that distinguishes distinct macrophage subsets.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 6,
+   "text": "CD11b, I-A[b], CD11c, Ly6C, and CD64 differentiate macrophage subsets from conventional dendritic cells.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 7,
+   "text": "The lung microenvironment drives gene expression in alveolar macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 7,
+   "text": "The lung microenvironment drives open chromatin characteristics in alveolar macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 7,
+   "text": "The lung microenvironment contributes to the transcriptional identity of alveolar macrophages.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 32,
+  "matched": 2,
+  "reference": 8,
+  "covered": 4,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 332,
+   "completion": 908,
+   "seconds": 9.631,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1078,
+   "completion": 462,
+   "seconds": 4.017,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 3291,
+   "completion": 380,
+   "seconds": 2.66,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 447,
+   "completion": 23,
+   "seconds": 0.136,
+   "finish": "stop"
+  }
+ ],
+ "key": "4a4e1255de710ac694683b4b365c0045d892e531435fc92aa0b0349c6cbba915",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

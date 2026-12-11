@@ -1,0 +1,174 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Human apolipoprotein E (apoE) is present on the envelope of infectious hepatitis B virus (HBV).",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Apolipoprotein E (apoE) plays an important role in hepatitis B virus (HBV) infection.",
+   "nuggets": [
+    "n2",
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Apolipoprotein E (apoE) plays an important role in hepatitis B virus (HBV) morphogenesis.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The interaction between apolipoprotein E (apoE) and the hepatitis B virus (HBV) preS1 protein promotes HBV attachment.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The interaction between apolipoprotein E (apoE) and the hepatitis B virus (HBV) preS1 protein facilitates binding to cell surface heparan sulfate proteoglycans (HSPGs).",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Syndecan 2 proteoglycan (SDC2) promotes hepatitis B virus (HBV) infection.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Syndecan 2 proteoglycan (SDC2) promotes hepatitis B virus (HBV) infection likely through interactions with apolipoprotein E (apoE).",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Syndecan 2 proteoglycan (SDC2) promotes hepatitis B virus (HBV) infection likely through interactions with the hepatitis B virus (HBV) preS1 protein.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Apolipoprotein E (apoE) is present on the surface of the hepatitis B virus (HBV) envelope.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The hepatitis B virus (HBV) preS1 protein is present on the surface of the hepatitis B virus (HBV) envelope.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Apolipoprotein E (apoE) contains heparan sulfate proteoglycan (HSPG)-binding sites.",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The hepatitis B virus (HBV) preS1 protein contains heparan sulfate proteoglycan (HSPG)-binding sites.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Apolipoprotein E (apoE) is implicated in the infection of different viruses.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Apolipoprotein E (apoE) acts as an entry-promoting factor for different viruses.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Apolipoprotein E (apoE) contributes to viral morphogenesis.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 5,
+   "text": "Studies have investigated the relationship between apolipoprotein E gene polymorphisms and hepatitis B virus (HBV) infection.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Studies have investigated the association between apolipoprotein E genotype and the progression of HBV-related liver disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "HBV genotype C is associated with a more aggressive disease course than genotype B in HBeAg-positive patients.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "Specific clinical correlations between ApoE isoforms and HBV severity have not been definitively established in the provided evidence.",
+   "nuggets": [],
+   "supported": false
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 19,
+  "matched": 6,
+  "reference": 6,
+  "covered": 3,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 331,
+   "completion": 721,
+   "seconds": 7.195,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 933,
+   "completion": 218,
+   "seconds": 2.758,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 2731,
+   "completion": 224,
+   "seconds": 2.031,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 395,
+   "completion": 23,
+   "seconds": 0.353,
+   "finish": "stop"
+  }
+ ],
+ "key": "960ec5e95b31a373c51415dce5666d7e2854f5c435886024220ffbb91167175c",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

@@ -1,0 +1,195 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Aspirin provides a net benefit for primary prevention of cardiovascular disease in adults without established cardiovascular disease.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Studies show no net clinical benefit of aspirin in patients with diabetes for primary prevention of cardiovascular disease.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Studies show no net clinical benefit of aspirin in patients with other risk factors for primary prevention of cardiovascular disease.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Clinical decision-making for aspirin use in primary prevention should consider risk-benefit ratios.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Clinical decision-making for aspirin use in primary prevention should consider individual patient characteristics.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Clinical decision-making for aspirin use in primary prevention should consider bleeding risk.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "The role of aspirin in primary prevention of cardiovascular disease remains controversial.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Some studies suggest aspirin may offer benefits in certain populations for primary prevention of cardiovascular disease.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Some studies indicate limited evidence for the effectiveness of aspirin in general use for primary prevention of cardiovascular disease.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Aspirin use for primary prevention of cardiovascular disease is controversial.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Some studies indicate potential benefits of aspirin in specific populations for primary prevention of cardiovascular disease.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Some studies suggest limited evidence for the effectiveness of aspirin in general use for primary prevention of cardiovascular disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The decision to initiate aspirin for primary prevention should be made carefully.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The decision to initiate aspirin for primary prevention should balance cardiovascular benefits against potential harms.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The decision to initiate aspirin for primary prevention should consider potential harms in patients with diabetes.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Studies suggest aspirin may offer a net benefit in primary prevention of cardiovascular disease.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Aspirin may offer a net benefit in primary prevention of cardiovascular disease particularly in individuals with diabetes.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "The effectiveness of aspirin in primary prevention of cardiovascular disease remains inconsistent.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The decision to use aspirin for primary prevention of cardiovascular disease should be based on individual risk factors.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The decision to use aspirin for primary prevention of cardiovascular disease should consider the potential for bleeding risk.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 20,
+  "matched": 11,
+  "reference": 9,
+  "covered": 1,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 304,
+   "completion": 581,
+   "seconds": 5.554,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 928,
+   "completion": 219,
+   "seconds": 2.701,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 2756,
+   "completion": 236,
+   "seconds": 2.673,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 470,
+   "completion": 23,
+   "seconds": 0.207,
+   "finish": "stop"
+  }
+ ],
+ "key": "09a295c83a4d4c393e0ad3675717ecf201be90b20cd216a4b6c8eb077c302807",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

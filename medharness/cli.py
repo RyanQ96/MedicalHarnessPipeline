@@ -106,6 +106,7 @@ def cmd_branch(a):
     h, judge = Harness(cfg), evaluate.Judge(jcfg)
     out = Path(a.out or f"runs/branch-{cfg['name']}-{time.strftime('%Y%m%d-%H%M%S')}")
     out.mkdir(parents=True, exist_ok=True)
+    started = time.strftime("%Y-%m-%dT%H:%M:%S")
     rows = []
     for qid, text in load_questions(a.questions, a.qids):
         if qid not in gold:
@@ -125,6 +126,9 @@ def cmd_branch(a):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     gains = pilot.gains(rows, 1, [0.5], a.penalty)
     (out / "gains.json").write_text(json.dumps(gains, indent=1))
+    (out / "manifest.json").write_text(json.dumps(dict(config=cfg, config_path=a.config, judge=jcfg, gold=a.gold,
+                                                       questions=a.questions, qids=a.qids, penalty=a.penalty,
+                                                       started=started, git=git_state()), indent=1))
     for p in gains["pairs"]:
         print(f"{p['q']} {p['action']}: dGNF1 {p['delta_gnf1']:+.3f} dCCA {p['delta_cca']:+.3f} "
               f"dCost {p['delta_cost']:+.2f}k tok net@.5 {p['net_gain']['0.5']:+.3f}")

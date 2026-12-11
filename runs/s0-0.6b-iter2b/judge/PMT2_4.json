@@ -1,0 +1,182 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "In healthy human lungs, androgen is involved in regulating macrophage biology.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "In healthy human lungs, androgen receptors are involved in regulating macrophage biology.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Shp2 is highly expressed in lung tissues of ALI rat models.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Macrophages in healthy donors show specific transcriptional markers.",
+   "nuggets": [
+    "n1",
+    "n2"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "The transcriptional markers in macrophages vary across different populations.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "M1 biomarkers are used to distinguish macrophage types in lung tissues.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "M2 biomarkers are used to distinguish macrophage types in lung tissues.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "CCL2 is a key biomarker in asthma.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Type 2 stimulated macrophages have distinct metabolic features.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "Transcription factors and biomarkers are used to differentiate lung cancer from benign lesions.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Transcriptional biomarkers CCL18, APOC1, and MRC1 are present in macrophages.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "CCL2 is a major source of CCL2 in asthma.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Type 2 stimulated macrophages have distinct metabolic dependencies.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Transcription factors and biomarkers are used to differentiate lung cancer from benign lesions.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "In healthy human lungs, androgen is involved in regulating macrophage biology.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "In healthy human lungs, androgen receptors are involved in regulating macrophage biology.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Shp2 is highly expressed in lung tissues of ALI rat models.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "M1 biomarkers are used to distinguish macrophage types in lung tissues.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "M2 biomarkers are used to distinguish macrophage types in lung tissues.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "CCL2 is a key biomarker in asthma.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Type 2 stimulated macrophages have distinct metabolic features.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 21,
+  "matched": 0,
+  "reference": 8,
+  "covered": 0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 477,
+   "completion": 532,
+   "seconds": 4.983,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 814,
+   "completion": 317,
+   "seconds": 3.942,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1750,
+   "completion": 248,
+   "seconds": 2.547,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 599,
+   "completion": 23,
+   "seconds": 0.185,
+   "finish": "stop"
+  }
+ ],
+ "key": "46cbbd22d1e411c0901c966fd1630331c9e8ad765c9f60e58c249fbf28da5036",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

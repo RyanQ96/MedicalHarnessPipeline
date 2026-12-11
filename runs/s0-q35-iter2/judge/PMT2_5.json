@@ -1,0 +1,155 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Multiple randomized clinical trials have failed to demonstrate a net clinical benefit of aspirin for primary prevention.",
+   "nuggets": [
+    "n8",
+    "n9"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Meta-analyses have failed to demonstrate a net clinical benefit of aspirin for primary prevention.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "The reduction in atherothrombotic events with aspirin for primary prevention is counterbalanced by an increase in major bleeding.",
+   "nuggets": [
+    "n3",
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The net benefit of aspirin for primary prevention remains largely unknown for individuals with uncontrolled diabetes.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The net benefit of aspirin for primary prevention remains largely unknown for individuals with high cardiovascular risk.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Some evidence suggests that patients with an intermediate-to-high 10-year MACE risk greater than 10% may experience a net benefit from aspirin for primary prevention.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Patients with an intermediate-to-high 10-year MACE risk greater than 10% without prohibitive bleeding risk may experience a net benefit from aspirin for primary prevention.",
+   "nuggets": [
+    "n2",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "In high-risk Chinese adults from developed areas, updated guideline-recommended aspirin strategies have shown a net benefit.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Clinical decision-making for aspirin use in primary prevention requires careful individual weighing of cardiovascular benefits against bleeding risks.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "In patients with diabetes, the net benefit of aspirin for primary prevention is often lacking.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Conflicting guidelines exist regarding aspirin use for primary prevention.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Personalized assessment is needed for aspirin use in primary prevention.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Informed shared decision-making between clinicians and patients is recommended for aspirin use in primary prevention.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Tools such as benefit-harm charts support informed shared decision-making for aspirin use in primary prevention.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 14,
+  "matched": 9,
+  "reference": 9,
+  "covered": 7,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 275,
+   "completion": 459,
+   "seconds": 4.168,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 854,
+   "completion": 228,
+   "seconds": 2.454,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 2234,
+   "completion": 164,
+   "seconds": 2.367,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 437,
+   "completion": 23,
+   "seconds": 0.284,
+   "finish": "stop"
+  }
+ ],
+ "key": "f5b6326d17fc303481875ad004bc6623a3d1b9c992b08f855e99ca56bea4bea3",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

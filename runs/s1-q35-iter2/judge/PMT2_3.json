@@ -1,0 +1,223 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Resistance to anti-VEGF therapies often arises from the activation of alternative pro-angiogenic pathways.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "bFGF is an alternative pro-angiogenic pathway activated in resistance to anti-VEGF therapies.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Simultaneous targeting of both VEGF and bFGF pathways is required to overcome resistance in cancers.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Renal cell carcinoma is a cancer type in which resistance to anti-VEGF therapies occurs via activation of alternative pro-angiogenic pathways.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Novel therapeutic strategies include the development of new inhibitors.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Propofol suppresses angiogenesis by targeting the VEGF/VEGFR pathway.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Gecko protein F2 suppresses angiogenesis by targeting the VEGF/VEGFR pathway.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Nargenicin A1 analogs suppress angiogenesis by targeting the VEGF/VEGFR pathway.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Propofol suppresses angiogenesis by targeting mTOR/eIF4E signaling.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Gecko protein F2 suppresses angiogenesis by targeting mTOR/eIF4E signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Nargenicin A1 analogs suppress angiogenesis by targeting mTOR/eIF4E signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Propofol suppresses angiogenesis by targeting MAPK/ERK signaling.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Gecko protein F2 suppresses angiogenesis by targeting MAPK/ERK signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Nargenicin A1 analogs suppress angiogenesis by targeting MAPK/ERK signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Propofol suppresses angiogenesis by targeting HIF-1α signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Gecko protein F2 suppresses angiogenesis by targeting HIF-1α signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Nargenicin A1 analogs suppress angiogenesis by targeting HIF-1α signaling.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "In the tumor microenvironment, VEGF signaling regulates immune evasion.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Targeting VEGF signaling is expected to remodel the tumor microenvironment.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Targeting VEGF signaling is expected to improve immune status in the tumor microenvironment.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Strategies exploring combination therapies with immune checkpoint inhibitors are being investigated to target VEGF signaling in the tumor microenvironment.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "F13B is a key driver of angiogenesis in hepatocellular carcinoma.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "F13B drives angiogenesis via the HIF-1α/VEGF pathway in hepatocellular carcinoma.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The PAX2/VEGF-A/VEGFR2 axis is a key driver of angiogenesis in non-small cell lung cancer.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 5,
+   "text": "Despite advances in anti-VEGF therapies, modest efficacy remains a major challenge.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Despite advances in anti-VEGF therapies, rapid development of resistance remains a major challenge.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "The identification of signature gene expressions that link to anti-VEGF response is ongoing.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Signature gene expressions that link to anti-VEGF response provide novel targetable mechanisms for clinical resistance.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 28,
+  "matched": 4,
+  "reference": 5,
+  "covered": 1,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 348,
+   "completion": 856,
+   "seconds": 9.052,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 977,
+   "completion": 400,
+   "seconds": 3.865,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 3702,
+   "completion": 365,
+   "seconds": 2.49,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 409,
+   "completion": 23,
+   "seconds": 0.153,
+   "finish": "stop"
+  }
+ ],
+ "key": "74cb04d32e85e7d44698d77535ce5a73a547c53aad55e9be0eea89a4892a4476",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

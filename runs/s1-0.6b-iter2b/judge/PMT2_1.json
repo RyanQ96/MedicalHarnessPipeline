@@ -1,0 +1,101 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Ibrutinib resistance in CLL is linked to BTKi inhibition.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 1,
+   "text": "E1 highlights ibrutinib's role as a new therapy in CLL.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "E4 shows ibrutinib's effectiveness in targeting tumor cells in CLL.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Genetic changes during CLL progression are associated with disease progression.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Epigenetic changes during CLL progression are associated with disease progression.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Genetic and epigenetic changes during CLL progression are associated with memory-cell development.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "Ibrutinib therapy favors the expansion of rare subclones in CLL patients.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The expansion of rare subclones due to ibrutinib therapy contributes to resistance mechanisms in CLL patients.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 8,
+  "matched": 2,
+  "reference": 6,
+  "covered": 1,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 191,
+   "completion": 226,
+   "seconds": 1.996,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 558,
+   "completion": 52,
+   "seconds": 0.48,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 887,
+   "completion": 93,
+   "seconds": 0.838,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 274,
+   "completion": 23,
+   "seconds": 0.248,
+   "finish": "stop"
+  }
+ ],
+ "key": "5a40600b6104ccd76d219a9e3a0c53a3f2a52127519a959b237eb17f0d0cbc8c",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}
