@@ -1,0 +1,5 @@
+extends = "s0_q35_complementary.toml"
+name = "w2-trials"
+
+[select]
+read_trials = true

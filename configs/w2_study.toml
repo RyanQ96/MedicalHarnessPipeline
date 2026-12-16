@@ -1,0 +1,8 @@
+extends = "w2_hybrid.toml"
+name = "w2-study"
+
+[expansion]
+choose_studies = true
+dense_titles = 80
+passages = 6
+per_doc = 8

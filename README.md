@@ -147,6 +147,68 @@ to a complete run. `diagnose RUN --gold GOLD` reads cached v2 judgments and trac
 It checks the specific source excerpts separately from semantic coverage. Missing or alternative
 evidence may still support a correct answer. A recheck or interval flag requires inspection.
 
+## Frozen multi-source experiments
+
+The [W2 report](docs/results/2026-12-16-w2-acquisition.md) compares second-pass retrieval,
+full rewriting and edits on the same evidence. All W2 configurations are opt-in.
+Prepare the W1 cross-encoder and the two frozen servers as above. Build the dense index
+once in a new directory. It uses titles and abstracts linked to the challenge's PMC list.
+The default builder without `--pmc` samples one PubMed shard in every hundred for timing.
+
+```bash
+export PYTHONPATH="$PWD:$PWD/.venv/lib/python3.12/site-packages"
+export CUDA_VISIBLE_DEVICES=2 RAYON_NUM_THREADS=8 OMP_NUM_THREADS=4
+python="$HOME/.conda/envs/sglang/bin/python"
+HF_HUB_DISABLE_XET=1 "$python" -m medharness.dense --download-models
+export HF_HUB_OFFLINE=1
+"$python" -m medharness.dense --pmc --out data/w2/dense-pmc
+```
+
+Use a fresh output directory. The paired driver verifies each exported checkpoint and
+runs both writers with the same selected passages. The optional check replays exactly
+the proposed edits. Register the draft judgments first to keep identical submissions
+scored identically across arms. Keep a separate shared directory for a noise study.
+
+```bash
+set -e
+out=data/w2-repro
+mkdir "$out"
+gold=eval/dev_multisource_gold.jsonl
+"$python" -m medharness run --config configs/s0_q35_guarded.toml \
+    --questions eval/dev_multisource_questions.jsonl --out "$out/draft"
+"$python" scripts/paired_expansion.py --drafts "$out/draft" \
+    --config configs/w2_hybrid.toml --out "$out/hybrid"
+"$python" scripts/replay_edits.py "$out/hybrid/incremental" --out "$out/hybrid/checked"
+for run in "$out/draft" "$out/hybrid/"{rewrite,incremental,checked}; do
+    "$python" -m medharness score "$run" --judge configs/judge_v2.toml \
+        --gold "$gold" --shared-judgments "$out/canonical"
+    "$python" -m medharness diagnose "$run" --gold "$gold" > "$run/diagnose.jsonl"
+done
+"$python" -m medharness compare --v2 --w 1 "$out/draft" "$out/hybrid/"{rewrite,incremental,checked}
+"$python" scripts/summarize_acquisition.py "$out/hybrid" --gold "$gold"
+```
+
+For the 18 prior questions, give `paired_expansion.py` both W1 checkpoint directories
+under `--drafts`, for example `data/pilot-run1/paired data/pilot-run1/mechanism/paired`.
+Concatenate `data/pilot-run1/gold.jsonl` and `eval/dev_mechanism_gold.jsonl` for scoring.
+Use `configs/w2_expansion.toml` for lexical search, then pass its `--leads PATH/leads.jsonl`
+to the hybrid and study runs. Give the summarizer `--lead-source PATH` to count the replayed
+call. The retrieval budgets differ across first and second passes. For one complete run
+from questions, use `medharness run --config configs/w2_checked.toml`. For single-pass
+ablations on the same plans use `--plans-from "$out/draft/plans.jsonl"` with
+`s0_q35_complementary.toml`, `w2_dense_first.toml` or `w2_trials.toml` under `configs/`.
+
+The blinded agreement audit uses cached W1 judgments and the local writer as a second
+reader. Keep the key and model judgments separate from any reviewer-facing sample.
+The eight targeted items are for diagnosis only. For sampling alone add `--prepare-only`.
+
+```bash
+pilot=data/pilot-run1
+"$python" scripts/calibrate_judge.py --out "$out/calibration" \
+    --runs "$pilot/"{base,paired,mechanism/base,mechanism/paired} \
+    --gold "$pilot/gold.jsonl" eval/dev_mechanism_gold.jsonl
+```
+
 ## Layout
 
 ```

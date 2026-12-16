@@ -1,0 +1,6 @@
+extends = "w2_hybrid.toml"
+name = "w2-checked"
+
+[revision]
+audit = true
+audit_max_tokens = 1400

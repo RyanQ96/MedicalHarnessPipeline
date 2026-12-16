@@ -109,3 +109,10 @@ INTERVALS = """
 Never assign a confidence level to an unlabeled range. Quote a 95% CI only if the cited
 passage explicitly labels those bounds as a 95% CI. Otherwise report the point estimate
 without adding a confidence level. Keep a minus sign attached to its number."""
+
+TRIALS = """
+Start with the randomized comparisons. For each trial cite its own methods specifying treatment and
+control arms together with the corresponding result. State each trial's actual comparator, efficacy
+endpoint and safety endpoint separately when available. Never transfer an arm, measurement, time
+point, or outcome from another study. Never assume an unspecified control was placebo. Distinguish
+a trial's primary analysis from pooled and subgroup results. Omit unrelated treatment advice."""

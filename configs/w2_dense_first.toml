@@ -1,0 +1,11 @@
+extends = "s0_q35_complementary.toml"
+name = "w2-dense-first"
+
+[dense]
+initial = true
+path = "data/w2/dense-pmc"
+query_model = "data/models/medcpt-query"
+device = "cuda:0"
+k = 160
+year_overfetch = 4
+weight = 1.0

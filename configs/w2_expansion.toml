@@ -1,0 +1,16 @@
+extends = "s0_q35_guarded.toml"
+name = "w2-expansion"
+
+[expansion]
+limit = 6
+max_tokens = 768
+k_per_query = 180
+pmc_passages_per_query = 320
+articles = 16
+spans = 36
+per_doc = 4
+
+[revision]
+max_changes = 3
+max_tokens = 1200
+max_sentences = 8

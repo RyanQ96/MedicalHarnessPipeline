@@ -7,8 +7,10 @@ statements. The counts feed pilot.metrics, so GNP/GNR/GNF1, CCA and the T2QS pro
 """
 import hashlib
 import json
+import os
 import random
 import re
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from statistics import mean
@@ -270,22 +272,48 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
-def judge_rows(rows, gold, judge, cache_dir, workers=6):
+def _canonical_judgment(directory, key, value):
+    """Publish the first complete judgment atomically, even with concurrent run scoring."""
+    target = directory / f"{key}.json"
+    if value is not None and not target.exists():
+        with tempfile.NamedTemporaryFile(mode="w", dir=directory) as temp:
+            json.dump(value, temp)
+            temp.flush()
+            try:
+                os.link(temp.name, target)
+            except FileExistsError:
+                pass
+    result = json.loads(target.read_text())
+    if result.get("key") != key:
+        raise ValueError("Shared judgment key mismatch")
+    return result
+
+
+def judge_rows(rows, gold, judge, cache_dir, workers=6, shared=None):
     """Judge every answered gold question, reusing cached judgments keyed by answer, gold and judge model."""
     cache_dir.mkdir(parents=True, exist_ok=True)
+    if shared:
+        shared = Path(shared)
+        shared.mkdir(parents=True, exist_ok=True)
 
     def one(row):
         qid = row["metadata"]["info_need_id"]
         key = digest([row, gold[qid], judge.model, judge.fingerprint])
         path = cache_dir / f"{qid}.json"
-        if path.exists():
-            cached = json.loads(path.read_text())
-            if cached.get("key") == key:
-                return qid, cached
-        j = dict(judge.judge(row, gold[qid]), key=key, judge=judge.model)
-        if judge.version == 2:
-            j.update(protocol=judge.fingerprint, answer_hash=digest(row), gold_hash=digest(gold[qid]))
-        path.write_text(json.dumps(j, indent=1, ensure_ascii=False))
+        canonical = shared / f"{key}.json" if shared else None
+        cached = json.loads(path.read_text()) if path.exists() else {}
+        if canonical and canonical.exists():
+            j = None
+        elif cached.get("key") == key:
+            j = cached
+        else:
+            j = dict(judge.judge(row, gold[qid]), key=key, judge=judge.model)
+            if judge.version == 2:
+                j.update(protocol=judge.fingerprint, answer_hash=digest(row), gold_hash=digest(gold[qid]))
+        if shared:
+            j = _canonical_judgment(shared, key, j)
+        if j != cached:
+            path.write_text(json.dumps(j, indent=1, ensure_ascii=False))
         return qid, j
 
     todo = [r for r in rows if r["metadata"]["info_need_id"] in gold]
@@ -298,7 +326,7 @@ def summarize(per_q, weights=(0, .25, .5, .75, 1)):
     return {f"empty{e}": pilot.score(counts, e, list(weights)) for e in (0, 1)}
 
 
-def score_run(run_dir, judge_cfg, gold_path, workers=6):
+def score_run(run_dir, judge_cfg, gold_path, workers=6, shared=None):
     run_dir = Path(run_dir)
     gold = {g["qid"]: g for g in read_jsonl(gold_path)}
     rows = read_jsonl(run_dir / "answers.jsonl")
@@ -306,7 +334,7 @@ def score_run(run_dir, judge_cfg, gold_path, workers=6):
     suffix = "_v2" if judge.version == 2 else ""
     if judge.version == 2 and any(row["metadata"]["info_need_id"] not in gold for row in rows):
         raise ValueError("Missing reference question for v2. Check --gold.")
-    judged = judge_rows(rows, gold, judge, run_dir / f"judge{suffix}", workers)
+    judged = judge_rows(rows, gold, judge, run_dir / f"judge{suffix}", workers, shared)
     per_q = []
     for row in rows:
         qid = row["metadata"]["info_need_id"]
@@ -319,6 +347,8 @@ def score_run(run_dir, judge_cfg, gold_path, workers=6):
                           **diagnostics(row, gold[qid], trace)))
     result = dict(run=run_dir.name, gold=str(gold_path), judge=judge_cfg["llm"]["model"], n=len(per_q),
                   per_question=per_q, **summarize(per_q))
+    if shared:
+        result["shared_judgments"] = str(shared)
     if judge.version == 2:
         result.update(judge_version=2, protocol=judge.fingerprint,
                       gold_sha256=hashlib.sha256(Path(gold_path).read_bytes()).hexdigest())

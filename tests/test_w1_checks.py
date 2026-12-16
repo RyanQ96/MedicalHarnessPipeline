@@ -77,3 +77,27 @@ class CheckTests(unittest.TestCase):
         schema = h.llm.chat.call_args.args[1]
         self.assertEqual(schema["properties"]["sentences"]["items"]["properties"]["evidence"]["items"]["enum"],
                          ["E1", "E2"])
+
+    def test_bracketed_abbreviation_in_trial_abstracts(self):
+        text = "95% CI, -0.001 to 0.03"
+        src = "95% confidence interval [CI], -0.001 to 0.03"
+        self.assertEqual(check(text, [src]), (text, []))
+        self.assertTrue(check(text, [src.replace("95%", "90%")])[1])
+
+    def test_interval_shorthand_requires_adjacent_estimate_and_bounds(self):
+        for src, interval in [
+            ("MD (95% CI): -4.4 (-5.3, -3.5) points", "95% CI -5.3 to -3.5"),
+            ("difference (95% CI) of 35 ml (-103.77 to 33.77)", "95% CI -103.77 to 33.77"),
+        ]:
+            self.assertEqual(check(interval, [src]), (interval, []))
+            self.assertTrue(check(interval, [src.replace("95%", "90%")])[1])
+        self.assertTrue(check("95% CI 4-8", ["MD (95% CI): 5 and RR: 6 (4, 8)"])[1])
+
+    def test_unmarked_interval_in_combined_parenthesis_keeps_point_estimate(self):
+        text = "Treatment (RR 0.93; 95% CI: 0.76 to 1.13)."
+        src = ["RR 0.93; 0.76-1.13"]
+        fixed, flags = check(text, src, omit_unverified=True)
+        self.assertEqual(fixed, "Treatment (RR 0.93).")
+        self.assertTrue(flags[0]["omitted"])
+        self.assertEqual(check(text, src)[0], text)
+        self.assertEqual(check(text, [text], omit_unverified=True), (text, []))

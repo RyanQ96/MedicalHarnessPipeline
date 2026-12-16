@@ -1,0 +1,9 @@
+extends = "w2_expansion.toml"
+name = "w2-hybrid"
+
+[dense]
+path = "data/w2/dense-pmc"
+query_model = "data/models/medcpt-query"
+device = "cuda:0"
+k = 160
+weight = 2.0

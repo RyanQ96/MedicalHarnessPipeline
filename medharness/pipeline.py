@@ -112,6 +112,9 @@ class Harness:
         pmc_path = Path(paths.get("pmc_index", ""))
         self.pmc = index.pmc(pmc_path) if cfg["retrieval"].get("use_pmc", True) and (pmc_path / "meta.json").exists() else None
         self.llm = LLM(**cfg["llm"])
+        if cfg.get("dense"):
+            from .dense import DenseIndex
+            self.dense = DenseIndex(cfg["dense"])
         if cfg.get("rerank"):
             from .rerank import CrossEncoder
             self.encoder = CrossEncoder(cfg["rerank"])
@@ -160,7 +163,7 @@ class Harness:
         cfg = self.cfg["rerank"]
         lexical = sorted(scores, key=lambda k: (-scores[k], k))
         shortlist = lexical[:cfg["depth"]]
-        query = s.question if rid == "0" else " ".join([s.question, *queries])
+        query = s.question if rid == "0" or len(queries) > 1 else " ".join([s.question, *queries])
         terms = set(stems(query))
 
         def passage(doc):
@@ -185,6 +188,9 @@ class Harness:
         round its own quota.
         """
         t0, cfg, min_year = time.time(), self.cfg["retrieval"], s.plan.get("min_year")
+        extra = tag == "SEARCH_EXPANDED"
+        if extra:
+            cfg = {**cfg, **self.cfg["expansion"]}
         must = [index.year_range(self.pubmed, min_year)] if min_year else []
         rid, before, rankings = str(len(s.rounds)), len(s.docs), []
         for q in queries:
@@ -202,7 +208,22 @@ class Harness:
                                                              text=p["text"])
                     hits.append(key)
                 rankings.append(("pmc", hits))
-        raw = rrf(rankings, rrf_k, cfg.get("channel_weights"))
+        channels = dict(cfg.get("channel_weights", {}))
+        dense_hits = []
+        dcfg = self.cfg.get("dense", {})
+        if dcfg and (extra or (rid == "0" and dcfg.get("initial"))):
+            limit = dcfg["k"]
+            depth = limit * dcfg.get("year_overfetch", 1) if min_year else limit
+            for pmid in self.dense.search(s.question, depth):
+                # Resolve against the current snapshot even for an externally built matrix.
+                hit = self.pubmed.get("pmid", pmid)
+                if hit and self._admit(s, self._doc(hit), min_year):
+                    dense_hits.append(pmid)
+                    if len(dense_hits) == limit:
+                        break
+            rankings.append(("dense", dense_hits))
+            channels["dense"] = dcfg["weight"]
+        raw = rrf(rankings, rrf_k, channels)
         scores, ranking = raw, {}
         if self.cfg.get("rerank") and raw:
             tr = time.time()
@@ -214,7 +235,7 @@ class Harness:
         s.rounds.append(dict(tag=tag, queries=list(queries)))
         top = sorted(scores, key=lambda key: (-scores[key], key))[:30]
         s.log("retrieve", t0, tag=tag, round=int(rid), queries=list(queries), new_docs=len(s.docs) - before,
-              total_docs=len(s.docs), rerank=ranking, top=[(key, round(scores[key], 4)) for key in top])
+              total_docs=len(s.docs), dense_hits=dense_hits, rerank=ranking, top=[(key, round(scores[key], 4)) for key in top])
 
     def spans_of(self, doc):
         key, out = doc["key"], []
@@ -231,6 +252,13 @@ class Harness:
         """Score candidate sentences against the information need; keep the best few per article."""
         t0, cfg, rcfg = time.time(), self.cfg["select"], self.cfg["retrieval"]
         docs = candidate_pool(s.docs, len(s.rounds), rcfg["docs"], rcfg.get("docs_per_round", 8))
+        if cfg.get("complementary"):
+            from .selection import complementary_order
+            docs = complementary_order(docs, s)
+        trials = set()
+        if cfg.get("read_trials"):
+            from .selection import trial_order
+            docs, trials = trial_order(docs, s.question)
         prior = priors(s.docs)
         cands = [sp for d in docs for sp in self.spans_of(d) if len(sp["text"]) >= 30]
         weights = {}
@@ -252,7 +280,7 @@ class Harness:
         neural = {}
         if cfg.get("context_docs"):
             from .selection import context_spans
-            ranked = context_spans(docs, cands, score, cfg)
+            ranked = context_spans(docs, cands, score, cfg, trials)
         elif cfg.get("sentence_depth"):
             from .selection import rank_spans
             ranked, neural = rank_spans(self.encoder, s, docs, cands, score, cfg)
@@ -275,7 +303,7 @@ class Harness:
             s.spans[sp["id"]] = sp
         s.evidence = [sp["id"] for sp in chosen]
         s.log("select", t0, candidates=len(cands), pool=[d["key"] for d in docs], spans=s.evidence,
-              sentence_logits=neural)
+              sentence_logits=neural, trials=sorted(trials))
 
     def evidence_block(self, s):
         lines, emap, last = [], {}, None
@@ -326,6 +354,8 @@ class Harness:
             system += prompts.FOCUSED
         if cfg.get("check_intervals"):
             system += prompts.INTERVALS
+        if any(e.get("trials") for e in s.events if e["stage"] == "select"):
+            system += prompts.TRIALS
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         out, usage = self.llm.chat(msgs, schema, max_tokens=cfg.get("max_tokens", 1500))
         if out is None:  # truncated/degenerate JSON: one sampled retry escapes greedy repetition loops
@@ -374,6 +404,64 @@ class Harness:
         total = {k: sum(u[k] for u in usages) for k in ("prompt", "completion", "seconds")}
         s.log("verify", t0, dict(model=self.llm.model, **total), removed=removed)
 
+    def acquire(self, s, leads=None):
+        """One complementary retrieval action after a verified exportable draft."""
+        from . import expansion
+
+        cfg = self.cfg["expansion"]
+        if leads is None:
+            t0 = time.time()
+            leads, usage = expansion.expand(self.llm, s.question, s.plan["queries"], cfg)
+            s.log("expand", t0, usage, leads=leads)
+        if not leads and not self.cfg.get("dense"):
+            return False
+        s.log("action", time.time(), action=dict(kind="SEARCH_EXPANDED", target="complementary evidence"))
+        self.retrieve(s, [item["query"] for item in leads], "SEARCH_EXPANDED", rrf_k=20)
+        t0 = time.time()
+        studies = None
+        if cfg.get("choose_studies"):
+            from .study import choose
+            studies, usage = choose(self.llm, s, cfg)
+            s.log("choose_studies", t0, usage, studies=studies)
+            t0 = time.time()
+            if not studies:
+                return False
+        selected = expansion.update_window(self, s, cfg, studies)
+        s.log("select", t0, **selected)
+        return bool(selected["acquired"] or selected["revisited"])
+
+    def update(self, s, incremental=True):
+        if incremental and s.answer:
+            from .revision import revise
+
+            t0 = time.time()
+            block, emap = self.evidence_block(s)
+            answer, usage, changes = revise(self.llm, s, block, emap, self.cfg["revision"])
+            if self.cfg["revision"].get("audit"):
+                s.log("propose_edits", t0, usage, proposals=changes)
+                self.check_edits(s, changes)
+            else:
+                s.answer = answer
+                s.log("compose", t0, usage, sentences=len(answer), changes=changes, answer=answer)
+        else:
+            self.compose(s)
+        self.verify(s)
+
+    def check_edits(self, s, proposals):
+        from .edit_audit import audit
+        t0 = time.time()
+        answer, usage, decisions = audit(self.llm, s, proposals, self.cfg["revision"])
+        accepted = {d["index"] for d in decisions if d["accepted"]}
+        changes = []
+        for i, item in enumerate(proposals):
+            if i in accepted or item["op"] == "keep":
+                changes.append(item)
+            elif item["sentence"]:
+                old = s.answer[item["sentence"] - 1]
+                changes.append(dict(op="keep", sentence=item["sentence"], support="unverified", **old))
+        s.answer = answer
+        s.log("compose", t0, usage, sentences=len(answer), changes=changes, decisions=decisions, answer=answer)
+
     # ------------------------------------------------------------ loop
     def run(self, qid, question, plan=None):
         s = State(qid, question)
@@ -397,4 +485,6 @@ class Harness:
             self.select(s)
             self.compose(s)
         self.verify(s)
+        if self.cfg.get("expansion") and self.acquire(s):
+            self.update(s, incremental=bool(self.cfg.get("revision")))
         return s

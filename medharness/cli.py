@@ -121,7 +121,7 @@ def cmd_run(a):
 def cmd_score(a):
     cfg = load_config(a.judge)
     gold = a.gold or cfg.get("gold", "eval/demo_gold.jsonl")
-    r = evaluate.score_run(a.run, cfg, gold, a.workers)
+    r = evaluate.score_run(a.run, cfg, gold, a.workers, a.shared_judgments)
     print(evaluate.render_score(r))
     return r
 
@@ -271,6 +271,7 @@ def main(argv=None):
     s = sub.add_parser("score", help="proxy-score a run against gold nuggets with a judge LLM")
     s.add_argument("run")
     s.add_argument("--judge", default="configs/judge.toml")
+    s.add_argument("--shared-judgments", help="reuse exact answer, gold and protocol decisions across arms")
     s.add_argument("--gold", help="defaults to judge config or eval/demo_gold.jsonl")
     s.add_argument("--workers", type=int, default=6)
     m = sub.add_parser("compare", help="per-question proxy T2QS across scored runs")

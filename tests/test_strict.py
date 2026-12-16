@@ -140,3 +140,23 @@ class StrictTests(unittest.TestCase):
             j.ask = reply(dict(matches=[]), dict(results=[]))
             out, _ = j.assess_v1([dict(text="Original", sentence=1)], sents, {}, GOLD, paired=paired)
             self.assertEqual((out[0]["nuggets"], out[0]["supported"]), expected)
+
+    def test_shared_judgments_are_exact_and_verify_the_key(self):
+        judge = evaluate.Judge(CONFIG)
+        judge.judge = Mock(side_effect=[dict(result=i) for i in range(3)])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shared = root / "shared"
+
+            def score(arm, gold=GOLD, row=ROW):
+                return evaluate.judge_rows([row], {"q": gold}, judge, root / arm, shared=shared)["q"]
+
+            original = score("a")
+            self.assertEqual(score("b"), original)
+            judge.judge.assert_called_once()
+            self.assertNotEqual(score("c", dict(GOLD, question="Another question?"))["key"], original["key"])
+            self.assertNotEqual(score("d", row=dict(ROW, sentences=[]))["key"], original["key"])
+            self.assertEqual(judge.judge.call_count, 3)
+            (shared / (original["key"] + ".json")).write_text('{"key":"wrong"}')
+            with self.assertRaisesRegex(ValueError, "key mismatch"):
+                score("a")
