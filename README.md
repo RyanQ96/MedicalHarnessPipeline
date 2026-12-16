@@ -6,14 +6,17 @@ challenge corpus. Every decision is logged, so the harness also produces the tra
 counterfactual branch data that the research plan needs
 ([`docs/SPARK_v02.md`](docs/SPARK_v02.md), *Learning the Value of Evidence for Scientific Synthesis*).
 Rules digest and verified data facts: [`docs/rules.md`](docs/rules.md). Iteration log:
-[`docs/results/`](docs/results/).
+[`docs/results/`](docs/results/). Current plan (Phase 1, frozen models, Harness + RSI):
+[`docs/plan/2026-12-16-phase1-harness-rsi.md`](docs/plan/2026-12-16-phase1-harness-rsi.md).
 
 ## Pipeline (one question)
 
 ```
 plan (LLM: facets, 3-5 queries, time limit)
-  -> retrieve: BM25 over 39.2M PubMed titles/abstracts + 22.5M PMC full-text passages, RRF fusion
-  -> select: sentence-level evidence spans (lexical scoring x article prior, per-article cap)
+  -> retrieve: BM25 over 39.2M PubMed titles/abstracts + 22.5M PMC full-text passages; RRF over each
+     (query, index) ranking, scores kept per retrieval round
+  -> select: candidate pool = initial round's top 30 + each action round's top 8; sentence-level
+     evidence spans (lexical scoring x within-round article prior, per-article cap)
   -> compose (LLM, JSON-schema constrained): sentences that cite span IDs
   -> [policy: candidate actions -> choose -> execute -> select -> compose]*   (S1/S2)
   -> verify (optional LLM support check) -> export (official JSONL, verbatim excerpts)
@@ -56,6 +59,7 @@ CONDA_ENV=sglang scripts/serve_sglang.sh Qwen/Qwen3-30B-A3B-Instruct-2507 30001 
 medharness run --config configs/s0.toml --questions eval/demo_questions.jsonl --out runs/s0
 medharness score runs/s0                         # judge: configs/judge.toml, gold: eval/demo_gold.jsonl
 medharness compare runs/s0 runs/s1               # per-question T2QS proxy + paired bootstrap CI
+medharness recall runs/s1                        # where gold articles are lost; do actions bring new evidence
 medharness branch --config configs/s1.toml --questions eval/demo_questions.jsonl --qids PMT2_4
 medharness audit runs/s0/answers.jsonl           # structural pre-submission checks
 medharness search "lung macrophage markers" --pmc
@@ -73,8 +77,10 @@ and libcudart.
 2. `medharness score` runs the fixed judge against the gold nuggets. The judge caches by answer,
    gold, judge model and prompt hash, so re-scoring is cheap and changing a judge prompt
    invalidates the cache.
-3. `medharness compare` reports per-question deltas with a bootstrap CI. The traces in
-   `runs/<run>/traces/` show which stage lost each nugget (retrieval, selection, writing).
+3. `medharness compare` reports per-question deltas with a bootstrap CI. `medharness recall` shows
+   at which stage each gold article is lost (initial ranking, candidate pool, writer evidence,
+   citation) and whether each action put new evidence in front of the writer; the traces in
+   `runs/<run>/traces/` have the full detail.
 4. `medharness branch` executes STOP and every candidate action from the same checkpoint,
    scores each branch, and writes `branches.jsonl` + `gains.json` (pilot format). These are the
    action-value labels for S2.
@@ -86,7 +92,8 @@ official demo answers. The judge is an open-weight LLM. Neither is the official 
 
 ```
 configs/   run configs (TOML, `extends` for inheritance) and the judge config
-docs/      SPARK_v02.md (research plan), rules.md (competition digest), results/ (iteration reports)
+docs/      SPARK_v02.md (research plan), rules.md (competition digest), plan/ (engineering plans),
+           notes/ (research discussions), results/ (iteration reports)
 eval/      demo_questions.jsonl, demo_gold.jsonl (internal proxy gold)
 medharness/ package    scripts/ data + serving helpers    tests/ unit tests (python -m unittest)
 data/      raw, parsed corpus, indexes, logs (gitignored)    runs/ outputs (gitignored, see below)
