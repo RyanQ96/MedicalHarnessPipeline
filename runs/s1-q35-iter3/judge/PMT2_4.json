@@ -1,0 +1,185 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Lung macrophage populations in healthy humans are heterogeneous.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage populations in healthy humans consist of multiple subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets have varied localization.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets have varied functions.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets have distinct transcriptional profiles.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "In healthy lungs, FABP4high macrophages constitute the predominant alveolar macrophage subpopulation.",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "In healthy lungs, SPP1high macrophages are present at low levels.",
+   "nuggets": [
+    "n8"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Single-cell RNA sequencing has revealed distinguishable differences in transcriptional profiles of macrophage subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Cell-surface proteins CD14 can be used to distinguish transcriptional subsets of alveolar myeloid cells.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Cell-surface proteins CD163 can be used to distinguish transcriptional subsets of alveolar myeloid cells.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Cell-surface proteins CD123 can be used to distinguish transcriptional subsets of alveolar myeloid cells.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Cell-surface proteins CD71 can be used to distinguish transcriptional subsets of alveolar myeloid cells.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Cell-surface proteins CD48 can be used to distinguish transcriptional subsets of alveolar myeloid cells.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Cell-surface proteins CD86 can be used to distinguish transcriptional subsets of alveolar myeloid cells.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Cell-surface proteins CD44 can be used to distinguish transcriptional subsets of alveolar myeloid cells.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "The lung microenvironment drives distinguishing gene expression in alveolar macrophage subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "The lung microenvironment drives open chromatin characteristics that define alveolar macrophage subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "There are differences in gene expression between neonatal and adult alveolar macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "Distinct developmental origins contribute to macrophage diversity in other tissues.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 6,
+   "text": "The extent to which development contributes to macrophage diversity within the human lung is not well understood.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 7,
+   "text": "Further work is needed to standardize the characterization of different subpopulations of human lung macrophage populations.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 7,
+   "text": "Further work is needed to standardize the specific biomarkers of human lung macrophage subpopulations.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 22,
+  "matched": 2,
+  "reference": 8,
+  "covered": 2,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 331,
+   "completion": 667,
+   "seconds": 4.862,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 916,
+   "completion": 310,
+   "seconds": 2.591,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 2099,
+   "completion": 260,
+   "seconds": 1.317,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 446,
+   "completion": 23,
+   "seconds": 0.106,
+   "finish": "stop"
+  }
+ ],
+ "key": "a7ad80b2e43fa884a1984b31ff7b94a8df0d997798569855701b79b1e618bf58",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

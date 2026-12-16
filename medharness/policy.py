@@ -51,6 +51,7 @@ def execute(h, s, a):
         q = " ".join([s.question] + s.plan.get("facets", []))
         for p in h.pmc.search(q, h.cfg["policy"].get("fulltext_passages", 8), must=[h.pmc.term("pmcid", a["target"])]):
             doc["passages"][p["pid"]] = dict(section=p.get("section", ""), kind=p.get("kind"), text=p["text"])
+        doc["read"] = True  # lets select take more of this article's sentences (select.read_extra)
     else:
         raise ValueError(f"unknown action {a['kind']}")
     s.done.append(signature(a))

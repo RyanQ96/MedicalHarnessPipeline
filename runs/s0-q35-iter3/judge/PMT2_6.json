@@ -1,0 +1,236 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Randomized trials indicate that menopausal hormone therapy (HT) provides no cardiovascular benefit.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Randomized trials indicate that menopausal hormone therapy (HT) may increase the risk of coronary events.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Randomized trials indicate that menopausal hormone therapy (HT) may increase the risk of stroke.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Randomized trials indicate that menopausal hormone therapy (HT) may increase the risk of venous thromboembolism.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "The increased risk of coronary events, stroke, and venous thromboembolism associated with menopausal hormone therapy (HT) is particularly observed in older women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "The increased risk of coronary events, stroke, and venous thromboembolism associated with menopausal hormone therapy (HT) is particularly observed in women with established cardiovascular disease.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Early studies suggested cardioprotection from hormone therapy.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Subsequent evidence determined that hormone therapy increases the risk of thromboembolytic events.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Subsequent evidence determined that hormone therapy increases the risk of coronary heart disease.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "A large-scale clinical brake on postmenopausal hormone replacement therapy was implemented due to the increased risk of thromboembolytic events and coronary heart disease.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Estrogen replacement therapy has been associated with a greater incidence of coronary artery disease events in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Estrogen replacement therapy has been associated with a greater incidence of thromboembolisms in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Estrogen replacement therapy may be linked to a lower frequency of atrial fibrillation after myocardial infarction in postmenopausal women.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Estrogen replacement therapy may be linked to improved lipid profiles in women with previously diagnosed coronary disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Menopausal hormone therapy has been associated with an increased risk of coronary heart disease in women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Menopausal hormone therapy has been associated with an increased risk of hypertension in women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Menopausal hormone therapy has been associated with an increased risk of stroke in women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The type of hormone replacement therapy should be considered to prevent cardiovascular events in women.",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The time of initiation of hormone replacement therapy should be considered to prevent cardiovascular events in women.",
+   "nuggets": [
+    "n4",
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Clinical findings regarding the potential of menopausal hormone therapy to mitigate postmenopausal cardiovascular risk remain inconsistent.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Some studies show no significant association between menopausal hormone therapy and the incidence of myocardial infarction in women with established coronary disease.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Some studies show no significant association between menopausal hormone therapy and the incidence of stroke in women with established coronary disease.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "The type of HT formulation (estrogen or estrogen/progesterone) did not significantly affect angiotensinogen levels.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "Hormone replacement therapy did not decrease the overall risk of cardiovascular disease in post-menopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 24,
+  "matched": 21,
+  "reference": 6,
+  "covered": 5,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 396,
+   "completion": 782,
+   "seconds": 5.919,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 999,
+   "completion": 399,
+   "seconds": 2.514,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 2812,
+   "completion": 284,
+   "seconds": 1.068,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 527,
+   "completion": 23,
+   "seconds": 0.09,
+   "finish": "stop"
+  }
+ ],
+ "key": "65635e61ed2efb9bf95ddfe9c69864aea95e5cd4ebaf08558e1c6771a59de80a",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

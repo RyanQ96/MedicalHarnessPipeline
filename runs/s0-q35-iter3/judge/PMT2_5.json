@@ -1,0 +1,174 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Recent evidence indicates that aspirin does not provide a net clinical benefit for the primary prevention of cardiovascular disease in adults without established disease.",
+   "nuggets": [
+    "n8",
+    "n9"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Trials have not identified a benefit of aspirin for primary prevention of cardiovascular disease that outweighs the associated bleeding harms in adults without established disease.",
+   "nuggets": [
+    "n5",
+    "n8",
+    "n9"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Some studies have documented cardiovascular benefits of aspirin in adults with diabetes.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "The increased risk of bleeding associated with aspirin may outweigh the cardiovascular benefits in adults with diabetes.",
+   "nuggets": [
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Clinical decision-making for aspirin use in primary prevention requires careful individual assessment.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The cardiovascular benefits of aspirin in primary prevention are uncertain.",
+   "nuggets": [
+    "n8",
+    "n9"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The bleeding risks of aspirin are established in primary prevention.",
+   "nuggets": [
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "In older adults, long-term major adverse cardiovascular event benefits of aspirin for primary prevention are absent.",
+   "nuggets": [
+    "n8",
+    "n9"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "Current guidelines suggest that aspirin may be considered selectively in individuals with markedly elevated lipoprotein(a).",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Current guidelines suggest that aspirin may be considered selectively in individuals with borderline to intermediate atherosclerotic cardiovascular disease risk.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Current guidelines suggest that aspirin may be considered selectively in individuals with low bleeding risk.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Current guidelines suggest that aspirin may be considered selectively following shared decision-making.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "The overall utility of aspirin for primary prevention remains controversial.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "The overall utility of aspirin for primary prevention is debated.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "A cautious approach is necessary for aspirin use in primary prevention.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 5,
+   "text": "The risks and benefits of aspirin for primary prevention must be weighed on a case-by-case basis.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": false
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 16,
+  "matched": 9,
+  "reference": 9,
+  "covered": 4,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 266,
+   "completion": 465,
+   "seconds": 3.217,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 842,
+   "completion": 296,
+   "seconds": 2.522,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1665,
+   "completion": 188,
+   "seconds": 1.543,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 428,
+   "completion": 23,
+   "seconds": 0.157,
+   "finish": "stop"
+  }
+ ],
+ "key": "df6aad5b718ac9722e356255743a555e71387a57c00276de7cf2d6a0b09a385b",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

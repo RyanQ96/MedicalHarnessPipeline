@@ -1,0 +1,155 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy (MHT) is associated with an increased risk of coronary heart disease in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy (MHT) is associated with an increased risk of stroke in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy (MHT) is associated with an increased risk of thromboembolic events in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "The association between menopausal hormone therapy (MHT) and increased risk of coronary heart disease, stroke, and thromboembolic events has led to significant clinical caution regarding its use for cardiovascular prevention in postmenopausal women.",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Estrogen replacement is associated with lower LDL levels in women with existing coronary disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Estrogen replacement is associated with increased HDL levels in women with existing coronary disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Estrogen replacement is linked to a greater incidence of coronary artery disease events in women with existing coronary disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Estrogen replacement is linked to a greater incidence of thromboembolisms in women with existing coronary disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Some findings show no significant association between hormone therapy (HT) and the incidence of myocardial infarction in women with established coronary disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Some findings show no significant association between hormone therapy (HT) and the incidence of stroke in women with established coronary disease.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Clinical findings on the potential of menopausal hormone therapy (MHT) to mitigate postmenopausal cardiovascular risk are inconsistent.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The type of hormone formulation has not been shown to significantly affect angiotensinogen levels in postmenopausal women.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The duration of menopausal hormone therapy (MHT) use has not been shown to significantly affect angiotensinogen levels in postmenopausal women.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Due to mixed results and the major challenge of cardiovascular risk, the type of hormone replacement therapy must be carefully considered to prevent adverse cardiovascular events in postmenopausal women.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Due to mixed results and the major challenge of cardiovascular risk, the timing of initiation of hormone replacement therapy must be carefully considered to prevent adverse cardiovascular events in postmenopausal women.",
+   "nuggets": [
+    "n4",
+    "n5",
+    "n6"
+   ],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 15,
+  "matched": 7,
+  "reference": 6,
+  "covered": 5,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 310,
+   "completion": 564,
+   "seconds": 4.044,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 845,
+   "completion": 234,
+   "seconds": 2.032,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 2525,
+   "completion": 176,
+   "seconds": 1.377,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 443,
+   "completion": 23,
+   "seconds": 0.23,
+   "finish": "stop"
+  }
+ ],
+ "key": "e3fe1f4866015d26a70f472a2cd0b476ceb17d864bcc997f328f7d6b39e6e2b4",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

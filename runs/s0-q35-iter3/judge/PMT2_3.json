@@ -1,0 +1,140 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Elevated serum Ang2 levels are associated with limited response to bevacizumab.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Ang2 is a significant factor in resistance mechanisms to anti-VEGF therapy.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Novel targetable mechanisms of clinical resistance have been linked to specific signature gene expressions.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Specific signature gene expressions correlate with anti-VEGF response.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "In the tumor microenvironment, VEGF signaling regulates immune evasion.",
+   "nuggets": [
+    "n1",
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Resistance to anti-angiogenic therapy has been linked to endothelial-to-mesenchymal transition (EndMT).",
+   "nuggets": [
+    "n2"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Targeting Rap1B in tumor endothelium is a new therapeutic strategy.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Targeting Rap1B in tumor endothelium can overcome VEGF-mediated vascular immunosuppression.",
+   "nuggets": [
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Propofol inhibits the VEGF/VEGFR pathway.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Propofol inhibits the mTOR/eIF4E pathway.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 5,
+   "text": "Several novel agents have demonstrated efficacy by inhibiting VEGF signaling pathways.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "Betulin suppresses tumor angiogenesis by inhibiting the PAX2/VEGF-A/VEGFR2 pathway.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 6,
+   "text": "F13B suppresses tumor angiogenesis by inhibiting the HIF-1α/VEGF pathway.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "Nargenicin A1 analogs suppress tumor angiogenesis by inhibiting the VEGF/VEGFR2 pathway.",
+   "nuggets": [],
+   "supported": false
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 14,
+  "matched": 4,
+  "reference": 5,
+  "covered": 5,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 341,
+   "completion": 417,
+   "seconds": 2.842,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 655,
+   "completion": 72,
+   "seconds": 0.587,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1583,
+   "completion": 164,
+   "seconds": 1.348,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 400,
+   "completion": 23,
+   "seconds": 0.233,
+   "finish": "stop"
+  }
+ ],
+ "key": "831cccc8ddb5ff59c8665202bab10982b760d8ffa9b7e19d4d138fc5882789a8",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

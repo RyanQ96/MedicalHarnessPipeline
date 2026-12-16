@@ -1,0 +1,167 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Human apolipoprotein E (apoE) is present on the envelope of infectious hepatitis B virus (HBV).",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Human apolipoprotein E (apoE) plays an important role in HBV infection.",
+   "nuggets": [
+    "n2",
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Human apolipoprotein E (apoE) plays an important role in HBV morphogenesis.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The interaction between apoE and the viral preS1 protein promotes HBV attachment.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The interaction between apoE and the viral preS1 protein facilitates binding to cell surface heparan sulfate proteoglycans (HSPGs).",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Syndecan 2 proteoglycan (SDC2) promotes HBV infection.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Syndecan 2 proteoglycan (SDC2) promotes HBV infection through interactions with apoE.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Syndecan 2 proteoglycan (SDC2) promotes HBV infection through interactions with preS1.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE is present on the surface of the HBV envelope.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "PreS1 is present on the surface of the HBV envelope.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "ApoE contains HSPG-binding sites.",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "PreS1 contains HSPG-binding sites.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The close association of HBV with lipoproteins like apoE is critical for virus entry.",
+   "nuggets": [
+    "n2",
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The close association of HBV with lipoproteins like apoE is critical for virus assembly.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The close association of HBV with lipoproteins like apoE plays an important role during viral pathogenesis.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The close association of HBV with lipoproteins like apoE plays an important role in viral evasion from neutralizing antibodies.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Specific ApoE isoform effects on HBV severity are not detailed in the provided evidence.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "ApoE gene polymorphisms have been investigated for their relationship with HBV infection status.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 18,
+  "matched": 5,
+  "reference": 6,
+  "covered": 3,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 295,
+   "completion": 564,
+   "seconds": 4.047,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 785,
+   "completion": 137,
+   "seconds": 1.109,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 2637,
+   "completion": 212,
+   "seconds": 1.875,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 361,
+   "completion": 23,
+   "seconds": 0.195,
+   "finish": "stop"
+  }
+ ],
+ "key": "cb9195fc435abda575fad865c49ba819c9b3350ff9d592e6cf7a62b4d22d2666",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

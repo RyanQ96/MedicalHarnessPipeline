@@ -1,0 +1,157 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Lung macrophage populations in healthy humans are heterogeneous.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage populations in healthy humans consist of multiple subsets.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets in healthy humans have varied localization.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets in healthy humans have varied functions.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Lung macrophage subsets in healthy humans have varied transcriptional profiles.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "In healthy lungs, FABP4high macrophages constitute the predominant alveolar macrophage subpopulation.",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "In healthy lungs, SPP1high macrophages are present at low levels.",
+   "nuggets": [
+    "n8"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Single-cell RNA sequencing has been utilized to examine transcriptional heterogeneity between cells.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Single-cell RNA sequencing has been utilized to examine transcriptional heterogeneity between individuals.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Single-cell RNA sequencing has revealed that distinct subsets of airspace macrophages exist in healthy adults.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "The lung microenvironment drives distinguishing gene expression characteristics that define alveolar macrophage subsets in neonates.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The lung microenvironment drives distinguishing gene expression characteristics that define alveolar macrophage subsets in adults.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The lung microenvironment drives distinguishing open chromatin characteristics that define alveolar macrophage subsets in neonates.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "The lung microenvironment drives distinguishing open chromatin characteristics that define alveolar macrophage subsets in adults.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Surface marker screening continues to identify new subsets of human lung macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Transcriptional profiling continues to identify new subsets of human lung macrophages.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Further work is still needed to standardize the characterization of different subpopulations of human lung macrophages.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 17,
+  "matched": 2,
+  "reference": 8,
+  "covered": 2,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 253,
+   "completion": 494,
+   "seconds": 3.443,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 782,
+   "completion": 243,
+   "seconds": 2.073,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1311,
+   "completion": 200,
+   "seconds": 1.66,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 372,
+   "completion": 23,
+   "seconds": 0.181,
+   "finish": "stop"
+  }
+ ],
+ "key": "907ef7ed7e5fd459cde397d9f02c75374d86eeb6d595ddb72a644829672126d3",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

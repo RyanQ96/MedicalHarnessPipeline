@@ -145,16 +145,94 @@ class Judge:
 def diagnostics(row, gold, trace):
     pmids = set(re.findall(r"PMID:\s*(\d+)", " ".join(r.get("record_id") or r.get("citation", "") for r in row["references"])))
     gp = set(gold.get("pmids", []))
+
+    def frac(keys):
+        return round(len(gp & set(keys)) / len(gp), 3) if gp else None
+
     d = dict(sentences=len(row["sentences"]), references=len(row["references"]),
              audit_issues=sum(len(w["issues"]) for w in export.audit([row])["warnings"]) if row["references"] else None,
-             gold_pmid_cited=round(len(gp & pmids) / len(gp), 3) if gp else None)
+             gold_pmid_cited=frac(pmids))
     if trace:
-        keys = set(trace["docs"])
-        top = [k for k, _ in next((e["top"] for e in reversed(trace["events"]) if e["stage"] == "retrieve"), [])]
-        d.update(gold_pmid_retrieved=round(len(gp & keys) / len(gp), 3) if gp else None,
-                 gold_pmid_top30=round(len(gp & set(top)) / len(gp), 3) if gp else None,
+        events = trace["events"]
+        first = next((e["top"] for e in events if e["stage"] == "retrieve"), [])
+        pool = next((e["pool"] for e in reversed(events) if e["stage"] == "select" and "pool" in e), None)
+        spans = trace.get("spans", {})
+        d.update(gold_pmid_retrieved=frac(trace["docs"]), gold_pmid_top30=frac(k for k, _ in first),
+                 gold_pmid_pool=None if pool is None else frac(pool),
+                 gold_pmid_evidence=frac(spans[i]["key"] for i in trace.get("evidence", []) if i in spans),
                  **{k: v for k, v in trace.get("cost", {}).items()})
     return d
+
+
+def recall_report(run_dir, gold_path, pubmed_index=None):
+    """Where each gold article is lost, and whether acquisition actions put new evidence in front of the writer.
+
+    The example PMIDs are one valid support set, not the only one: this locates losses, it does not score.
+    Old traces (before per-round scores) fall back to the cumulative fused score for the initial-round rank.
+    """
+    from . import index as idx
+    run_dir = Path(run_dir)
+    gold = {g["qid"]: g for g in read_jsonl(gold_path)}
+    pm = idx.pubmed(pubmed_index) if pubmed_index else None
+    rows, acts = [], []
+    for tpath in sorted((run_dir / "traces").glob("*.json")):
+        t = json.loads(tpath.read_text())
+        qid, events, spans = t["qid"], t["events"], t["spans"]
+        r0 = {k: d["rounds"]["0"] for k, d in t["docs"].items() if "0" in d.get("rounds", {})}
+        r0 = r0 or {k: d["rrf"] for k, d in t["docs"].items()}
+        rank0 = {k: i for i, k in enumerate(sorted(r0, key=lambda k: (-r0[k], k)), 1)}
+        pool = next((e["pool"] for e in reversed(events) if e["stage"] == "select" and "pool" in e), None)
+        if pool is None:  # old traces: select read the global top-30 logged by the last retrieval
+            pool = [k for k, _ in next((e["top"] for e in reversed(events) if e["stage"] == "retrieve"), [])]
+        evidence = {spans[i]["key"] for i in t["evidence"]}
+        final = {i for a in t["answer"] for i in a["spans"]}
+        cited = {spans[i]["key"] for i in final}
+        for pmid in gold.get(qid, {}).get("pmids", []):
+            rows.append(dict(q=qid, pmid=pmid, corpus=None if pm is None else pm.get("pmid", pmid) is not None,
+                             rank0=rank0.get(pmid), pool=None if pool is None else pmid in pool,
+                             evidence=pmid in evidence, cited=pmid in cited))
+        prev, cur_act = None, None
+        for e in events:
+            if e["stage"] == "action":
+                cur_act = dict(q=qid, action=f"{e['action']['kind']}:{e['action']['target']}")
+                acts.append(cur_act)
+            elif e["stage"] == "select":
+                if cur_act is not None and prev is not None and "new" not in cur_act:
+                    old_keys = {spans[i]["key"] for i in prev}
+                    cur_act["new"] = [i for i in e["spans"] if i not in prev]
+                    cur_act["new_articles"] = [i for i in cur_act["new"] if spans[i]["key"] not in old_keys]
+                prev = e["spans"]
+            elif e["stage"] == "compose" and cur_act is not None and "new" in cur_act and "next" not in cur_act:
+                now = {i for a in e.get("answer", []) for i in a["spans"]}
+                cur_act["next"] = [i for i in cur_act["new"] if i in now]
+        for a in acts:
+            if a["q"] == qid:
+                a["final"] = [i for i in a.get("new", []) if i in final]
+
+    def mark(v):
+        return "?" if v is None else ("yes" if v else "-")
+
+    lines = [f"# {run_dir.name}: recall diagnostics", "",
+             "Gold articles are the demo answers' example PMIDs; other articles can be valid support.", "",
+             "| q | PMID | in corpus | initial-round rank | candidate pool | writer evidence | cited |",
+             "|---|---|---|---|---|---|---|"]
+    lines += [f"| {r['q']} | {r['pmid']} | {mark(r['corpus'])} | {r['rank0'] or '-'} | {mark(r['pool'])} | "
+              f"{mark(r['evidence'])} | {mark(r['cited'])} |" for r in rows]
+    n = sum(r["corpus"] is not False for r in rows)
+    lines += ["", f"of {n} gold articles in the corpus: initial top-30 {sum((r['rank0'] or 999) <= 30 for r in rows)}, "
+              f"candidate pool {sum(bool(r['pool']) for r in rows)}, writer evidence {sum(r['evidence'] for r in rows)}, "
+              f"cited {sum(r['cited'] for r in rows)}"]
+    if acts:
+        lines += ["", "| q | action | new evidence spans | from articles new to the evidence | cited next answer | "
+                      "cited final answer |", "|---|---|---|---|---|---|"]
+        lines += [f"| {a['q']} | {a['action'][:60]} | {len(a.get('new', []))} | {len(a.get('new_articles', []))} | "
+                  f"{len(a.get('next', []))} | {len(a.get('final', []))} |" for a in acts]
+        lines += ["", f"{len(acts)} actions: {sum(bool(a.get('new')) for a in acts)} changed the writer's evidence, "
+                      f"{sum(bool(a.get('next')) for a in acts)} had new evidence cited in the next answer, "
+                      f"{sum(bool(a.get('final')) for a in acts)} in the final answer"]
+    text = "\n".join(lines) + "\n"
+    (run_dir / "recall.md").write_text(text)
+    return text
 
 
 def judge_rows(rows, gold, judge, cache_dir, workers=6):
@@ -211,13 +289,15 @@ def render_score(r):
              f"macro GNP {m1['gnp']:.3f} | GNR {m1['gnr']:.3f} | GNF1 {m1['gnf1']:.3f} | "
              f"CCA {m1['cca']:.3f} (empty=1) / {m0['cca']:.3f} (empty=0) | "
              f"T2QS@w=.5 {m1['proxy_t2qs']['0.5']:.3f} (empty=1) / {m0['proxy_t2qs']['0.5']:.3f} (empty=0)", "",
-             "| q | claims | matched | gold | covered | GNP | GNR | GNF1 | conflict tp/fp/fn | gold PMIDs retrieved/cited | tokens | sec |",
+             "| q | claims | matched | gold | covered | GNP | GNR | GNF1 | conflict tp/fp/fn | "
+             "gold PMIDs retrieved/top30/evidence/cited | tokens | sec |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for q in r["per_question"]:
         toks = (q.get("prompt_tokens") or 0) + (q.get("completion_tokens") or 0)
         lines.append(f"| {q['q']} | {q['output']} | {q['matched']} | {q['reference']} | {q['covered']} | {q['gnp']:.2f} | "
                      f"{q['gnr']:.2f} | {q['gnf1']:.2f} | {q['tp']}/{q['fp']}/{q['fn']} | "
-                     f"{q.get('gold_pmid_retrieved')}/{q.get('gold_pmid_cited')} | {toks} | {q.get('seconds')} |")
+                     f"{q.get('gold_pmid_retrieved')}/{q.get('gold_pmid_top30')}/{q.get('gold_pmid_evidence')}/"
+                     f"{q.get('gold_pmid_cited')} | {toks} | {q.get('seconds')} |")
     return "\n".join(lines) + "\n"
 
 

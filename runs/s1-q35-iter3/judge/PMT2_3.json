@@ -1,0 +1,143 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Elevated serum Ang2 levels are associated with resistance to bevacizumab in colorectal cancer patients.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Resistance to anti-VEGF therapies is associated with enrichment of cancer stem cell properties in cells selected for resistance to bevacizumab.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Resistance to anti-VEGF therapies is associated with enrichment of NRP signaling in cells selected for resistance to bevacizumab.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Resistance to anti-VEGF therapies is associated with enrichment of cancer stem cell properties in cells selected for resistance to sunitinib.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 2,
+   "text": "Resistance to anti-VEGF therapies is associated with enrichment of NRP signaling in cells selected for resistance to sunitinib.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 3,
+   "text": "New VEGF inhibitors are a novel therapeutic strategy to overcome resistance to anti-VEGF therapies.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Vascular normalization approaches are a novel therapeutic strategy to overcome resistance to anti-VEGF therapies.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Combination therapies with immune checkpoint inhibitors are a novel therapeutic strategy to overcome resistance to anti-VEGF therapies.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Propofol inhibits tumor angiogenesis by targeting the VEGF/VEGFR pathway and related signaling cascades.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "Diosgenin inhibits tumor angiogenesis by targeting the VEGF/VEGFR pathway and related signaling cascades.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "Betulin inhibits tumor angiogenesis by targeting the VEGF/VEGFR pathway and related signaling cascades.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 5,
+   "text": "F13B regulates angiogenesis in hepatocellular carcinoma via the HIF-1α/VEGF pathway.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "F13B regulates tumor progression in hepatocellular carcinoma via the HIF-1α/VEGF pathway.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 6,
+   "text": "The tumor microenvironment plays a critical role in VEGF-mediated angiogenesis.",
+   "nuggets": [],
+   "supported": false
+  },
+  {
+   "sentence": 6,
+   "text": "Crosstalk between angiogenesis and immune regulation is a key area of investigation in the tumor microenvironment.",
+   "nuggets": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5"
+   ],
+   "supported": true
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 15,
+  "matched": 1,
+  "reference": 5,
+  "covered": 5,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 295,
+   "completion": 509,
+   "seconds": 3.639,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 750,
+   "completion": 224,
+   "seconds": 1.803,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1308,
+   "completion": 176,
+   "seconds": 1.499,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 354,
+   "completion": 23,
+   "seconds": 0.214,
+   "finish": "stop"
+  }
+ ],
+ "key": "5a772f04dd41c796b19c2ed3937310321277918de0c7ba02724a9395dc36baf2",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

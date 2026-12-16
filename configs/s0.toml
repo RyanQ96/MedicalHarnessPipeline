@@ -17,13 +17,16 @@ seed = 0
 [retrieval]
 k_per_query = 50
 pmc_passages_per_query = 30
-docs = 30
+docs = 30             # candidate articles from the initial round
+docs_per_round = 8    # extra candidates from each acquisition round (its own top hits)
+channel_weights = { pubmed = 1.0, pmc = 1.0 }   # RRF weight per ranking source
 use_pmc = true
 exclude_retracted = true
 
 [select]
 spans = 24
 max_per_doc = 3
+read_extra = 3        # extra sentences allowed from an article an action read in full
 doc_prior = 0.5
 
 [compose]

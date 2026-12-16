@@ -1,7 +1,7 @@
 """Harness core: per-question State, the S0 stages, and the action loop that S1/S2 policies plug into.
 
-plan -> retrieve (BM25 over PubMed + PMC passages, RRF) -> select sentence spans -> compose (LLM,
-cites span IDs) -> [policy actions -> select -> compose]* -> verify -> export.
+plan -> retrieve (BM25 over PubMed + PMC passages; RRF per ranking, scores kept per round) -> select sentence
+spans -> compose (LLM, cites span IDs) -> [policy actions -> select -> compose]* -> verify -> export.
 Every stage logs its cost and outputs to State.events, which is the trace used for research.
 """
 import copy
@@ -22,7 +22,8 @@ class State:
     qid: str
     question: str
     plan: dict = field(default_factory=dict)
-    docs: dict = field(default_factory=dict)      # article key -> doc fields + rrf + passages
+    docs: dict = field(default_factory=dict)      # article key -> doc fields + passages + per-round fused scores
+    rounds: list = field(default_factory=list)    # retrieval rounds {"tag", "queries"}; doc["rounds"][str(i)] = score
     spans: dict = field(default_factory=dict)     # span id -> {id, key, view, section, text}
     evidence: list = field(default_factory=list)  # span ids shown to the writer, in display order
     answer: list = field(default_factory=list)    # [{"text", "spans"}]
@@ -67,6 +68,42 @@ def _evidence_ids(raw):
 _MARKERS = re.compile(r"\s*[\[(]\s*(?:E\d+|\d+)(?:\s*[,;-]\s*(?:E\d+|\d+))*\s*[\])]")
 
 
+# ---------------------------------------------------------------- fusion
+def rrf(rankings, k=60, weights=None):
+    """Reciprocal rank fusion over (channel, keys) rankings, each ranked best-first.
+
+    A key scores weight[channel] / (k + rank), with its rank counted inside that ranking only.
+    """
+    scores = {}
+    for channel, keys in rankings:
+        w = (weights or {}).get(channel, 1.0)
+        for rank, key in enumerate(dict.fromkeys(keys), 1):
+            scores[key] = scores.get(key, 0.0) + w / (k + rank)
+    return scores
+
+
+def candidate_pool(docs, n_rounds, first, per_round):
+    """Articles the selector reads: the first round's top `first`, then each later round's top `per_round`.
+
+    Fused scores are only comparable within a round: the initial round sums several queries, an acquisition
+    round usually one, so a single global ranking would bury the articles an action was run to find.
+    """
+    keys = []
+    for r in map(str, range(n_rounds)):
+        ranked = sorted((d for d in docs.values() if r in d["rounds"]), key=lambda d: (-d["rounds"][r], d["key"]))
+        keys += [d["key"] for d in ranked[: first if r == "0" else per_round] if d["key"] not in keys]
+    return [docs[k] for k in keys]
+
+
+def priors(docs):
+    """Each article's best fused score relative to the top score of the same round (1.0 = a round's best hit)."""
+    top = {}
+    for d in docs.values():
+        for r, v in d["rounds"].items():
+            top[r] = max(top.get(r, 0.0), v)
+    return {key: max((v / top[r] for r, v in d["rounds"].items()), default=0.0) for key, d in docs.items()}
+
+
 class Harness:
     def __init__(self, cfg):
         self.cfg = cfg
@@ -94,48 +131,60 @@ class Harness:
     def _doc(self, h):
         return dict(key=h["pmid"], pmid=h["pmid"], pmcid=h.get("pmcid"), doi=h.get("doi"), title=h.get("title", ""),
                     abstract=h.get("abstract", ""), year=h.get("year"), journal=h.get("journal", ""),
-                    authors=h.get("authors", []), pub_types=h.get("pub_types", []), rrf=0.0, passages={})
+                    authors=h.get("authors", []), pub_types=h.get("pub_types", []), rrf=0.0, rounds={}, passages={})
+
+    @staticmethod
+    def _stub(key, pmcid):
+        """A whitelisted full text whose PMID is not in the PubMed snapshot."""
+        return dict(key=key, pmid=None, pmcid=pmcid, doi=None, title="", abstract="", year=None, journal="",
+                    authors=[], pub_types=[], rrf=0.0, rounds={}, passages={})
 
     def _eligible(self, doc, min_year):
         if self.cfg["retrieval"].get("exclude_retracted", True) and "Retracted Publication" in doc["pub_types"]:
             return False
         return not (min_year and doc.get("year") and doc["year"] < min_year)
 
+    def _admit(self, s, doc, min_year):
+        """True if the article is in the state, adding it first when it is new and eligible."""
+        if doc["key"] not in s.docs:
+            if not self._eligible(doc, min_year):
+                return False
+            s.docs[doc["key"]] = doc
+        return True
+
     def retrieve(self, s, queries, tag, rrf_k=60):
-        """BM25 per query over article and passage indexes, fused into s.docs by reciprocal rank."""
+        """One retrieval round: BM25 per query over the article index and the full-text passage index.
+
+        Each (query, index) ranking is fused on its own ranks, so the best full-text hit counts as much as the
+        best abstract hit. The fused score is stored per round (doc["rounds"]); `candidate_pool` gives each
+        round its own quota.
+        """
         t0, cfg, min_year = time.time(), self.cfg["retrieval"], s.plan.get("min_year")
         must = [index.year_range(self.pubmed, min_year)] if min_year else []
-        added = 0
+        rid, before, rankings = str(len(s.rounds)), len(s.docs), []
         for q in queries:
-            ranked = []
-            for h in self.pubmed.search(q, cfg["k_per_query"], must):
-                doc = self._doc(h)
-                if self._eligible(doc, min_year):
-                    ranked.append(doc)
+            rankings.append(("pubmed", [h["pmid"] for h in self.pubmed.search(q, cfg["k_per_query"], must)
+                                        if self._admit(s, self._doc(h), min_year)]))
             if self.pmc:
-                seen = set()
+                hits = []
                 for p in self.pmc.search(q, cfg["pmc_passages_per_query"]):
                     key = p.get("pmid") or p["pmcid"]
-                    doc = s.docs.get(key) or next((d for d in ranked if d["key"] == key), None)
-                    if doc is None:
+                    if key not in s.docs:
                         h = self.pubmed.get("pmid", key) if p.get("pmid") else None
-                        doc = self._doc(h) if h else dict(key=key, pmid=None, pmcid=p["pmcid"], title="", abstract="",
-                                                         year=None, journal="", authors=[], pub_types=[], rrf=0.0, passages={})
-                        if not self._eligible(doc, min_year):
+                        if not self._admit(s, self._doc(h) if h else self._stub(key, p["pmcid"]), min_year):
                             continue
-                    doc["passages"][p["pid"]] = dict(section=p.get("section", ""), kind=p.get("kind"), text=p["text"])
-                    if key not in seen:
-                        seen.add(key)
-                        ranked.append(doc)
-            for rank, doc in enumerate(ranked):
-                if doc["key"] not in s.docs:
-                    s.docs[doc["key"]] = doc
-                    added += 1
-                kept = s.docs[doc["key"]]
-                kept["passages"].update(doc["passages"])
-                kept["rrf"] += 1.0 / (rrf_k + rank + 1)
-        s.log("retrieve", t0, tag=tag, queries=list(queries), new_docs=added, total_docs=len(s.docs),
-              top=[(d["key"], round(d["rrf"], 4)) for d in sorted(s.docs.values(), key=lambda d: -d["rrf"])[:30]])
+                    s.docs[key]["passages"][p["pid"]] = dict(section=p.get("section", ""), kind=p.get("kind"),
+                                                             text=p["text"])
+                    hits.append(key)
+                rankings.append(("pmc", hits))
+        scores = rrf(rankings, rrf_k, cfg.get("channel_weights"))
+        for key, v in scores.items():
+            s.docs[key]["rounds"][rid] = v
+            s.docs[key]["rrf"] += v
+        s.rounds.append(dict(tag=tag, queries=list(queries)))
+        top = sorted(scores, key=lambda key: (-scores[key], key))[:30]
+        s.log("retrieve", t0, tag=tag, round=int(rid), queries=list(queries), new_docs=len(s.docs) - before,
+              total_docs=len(s.docs), top=[(key, round(scores[key], 4)) for key in top])
 
     def spans_of(self, doc):
         key, out = doc["key"], []
@@ -150,8 +199,9 @@ class Harness:
 
     def select(self, s):
         """Score candidate sentences against the information need; keep the best few per article."""
-        t0, cfg = time.time(), self.cfg["select"]
-        docs = sorted(s.docs.values(), key=lambda d: -d["rrf"])[: self.cfg["retrieval"]["docs"]]
+        t0, cfg, rcfg = time.time(), self.cfg["select"], self.cfg["retrieval"]
+        docs = candidate_pool(s.docs, len(s.rounds), rcfg["docs"], rcfg.get("docs_per_round", 8))
+        prior = priors(s.docs)
         cands = [sp for d in docs for sp in self.spans_of(d) if len(sp["text"]) >= 30]
         weights = {}
         for text, w in ([(f, 1.0) for f in s.plan["facets"]] + [(q, 1.0) for q in s.plan["queries"]] + [(s.question, 2.0)]):
@@ -160,17 +210,18 @@ class Harness:
         toks = {sp["id"]: set(stems(sp["text"])) for sp in cands}
         df = Counter(t for ts in toks.values() for t in ts)
         n, avg = len(cands) or 1, (sum(len(t) for t in toks.values()) / len(cands)) if cands else 1
-        top_rrf = max((d["rrf"] for d in docs), default=1.0)
 
         def score(sp):
             ts = toks[sp["id"]]
             lex = sum(weights[t] * math.log(1 + n / df[t]) for t in ts if t in weights)
-            prior = s.docs[sp["key"]]["rrf"] / top_rrf
-            return lex / (0.5 + 0.5 * len(ts) / avg) * (1 + cfg.get("doc_prior", 0.5) * prior)
+            return lex / (0.5 + 0.5 * len(ts) / avg) * (1 + cfg.get("doc_prior", 0.5) * prior[sp["key"]])
+
+        def cap(key):  # an article read in full by an action may contribute more sentences
+            return cfg["max_per_doc"] + (cfg.get("read_extra", 3) if s.docs[key].get("read") else 0)
 
         per_doc, chosen = Counter(), []
         for sp in sorted(cands, key=score, reverse=True):
-            if per_doc[sp["key"]] < cfg["max_per_doc"] and score(sp) > 0:
+            if per_doc[sp["key"]] < cap(sp["key"]) and score(sp) > 0:
                 per_doc[sp["key"]] += 1
                 chosen.append(sp)
             if len(chosen) >= cfg["spans"]:
@@ -180,7 +231,7 @@ class Harness:
         for sp in chosen:
             s.spans[sp["id"]] = sp
         s.evidence = [sp["id"] for sp in chosen]
-        s.log("select", t0, candidates=len(cands), spans=s.evidence)
+        s.log("select", t0, candidates=len(cands), pool=[d["key"] for d in docs], spans=s.evidence)
 
     def evidence_block(self, s):
         lines, emap, last = [], {}, None

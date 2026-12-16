@@ -1,0 +1,194 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Disease progression in CLL patients treated with ibrutinib is frequently associated with acquired mutations in BTK.",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Acquired mutations in BTK confer resistance to BTK inhibition in CLL patients treated with ibrutinib.",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Disease progression in CLL patients treated with ibrutinib is frequently associated with acquired mutations in PLCG2.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "Acquired mutations in PLCG2 confer resistance to BTK inhibition in CLL patients treated with ibrutinib.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Ibrutinib therapy favors the selection of rare subclones that are already present before treatment in CLL patients.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Ibrutinib therapy leads to the expansion of rare subclones that are already present before treatment in CLL patients.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "Ibrutinib therapy is associated with heterogeneous genetic changes linked to resistance in CLL patients.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "In a subset of patients, drug-resistant subclones emerge during ibrutinib treatment.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "In a subset of patients, early clonal shifts occur during ibrutinib treatment.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "In a subset of patients, transcriptional changes occur during ibrutinib treatment.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "BTK and PLCG2 mutations are key drivers of resistance to ibrutinib in CLL patients.",
+   "nuggets": [
+    "n3",
+    "n4"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "Other mechanisms can confer resistance to ibrutinib in CLL patients besides BTK and PLCG2 mutations.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Upregulation of druggable survival pathways can confer resistance to ibrutinib in CLL patients.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Clonal evolution due to other genetic alterations can confer resistance to ibrutinib in CLL patients.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Approximately 30% of patients treated with ibrutinib eventually undergo disease progression.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Mutations in BTK are linked to resistance against ibrutinib in CLL patients.",
+   "nuggets": [
+    "n3"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Mutations in PLCG2 are linked to resistance against ibrutinib in CLL patients.",
+   "nuggets": [
+    "n4"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Mutations in BTK are linked to resistance against acalabrutinib in CLL patients.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Mutations in PLCG2 are linked to resistance against acalabrutinib in CLL patients.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Ibrutinib and acalabrutinib bind to the same site on BTK in CLL patients.",
+   "nuggets": [],
+   "supported": true
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 20,
+  "matched": 12,
+  "reference": 6,
+  "covered": 3,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 276,
+   "completion": 658,
+   "seconds": 4.778,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 890,
+   "completion": 319,
+   "seconds": 2.677,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 2442,
+   "completion": 236,
+   "seconds": 1.2,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 356,
+   "completion": 23,
+   "seconds": 0.134,
+   "finish": "stop"
+  }
+ ],
+ "key": "a179cfcfb8f007b1b86d9252cb109c0099967b1c26d3431aa423a5d429ebf472",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

@@ -1,0 +1,164 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Recent randomized controlled trials have failed to identify a net clinical benefit of aspirin for the primary prevention of cardiovascular disease.",
+   "nuggets": [
+    "n8",
+    "n9"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 1,
+   "text": "The harms of bleeding associated with aspirin for primary prevention often outweigh the cardiovascular benefits.",
+   "nuggets": [
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The net benefit of aspirin in individuals with uncontrolled diabetes remains largely unknown.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The net benefit of aspirin in individuals with markedly elevated lipoprotein(a) remains largely unknown.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The net benefit of aspirin in individuals with uncontrolled diabetes requires selective consideration.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 2,
+   "text": "The net benefit of aspirin in individuals with markedly elevated lipoprotein(a) requires selective consideration.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "Clinical decision-making must carefully weigh established bleeding risks against the possible absence of long-term major adverse cardiovascular event benefit.",
+   "nuggets": [
+    "n8",
+    "n9"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 3,
+   "text": "The possible absence of long-term major adverse cardiovascular event benefit from aspirin is particularly relevant in older adults.",
+   "nuggets": [
+    "n8",
+    "n9"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 4,
+   "text": "Assessments of cardiovascular disease risk are necessary when considering aspirin for primary prevention.",
+   "nuggets": [
+    "n1"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Assessments of total mortality are necessary when considering aspirin for primary prevention.",
+   "nuggets": [
+    "n8",
+    "n9"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Assessments of cancer risk are necessary when considering aspirin for primary prevention.",
+   "nuggets": [],
+   "supported": true
+  },
+  {
+   "sentence": 4,
+   "text": "Assessments of bleeding risks are necessary when considering aspirin for primary prevention.",
+   "nuggets": [
+    "n5"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Conflicting guidelines exist regarding the use of aspirin for primary prevention.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": false
+  },
+  {
+   "sentence": 5,
+   "text": "Uncertainty exists regarding the use of aspirin for primary prevention.",
+   "nuggets": [
+    "n8",
+    "n9"
+   ],
+   "supported": true
+  },
+  {
+   "sentence": 5,
+   "text": "Informed shared decision-making between clinicians and patients is a suitable approach to individualize benefit-harm assessments for aspirin in primary prevention.",
+   "nuggets": [
+    "n6"
+   ],
+   "supported": true
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 15,
+  "matched": 8,
+  "reference": 9,
+  "covered": 5,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 245,
+   "completion": 444,
+   "seconds": 3.045,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 829,
+   "completion": 189,
+   "seconds": 1.526,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 1798,
+   "completion": 271,
+   "seconds": 2.326,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 407,
+   "completion": 23,
+   "seconds": 0.249,
+   "finish": "stop"
+  }
+ ],
+ "key": "4e552a2a4248ee78cce6b81a9a896ca1eb961010f87d1b8358da22c7fc83ad30",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507"
+}

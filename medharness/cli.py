@@ -98,6 +98,10 @@ def cmd_audit(a):
     print(json.dumps(export.audit(evaluate.read_jsonl(a.path)), indent=1))
 
 
+def cmd_recall(a):
+    print(evaluate.recall_report(a.run, a.gold, a.pubmed_index))
+
+
 def cmd_branch(a):
     """Counterfactual branch rollouts -> pilot `gains` rows (cost unit: 1k LLM tokens)."""
     from .pipeline import Harness
@@ -168,6 +172,10 @@ def main(argv=None):
     m.add_argument("--empty", type=int, choices=(0, 1), default=1)
     u = sub.add_parser("audit", help="structural checks of a submission JSONL")
     u.add_argument("path")
+    rc = sub.add_parser("recall", help="where gold articles are lost; whether actions bring new evidence")
+    rc.add_argument("run")
+    rc.add_argument("--gold", default="eval/demo_gold.jsonl")
+    rc.add_argument("--pubmed-index", default="data/index/pubmed", help="for the in-corpus check; '' to skip")
     b = sub.add_parser("branch", help="counterfactual action rollouts + gains")
     b.add_argument("--config", required=True)
     b.add_argument("--questions", required=True)
