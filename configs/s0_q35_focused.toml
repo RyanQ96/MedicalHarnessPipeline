@@ -1,0 +1,5 @@
+extends = "s0_q35_context.toml"
+name = "s0-q35-focused"
+
+[compose]
+focused = true

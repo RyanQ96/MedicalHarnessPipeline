@@ -1,0 +1,6 @@
+extends = "s0_q35.toml"
+name = "s0-q35-deep"
+
+[retrieval]
+k_per_query = 200
+pmc_passages_per_query = 500

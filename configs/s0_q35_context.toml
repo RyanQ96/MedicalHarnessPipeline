@@ -1,0 +1,7 @@
+extends = "s0_q35_precise.toml"
+name = "s0-q35-context"
+
+[select]
+sentence_depth = 0
+context_docs = 4
+max_per_doc = 10

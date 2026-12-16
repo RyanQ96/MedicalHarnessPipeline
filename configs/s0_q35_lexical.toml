@@ -1,0 +1,13 @@
+extends = "s0_q35.toml"
+name = "s0-q35-lexical"
+
+[select]
+context_docs = 4
+max_per_doc = 10
+spans = 36
+
+[compose]
+precise = true
+min_sentences = 2
+max_sentences = 8
+max_tokens = 2048

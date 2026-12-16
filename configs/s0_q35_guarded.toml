@@ -1,0 +1,5 @@
+extends = "s0_q35_focused.toml"
+name = "s0-q35-guarded"
+
+[compose]
+check_intervals = true

@@ -72,3 +72,40 @@ Evidence:
 Is every part of the claim explicitly supported by the evidence? Return {{"supported": true}} or {{"supported": false}}."""
 
 VERIFY_SCHEMA = {"type": "object", "properties": {"supported": {"type": "boolean"}}, "required": ["supported"]}
+
+PRECISE = """
+Prioritize the most directly applicable study or synthesis for each part of the question.
+Start with the answer. Give one distinct result per sentence, in the study's own terms.
+- For quantitative outcomes, preserve the measure, comparator, direction, point estimate and full
+  confidence interval together whenever reported. Retain units, denominators, timing and certainty.
+  Keep results from different endpoints, studies, definitions and subgroups separate.
+- For mechanisms and classifications, preserve specific entities, marker combinations, counts and
+  the experimental context. Distinguish observation, proposed mechanism and demonstrated cause.
+- Cover requested harms and limitations. State a specific discrepancy and both sides if supported.
+  Avoid generic caveats, repeating a result, study background, and unrelated examples.
+- Cite the result plus any numbered sentence needed to establish its scope. Article headers are
+  navigation aids only. Do not infer a population, intervention, comparator or design from a header.
+  Do not fill a gap from prior knowledge. Never manufacture a pooled effect from separate studies.
+Use only IDs in the evidence. Return JSON only."""
+
+FOCUSED = """
+Draft the shortest complete answer that the evidence supports, using the following checks.
+1. Prioritize evidence that directly addresses the requested population and comparison. For pooled
+   estimates, choose the most relevant synthesis. Include a second synthesis only to explain a material
+   discrepancy. Do not repeat results from overlapping trials. Avoid unrelated populations.
+2. Write a separate self-contained sentence for each distinct endpoint. Repeat the treatment and
+   comparator or disease context when needed. Include the time window and the direction of change.
+   Preserve all signs, confidence bounds in their original order, and uncertainty. Report limitations
+   separately. Avoid broad claims about safety, efficacy, agreement or clinical use.
+3. When explaining how something works, give the concrete steps and distinguish what experiments
+   showed from what was proposed. Preserve the measured readout and any contrasting negative result.
+   State cell type, tissue, or assay only when stated in the numbered evidence. For clinical decisions,
+   give relevant thresholds, outcomes, harms and conditions when directly supported.
+4. For each sentence, include the numbered evidence establishing the study population and comparison
+   as well as the result. Check that the cited excerpts alone suffice. Remove any unsupported details.
+   Skip an unsupported facet and omit closing summaries. Return only the answer JSON."""
+
+INTERVALS = """
+Never assign a confidence level to an unlabeled range. Quote a 95% CI only if the cited
+passage explicitly labels those bounds as a 95% CI. Otherwise report the point estimate
+without adding a confidence level. Keep a minus sign attached to its number."""

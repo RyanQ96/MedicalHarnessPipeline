@@ -1,0 +1,7 @@
+extends = "s0_q35_rank.toml"
+name = "s0-q35-select"
+
+[select]
+sentence_depth = 256
+spans = 36
+max_per_doc = 7

@@ -1,0 +1,6 @@
+extends = "s0_q35_precise.toml"
+name = "s0-q35-reader"
+
+[reader]
+max_findings = 8
+max_tokens = 2048

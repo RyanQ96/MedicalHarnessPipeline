@@ -120,6 +120,33 @@ fact (`match`) or whether its submitted excerpts jointly support the **whole** c
 Use true, false or null for abstention. Keep `private_key.jsonl` separate. These targeted cases
 are for diagnosing failures. Formal calibration needs an independent sample.
 
+## Frozen competition pilot
+
+The [paired development report](docs/results/2026-12-16-w1-competition.md) compares retrieval,
+selection, writing and extraction. The opt-in candidate is `configs/s0_q35_guarded.toml`.
+Both servers still run locally on ports 30002 (writer) and 30001 (judge). Keep the original S0
+as the control. Prepare the reranker **before** disabling network access.
+
+```bash
+HF_HUB_DISABLE_XET=1 hf download ncbi/MedCPT-Cross-Encoder \
+    --revision 71caf65d4927987813984f54c284405a13fcca49 --local-dir data/models/medcpt
+echo '61d5ccd48869e03500544525fc231641d7daa9ba267b202c82724750038dc1e0  data/models/medcpt/pytorch_model.bin' | sha256sum -c -
+# Choose an idle device for the encoder. The writer and judge own separate devices.
+CUDA_VISIBLE_DEVICES=2 RAYON_NUM_THREADS=8 OMP_NUM_THREADS=4 \
+    PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" PYTHON="$HOME/.conda/envs/sglang/bin/python" \
+    scripts/run_competition_pilot.sh data/pilot-run1
+```
+
+The example uses Tantivy from the local venv with the sglang environment's Torch 2.14.1+cu130
+and Transformers 5.19.0. A single Python environment with all three also works. The reranker is
+loaded locally with `weights_only=True`. Its model card declares public domain under `other` and
+the upstream LICENSE file is empty. Verify redistribution terms before bundling. No weights are
+committed. To test another variant on the same plans use `run --plans-from <base>/plans.jsonl`.
+Replay omits the original planning call from cost accounting. Never compare this latency directly
+to a complete run. `diagnose RUN --gold GOLD` reads cached v2 judgments and traces after scoring.
+It checks the specific source excerpts separately from semantic coverage. Missing or alternative
+evidence may still support a correct answer. A recheck or interval flag requires inspection.
+
 ## Layout
 
 ```

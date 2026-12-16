@@ -1,6 +1,7 @@
 """Command line: corpus / index builds, runs, scoring, comparison, branch rollouts, retrieval debugging."""
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -33,6 +34,30 @@ def load_questions(path, qids=None):
     return [q for q in out if not qids or q[0] in qids]
 
 
+def load_plans(path, questions):
+    """Replay only planner output. A stale plan would invalidate a paired comparison."""
+    rows = evaluate.read_jsonl(path)
+    plans = {r["qid"]: r for r in rows}
+    if len(plans) != len(rows):
+        raise ValueError("Duplicate plan ID")
+    for qid, question in questions:
+        if qid not in plans or plans[qid]["question"] != question:
+            raise ValueError(f"Missing or stale plan for {qid}")
+        plan = plans[qid]["plan"]
+        if not isinstance(plan, dict) or set(plan) != {"queries", "facets", "min_year"}:
+            raise ValueError(f"Unexpected plan fields for {qid}")
+        for field, limit in (("queries", 5), ("facets", 6)):
+            items = plan[field]
+            if (not isinstance(items, list) or len(items) > limit or (field == "queries" and not items)
+                    or not all(isinstance(v, str) and v.strip() for v in items)):
+                raise ValueError(f"Invalid {field} for {qid}")
+        year = plan["min_year"]
+        if year is not None and (type(year) is not int or not 1900 < year <= 2030
+                                 or not re.search(rf"\b{year}\b", question)):
+            raise ValueError(f"Invalid year for {qid}")
+    return {qid: plans[qid]["plan"] for qid, _ in questions}
+
+
 def git_state():
     root = Path(__file__).resolve().parent.parent
     try:
@@ -47,6 +72,9 @@ def cmd_run(a):
     from .pipeline import Harness
     cfg = load_config(a.config)
     questions = load_questions(a.questions, a.qids)
+    if len({qid for qid, _ in questions}) != len(questions):
+        raise ValueError("Duplicate question ID")
+    plans = load_plans(a.plans_from, questions) if a.plans_from else {}
     out = Path(a.out or f"runs/{cfg['name']}-{time.strftime('%Y%m%d-%H%M%S')}")
     (out / "traces").mkdir(parents=True, exist_ok=True)
     h = Harness(cfg)
@@ -55,7 +83,8 @@ def cmd_run(a):
     def one(q):
         qid, text = q
         try:
-            s = h.run(qid, text)
+            s = h.run(qid, text, plan=plans.get(qid))
+            plans[qid] = s.plan
             row = export.render(s, cfg["team_id"], cfg["submission_id"], cfg.get("export", {}).get("citation_field", "record_id"))
             trace = dict(s.to_json(), cost=s.cost(), verbatim_issues=export.verbatim_issues(s))
             (out / "traces" / f"{qid}.json").write_text(json.dumps(trace, indent=1, ensure_ascii=False))
@@ -71,13 +100,18 @@ def cmd_run(a):
     with open(out / "answers.jsonl", "w", encoding="utf-8") as f:
         for row, _ in results:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    with (out / "plans.jsonl").open("w", encoding="utf-8") as f:
+        for qid, text in questions:
+            if qid in plans:
+                f.write(json.dumps(dict(qid=qid, question=text, plan=plans[qid]), ensure_ascii=False) + "\n")
     errors = [e for _, e in results if e]
     with open(out / "errors.jsonl", "w") as f:
         for e in errors:
             f.write(json.dumps(e) + "\n")
     builds = {p: json.loads((Path(cfg["paths"][p]) / "build.json").read_text())
               for p in ("pubmed_index", "pmc_index") if (Path(cfg["paths"].get(p, "")) / "build.json").exists()}
-    manifest = dict(config=cfg, config_path=a.config, questions=a.questions, n=len(questions), errors=len(errors),
+    manifest = dict(config=cfg, config_path=a.config, questions=a.questions, plans_from=a.plans_from,
+                    n=len(questions), errors=len(errors),
                     seconds=round(time.time() - t0, 1), started=time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t0)),
                     git=git_state(), indexes=builds, audit=export.audit([r for r, _ in results])["counts"])
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
@@ -162,6 +196,13 @@ def cmd_audit(a):
     print(json.dumps(export.audit(evaluate.read_jsonl(a.path)), indent=1))
 
 
+def cmd_diagnose(a):
+    from .diagnose import diagnose
+
+    for item in diagnose(a.run, a.gold):
+        print(json.dumps(item, ensure_ascii=False))
+
+
 def cmd_recall(a):
     print(evaluate.recall_report(a.run, a.gold, a.pubmed_index))
 
@@ -226,6 +267,7 @@ def main(argv=None):
     r.add_argument("--questions", required=True)
     r.add_argument("--qids", nargs="*")
     r.add_argument("--out")
+    r.add_argument("--plans-from", help="replay plans.jsonl from a baseline to isolate downstream changes")
     s = sub.add_parser("score", help="proxy-score a run against gold nuggets with a judge LLM")
     s.add_argument("run")
     s.add_argument("--judge", default="configs/judge.toml")
@@ -255,6 +297,9 @@ def main(argv=None):
     memory.add_argument("--out", required=True, help="new output JSONL file")
     u = sub.add_parser("audit", help="structural checks of a submission JSONL")
     u.add_argument("path")
+    diag = sub.add_parser("diagnose", help="trace evidence and matching losses after v2 scoring (JSONL)")
+    diag.add_argument("run")
+    diag.add_argument("--gold", required=True)
     rc = sub.add_parser("recall", help="where gold articles are lost; whether actions bring new evidence")
     rc.add_argument("run")
     rc.add_argument("--gold", default="eval/demo_gold.jsonl")

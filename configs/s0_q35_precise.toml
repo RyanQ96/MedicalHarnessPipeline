@@ -1,0 +1,8 @@
+extends = "s0_q35_select.toml"
+name = "s0-q35-precise"
+
+[compose]
+precise = true
+min_sentences = 2
+max_sentences = 8
+max_tokens = 2048

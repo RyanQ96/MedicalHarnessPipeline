@@ -112,6 +112,9 @@ class Harness:
         pmc_path = Path(paths.get("pmc_index", ""))
         self.pmc = index.pmc(pmc_path) if cfg["retrieval"].get("use_pmc", True) and (pmc_path / "meta.json").exists() else None
         self.llm = LLM(**cfg["llm"])
+        if cfg.get("rerank"):
+            from .rerank import CrossEncoder
+            self.encoder = CrossEncoder(cfg["rerank"])
 
     # ------------------------------------------------------------ stages
     def plan(self, s):
@@ -152,6 +155,28 @@ class Harness:
             s.docs[doc["key"]] = doc
         return True
 
+    def _rank_articles(self, s, scores, queries, rid):
+        """Fuse the bounded neural ranking with the full BM25 fusion list for this round."""
+        cfg = self.cfg["rerank"]
+        lexical = sorted(scores, key=lambda k: (-scores[k], k))
+        shortlist = lexical[:cfg["depth"]]
+        query = s.question if rid == "0" else " ".join([s.question, *queries])
+        terms = set(stems(query))
+
+        def passage(doc):
+            texts = (p["text"] for p in doc["passages"].values())
+            return max(texts, key=lambda t: len(terms.intersection(stems(t))), default="")
+
+        texts = []
+        for key in shortlist:
+            d = s.docs[key]
+            texts.append(" ".join([d["title"], d["abstract"], passage(d)]).strip())
+        logits = self.encoder.score(query, texts)
+        neural = [key for key, _ in sorted(zip(shortlist, logits, strict=True), key=lambda p: -p[1])]
+        merged = rrf([("lexical", lexical), ("neural", neural)], k=cfg["rank_constant"],
+                     weights={"neural": cfg["weight"]})
+        return merged, dict(keys=shortlist, logits=logits)
+
     def retrieve(self, s, queries, tag, rrf_k=60):
         """One retrieval round: BM25 per query over the article index and the full-text passage index.
 
@@ -177,14 +202,19 @@ class Harness:
                                                              text=p["text"])
                     hits.append(key)
                 rankings.append(("pmc", hits))
-        scores = rrf(rankings, rrf_k, cfg.get("channel_weights"))
+        raw = rrf(rankings, rrf_k, cfg.get("channel_weights"))
+        scores, ranking = raw, {}
+        if self.cfg.get("rerank") and raw:
+            tr = time.time()
+            scores, ranking = self._rank_articles(s, raw, queries, rid)
+            ranking["seconds"] = round(time.time() - tr, 3)
         for key, v in scores.items():
             s.docs[key]["rounds"][rid] = v
-            s.docs[key]["rrf"] += v
+            s.docs[key]["rrf"] += raw[key]
         s.rounds.append(dict(tag=tag, queries=list(queries)))
         top = sorted(scores, key=lambda key: (-scores[key], key))[:30]
         s.log("retrieve", t0, tag=tag, round=int(rid), queries=list(queries), new_docs=len(s.docs) - before,
-              total_docs=len(s.docs), top=[(key, round(scores[key], 4)) for key in top])
+              total_docs=len(s.docs), rerank=ranking, top=[(key, round(scores[key], 4)) for key in top])
 
     def spans_of(self, doc):
         key, out = doc["key"], []
@@ -219,19 +249,33 @@ class Harness:
         def cap(key):  # an article read in full by an action may contribute more sentences
             return cfg["max_per_doc"] + (cfg.get("read_extra", 3) if s.docs[key].get("read") else 0)
 
+        neural = {}
+        if cfg.get("context_docs"):
+            from .selection import context_spans
+            ranked = context_spans(docs, cands, score, cfg)
+        elif cfg.get("sentence_depth"):
+            from .selection import rank_spans
+            ranked, neural = rank_spans(self.encoder, s, docs, cands, score, cfg)
+        else:
+            ranked = sorted(cands, key=score, reverse=True)
         per_doc, chosen = Counter(), []
-        for sp in sorted(cands, key=score, reverse=True):
-            if per_doc[sp["key"]] < cap(sp["key"]) and score(sp) > 0:
+        for sp in ranked:
+            if per_doc[sp["key"]] < cap(sp["key"]) and (cfg.get("context_docs") or neural or score(sp) > 0):
                 per_doc[sp["key"]] += 1
                 chosen.append(sp)
             if len(chosen) >= cfg["spans"]:
                 break
         order = {d["key"]: i for i, d in enumerate(docs)}
-        chosen.sort(key=lambda sp: (order[sp["key"]], sp["id"]))
+        if neural or cfg.get("context_docs"):
+            source_order = {sp["id"]: i for i, sp in enumerate(cands)}
+            chosen.sort(key=lambda sp: source_order[sp["id"]])
+        else:
+            chosen.sort(key=lambda sp: (order[sp["key"]], sp["id"]))
         for sp in chosen:
             s.spans[sp["id"]] = sp
         s.evidence = [sp["id"] for sp in chosen]
-        s.log("select", t0, candidates=len(cands), pool=[d["key"] for d in docs], spans=s.evidence)
+        s.log("select", t0, candidates=len(cands), pool=[d["key"] for d in docs], spans=s.evidence,
+              sentence_logits=neural)
 
     def evidence_block(self, s):
         lines, emap, last = [], {}, None
@@ -255,12 +299,34 @@ class Harness:
             s.log("compose", t0, sentences=0, note="no evidence")
             return
         block, emap = self.evidence_block(s)
+        if self.cfg.get("reader"):
+            from .reader import read
+            try:
+                findings, usage = read(self.llm, s.question, block, emap, s.spans, self.cfg["reader"])
+                error = None
+            except RuntimeError as exc:
+                findings, usage, error = [], None, str(exc)
+            s.log("read", t0, usage, findings=findings, emap=emap, fallback=not findings, error=error)
+            t0 = time.time()
+            if findings:
+                hints = "\n".join(f'[{f["evidence"]}] {f["claim"]}' for f in findings)
+                block += ("\n\nReader highlights (partial quotes, possibly incomplete). Verify against "
+                          "the full numbered sentences above, including their qualifiers.\n" + hints)
         user = prompts.COMPOSE_USER.format(question=s.question, facets="; ".join(s.plan["facets"]) or "n/a",
                                            evidence=block, min_sentences=cfg["min_sentences"],
                                            max_sentences=cfg["max_sentences"])
         schema = copy.deepcopy(prompts.COMPOSE_SCHEMA)  # decoding enforces the sentence-count range
         schema["properties"]["sentences"].update(minItems=cfg["min_sentences"], maxItems=cfg["max_sentences"])
-        msgs = [{"role": "system", "content": prompts.COMPOSE_SYSTEM}, {"role": "user", "content": user}]
+        system = prompts.COMPOSE_SYSTEM
+        if cfg.get("precise"):
+            system += prompts.PRECISE
+            evidence = schema["properties"]["sentences"]["items"]["properties"]["evidence"]
+            evidence.update(minItems=1, items={"type": "string", "enum": list(emap)})
+        if cfg.get("focused"):
+            system += prompts.FOCUSED
+        if cfg.get("check_intervals"):
+            system += prompts.INTERVALS
+        msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         out, usage = self.llm.chat(msgs, schema, max_tokens=cfg.get("max_tokens", 1500))
         if out is None:  # truncated/degenerate JSON: one sampled retry escapes greedy repetition loops
             out, retry = self.llm.chat(msgs, schema, max_tokens=cfg.get("max_tokens", 1500), temperature=0.7)
@@ -281,6 +347,17 @@ class Harness:
 
     def verify(self, s):
         t0 = time.time()
+        if self.cfg["compose"].get("check_intervals") and s.answer:
+            from .intervals import check
+            checked, alerts = [], []
+            for i, a in enumerate(s.answer, 1):
+                text, issues = check(a["text"], [s.spans[sid]["text"] for sid in a["spans"]],
+                                     omit_unverified=True)
+                checked.append(dict(a, text=text))
+                alerts.extend(dict(issue, sentence=i) for issue in issues)
+            s.answer = checked
+            s.log("intervals", t0, alerts=alerts)
+            t0 = time.time()
         if self.cfg["compose"].get("verify", "none") != "llm" or not s.answer:
             return
         kept, usages = [], []
@@ -298,9 +375,13 @@ class Harness:
         s.log("verify", t0, dict(model=self.llm.model, **total), removed=removed)
 
     # ------------------------------------------------------------ loop
-    def run(self, qid, question):
+    def run(self, qid, question, plan=None):
         s = State(qid, question)
-        self.plan(s)
+        if plan is None:
+            self.plan(s)
+        else:
+            s.plan = copy.deepcopy(plan)
+            s.log("plan", time.time(), plan=s.plan, replay=True)
         self.retrieve(s, s.plan["queries"] + [question], tag="initial")
         self.select(s)
         self.compose(s)
