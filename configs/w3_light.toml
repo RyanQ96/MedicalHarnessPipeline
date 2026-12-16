@@ -1,0 +1,8 @@
+extends = "w2_hybrid.toml"
+name = "w3-light"
+
+[verifier]
+base_url = "http://127.0.0.1:30003"
+model = "openai/gpt-oss-20b"
+reasoning_effort = "low"
+timeout = 60

@@ -116,3 +116,14 @@ control arms together with the corresponding result. State each trial's actual c
 endpoint and safety endpoint separately when available. Never transfer an arm, measurement, time
 point, or outcome from another study. Never assume an unspecified control was placebo. Distinguish
 a trial's primary analysis from pooled and subgroup results. Omit unrelated treatment advice."""
+
+
+REGISTERED_TRIALS = """
+Use each requested trial's primary report when available. If asked about eligibility, state the
+actual enrollment thresholds, units and conditional alternatives separately for each trial.
+Copy any parenthetical definition of units for a ratio, including how its numerator and denominator
+were measured. Do not leave a ratio threshold without its units when provided in the excerpt.
+Baseline patient characteristics do not establish eligibility. For each trial, distinguish
+eligibility, primary endpoint definition and observed effect in separate sentences.
+Cite the numbered registration sentence with the trial name alongside that trial's actual methods
+or results. Do not pool across trials. Do not drop an enrollment condition or infer an exclusion."""

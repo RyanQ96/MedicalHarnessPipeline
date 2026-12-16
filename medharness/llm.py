@@ -6,10 +6,12 @@ import urllib.request
 
 
 class LLM:
-    def __init__(self, base_url, model, temperature=0.0, max_tokens=1024, timeout=900, seed=0, thinking=False):
+    def __init__(self, base_url, model, temperature=0.0, max_tokens=1024, timeout=900, seed=0, thinking=False,
+                 reasoning_effort=None):
         self.url = base_url.rstrip("/") + "/v1/chat/completions"
         self.model, self.temperature, self.max_tokens = model, temperature, max_tokens
         self.timeout, self.seed, self.thinking = timeout, seed, thinking
+        self.reasoning_effort = reasoning_effort
 
     def chat(self, messages, schema=None, max_tokens=None, temperature=None, retries=4):
         """Returns (content, usage). With a schema, content is the parsed object or None if invalid."""
@@ -17,6 +19,9 @@ class LLM:
                     temperature=self.temperature if temperature is None else temperature,
                     max_tokens=max_tokens or self.max_tokens,
                     chat_template_kwargs={"enable_thinking": self.thinking})
+        if self.reasoning_effort:
+            body.pop("chat_template_kwargs")
+            body["reasoning_effort"] = self.reasoning_effort
         if schema:
             body["response_format"] = {"type": "json_schema", "json_schema": {"name": "output", "schema": schema}}
         data, t0 = json.dumps(body).encode(), time.time()
@@ -30,6 +35,8 @@ class LLM:
                 if attempt == retries - 1:
                     raise RuntimeError(f"LLM request to {self.url} failed: {e}") from e
                 time.sleep(2 ** attempt)
+        if self.reasoning_effort and out.get("model") != self.model:
+            raise ValueError("Unexpected reasoning model")
         choice = out["choices"][0]
         text = choice["message"].get("content") or ""
         usage = dict(model=self.model, prompt=out["usage"]["prompt_tokens"],

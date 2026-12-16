@@ -209,6 +209,50 @@ pilot=data/pilot-run1
     --gold "$pilot/gold.jsonl" eval/dev_mechanism_gold.jsonl
 ```
 
+## Frozen study reading and adaptive revision
+
+The [W3 report](docs/results/2026-12-16-w3-studies.md) compares reading extra studies with
+[study links](docs/results/2026-12-16-w3-memory.md) against checking the two existing W2 answers.
+Start the two W1 servers and the separate local verifier in the
+[cross-family audit](docs/results/2026-12-16-w3-judge.md). Use the W2 models, indexes and
+Python environment above. On this machine the verifier used GPU 2, so use another idle
+device, e.g. `export CUDA_VISIBLE_DEVICES=1`, for MedCPT.
+
+- `configs/w3_light.toml` checks the draft and a W2 rewrite sentence by sentence.
+- `configs/w3_adaptive.toml` reads up to 12 studies before composing the alternative.
+- `configs/w3_registry.toml` also looks up named randomized trials via registration
+  numbers found in the local snapshot. This experiment has a single post hoc regression case.
+
+All three use `python -m medharness run --config CONFIG --questions QUESTIONS --out NEW_DIR`.
+For a paired comparison with W2, reuse its draft and hybrid outputs from the previous section.
+Run from the repository root. Generation receives no gold file.
+
+```bash
+w2=data/w2-repro
+w3=data/w3-repro
+mkdir "$w3"
+paired=("$python" scripts/paired_studies.py --pair "$w2/draft" "$w2/hybrid/rewrite")
+"${paired[@]}" --without-reader --config configs/w3_light.toml --out "$w3/light"
+"${paired[@]}" --bank "$w3/bank" --proposal-only --out "$w3/proposal"
+"${paired[@]}" --bank "$w3/bank" --from-proposal "$w3/proposal" --out "$w3/adaptive"
+gold=eval/dev_multisource_gold.jsonl
+for run in "$w3/"{light,proposal,adaptive}; do
+    "$python" -m medharness score "$run" --gold "$gold" --judge configs/judge_v2.toml \
+        --shared-judgments "$w2/canonical"
+    "$python" -m medharness diagnose "$run" --gold "$gold" > "$run/diagnose.jsonl"
+done
+"$python" -m medharness compare --v2 --w 1 "$w2/draft" "$w2/hybrid/rewrite" "$w3/"{light,proposal,adaptive}
+```
+
+For the four W3 questions use `eval/dev_linked_questions.jsonl` at W2 generation time,
+`eval/dev_linked_gold.jsonl` at both scoring steps and fresh directories. A single
+`--pair` contains one draft directory and the corresponding hybrid directory. The script
+rewinds to the second selection before invoking the study reader. It can accept multiple
+pairs with disjoint IDs. For the original 18, concatenate the W1 guarded answers and
+combine their question-specific traces before pairing with a single W2 run. Keep the
+same draft and study cache for both W3 passes. Replay the exact proposed sentences
+with `--from-proposal`. For a new experiment use a new bank and output directories.
+
 ## Layout
 
 ```

@@ -1,0 +1,7 @@
+extends = "w3_adaptive.toml"
+name = "w3-registry"
+
+[registry]
+min_reports = 2
+limit = 4
+depth = 64

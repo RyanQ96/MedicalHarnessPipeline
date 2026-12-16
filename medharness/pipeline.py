@@ -356,6 +356,8 @@ class Harness:
             system += prompts.INTERVALS
         if any(e.get("trials") for e in s.events if e["stage"] == "select"):
             system += prompts.TRIALS
+        if any(e.get("trial_blocks") for e in s.events):
+            system += prompts.REGISTERED_TRIALS
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         out, usage = self.llm.chat(msgs, schema, max_tokens=cfg.get("max_tokens", 1500))
         if out is None:  # truncated/degenerate JSON: one sampled retry escapes greedy repetition loops
@@ -486,5 +488,9 @@ class Harness:
             self.compose(s)
         self.verify(s)
         if self.cfg.get("expansion") and self.acquire(s):
-            self.update(s, incremental=bool(self.cfg.get("revision")))
+            if self.cfg.get("verifier"):
+                from . import adaptive
+                adaptive.update(self, s)
+            else:
+                self.update(s, incremental=bool(self.cfg.get("revision")))
         return s

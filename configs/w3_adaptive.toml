@@ -1,0 +1,10 @@
+extends = "w3_light.toml"
+name = "w3-adaptive"
+
+[study_reader]
+articles = 12
+dense_titles = 80
+sentences = 28
+body = 5
+max_tokens = 1400
+paper_workers = 3
