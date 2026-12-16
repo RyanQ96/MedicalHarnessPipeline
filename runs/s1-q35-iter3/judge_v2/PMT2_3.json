@@ -1,0 +1,565 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Recent evidence highlights that elevated serum Ang2 levels are a significant mechanism driving resistance to bevacizumab in colorectal cancer patients.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "1"
+   ]
+  },
+  {
+   "sentence": 2,
+   "text": "Resistance to anti-VEGF therapies is also linked to the enrichment of cancer stem cell properties and NRP signaling in cells selected for resistance to bevacizumab and sunitinib.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "2"
+   ]
+  },
+  {
+   "sentence": 3,
+   "text": "Novel therapeutic strategies to overcome resistance include the use of new VEGF inhibitors, vascular normalization approaches, and combination therapies with immune checkpoint inhibitors.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "3"
+   ]
+  },
+  {
+   "sentence": 4,
+   "text": "Specific compounds such as propofol, diosgenin, and betulin have been identified as inhibitors of tumor angiogenesis by targeting the VEGF/VEGFR pathway and related signaling cascades.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": false,
+   "support_refs": []
+  },
+  {
+   "sentence": 5,
+   "text": "Further research indicates that F13B regulates angiogenesis and tumor progression in hepatocellular carcinoma via the HIF-1α/VEGF pathway.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "7"
+   ]
+  },
+  {
+   "sentence": 6,
+   "text": "The tumor microenvironment plays a critical role in VEGF-mediated angiogenesis, with crosstalk between angiogenesis and immune regulation being a key area of investigation.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": false,
+   "support_refs": []
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 6,
+  "matched": 0,
+  "reference": 5,
+  "covered": 0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 342,
+   "completion": 31,
+   "seconds": 0.287,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 354,
+   "completion": 44,
+   "seconds": 0.501,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 344,
+   "completion": 35,
+   "seconds": 0.42,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 357,
+   "completion": 48,
+   "seconds": 0.589,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 346,
+   "completion": 33,
+   "seconds": 0.419,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 348,
+   "completion": 22,
+   "seconds": 0.264,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 293,
+   "completion": 31,
+   "seconds": 0.396,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 316,
+   "completion": 31,
+   "seconds": 0.381,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 271,
+   "completion": 24,
+   "seconds": 0.281,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 273,
+   "completion": 31,
+   "seconds": 0.393,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 289,
+   "completion": 25,
+   "seconds": 0.308,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 225,
+   "completion": 12,
+   "seconds": 0.156,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 305,
+   "completion": 31,
+   "seconds": 0.397,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 328,
+   "completion": 38,
+   "seconds": 0.49,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 283,
+   "completion": 19,
+   "seconds": 0.205,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 285,
+   "completion": 31,
+   "seconds": 0.376,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 301,
+   "completion": 25,
+   "seconds": 0.349,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 243,
+   "completion": 12,
+   "seconds": 0.143,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 295,
+   "completion": 31,
+   "seconds": 0.355,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 318,
+   "completion": 31,
+   "seconds": 0.405,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 273,
+   "completion": 19,
+   "seconds": 0.222,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 275,
+   "completion": 25,
+   "seconds": 0.293,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 291,
+   "completion": 31,
+   "seconds": 0.345,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 215,
+   "completion": 12,
+   "seconds": 0.149,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 308,
+   "completion": 31,
+   "seconds": 0.359,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 331,
+   "completion": 38,
+   "seconds": 0.477,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 286,
+   "completion": 19,
+   "seconds": 0.235,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 288,
+   "completion": 31,
+   "seconds": 0.381,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 304,
+   "completion": 31,
+   "seconds": 0.372,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 290,
+   "completion": 11,
+   "seconds": 0.164,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 297,
+   "completion": 31,
+   "seconds": 0.345,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 320,
+   "completion": 38,
+   "seconds": 0.388,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 275,
+   "completion": 19,
+   "seconds": 0.223,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 277,
+   "completion": 25,
+   "seconds": 0.254,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 293,
+   "completion": 31,
+   "seconds": 0.294,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 219,
+   "completion": 12,
+   "seconds": 0.177,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 299,
+   "completion": 31,
+   "seconds": 0.3,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 322,
+   "completion": 38,
+   "seconds": 0.408,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 277,
+   "completion": 24,
+   "seconds": 0.241,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 279,
+   "completion": 31,
+   "seconds": 0.354,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 295,
+   "completion": 31,
+   "seconds": 0.295,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 204,
+   "completion": 11,
+   "seconds": 0.132,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 354,
+   "completion": 23,
+   "seconds": 0.266,
+   "finish": "stop"
+  }
+ ],
+ "key": "d6006c7efadf4b3e4b7e1afe64eb7d4803dd38433a08346b14438ee1d54a2391",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+ "protocol": "296b90300667bd42",
+ "answer_hash": "52b00af9838469964c9a7fa4fc96b36960090a22e42902fde298c8ea516e56fa",
+ "gold_hash": "eecdfa1e2c62f7faac5277ca1ce80c91973d8fdc36d8f662e925e719e8810c8d"
+}

@@ -1,0 +1,755 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Recent randomized controlled trials and meta-analyses have failed to identify a net clinical benefit of aspirin for the primary prevention of cardiovascular disease, as the harms of bleeding often outweigh the cardiovascular benefits.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "recheck: cardiovascular mortality"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n7": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n8": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n9": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "2",
+    "3"
+   ]
+  },
+  {
+   "sentence": 2,
+   "text": "The net benefit of aspirin in specific populations, such as those with uncontrolled diabetes or markedly elevated lipoprotein(a), remains largely unknown or requires selective consideration.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n7": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n8": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n9": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "4",
+    "5"
+   ]
+  },
+  {
+   "sentence": 3,
+   "text": "Clinical decision-making must carefully weigh established bleeding risks against the possible absence of long-term major adverse cardiovascular event benefit, particularly in older adults.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n7": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n8": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n9": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "6",
+    "7"
+   ]
+  },
+  {
+   "sentence": 4,
+   "text": "Assessments of cardiovascular disease risk, total mortality, cancer risk, and bleeding risks are necessary when considering aspirin for primary prevention.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n7": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n8": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n9": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "8"
+   ]
+  },
+  {
+   "sentence": 5,
+   "text": "Due to conflicting guidelines and uncertainty, informed shared decision-making between clinicians and patients is a suitable approach to individualize benefit-harm assessments.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n7": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n8": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n9": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "1",
+    "9",
+    "10"
+   ]
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 5,
+  "matched": 0,
+  "reference": 9,
+  "covered": 0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 354,
+   "completion": 45,
+   "seconds": 0.475,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 348,
+   "completion": 39,
+   "seconds": 0.412,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 342,
+   "completion": 33,
+   "seconds": 0.4,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 342,
+   "completion": 33,
+   "seconds": 0.406,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 342,
+   "completion": 33,
+   "seconds": 0.419,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 320,
+   "completion": 31,
+   "seconds": 0.404,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 348,
+   "completion": 31,
+   "seconds": 0.416,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 326,
+   "completion": 31,
+   "seconds": 0.377,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 296,
+   "completion": 24,
+   "seconds": 0.293,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 179,
+   "completion": 10,
+   "seconds": 0.14,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 346,
+   "completion": 31,
+   "seconds": 0.403,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 341,
+   "completion": 38,
+   "seconds": 0.475,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 338,
+   "completion": 31,
+   "seconds": 0.397,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 341,
+   "completion": 38,
+   "seconds": 0.459,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 337,
+   "completion": 31,
+   "seconds": 0.385,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 356,
+   "completion": 15,
+   "seconds": 0.205,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 314,
+   "completion": 25,
+   "seconds": 0.327,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 342,
+   "completion": 25,
+   "seconds": 0.299,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 320,
+   "completion": 31,
+   "seconds": 0.413,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 290,
+   "completion": 24,
+   "seconds": 0.289,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 340,
+   "completion": 25,
+   "seconds": 0.29,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 335,
+   "completion": 38,
+   "seconds": 0.42,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 332,
+   "completion": 25,
+   "seconds": 0.29,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 335,
+   "completion": 38,
+   "seconds": 0.415,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 331,
+   "completion": 25,
+   "seconds": 0.336,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 254,
+   "completion": 15,
+   "seconds": 0.173,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 308,
+   "completion": 31,
+   "seconds": 0.385,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 336,
+   "completion": 31,
+   "seconds": 0.403,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 314,
+   "completion": 31,
+   "seconds": 0.35,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 284,
+   "completion": 19,
+   "seconds": 0.189,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 334,
+   "completion": 31,
+   "seconds": 0.331,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 329,
+   "completion": 38,
+   "seconds": 0.425,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 326,
+   "completion": 31,
+   "seconds": 0.304,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 329,
+   "completion": 38,
+   "seconds": 0.397,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 325,
+   "completion": 31,
+   "seconds": 0.3,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 270,
+   "completion": 15,
+   "seconds": 0.173,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 308,
+   "completion": 31,
+   "seconds": 0.302,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 336,
+   "completion": 31,
+   "seconds": 0.346,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 314,
+   "completion": 31,
+   "seconds": 0.331,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 284,
+   "completion": 19,
+   "seconds": 0.205,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 334,
+   "completion": 31,
+   "seconds": 0.338,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 329,
+   "completion": 38,
+   "seconds": 0.322,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 326,
+   "completion": 25,
+   "seconds": 0.215,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 329,
+   "completion": 38,
+   "seconds": 0.366,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 325,
+   "completion": 25,
+   "seconds": 0.231,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 209,
+   "completion": 12,
+   "seconds": 0.114,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 308,
+   "completion": 25,
+   "seconds": 0.242,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 336,
+   "completion": 25,
+   "seconds": 0.252,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 314,
+   "completion": 25,
+   "seconds": 0.223,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 284,
+   "completion": 19,
+   "seconds": 0.178,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 334,
+   "completion": 25,
+   "seconds": 0.233,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 329,
+   "completion": 38,
+   "seconds": 0.314,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 326,
+   "completion": 25,
+   "seconds": 0.22,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 329,
+   "completion": 38,
+   "seconds": 0.362,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 325,
+   "completion": 25,
+   "seconds": 0.21,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 314,
+   "completion": 18,
+   "seconds": 0.135,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 407,
+   "completion": 23,
+   "seconds": 0.207,
+   "finish": "stop"
+  }
+ ],
+ "key": "6f86acbb49f9ad4dcc82e31013cd4b8c8cc8cebfea22df75a1da48b7fbd21716",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+ "protocol": "296b90300667bd42",
+ "answer_hash": "f7c20297c3521f11b0091225170264fbe49c070fe4b9a6206f052bddd3b239de",
+ "gold_hash": "a1014cc56293c54009ce5ee4793175d9d4cd7cfaeb861ec7544535dcc8df6246"
+}

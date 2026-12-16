@@ -1,0 +1,890 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Recent evidence highlights that elevated serum Ang2 levels are associated with limited response to bevacizumab, identifying Ang2 as a significant factor in resistance mechanisms to anti-VEGF therapy.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "1"
+   ]
+  },
+  {
+   "sentence": 2,
+   "text": "Novel targetable mechanisms of clinical resistance have been linked to specific signature gene expressions that correlate with anti-VEGF response.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "2"
+   ]
+  },
+  {
+   "sentence": 3,
+   "text": "In the tumor microenvironment, VEGF signaling regulates immune evasion.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "3"
+   ]
+  },
+  {
+   "sentence": 3,
+   "text": "Resistance to anti-angiogenic therapy has been linked to endothelial-to-mesenchymal transition (EndMT).",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "4"
+   ]
+  },
+  {
+   "sentence": 4,
+   "text": "New therapeutic strategies include targeting Rap1B in tumor endothelium to overcome VEGF-mediated vascular immunosuppression.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "5"
+   ]
+  },
+  {
+   "sentence": 5,
+   "text": "Propofol targeting VEGF/VEGFR and mTOR/eIF4E demonstrated efficacy by inhibiting VEGF signaling pathways.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": false,
+   "support_refs": []
+  },
+  {
+   "sentence": 5,
+   "text": "Gecko protein F2 suppressing the VEGF/MAPK/ERK pathway demonstrated efficacy by inhibiting VEGF signaling pathways.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": false,
+   "support_refs": []
+  },
+  {
+   "sentence": 6,
+   "text": "Betulin suppressed tumor angiogenesis by inhibiting the PAX2/VEGF-A/VEGFR2 pathway.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": false,
+   "support_refs": []
+  },
+  {
+   "sentence": 6,
+   "text": "F13B suppressed tumor angiogenesis by inhibiting the HIF-1α/VEGF pathway.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": false,
+   "support_refs": []
+  },
+  {
+   "sentence": 6,
+   "text": "Nargenicin A1 analogs suppressed tumor angiogenesis by inhibiting the VEGF/VEGFR2 pathway.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": false,
+   "support_refs": []
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 10,
+  "matched": 0,
+  "reference": 5,
+  "covered": 0,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 353,
+   "completion": 25,
+   "seconds": 0.234,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 340,
+   "completion": 31,
+   "seconds": 0.368,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 354,
+   "completion": 44,
+   "seconds": 0.506,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 340,
+   "completion": 31,
+   "seconds": 0.358,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 368,
+   "completion": 63,
+   "seconds": 0.802,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 382,
+   "completion": 78,
+   "seconds": 0.97,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 304,
+   "completion": 31,
+   "seconds": 0.372,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 327,
+   "completion": 31,
+   "seconds": 0.418,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 282,
+   "completion": 19,
+   "seconds": 0.219,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 284,
+   "completion": 31,
+   "seconds": 0.383,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 300,
+   "completion": 25,
+   "seconds": 0.336,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 236,
+   "completion": 12,
+   "seconds": 0.134,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 291,
+   "completion": 31,
+   "seconds": 0.371,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 314,
+   "completion": 31,
+   "seconds": 0.391,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 269,
+   "completion": 19,
+   "seconds": 0.268,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 271,
+   "completion": 31,
+   "seconds": 0.374,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 287,
+   "completion": 25,
+   "seconds": 0.281,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 244,
+   "completion": 12,
+   "seconds": 0.158,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 280,
+   "completion": 31,
+   "seconds": 0.376,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 303,
+   "completion": 38,
+   "seconds": 0.442,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 258,
+   "completion": 24,
+   "seconds": 0.243,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 260,
+   "completion": 31,
+   "seconds": 0.375,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 276,
+   "completion": 31,
+   "seconds": 0.358,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 245,
+   "completion": 12,
+   "seconds": 0.182,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 290,
+   "completion": 31,
+   "seconds": 0.366,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 313,
+   "completion": 38,
+   "seconds": 0.463,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 268,
+   "completion": 24,
+   "seconds": 0.268,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 270,
+   "completion": 31,
+   "seconds": 0.382,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 286,
+   "completion": 31,
+   "seconds": 0.321,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 256,
+   "completion": 12,
+   "seconds": 0.133,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 291,
+   "completion": 31,
+   "seconds": 0.347,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 314,
+   "completion": 38,
+   "seconds": 0.37,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 269,
+   "completion": 19,
+   "seconds": 0.229,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 271,
+   "completion": 31,
+   "seconds": 0.295,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 287,
+   "completion": 31,
+   "seconds": 0.308,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 228,
+   "completion": 12,
+   "seconds": 0.152,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 295,
+   "completion": 31,
+   "seconds": 0.323,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 318,
+   "completion": 38,
+   "seconds": 0.417,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 273,
+   "completion": 19,
+   "seconds": 0.189,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 275,
+   "completion": 31,
+   "seconds": 0.33,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 291,
+   "completion": 31,
+   "seconds": 0.337,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 275,
+   "completion": 11,
+   "seconds": 0.082,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 294,
+   "completion": 31,
+   "seconds": 0.265,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 317,
+   "completion": 38,
+   "seconds": 0.372,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 272,
+   "completion": 19,
+   "seconds": 0.178,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 274,
+   "completion": 31,
+   "seconds": 0.282,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 290,
+   "completion": 31,
+   "seconds": 0.311,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 274,
+   "completion": 11,
+   "seconds": 0.108,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 290,
+   "completion": 31,
+   "seconds": 0.283,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 313,
+   "completion": 38,
+   "seconds": 0.346,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 268,
+   "completion": 19,
+   "seconds": 0.17,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 270,
+   "completion": 31,
+   "seconds": 0.256,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 286,
+   "completion": 31,
+   "seconds": 0.262,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 294,
+   "completion": 11,
+   "seconds": 0.119,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 288,
+   "completion": 31,
+   "seconds": 0.279,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 311,
+   "completion": 38,
+   "seconds": 0.303,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 266,
+   "completion": 19,
+   "seconds": 0.165,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 268,
+   "completion": 25,
+   "seconds": 0.179,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 284,
+   "completion": 25,
+   "seconds": 0.203,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 292,
+   "completion": 11,
+   "seconds": 0.1,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 292,
+   "completion": 31,
+   "seconds": 0.228,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 315,
+   "completion": 38,
+   "seconds": 0.278,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 270,
+   "completion": 19,
+   "seconds": 0.118,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 272,
+   "completion": 31,
+   "seconds": 0.179,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 288,
+   "completion": 31,
+   "seconds": 0.179,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 296,
+   "completion": 11,
+   "seconds": 0.064,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 400,
+   "completion": 23,
+   "seconds": 0.126,
+   "finish": "stop"
+  }
+ ],
+ "key": "59d2cbb50349fc550984e3ea54ff16f6aba96f14335e9fad179e8ba107e1ad15",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+ "protocol": "296b90300667bd42",
+ "answer_hash": "81df5600f70c10adeda15958f5503e91007d94679ef8ab27bbbd5e84dc07bf3e",
+ "gold_hash": "eecdfa1e2c62f7faac5277ca1ce80c91973d8fdc36d8f662e925e719e8810c8d"
+}

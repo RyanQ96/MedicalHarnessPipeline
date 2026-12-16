@@ -6,12 +6,19 @@
 本阶段不做 fine-tuning、RL 或任何参数学习（包括小的 value model）。所有改进来自四个地方：harness 结构、
 检索工具、prompt 与策略、RSI 外环。是否启动 Phase 2（学习证据价值），由本阶段 W6 测出的 headroom 决定。
 
+## 12 月 16 日启动调整
+
+- 优先跑通冻结权重的 pipeline，改善可靠性和准确率。W6 中为训练专门做的分支数据生产以及 fine-tuning 准备推迟到这两个条件有实验证据后。论文定位稍后讨论。保留已有运行日志和小规模诊断对照。
+- [W0 首轮实测](../results/2026-12-16-w0-pilot.md) 开始检查评估器，校准与工程可并行。校准完成前先用代理分做诊断，暂缓自动采纳 RSI 候选。
+- 专家时间优先用于医学含义有分歧、可能改变结论的项目和少量一致性抽查。先跑自动检查，初筛后再决定是否需要复核。校准样本量取决于实际误差和不确定性。定向抽样只为找错。
+- Evidence Memory 先记录文献、片段、引用和轮次，接着验证增量改写。可用相同输入和预算比较表格与图表示对重复研究、跨研究推论和证据遗失的影响。
+
 ## 0　结论
 
 1. **先修评价，再优化。** 现在的 judge 会把笼统的句子匹配到带具体数字或具体试验的 nugget。`s0-q35-iter2`
    的 PMT2_5 记为覆盖 7/9 个 nugget，其中至少 5 个是这种误判，例如"meta 分析未证明净获益"被算作覆盖了
    "USPSTF 纳入 13 项试验"。在这个 judge 上做 RSI，系统会学到"写得越笼统分越高"。所以 W0（judge v2、
-   校准、扩开发集）是其余所有工作的前置条件。
+   校准、扩开发集）是使用总分驱动自动优化的前置条件。
 2. **竞赛主线（P0）**：检索（深池 + cross-encoder rerank + dense）→ 证据利用（rerank 选句、保留已支持事实、
    增量修订、简洁性）→ 验证与修复 → 离线 Docker。
 3. **研究主线（P1）**：结构化 Evidence → 显式 Inference / Warrant → warrant 驱动的取证动作。分支实验 v2
@@ -111,8 +118,8 @@ flowchart TD
     nugget 的全部关键要素：缺数字或缺具体研究名，就不算匹配。支持判定只看提交的 excerpt。
   - 换一个和 writer 不同家族的 judge。首选 `openai/gpt-oss-120b`（Apache-2.0，单张 B200 可跑；HF 可下载），
     在校准集上和现在的 Qwen3-30B 比较一致率，再决定用哪个。GPU 1–3 目前空闲。
-  - 校准集：从现有 run 里抽约 150 个 (claim, nugget) 匹配对和约 100 个 (claim, excerpt) 支持对。我先标一版，
-    你或医学合作者抽检至少 30%。报告 judge 的 precision、recall 和 κ。
+  - 校准集：从现有 run 里抽约 150 个 (claim, nugget) 匹配对和约 100 个 (claim, excerpt) 支持对。先机器初标。
+    只将高影响歧义交专家，另留独立概率样本估计误差。样本充足后，报告 judge 的 precision、recall 和 κ。
     **验收**：匹配 precision ≥ 0.9，支持判定一致率 ≥ 0.85。
   - 同一份答案打两次分（换 seed，或用两个 judge），估计评价本身的噪声。
 - **Gold 清理**：PMT2_5 里只能由 USPSTF 报告支持的 nugget 标为 `out_of_corpus`。GNR 同时报告剔除和保留
@@ -123,7 +130,7 @@ flowchart TD
      允许检索到这篇综述本身（贴近比赛），以及排除它（clean-room，论文用）。
   2. TREC BioGen（官方列出的往届相关比赛）的 topics 和评估数据。agent 的 shell 连不上 nist.gov 和
      github.io，需要你下载后放到 devserver。
-  3. 如果有医学合作者，请他们审 nuggets（每题约 10 分钟），优先审 locked split。
+  3. 由医学合作者优先复核自动核对后仍有歧义的关键结论，锁定集与开发集隔离。
 - **诊断**：把 `medharness recall`（12-16 已加）扩展成每题的"首个损失阶段"归因，并在每次 run 后自动生成。
   损失阶段包括：没召回、没进候选池、没被选句、没写进答案、写了但不被支持。
 
@@ -268,10 +275,10 @@ flowchart LR
 - 全量知识图谱、多步 RL 规划。
 - UMLS / UTS 扩展（dense 之后再评估）。
 
-## 9　需要你提供或决定的
+## 9　外部依赖（不阻塞本地开发）
 
 1. 门户报名，1/1 23:59 ET 截止。
 2. 门户上的 *Challenge FAQ*、*Submission Timeline*，以及除 6 道 demo 外是否还有 validation set。
 3. 外部开发数据：TREC BioGen（以及你想用的 BioASQ 等）需要你下载后放到 devserver，agent 的 shell 访问不了
    这些站点。
-4. 医学合作者能否审 nuggets，以及每周能投入多少时间。
+4. 已有医学合作者。按需安排少量复核，不预设每周工时。

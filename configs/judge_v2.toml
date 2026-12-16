@@ -1,0 +1,4 @@
+# Isolate the rubric change with the same frozen model. Provisional until calibrated.
+extends = "judge.toml"
+version = 2
+gold = "eval/demo_gold_v2.jsonl"

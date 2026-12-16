@@ -88,6 +88,38 @@ and libcudart.
 **Scores are local proxies.** The gold in `eval/demo_gold.jsonl` was adjudicated from the 6
 official demo answers. The judge is an open-weight LLM. Neither is the official evaluator.
 
+## Frozen-model evaluation pilot
+
+[W0 results and limitations](docs/results/2026-12-16-w0-pilot.md) cover the first three development
+questions and a small blinded review. The default scorer remains v1. Opt in to v2 with the same
+local model endpoint. Each run keeps the v2 cache in `judge_v2/` and writes `score_v2.md` and
+`score_v2.json` alongside the existing scores. V2 checks every (claim, fact) pair, so allow more
+judge calls. A strict proxy score is currently unsuitable for automatically selecting RSI changes.
+
+```sh
+# Diagnostic cases and synthetic round trip of the source-backed pilot facts
+medharness judge-check --control-gold eval/dev_pilot_gold.jsonl
+medharness score runs/s0-q35-iter3 --judge configs/judge_v2.toml
+medharness score runs/s1-q35-iter3 --judge configs/judge_v2.toml
+medharness compare --v2 runs/s0-q35-iter3 runs/s1-q35-iter3
+
+# Use a new directory for every review batch. Only review.jsonl is blinded.
+medharness review runs/s0-q35-iter3 runs/s1-q35-iter3 --pair-v1 configs/judge.toml --out data/w0/batch01
+medharness memory runs/s1-q35-iter3 --out data/w0/history.jsonl
+
+# Three independent topics for development. The seed reviews remain searchable.
+medharness run --config configs/s0_q35.toml --questions eval/dev_pilot_questions.jsonl --out data/w0/dev
+medharness score data/w0/dev --judge configs/judge_v2.toml --gold eval/dev_pilot_gold.jsonl
+medharness recall data/w0/dev --gold eval/dev_pilot_gold.jsonl
+```
+
+`--pair-v1` runs the old matching and support prompts on the new findings, without modifying v1.
+Omit the flag for offline sampling of existing judgments. Only exact text aligned within the
+same sentence is comparable. Each review task asks whether a claim entails the **whole** reference
+fact (`match`) or whether its submitted excerpts jointly support the **whole** claim (`support`).
+Use true, false or null for abstention. Keep `private_key.jsonl` separate. These targeted cases
+are for diagnosing failures. Formal calibration needs an independent sample.
+
 ## Layout
 
 ```

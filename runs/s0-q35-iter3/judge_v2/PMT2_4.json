@@ -1,0 +1,689 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Lung macrophage populations in healthy humans are heterogeneous, consisting of multiple subsets with varied localization, functions, and transcriptional profiles.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n7": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n8": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "1"
+   ]
+  },
+  {
+   "sentence": 2,
+   "text": "In healthy lungs, FABP4high macrophages constitute the predominant alveolar macrophage subpopulation, while SPP1high macrophages are present at low levels.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n7": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n8": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "2"
+   ]
+  },
+  {
+   "sentence": 3,
+   "text": "Single-cell RNA sequencing has been utilized to examine transcriptional heterogeneity between cells and individuals, revealing that distinct subsets of airspace macrophages exist in healthy adults.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n7": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n8": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": false,
+   "support_refs": []
+  },
+  {
+   "sentence": 4,
+   "text": "The lung microenvironment drives distinguishing gene expression and open chromatin characteristics that define alveolar macrophage subsets in neonates and adults.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n7": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n8": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "4"
+   ]
+  },
+  {
+   "sentence": 5,
+   "text": "While surface marker screening and transcriptional profiling continue to identify new subsets, further work is still needed to standardize the characterization of different subpopulations of human lung macrophages.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n7": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n8": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "5",
+    "6"
+   ]
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 5,
+  "matched": 0,
+  "reference": 8,
+  "covered": 0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 342,
+   "completion": 33,
+   "seconds": 0.323,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 353,
+   "completion": 30,
+   "seconds": 0.348,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 347,
+   "completion": 18,
+   "seconds": 0.21,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 343,
+   "completion": 34,
+   "seconds": 0.415,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 351,
+   "completion": 42,
+   "seconds": 0.509,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 301,
+   "completion": 38,
+   "seconds": 0.47,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 288,
+   "completion": 24,
+   "seconds": 0.294,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 300,
+   "completion": 38,
+   "seconds": 0.471,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 300,
+   "completion": 38,
+   "seconds": 0.445,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 295,
+   "completion": 31,
+   "seconds": 0.389,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 313,
+   "completion": 38,
+   "seconds": 0.459,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 291,
+   "completion": 31,
+   "seconds": 0.39,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 279,
+   "completion": 31,
+   "seconds": 0.374,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 238,
+   "completion": 12,
+   "seconds": 0.166,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 312,
+   "completion": 38,
+   "seconds": 0.479,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 299,
+   "completion": 24,
+   "seconds": 0.246,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 311,
+   "completion": 38,
+   "seconds": 0.479,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 311,
+   "completion": 38,
+   "seconds": 0.456,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 306,
+   "completion": 31,
+   "seconds": 0.394,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 324,
+   "completion": 38,
+   "seconds": 0.442,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 302,
+   "completion": 31,
+   "seconds": 0.329,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 290,
+   "completion": 31,
+   "seconds": 0.356,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 232,
+   "completion": 12,
+   "seconds": 0.152,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 306,
+   "completion": 38,
+   "seconds": 0.471,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 293,
+   "completion": 24,
+   "seconds": 0.299,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 305,
+   "completion": 38,
+   "seconds": 0.451,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 305,
+   "completion": 38,
+   "seconds": 0.458,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 300,
+   "completion": 31,
+   "seconds": 0.314,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 318,
+   "completion": 38,
+   "seconds": 0.427,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 296,
+   "completion": 31,
+   "seconds": 0.343,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 284,
+   "completion": 31,
+   "seconds": 0.3,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 223,
+   "completion": 11,
+   "seconds": 0.176,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 302,
+   "completion": 38,
+   "seconds": 0.372,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 289,
+   "completion": 24,
+   "seconds": 0.253,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 301,
+   "completion": 38,
+   "seconds": 0.384,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 301,
+   "completion": 38,
+   "seconds": 0.409,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 296,
+   "completion": 31,
+   "seconds": 0.328,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 314,
+   "completion": 38,
+   "seconds": 0.395,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 292,
+   "completion": 31,
+   "seconds": 0.319,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 280,
+   "completion": 25,
+   "seconds": 0.2,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 208,
+   "completion": 12,
+   "seconds": 0.132,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 310,
+   "completion": 38,
+   "seconds": 0.372,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 297,
+   "completion": 24,
+   "seconds": 0.2,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 309,
+   "completion": 38,
+   "seconds": 0.345,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 309,
+   "completion": 38,
+   "seconds": 0.377,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 304,
+   "completion": 31,
+   "seconds": 0.273,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 322,
+   "completion": 38,
+   "seconds": 0.35,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 300,
+   "completion": 31,
+   "seconds": 0.256,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 288,
+   "completion": 31,
+   "seconds": 0.262,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 249,
+   "completion": 15,
+   "seconds": 0.172,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 372,
+   "completion": 23,
+   "seconds": 0.201,
+   "finish": "stop"
+  }
+ ],
+ "key": "bc2a6cbcca139a4724ed0eb24771fad9660266baa5c38f206c46443fa7fd295e",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+ "protocol": "296b90300667bd42",
+ "answer_hash": "5addc769b21b7619721d54b6e45d2d90e9b306958cfbed9081fa918c74f6302d",
+ "gold_hash": "fb2c17177cadde193037d0a8ee8eb4b34a44c02aa742eb6d09400e7b02ba553c"
+}

@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from statistics import mean
 
-from . import export, pilot
+from . import export, pilot, strict
 from .llm import LLM
 
 SYSTEM = "You are a meticulous biomedical evaluator. Reply with JSON only."
@@ -89,26 +89,29 @@ def read_jsonl(path):
 
 class Judge:
     def __init__(self, cfg):
+        self.version = cfg.get("version", 1)
+        if self.version not in (1, 2):
+            raise ValueError(f"Unknown judge version {self.version}")
         self.llm = LLM(**cfg["llm"])
         self.model = cfg["llm"]["model"]
+        self.fingerprint = PROMPTS
+        if self.version == 2:
+            protocol = [PROMPTS, strict.MATCH, strict.CHECK, strict.CHECK_SCHEMA,
+                        strict.SUPPORT, strict.SUPPORT_SCHEMA, strict.CLAIMS, strict.CLAIM_SCHEMA,
+                        cfg["llm"], self.version]
+            self.fingerprint = hashlib.sha256(json.dumps(protocol, sort_keys=True).encode()).hexdigest()[:16]
 
     def ask(self, prompt, schema, max_tokens=4096):
-        return self.llm.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}], schema,
-                             max_tokens=max_tokens)
+        out, usage = self.llm.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}], schema,
+                                   max_tokens=max_tokens)
+        if self.version == 2 and (out is None or usage.get("finish") == "length"):
+            raise ValueError("Invalid or truncated v2 judgment. No score will be cached.")
+        return out, usage
 
-    def judge(self, row, gold):
-        sents = [next(iter(e.values())) for e in row["sentences"]]
-        refs = {str(r["reference_id"]): r for r in row["references"]}
-        nuggets, events = gold["nuggets"], gold.get("conflicts", [])
-        if not sents:
-            return dict(claims=[], events=[], extra=0, usage=[],
-                        counts=dict(output=0, matched=0, reference=len(nuggets), covered=0, tp=0, fp=0, fn=len(events)))
+    def assess_v1(self, claims, sents, refs, gold, *, paired=False):
+        """Score a specified split for v1 or a paired review, without overwriting a cached run."""
         usage = []
-        out, u = self.ask(CLAIMS.format(sentences="\n".join(f"{i}. {s['text']}" for i, s in enumerate(sents, 1))), S_CLAIMS)
-        usage.append(u)
-        claims = [c for c in (out or {}).get("claims", []) if 1 <= c.get("sentence", 0) <= len(sents) and c["text"].strip()]
-        if not claims:  # judge failure: fall back to one claim per sentence
-            claims = [dict(sentence=i, text=s["text"]) for i, s in enumerate(sents, 1)]
+        nuggets = gold["nuggets"]
         numbered = "\n".join(f"{i}. {c['text']}" for i, c in enumerate(claims, 1))
         out, u = self.ask(MATCH.format(question=gold["question"], claims=numbered,
                                        gold="\n".join(f"{n['id']}: {n['text']}" for n in nuggets)), S_MATCH)
@@ -123,22 +126,50 @@ class Judge:
         out, u = self.ask(SUPPORT.format(items="\n\n".join(items)), S_SUPPORT)
         usage.append(u)
         support = {r["claim"]: r["supported"] for r in (out or {}).get("results", [])}
+        # During paired sampling, missing v1 decisions are unknown, never negative labels.
+        claims = [dict(c, nuggets=match.get(i, None if paired else []),
+                       supported=support.get(i, None if paired else False))
+                  for i, c in enumerate(claims, 1)]
+        return claims, usage
+
+    def judge(self, row, gold):
+        sents = [next(iter(e.values())) for e in row["sentences"]]
+        refs = {str(r["reference_id"]): r for r in row["references"]}
+        nuggets, events = gold["nuggets"], gold.get("conflicts", [])
+        if not sents:
+            if self.version == 2:
+                strict.rubric(gold)
+            return dict(claims=[], events=[], extra=0, usage=[],
+                        counts=dict(output=0, matched=0, reference=len(nuggets), covered=0, tp=0, fp=0, fn=len(events)))
+        if self.version == 2:
+            claims, usage = strict.split(self.ask, sents)
+            usage.extend(strict.assess(self.ask, claims, sents, refs, gold))
+        else:
+            numbered_sents = "\n".join(f"{i}. {s['text']}" for i, s in enumerate(sents, 1))
+            out, u = self.ask(CLAIMS.format(sentences=numbered_sents), S_CLAIMS)
+            usage = [u]
+            claims = [c for c in (out or {}).get("claims", [])
+                      if 1 <= c.get("sentence", 0) <= len(sents) and c["text"].strip()]
+            if not claims:  # judge failure: fall back to one claim per sentence
+                claims = [dict(sentence=i, text=s["text"]) for i, s in enumerate(sents, 1)]
+            claims, calls = self.assess_v1(claims, sents, refs, gold)
+            usage.extend(calls)
         tp = fp = 0
         addressed = {}
         answer = " ".join(s["text"] for s in sents)
         gold_ev = "\n".join(f"{e['id']}: {e['text']}" for e in events) or "(none: the literature shows no notable disagreement)"
+        # Both protocols count omitted reference conflicts as unaddressed.
         out, u = self.ask(CONFLICT.format(question=gold["question"], gold=gold_ev, answer=answer), S_CONFLICT, 1024)
         usage.append(u)
         if out:
             ids = {e["id"] for e in events}
             addressed = {e["id"]: e["addressed"] for e in out["events"] if e["id"] in ids}
             tp, fp = sum(addressed.values()), max(0, int(out["extra"]))
-        good = [i for i in range(1, len(claims) + 1) if match.get(i) and support.get(i, False)]
-        covered = {g for i in good for g in match[i]}
+        good = [c for c in claims if c["nuggets"] and c["supported"]]
+        covered = {g for c in good for g in c["nuggets"]}
         counts = dict(output=len(claims), matched=len(good), reference=len(nuggets), covered=len(covered),
                       tp=tp, fp=fp, fn=len(events) - tp)
-        return dict(claims=[dict(c, nuggets=match.get(i, []), supported=support.get(i, False))
-                            for i, c in enumerate(claims, 1)],
+        return dict(claims=claims,
                     events=addressed, extra=fp, counts=counts, usage=usage)
 
 
@@ -235,19 +266,25 @@ def recall_report(run_dir, gold_path, pubmed_index=None):
     return text
 
 
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
 def judge_rows(rows, gold, judge, cache_dir, workers=6):
     """Judge every answered gold question, reusing cached judgments keyed by answer, gold and judge model."""
     cache_dir.mkdir(parents=True, exist_ok=True)
 
     def one(row):
         qid = row["metadata"]["info_need_id"]
-        key = hashlib.sha256(json.dumps([row, gold[qid], judge.model, PROMPTS], sort_keys=True).encode()).hexdigest()
+        key = digest([row, gold[qid], judge.model, judge.fingerprint])
         path = cache_dir / f"{qid}.json"
         if path.exists():
             cached = json.loads(path.read_text())
             if cached.get("key") == key:
                 return qid, cached
         j = dict(judge.judge(row, gold[qid]), key=key, judge=judge.model)
+        if judge.version == 2:
+            j.update(protocol=judge.fingerprint, answer_hash=digest(row), gold_hash=digest(gold[qid]))
         path.write_text(json.dumps(j, indent=1, ensure_ascii=False))
         return qid, j
 
@@ -265,7 +302,11 @@ def score_run(run_dir, judge_cfg, gold_path, workers=6):
     run_dir = Path(run_dir)
     gold = {g["qid"]: g for g in read_jsonl(gold_path)}
     rows = read_jsonl(run_dir / "answers.jsonl")
-    judged = judge_rows(rows, gold, Judge(judge_cfg), run_dir / "judge", workers)
+    judge = Judge(judge_cfg)
+    suffix = "_v2" if judge.version == 2 else ""
+    if judge.version == 2 and any(row["metadata"]["info_need_id"] not in gold for row in rows):
+        raise ValueError("Missing reference question for v2. Check --gold.")
+    judged = judge_rows(rows, gold, judge, run_dir / f"judge{suffix}", workers)
     per_q = []
     for row in rows:
         qid = row["metadata"]["info_need_id"]
@@ -278,8 +319,11 @@ def score_run(run_dir, judge_cfg, gold_path, workers=6):
                           **diagnostics(row, gold[qid], trace)))
     result = dict(run=run_dir.name, gold=str(gold_path), judge=judge_cfg["llm"]["model"], n=len(per_q),
                   per_question=per_q, **summarize(per_q))
-    (run_dir / "score.json").write_text(json.dumps(result, indent=1))
-    (run_dir / "score.md").write_text(render_score(result))
+    if judge.version == 2:
+        result.update(judge_version=2, protocol=judge.fingerprint,
+                      gold_sha256=hashlib.sha256(Path(gold_path).read_bytes()).hexdigest())
+    (run_dir / f"score{suffix}.json").write_text(json.dumps(result, indent=1))
+    (run_dir / f"score{suffix}.md").write_text(render_score(result))
     return result
 
 
@@ -298,12 +342,17 @@ def render_score(r):
                      f"{q['gnr']:.2f} | {q['gnf1']:.2f} | {q['tp']}/{q['fp']}/{q['fn']} | "
                      f"{q.get('gold_pmid_retrieved')}/{q.get('gold_pmid_top30')}/{q.get('gold_pmid_evidence')}/"
                      f"{q.get('gold_pmid_cited')} | {toks} | {q.get('seconds')} |")
+    if r.get("judge_version") == 2:
+        lines.insert(2, "Judge v2 · provisional strict proxy · uncalibrated. Compare only within the same rubric.\n")
     return "\n".join(lines) + "\n"
 
 
-def compare(run_dirs, w=0.5, empty=1, resamples=10000):
+def compare(run_dirs, w=0.5, empty=1, resamples=10000, v2=False):
     """Per-question proxy T2QS for several runs; paired bootstrap CI of each run's mean delta vs the first."""
-    runs = [json.loads((Path(d) / "score.json").read_text()) for d in run_dirs]
+    filename = "score_v2.json" if v2 else "score.json"
+    runs = [json.loads((Path(d) / filename).read_text()) for d in run_dirs]
+    if v2 and len({(r["protocol"], r["gold_sha256"]) for r in runs}) != 1:
+        raise ValueError("Use the same v2 judge and gold for all runs")
     per = [{q["q"]: w * (m := pilot.metrics(q, empty))["gnf1"] + (1 - w) * m["cca"] for q in r["per_question"]} for r in runs]
     qids = sorted(set.intersection(*(set(p) for p in per)))
     lines = [f"proxy T2QS (w={w}, empty={empty}) on {len(qids)} shared questions", "q\t" + "\t".join(r["run"] for r in runs)]

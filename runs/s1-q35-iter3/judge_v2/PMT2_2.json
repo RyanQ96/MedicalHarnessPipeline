@@ -1,0 +1,545 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Human apolipoprotein E (apoE) is enriched on the envelope of infectious hepatitis B virus (HBV) and plays an important role in HBV infection and morphogenesis.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "recheck: incorporated into the HBV envelope (virions)"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "1"
+   ]
+  },
+  {
+   "sentence": 2,
+   "text": "The interaction between apoE and the viral preS1 protein promotes HBV attachment by facilitating binding to cell surface heparan sulfate proteoglycans (HSPGs).",
+   "nuggets": [
+    "n3"
+   ],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n3": [],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "2",
+    "1"
+   ]
+  },
+  {
+   "sentence": 3,
+   "text": "Syndecan 2 proteoglycan (SDC2) promotes HBV infection likely through interactions with apoE and preS1, both of which are present on the surface of the HBV envelope and contain HSPG-binding sites.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "1"
+   ]
+  },
+  {
+   "sentence": 4,
+   "text": "The close association of HBV with lipoproteins like apoE is critical for virus entry and assembly, and plays an important role during viral pathogenesis and for viral evasion from neutralizing antibodies.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "3"
+   ]
+  },
+  {
+   "sentence": 5,
+   "text": "While specific ApoE isoform effects on HBV severity are not detailed in the provided evidence, ApoE gene polymorphisms have been investigated for their relationship with HBV infection status.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "4"
+   ]
+  }
+ ],
+ "events": {},
+ "extra": 0,
+ "counts": {
+  "output": 5,
+  "matched": 1,
+  "reference": 6,
+  "covered": 1,
+  "tp": 0,
+  "fp": 0,
+  "fn": 0
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 352,
+   "completion": 43,
+   "seconds": 0.461,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 351,
+   "completion": 42,
+   "seconds": 0.464,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 366,
+   "completion": 57,
+   "seconds": 0.671,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 355,
+   "completion": 46,
+   "seconds": 0.573,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 354,
+   "completion": 25,
+   "seconds": 0.311,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 286,
+   "completion": 24,
+   "seconds": 0.294,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 184,
+   "completion": 18,
+   "seconds": 0.251,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 306,
+   "completion": 31,
+   "seconds": 0.37,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 297,
+   "completion": 24,
+   "seconds": 0.314,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 291,
+   "completion": 31,
+   "seconds": 0.404,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 295,
+   "completion": 31,
+   "seconds": 0.372,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 319,
+   "completion": 31,
+   "seconds": 0.388,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 321,
+   "completion": 12,
+   "seconds": 0.15,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 285,
+   "completion": 24,
+   "seconds": 0.307,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 305,
+   "completion": 31,
+   "seconds": 0.408,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 296,
+   "completion": 24,
+   "seconds": 0.251,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 189,
+   "completion": 6,
+   "seconds": 0.085,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 290,
+   "completion": 25,
+   "seconds": 0.319,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 294,
+   "completion": 25,
+   "seconds": 0.299,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 318,
+   "completion": 31,
+   "seconds": 0.413,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 355,
+   "completion": 15,
+   "seconds": 0.163,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 300,
+   "completion": 24,
+   "seconds": 0.283,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 320,
+   "completion": 31,
+   "seconds": 0.368,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 311,
+   "completion": 24,
+   "seconds": 0.283,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 305,
+   "completion": 31,
+   "seconds": 0.342,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 309,
+   "completion": 31,
+   "seconds": 0.38,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 333,
+   "completion": 31,
+   "seconds": 0.36,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 335,
+   "completion": 12,
+   "seconds": 0.151,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 289,
+   "completion": 24,
+   "seconds": 0.304,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 309,
+   "completion": 31,
+   "seconds": 0.404,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 300,
+   "completion": 24,
+   "seconds": 0.259,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 294,
+   "completion": 31,
+   "seconds": 0.315,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 298,
+   "completion": 31,
+   "seconds": 0.348,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 322,
+   "completion": 31,
+   "seconds": 0.335,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 232,
+   "completion": 12,
+   "seconds": 0.133,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 288,
+   "completion": 24,
+   "seconds": 0.272,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 308,
+   "completion": 31,
+   "seconds": 0.286,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 299,
+   "completion": 24,
+   "seconds": 0.244,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 293,
+   "completion": 31,
+   "seconds": 0.354,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 297,
+   "completion": 31,
+   "seconds": 0.295,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 321,
+   "completion": 31,
+   "seconds": 0.342,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 308,
+   "completion": 12,
+   "seconds": 0.104,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 361,
+   "completion": 23,
+   "seconds": 0.285,
+   "finish": "stop"
+  }
+ ],
+ "key": "f4504682ca28dbaf2fdc0f002bfe688137cade2fed33db363692df376343ac82",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+ "protocol": "296b90300667bd42",
+ "answer_hash": "34dd0ba663c11bbbddcce22bc6dcabb48629df29275eb716a9d023eae6440c19",
+ "gold_hash": "76222e9960d7191e66e69675ee0a73cb520eaed5f657e89cd96e4362a60923d4"
+}

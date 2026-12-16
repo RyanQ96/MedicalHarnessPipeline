@@ -1,0 +1,743 @@
+{
+ "claims": [
+  {
+   "sentence": 1,
+   "text": "Menopausal hormone therapy (MHT) has been associated with an increased risk of coronary heart disease, stroke, and thromboembolic events in postmenopausal women, leading to significant clinical caution regarding its use for cardiovascular prevention.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ]
+   },
+   "supported": false,
+   "support_refs": []
+  },
+  {
+   "sentence": 2,
+   "text": "Estrogen replacement may lower LDL and increase HDL in women with existing coronary disease.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "2"
+   ]
+  },
+  {
+   "sentence": 2,
+   "text": "Estrogen replacement is linked to a greater incidence of coronary artery disease events and thromboembolisms in women with existing coronary disease.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "2"
+   ]
+  },
+  {
+   "sentence": 3,
+   "text": "There is no significant association between hormone therapy and the incidence of myocardial infarction in women with established coronary disease.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "4"
+   ]
+  },
+  {
+   "sentence": 3,
+   "text": "There is no significant association between hormone therapy and the incidence of stroke in women with established coronary disease.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ]
+   },
+   "supported": false,
+   "support_refs": []
+  },
+  {
+   "sentence": 4,
+   "text": "Clinical findings on the potential of MHT to mitigate postmenopausal cardiovascular risk are inconsistent, and the type of hormone formulation and duration of use have not been shown to significantly affect certain biomarkers like angiotensinogen levels.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "4",
+    "7"
+   ]
+  },
+  {
+   "sentence": 5,
+   "text": "Due to these mixed results and the major challenge of cardiovascular risk, the type of hormone replacement therapy and the timing of its initiation must be carefully considered to prevent adverse cardiovascular events.",
+   "nuggets": [],
+   "missing": {
+    "n1": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n2": [
+     "e1",
+     "e2",
+     "e3",
+     "e4",
+     "entails"
+    ],
+    "n3": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n4": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n5": [
+     "e1",
+     "e2",
+     "e3",
+     "entails"
+    ],
+    "n6": [
+     "e4",
+     "entails"
+    ]
+   },
+   "supported": true,
+   "support_refs": [
+    "8",
+    "9"
+   ]
+  }
+ ],
+ "events": {
+  "c1": true
+ },
+ "extra": 0,
+ "counts": {
+  "output": 7,
+  "matched": 0,
+  "reference": 6,
+  "covered": 0,
+  "tp": 1,
+  "fp": 0,
+  "fn": 1
+ },
+ "usage": [
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 363,
+   "completion": 42,
+   "seconds": 0.423,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 359,
+   "completion": 50,
+   "seconds": 0.561,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 358,
+   "completion": 50,
+   "seconds": 0.593,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 362,
+   "completion": 35,
+   "seconds": 0.441,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 350,
+   "completion": 41,
+   "seconds": 0.534,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 298,
+   "completion": 31,
+   "seconds": 0.412,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 344,
+   "completion": 38,
+   "seconds": 0.436,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 306,
+   "completion": 31,
+   "seconds": 0.391,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 317,
+   "completion": 31,
+   "seconds": 0.403,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 324,
+   "completion": 31,
+   "seconds": 0.382,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 309,
+   "completion": 38,
+   "seconds": 0.485,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 375,
+   "completion": 11,
+   "seconds": 0.155,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 267,
+   "completion": 31,
+   "seconds": 0.407,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 313,
+   "completion": 38,
+   "seconds": 0.44,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 275,
+   "completion": 31,
+   "seconds": 0.388,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 286,
+   "completion": 31,
+   "seconds": 0.371,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 293,
+   "completion": 31,
+   "seconds": 0.398,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 278,
+   "completion": 38,
+   "seconds": 0.462,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 241,
+   "completion": 12,
+   "seconds": 0.154,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 277,
+   "completion": 31,
+   "seconds": 0.349,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 323,
+   "completion": 38,
+   "seconds": 0.426,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 285,
+   "completion": 31,
+   "seconds": 0.382,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 296,
+   "completion": 31,
+   "seconds": 0.381,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 303,
+   "completion": 31,
+   "seconds": 0.372,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 288,
+   "completion": 38,
+   "seconds": 0.457,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 251,
+   "completion": 12,
+   "seconds": 0.128,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 274,
+   "completion": 25,
+   "seconds": 0.258,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 320,
+   "completion": 38,
+   "seconds": 0.427,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 282,
+   "completion": 31,
+   "seconds": 0.343,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 293,
+   "completion": 31,
+   "seconds": 0.3,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 300,
+   "completion": 31,
+   "seconds": 0.354,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 285,
+   "completion": 38,
+   "seconds": 0.381,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 357,
+   "completion": 12,
+   "seconds": 0.158,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 270,
+   "completion": 31,
+   "seconds": 0.323,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 316,
+   "completion": 38,
+   "seconds": 0.417,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 278,
+   "completion": 31,
+   "seconds": 0.332,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 289,
+   "completion": 31,
+   "seconds": 0.31,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 296,
+   "completion": 31,
+   "seconds": 0.31,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 281,
+   "completion": 38,
+   "seconds": 0.304,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 353,
+   "completion": 11,
+   "seconds": 0.119,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 297,
+   "completion": 31,
+   "seconds": 0.286,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 343,
+   "completion": 38,
+   "seconds": 0.33,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 305,
+   "completion": 31,
+   "seconds": 0.309,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 316,
+   "completion": 31,
+   "seconds": 0.304,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 323,
+   "completion": 25,
+   "seconds": 0.221,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 308,
+   "completion": 38,
+   "seconds": 0.349,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 349,
+   "completion": 15,
+   "seconds": 0.136,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 285,
+   "completion": 31,
+   "seconds": 0.262,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 331,
+   "completion": 38,
+   "seconds": 0.332,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 293,
+   "completion": 31,
+   "seconds": 0.264,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 304,
+   "completion": 31,
+   "seconds": 0.241,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 311,
+   "completion": 31,
+   "seconds": 0.28,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 296,
+   "completion": 38,
+   "seconds": 0.296,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 245,
+   "completion": 15,
+   "seconds": 0.138,
+   "finish": "stop"
+  },
+  {
+   "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "prompt": 443,
+   "completion": 23,
+   "seconds": 0.18,
+   "finish": "stop"
+  }
+ ],
+ "key": "ff57c4f697b4c8cea4467d8443430eb830953d9a51211a4f72369d14ab47b4ca",
+ "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+ "protocol": "296b90300667bd42",
+ "answer_hash": "159d08ba2a01d20cb79e2e6a81b4afedb1e623b560cb1f88e64dfe886934354f",
+ "gold_hash": "8bf407bc50093efbf8bad7a2bdb134043f133dfcee2e70563e58fd1f60b37495"
+}
