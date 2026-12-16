@@ -1,0 +1,5 @@
+extends = "w4_focus.toml"
+name = "w4-review"
+
+[clinical_review]
+reviews = 10

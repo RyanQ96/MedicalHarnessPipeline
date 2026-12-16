@@ -1,0 +1,14 @@
+extends = "w3_light.toml"
+name = "w4-focus"
+
+[focus]
+recent_from = 2024
+titles = 88
+articles = 8
+max_chars = 49000
+max_sentences = 10
+
+[registry]
+min_reports = 2
+limit = 4
+depth = 64

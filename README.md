@@ -253,6 +253,42 @@ combine their question-specific traces before pairing with a single W2 run. Keep
 same draft and study cache for both W3 passes. Replay the exact proposed sentences
 with `--from-proposal`. For a new experiment use a new bank and output directories.
 
+## Clinical and experimental evidence selection
+
+The [W4 report](docs/results/2026-12-16-w4-focus.md) separates paired replay from a
+fresh retrieval run. Use the W3 servers, the W2 indexes and the same Python environment
+as above. To replay a saved search plan, add `--plans-from data/w4/plan-demo.jsonl`
+to the run command with the six original plans. Without this flag the model plans anew.
+
+```bash
+"$python" -m medharness run --config configs/w4_focus.toml \
+    --questions eval/demo_questions.jsonl --out data/w4-repro
+"$python" -m medharness score data/w4-repro --judge configs/judge_v2.toml
+"$python" scripts/demo_funnel.py data/w4-repro
+"$python" -m scripts.audit_disagreements --run data/w4-repro
+```
+
+For a paired replay, use saved W2 drafts, hybrid rewrites and traces. These examples
+use the original experiment directories. For just the Demo, keep only the first
+`--pair`, add `--questions eval/demo_questions.jsonl` and score with the default
+Judge v2 reference file. For all 26 questions the three pairs must have disjoint IDs.
+
+```bash
+"$python" scripts/paired_focus.py --pair data/w2/draft data/w2/hybrid/rewrite \
+    --pair data/w2/new/baseline data/w2/new/hybrid/rewrite \
+    --pair data/w3/fresh/draft data/w3/fresh/hybrid/rewrite --out data/w4-paired
+cat data/w2/gold.jsonl eval/dev_multisource_gold.jsonl eval/dev_linked_gold.jsonl \
+    > data/w4-paired/gold.jsonl
+"$python" -m medharness score data/w4-paired --judge configs/judge_v2.toml \
+    --gold data/w4-paired/gold.jsonl
+```
+
+Only scoring and diagnostics use reference data. See the [source audit](docs/results/2026-12-16-w4-funnel.md),
+[disagreement review](docs/results/2026-12-16-w4-judge.md) and
+[trial registry experiment](docs/results/2026-12-16-w4-links.md).
+`configs/w4_review.toml` enables the exploratory mortality check prompted by a single
+regression. Keep its results separate from the main comparison.
+
 ## Layout
 
 ```

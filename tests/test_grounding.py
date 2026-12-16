@@ -54,6 +54,41 @@ class GroundingTests(unittest.TestCase):
         self.assertEqual(set(result["flags"]), {"negation_drift", "causal_drift", "qualifier_drift"})
         self.assertEqual(result["status"], "supported")
 
+    def test_numbered_alias_distinct_from_quantities(self):
+        cited = ["SDC2 is an attachment receptor."]
+        for alias in ("syndecan-2 (SDC2)", "syndecan 2 (SDC2)"):
+            text = f"The receptor is {alias}."
+            model = verifier()
+            self.assertEqual(verify(model, text, cited)[0]["status"], "supported")
+            self.assertEqual(json.loads(model.chat.call_args.args[0][-1]["content"])["sentence"], text)
+            self.assertEqual(verify(verifier("partial"), text, cited)[0]["status"], "partial")
+        for text, source in [
+            ("Syndecan-3 (SDC2).", cited),
+            ("Syndecan-2 (SDC2).", ["SDC21 and SDC1."]),
+            ("Syndecan 2 (SDC2).", ["Other proteins."]),
+            ("Signal 2 (SDC2).", cited),
+            ("Syndecan 2 (SDC2) was found in 2 samples.", cited),
+            ("Syndecan-2 (SDC2) was found in 2% of samples.", cited),
+        ]:
+            with self.subTest(text=text):
+                self.assertIn("number", verify(verifier(), text, source)[0]["flags"])
+
+    def test_age_notation_keeps_duration_and_inequality_checks(self):
+        for text, span in [
+            ("Mean age 63 years.", "Mean age, 63 y."),
+            ("Adults over 70 years of age.", "Adults greater than 70 years of age."),
+        ]:
+            self.assertEqual(verify(verifier(), text, [span])[0]["status"], "supported")
+        for text, span, flag in [
+            ("Mean age 63 years.", "Mean age, 63 months.", "unit"),
+            ("Mean age 63 years.", "Position 63 y.", "unit"),
+            ("Age 63 years.", "Mean age, 64 y.", "number"),
+            ("Adults over 70 years of age.", "Adults ≥70 years of age.", "inequality"),
+            ("Observed over 5 years.", "Observed for >5 years.", "inequality"),
+        ]:
+            with self.subTest(text=text):
+                self.assertIn(flag, verify(verifier(), text, [span])[0]["flags"])
+
     def test_repair_only_for_partial_and_without_new_quantities(self):
         for status in ("partial", "contradicted", "insufficient", "supported"):
             for proposed in ("Reduced risk.", "Reduced risk by 70%."):

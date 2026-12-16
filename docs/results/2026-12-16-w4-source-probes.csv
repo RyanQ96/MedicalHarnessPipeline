@@ -1,0 +1,41 @@
+qid,id,scope,spans,note,hash
+PMT2_1,n1,direct,35747462#a0 35747462#a1,另篇摘要明确了 C481 位于活性位点,409cc34cb525adf1
+PMT2_1,n2,partial,34248972#a2 41010009#a2,获批和存活有出处，未完整定位 CLL 激活环节,780cdde6222df827
+PMT2_1,n3,direct,PMC5736707:23.s0 PMC5736707:23.s1 PMC5736707:33.s1,同组复发及耐药资料覆盖 BTK,b69c5ad488e05ef8
+PMT2_1,n4,direct,PMC5736707:23.s0 PMC5736707:23.s1 PMC5736707:33.s1,同组复发及耐药资料覆盖 PLCG2,ba9d353b23b74052
+PMT2_1,n5,partial,PMC5736707:27.s5 PMC5736707:28.s2 PMC5736707:33.s9,Richter 转化病例 A42 的克隆增殖，候选驱动变异，不能泛化,b30df21cf66a2e51
+PMT2_1,n6,direct,PMC5736707:23.s0 PMC5736707:23.s1 PMC5736707:23.s4 PMC5736707:33.s6,靶向测序与 WES 的适用病例及克隆多样性应分清,7ae6d2c17ee3dfea
+PMT2_2,n1,direct,PMC6687101:1.s2,第二摘要含富集、包膜定位及实验,2e8168f1f86e50e2
+PMT2_2,n2,partial,34293069#a4 PMC8345860:22.s5 PMC8345860:25.s13,有人原代肝细胞感染证据，LDLR 介导的附着机制仍是推断,82689a05f0e2d480
+PMT2_2,n3,partial,PMC6687101:23.s4 PMC6687101:23.s6,支持 HSPG 参与的可能性，注意区分 HBV 和 HCV,1bd0c2abe093fea8
+PMT2_2,n4,direct,34293069#a4 PMC8345860:25.s9,同一 LDLR 抗体对感染和附着的影响要同时说明,d85d9915580f1ccc
+PMT2_2,n5,direct,PMC8345860:5.s8 PMC8345860:19.s12,区分 LDLR 缺失与 apoE 缺失，区别复制与附着,a3cc9205f2ae6962
+PMT2_2,n6,direct,PMC8345860:25.s14 PMC8345860:22.s4 PMC8345860:22.s5,体外抑制实验及对受体作用的推断,9671e862e5b66004
+PMT2_3,n1,partial,PMC8137905:14.s0 PMC8137905:14.s1 PMC8137905:24.s4,可见免疫机制，未证实首次发现时间,582eb6e7b348b08d
+PMT2_3,n2,partial,34025660#a2 PMC8137905:19.s0 PMC8137905:19.s8,小鼠 CD8 细胞体外加入 VEGF-A，不能据此认定来自肿瘤,bab8340388ac9cf3
+PMT2_3,n3,direct,PMC8137905:22.s2 PMC8137905:24.s4 PMC8137905:24.s5,缺氧、血管与免疫联系，有体外实验限制,64e23c9277ba15d7
+PMT2_3,n4,direct,36459240#a5 36459240#a10,患者及 VEGF 靶向治疗与内皮无反应性,17fff4e08365272f
+PMT2_3,n5,direct,36459240#a6 36459240#a9 36459240#a10,浸润和 ICAM-1 增加，注意体外正常化与患者表达升高的区别,ba0721da999b157d
+PMT2_4,n1,direct,PMC10387117:8.s0 PMC10387117:10.s0,正常人肺与 CellRef 分类名单，Guo 姓名可从书目确认,744fdbfac74f5197
+PMT2_4,n2,unlocated,,原始 XML 提及另附的分类表，未能从 XML 确认六个簇,e70b4a8a696522bc
+PMT2_4,n3,unlocated,,两篇原始 XML 均缺 CYP27A1,9b8df8fe2ea76adb
+PMT2_4,n4,unlocated,,两篇原始 XML 均缺 TYMS CENPW MND1,e653a671f3654ce6
+PMT2_4,n5,unlocated,,两篇原始 XML 均缺 CCL20 FAM89A,734637803c3c9842
+PMT2_4,n6,unlocated,,两篇原始 XML 均缺 MT1M MT1E,889798c8e434f311
+PMT2_4,n7,unlocated,,两篇原始 XML 均缺 F13A1 FOLR2,c5f3c1f225c4fe66
+PMT2_4,n8,unlocated,,两篇原始 XML 均缺基因名 HAMP,570d2a918ac4f14e
+PMT2_5,n1,unlocated,,快照外报告，另篇 USPSTF 低剂量综述入选的试验数不同,a65e3b5a5cee2aa5
+PMT2_5,n2,unlocated,,未找到同剂量范围与绝对风险范围的完整对应,073b7f01bf621b5b
+PMT2_5,n3,partial,31679516#a9,另一项荟萃分析心梗下降 14% 而缺血性卒中下降 10%,8880d4d9199abc7a
+PMT2_5,n4,direct,PMC4269341:28.s0 PMC4269341:28.s3,实际引用的是另一篇一级预防资料,cb5ff97d04c3a272
+PMT2_5,n5,unlocated,,未确认同一分析和同一人群中两个出血终点的特定数值,a9cf4a62c9077085
+PMT2_5,n6,direct,40796244#a0 37127334#a0 37127334#a1,区分老年人和年龄 40 至 59 岁、十年风险至少 10% 的人群,721100cae76c1e2e
+PMT2_5,n7,unlocated,,未确认他汀普及后分终点的完整结论,4ad0154671f841f1
+PMT2_5,n8,direct,40796244#a1 40796244#a3 40796244#a6,保留 ASPREE 名称、入组人群及试验内外总观察期,43b16486570df389
+PMT2_5,n9,direct,40796244#a1 40796244#a7 40796244#a8,试验后 MACE 与全期间大出血的时间窗不同,b7e6ef4f38f9552d
+PMT2_6,n1,direct,41066010#a2,风险因素与事件并列,ffcb4b63dcb82bc7
+PMT2_6,n2,partial,41066010#a3,该综述对应句未明示 WHI，避免把全部方案混用,ab54f3db19cdb02e
+PMT2_6,n3,direct,41066010#a4,低剂量经皮雌激素及微粒化孕酮,9e0391a6a56548d0
+PMT2_6,n4,direct,41379766#a0 41379766#a4,早启动的两类阈值及可能获益,5e6933df5279c317
+PMT2_6,n5,direct,41379766#a0 41379766#a4,该综述以 65 岁及以上界定延迟启动,4d7c1380f61ac200
+PMT2_6,n6,direct,41066010#a5 41066010#a8,患者特征、时间、途径和制剂,a441d97911c3e56f

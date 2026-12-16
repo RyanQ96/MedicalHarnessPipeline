@@ -488,6 +488,9 @@ class Harness:
             self.compose(s)
         self.verify(s)
         if self.cfg.get("expansion") and self.acquire(s):
+            if self.cfg.get("focus"):
+                from . import focus
+                return focus.update(self, s)
             if self.cfg.get("verifier"):
                 from . import adaptive
                 adaptive.update(self, s)

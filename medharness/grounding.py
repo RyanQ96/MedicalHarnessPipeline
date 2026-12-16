@@ -41,13 +41,32 @@ _CUES = {
 }
 
 
-def _normalize(text):
+_NUMBERED_ALIAS = re.compile(r"\b([A-Za-z]{5,})[- ](\d{1,2})\s+\(([A-Z]{3,8})\2\)")
+
+
+def _normalize(text, excerpts=()):
+    # An expanded name can repeat the suffix of a cited symbol, e.g. syndecan-2 (SDC2).
+    # Require the initial and ordered letters of the abbreviation, the same number,
+    # and the exact symbol in the evidence. Never add the suffix to the cited quantities.
+    def compact_alias(match):
+        name, number, code = match.groups()
+        symbol = code + number
+        letters = iter(name[1:].upper())
+        if (code[0] == name[0].upper() and all(c in letters for c in code[1:])
+                and any(re.search(rf"\b{symbol}\b", span) for span in excerpts)):
+            return symbol
+        return match.group()
+
+    if excerpts:
+        text = _NUMBERED_ALIAS.sub(compact_alias, text)
     text = text.casefold().replace("−", "-").replace("≤", "<=").replace("≥", ">=")
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)
     text = re.sub(r"(?<=\d)\s*per\s*cent\b", "%", text)
     text = re.sub(r"(?<=[\d%])\s*[-–—]\s*(?=[+-]?\d)", " to ", text)
     text = re.sub(r"(?<!\w)([+-])\s+(?=\d)", r"\1", text)
-    text = re.sub(r"\bover\s+(?=\d+(?:\.\d+)?\s*%)", ">", text)
+    # Keep durations like "over 5 years" distinct from age thresholds.
+    text = re.sub(r"\b(aged?\s*[,=:]?\s+\d+(?:\.\d+)?)\s+y\b", r"\1 years", text)
+    text = re.sub(r"\bover\s+(?=\d+(?:\.\d+)?\s*(?:%|years? of age\b))", ">", text)
     for phrase, op in (("at least", ">="), ("at most", "<="), ("less than", "<"), ("more than", ">"),
                        ("under", "<"), ("younger than", "<"), ("greater than", ">")):
         text = re.sub(rf"\b{phrase}\s+(?=\d)", op, text)
@@ -81,7 +100,7 @@ def verify(llm, text, excerpts):
     """Return a verdict and safe usage metadata. Repairs are proposals for rechecking."""
     if not excerpts or not all(isinstance(x, str) and x.strip() for x in excerpts):
         return dict(status="insufficient", issue="Missing cited text.", repair="", flags=[]), None
-    claim = _normalize(text)
+    claim = _normalize(text, excerpts)
     sources = [_normalize(x) for x in excerpts]
     flags = _mismatches(claim, sources)
     mismatch = bool(flags)
@@ -109,6 +128,6 @@ def verify(llm, text, excerpts):
     repair = out["repair"].strip() if status == "partial" else ""
     if status == "supported" and mismatch:
         status, issue = "partial", "Quantitative detail not matched in cited text."
-    if repair and (repair == text.strip() or _mismatches(_normalize(repair), sources)):
+    if repair and (repair == text.strip() or _mismatches(_normalize(repair, excerpts), sources)):
         repair = ""
     return dict(status=status, issue=issue, repair=repair, flags=flags), usage

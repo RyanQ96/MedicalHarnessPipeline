@@ -202,7 +202,7 @@ def choose(llm, question, candidates, limit):
     return list(dict.fromkeys(ids))[:limit], usage
 
 
-def reconcile(h, s, original):
+def reconcile(h, s, original, *, preserve_order=False, limit=None):
     from .llm import LLM
 
     verifier = LLM(**h.cfg["verifier"])
@@ -230,8 +230,13 @@ def reconcile(h, s, original):
             unavailable |= attempt["verdict"]["status"] == "unavailable"
         if result and all(a["text"] != result["text"] for a in eligible.values()):
             eligible[k] = result
-    ids, usage = ([], None) if unavailable else choose(
-        h.llm, s.question, eligible, h.cfg["compose"]["max_sentences"])
+    limit = limit or h.cfg["compose"]["max_sentences"]
+    ids, usage = [], None
+    if not unavailable:
+        if preserve_order:
+            ids = [k for k in eligible if k.startswith("A")][:limit]
+        if len(ids) < 2:
+            ids, usage = choose(h.llm, s.question, eligible, limit)
     changes = []
     if ids:
         s.answer = [eligible[k] for k in ids]
