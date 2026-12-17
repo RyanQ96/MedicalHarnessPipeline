@@ -355,8 +355,14 @@ with effect estimates and confidence limits. Be explicit about absolute threshol
 def compose(h, s, kind, cfg):
     from .pipeline import _MARKERS
     start = time.time()
+    visible, suffix = None, None
+    if getattr(h, "cfg", {}).get("writer_input"):
+        from .study_graph import writer_input
+        visible, suffix = writer_input(h, s)
     lines, emap, last = [], {}, None
     for n, sid in enumerate(s.evidence, 1):
+        if visible is not None and sid not in visible:
+            continue
         sp = s.spans[sid]
         if last != sp["key"]:
             last = sp["key"]
@@ -399,7 +405,7 @@ Report the higher-risk and lower-risk situations separately. Include complete co
 without losing the subject or a second related endpoint. Do not introduce this illustrative trial."""
     if scoped:
         from .result_memory import hints
-        prompt += hints(h, s)
+        prompt += hints(h, s) if suffix is None else suffix
         start = time.time()
     out, usage, error = _ask(h.llm, _WRITE, prompt, schema, 2048)
     rows = []

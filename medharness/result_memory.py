@@ -203,10 +203,9 @@ def _render_views(rows):
             for mode, data in (("table", table), ("graph", graph))}
 
 
-def _paired_views(evidence, memory):
+def paired_records(evidence, memory):
     """Accept whole results in evidence order only when both encodings fit the writer budget."""
     rows = []
-    views = {"table": "", "graph": ""}
     for n, sid in enumerate(evidence, 1):
         for fact in memory.get(sid, ()):
             if len(fact["quote"]) > 512:
@@ -218,7 +217,11 @@ def _paired_views(evidence, memory):
             if max(map(len, candidate.values())) > 6000:
                 continue
             rows.append(row)
-            views = candidate
             if len(rows) == 20:
-                return views
-    return views
+                return rows
+    return rows
+
+
+def _paired_views(evidence, memory):
+    rows = paired_records(evidence, memory)
+    return _render_views(rows) if rows else {"table": "", "graph": ""}

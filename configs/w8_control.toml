@@ -1,0 +1,8 @@
+extends = "w6_claims.toml"
+name = "w8-control"
+
+[allocation]
+policy = "C"
+
+[result_view]
+mode = "graph"

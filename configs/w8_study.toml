@@ -1,0 +1,6 @@
+extends = "w8_control.toml"
+name = "w8-study"
+
+[writer_input]
+study = true
+fraction = 0.55
