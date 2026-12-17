@@ -253,6 +253,9 @@ def reconcile(h, s, original, *, preserve_order=False, limit=None):
         s.answer = original
     s.log("compose", start, usage, answer=s.answer, sentences=len(s.answer), decisions=statuses,
           selected=ids, changes=changes, kept_previous=not ids, verifier_unavailable=unavailable)
+    if preserve_order and len(ids) < limit and h.cfg.get("preserve"):
+        from .preserve import restore
+        restore(s, original, h.cfg)
 
 
 def update(h, s, bank=None):

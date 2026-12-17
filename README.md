@@ -289,6 +289,66 @@ Only scoring and diagnostics use reference data. See the [source audit](docs/res
 `configs/w4_review.toml` enables the exploratory mortality check prompted by a single
 regression. Keep its results separate from the main comparison.
 
+## Judge calibration and draft preservation
+
+The [W4.5 report](docs/results/2026-12-16-w45-calibration.md) documents model revisions,
+runtime compatibility, token budgets, controls and known biases. These opt-in diagnostics
+leave the original scorer intact. Use a local SGLang endpoint whose snapshot directory
+is named by its commit hash. See the report for the FP8 text-only setup.
+
+```bash
+set -e
+py=.venv/bin/python
+arm=data/w45/q4-high
+review=("$py" -m scripts.benchmark_judges --port 30454 --model Qwen/Qwen4-35B-A3B-FP8 \
+    --revision 96ea0a8503cae69ab63ba4710bce595e50d2998e --effort high)
+"${review[@]}" --pairs eval/judge_contrasts.jsonl --out "$arm/stress.jsonl"
+"${review[@]}" --pairs data/w2/calibration/blind.jsonl --out "$arm/blind.jsonl"
+base=data/w4/v12
+"${review[@]}" --answers "$base/answers.jsonl" --fixed-v2 "$base/judge_v2" --out "$arm/fixed.jsonl"
+"${review[@]}" --answers "$base/answers.jsonl" --out "$arm/demo.jsonl"
+"${review[@]}" --answers "$base/answers.jsonl" --recheck "$arm/demo.jsonl" --out "$arm/demo-check.jsonl"
+```
+
+Change arm directory for every model or reasoning setting. Fixed v2 replays per-claim
+grounding and matching. Count distinct matched facts with support within each question.
+The two context passes use one row per reference. They only estimate coverage. Inspect
+the recheck summary for losses from citation support, imperfect quotes and semantic vetoes.
+Resume incomplete jobs with the same commands. Count missing items separately.
+
+For the 20 sourced development questions, run the controls builder once. The combined
+gold file contains all 26 questions as in the W4 paired replay. The builder uses only
+questions with a source excerpt for every fact. IDs encode the condition for analysis
+and are never sent to the model.
+
+```bash
+controls=data/w45/controls
+"$py" -m scripts.coverage_controls --gold data/w4/gold.jsonl --out "$controls"
+ctrl=("${review[@]}" --answers "$controls/answers.jsonl" --gold "$controls/gold.jsonl")
+"${ctrl[@]}" --out "$arm/controls.jsonl"
+"${ctrl[@]}" --recheck "$arm/controls.jsonl" --out "$arm/controls-check.jsonl"
+```
+
+For the targeted panel, prepare the three historical review arms q3-off, q4-off and
+q4-high first. Keep the mapping and predictions private. The panel command deliberately
+checks the archived W4 answers because its six selected cases use exact sentence positions.
+Use the HTML alone for review. The reviewer can export JSONL to resume later.
+
+```bash
+panel=data/w45/panel
+"$py" -m scripts.calibration_panel --prepare --panel "$panel"
+"$py" scripts/blind_calibration.py --input "$panel/blind.jsonl" --out "$panel/review.html"
+"${review[@]}" --pairs "$panel/blind.jsonl" --out "$arm/panel.jsonl"
+"$py" -m scripts.calibration_panel --panel "$panel" --review returned.jsonl \
+    --prediction "q4-high=$arm/panel.jsonl"
+```
+
+To replay the optional W5 draft preservation rule on a completed W4 Focus run, use
+`"$py" -m scripts.replay_preservation data/w4/v12 --out data/w5-preserve`. Keep its
+source directory because unchanged traces are linked. Score both arms with the same
+v2 endpoint and the same `--shared-judgments` directory. For fresh runs the option
+is in `configs/w5_preserve.toml`. W4 remains the baseline.
+
 ## Layout
 
 ```

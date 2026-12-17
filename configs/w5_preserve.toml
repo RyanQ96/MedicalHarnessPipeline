@@ -1,0 +1,6 @@
+extends = "w4_focus.toml"
+name = "w5-preserve"
+
+[preserve]
+# Only one original sentence may fill a vacant slot after ordered focus revision.
+max_overlap = 0.50
