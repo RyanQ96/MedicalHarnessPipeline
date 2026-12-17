@@ -1,0 +1,35 @@
+# MedHarness research dashboard
+
+Open [`index.html`](index.html) directly in a browser. This is the self-contained **English offline report**; no server, model, package install or API key is needed. Use **Workflow → Full run · Q6** or open `index.html#workflow/run/6-plan`. The question selector keeps the same step when switching samples. `#workflow/run/6-claim_decision` opens the candidate decisions, and `#workflow/run/5-focus_core` shows the ASPREE cutoff.
+
+## Update the page
+
+The HTML is both the distribution file and the portable snapshot. JavaScript, CSS and the outer shell live under `src/`; edit those rather than the generated UI. The W6 execution snapshot is pinned to the six saved questions in the report, not to the latest Git HEAD. The research diagram describes intended capabilities separately from the recorded path.
+
+From the repository root, with Python 3.11 or newer:
+
+```bash
+python3 docs/dashboard/build.py --check
+# After editing src/:
+python3 docs/dashboard/build.py
+python3 docs/dashboard/build.py --check
+```
+
+No archives are needed to rebuild the UI. `build.py` reads the inline JSON in `index.html`, validates it and atomically replaces the page. An older copy can supply the data using `--snapshot /path/to/report.html`. To refresh the execution layer for the **same recorded answers**, use:
+
+```bash
+python3 docs/dashboard/build.py --run data/w6/release/end_to_end
+```
+
+This reads the saved traces, exports and score files only. It checks question IDs, the answer file hash, targets, judge protocol, round rankings, scored claims and token totals. It never invokes generation. A new experiment needs a new version label and corresponding plan, evidence audit, candidate decisions, prompts and scores. Do not attach a new run to old target judgments. For a new snapshot, `build.embedded()` returns the current report data, `build.read_run(data, run_dir)` attaches the event layer after updating related records, and `build.render(data)` creates the standalone HTML. Review any narrative counts and the assertions before publishing an updated snapshot.
+
+## Interpretation
+
+- 29 display steps group 555 generation events across six W6 questions, plus each archived export and offline Judge v2 result. A saved plan does not incur a planner call. The short and registry paths did not execute on these questions.
+- Each generation event is assigned once. Rerank time is nested in the retrieval event; the explorer subtracts it from retrieval and displays it on the corresponding rerank row. Timings are sums of logged durations, not elapsed time. Zero is the timer's recorded precision; missing timers are not estimated. Encoder batches are not chat calls. Judge costs are separate.
+- The two rerank views expose the recorded top input IDs and logits. Per-round final ranks are reconstructed from the document scores with article ID as the tiebreaker. The logs do not contain raw dense similarities or every initial keyword hit. Only the final answer has a v2 score. Candidate and result-memory text is unverified model output until checked.
+- D = initial draft, A = focused alternative, S = final answer sentence. The per-candidate view links the actual readbacks and verification calls with final selection. Exported references can pool multiple source spans from one paper.
+
+## Tests
+
+`python3 docs/dashboard/build.py --check` is the deterministic content check. Each `tests/check*.js` file is a standalone browser-console function; evaluate it as `(<file contents>)()` with the dashboard loaded. Run separately at desktop and mobile sizes. Expect `errors: []` for each. `check_run.js` walks all 174 question/step views and all 91 candidate histories. `check_map.js` exercises the architecture and `check.js` covers the older tabs. Browser back/forward and hash URLs use client-side state only. Commit the refreshed HTML, assets and tests together. Do not commit local indices, original run directories or model caches as dashboard dependencies.

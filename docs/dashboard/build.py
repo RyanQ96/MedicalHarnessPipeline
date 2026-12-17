@@ -1,0 +1,317 @@
+"""Build or verify the offline SPARK dashboard, using only the Python standard library.
+
+The checked-in HTML carries the last validated snapshot. No local run tree is
+required to edit the UI. To replace just the recorded W6 traces, supply --run.
+A new experiment must get a new evaluation and evidence audit first.
+"""
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE / "src"
+PAGE = HERE / "index.html"
+START = '<script type="application/json" id="data">'
+JS = ("overview", "examples", "diagram", "work", "audit", "run", "execution", "routes")
+
+
+def require(ok, why):
+    if not ok:
+        raise ValueError(why)
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def embedded(path=PAGE):
+    html = path.read_text(encoding="utf-8")
+    return json.loads(html.split(START, 1)[1].split("</script>", 1)[0])
+
+
+def group_events(events):
+    """Each log entry belongs to one row. Reranker time is nested, never added twice."""
+    picks = Counter()
+    result = {}
+    after_write = after_readback = False
+    for i, event in enumerate(events):
+        stage = event["stage"]
+        picks[stage] += 1
+        after_write |= stage == "focus_write"
+        after_readback |= stage == "readback"
+        if stage == "retrieve":
+            key = ("initial", "hybrid", "focus")[event["round"]]
+        elif stage == "select":
+            key = ("first", "protected", "window")[picks[stage] - 1]
+        elif stage == "compose":
+            key = "final" if "selected" in event else "draft"
+        elif stage == "intervals":
+            key = "interval2" if after_write else "interval1"
+        elif stage == "action":
+            key = "expand"
+        elif stage == "result_memory":
+            key = "supplement" if after_write else "memory"
+        elif stage in ("locate_result", "check_sentence"):
+            key = ("locate" if stage == "locate_result" else "verify") + (
+                "2" if after_readback else "1"
+            )
+        else:
+            key = stage
+        result.setdefault(key, []).append(i)
+    return result
+
+
+def pack_question(run, q, exported, score):
+    qid = q["qid"]
+    trace = run / "traces" / f"{qid}.json"
+    judgment = run / "judge_v2" / f"{qid}.json"
+    t, j = load(trace), load(judgment)
+    ev = t["events"]
+    require(
+        t["qid"] == qid and t["question"] == q["question"], "Question mismatch " + qid
+    )
+    require(
+        j["claims"] == q["claims"] and j["counts"] == q["counts"], "Stale judge " + qid
+    )
+    require(
+        t["plan"] == q["run"]["plan"] and ev[-1]["selected"] == q["selected"],
+        "Stale run " + qid,
+    )
+    require(exported["metadata"]["info_need_id"] == qid, "Bad export ID")
+    require(
+        [v["text"] for v in t["answer"]]
+        == [next(iter(s.values()))["text"] for s in exported["sentences"]],
+        "Answer mismatch",
+    )
+    require(all(score[k] == v for k, v in t["cost"].items()), "Cost mismatch " + qid)
+    used = [e["usage"] for e in ev if e.get("usage")]
+    require(
+        len(used) == score["llm_calls"]
+        and sum(u["prompt"] for u in used) == score["prompt_tokens"]
+        and sum(u["completion"] for u in used) == score["completion_tokens"],
+        "Usage mismatch",
+    )
+    require(
+        abs(sum(e["seconds"] for e in ev) - score["seconds"]) <= 0.0051,
+        "Duration mismatch",
+    )
+    require(
+        not any("raw" in (e.get("usage") or {}) for e in ev),
+        "Unexpected raw model text",
+    )
+    # Only titles, dates and round scores for retrieved papers. No corpus dump.
+    titles = {k: [d["title"], d.get("year")] for k, d in t["docs"].items()}
+    ranks = []
+    for e in (x for x in ev if x["stage"] == "retrieve"):
+        r = str(e["round"])
+        rows = [(k, d["rounds"][r]) for k, d in t["docs"].items() if r in d["rounds"]]
+        rows.sort(key=lambda p: (-p[1], p[0]))
+        require(
+            [k for k, _ in rows[:30]] == [k for k, _ in e["top"]], "Ranking mismatch"
+        )
+        rr = e.get("rerank")
+        if rr:
+            require(
+                len(rr["keys"]) == len(rr["logits"]) and rr["seconds"] <= e["seconds"],
+                "Invalid rerank",
+            )
+        ranks.append([[k, round(v, 10)] for k, v in rows])
+    require(
+        len(ranks) == 3
+        and len(titles) == len(set(k for rows in ranks for k, _ in rows)),
+        "Invalid rounds",
+    )
+    groups = group_events(ev)
+    for e in ev:
+        if e["stage"] == "claim_decision":
+            c = q["candidates"][e["sentence_id"]]
+            require(
+                e["action"] == c["action"] and bool(e["result"]) == bool(c["updated"]),
+                "Changed claim decision",
+            )
+        if e["stage"] == "select":
+            require(all(k in t["spans"] for k in e["spans"]), "Missing evidence line")
+    require(len(groups["claim_decision"]) == len(q["candidates"]), "Missing candidate")
+    require(
+        len(q["selected"]) == score["sentences"]
+        and len(exported["references"]) == score["references"],
+        "Bad export counts",
+    )
+    # Score usage has no per-substep identity. Keep it separate from generation.
+    return dict(
+        events=ev,
+        groups=groups,
+        titles=titles,
+        ranks=ranks,
+        spans=t["spans"],
+        issues=t["verbatim_issues"],
+        metadata=exported["metadata"],
+        judge={
+            k: j[k]
+            for k in (
+                "events",
+                "extra",
+                "usage",
+                "judge",
+                "protocol",
+                "gold_hash",
+                "answer_hash",
+            )
+        },
+        hashes={"trace": sha(trace), "judge": sha(judgment)},
+    )
+
+
+def read_run(data, run):
+    require(
+        sha(run / "answers.jsonl") == data["versions"]["w6"]["sha"],
+        "Different answers; refresh the entire audit first",
+    )
+    scores = load(run / "score_v2.json")
+    require(
+        scores["protocol"] == data["versions"]["w6"]["protocol"]
+        and scores["gold_sha256"] == data["versions"]["w6"]["gold_sha256"],
+        "Gold/protocol mismatch",
+    )
+    output = [
+        json.loads(line)
+        for line in (run / "answers.jsonl").read_text().splitlines()
+        if line
+    ]
+    exports = {z["metadata"]["info_need_id"]: z for z in output}
+    for q in data["qs"]:
+        qid = q["qid"]
+        score = next(x for x in scores["per_question"] if x["q"] == qid)
+        require(
+            score == next(x for x in data["versions"]["w6"]["score"] if x["q"] == qid),
+            "Score mismatch",
+        )
+        q["execution"] = pack_question(run, q, exports[qid], score)
+    return data
+
+
+def validate(data):
+    require(len(data["qs"]) == 6, "Expected six demos")
+    for q in data["qs"]:
+        x = q["execution"]
+        require(
+            sorted(i for indices in x["groups"].values() for i in indices)
+            == list(range(len(x["events"]))),
+            "Missing or duplicated event",
+        )
+        scored = next(s for s in data["versions"]["w6"]["score"] if s["q"] == q["qid"])
+        require(
+            sum(
+                (e.get("usage") or {}).get("prompt", 0)
+                + (e.get("usage") or {}).get("completion", 0)
+                for e in x["events"]
+            )
+            == scored["prompt_tokens"] + scored["completion_tokens"],
+            "Token mismatch",
+        )
+        require(
+            len(q["candidates"]) == len(x["groups"]["claim_decision"]),
+            "Candidate mismatch",
+        )
+        require(
+            len(x["titles"]) == x["events"][x["groups"]["focus"][0]]["total_docs"],
+            "Article count",
+        )
+        require(
+            q["counts"]["covered"] == sum(bool(f["matched"]) for f in q["facts"]),
+            "Coverage mismatch",
+        )
+    require(
+        sum(len(q["execution"]["groups"]["readback"]) for q in data["qs"]) == 46,
+        "Stale architecture figures",
+    )
+
+
+def render(data):
+    validate(data)
+
+    # Separate lines make Git diffs local to a question when future data changes.
+    def dump(d):
+        return (
+            json.dumps(d, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+            .replace("<", "\\u003c")
+            .replace("\u2028", "\\u2028")
+            .replace("\u2029", "\\u2029")
+        )
+
+    fields = []
+    for k, v in data.items():
+        if k == "qs":
+            value = "[\n" + ",\n".join(dump(q) for q in v) + "\n]"
+        else:
+            value = dump(v)
+        fields.append(dump(k) + ":" + value)
+    payload = "{\n" + ",\n".join(fields) + "\n}"
+    app = "\n".join((SRC / (n + ".js")).read_text() for n in JS)
+    html = (SRC / "index.html").read_text()
+    for key, text in [
+        ("/*SHEET*/", (SRC / "design.css").read_text()),
+        (
+            "/*DIAGRAM*/",
+            (SRC / "diagram.css").read_text() + "\n" + (SRC / "run.css").read_text(),
+        ),
+        ("/*APP*/", app),
+        ("@@DATA@@", payload),
+    ]:
+        require(html.count(key) == 1, "Template mismatch: " + key)
+        html = html.replace(key, text)
+    require(
+        not re.search(
+            r"/home/|/tmp/|127\.0\.0\.1|file:///|<script src=|internalmeta\.com", html
+        ),
+        "Unexpected private path or script",
+    )
+    return html
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--run", type=Path, help="Local path to the matching W6 archive"
+    )
+    parser.add_argument(
+        "--snapshot",
+        type=Path,
+        help="Read a different frozen report HTML as data source",
+    )
+    parser.add_argument(
+        "--check", action="store_true", help="Check for stale HTML without writing"
+    )
+    args = parser.parse_args()
+    data = embedded(args.snapshot or PAGE)
+    if args.run:
+        read_run(data, args.run)
+    result = render(data)
+    if args.check:
+        require(PAGE.read_text() == result, "index.html is stale; rebuild it")
+    else:
+        tmp = PAGE.with_suffix(".html.tmp")
+        tmp.write_text(result, encoding="utf-8")
+        tmp.replace(PAGE)
+    print(
+        "Verified",
+        len(data["qs"]),
+        "questions,",
+        sum(len(q["execution"]["events"]) for q in data["qs"]),
+        "events,",
+        PAGE.stat().st_size,
+        "bytes, SHA-256",
+        sha(PAGE),
+    )
+
+
+if __name__ == "__main__":
+    main()
