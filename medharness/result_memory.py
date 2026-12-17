@@ -134,7 +134,16 @@ def hints(h, s):
     cfg = getattr(h, "cfg", {}).get("claim_verification")
     if not cfg or not cfg.get("writer_memory"):
         return ""
+    mode = h.cfg.get("result_view", {}).get("mode", "legacy")
+    if mode not in ("legacy", "raw", "table", "graph"):
+        raise ValueError(f"Unknown result_view.mode {mode!r}")
+    # All arms share the same extraction for verification, even when the writer sees only raw lines.
     memory = prepare(h, s, s.evidence)
+    if mode == "raw":
+        return ""
+    if mode != "legacy":
+        return _paired_views(s.evidence, memory)[mode]
+
     # Skip overlong hints as a whole. Cutting a quote can remove a hedge or time point.
     rows, remaining = [], 6000
     for n, sid in enumerate(s.evidence, 1):
@@ -158,3 +167,58 @@ Keep separate results in separate sentences.
 
 def compact(row):
     return {k: v["text"] for k, v in row["fields"].items()}
+
+
+_VIEW_GUIDE = """
+Result index (partial extracts). Use numbered evidence as authority. Cite E lines for each result
+and its supporting context. Keep each result with its own excerpt and fields. Preserve conditions,
+timing, uncertainty and negation. Missing fields are unknown. Never borrow qualifiers from another
+result. Identical wording alone does not establish a shared study, arm or population. Keep separate
+results in separate sentences.
+"""
+
+
+def _render_views(rows):
+    """Encode the same result-local fields as flat rows and as directed, labeled edges."""
+    table, edges = [], []
+    excerpts, values = {}, {}
+    excerpt_ids, value_ids = {}, {}
+    for i, (source, fields) in enumerate(rows, 1):
+        result = f"R{i}"
+        table.append(dict(result=result, **source, **fields))
+
+        anchor = (source["line"], source["start"], source["end"])
+        excerpt = excerpt_ids.setdefault(anchor, f"X{len(excerpt_ids) + 1}")
+        excerpts[excerpt] = source
+        edges.append((result, "quoted_from", excerpt))
+        for role, text in fields.items():
+            # Reuse only verbatim labels in the same role and paper. Each result owns its edges.
+            label = (source["paper"], role, text)
+            value = value_ids.setdefault(label, f"V{len(value_ids) + 1}")
+            values[value] = text
+            edges.append((result, role, value))
+
+    graph = dict(excerpts=excerpts, values=values, edges=edges)
+    return {mode: _VIEW_GUIDE + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            for mode, data in (("table", table), ("graph", graph))}
+
+
+def _paired_views(evidence, memory):
+    """Accept whole results in evidence order only when both encodings fit the writer budget."""
+    rows = []
+    views = {"table": "", "graph": ""}
+    for n, sid in enumerate(evidence, 1):
+        for fact in memory.get(sid, ()):
+            if len(fact["quote"]) > 512:
+                continue
+            source = dict(line=f"E{n}", paper=fact["key"], span=sid, start=fact["start"],
+                          end=fact["end"], quote=fact["quote"])
+            row = (source, compact(fact))
+            candidate = _render_views([*rows, row])
+            if max(map(len, candidate.values())) > 6000:
+                continue
+            rows.append(row)
+            views = candidate
+            if len(rows) == 20:
+                return views
+    return views

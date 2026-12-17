@@ -426,6 +426,16 @@ def update(h, s):
         registry.retrieve(h, s, h.cfg["registry"])
     keys, dense = search(h, s, kind, queries, cfg)
     chosen = core(h, s, shortlist(h, s, kind, keys, dense, cfg), kind)
+    selection = h.cfg.get("allocation")
+    revision = h.cfg.get("coverage_revision")
+    if chosen and (selection or revision):
+        from .allocation import order_for, paper_pool
+
+        short, ranking = s.events[-2:]  # focus_papers and focus_core
+        if selection:
+            chosen = order_for(s, short, ranking, selection.get("policy", "A"), selection)
+        if revision:
+            keys = paper_pool(s, short)
     retained = read_window(h, s, chosen, kind, cfg)
     proposal = compose(h, s, kind, cfg)
     s.evidence = list(dict.fromkeys(s.evidence + retained))
@@ -440,4 +450,8 @@ def update(h, s):
         from .clinical import supplement
 
         supplement(h, s, h.cfg["clinical_review"])
+    if revision and h.cfg.get("claim_verification") and s.answer:
+        from .coverage_revision import revise
+
+        revise(h, s, keys, revision)
     return s

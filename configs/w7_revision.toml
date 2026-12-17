@@ -1,0 +1,19 @@
+extends = "w6_claims.toml"
+name = "w7-revision"
+
+# Experimental. Applies only to questions routed to the multi-paper reader.
+[allocation]
+# A keeps the W6 core, B reads up to 4 papers, C up to 8, D allocates by facet.
+policy = "A"
+min_papers = 4  # D only
+max_papers = 12  # D only
+
+[result_view]
+# Alternatives are "raw", "table" and "graph".
+mode = "legacy"
+
+[coverage_revision]
+evidence_first = true
+max_sentences = 10
+extra_sentences = 0
+max_new = 3
