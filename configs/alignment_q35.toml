@@ -1,0 +1,6 @@
+# Secondary offline evaluator only. This model also generated the two Qwen drafts.
+[llm]
+base_url = "http://127.0.0.1:30002"
+model = "Qwen/Qwen3.5-35B-A3B"
+temperature = 0.0
+seed = 0
