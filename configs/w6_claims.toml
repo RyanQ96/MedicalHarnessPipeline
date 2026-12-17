@@ -1,0 +1,11 @@
+extends = "w4_focus.toml"
+name = "w6-claims"
+
+[claim_verification]
+workers = 3
+# Bounds per cited paper for the second look, not the initial retrieval.
+max_passages = 512
+max_spans = 8
+max_chars = 4800
+neighbors = 1
+writer_memory = true

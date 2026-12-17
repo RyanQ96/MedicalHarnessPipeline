@@ -370,10 +370,19 @@ def compose(h, s, kind, cfg):
     items = schema["properties"]["sentences"]
     items.update(maxItems=cfg["max_sentences"])
     items["items"]["properties"]["evidence"].update(minItems=1, items={"type": "string", "enum": list(emap)})
-    prompt = (f"Question: {s.question}\n" + "\n".join(lines)
-              + f"\nQuestion: {s.question}\n{GUIDES[kind]}\n" + _EXTRA[kind]
-              + f"\nGive up to {cfg['max_sentences']} concise, "
-              "self-contained answer sentences of about 20 words each.")
+    scoped = getattr(h, "cfg", {}).get("claim_verification")
+    prompt = f"Question: {s.question}\n" + "\n".join(lines) + f"\nQuestion: {s.question}\n{GUIDES[kind]}\n"
+    if kind == "clinical" and scoped:
+        prompt += f"""
+Use up to {cfg['max_sentences']} concise sentences about the requested outcomes only.
+Name the exposure or treatment in each result. When a timing effect applies to a treatment
+class, use that class as the subject. Name a specific regimen, trial or subgroup only when
+explicitly linked to that result. Do not borrow names, thresholds or risk factors from other
+outcomes. Preserve each supported contrast, timing condition and uncertainty. Keep recommendations
+separate. Cite the context defining every abbreviation and population, as well as the result."""
+    else:
+        prompt += (_EXTRA[kind] + f"\nGive up to {cfg['max_sentences']} concise, "
+                   "self-contained answer sentences of about 20 words each.")
     if kind == "mechanism":
         prompt += """
 Start with the overall relationship most directly answering the question.
@@ -381,13 +390,17 @@ Avoid bare changes with an implicit setting. For instance, use 'In patients with
 variants of gene Y were associated with both treatment failure on drug Z and subsequent progression'
 instead of a variant list if those relationships are supported. Distinguish the results for each
 molecular actor, including specific functional experiments that test a proposed interaction."""
-    if kind == "clinical":
+    if kind == "clinical" and not scoped:
         prompt += """
 Use concise statements with full context. Begin each named study's results with its acronym.
 For example, 'In the ALPHA trial of people with condition X, drug Y did not change outcome Z during
 treatment and subsequent follow-up.' Where studies distinguish timings, do NOT drop the time windows.
 Report the higher-risk and lower-risk situations separately. Include complete concluding statements
 without losing the subject or a second related endpoint. Do not introduce this illustrative trial."""
+    if scoped:
+        from .result_memory import hints
+        prompt += hints(h, s)
+        start = time.time()
     out, usage, error = _ask(h.llm, _WRITE, prompt, schema, 2048)
     rows = []
     for entry in out.get("sentences", []):

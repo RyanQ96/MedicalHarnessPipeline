@@ -128,7 +128,7 @@ def repair_dropped(h, s, draft, *, visible=None, max_attempts=3):
             continue
         start = time.time()
         excerpts = [s.spans[sid]["text"] for sid in proposed["spans"]]
-        verdict, usage = grounding.verify(verifier, proposed["text"], excerpts)
+        verdict, usage = grounding.verify(verifier, proposed["text"], excerpts, normalize_age=False)
         s.log("repair_check", start, usage, sentence_id=name, candidate=proposed, verdict=verdict)
         if verdict["status"] == "supported":
             kept[name] = proposed

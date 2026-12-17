@@ -89,6 +89,62 @@ class GroundingTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIn(flag, verify(verifier(), text, [span])[0]["flags"])
 
+    def test_inclusive_age_notation_in_either_direction(self):
+        for words, symbol in [
+            ("age 65 or older", "≥65 years"),
+            ("65 or older", "≥65 years"),
+            ("Women 65 or older", "Women ≥65 years"),
+            ("Patients who were 65 years or younger", "Patients ≤65 years"),
+            ("aged 65 years or older", "Age >= 65 years"),
+            ("age 65 or younger", "≤65 years"),
+            ("age 65 or later", "≥65 years"),
+            ("age 60 or earlier", "≤60 years"),
+            ("Aged 1 year or younger", "Age <= 1 year"),
+            ("aged 7.5 y or older", "Age at least 7.5 years"),
+        ]:
+            for claim, source in ((words, symbol), (symbol, words)):
+                with self.subTest(claim=claim, source=source):
+                    result, _ = verify(verifier(), claim, [source])
+                    self.assertEqual(result["status"], "supported")
+                    self.assertEqual(result["flags"], [])
+
+    def test_shared_follow_up_unit_does_not_invent_a_visit(self):
+        both, first = "at 2 and 12 weeks", "at 2 weeks"
+        self.assertEqual(verify(verifier(), first, [both])[0]["status"], "supported")
+        self.assertEqual(verify(verifier(), both, [first])[0]["status"], "partial")
+        self.assertEqual(verify(verifier(), first, ["at 2 and 12 months"])[0]["status"], "partial")
+
+    def test_inclusive_age_preserves_other_numeric_checks(self):
+        for claim, source, flag in [
+            ("age 65 or older", ">65 years", "inequality"),
+            ("age 65 or older", "≤65 years", "inequality"),
+            ("age 65 or younger", "<65 years", "inequality"),
+            ("age 65 or younger", "≥65 years", "inequality"),
+            ("age 65 or older", "65 years", "inequality"),
+            ("age 65 or older", "≥60 years", "number"),
+            ("age 65 or older", "≥65 months", "unit"),
+            ("aged 65 or older", "≥65 mg", "unit"),
+            ("age 65 or older", "≥−65 years", "sign"),
+            ("Trial STAGE 65 or older trials", "≥65 years", "inequality"),
+            ("Records 5 years or older", "≥5 years", "inequality"),
+            ("Patients 5 months or older", "≥5 years", "unit"),
+            ("Participants 65 or later", "≥65 years", "inequality"),
+        ]:
+            with self.subTest(claim=claim, source=source):
+                result, _ = verify(verifier(), claim, [source])
+                self.assertEqual(result["status"], "partial")
+                self.assertIn(flag, result["flags"])
+
+    def test_inclusive_age_switch_applies_to_claim_source_and_repair(self):
+        words, symbol = "age 65 or older", "≥65 years"
+        for claim, source in ((words, symbol), (symbol, words)):
+            legacy, _ = verify(verifier(), claim, [source], normalize_age=False)
+            self.assertEqual(legacy["status"], "partial")
+            for enabled in (True, False):
+                model = verifier("partial", "Unsupported detail.", claim)
+                result, _ = verify(model, "Additional detail.", [source], normalize_age=enabled)
+                self.assertEqual(result["repair"], claim if enabled else "")
+
     def test_repair_only_for_partial_and_without_new_quantities(self):
         for status in ("partial", "contradicted", "insufficient", "supported"):
             for proposed in ("Reduced risk.", "Reduced risk by 70%."):

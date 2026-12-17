@@ -358,6 +358,10 @@ class Harness:
             system += prompts.TRIALS
         if any(e.get("trial_blocks") for e in s.events):
             system += prompts.REGISTERED_TRIALS
+        if self.cfg.get("claim_verification") and len(s.rounds) > 1:
+            from .result_memory import hints
+            user += hints(self, s)
+            t0 = time.time()
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         out, usage = self.llm.chat(msgs, schema, max_tokens=cfg.get("max_tokens", 1500))
         if out is None:  # truncated/degenerate JSON: one sampled retry escapes greedy repetition loops
@@ -490,10 +494,16 @@ class Harness:
         if self.cfg.get("expansion") and self.acquire(s):
             if self.cfg.get("focus"):
                 from . import focus
-                return focus.update(self, s)
-            if self.cfg.get("verifier"):
+                focus.update(self, s)
+            elif self.cfg.get("verifier"):
                 from . import adaptive
                 adaptive.update(self, s)
             else:
                 self.update(s, incremental=bool(self.cfg.get("revision")))
+        # Acquisition may find no new evidence, or the focused rewrite can be empty.
+        # The original draft must pass the same checks before export.
+        if self.cfg.get("claim_verification") and s.answer and not any(
+                e["stage"] == "claim_decision" for e in s.events):
+            from . import adaptive
+            adaptive.reconcile(self, s, [], preserve_order=True)
         return s

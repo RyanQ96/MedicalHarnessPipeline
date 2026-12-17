@@ -2,6 +2,7 @@
 import json
 import re
 from decimal import Decimal
+from functools import partial
 
 from . import intervals
 
@@ -44,7 +45,16 @@ _CUES = {
 _NUMBERED_ALIAS = re.compile(r"\b([A-Za-z]{5,})[- ](\d{1,2})\s+\(([A-Z]{3,8})\2\)")
 
 
-def _normalize(text, excerpts=()):
+# Implicit years are appropriate for "women 65 or older", but not for "records
+# 65 or older" or "patients 65 months or older". "Later" needs an explicit age.
+_GROUP_AGE = re.compile(
+    r"\b((?:patients?|adults?|participants?|subjects?|individuals?|persons?|people|children|"
+    r"women|men|volunteers?)\s+(?:who\s+(?:are|were)\s+)?)"
+    r"(?=\d+(?:\.\d+)?(?:\s+years?)?\s+or\s+(?:older|younger)\b)"
+)
+
+
+def _normalize(text, excerpts=(), *, normalize_age=True):
     # An expanded name can repeat the suffix of a cited symbol, e.g. syndecan-2 (SDC2).
     # Require the initial and ordered letters of the abbreviation, the same number,
     # and the exact symbol in the evidence. Never add the suffix to the cited quantities.
@@ -66,6 +76,17 @@ def _normalize(text, excerpts=()):
     text = re.sub(r"(?<!\w)([+-])\s+(?=\d)", r"\1", text)
     # Keep durations like "over 5 years" distinct from age thresholds.
     text = re.sub(r"\b(aged?\s*[,=:]?\s+\d+(?:\.\d+)?)\s+y\b", r"\1 years", text)
+    if normalize_age:
+        # Coordinated follow-ups share a trailing time unit (e.g. at 4 and 8 weeks).
+        text = re.sub(r"\b(at|after|before) (\d+(?:\.\d+)?) (and|or) (\d+(?:\.\d+)?) "
+                      r"(days?|weeks?|months?|years?)\b", r"\1 \2 \5 \3 \4 \5", text)
+        text = _GROUP_AGE.sub(r"\1age ", text)
+        if re.fullmatch(r"\d+(?:\.\d+)?(?:\s+years?)?\s+or\s+(?:older|younger)\.?", text.strip()):
+            text = "age " + text.strip()
+        # Keep strict and signed bounds intact.
+        for direction, op in (("older|later", ">="), ("younger|earlier", "<=")):
+            text = re.sub(rf"\b(aged?\s+)(\d+(?:\.\d+)?)(?:\s+years?)?\s+or\s+(?:{direction})\b",
+                          rf"\1{op}\2 years", text)
     text = re.sub(r"\bover\s+(?=\d+(?:\.\d+)?\s*(?:%|years? of age\b))", ">", text)
     for phrase, op in (("at least", ">="), ("at most", "<="), ("less than", "<"), ("more than", ">"),
                        ("under", "<"), ("younger than", "<"), ("greater than", ">")):
@@ -96,12 +117,13 @@ def _mismatches(text, excerpts):
     return sorted(flags)
 
 
-def verify(llm, text, excerpts):
+def verify(llm, text, excerpts, *, normalize_age=True):
     """Return a verdict and safe usage metadata. Repairs are proposals for rechecking."""
     if not excerpts or not all(isinstance(x, str) and x.strip() for x in excerpts):
         return dict(status="insufficient", issue="Missing cited text.", repair="", flags=[]), None
-    claim = _normalize(text, excerpts)
-    sources = [_normalize(x) for x in excerpts]
+    normalize = partial(_normalize, normalize_age=normalize_age)
+    claim = normalize(text, excerpts)
+    sources = [normalize(x) for x in excerpts]
     flags = _mismatches(claim, sources)
     mismatch = bool(flags)
     for name, pattern in _CUES.items():
@@ -128,6 +150,6 @@ def verify(llm, text, excerpts):
     repair = out["repair"].strip() if status == "partial" else ""
     if status == "supported" and mismatch:
         status, issue = "partial", "Quantitative detail not matched in cited text."
-    if repair and (repair == text.strip() or _mismatches(_normalize(repair, excerpts), sources)):
+    if repair and (repair == text.strip() or _mismatches(normalize(repair, excerpts), sources)):
         repair = ""
     return dict(status=status, issue=issue, repair=repair, flags=flags), usage

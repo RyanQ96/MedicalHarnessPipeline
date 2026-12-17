@@ -159,7 +159,7 @@ def screen(verifier, s, sentence):
 
     def check(candidate, action):
         excerpts = [s.spans[i]["text"] for i in candidate["spans"]]
-        verdict, usage = verify(verifier, candidate["text"], excerpts)
+        verdict, usage = verify(verifier, candidate["text"], excerpts, normalize_age=False)
         attempts.append(dict(action=action, candidate=candidate, verdict=verdict, usage=usage))
         return verdict
 
@@ -215,28 +215,45 @@ def reconcile(h, s, original, *, preserve_order=False, limit=None):
     unique = {}
     for k, a in items.items():
         unique.setdefault((a["text"], tuple(a["spans"])), k)
-    # The verifier sees each individual sentence with its own excerpts, never the question or rubric.
-    with ThreadPoolExecutor(2) as executor:
-        checks = dict(zip(unique.values(), executor.map(lambda k: screen(verifier, s, items[k]),
-                                                       unique.values()), strict=True))
-    eligible, statuses = {}, {}
-    unavailable = False
-    for k, (result, attempts) in checks.items():
-        statuses[k] = attempts[0]["verdict"]["status"]
-        for attempt in attempts:
-            u = attempt["usage"]
-            s.events.append(dict(stage="check_sentence", seconds=u["seconds"] if u else 0,
-                                 sentence_id=k, **attempt))
-            unavailable |= attempt["verdict"]["status"] == "unavailable"
-        if result and all(a["text"] != result["text"] for a in eligible.values()):
-            eligible[k] = result
+    strict = bool(h.cfg.get("claim_verification"))
+    if strict:
+        from . import claims
+        before = len(s.events)
+        screened = claims.check(h, s, {k: items[k] for k in unique.values()}, verifier)
+        statuses = {k: "supported" if result else "insufficient" for k, result in screened.items()}
+        unavailable = any(e.get("error") or e.get("verdict", {}).get("status") == "unavailable"
+                          for e in s.events[before:])
+        eligible = {}
+        for k, result in screened.items():
+            if result and all(a["text"] != result["text"] for a in eligible.values()):
+                eligible[k] = result
+        start = time.time()
+    else:
+        # The verifier sees each individual sentence with its own excerpts, never the question or rubric.
+        with ThreadPoolExecutor(2) as executor:
+            checks = dict(zip(unique.values(), executor.map(lambda k: screen(verifier, s, items[k]),
+                                                           unique.values()), strict=True))
+        eligible, statuses = {}, {}
+        unavailable = False
+        for k, (result, attempts) in checks.items():
+            statuses[k] = attempts[0]["verdict"]["status"]
+            for attempt in attempts:
+                u = attempt["usage"]
+                s.events.append(dict(stage="check_sentence", seconds=u["seconds"] if u else 0,
+                                     sentence_id=k, **attempt))
+                unavailable |= attempt["verdict"]["status"] == "unavailable"
+            if result and all(a["text"] != result["text"] for a in eligible.values()):
+                eligible[k] = result
     limit = limit or h.cfg["compose"]["max_sentences"]
     ids, usage = [], None
-    if not unavailable:
+    if strict or not unavailable:
         if preserve_order:
             ids = [k for k in eligible if k.startswith("A")][:limit]
         if len(ids) < 2:
             ids, usage = choose(h.llm, s.question, eligible, limit)
+        # Only verified material may survive a failed selection or a partial outage.
+        if strict and not ids:
+            ids = list(eligible)[:limit]
     changes = []
     if ids:
         s.answer = [eligible[k] for k in ids]
@@ -249,11 +266,10 @@ def reconcile(h, s, original, *, preserve_order=False, limit=None):
             changes.append(dict(op=op, source=k))
         changes.extend(dict(op="add", source=k) for k in ids if k.startswith("A"))
     else:
-        # An unavailable verifier or a degenerate selection cannot silently erase a draft.
-        s.answer = original
+        s.answer = [] if strict else original
     s.log("compose", start, usage, answer=s.answer, sentences=len(s.answer), decisions=statuses,
-          selected=ids, changes=changes, kept_previous=not ids, verifier_unavailable=unavailable)
-    if preserve_order and len(ids) < limit and h.cfg.get("preserve"):
+          selected=ids, changes=changes, kept_previous=not strict and not ids, verifier_unavailable=unavailable)
+    if not strict and preserve_order and len(ids) < limit and h.cfg.get("preserve"):
         from .preserve import restore
         restore(s, original, h.cfg)
 

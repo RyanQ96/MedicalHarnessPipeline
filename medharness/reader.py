@@ -27,13 +27,25 @@ QUANTITY = re.compile(
 )
 
 
-def _exact(piece, source):
+def _exact_offset(piece, source, *, unique=True):
+    """Return a word- and quantity-safe start, or None if absent or ambiguous."""
     if not piece or piece == "unknown" or piece not in source:
-        return False
-    for hit in re.finditer(r"(?<!\w)" + re.escape(piece) + r"(?!\w)", source):
-        if not any(q.start() < edge < q.end() for q in QUANTITY.finditer(source) for edge in hit.span()):
-            return True
-    return False
+        return None
+    offset = None
+    # Look ahead to count overlapping occurrences too, e.g. "A B A" in "A B A B A".
+    for hit in re.finditer(r"(?<!\w)(?=(" + re.escape(piece) + r")(?!\w))", source):
+        if any(q.start() < edge < q.end() for q in QUANTITY.finditer(source) for edge in hit.span(1)):
+            continue
+        if not unique:
+            return hit.start(1)
+        if offset is not None:
+            return None
+        offset = hit.start(1)
+    return offset
+
+
+def _exact(piece, source):
+    return _exact_offset(piece, source, unique=False) is not None
 
 
 def _schema(ids, limit):

@@ -9,6 +9,11 @@ Rules digest and verified data facts: [`docs/rules.md`](docs/rules.md). Iteratio
 [`docs/results/`](docs/results/). Current plan (Phase 1, frozen models, Harness + RSI):
 [`docs/plan/2026-12-16-phase1-harness-rsi.md`](docs/plan/2026-12-16-phase1-harness-rsi.md).
 
+The opt-in [W6 configuration](configs/w6_claims.toml) extracts result-level evidence,
+normalizes age bounds, and checks each claim against its own cited paper. W4 remains
+the comparison baseline. See the [paired replay and Demo results](docs/results/2026-12-17-w6-claims.md)
+for costs, false negatives and reproduction commands.
+
 ## Pipeline (one question)
 
 ```
