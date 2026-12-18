@@ -1,0 +1,227 @@
+{
+  "7": [
+    {
+      "groups": [],
+      "why": "6 and 7 report penetration. Neither describes binding to the zona pellucida, and binding to the oolemma is a different endpoint."
+    },
+    {
+      "groups": [],
+      "why": "6 reports failed fusion. Male sterility appears only in its source, while 14 and 16 describe female infertility."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          19
+        ]
+      ],
+      "why": "Both name Juno as folate receptor 4 and identify its egg-surface recognition of sperm IZUMO1."
+    },
+    {
+      "groups": [
+        [
+          14
+        ],
+        [
+          16
+        ]
+      ],
+      "why": "Each specifies failure of Juno-deficient mouse eggs to fuse with normal sperm."
+    }
+  ],
+  "8": [
+    {
+      "groups": [],
+      "why": "4 describes cryptic splicing. STMN2 premature polyadenylation appears only in the cited excerpt."
+    },
+    {
+      "groups": [],
+      "why": "3 reports axon rescue by gene delivery or protein stabilization, omitting splice correction with dCasRx or antisense oligonucleotides and rescue of lysosome trafficking."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports both human brain and neuronal-model evidence for the UNC13A exon and protein effects. The neuronal models in 1 concern STMN2."
+    },
+    {
+      "groups": [],
+      "why": "2 describes increased inclusion under partial TDP-43 loss but never locates the risk variants in the intron containing the UNC13A cryptic exon."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both identify conditional Atoh1 mutants and report brisk Lgr5-positive crypt base cell proliferation with differentiated progeny over many months."
+    },
+    {
+      "groups": [
+        [
+          14
+        ],
+        [
+          17
+        ]
+      ],
+      "why": "Both report intact Wnt signaling in sorted Lgr5-positive cells from Paneth-depleted Atoh1 mutants based on gene expression."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both specify the inserted receptor at the P-lysozyme locus and preserved Lgr5-positive cells. 10 names the model but omits the receptor insertion."
+    },
+    {
+      "groups": [
+        [
+          11
+        ],
+        [
+          10,
+          16
+        ]
+      ],
+      "why": "11 cites the replacement and Notch results together. 16 gives the same cells and signals, and 10 supplies the ablation context and a cited title naming the cells. The single excerpt for 15 or 16 says only ‘these cells’."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          13
+        ],
+        [
+          16
+        ]
+      ],
+      "why": "Each directly identifies Olfr734 as mediating asprosin-induced hepatic glucose output, described as production or release."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Each reports attenuation of both cAMP and hepatic glucose production after Olfr734 deletion in response to asprosin."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "3 specifies high affinity, Ptprd, hypothalamic AgRP neurons and feeding. Other receptor descriptions omit affinity."
+    },
+    {
+      "groups": [
+        [
+          12
+        ]
+      ],
+      "why": "12 and its citation establish both appetite loss and failure to respond to asprosin. The citations for 7 establish resistance but do not establish appetite loss from deletion, and 19 lacks the baseline effect."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          15
+        ]
+      ],
+      "why": "15 gives the 2–3-fold individual muscle weight comparison with wild-type animals in constitutive GDF-8-null mice."
+    },
+    {
+      "groups": [
+        [
+          15
+        ]
+      ],
+      "why": "15 explicitly attributes the constitutive knockout phenotype to both hyperplasia and hypertrophy."
+    },
+    {
+      "groups": [],
+      "why": "3 gives the size and duration but leaves both sexes in the citation only. 1 describes a separate male-only experiment."
+    },
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          3,
+          17
+        ]
+      ],
+      "why": "8 directly explains the postdevelopmental gain by fiber hypertrophy. 3 identifies the mature tamoxifen-treated mice for the same study’s conclusion in 17, which alone says only postnatal."
+    }
+  ],
+  "12": [
+    {
+      "groups": [],
+      "why": "Only the citation for 4 reports rapid ubiquitination of normal ferroportin in the two specified cell systems."
+    },
+    {
+      "groups": [
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          15
+        ]
+      ],
+      "why": "4 supplies the absent ubiquitination in cells. 15 states the binding defect directly, and 13 states the consequence of substituting C326, which includes C326S."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "why": "5 reports all three compartments. 1 supplies hepatic iron overload and 9 supplies iron depletion in both specified cell types."
+    },
+    {
+      "groups": [
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          10,
+          14
+        ]
+      ],
+      "why": "2 and 3 specify homozygosity for the respective mouse cohorts. 16 connects acinar iron and degeneration to exocrine failure, as do 14 and 10 together. 7 and 12 lack a specific link to acinar injury."
+    }
+  ]
+}

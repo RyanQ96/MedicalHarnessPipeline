@@ -1,4 +1,4 @@
-"""Audit the released W9 measurements without running a model or unsealing future cohorts."""
+"""Audit released measurements without running a model or unsealing future cohorts."""
 from hashlib import sha256
 import json
 import random
@@ -11,6 +11,7 @@ from scripts.w8_blind import score
 from scripts.w9_report import compare, sign_test
 from scripts.w9_run import ARMS
 from scripts.w9_seal import identities
+from scripts.w10_run import ARMS as NEW_ARMS
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,11 +32,16 @@ class PublishedStudy(unittest.TestCase):
                                                         p=1.0, leave_one_out=[-2, 0]))
 
     def test_cohort(self):
-        files = json.loads((RESULTS / "cohort.json").read_text())["sha256"]
+        for cohort in ["w9", "w10"]:
+            with self.subTest(cohort=cohort):
+                self.check_cohort(cohort)
+
+    def check_cohort(self, cohort):
+        files = json.loads((RESULTS.parent / cohort / "cohort.json").read_text())["sha256"]
         for name, expected in files.items():
-            path = ROOT / "eval" / ("w9_extension_" + name)
+            path = ROOT / "eval" / (cohort + "_extension_" + name)
             self.assertEqual(sha256(path.read_bytes()).hexdigest(), expected)
-        current = ROOT / "eval/w9_extension_gold.jsonl"
+        current = ROOT / f"eval/{cohort}_extension_gold.jsonl"
         seen = {item for p in (ROOT / "eval").glob("*gold*.jsonl") if p != current
                 for g in read_jsonl(p) for item in identities(g)}
         for g in read_jsonl(current):
@@ -45,15 +51,22 @@ class PublishedStudy(unittest.TestCase):
 
     def test_blind_reproduction(self):
         """Rebuild randomized packets from the actual final answer texts and citations."""
-        gold = read_jsonl(ROOT / "eval/w9_extension_gold.jsonl")
-        page = json.loads((ROOT / "docs/dashboard/src/w9.json").read_text())
-        summary = json.loads((RESULTS / "summary.json").read_text())
+        source = ROOT / "docs/dashboard/src"
+        new = RESULTS.parent / "w10"
+        self.check_votes("w9", RESULTS, source / "w9.json", ARMS)
+        self.check_votes("w10", new, source / "w10.json", NEW_ARMS)
+        self.check_votes("w9", new / "replay", new / "replay/dashboard.json", NEW_ARMS)
+
+    def check_votes(self, cohort, results, snapshot, arms):
+        gold = read_jsonl(ROOT / f"eval/{cohort}_extension_gold.jsonl")
+        page = json.loads(snapshot.read_text())
+        summary = json.loads((results / "summary.json").read_text())
         rng = random.Random(781342)
         packets = {}
         for i, (g, card) in enumerate(zip(gold, page["questions"], strict=True), 1):
             self.assertEqual((card["question"], card["targets"]), (g["question"], [n["text"] for n in g["nuggets"]]))
             traces = {}
-            for k in ARMS:
+            for k in arms:
                 arm = card["arms"][k]
                 traces[k] = dict(qid=card["id"], question=card["question"],
                                  answer=[dict(text=r["text"], spans=r["refs"]) for r in arm["answer"]],
@@ -61,11 +74,11 @@ class PublishedStudy(unittest.TestCase):
             packets[str(i)] = packet(g, traces, rng)
 
         def votes(key):
-            return read_votes([RESULTS / f"{key}{batch}.json" for batch in (1, 2)])
+            return read_votes([results / f"{key}{batch}.json" for batch in (1, 2)])
 
         result = score(gold, packets, votes("a"), votes("b"))
         for i, (card, row) in enumerate(zip(page["questions"], summary["rows"], strict=True), 1):
-            for k in ARMS:
+            for k in arms:
                 scores = [result[k][f"{i}.{j}"] for j in range(1, 5)]
                 self.assertEqual(card["arms"][k]["votes"], [v["first"] + v["second"] for v in scores])
                 self.assertEqual(row[k]["hits"], sum(v["both"] for v in scores))

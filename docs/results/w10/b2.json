@@ -1,0 +1,244 @@
+{
+  "7": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The cited RNA–FMN complex promotes an intrinsic terminator stem in the B. subtilis operon."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Binding has not equilibrated when polymerase must decide whether to terminate."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "Both transcriptional and translational regulation of E. coli ribB are explicit."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 cites repression of fmnP and a ligand-sensing window. Neither establishes repression of ribB."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The original knockout mice were cold sensitive."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The same report rules out obesity on both standard and high-fat diets."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The thermoneutral study reports obesity even on control diet. Sentence 1 gives an opposing outcome in a different model."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both report the high-fat increase in norepinephrine-induced thermogenesis only in wild types in the thermoneutral comparison."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Serine–lysine–leucine at the extreme carboxyl terminus identifies SKL."
+    },
+    {
+      "groups": [
+        [
+          2,
+          4
+        ]
+      ],
+      "why": "Sentence 2 identifies the tripeptide as luciferase SKL and 4 reports that C-terminal addition suffices for peroxisomal targeting of the fusion."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The rat enzyme has a cleavable amino-terminal targeting presequence."
+    },
+    {
+      "groups": [],
+      "why": "The cited experiment in sentence 1 establishes cytosolic localization of mature thiolase lacking the whole prepiece. It does not document the partial-deletion fusion experiment."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          8
+        ],
+        [
+          5,
+          16
+        ]
+      ],
+      "why": "Sentences 6 and 8 each report direct situs reversal. In A, 5 supplies the normal leftward mouse nodal flow and 16 describes mechanical reversal inverting the wild-type left–right axis."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          13
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "Artificial flow directed situs or rescued situs defects in mutant mice with immotile cilia."
+    },
+    {
+      "groups": [
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "All three report prevention of leftward flow by archenteron injection of methylcellulose in Xenopus."
+    },
+    {
+      "groups": [
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "Each explicitly links the injection to laterality defects."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          18
+        ]
+      ],
+      "why": "Each reports enhanced osteoclastogenesis in OPG-deficient mice. Sentence 16 cites increased resorption and a general inhibitory mechanism without measuring increased formation."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "All three identify severe osteoporosis following OPG loss."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Complete absence of osteoclasts with genetic deletion of RANKL supports failed formation."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 reports osteopetrosis without grading its severity. Complete absence refers to osteoclasts."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Both identify the causal canine mutation by the full name of hypocretin receptor 2."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          11
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "All three report autosomal recessive inheritance in the canine model, supported by the original report or the canine family study."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Sentence 3 compares severity of non-REM attacks directly. Sentence 12 compares frequency alone without identifying the sleep stage."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Only 3 explicitly contrasts mild receptor-null and severe orexin-null cataplexy-like REM attacks."
+    }
+  ]
+}

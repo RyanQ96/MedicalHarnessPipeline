@@ -1,0 +1,252 @@
+{
+  "7": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The RNA–FMN complex explicitly induces the intrinsic terminator stem in ribDEAHT."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The equilibrium question singles out ribDEAHT. The sentence and citation both say the polymerase decision precedes equilibration."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "Both transcriptional and translational control of E. coli ribB are stated and supported."
+    },
+    {
+      "groups": [],
+      "why": "The cited repression concerns fmnP. The ribB excerpts establish regulation but give no direction of effect."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The original study directly reports cold sensitivity in deficient mice."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The original result excludes obesity on both standard and high-fat diets."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The thermoneutral C57BL/6 study explicitly reports obesity even on the control diet."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both formulations report the wild-type increase and its absence in knockout mice in the thermoneutral comparison, citing the same experiment."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The firefly signal is identified as Ser-Lys-Leu at the extreme carboxyl terminus."
+    },
+    {
+      "groups": [
+        [
+          2,
+          4
+        ]
+      ],
+      "why": "Sentence 2 identifies the tripeptide as luciferase SKL. Sentence 4 supplies the fusion position, sufficiency and destination."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The cleavable amino-terminal targeting presequence is explicitly identified for rat thiolase."
+    },
+    {
+      "groups": [],
+      "why": "The cited experiment reports cytosolic mature thiolase with the entire prepiece removed. It does not establish partial deletions or the mammalian fusion result."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          5,
+          16
+        ],
+        [
+          6
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Sentences 6 and 8 directly report rightward reversal and inverted situs. In A, 5 establishes normal leftward mouse nodal flow and 16 gives mechanical reversal and inversion of the wild-type left-right axis."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          13
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "Each describes directing or rescuing situs with artificial flow in the immotile-cilia model. The cited mutant experiment supports the shared claim."
+    },
+    {
+      "groups": [
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "All three state that archenteron methylcellulose prevented leftward flow in Xenopus."
+    },
+    {
+      "groups": [
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "All three explicitly report laterality defects following the same injection."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          18
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          6,
+          16
+        ]
+      ],
+      "why": "Sentences 8, 9 and 18 directly cite the knockout finding. Sentence 16 states increased formation, but its own citations show resorption and the regulatory mechanism only. In B, either 2 or 6 supplies direct support from 9647741#a2."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Each explicitly identifies severe osteoporosis in mice lacking OPG."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Genetic RANKL deletion is explicitly associated with a complete absence of osteoclasts."
+    },
+    {
+      "groups": [],
+      "why": "The RANKL deletion result names osteopetrosis but does not grade its severity."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Both identify the causal receptor 2 mutation by positional cloning in the canine model."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          11
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Each states autosomal recessive inheritance and cites canine positional-cloning evidence."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The direct comparison reports similar non-REM attack severity. Sentence 12 compares only the frequency of unspecified sleep attacks."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Only the direct comparison explicitly grades cataplexy-like REM attacks as mild in receptor knockouts and severe in orexin-null mice."
+    }
+  ]
+}

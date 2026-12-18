@@ -1,0 +1,234 @@
+{
+  "7": [
+    {
+      "groups": [],
+      "why": "6 and 7 report penetration, but neither reports binding to the zona pellucida. Oolemma binding is a different endpoint."
+    },
+    {
+      "groups": [],
+      "why": "6 reports failure to fuse. Male sterility appears only in the source, and Juno infertility concerns females."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          19
+        ]
+      ],
+      "why": "Both identify the egg receptor as Juno or folate receptor 4 and name its sperm ligand."
+    },
+    {
+      "groups": [
+        [
+          14
+        ],
+        [
+          16
+        ]
+      ],
+      "why": "Both explicitly report failed fusion of Juno-deficient eggs with normal sperm."
+    }
+  ],
+  "8": [
+    {
+      "groups": [],
+      "why": "4 describes cryptic splicing. Premature polyadenylation of STMN2 is stated only in an excerpt."
+    },
+    {
+      "groups": [],
+      "why": "3 describes gene upregulation and protein stabilization. No sentence reports splice correction by either method or rescue of lysosome trafficking."
+    },
+    {
+      "groups": [],
+      "why": "4 describes UNC13A cryptic splicing and protein loss, but no answer establishes this in both human brain and neuronal models."
+    },
+    {
+      "groups": [],
+      "why": "2 states increased cryptic exon inclusion with partial TDP-43 loss but omits the variants' location in the cryptic-exon-bearing intron."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both identify conditional Atoh1 mutants and report brisk CBC proliferation and months of differentiated progeny in the absence of Paneth cells."
+    },
+    {
+      "groups": [
+        [
+          14
+        ],
+        [
+          17
+        ]
+      ],
+      "why": "Both report intact Wnt signaling from expression in sorted Lgr5-positive CBCs in the specified Atoh1 model."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both name the inserted receptor at the P-lysozyme locus and preserved Lgr5-positive stem cell maintenance. 10 names the model but omits the receptor intervention."
+    },
+    {
+      "groups": [
+        [
+          11
+        ],
+        [
+          10,
+          16
+        ]
+      ],
+      "why": "11 cites both cell identity and positional Notch support. The excerpt for 15 or 16 alone says only 'these cells'. In B, 10 also cites the study title identifying enteroendocrine and tuft cells after ablation."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          13
+        ],
+        [
+          16
+        ]
+      ],
+      "why": "All three directly identify Olfr734 as mediating asprosin-driven hepatic glucose production or release."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Each reports attenuation of both cAMP and hepatic glucose production after Olfr734 loss in response to asprosin."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Only 3 specifies high affinity along with Ptprd, hypothalamic AgRP neurons and feeding."
+    },
+    {
+      "groups": [
+        [
+          12
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "why": "12 directly covers both effects. In A, 7 states appetite loss and resistance, and 3 cites 35298903#a4 confirming both after ablation. The citations of 7 alone support unresponsiveness but only pharmacological blockade for reduced food intake."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          15
+        ]
+      ],
+      "why": "15 gives the two- to threefold individual muscle weight comparison with wild type."
+    },
+    {
+      "groups": [
+        [
+          15
+        ]
+      ],
+      "why": "15 attributes constitutive knockout growth to both hyperplasia and hypertrophy."
+    },
+    {
+      "groups": [],
+      "why": "3 supplies the approximate percentage and three months, but both sexes appear only in its source. The 26% study cannot supply this condition."
+    },
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          3,
+          17
+        ]
+      ],
+      "why": "8 explicitly ties fiber hypertrophy to the postdevelopmental mass gain. For 17, which says only postnatal, 3 supplies the same study's mature, four-month-old inducible knockout context."
+    }
+  ],
+  "12": [
+    {
+      "groups": [],
+      "why": "Rapid ubiquitination in overexpressing cells and marrow-derived macrophages appears only in the source cited by 4."
+    },
+    {
+      "groups": [
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          15
+        ]
+      ],
+      "why": "4 gives absent hepcidin-dependent ubiquitination, and 13 or 15 gives loss of binding on substitution at C326, including C326S."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "why": "5 gives all three compartments. In A, 1 gives hepatic overload and 9 supplies depletion of both specified cell types."
+    },
+    {
+      "groups": [
+        [
+          3,
+          7,
+          10,
+          14
+        ],
+        [
+          3,
+          10,
+          12,
+          14
+        ]
+      ],
+      "why": "3 specifies homozygotes, 14 gives acinar iron loading and degeneration, and 10 explicitly links pancreatic loading to exocrine failure. 7 or 12 adds the study's homozygote excerpt 25100063#a3. C has the wording in 2 and 16 but no excerpt identifying homozygosity."
+    }
+  ]
+}

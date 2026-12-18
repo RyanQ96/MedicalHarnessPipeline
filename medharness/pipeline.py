@@ -516,4 +516,7 @@ class Harness:
         if self.cfg.get("study_context", {}).get("enabled"):
             from .study_context import audit_focus
             audit_focus(self, s)
+        if self.cfg.get("report_reader"):
+            from .report_reader import update
+            update(self, s)
         return s

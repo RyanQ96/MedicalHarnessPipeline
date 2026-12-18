@@ -135,7 +135,7 @@ def check_gold(g, pubmed):
     require(counts == {p: 2 for p in pmids}, qid, "nuggets.source_pmid")
 
 
-def seal(source, out, pubmed, prior):
+def seal(source, out, pubmed, prior, *, qids=QIDS):
     require(not out.exists() and not out.is_symlink(), "out", "already exists")
     require(source.resolve() not in out.resolve().parents, "out", "inside source")
     earlier = sorted(prior.glob("*gold*.jsonl"))
@@ -151,7 +151,7 @@ def seal(source, out, pubmed, prior):
             batch = batches[kind] = {}
             for i, row in enumerate(rows(raw, name), 1):
                 qid = row.get(key)
-                require(isinstance(qid, str) and qid in QIDS and qid not in batch and qid not in gold,
+                require(isinstance(qid, str) and qid in qids and qid not in batch and qid not in gold,
                         f"{name} row {i}", key)
                 batch[qid] = row
             require(len(batch) == 6, name, "rows")
@@ -173,7 +173,7 @@ def seal(source, out, pubmed, prior):
     files = {}
     for name, records in (("questions.jsonl", questions), ("gold.jsonl", gold)):
         files[name] = "".join(json.dumps(records[qid], sort_keys=True, ensure_ascii=False) + "\n"
-                              for qid in sorted(QIDS)).encode()
+                              for qid in sorted(qids)).encode()
     manifest = dict(n=len(gold), strata=Counter(g["stratum"] for g in gold.values()),
                     pmids=len({p for g in gold.values() for p in g["pmids"]}),
                     nuggets=sum(len(g["nuggets"]) for g in gold.values()),
@@ -194,9 +194,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--prefix", default="W9_EXT")
     args = parser.parse_args(argv)
+    if not re.fullmatch(r"[A-Za-z0-9_]+", args.prefix):
+        parser.error("Invalid question prefix")
     try:
-        manifest = seal(args.source, args.out, index.pubmed(ROOT / "data/index/pubmed"), ROOT / "eval")
+        manifest = seal(args.source, args.out, index.pubmed(ROOT / "data/index/pubmed"), ROOT / "eval",
+                        qids={f"{args.prefix}_{i:02d}" for i in range(1, 13)})
     except InvalidBatch as e:
         parser.error(str(e))
     except Exception:

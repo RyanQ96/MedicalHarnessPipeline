@@ -28,11 +28,12 @@ def main():
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--workers", type=int, default=10)
+    p.add_argument("--arms", choices=[ARMS, "AWBD"], default=ARMS)
     args = p.parse_args()
     cfg = load_config("configs/judge_v2.toml")["llm"]
     llm = LLM(**cfg)
     requests, inputs = {}, {}
-    for key in ARMS:
+    for key in args.arms:
         run = args.run / key
         inputs[key] = {}
         for row in read_jsonl(run / "answers.jsonl"):

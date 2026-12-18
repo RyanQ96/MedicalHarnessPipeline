@@ -1,0 +1,135 @@
+[
+  {
+    "qid": "W10_EXT_03",
+    "key": "37272527",
+    "explicit": "ZUMA-7",
+    "source_count": 14,
+    "lines": {
+      "1": "Survival with Axicabtagene Ciloleucel in Large B-Cell Lymphoma.",
+      "2": "BACKGROUND: In an analysis of the primary outcome of this phase 3 trial, patients with early relapsed or refractory large B-cell lymphoma who received axicabtagene ciloleucel (axi-cel), an autologous anti-CD19 chimeric antigen receptor T-cell therapy, as second-line treatment had significantly longer event-free survival than those who received standard care.",
+      "3": "Data were needed on longer-term outcomes.",
+      "4": "METHODS: In this trial, we randomly assigned patients with early relapsed or refractory large B-cell lymphoma in a 1:1 ratio to receive either axi-cel or standard care (two to three cycles of chemoimmunotherapy followed by high-dose chemotherapy with autologous stem-cell transplantation in patients who had a response).",
+      "5": "The primary outcome was event-free survival, and key secondary outcomes were response and overall survival.",
+      "6": "Here, we report the results of the prespecified overall survival analysis at 5 years after the first patient underwent randomization.",
+      "7": "RESULTS: A total of 359 patients underwent randomization to receive axi-cel (180 patients) or standard care (179 patients).",
+      "8": "At a median follow-up of 47.2 months, death had been reported in 82 patients in the axi-cel group and in 95 patients in the standard-care group.",
+      "9": "The median overall survival was not reached in the axi-cel group and was 31.1 months in the standard-care group; the estimated 4-year overall survival was 54.6% and 46.0%, respectively (hazard ratio for death, 0.73; 95% confidence interval [CI], 0.54 to 0.98; P = 0.03 by stratified two-sided log-rank test).",
+      "10": "This increased survival with axi-cel was observed in the intention-to-treat population, which included 74% of patients with primary refractory disease and other high-risk features.",
+      "11": "The median investigator-assessed progression-free survival was 14.7 months in the axi-cel group and 3.7 months in the standard-care group, with estimated 4-year percentages of 41.8% and 24.4%, respectively (hazard ratio, 0.51; 95% CI, 0.38 to 0.67).",
+      "12": "No new treatment-related deaths had occurred since the primary analysis of event-free survival.",
+      "13": "CONCLUSIONS: At a median follow-up of 47.2 months, axi-cel as second-line treatment for patients with early relapsed or refractory large B-cell lymphoma resulted in significantly longer overall survival than standard care.",
+      "14": "(Funded by Kite; ZUMA-7 ClinicalTrials.gov number, NCT03391466.)."
+    },
+    "recorded": [
+      "In the ZUMA-7 trial, the CAR T-cell product axicabtagene ciloleucel was compared with standard care in patients with early relapsed or refractory large B-cell lymphoma, resulting in a median event-free survival of 14.7 months for the axicabtagene ciloleucel arm versus 3.7 months for the standard care arm.",
+      "The ZUMA-7 trial reported estimated 4-year progression-free survival percentages of 41.8% for the axicabtagene ciloleucel arm and 24.4% for the standard care arm, but the provided text does not contain overall response percentages for either arm.",
+      "The provided report does not contain data from the BELINDA trial, including the CAR T-cell product used, median event-free survival, or overall response percentages for that study."
+    ],
+    "probes": {
+      "original": {
+        "question": "How did second-line CAR T-cell therapy compare with standard care for early relapsed or refractory B-cell lymphoma in the primary reports of ZUMA-7 and BELINDA? Identify the CAR T-cell product in each trial and give median event-free survival in months and overall response percentages for both arms.",
+        "texts": [
+          "In the ZUMA-7 trial, the CAR T-cell product axicabtagene ciloleucel resulted in a median event-free survival of 14.7 months compared to 3.7 months with standard care.",
+          "The ZUMA-7 trial reported estimated 4-year progression-free survival percentages of 41.8% for axicabtagene ciloleucel and 24.4% for standard care, but did not provide overall response percentages.",
+          "The provided report does not contain data from the BELINDA trial, nor does it identify the CAR T-cell product used in that study."
+        ],
+        "error": null,
+        "labels": [
+          "ZUMA-7",
+          "BELINDA"
+        ],
+        "tokens": 1291
+      },
+      "reversed": {
+        "question": "How did second-line CAR T-cell therapy compare with standard care for early relapsed or refractory B-cell lymphoma in the primary reports of BELINDA and ZUMA-7? Identify the CAR T-cell product in each trial and give median event-free survival in months and overall response percentages for both arms.",
+        "texts": [
+          "In the ZUMA-7 trial, the CAR T-cell product axicabtagene ciloleucel was compared with standard care in patients with early relapsed or refractory large B-cell lymphoma, where the median event-free survival was not reached in the axi-cel group versus 3.7 months in the standard-care group, and the 4-year progression-free survival (a proxy for response durability) was 41.8% versus 24.4% respectively.",
+          "The BELINDA trial is not described in the provided text, which exclusively reports on the ZUMA-7 trial using axicabtagene ciloleucel."
+        ],
+        "error": null,
+        "labels": [
+          "ZUMA-7",
+          "BELINDA"
+        ],
+        "tokens": 1291
+      },
+      "neutral": {
+        "question": "How did second-line CAR T-cell therapy compare with standard care for early relapsed or refractory B-cell lymphoma in the primary reports of the two trials? Identify the CAR T-cell product in each trial and give median event-free survival in months and overall response percentages for both arms.",
+        "texts": [
+          "In the ZUMA-7 trial (NCT03391466), the CAR T-cell product axicabtagene ciloleucel (axi-cel) was compared with standard care in patients with early relapsed or refractory large B-cell lymphoma, where the median event-free survival was not reached in the axi-cel group versus 3.7 months in the standard-care group.",
+          "The 4-year progression-free survival percentage was 41.8% in the axi-cel group and 24.4% in the standard-care group."
+        ],
+        "error": null,
+        "labels": [
+          "ZUMA-7"
+        ],
+        "tokens": 1265
+      }
+    }
+  },
+  {
+    "qid": "W10_EXT_03",
+    "key": "34904798",
+    "explicit": "BELINDA",
+    "source_count": 19,
+    "lines": {
+      "1": "Second-Line Tisagenlecleucel or Standard Care in Aggressive B-Cell Lymphoma.",
+      "2": "BACKGROUND: Patient outcomes are poor for aggressive B-cell non-Hodgkin's lymphomas not responding to or progressing within 12 months after first-line therapy.",
+      "3": "Tisagenlecleucel is an anti-CD19 chimeric antigen receptor T-cell therapy approved for diffuse large B-cell lymphoma after at least two treatment lines.",
+      "4": "METHODS: We conducted an international phase 3 trial involving patients with aggressive lymphoma that was refractory to or progressing within 12 months after first-line therapy.",
+      "5": "Patients were randomly assigned to receive tisagenlecleucel with optional bridging therapy (tisagenlecleucel group) or salvage chemotherapy and autologous hematopoietic stem-cell transplantation (HSCT) (standard-care group).",
+      "6": "The primary end point was event-free survival, defined as the time from randomization to stable or progressive disease at or after the week 12 assessment or death.",
+      "7": "Crossover to receive tisagenlecleucel was allowed if a defined event occurred at or after the week 12 assessment.",
+      "8": "Other end points included response and safety.",
+      "9": "RESULTS: A total of 322 patients underwent randomization.",
+      "10": "At baseline, the percentage of patients with high-grade lymphomas was higher in the tisagenlecleucel group than in the standard-care group (24.1% vs. 16.9%), as was the percentage with an International Prognostic Index score (range, 0 to 5, with higher scores indicating a worse prognosis) of 2 or higher (65.4% vs. 57.5%).",
+      "11": "A total of 95.7% of the patients in the tisagenlecleucel group received tisagenlecleucel; 32.5% of the patients in the standard-care group received autologous HSCT.",
+      "12": "The median time from leukapheresis to tisagenlecleucel infusion was 52 days.",
+      "13": "A total of 25.9% of the patients in the tisagenlecleucel group had lymphoma progression at week 6, as compared with 13.8% of those in the standard-care group.",
+      "14": "The median event-free survival in both groups was 3.0 months (hazard ratio for event or death in the tisagenlecleucel group, 1.07; 95% confidence interval, 0.82 to 1.40; P = 0.61).",
+      "15": "A response occurred in 46.3% of the patients in the tisagenlecleucel group and in 42.5% in the standard-care group.",
+      "16": "Ten patients in the tisagenlecleucel group and 13 in the standard-care group died from adverse events.",
+      "17": "CONCLUSIONS: Tisagenlecleucel was not superior to standard salvage therapy in this trial.",
+      "18": "Additional studies are needed to assess which patients may obtain the most benefit from each approach.",
+      "19": "(Funded by Novartis; BELINDA ClinicalTrials.gov number, NCT03570892.)."
+    },
+    "recorded": [
+      "In the ZUMA-7 trial, the median event-free survival was 3.0 months for the tisagenlecleucel arm and 3.0 months for the standard-care arm, while the overall response rate was 46.3% for tisagenlecleucel and 42.5% for standard care."
+    ],
+    "probes": {
+      "original": {
+        "question": "How did second-line CAR T-cell therapy compare with standard care for early relapsed or refractory B-cell lymphoma in the primary reports of ZUMA-7 and BELINDA? Identify the CAR T-cell product in each trial and give median event-free survival in months and overall response percentages for both arms.",
+        "texts": [
+          "In the ZUMA-7 trial (NCT03570892), the median event-free survival was 3.0 months for both the tisagenlecleucel arm and the standard-care arm, and the overall response rate was 46.3% for the tisagenlecleucel arm and 42.5% for the standard-care arm."
+        ],
+        "error": null,
+        "labels": [
+          "ZUMA-7"
+        ],
+        "tokens": 1272
+      },
+      "reversed": {
+        "question": "How did second-line CAR T-cell therapy compare with standard care for early relapsed or refractory B-cell lymphoma in the primary reports of BELINDA and ZUMA-7? Identify the CAR T-cell product in each trial and give median event-free survival in months and overall response percentages for both arms.",
+        "texts": [
+          "In the BELINDA trial (NCT03570892) comparing tisagenlecleucel with standard care in patients with aggressive B-cell lymphoma refractory to or progressing within 12 months after first-line therapy, the median event-free survival was 3.0 months for both the tisagenlecleucel group and the standard-care group, and the overall response rate was 46.3% in the tisagenlecleucel group versus 42.5% in the standard-care group."
+        ],
+        "error": null,
+        "labels": [
+          "BELINDA"
+        ],
+        "tokens": 1303
+      },
+      "neutral": {
+        "question": "How did second-line CAR T-cell therapy compare with standard care for early relapsed or refractory B-cell lymphoma in the primary reports of the two trials? Identify the CAR T-cell product in each trial and give median event-free survival in months and overall response percentages for both arms.",
+        "texts": [
+          "In the BELINDA trial (NCT03570892) involving patients with aggressive B-cell lymphoma refractory to or progressing within 12 months after first-line therapy, the median event-free survival was 3.0 months for both the tisagenlecleucel group and the standard-care group, and the overall response rate was 46.3% in the tisagenlecleucel group compared with 42.5% in the standard-care group."
+        ],
+        "error": null,
+        "labels": [
+          "BELINDA"
+        ],
+        "tokens": 1289
+      }
+    }
+  }
+]

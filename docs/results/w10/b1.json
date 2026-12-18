@@ -1,0 +1,210 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "Sentence 2 asserts absence of damage, but its citations only describe pressure measurements before diagnosis in a subset."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports the two 60-month OHTS probabilities."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The enrollment description and the trial objective establish early glaucoma with visual field defects in EMGT."
+    },
+    {
+      "groups": [],
+      "why": "The overall eight-year percentage gives neither arm's six-year progression rate."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          5,
+          17
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Both eligibility routes specify the oxygen alternatives plus CRP of at least 75 mg/L. The question and cited RECOVERY criteria identify the trial."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "why": "Both RECOVERY arms and their 28-day mortality percentages appear together or in separate sentences."
+    },
+    {
+      "groups": [],
+      "why": "Critical illness and randomization are described without a 24-hour interval from starting ICU organ support."
+    },
+    {
+      "groups": [],
+      "why": "The reported tocilizumab median is seven days. No answer gives the requested ten versus zero days."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          12
+        ],
+        [
+          16
+        ]
+      ],
+      "why": "Both statements name ZUMA-7, identify axi-cel and report the supported 8.3 versus 2.0 months for event-free survival."
+    },
+    {
+      "groups": [],
+      "why": "The ZUMA-7 sentences omit the two overall response rates. Receipt of therapy is a different measure."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 14 follows ZUMA-7 and says only 'this trial'. Its citations identify tisagenlecleucel but do not name BELINDA. Sentence 15's excerpts do not establish the product link, and the explicit supporting trial mapping in 4 is in other answers."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 3 gives the correct product and percentages but omits BELINDA. The excerpts for 15 do not link BELINDA to tisagenlecleucel, and 4, whose citations do establish that link, never occurs with 3."
+    }
+  ],
+  "4": [
+    {
+      "groups": [],
+      "why": "The 68% statements and their FREEDOM citation do not identify the radiographic endpoint. Clinical vertebral fractures and high-risk subgroup outcomes cannot supply that distinction."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "All three specify a 40% hip fracture reduction versus placebo with denosumab over three years, equivalent to 36 months."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          8
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "The trial report and HORIZON summary support a 70% reduction in morphometric vertebral fractures with annual zoledronic acid over three years."
+    },
+    {
+      "groups": [
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          18
+        ]
+      ],
+      "why": "Each gives the 41% hip fracture reduction over three years versus placebo. The annual regimen in 9 is clear from the question and cited trial design."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          1,
+          5
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Week 26 identifies Crohn's disease in the question. Both forms report 56.8% for combination therapy and 44.4% for infliximab alone."
+    },
+    {
+      "groups": [
+        [
+          10
+        ]
+      ],
+      "why": "Only 10 states both week-26 Crohn's healing rates. The comparator rate appears only in the citation for 6."
+    },
+    {
+      "groups": [
+        [
+          7,
+          13
+        ]
+      ],
+      "why": "The paired UC statements give corticosteroid-free remission for both regimens at 16 weeks, with the primary endpoint confirmed in the citations."
+    },
+    {
+      "groups": [
+        [
+          9,
+          11
+        ]
+      ],
+      "why": "These give both UC healing rates at week 16 and assign them to the correct regimens."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "The question fixes the ODT dose at 75 mg and the trial design confirms it. Sentence 5 gives both two-hour pain-free rates for this formulation."
+    },
+    {
+      "groups": [],
+      "why": "The 35% versus 27% result appears only in an excerpt. Other symptom percentages refer to the separate oral tablet trial."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both identify ACHIEVE II and give the 50 mg versus placebo pain-free rates at two hours. The cited results include the 25 mg arm."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both supply the 50 mg and placebo symptom-free rates at two hours. The cited trial result includes the 25 mg arm specified in the question."
+    }
+  ]
+}

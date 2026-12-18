@@ -1,0 +1,6 @@
+extends = "w8_study.toml"
+name = "w10-reports"
+
+[report_reader]
+workers = 3
+relevance = true

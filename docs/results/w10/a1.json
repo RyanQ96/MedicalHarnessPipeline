@@ -1,0 +1,220 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "Sentence 2 asserts no baseline damage, but both excerpts describe a subset with pressure measurements before diagnosis. Neither establishes an enrollment examination free of damage."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports either OHTS arm's 60-month probability of primary open-angle glaucoma."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The trial objective and participant description confirm early glaucoma with existing visual field defects in EMGT."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 3 gives pooled progression over eight years. The six-year arm-specific results are missing."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          11
+        ],
+        [
+          5,
+          17
+        ]
+      ],
+      "why": "Sentence 11 gives both eligibility requirements. Sentences 5 and 17 jointly give the oxygen alternatives and the mandatory RECOVERY CRP threshold, confirmed by the eligibility excerpts."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          10,
+          14
+        ]
+      ],
+      "why": "Sentence 7 gives the entire comparison. Sentences 14 and 10 give the corresponding 31% and 35% 28-day mortality rates separately."
+    },
+    {
+      "groups": [],
+      "why": "The REMAP-CAP randomization statements omit the 24-hour interval from starting ICU organ support."
+    },
+    {
+      "groups": [],
+      "why": "The cited analysis reports seven days with tocilizumab. No sentence supplies the requested ten-day median through day 21."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          12
+        ],
+        [
+          16
+        ]
+      ],
+      "why": "Both sentences independently identify ZUMA-7, axi-cel and standard therapy and report the supported median event-free survival times of 8.3 and 2.0 months."
+    },
+    {
+      "groups": [],
+      "why": "No sentence gives the ZUMA-7 response percentages. Product receipt, survival and response in PILOT are distinct measures."
+    },
+    {
+      "groups": [
+        [
+          14,
+          15
+        ]
+      ],
+      "why": "Sentence 14 gives three months for both arms, and 15 identifies the BELINDA comparison. The cited randomized groups and event-free survival result specifically concern tisagenlecleucel and standard care. The pronoun in 14 alone is ambiguous."
+    },
+    {
+      "groups": [
+        [
+          3,
+          15
+        ]
+      ],
+      "why": "Sentence 3 reports the supported response percentages by drug and control. Sentence 15 links that drug comparison to BELINDA, which the question asks the answer to identify."
+    }
+  ],
+  "4": [
+    {
+      "groups": [],
+      "why": "The FREEDOM summaries give 68% for vertebral fractures without confirming radiographic ascertainment. The clinical vertebral endpoint and high-risk subgroups do not establish this outcome."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Each reports the FREEDOM 40% hip-fracture reduction against placebo over three years, equivalent to 36 months."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          8
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Each reports the 70% morphometric vertebral fracture reduction over three years with yearly zoledronic acid against placebo, supported by the trial or HORIZON summary."
+    },
+    {
+      "groups": [
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          18
+        ]
+      ],
+      "why": "Each reports the three-year 41% hip-fracture reduction against placebo. The question specifies annual dosing and the studies confirm it."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "why": "Sentence 4 states the full Crohn's comparison. Sentences 1 and 5 give the two supported week-26 steroid-free remission rates using the regimens defined in the question."
+    },
+    {
+      "groups": [
+        [
+          10
+        ]
+      ],
+      "why": "Sentence 10 reports both week-26 healing rates for Crohn's disease. Sentence 6 alone gives only the combination rate."
+    },
+    {
+      "groups": [
+        [
+          7,
+          13
+        ]
+      ],
+      "why": "The two sentences give week-16 UC corticosteroid-free remission for combination treatment and infliximab alone. The cited methods identify this as clinical remission."
+    },
+    {
+      "groups": [
+        [
+          9,
+          11
+        ]
+      ],
+      "why": "The week-16 UC healing sentences give the supported 62.8% and 54.6% for the respective regimens."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Sentence 5 specifies the disintegrating formulation and gives the two-hour pain-free comparison. The question and trial methods specify the 75 mg dose."
+    },
+    {
+      "groups": [],
+      "why": "The 35% and 27% symptom rates appear only in the disintegrating-tablet excerpt. The stated symptom percentages concern a different formulation."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both sentences explicitly give the ACHIEVE II two-hour pain-free comparison for 50 mg against placebo. The cited trial also tested 25 mg."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Each reports the two-hour most bothersome symptom comparison of 38.9% versus 27.4% for 50 mg and placebo in the specified ubrogepant trial. Both cite the result covering both doses."
+    }
+  ]
+}

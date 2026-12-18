@@ -16,8 +16,18 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 PAGE = HERE / "index.html"
 START = '<script type="application/json" id="data">'
+STUDIES = ("w9", "w10")
 JS = (
-    "overview", "examples", "diagram", "work", "audit", "run", "execution", "w9", "routes"
+    "overview",
+    "examples",
+    "diagram",
+    "work",
+    "audit",
+    "run",
+    "execution",
+    "paired",
+    *STUDIES,
+    "routes",
 )
 
 
@@ -200,19 +210,21 @@ def read_run(data, run):
     return data
 
 
-def validate_w9(study):
+def validate_study(study, name, keys):
     questions = study["questions"]
     require(
         Counter(q["kind"] for q in questions)
         == {"clinical_named": 3, "clinical_open": 3, "basic_open": 6},
-        "W9 cohort mismatch",
+        f"{name} cohort mismatch",
     )
-    require(len({str(q["id"]) for q in questions}) == len(questions), "Duplicate W9 ID")
+    require(
+        len({str(q["id"]) for q in questions}) == len(questions), f"Duplicate {name} ID"
+    )
     for q in questions:
-        require(len(q["targets"]) == 4 and all(q["targets"]), "Missing W9 target")
-        require(set(q["arms"]) == set("ABRCD"), "Unpaired W9 question")
+        require(len(q["targets"]) == 4 and all(q["targets"]), f"Missing {name} target")
+        require(set(q["arms"]) == set(keys), f"Unpaired {name} question")
         for key, arm in q["arms"].items():
-            where = f'W9 {q["id"]} arm {key}'
+            where = f'{name} {q["id"]} arm {key}'
             require(
                 len(arm["votes"]) == len(q["targets"])
                 and all(type(v) is int and 0 <= v <= 2 for v in arm["votes"]),
@@ -237,9 +249,48 @@ def validate_w9(study):
                     )
 
 
+def validate_w9(study):
+    validate_study(study, "W9", "ABRCD")
+
+
+def validate_w10(study):
+    validate_study(study, "W10", "AWBD")
+    notes = study.get("notes", [])
+    require(
+        isinstance(notes, list) and all(isinstance(note, str) for note in notes),
+        "W10 notes must be a list of strings",
+    )
+    # Verify the paired result against the exact target votes shown in the UI.
+    changes = [
+        [
+            int(d == 2) - int(a == 2)
+            for a, d in zip(q["arms"]["A"]["votes"], q["arms"]["D"]["votes"])
+        ]
+        for q in study["questions"]
+    ]
+    primary = study["primary"]
+    require(
+        primary["gained"] == sum(row.count(1) for row in changes)
+        and primary["lost"] == sum(row.count(-1) for row in changes),
+        "W10 paired target counts disagree with votes",
+    )
+    net = primary["gained"] - primary["lost"]
+    omitted = [net - sum(row) for row in changes]
+    require(
+        primary["leave_one_out"] == [min(omitted), max(omitted)],
+        "W10 leave-one-out range disagrees with votes",
+    )
+    require(
+        type(primary["p"]) in (float, int) and 0 <= primary["p"] <= 1,
+        "Invalid W10 sign test",
+    )
+
+
 def validate(data):
     if "w9" in data:
         validate_w9(data["w9"])
+    if "w10" in data:
+        validate_w10(data["w10"])
     require(len(data["qs"]) == 6, "Expected six demos")
     for q in data["qs"]:
         x = q["execution"]
@@ -323,11 +374,12 @@ def main():
     parser.add_argument(
         "--run", type=Path, help="Local path to the matching W6 archive"
     )
-    parser.add_argument(
-        "--w9",
-        type=Path,
-        help="Paired W9 results JSON (defaults to src/w9.json if present)",
-    )
+    for version in STUDIES:
+        parser.add_argument(
+            "--" + version,
+            type=Path,
+            help=f"Paired {version.upper()} results JSON (defaults to src/{version}.json if present)",
+        )
     parser.add_argument(
         "--snapshot",
         type=Path,
@@ -338,8 +390,10 @@ def main():
     )
     args = parser.parse_args()
     data = embedded(args.snapshot or PAGE)
-    if args.w9 or (SRC / "w9.json").is_file():
-        data["w9"] = load(args.w9 or SRC / "w9.json")
+    for version in STUDIES:
+        path = getattr(args, version)
+        if path or (SRC / f"{version}.json").is_file():
+            data[version] = load(path or SRC / f"{version}.json")
     if args.run:
         read_run(data, args.run)
     result = render(data)
@@ -349,8 +403,10 @@ def main():
         tmp = PAGE.with_suffix(".html.tmp")
         tmp.write_text(result, encoding="utf-8")
         tmp.replace(PAGE)
-    if "w9" in data:
-        print("Verified", len(data["w9"]["questions"]), "paired W9 questions")
+    for version in STUDIES:
+        if version in data:
+            count = len(data[version]["questions"])
+            print(f"Verified {count} paired {version.upper()} questions")
     print(
         "Verified",
         len(data["qs"]),

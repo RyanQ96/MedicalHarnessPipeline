@@ -34,6 +34,12 @@ This reads the saved traces, exports and score files only. It checks question ID
 
 `python3 docs/dashboard/build.py --check` is the deterministic content check. Each `tests/check*.js` file is a standalone browser-console function; evaluate it as `(<file contents>)()` with the dashboard loaded. Run separately at desktop and mobile sizes. Expect `errors: []` for each. `check_run.js` walks all 174 question/step views and all 91 candidate histories. `check_map.js` exercises the architecture and `check.js` covers the older tabs. Browser back/forward and hash URLs use client-side state only. Commit the refreshed HTML, assets and tests together. Do not commit local indices, original run directories or model caches as dashboard dependencies.
 
+## W10 paired trial
+
+Open [W10 study](index.html#w10) for the four variants on the same 12 synthetic questions. The primary comparison is D against A. W applies the W9 approach to these questions. The W9 tab keeps its own cohort. Expand **Paired comparisons and coverage by question** for the secondary comparisons and links to each answer. Use **Question groups, study design and prompts** for group totals and prompt text. In [question 3](index.html#w10/3), select an answer sentence to read each quoted passage.
+
+The build reads `src/w10.json` when present. Use `--w10 PATH` to supply another copy of the same study. The build checks paired targets, reader votes, citation excerpts and the primary gain, loss and leave-one-out counts. The optional `notes` field holds a list of plain-text findings. Run `tests/check_w10.js` in the browser alongside the earlier checks.
+
 ## W9 paired trial
 
 The W9 tab reads the retired cohort in `src/w9.json` and keeps W6 execution data separate. Use `#w9/3` for the third question and expand its Writer draft to inspect the original decision and citations. Run `python3 docs/dashboard/build.py --check` and the `check_w9.js` browser checks. The [W9 study notes](../results/2026-12-17-w9.md) include the locked comparison, limitations and commands to reconstruct results. The interpretation and examples correspond to this recorded run. Review them before changing snapshots.
