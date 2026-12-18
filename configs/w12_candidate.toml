@@ -1,0 +1,5 @@
+extends = "w11_candidate.toml"
+name = "w12-scope-candidate"
+
+[scope_synthesis]
+view = "G"

@@ -11,7 +11,7 @@ _EXACT = re.compile(
     rf"\b(?:published|reported|appeared|publications?|papers?|reports?)\s+(?:(?:in|of|from)\s+)?({_LIST})"
     rf"|({_LIST})\s+(?:(?:original|screening|clinical|primary|randomi[zs]ed|cohort|controlled|"
     rf"multicenter|pivotal|observational|trial|main|outcome|safety|phase [\dIVX]+)\s+){{0,3}}{_DOC}", re.I)
-_PERIOD = re.compile(rf"\b(?:(?:between|from)\s+)?({_Y})\s*(?:-|–|to|through|(?<=\d) and )\s*({_Y})\b", re.I)
+_PERIOD = re.compile(rf"\b(?:(?:between|from)\s+)?({_Y})\s*(?:-|–|to|through|and)\s*({_Y})\b", re.I)
 _CLINICAL = re.compile(r"\b(?:enroll\w*|recruit\w*|diagnos\w*|randomized in|followed|"
                        r"follow.up|treated|born|events?|patients?|accrual)\b[^.,;?]{0,30}$", re.I)
 _REPORT = re.compile(rf"\b(?:published|reported|appeared|{_DOC})(?:\s+in)?\s*$", re.I)
@@ -43,7 +43,7 @@ def years(question):
     for pattern in (_PERIOD, _BOUND):
         for m in pattern.finditer("".join(masked)):
             before = question[:m.start()]
-            if pattern == _PERIOD and " and " in m[0] and not m[0].lower().startswith("between"):
+            if pattern == _PERIOD and "and" in m[0].lower() and not m[0].lower().startswith("between"):
                 continue
             if not _REPORT.search(before):
                 continue
@@ -66,4 +66,10 @@ def years(question):
         if dates or len(ranges) > 1 or ranges[0][0] > ranges[0][1]:
             return Years()
         return Years((), *ranges[0])
+    # An exact match on a single subquestion cannot restrict a second paper
+    # with a date outside the parser's grammar. Defer partial matches to the
+    # per-facet reviewer, which sees every report's year.
+    mentioned = {int(y) for y in re.findall(r"\b" + _Y + r"\b", question)}
+    if dates and mentioned - dates:
+        return Years()
     return Years(tuple(sorted(dates)))

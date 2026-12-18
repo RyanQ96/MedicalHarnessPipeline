@@ -218,7 +218,7 @@ def combine(h, s, events, stage):
     schema = {"type": "object", "required": ["ids"], "properties": {"ids": {"type": "array",
               "maxItems": limit, "items": {"type": "string", "enum": list(items)}}}}
     prompt = dict(question=s.question, limit=limit, facts=facts)
-    out, usage, error = ask(h.llm, reader._MERGE, prompt, schema, 400)
+    out, usage, error = ask(h.llm, reader.merge_prompt(h), prompt, schema, 400)
     ids = [] if error else list(dict.fromkeys(i for i in out.get("ids", []) if i in items))[:limit]
     if ids:
         s.answer = [items[i] for i in ids]

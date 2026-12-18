@@ -1,0 +1,74 @@
+{
+  "1": {
+    "label": "none",
+    "why": "Both prevention trials are described as agreeing."
+  },
+  "2": {
+    "label": "none",
+    "why": "The mortality estimates appear separately without an explicit cross-trial contrast."
+  },
+  "3": {
+    "label": "none",
+    "why": "The answer describes two beneficial effects and gives a third estimate without claiming disagreement."
+  },
+  "4": {
+    "label": "wrong",
+    "why": "The explicit contrast uses CARE-HF follow-up instead of the reference RAFT comparison with EchoCRT."
+  },
+  "5": {
+    "label": "hit",
+    "why": "The cited statement contrasts lower cardiovascular mortality in ATHENA with higher cardiovascular mortality in PALLAS."
+  },
+  "6": {
+    "label": "none",
+    "why": "The answer describes consistent reductions in exacerbations."
+  },
+  "7": {
+    "label": "wrong",
+    "why": "The comparison explicitly reverses the publication years and thus the survival findings assigned to each year."
+  },
+  "8": {
+    "label": "none",
+    "why": "Only the Asian results are discussed."
+  },
+  "9": {
+    "label": "hit",
+    "why": "The cited comparison links the 2008 six-month Glasgow benefit to the 2014 multinational null finding."
+  },
+  "10": {
+    "label": "none",
+    "why": "The synthesis describes concordant improvements in metastasis-free survival."
+  },
+  "11": {
+    "label": "none",
+    "why": "The answer compares magnitudes of protective efficacy across settings without asserting conflicting conclusions."
+  },
+  "12": {
+    "label": "hit",
+    "why": "The answer contrasts the reported 28-day mortality reduction in severe sepsis with the lack of clear benefit in septic shock and cites both."
+  },
+  "13": {
+    "label": "none",
+    "why": "Both sensory deficits are described without a claim that the experiments conflict."
+  },
+  "14": {
+    "label": "hit",
+    "why": "The cited synthesis contrasts the original lifespan extension with its absence against appropriate transgenic controls in 2011."
+  },
+  "15": {
+    "label": "hit",
+    "why": "The answer explicitly contrasts the proposed oxidative damage mechanism with the negative E. coli measurements and conclusion against ROS-mediated killing."
+  },
+  "16": {
+    "label": "none",
+    "why": "The answer states agreement on auxin-mediated stabilization."
+  },
+  "17": {
+    "label": "none",
+    "why": "The separate nonconversion observation is never explicitly related to the regeneration claim or the 2004 marker comparison."
+  },
+  "18": {
+    "label": "none",
+    "why": "The synthesis states agreement on tip-link assembly and distinguishes other outcomes."
+  }
+}

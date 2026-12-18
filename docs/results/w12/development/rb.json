@@ -1,0 +1,74 @@
+{
+  "1": {
+    "label": "none",
+    "why": "The answer reports agreement on a 58% reduction."
+  },
+  "2": {
+    "label": "none",
+    "why": "The two mortality estimates appear separately without an explicit contrast."
+  },
+  "3": {
+    "label": "none",
+    "why": "The answer describes benefits in the same direction."
+  },
+  "4": {
+    "label": "wrong",
+    "why": "The explicit mortality contrast uses CARE-HF instead of the reference trial RAFT, which the answer omits."
+  },
+  "5": {
+    "label": "hit",
+    "why": "The answer explicitly contrasts lower cardiovascular mortality in ATHENA with higher mortality in PALLAS, supported by both trials."
+  },
+  "6": {
+    "label": "none",
+    "why": "The answer describes consistent benefits despite different regimens."
+  },
+  "7": {
+    "label": "wrong",
+    "why": "The explicit comparison reverses the years, assigning the benefit to 2019 and the null result to 2021."
+  },
+  "8": {
+    "label": "none",
+    "why": "Only results from the Asian trial are reported."
+  },
+  "9": {
+    "label": "hit",
+    "why": "The answer contrasts a six-month Glasgow benefit in 2008 with no clear effect in the multinational severe injury trial, with citations for both."
+  },
+  "10": {
+    "label": "none",
+    "why": "The answer describes consistent survival benefits."
+  },
+  "11": {
+    "label": "none",
+    "why": "The comparison concerns the size of protection, with both estimates favoring vaccination."
+  },
+  "12": {
+    "label": "hit",
+    "why": "The answer expressly contrasts a reduction in 28-day mortality in severe sepsis with no clear benefit in septic shock, supported by the arm rates and trial citations."
+  },
+  "13": {
+    "label": "none",
+    "why": "The answer separately reports impairments from two different deletions."
+  },
+  "14": {
+    "label": "hit",
+    "why": "The answer contrasts the original extension with the lack of advantage over transgenic controls, and reports the separate wild-type result."
+  },
+  "15": {
+    "label": "hit",
+    "why": "The cited comparison links the earlier E. coli ROS hypothesis to the 2013 negative oxidative tests and rejection of ROS-mediated killing under those exposures."
+  },
+  "16": {
+    "label": "none",
+    "why": "The answer presents a shared mechanism for substrate binding."
+  },
+  "17": {
+    "label": "none",
+    "why": "There is no explicit link between the regeneration report and competing donor-cell findings."
+  },
+  "18": {
+    "label": "none",
+    "why": "The answer presents a common role in link formation and distinguishes experimental settings."
+  }
+}

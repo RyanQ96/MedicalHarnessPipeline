@@ -44,7 +44,9 @@ NOT discordance. Compare such observations as 'scope' only if scientifically use
 call them conflicting. Do not force an explanation if the excerpts do not establish it.
 Use a summary that explicitly compares their findings. Explain BOTH sides
 in one short, standalone English sentence. Identify the studies or distinguishing settings,
-state the common outcome and direction or conclusion on each side. Avoid unnecessary numbers.
+state the common outcome and direction or conclusion on each side. Do not repeat the hazard ratios, percentages or other numerical estimates already given.
+Focus on the scientific conclusion and any limit of the comparison. State the time window if
+it differs across studies. Never assert a common primary endpoint without direct support.
 Use 'mixed' for substantive divergent findings on a comparable question or competing explanations.
 A positive trial and a trial finding no benefit can be mixed evidence. Describe the evidence
 precisely without claiming effects differ merely because significance differs. Non-significance
@@ -103,6 +105,16 @@ def metadata(s, key, nodes):
                 registrations=sorted(n.get("registrations", {})))
 
 
+_IMPORTED = re.compile(
+    r"\b(?:disagree\w*|discordant|contradict\w*|conflict\w*|inconsisten\w*|mixed evidence|"
+    r"(?:do|does|did) not agree|in contrast|whereas|differing conclusions)\b", re.I)
+
+
+def imported_comparison(s, row):
+    """Rebuild legacy cross-paper contrasts through the explicit two-source check."""
+    return len(keys(s, row)) > 1 and bool(_IMPORTED.search(row["text"]))
+
+
 def eligible_candidates(s, eligible):
     """A later failed remerge cannot erase a verified, in-scope candidate."""
     seen = set()
@@ -115,6 +127,8 @@ def eligible_candidates(s, eligible):
         paper_ids = keys(s, row)
         if re.search(r"\b(?:provided|available) (?:evidence|reports?|excerpts?|sources?) (?:do|does|did|cannot)\b",
                      row["text"], re.I):
+            continue
+        if imported_comparison(s, row):
             continue
         if not paper_ids or not all(eligible(s.docs[k]) for k in paper_ids):
             continue
@@ -251,11 +265,33 @@ def independent(s, left, right):
     return not (codes(x) & codes(y))
 
 
+_NAMED_DATE = re.compile(
+    r"\b((?:19|20)\d{2})\s+([A-Z][A-Z0-9-]{1,}(?:\s+(?:[A-Z][A-Z0-9-]*|\d+[a-z]?)){0,3})"
+    r"\s+(?i:study|trial|report|paper|analysis)\b")
+
+
+def dates_supported(s, rows, text):
+    """Match each explicit year + trial name to one cited paper, never to the union of years."""
+    for year, label in _NAMED_DATE.findall(text):
+        pattern = re.compile(r"(?<![\w-])" + re.escape(label) + r"(?![\w-])")
+        matches = set()
+        for row in rows:
+            for sid in row["spans"]:
+                sp = s.spans[sid]
+                if pattern.search(sp["text"]) or pattern.search(s.docs[sp["key"]]["title"]):
+                    matches.add(sp["key"])
+        if len(matches) != 1 or str(s.docs[next(iter(matches))].get("year")) != year:
+            return False
+    return True
+
+
 def compare(h, s, records):
     if len(records) < 2:
         return None
     evidence = {i: [s.spans[a]["text"] for a in row["spans"]] for i, row in records.items()}
-    data = {i: dict(claim=row["text"], evidence=evidence[i]) for i, row in records.items()}
+    data = {i: dict(claim=row["text"], evidence=evidence[i],
+                    report_years=[s.docs[k].get("year") for k in keys(s, row)])
+            for i, row in records.items()}
     choices = dict(type="string", enum=list(records))
     schema = dict(_RELATION, properties=dict(_RELATION["properties"], left=choices, right=choices))
     out = _call(s, h.llm, "contrast", _RELATE, dict(question=s.question, records=data), schema, 480)
@@ -264,6 +300,9 @@ def compare(h, s, records):
     if (out.get("kind") not in ("agree", "scope", "mixed") or not 24 <= len(text) <= 650
             or a not in records or b not in records or a == b or re.search(r"\bC\d+\b|\[\d+\]", text)
             or not independent(s, records[a], records[b])):
+        return None
+    if not dates_supported(s, [records[a], records[b]], text):
+        s.log("contrast_veto", time.time(), reason="unresolved_report_year")
         return None
     # The evidence verifier sees the proposed relation but no question or gold.
     payload = dict(sentence=text, interpretation=out['kind'], excerpts=[evidence[a], evidence[b]])
@@ -283,7 +322,8 @@ def finish(h, s, shared, view):
     if not pool:
         # If the review is empty, only retain statements with no known date violation.
         bound = question_scope.years(s.question)
-        s.answer = [r for r in s.answer if all(bound.accepts(s.docs[k]) for k in keys(s, r))]
+        s.answer = [r for r in s.answer if not imported_comparison(s, r)
+                    and all(bound.accepts(s.docs[k]) for k in keys(s, r))]
         s.log("scope_merge", start, view=view, selected=[], fallback=True, answer=s.answer)
         return
     schema = {"type": "object", "required": ["ids"], "properties": {
@@ -310,7 +350,8 @@ def finish(h, s, shared, view):
         selected = safe
     elif blocked:
         bound = question_scope.years(s.question)
-        s.answer = [r for r in s.answer if r not in [pool[i] for i in blocked if i in pool]
+        s.answer = [r for r in s.answer if not imported_comparison(s, r)
+                    and r not in [pool[i] for i in blocked if i in pool]
                     and all(bound.accepts(s.docs[k]) for k in keys(s, r))]
         s.log("scope_merge", time.time(), view=view, selected=[], fallback=True, answer=s.answer)
         return

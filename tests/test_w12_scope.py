@@ -84,3 +84,40 @@ class ScopeTests(unittest.TestCase):
         self.assertIsNone(run(dict(proposal, right="C9"), True))
         self.assertIsNone(run(dict(proposal, text="C1 had the opposite result compared to C2."), True))
         self.assertEqual(run(proposal, True)["spans"], ["1", "2"])
+
+
+class DevelopmentFixes(unittest.TestCase):
+    def test_partial_match_years(self):
+        # A single locally recognized year cannot suppress another named experiment.
+        q = "Compare the 2000 multicountry experiment with the 2012 clinical trial."
+        self.assertTrue(years(q).accepts({"year": 2000}))
+        self.assertTrue(years(q).accepts({"year": 2012}))
+        self.assertFalse(years("Use the 2012 trials.").accepts({"year": 2019}))
+
+    def test_mixed_findings_have_own_review(self):
+        from medharness.report_reader import merge_prompt
+        from medharness.cli import load_config
+        previous = merge_prompt(SimpleNamespace(cfg=load_config("configs/w11_candidate.toml")))
+        current = merge_prompt(SimpleNamespace(cfg=load_config("configs/w12_candidate.toml")))
+        self.assertIn("Omit conflicting", previous)
+        self.assertIn("Retain both sides", current)
+        self.assertNotIn("Omit conflicting", current)
+
+    def test_inherited_cross_source_claim(self):
+        s = State("ref", "Are the results consistent?")
+        s.spans = {"a": dict(key="A"), "b": dict(key="B")}
+        row = dict(text="The studies disagree about the outcome.", spans=["a", "b"])
+        self.assertTrue(synth.imported_comparison(s, row))
+        self.assertFalse(synth.imported_comparison(s, dict(row, spans=["a"])))
+        self.assertFalse(synth.imported_comparison(s, dict(row, text="Both papers enrolled adults.")))
+
+    def test_years_cannot_be_pooled(self):
+        s = State("ref", "Compare the studies")
+        s.docs = {"one": dict(title="Results", year=2014), "two": dict(title="RAIN-34", year=2017)}
+        s.spans = {"a": dict(key="one", text="The SNOW II trial"),
+                   "b": dict(key="two", text="A separate study")}
+        rows = [dict(spans=["a"]), dict(spans=["b"])]
+        self.assertTrue(synth.dates_supported(s, rows, "2014 SNOW II trial vs 2017 RAIN-34 study"))
+        self.assertFalse(synth.dates_supported(s, rows, "2017 SNOW II trial vs 2014 RAIN-34 study"))
+        self.assertFalse(synth.dates_supported(s, rows, "2014 SNOW I trial"))
+        self.assertTrue(synth.dates_supported(s, rows, "Patients enrolled in 2014"))

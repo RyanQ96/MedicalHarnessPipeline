@@ -1,0 +1,532 @@
+{
+  "1": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The Finnish comparison explicitly reports a 58% risk reduction."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The DPP placebo comparison gives the 58% incidence reduction."
+    },
+    {
+      "groups": [],
+      "why": "Neither Finnish four-year incidence percentage appears."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The placebo and lifestyle rates are correctly paired with 11.0 and 4.8 per 100 person-years in the DPP report."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The cited COAPT report identifies the groups and gives the 24-month mortality HR and both bounds."
+    },
+    {
+      "groups": [
+        [
+          1,
+          4
+        ]
+      ],
+      "why": "The two MITRA-FR statements establish the 12-month assessment and report the all-cause HR with a CI spanning 1."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Recurrent heart failure hospitalizations through 24 months identifies the COAPT total-event endpoint."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The MITRA-FR composite includes both all-cause death and unplanned heart failure admission at 12 months."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The SERAPHIN comparison gives the 10 mg dose, HR 0.55 and 97.5% interval."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Selexipag uniquely identifies GRIPHON and the primary HR and 99% limits match."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The treatment-naive AMBITION groups and pooled comparator are clear, with the matching HR and 95% CI for clinical failure."
+    },
+    {
+      "groups": [],
+      "why": "No percentage for the two types of GRIPHON events is reported."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The EchoCRT citation identifies CRT on versus off and the answer gives mortality HR 1.81 and its 95% bounds."
+    },
+    {
+      "groups": [],
+      "why": "No RAFT defibrillator comparison or mortality estimate appears."
+    },
+    {
+      "groups": [],
+      "why": "The reported pharmacological comparison gives HR 0.77, omitting the original CARE-HF HR 0.64 and interval."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The entry criterion is explicitly less than 130 ms."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "The ATHENA summary identifies the cardiovascular comparison with HR 0.71 and the matching interval."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "PALLAS cardiovascular death is distinguished from arrhythmic death and the HR and bounds match."
+    },
+    {
+      "groups": [],
+      "why": "ANDROMEDA all-cause mortality is omitted."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "PALLAS required at least six months of permanent atrial fibrillation."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "IMPACT gives the correct rate ratio and interval for umeclidinium plus vilanterol."
+    },
+    {
+      "groups": [],
+      "why": "No TRIBUTE estimate is given."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The high-dose budesonide trial gives the correct comparator, rate ratio and interval."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The IMPACT hospitalization outcome gives 0.66 with its matching interval."
+    }
+  ],
+  "7": [
+    {
+      "groups": [],
+      "why": "The answer assigns GOG-0213 and HR 1.29 to 2021, reversing the requested year."
+    },
+    {
+      "groups": [],
+      "why": "The answer assigns DESKTOP III and HR 0.75 to 2019, reversing the requested year."
+    },
+    {
+      "groups": [],
+      "why": "The answer assigns 67% to 2021 and omits the restriction to patients who underwent surgery."
+    },
+    {
+      "groups": [],
+      "why": "The DESKTOP III surgical denominator and percentage match, but the answer explicitly attributes that trial to 2019."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The four Asian countries identify the trial, with 15% mortality on artesunate and 22% on quinine."
+    },
+    {
+      "groups": [],
+      "why": "No African mortality percentages appear."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The Asian result gives the 3.2 risk ratio with quinine as the exposed arm."
+    },
+    {
+      "groups": [],
+      "why": "No African post-treatment hypoglycemia odds ratio appears."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          3,
+          1
+        ]
+      ],
+      "why": "The answer identifies the 2008 trial and pairs the favorable six-month dichotomized result with P = 0.048."
+    },
+    {
+      "groups": [],
+      "why": "The ordinal odds ratio does not supply the favorable percentages in either group."
+    },
+    {
+      "groups": [],
+      "why": "The extended scale relative benefit and interval are absent."
+    },
+    {
+      "groups": [],
+      "why": "The phlebitis risk ratio and interval are absent."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The SPARTAN HR for metastasis or death and both CI limits establish the benefit."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The enzalutamide HR of 0.29 and matching 95% limits establish the benefit."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "The ARAMIS survival medians show prolongation and the HR and interval match."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Both adverse-event discontinuation percentages and arms match."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The nested substudy gives the severe G1–G4 efficacy and interval through the first full season."
+    },
+    {
+      "groups": [
+        [
+          1,
+          5
+        ]
+      ],
+      "why": "The African trial summary establishes study-end follow-up for the 39.3% estimate and its interval."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The cited Chinese trial identifies the all-serotype severe estimate and both limits."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The all-serotype, any-severity estimate and interval match the Chinese trial."
+    }
+  ],
+  "12": [
+    {
+      "groups": [],
+      "why": "The rates and significance are given, but the target P = 0.005 is missing."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The 28-day PROWESS-SHOCK rates and P = 0.31 establish the nonsignificant difference."
+    },
+    {
+      "groups": [],
+      "why": "The rates and nonsignificance match, but P = 0.34 occurs only in the excerpt."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The low-risk trial citation and statement distinguish 28-day serious bleeding rates from infusion rates."
+    }
+  ],
+  "13": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "Both odorant classes lose electro-olfactogram responses with AC3 disruption."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The maximal response is lower in CNGB1-deficient mice than in wild type."
+    },
+    {
+      "groups": [
+        [
+          9
+        ]
+      ],
+      "why": "AC2 and AC4 remain in the mutant olfactory cilia."
+    },
+    {
+      "groups": [
+        [
+          7
+        ]
+      ],
+      "why": "The CNGA2/CNGA4 channel reaches the knob membrane and fails to enter cilia in deficient mice."
+    }
+  ],
+  "14": [
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "The 2004 conclusion explicitly links increased dSir2 to longer lifespan."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "The ubiquitous UAS-GAL4 result includes both wild-type and transgenic control comparisons."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "The 2004 finding explicitly states that reducing dSir2 blocks the rpd3 longevity benefit."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The stronger new line also lacks a lifespan advantage over transgenic controls."
+    }
+  ],
+  "15": [
+    {
+      "groups": [],
+      "why": "Generic ROS induction in E. coli omits hydroxyl radicals and the extension to both Gram groups."
+    },
+    {
+      "groups": [],
+      "why": "Direct inhibition of drug targets as the preferred explanation occurs only in the excerpt."
+    },
+    {
+      "groups": [
+        [
+          4,
+          6
+        ]
+      ],
+      "why": "Both E. coli measurements are explicit, with no acceleration of peroxide formation or elevation of free iron."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The single-cell result reports no relation between ROS and survival during antibiotic exposure."
+    }
+  ],
+  "16": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Domain II is necessary and sufficient for both named repressors."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The statement directly reports auxin-stimulated binding."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "The combined loss eliminates saturable binding in extracts."
+    },
+    {
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "why": "The peptide fills the remaining pocket above auxin and encloses it, and the synthesis states that auxin stabilizes binding."
+    }
+  ],
+  "17": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The local marrow cell phenotype, nine-day interval, infarct denominator and 68% fraction all match."
+    },
+    {
+      "groups": [],
+      "why": "The reported myocyte markers come from another experiment and omit the CD45 and Gr-1 findings."
+    },
+    {
+      "groups": [],
+      "why": "The day 10 to day 30 change is absent."
+    },
+    {
+      "groups": [],
+      "why": "The nonconversion statement concerns a different c-kit-positive cell study and lacks the 2004 reporter experiment."
+    }
+  ],
+  "18": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The weak-allele zebrafish phenotype combines absent links with intact bundles."
+    },
+    {
+      "groups": [
+        [
+          9
+        ]
+      ],
+      "why": "Rodent immunohistochemistry places CDH23 above and PCDH15 below."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The mouse outer hair cell experiment identifies both extracellular fragments as inhibitors of regeneration after disruption."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Both fragments spare established transduction in mature cells."
+    }
+  ]
+}

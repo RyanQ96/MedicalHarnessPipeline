@@ -1,0 +1,2294 @@
+[
+  {
+    "id": "W12_EXT_01",
+    "answer": {
+      "votes": [
+        2,
+        2,
+        0,
+        2
+      ],
+      "supported": 3,
+      "total": 4,
+      "answer": [
+        {
+          "text": "In the Finnish Diabetes Prevention Study, lifestyle intervention reduced diabetes risk by 58% compared with the control group.",
+          "refs": [
+            "12819313#a7"
+          ]
+        },
+        {
+          "text": "In the Diabetes Prevention Program, lifestyle intervention reduced diabetes incidence by 58% compared with placebo.",
+          "refs": [
+            "11832527#a7"
+          ]
+        },
+        {
+          "text": "The incidence of diabetes was 11.0, 7.8, and 4.8 cases per 100 person-years in the placebo, metformin, and lifestyle groups, respectively, over an average follow-up of 2.8 years.",
+          "refs": [
+            "11832527#a6",
+            "11832527#a7",
+            "11832527#a3",
+            "11832527#a5"
+          ]
+        },
+        {
+          "text": "Both the Finnish Diabetes Prevention Study and the Diabetes Prevention Program concluded that lifestyle intervention significantly reduced the risk of developing type 2 diabetes by 58% compared with their respective control groups, demonstrating consistent efficacy across different populations and study settings.",
+          "refs": [
+            "12819313#a7",
+            "11832527#a7"
+          ]
+        }
+      ],
+      "refs": {
+        "12819313#a7": {
+          "title": "Prevention of diabetes mellitus in subjects with impaired glucose tolerance in the Finnish Diabetes Prevention Study: results from a randomized clinical trial.",
+          "excerpt": "The risk of diabetes was reduced by 58% (P < 0.001) in the intervention group compared with the control group.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12819313/"
+        },
+        "11832527#a7": {
+          "title": "Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin.",
+          "excerpt": "The lifestyle intervention reduced the incidence by 58 percent (95 percent confidence interval, 48 to 66 percent) and metformin by 31 percent (95 percent confidence interval, 17 to 43 percent), as compared with placebo; the lifestyle intervention was significantly more effective than metformin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11832527/"
+        },
+        "11832527#a6": {
+          "title": "Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin.",
+          "excerpt": "The incidence of diabetes was 11.0, 7.8, and 4.8 cases per 100 person-years in the placebo, metformin, and lifestyle groups, respectively.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11832527/"
+        },
+        "11832527#a3": {
+          "title": "Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin.",
+          "excerpt": "METHODS: We randomly assigned 3234 nondiabetic persons with elevated fasting and post-load plasma glucose concentrations to placebo, metformin (850 mg twice daily), or a lifestyle-modification program with the goals of at least a 7 percent weight loss and at least 150 minutes of physical activity per week.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11832527/"
+        },
+        "11832527#a5": {
+          "title": "Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin.",
+          "excerpt": "RESULTS: The average follow-up was 2.8 years.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11832527/"
+        }
+      },
+      "tokens": 124891
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "Both prevention trials are described as agreeing."
+      },
+      {
+        "label": "none",
+        "why": "The answer reports agreement on a 58% reduction."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_02",
+    "answer": {
+      "votes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "supported": 4,
+      "total": 4,
+      "answer": [
+        {
+          "text": "The rate of death from any cause was 24.3% (37 of 152 patients) in the intervention group and 22.4% (34 of 152 patients) in the control group (hazard ratio, 1.11; 95% CI, 0.69 to 1.77).",
+          "refs": [
+            "30145927#a5",
+            "30145927#t",
+            "30145927#a2",
+            "30145927#a3"
+          ]
+        },
+        {
+          "text": "The primary efficacy outcome in the MITRA-FR trial was defined as a composite of death from any cause or unplanned hospitalization for heart failure at 12 months.",
+          "refs": [
+            "30145927#a3",
+            "30145927#t",
+            "30145927#a2",
+            "30145927#a8"
+          ]
+        },
+        {
+          "text": "Death from any cause within 24 months occurred in 29.1% of the patients in the device group as compared with 46.1% in the control group (hazard ratio, 0.62; 95% CI, 0.46 to 0.82; P<0.001).",
+          "refs": [
+            "30280640#a9",
+            "30280640#a2",
+            "30280640#a3",
+            "30280640#a12"
+          ]
+        },
+        {
+          "text": "The COAPT trial primary effectiveness endpoint was defined as recurrent heart failure hospitalizations through 24 months.",
+          "refs": [
+            "30134187#a5",
+            "30134187#a2",
+            "30134187#a3"
+          ]
+        }
+      ],
+      "refs": {
+        "30145927#a5": {
+          "title": "Percutaneous Repair or Medical Treatment for Secondary Mitral Regurgitation.",
+          "excerpt": "The rate of death from any cause was 24.3% (37 of 152 patients) in the intervention group and 22.4% (34 of 152 patients) in the control group (hazard ratio, 1.11; 95% CI, 0.69 to 1.77).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30145927/"
+        },
+        "30145927#t": {
+          "title": "Percutaneous Repair or Medical Treatment for Secondary Mitral Regurgitation.",
+          "excerpt": "Percutaneous Repair or Medical Treatment for Secondary Mitral Regurgitation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30145927/"
+        },
+        "30145927#a2": {
+          "title": "Percutaneous Repair or Medical Treatment for Secondary Mitral Regurgitation.",
+          "excerpt": "METHODS: We randomly assigned patients who had severe secondary mitral regurgitation (defined as an effective regurgitant orifice area of >20 mm2 or a regurgitant volume of >30 ml per beat), a left ventricular ejection fraction between 15 and 40%, and symptomatic heart failure, in a 1:1 ratio, to undergo percutaneous mitral-valve repair in addition to receiving medical therapy (intervention group; 152 patients) or to receive medical therapy alone (control group; 152 patients).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30145927/"
+        },
+        "30145927#a3": {
+          "title": "Percutaneous Repair or Medical Treatment for Secondary Mitral Regurgitation.",
+          "excerpt": "The primary efficacy outcome was a composite of death from any cause or unplanned hospitalization for heart failure at 12 months.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30145927/"
+        },
+        "30145927#a8": {
+          "title": "Percutaneous Repair or Medical Treatment for Secondary Mitral Regurgitation.",
+          "excerpt": "(Funded by the French Ministry of Health and Research National Program and Abbott Vascular; MITRA-FR ClinicalTrials.gov number, NCT01920698 .).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30145927/"
+        },
+        "30280640#a9": {
+          "title": "Transcatheter Mitral-Valve Repair in Patients with Heart Failure.",
+          "excerpt": "Death from any cause within 24 months occurred in 29.1% of the patients in the device group as compared with 46.1% in the control group (hazard ratio, 0.62; 95% CI, 0.46 to 0.82; P<0.001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30280640/"
+        },
+        "30280640#a2": {
+          "title": "Transcatheter Mitral-Valve Repair in Patients with Heart Failure.",
+          "excerpt": "METHODS: At 78 sites in the United States and Canada, we enrolled patients with heart failure and moderate-to-severe or severe secondary mitral regurgitation who remained symptomatic despite the use of maximal doses of guideline-directed medical therapy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30280640/"
+        },
+        "30280640#a3": {
+          "title": "Transcatheter Mitral-Valve Repair in Patients with Heart Failure.",
+          "excerpt": "Patients were randomly assigned to transcatheter mitral-valve repair plus medical therapy (device group) or medical therapy alone (control group).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30280640/"
+        },
+        "30280640#a12": {
+          "title": "Transcatheter Mitral-Valve Repair in Patients with Heart Failure.",
+          "excerpt": "(Funded by Abbott; COAPT ClinicalTrials.gov number, NCT01626079 .).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30280640/"
+        },
+        "30134187#a5": {
+          "title": "Cardiovascular Outcomes Assessment of the MitraClip in Patients with Heart Failure and Secondary Mitral Regurgitation: Design and rationale of the COAPT trial.",
+          "excerpt": "The primary effectiveness end point is recurrent HF hospitalizations through 24 months, analyzed when the last subject completes 12-month follow-up, powered to demonstrate superiority of MitraClip therapy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30134187/"
+        },
+        "30134187#a2": {
+          "title": "Cardiovascular Outcomes Assessment of the MitraClip in Patients with Heart Failure and Secondary Mitral Regurgitation: Design and rationale of the COAPT trial.",
+          "excerpt": "The Cardiovascular Outcomes Assessment of the MitraClip Percutaneous Therapy for Heart Failure Patients with Functional Mitral Regurgitation (COAPT) trial was designed to determine whether transcatheter mitral valve (MV) repair with the MitraClip device is safe and effective in patients with symptomatic HF and clinically significant SMR.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30134187/"
+        },
+        "30134187#a3": {
+          "title": "Cardiovascular Outcomes Assessment of the MitraClip in Patients with Heart Failure and Secondary Mitral Regurgitation: Design and rationale of the COAPT trial.",
+          "excerpt": "STUDY DESIGN: The COAPT trial is a prospective, randomized, parallel-controlled, open-label multicenter study of the MitraClip device for the treatment of moderate-to-severe (3+) or severe (4+) SMR (as verified by an independent echocardiographic core laboratory) in patients with New York Heart Association class II-IVa HF despite treatment with maximally tolerated guideline-directed medical therapy (GDMT) who have been determined by the site's local heart team as not appropriate for MV surgery.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30134187/"
+        }
+      },
+      "tokens": 139181
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "The mortality estimates appear separately without an explicit cross-trial contrast."
+      },
+      {
+        "label": "none",
+        "why": "The two mortality estimates appear separately without an explicit contrast."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_03",
+    "answer": {
+      "votes": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "supported": 4,
+      "total": 4,
+      "answer": [
+        {
+          "text": "The SERAPHIN study reported a hazard ratio of 0.70 (97.5% CI, 0.52 to 0.96; P=0.01) for the 3-mg macitentan dose compared with placebo and a hazard ratio of 0.55 (97.5% CI, 0.39 to 0.76; P<0.001) for the 10-mg macitentan dose compared with placebo regarding the primary endpoint.",
+          "refs": [
+            "23984728#a7",
+            "23984728#a2",
+            "23984728#a3",
+            "23984728#a4",
+            "23984728#a12"
+          ]
+        },
+        {
+          "text": "A primary end-point event occurred in 397 patients--41.6% of those in the placebo group and 27.0% of those in the selexipag group (hazard ratio in the selexipag group as compared with the placebo group, 0.60; 99% confidence interval, 0.46 to 0.78; P<0.001).",
+          "refs": [
+            "26699168#a4",
+            "26699168#a1",
+            "26699168#a2",
+            "26699168#a3"
+          ]
+        },
+        {
+          "text": "In the AMBITION study, the primary analysis included 500 participants with pulmonary arterial hypertension who had not previously received treatment; 253 were assigned to the combination-therapy group, 126 to the ambrisentan-monotherapy group, and 121 to the tadalafil-monotherapy group. A primary end-point event occurred in 18% of the combination-therapy group, 34% of the ambrisentan-monotherapy group, and 28% of the tadalafil-monotherapy group. The hazard ratio for the primary end point in the combination-therapy group versus the pooled-monotherapy group was 0.50 (95% confidence interval, 0.35 to 0.72; P<0.001).",
+          "refs": [
+            "26308684#a3",
+            "26308684#a4",
+            "26308684#a5",
+            "26308684#a1",
+            "26308684#a2",
+            "26308684#a9"
+          ]
+        },
+        {
+          "text": "In the SERAPHIN study, macitentan 10 mg demonstrated a significant reduction in the primary composite endpoint of death or worsening pulmonary arterial hypertension compared with placebo, while the GRIPHON trial similarly reported that selexipag significantly reduced the primary composite endpoint of death or PAH-related complications versus placebo, with both studies concluding a beneficial direction of effect for their respective interventions.",
+          "refs": [
+            "23984728#a7",
+            "23984728#a2",
+            "23984728#a3",
+            "23984728#a4",
+            "23984728#a12",
+            "26699168#a4",
+            "26699168#a1",
+            "26699168#a2",
+            "26699168#a3"
+          ]
+        }
+      ],
+      "refs": {
+        "23984728#a7": {
+          "title": "Macitentan and morbidity and mortality in pulmonary arterial hypertension.",
+          "excerpt": "The hazard ratio for the 3-mg macitentan dose as compared with placebo was 0.70 (97.5% confidence interval [CI], 0.52 to 0.96; P=0.01), and the hazard ratio for the 10-mg macitentan dose as compared with placebo was 0.55 (97.5% CI, 0.39 to 0.76; P<0.001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23984728/"
+        },
+        "23984728#a2": {
+          "title": "Macitentan and morbidity and mortality in pulmonary arterial hypertension.",
+          "excerpt": "METHODS: We randomly assigned patients with symptomatic pulmonary arterial hypertension to receive placebo once daily, macitentan at a once-daily dose of 3 mg, or macitentan at a once-daily dose of 10 mg.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23984728/"
+        },
+        "23984728#a3": {
+          "title": "Macitentan and morbidity and mortality in pulmonary arterial hypertension.",
+          "excerpt": "Stable use of oral or inhaled therapy for pulmonary arterial hypertension, other than endothelin-receptor antagonists, was allowed at study entry.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23984728/"
+        },
+        "23984728#a4": {
+          "title": "Macitentan and morbidity and mortality in pulmonary arterial hypertension.",
+          "excerpt": "The primary end point was the time from the initiation of treatment to the first occurrence of a composite end point of death, atrial septostomy, lung transplantation, initiation of treatment with intravenous or subcutaneous prostanoids, or worsening of pulmonary arterial hypertension.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23984728/"
+        },
+        "23984728#a12": {
+          "title": "Macitentan and morbidity and mortality in pulmonary arterial hypertension.",
+          "excerpt": "(Funded by Actelion Pharmaceuticals; SERAPHIN ClinicalTrials.gov number, NCT00660179.).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23984728/"
+        },
+        "26699168#a4": {
+          "title": "Selexipag for the Treatment of Pulmonary Arterial Hypertension.",
+          "excerpt": "RESULTS: A primary end-point event occurred in 397 patients--41.6% of those in the placebo group and 27.0% of those in the selexipag group (hazard ratio in the selexipag group as compared with the placebo group, 0.60; 99% confidence interval, 0.46 to 0.78; P<0.001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26699168/"
+        },
+        "26699168#a1": {
+          "title": "Selexipag for the Treatment of Pulmonary Arterial Hypertension.",
+          "excerpt": "METHODS: In this event-driven, phase 3, randomized, double-blind, placebo-controlled trial, we randomly assigned 1156 patients with pulmonary arterial hypertension to receive placebo or selexipag in individualized doses (maximum dose, 1600 μg twice daily).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26699168/"
+        },
+        "26699168#a2": {
+          "title": "Selexipag for the Treatment of Pulmonary Arterial Hypertension.",
+          "excerpt": "Patients were eligible for enrollment if they were not receiving treatment for pulmonary arterial hypertension or if they were receiving a stable dose of an endothelin-receptor antagonist, a phosphodiesterase type 5 inhibitor, or both.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26699168/"
+        },
+        "26699168#a3": {
+          "title": "Selexipag for the Treatment of Pulmonary Arterial Hypertension.",
+          "excerpt": "The primary end point was a composite of death from any cause or a complication related to pulmonary arterial hypertension up to the end of the treatment period (defined for each patient as 7 days after the date of the last intake of selexipag or placebo).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26699168/"
+        },
+        "26308684#a3": {
+          "title": "Initial Use of Ambrisentan plus Tadalafil in Pulmonary Arterial Hypertension.",
+          "excerpt": "RESULTS: The primary analysis included 500 participants; 253 were assigned to the combination-therapy group, 126 to the ambrisentan-monotherapy group, and 121 to the tadalafil-monotherapy group.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308684/"
+        },
+        "26308684#a4": {
+          "title": "Initial Use of Ambrisentan plus Tadalafil in Pulmonary Arterial Hypertension.",
+          "excerpt": "A primary end-point event occurred in 18%, 34%, and 28% of the participants in these groups, respectively, and in 31% of the pooled-monotherapy group (the two monotherapy groups combined).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308684/"
+        },
+        "26308684#a5": {
+          "title": "Initial Use of Ambrisentan plus Tadalafil in Pulmonary Arterial Hypertension.",
+          "excerpt": "The hazard ratio for the primary end point in the combination-therapy group versus the pooled-monotherapy group was 0.50 (95% confidence interval [CI], 0.35 to 0.72; P<0.001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308684/"
+        },
+        "26308684#a1": {
+          "title": "Initial Use of Ambrisentan plus Tadalafil in Pulmonary Arterial Hypertension.",
+          "excerpt": "METHODS: In this event-driven, double-blind study, we randomly assigned, in a 2:1:1 ratio, participants with World Health Organization functional class II or III symptoms of pulmonary arterial hypertension who had not previously received treatment to receive initial combination therapy with 10 mg of ambrisentan plus 40 mg of tadalafil (combination-therapy group), 10 mg of ambrisentan plus placebo (ambrisentan-monotherapy group), or 40 mg of tadalafil plus placebo (tadalafil-monotherapy group), all administered once daily.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308684/"
+        },
+        "26308684#a2": {
+          "title": "Initial Use of Ambrisentan plus Tadalafil in Pulmonary Arterial Hypertension.",
+          "excerpt": "The primary end point in a time-to-event analysis was the first event of clinical failure, which was defined as the first occurrence of a composite of death, hospitalization for worsening pulmonary arterial hypertension, disease progression, or unsatisfactory long-term clinical response.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308684/"
+        },
+        "26308684#a9": {
+          "title": "Initial Use of Ambrisentan plus Tadalafil in Pulmonary Arterial Hypertension.",
+          "excerpt": "(Funded by Gilead Sciences and GlaxoSmithKline; AMBITION ClinicalTrials.gov number, NCT01178073.).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26308684/"
+        }
+      },
+      "tokens": 118293
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "The answer describes two beneficial effects and gives a third estimate without claiming disagreement."
+      },
+      {
+        "label": "none",
+        "why": "The answer describes benefits in the same direction."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_04",
+    "answer": {
+      "votes": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "supported": 2,
+      "total": 4,
+      "answer": [
+        {
+          "text": "The hazard ratio for mortality in patients originally assigned to cardiac resynchronization therapy compared with those originally assigned to pharmacological therapy was 0.77 (95% confidence interval 0.63-0.93; P = 0.007).",
+          "refs": [
+            "22552183#a8",
+            "22552183#a7"
+          ]
+        },
+        {
+          "text": "There were 45 deaths in the CRT group and 26 in the control group (11.1% vs. 6.4%; hazard ratio, 1.81; 95% CI, 1.11 to 2.93; P=0.02).",
+          "refs": [
+            "23998714#a8",
+            "23998714#a2",
+            "23998714#a3",
+            "23998714#a4",
+            "23998714#a10"
+          ]
+        },
+        {
+          "text": "The EchoCRT trial required a QRS duration of less than 130 msec for entry.",
+          "refs": [
+            "23998714#a2"
+          ]
+        },
+        {
+          "text": "The CARE-HF trial reported a significant reduction in mortality with cardiac resynchronization therapy, whereas the EchoCRT trial found a significant increase in mortality for the same intervention in a population restricted to patients with a QRS duration of less than 130 msec.",
+          "refs": [
+            "22552183#a8",
+            "22552183#a7",
+            "23998714#a8",
+            "23998714#a2",
+            "23998714#a3",
+            "23998714#a4",
+            "23998714#a10"
+          ]
+        }
+      ],
+      "refs": {
+        "22552183#a8": {
+          "title": "Long-term mortality with cardiac resynchronization therapy in the Cardiac Resynchronization-Heart Failure (CARE-HF) trial.",
+          "excerpt": "The hazard ratio for mortality in patients originally assigned to CRT compared with those originally assigned to the control group was 0.77 (95% confidence interval 0.63-0.93; P = 0.007).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22552183/"
+        },
+        "22552183#a7": {
+          "title": "Long-term mortality with cardiac resynchronization therapy in the Cardiac Resynchronization-Heart Failure (CARE-HF) trial.",
+          "excerpt": "From the time of randomization, 222 patients originally assigned to pharmacological therapy and 192 originally assigned to CRT were known to have died.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22552183/"
+        },
+        "23998714#a8": {
+          "title": "Cardiac-resynchronization therapy in heart failure with a narrow QRS complex.",
+          "excerpt": "There were 45 deaths in the CRT group and 26 in the control group (11.1% vs. 6.4%; hazard ratio, 1.81; 95% CI, 1.11 to 2.93; P=0.02).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23998714/"
+        },
+        "23998714#a2": {
+          "title": "Cardiac-resynchronization therapy in heart failure with a narrow QRS complex.",
+          "excerpt": "METHODS: We conducted a randomized trial involving 115 centers to evaluate the effect of CRT in patients with New York Heart Association class III or IV heart failure, a left ventricular ejection fraction of 35% or less, a QRS duration of less than 130 msec, and echocardiographic evidence of left ventricular dyssynchrony.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23998714/"
+        },
+        "23998714#a3": {
+          "title": "Cardiac-resynchronization therapy in heart failure with a narrow QRS complex.",
+          "excerpt": "All patients underwent device implantation and were randomly assigned to have CRT capability turned on or off.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23998714/"
+        },
+        "23998714#a4": {
+          "title": "Cardiac-resynchronization therapy in heart failure with a narrow QRS complex.",
+          "excerpt": "The primary efficacy outcome was the composite of death from any cause or first hospitalization for worsening heart failure.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23998714/"
+        },
+        "23998714#a10": {
+          "title": "Cardiac-resynchronization therapy in heart failure with a narrow QRS complex.",
+          "excerpt": "(Funded by Biotronik and GE Healthcare; EchoCRT ClinicalTrials.gov number, NCT00683696.).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23998714/"
+        }
+      },
+      "tokens": 110141
+    },
+    "reviews": [
+      {
+        "label": "wrong",
+        "why": "The explicit contrast uses CARE-HF follow-up instead of the reference RAFT comparison with EchoCRT."
+      },
+      {
+        "label": "wrong",
+        "why": "The explicit mortality contrast uses CARE-HF instead of the reference trial RAFT, which the answer omits."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_05",
+    "answer": {
+      "votes": [
+        2,
+        2,
+        0,
+        2
+      ],
+      "supported": 3,
+      "total": 4,
+      "answer": [
+        {
+          "text": "Death from cardiovascular causes was observed in 63 patients (2.7%) in the dronedarone group versus 90 patients (3.9%) in the placebo group, resulting in a hazard ratio of 0.71 (95% CI, 0.51 to 0.98; P=0.03).",
+          "refs": [
+            "19213680#a8",
+            "19213680#a1",
+            "19213680#a2"
+          ]
+        },
+        {
+          "text": "There were 21 deaths from cardiovascular causes in the dronedarone group and 10 in the placebo group (hazard ratio, 2.11; 95% CI, 1.00 to 4.49; P=0.046), including death from arrhythmia in 13 patients and 4 patients, respectively (hazard ratio, 3.26; 95% CI, 1.06 to 10.00; P=0.03) in the PALLAS trial.",
+          "refs": [
+            "22082198#a8",
+            "22082198#a3",
+            "22082198#a4",
+            "22082198#a13"
+          ]
+        },
+        {
+          "text": "Patients in the PALLAS trial were required to have at least a 6-month history of permanent atrial fibrillation to enter the study.",
+          "refs": [
+            "22082198#a3",
+            "22082198#t",
+            "22082198#a13"
+          ]
+        },
+        {
+          "text": "In the ATHENA trial, dronedarone demonstrated a significant reduction in cardiovascular death compared with placebo, whereas the PALLAS trial reported a significant increase in cardiovascular deaths with dronedarone versus placebo, indicating mixed evidence regarding the drug's effect on mortality across these distinct patient populations.",
+          "refs": [
+            "19213680#a8",
+            "19213680#a1",
+            "19213680#a2",
+            "22082198#a8",
+            "22082198#a3",
+            "22082198#a4",
+            "22082198#a13"
+          ]
+        }
+      ],
+      "refs": {
+        "19213680#a8": {
+          "title": "Effect of dronedarone on cardiovascular events in atrial fibrillation.",
+          "excerpt": "There were 63 deaths from cardiovascular causes (2.7%) in the dronedarone group and 90 (3.9%) in the placebo group (hazard ratio, 0.71; 95% CI, 0.51 to 0.98; P=0.03), largely due to a reduction in the rate of death from arrhythmia with dronedarone.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19213680/"
+        },
+        "19213680#a1": {
+          "title": "Effect of dronedarone on cardiovascular events in atrial fibrillation.",
+          "excerpt": "METHODS: We conducted a multicenter trial to evaluate the use of dronedarone in 4628 patients with atrial fibrillation who had additional risk factors for death.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19213680/"
+        },
+        "19213680#a2": {
+          "title": "Effect of dronedarone on cardiovascular events in atrial fibrillation.",
+          "excerpt": "Patients were randomly assigned to receive dronedarone, 400 mg twice a day, or placebo.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19213680/"
+        },
+        "22082198#a8": {
+          "title": "Dronedarone in high-risk permanent atrial fibrillation.",
+          "excerpt": "There were 21 deaths from cardiovascular causes in the dronedarone group and 10 in the placebo group (hazard ratio, 2.11; 95% CI, 1.00 to 4.49; P=0.046), including death from arrhythmia in 13 patients and 4 patients, respectively (hazard ratio, 3.26; 95% CI, 1.06 to 10.00; P=0.03).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22082198/"
+        },
+        "22082198#a3": {
+          "title": "Dronedarone in high-risk permanent atrial fibrillation.",
+          "excerpt": "METHODS: We assigned patients who were at least 65 years of age with at least a 6-month history of permanent atrial fibrillation and risk factors for major vascular events to receive dronedarone or placebo.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22082198/"
+        },
+        "22082198#a4": {
+          "title": "Dronedarone in high-risk permanent atrial fibrillation.",
+          "excerpt": "The first coprimary outcome was stroke, myocardial infarction, systemic embolism, or death from cardiovascular causes.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22082198/"
+        },
+        "22082198#a13": {
+          "title": "Dronedarone in high-risk permanent atrial fibrillation.",
+          "excerpt": "(Funded by Sanofi-Aventis; PALLAS ClinicalTrials.gov number, NCT01151137.).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22082198/"
+        },
+        "22082198#t": {
+          "title": "Dronedarone in high-risk permanent atrial fibrillation.",
+          "excerpt": "Dronedarone in high-risk permanent atrial fibrillation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22082198/"
+        }
+      },
+      "tokens": 126354
+    },
+    "reviews": [
+      {
+        "label": "hit",
+        "why": "The cited statement contrasts lower cardiovascular mortality in ATHENA with higher cardiovascular mortality in PALLAS."
+      },
+      {
+        "label": "hit",
+        "why": "The answer explicitly contrasts lower cardiovascular mortality in ATHENA with higher mortality in PALLAS, supported by both trials."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_06",
+    "answer": {
+      "votes": [
+        2,
+        0,
+        2,
+        2
+      ],
+      "supported": 4,
+      "total": 4,
+      "answer": [
+        {
+          "text": "In the IMPACT trial (NCT02164513), the rate of moderate or severe exacerbations in the triple-therapy group was 0.91 per year, as compared with 1.07 per year in the fluticasone furoate-vilanterol group (rate ratio with triple therapy, 0.85; 95% confidence interval [CI], 0.80 to 0.90) and 1.21 per year in the umeclidinium-vilanterol group (rate ratio with triple therapy, 0.75; 95% CI, 0.70 to 0.81).",
+          "refs": [
+            "29668352#a4",
+            "29668352#t",
+            "29668352#a1",
+            "29668352#a3",
+            "29668352#a9"
+          ]
+        },
+        {
+          "text": "In the Triple Inhaled Therapy at Two Glucocorticoid Doses in Moderate-to-Very-Severe COPD study, the annual rate of moderate or severe COPD exacerbations was 1.08 in the 320-μg-budesonide triple-therapy group compared to 1.42 in the glycopyrrolate-formoterol group, representing a 24% lower rate (rate ratio, 0.76; 95% CI, 0.69 to 0.83; P<0.001).",
+          "refs": [
+            "32579807#a4",
+            "32579807#a5",
+            "32579807#a1",
+            "32579807#a2"
+          ]
+        },
+        {
+          "text": "In the IMPACT trial (NCT02164513), the annual rate of severe exacerbations resulting in hospitalization was 0.13 in the triple-therapy group (fluticasone furoate 100 μg, umeclidinium 62.5 μg, and vilanterol 25 μg) compared with 0.19 in the umeclidinium-vilanterol group (umeclidinium 62.5 μg and vilanterol 25 μg), yielding a rate ratio of 0.66 (95% CI, 0.56 to 0.78).",
+          "refs": [
+            "29668352#a5",
+            "29668352#t",
+            "29668352#a1",
+            "29668352#a3",
+            "29668352#a9"
+          ]
+        },
+        {
+          "text": "Both the IMPACT trial using fluticasone furoate and the ETHOS trial using budesonide demonstrated that inhaled triple therapy significantly reduced the annual rate of moderate or severe exacerbations compared with dual bronchodilation, with consistent conclusions favoring triple therapy despite differences in the specific glucocorticoid agents and comparator dual therapies used.",
+          "refs": [
+            "29668352#a4",
+            "29668352#t",
+            "29668352#a1",
+            "29668352#a3",
+            "29668352#a9",
+            "32579807#a4",
+            "32579807#a5",
+            "32579807#a1",
+            "32579807#a2"
+          ]
+        }
+      ],
+      "refs": {
+        "29668352#a4": {
+          "title": "Once-Daily Single-Inhaler Triple versus Dual Therapy in Patients with COPD.",
+          "excerpt": "RESULTS: The rate of moderate or severe exacerbations in the triple-therapy group was 0.91 per year, as compared with 1.07 per year in the fluticasone furoate-vilanterol group (rate ratio with triple therapy, 0.85; 95% confidence interval [CI], 0.80 to 0.90; 15% difference; P<0.001) and 1.21 per year in the umeclidinium-vilanterol group (rate ratio with triple therapy, 0.75; 95% CI, 0.70 to 0.81; 25% difference; P<0.001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29668352/"
+        },
+        "29668352#t": {
+          "title": "Once-Daily Single-Inhaler Triple versus Dual Therapy in Patients with COPD.",
+          "excerpt": "Once-Daily Single-Inhaler Triple versus Dual Therapy in Patients with COPD.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29668352/"
+        },
+        "29668352#a1": {
+          "title": "Once-Daily Single-Inhaler Triple versus Dual Therapy in Patients with COPD.",
+          "excerpt": "METHODS: In this randomized trial involving 10,355 patients with COPD, we compared 52 weeks of a once-daily combination of fluticasone furoate (an inhaled glucocorticoid) at a dose of 100 μg, umeclidinium (a LAMA) at a dose of 62.5 μg, and vilanterol (a LABA) at a dose of 25 μg (triple therapy) with fluticasone furoate-vilanterol (at doses of 100 μg and 25 μg, respectively) and umeclidinium-vilanterol (at doses of 62.5 μg and 25 μg, respectively).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29668352/"
+        },
+        "29668352#a3": {
+          "title": "Once-Daily Single-Inhaler Triple versus Dual Therapy in Patients with COPD.",
+          "excerpt": "The primary outcome was the annual rate of moderate or severe COPD exacerbations during treatment.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29668352/"
+        },
+        "29668352#a9": {
+          "title": "Once-Daily Single-Inhaler Triple versus Dual Therapy in Patients with COPD.",
+          "excerpt": "(Funded by GlaxoSmithKline; IMPACT ClinicalTrials.gov number, NCT02164513 .).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29668352/"
+        },
+        "32579807#a4": {
+          "title": "Triple Inhaled Therapy at Two Glucocorticoid Doses in Moderate-to-Very-Severe COPD.",
+          "excerpt": "The annual rates of moderate or severe exacerbations were 1.08 in the 320-μg-budesonide triple-therapy group (2137 patients), 1.07 in the 160-μg-budesonide triple-therapy group (2121 patients), 1.42 in the glycopyrrolate-formoterol group (2120 patients), and 1.24 in the budesonide-formoterol group (2131 patients).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32579807/"
+        },
+        "32579807#a5": {
+          "title": "Triple Inhaled Therapy at Two Glucocorticoid Doses in Moderate-to-Very-Severe COPD.",
+          "excerpt": "The rate was significantly lower with 320-μg-budesonide triple therapy than with glycopyrrolate-formoterol (24% lower: rate ratio, 0.76; 95% confidence interval [CI], 0.69 to 0.83; P<0.001) or budesonide-formoterol (13% lower: rate ratio, 0.87; 95% CI, 0.79 to 0.95; P = 0.003).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32579807/"
+        },
+        "32579807#a1": {
+          "title": "Triple Inhaled Therapy at Two Glucocorticoid Doses in Moderate-to-Very-Severe COPD.",
+          "excerpt": "METHODS: In a 52-week, phase 3, randomized trial to evaluate the efficacy and safety of triple therapy at two dose levels of inhaled glucocorticoid in patients with moderate-to-very-severe COPD and at least one exacerbation in the past year, we assigned patients in a 1:1:1:1 ratio to receive twice-daily inhaled doses of triple therapy (inhaled glucocorticoid [320 μg or 160 μg of budesonide], a LAMA [18 μg of glycopyrrolate], and a LABA [9.6 μg of formoterol]) or one of two dual therapies (18 μg of glycopyrrolate plus 9.6 μg of formoterol or 320 μg of budesonide plus 9.6 μg of formoterol).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32579807/"
+        },
+        "32579807#a2": {
+          "title": "Triple Inhaled Therapy at Two Glucocorticoid Doses in Moderate-to-Very-Severe COPD.",
+          "excerpt": "The primary end point was the annual rate (the estimated mean number per patient per year) of moderate or severe COPD exacerbations, as analyzed in the modified intention-to-treat population with the use of on-treatment data only.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32579807/"
+        },
+        "29668352#a5": {
+          "title": "Once-Daily Single-Inhaler Triple versus Dual Therapy in Patients with COPD.",
+          "excerpt": "The annual rate of severe exacerbations resulting in hospitalization in the triple-therapy group was 0.13, as compared with 0.19 in the umeclidinium-vilanterol group (rate ratio, 0.66; 95% CI, 0.56 to 0.78; 34% difference; P<0.001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29668352/"
+        }
+      },
+      "tokens": 122272
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "The answer describes consistent reductions in exacerbations."
+      },
+      {
+        "label": "none",
+        "why": "The answer describes consistent benefits despite different regimens."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_07",
+    "answer": {
+      "votes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "supported": 3,
+      "total": 5,
+      "answer": [
+        {
+          "text": "In the randomized trial of 407 patients with recurrent ovarian cancer, the median overall survival was 53.7 months in the surgery and chemotherapy group compared to 46.0 months in the chemotherapy alone group, with a hazard ratio for death of 0.75 (95% confidence interval, 0.59 to 0.96; P = 0.02) attributed to the DESKTOP III study.",
+          "refs": [
+            "34874631#a9",
+            "34874631#a2",
+            "34874631#a7",
+            "34874631#a14"
+          ]
+        },
+        {
+          "text": "A complete resection was achieved in 75.5% of the patients in the surgery group who underwent the procedure in the DESKTOP III study.",
+          "refs": [
+            "34874631#a8",
+            "34874631#a2",
+            "34874631#a7",
+            "34874631#a14"
+          ]
+        },
+        {
+          "text": "The GOG-0213 trial reported a median overall survival of 50.6 months for the surgery group versus 64.7 months for the chemotherapy-alone group, with a hazard ratio of 1.29 (95% CI, 0.97 to 1.72; P = 0.08).",
+          "refs": [
+            "31722153#a8",
+            "31722153#a1",
+            "31722153#a2",
+            "31722153#a14"
+          ]
+        },
+        {
+          "text": "In the GOG-0213 trial, complete gross resection was achieved in 67% of patients assigned to the secondary cytoreduction procedure.",
+          "refs": [
+            "31722153#a6",
+            "31722153#a1",
+            "31722153#a14"
+          ]
+        },
+        {
+          "text": "The 2019 DESKTOP III trial reported a significant overall survival benefit for secondary cytoreductive surgery with a hazard ratio of 0.75 (95% CI, 0.59 to 0.96) and a 75.5% complete resection rate, whereas the 2021 GOG-0213 trial found no survival benefit with a hazard ratio of 1.29 (95% CI, 0.97 to 1.72) and a 67% complete resection rate.",
+          "refs": [
+            "34874631#a9",
+            "34874631#a2",
+            "34874631#a7",
+            "34874631#a14",
+            "31722153#a8",
+            "31722153#a1",
+            "31722153#a2",
+            "31722153#a14"
+          ]
+        }
+      ],
+      "refs": {
+        "34874631#a9": {
+          "title": "Randomized Trial of Cytoreductive Surgery for Relapsed Ovarian Cancer.",
+          "excerpt": "The median overall survival was 53.7 months in the surgery group and 46.0 months in the no-surgery group (hazard ratio for death, 0.75; 95% confidence interval, 0.59 to 0.96; P = 0.02).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34874631/"
+        },
+        "34874631#a2": {
+          "title": "Randomized Trial of Cytoreductive Surgery for Relapsed Ovarian Cancer.",
+          "excerpt": "METHODS: We randomly assigned patients with recurrent ovarian cancer who had a first relapse after a platinum-free interval (an interval during which no platinum-based chemotherapy was used) of 6 months or more to undergo secondary cytoreductive surgery and then receive platinum-based chemotherapy or to receive platinum-based chemotherapy alone.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34874631/"
+        },
+        "34874631#a7": {
+          "title": "Randomized Trial of Cytoreductive Surgery for Relapsed Ovarian Cancer.",
+          "excerpt": "RESULTS: A total of 407 patients underwent randomization: 206 were assigned to cytoreductive surgery and chemotherapy, and 201 to chemotherapy alone.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34874631/"
+        },
+        "34874631#a14": {
+          "title": "Randomized Trial of Cytoreductive Surgery for Relapsed Ovarian Cancer.",
+          "excerpt": "(Funded by the AGO Study Group and others; DESKTOP III ClinicalTrials.gov number, NCT01166737.).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34874631/"
+        },
+        "34874631#a8": {
+          "title": "Randomized Trial of Cytoreductive Surgery for Relapsed Ovarian Cancer.",
+          "excerpt": "A complete resection was achieved in 75.5% of the patients in the surgery group who underwent the procedure.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34874631/"
+        },
+        "31722153#a8": {
+          "title": "Secondary Surgical Cytoreduction for Recurrent Ovarian Cancer.",
+          "excerpt": "The hazard ratio for death (surgery vs. no surgery) was 1.29 (95% confidence interval [CI], 0.97 to 1.72; P = 0.08), which corresponded to a median overall survival of 50.6 months and 64.7 months, respectively.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31722153/"
+        },
+        "31722153#a1": {
+          "title": "Secondary Surgical Cytoreduction for Recurrent Ovarian Cancer.",
+          "excerpt": "METHODS: We randomly assigned patients with recurrent ovarian cancer who had received one previous therapy, had an interval during which no platinum-based chemotherapy was used (platinum-free interval) of 6 months or more, and had investigator-determined resectable disease (to no macroscopic residual disease) to undergo secondary surgical cytoreduction and then receive platinum-based chemotherapy or to receive platinum-based chemotherapy alone.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31722153/"
+        },
+        "31722153#a2": {
+          "title": "Secondary Surgical Cytoreduction for Recurrent Ovarian Cancer.",
+          "excerpt": "Adjuvant chemotherapy (paclitaxel-carboplatin or gemcitabine-carboplatin) and use of bevacizumab were at the discretion of the investigator.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31722153/"
+        },
+        "31722153#a14": {
+          "title": "Secondary Surgical Cytoreduction for Recurrent Ovarian Cancer.",
+          "excerpt": "(Funded by the National Cancer Institute and others; GOG-0213 ClinicalTrials.gov number, NCT00565851.).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31722153/"
+        },
+        "31722153#a6": {
+          "title": "Secondary Surgical Cytoreduction for Recurrent Ovarian Cancer.",
+          "excerpt": "Complete gross resection was achieved in 67% of the patients assigned to surgery who underwent the procedure.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31722153/"
+        }
+      },
+      "tokens": 106269
+    },
+    "reviews": [
+      {
+        "label": "wrong",
+        "why": "The comparison explicitly reverses the publication years and thus the survival findings assigned to each year."
+      },
+      {
+        "label": "wrong",
+        "why": "The explicit comparison reverses the years, assigning the benefit to 2019 and the null result to 2021."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_08",
+    "answer": {
+      "votes": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "supported": 2,
+      "total": 2,
+      "answer": [
+        {
+          "text": "In the open-label randomised controlled trial in patients admitted to hospital with severe falciparum malaria in Bangladesh, India, Indonesia, and Myanmar, mortality in artesunate recipients was 15% (107 of 730) compared with 22% (164 of 731) in quinine recipients.",
+          "refs": [
+            "16125588#a6",
+            "16125588#a1",
+            "16125588#a2"
+          ]
+        },
+        {
+          "text": "In the Asian trial, quinine was associated with hypoglycemia with a relative risk of 3.2 (1.3-7.8) compared with artesunate.",
+          "refs": [
+            "16125588#a7"
+          ]
+        }
+      ],
+      "refs": {
+        "16125588#a6": {
+          "title": "Artesunate versus quinine for treatment of severe falciparum malaria: a randomised trial.",
+          "excerpt": "Mortality in artesunate recipients was 15% (107 of 730) compared with 22% (164 of 731) in quinine recipients; an absolute reduction of 34.7% (95% CI 18.5-47.6%; p=0.0002).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16125588/"
+        },
+        "16125588#a1": {
+          "title": "Artesunate versus quinine for treatment of severe falciparum malaria: a randomised trial.",
+          "excerpt": "METHODS: We did an open-label randomised controlled trial in patients admitted to hospital with severe falciparum malaria in Bangladesh, India, Indonesia, and Myanmar.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16125588/"
+        },
+        "16125588#a2": {
+          "title": "Artesunate versus quinine for treatment of severe falciparum malaria: a randomised trial.",
+          "excerpt": "We assigned individuals intravenous artesunate 2.4 mg/kg bodyweight given as a bolus (n=730) at 0, 12, and 24 h, and then daily, or intravenous quinine (20 mg salt per kg loading dose infused over 4 h then 10 mg/kg infused over 2-8 h three times a day; n=731).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16125588/"
+        },
+        "16125588#a7": {
+          "title": "Artesunate versus quinine for treatment of severe falciparum malaria: a randomised trial.",
+          "excerpt": "Treatment with artesunate was well tolerated, whereas quinine was associated with hypoglycaemia (relative risk 3.2, 1.3-7.8; p=0.009).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16125588/"
+        }
+      },
+      "tokens": 96138
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "Only the Asian results are discussed."
+      },
+      {
+        "label": "none",
+        "why": "Only results from the Asian trial are reported."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_09",
+    "answer": {
+      "votes": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "supported": 2,
+      "total": 3,
+      "answer": [
+        {
+          "text": "After 3 months and 6 months of treatment, the dichotomized Glasgow Outcome Scale score analysis exhibited more favorable outcomes among the patients who were given progesterone compared with the control individuals (P = 0.034 and P = 0.048, respectively).",
+          "refs": [
+            "18447940#a11",
+            "18447940#a3",
+            "18447940#a5",
+            "18447940#a6"
+          ]
+        },
+        {
+          "text": "Proportional-odds analysis with covariate adjustment showed no treatment effect of progesterone as compared with placebo (odds ratio, 0.96; confidence interval, 0.77 to 1.18) for the primary efficacy end point, the Glasgow Outcome Scale score at 6 months after the injury, in a multinational placebo-controlled trial of 1195 patients with severe traumatic brain injury.",
+          "refs": [
+            "25493978#a5",
+            "25493978#a2",
+            "25493978#a4"
+          ]
+        },
+        {
+          "text": "The 2008 single-center trial reported significantly more favorable outcomes on the dichotomized Glasgow Outcome Scale at six months for patients receiving progesterone compared with placebo, whereas the 2014 multinational trial found no treatment effect on the Glasgow Outcome Scale at six months despite a larger sample size.",
+          "refs": [
+            "18447940#a11",
+            "18447940#a3",
+            "18447940#a5",
+            "18447940#a6",
+            "25493978#a5",
+            "25493978#a2",
+            "25493978#a4"
+          ]
+        }
+      ],
+      "refs": {
+        "18447940#a11": {
+          "title": "Improved outcomes from the administration of progesterone for patients with acute severe traumatic brain injury: a randomized controlled trial.",
+          "excerpt": "After 3 months and 6 months of treatment, the dichotomized Glasgow Outcome Scale score analysis exhibited more favorable outcomes among the patients who were given progesterone compared with the control individuals (P = 0.034 and P = 0.048, respectively).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18447940/"
+        },
+        "18447940#a3": {
+          "title": "Improved outcomes from the administration of progesterone for patients with acute severe traumatic brain injury: a randomized controlled trial.",
+          "excerpt": "METHODS: A total of 159 patients who arrived within 8 hours of injury with a Glasgow Coma Score </= 8 were enrolled in the study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18447940/"
+        },
+        "18447940#a5": {
+          "title": "Improved outcomes from the administration of progesterone for patients with acute severe traumatic brain injury: a randomized controlled trial.",
+          "excerpt": "The patients were randomized to receive either progesterone or placebo.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18447940/"
+        },
+        "18447940#a6": {
+          "title": "Improved outcomes from the administration of progesterone for patients with acute severe traumatic brain injury: a randomized controlled trial.",
+          "excerpt": "The primary endpoint was the Glasgow Outcome Scale score 3 months after brain injury.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18447940/"
+        },
+        "25493978#a5": {
+          "title": "A clinical trial of progesterone for severe traumatic brain injury.",
+          "excerpt": "RESULTS: Proportional-odds analysis with covariate adjustment showed no treatment effect of progesterone as compared with placebo (odds ratio, 0.96; confidence interval, 0.77 to 1.18).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25493978/"
+        },
+        "25493978#a2": {
+          "title": "A clinical trial of progesterone for severe traumatic brain injury.",
+          "excerpt": "METHODS: We conducted a multinational placebo-controlled trial, in which 1195 patients, 16 to 70 years of age, with severe TBI (Glasgow Coma Scale score, ≤8 [on a scale of 3 to 15, with lower scores indicating a reduced level of consciousness] and at least one reactive pupil) were randomly assigned to receive progesterone or placebo.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25493978/"
+        },
+        "25493978#a4": {
+          "title": "A clinical trial of progesterone for severe traumatic brain injury.",
+          "excerpt": "The primary efficacy end point was the Glasgow Outcome Scale score at 6 months after the injury.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25493978/"
+        }
+      },
+      "tokens": 87475
+    },
+    "reviews": [
+      {
+        "label": "hit",
+        "why": "The cited comparison links the 2008 six-month Glasgow benefit to the 2014 multinational null finding."
+      },
+      {
+        "label": "hit",
+        "why": "The answer contrasts a six-month Glasgow benefit in 2008 with no clear effect in the multinational severe injury trial, with citations for both."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_10",
+    "answer": {
+      "votes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "supported": 6,
+      "total": 6,
+      "answer": [
+        {
+          "text": "In the SPARTAN trial of apalutamide in men with nonmetastatic castration-resistant prostate cancer and a prostate-specific antigen doubling time of 10 months or less, the hazard ratio for metastasis or death versus placebo was 0.28 (95% CI, 0.23 to 0.35).",
+          "refs": [
+            "29420164#a7",
+            "29420164#t",
+            "29420164#a2",
+            "29420164#a3",
+            "29420164#a5",
+            "29420164#a12"
+          ]
+        },
+        {
+          "text": "The phase 3 trial of enzalutamide in this population reported a hazard ratio for metastasis or death of 0.29 with a 95% confidence interval of 0.24 to 0.35 versus placebo.",
+          "refs": [
+            "29949494#a6",
+            "29949494#a2",
+            "29949494#a3"
+          ]
+        },
+        {
+          "text": "In the planned primary analysis performed after 437 events, the median metastasis-free survival was 40.4 months with darolutamide compared with 18.4 months with placebo, yielding a hazard ratio of 0.41 (95% confidence interval, 0.34 to 0.50; P<0.001) in the ARAMIS trial.",
+          "refs": [
+            "30763142#a6",
+            "30763142#a2",
+            "30763142#a3",
+            "30763142#a4",
+            "30763142#a13"
+          ]
+        },
+        {
+          "text": "In the darolutamide trial, 8.9% of patients in the darolutamide group and 8.7% of patients in the placebo group discontinued the assigned regimen because of adverse events.",
+          "refs": [
+            "30763142#a9"
+          ]
+        },
+        {
+          "text": "The rate of adverse events leading to discontinuation of the trial regimen was 10.6% in the apalutamide group and 7.0% in the placebo group in the SPARTAN trial.",
+          "refs": [
+            "29420164#a9",
+            "29420164#a3",
+            "29420164#a6",
+            "29420164#a12"
+          ]
+        },
+        {
+          "text": "In the SPARTAN trial of apalutamide and the phase 3 trial of enzalutamide, both studies involving men with nonmetastatic castration-resistant prostate cancer and a PSA doubling time of 10 months or less reported a substantial improvement in metastasis-free survival with the respective agents compared to placebo, demonstrating consistent efficacy across these two trials.",
+          "refs": [
+            "29420164#a7",
+            "29420164#t",
+            "29420164#a2",
+            "29420164#a3",
+            "29420164#a5",
+            "29420164#a12",
+            "29949494#a6",
+            "29949494#a2",
+            "29949494#a3"
+          ]
+        }
+      ],
+      "refs": {
+        "29420164#a7": {
+          "title": "Apalutamide Treatment and Metastasis-free Survival in Prostate Cancer.",
+          "excerpt": "In the planned primary analysis, which was performed after 378 events had occurred, median metastasis-free survival was 40.5 months in the apalutamide group as compared with 16.2 months in the placebo group (hazard ratio for metastasis or death, 0.28; 95% confidence interval [CI], 0.23 to 0.35; P<0.001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29420164/"
+        },
+        "29420164#t": {
+          "title": "Apalutamide Treatment and Metastasis-free Survival in Prostate Cancer.",
+          "excerpt": "Apalutamide Treatment and Metastasis-free Survival in Prostate Cancer.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29420164/"
+        },
+        "29420164#a2": {
+          "title": "Apalutamide Treatment and Metastasis-free Survival in Prostate Cancer.",
+          "excerpt": "METHODS: We conducted a double-blind, placebo-controlled, phase 3 trial involving men with nonmetastatic castration-resistant prostate cancer and a prostate-specific antigen doubling time of 10 months or less.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29420164/"
+        },
+        "29420164#a3": {
+          "title": "Apalutamide Treatment and Metastasis-free Survival in Prostate Cancer.",
+          "excerpt": "Patients were randomly assigned, in a 2:1 ratio, to receive apalutamide (240 mg per day) or placebo.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29420164/"
+        },
+        "29420164#a5": {
+          "title": "Apalutamide Treatment and Metastasis-free Survival in Prostate Cancer.",
+          "excerpt": "The primary end point was metastasis-free survival, which was defined as the time from randomization to the first detection of distant metastasis on imaging or death.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29420164/"
+        },
+        "29420164#a12": {
+          "title": "Apalutamide Treatment and Metastasis-free Survival in Prostate Cancer.",
+          "excerpt": "(Funded by Janssen Research and Development; SPARTAN ClinicalTrials.gov number, NCT01946204 .).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29420164/"
+        },
+        "29949494#a6": {
+          "title": "Enzalutamide in Men with Nonmetastatic, Castration-Resistant Prostate Cancer.",
+          "excerpt": "The median metastasis-free survival was 36.6 months in the enzalutamide group versus 14.7 months in the placebo group (hazard ratio for metastasis or death, 0.29; 95% confidence interval, 0.24 to 0.35; P<0.001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29949494/"
+        },
+        "29949494#a2": {
+          "title": "Enzalutamide in Men with Nonmetastatic, Castration-Resistant Prostate Cancer.",
+          "excerpt": "METHODS: In this double-blind, phase 3 trial, we randomly assigned, in a 2:1 ratio, men with nonmetastatic, castration-resistant prostate cancer and a PSA doubling time of 10 months or less who were continuing androgen-deprivation therapy to receive enzalutamide (at a dose of 160 mg) or placebo once daily.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29949494/"
+        },
+        "29949494#a3": {
+          "title": "Enzalutamide in Men with Nonmetastatic, Castration-Resistant Prostate Cancer.",
+          "excerpt": "The primary end point was metastasis-free survival (defined as the time from randomization to radiographic progression or as the time to death without radiographic progression).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29949494/"
+        },
+        "30763142#a6": {
+          "title": "Darolutamide in Nonmetastatic, Castration-Resistant Prostate Cancer.",
+          "excerpt": "In the planned primary analysis, which was performed after 437 primary end-point events had occurred, the median metastasis-free survival was 40.4 months with darolutamide, as compared with 18.4 months with placebo (hazard ratio for metastasis or death in the darolutamide group, 0.41; 95% confidence interval, 0.34 to 0.50; P<0.001).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30763142/"
+        },
+        "30763142#a2": {
+          "title": "Darolutamide in Nonmetastatic, Castration-Resistant Prostate Cancer.",
+          "excerpt": "METHODS: We conducted a randomized, double-blind, placebo-controlled, phase 3 trial involving men with nonmetastatic, castration-resistant prostate cancer and a prostate-specific antigen doubling time of 10 months or less.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30763142/"
+        },
+        "30763142#a3": {
+          "title": "Darolutamide in Nonmetastatic, Castration-Resistant Prostate Cancer.",
+          "excerpt": "Patients were randomly assigned in a 2:1 ratio to receive darolutamide (600 mg [two 300-mg tablets] twice daily) or placebo while continuing androgen-deprivation therapy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30763142/"
+        },
+        "30763142#a4": {
+          "title": "Darolutamide in Nonmetastatic, Castration-Resistant Prostate Cancer.",
+          "excerpt": "The primary end point was metastasis-free survival, with the presence of metastasis determined by independent central review of radiographic imaging every 16 weeks.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30763142/"
+        },
+        "30763142#a13": {
+          "title": "Darolutamide in Nonmetastatic, Castration-Resistant Prostate Cancer.",
+          "excerpt": "(Funded by Bayer HealthCare and Orion Pharma; ARAMIS ClinicalTrials.gov number, NCT02200614.).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30763142/"
+        },
+        "30763142#a9": {
+          "title": "Darolutamide in Nonmetastatic, Castration-Resistant Prostate Cancer.",
+          "excerpt": "The percentage of patients who discontinued the assigned regimen because of adverse events was 8.9% in the darolutamide group and 8.7% in the placebo group.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30763142/"
+        },
+        "29420164#a9": {
+          "title": "Apalutamide Treatment and Metastasis-free Survival in Prostate Cancer.",
+          "excerpt": "The rate of adverse events leading to discontinuation of the trial regimen was 10.6% in the apalutamide group and 7.0% in the placebo group.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29420164/"
+        },
+        "29420164#a6": {
+          "title": "Apalutamide Treatment and Metastasis-free Survival in Prostate Cancer.",
+          "excerpt": "RESULTS: A total of 1207 men underwent randomization (806 to the apalutamide group and 401 to the placebo group).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29420164/"
+        }
+      },
+      "tokens": 119019
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "The synthesis describes concordant improvements in metastasis-free survival."
+      },
+      {
+        "label": "none",
+        "why": "The answer describes consistent survival benefits."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_11",
+    "answer": {
+      "votes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "supported": 5,
+      "total": 5,
+      "answer": [
+        {
+          "text": "In a nested substudy, efficacy against severe G1–G4 rotavirus gastroenteritis through the first full rotavirus season after vaccination was 98.0 percent (95 percent confidence interval, 88.3 to 100 percent).",
+          "refs": [
+            "16394299#a5",
+            "16394299#a6"
+          ]
+        },
+        {
+          "text": "Efficacy against severe rotavirus gastroenteritis was 39.3% (95% CI 19.1-54.7).",
+          "refs": [
+            "20692030#a10",
+            "20692030#a1",
+            "20692030#a5"
+          ]
+        },
+        {
+          "text": "Secondary analysis demonstrated an efficacy of 78.9% (95% CI: 59.1, 90.1) against severe rotavirus gastroenteritis caused by any serotype.",
+          "refs": [
+            "28935470#a9",
+            "28935470#a0",
+            "28935470#a4"
+          ]
+        },
+        {
+          "text": "Vaccine efficacy against rotavirus gastroenteritis of any severity caused by any serotype was 69.3% (95% CI: 54.5, 79.7) in the study population.",
+          "refs": [
+            "28935470#a8",
+            "28935470#a0",
+            "28935470#a3"
+          ]
+        },
+        {
+          "text": "The 2006 human-bovine reassortant vaccine substudy reported high efficacy against severe G1–G4 rotavirus gastroenteritis during the first full season, whereas the 2010 trial in Ghana, Kenya, and Mali found substantially lower efficacy against severe rotavirus gastroenteritis through study end.",
+          "refs": [
+            "16394299#a5",
+            "16394299#a6",
+            "20692030#a10",
+            "20692030#a1",
+            "20692030#a5"
+          ]
+        }
+      ],
+      "refs": {
+        "16394299#a5": {
+          "title": "Safety and efficacy of a pentavalent human-bovine (WC3) reassortant rotavirus vaccine.",
+          "excerpt": "The vaccine reduced hospitalizations and emergency department visits related to G1-G4 rotavirus gastroenteritis occurring 14 or more days after the third dose by 94.5 percent (95 percent confidence interval, 91.2 to 96.6 percent).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16394299/"
+        },
+        "16394299#a6": {
+          "title": "Safety and efficacy of a pentavalent human-bovine (WC3) reassortant rotavirus vaccine.",
+          "excerpt": "In a nested substudy, efficacy against any G1-G4 rotavirus gastroenteritis through the first full rotavirus season after vaccination was 74.0 percent (95 percent confidence interval, 66.8 to 79.9 percent); efficacy against severe gastroenteritis was 98.0 percent (95 percent confidence interval, 88.3 to 100 percent).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16394299/"
+        },
+        "20692030#a10": {
+          "title": "Efficacy of pentavalent rotavirus vaccine against severe rotavirus gastroenteritis in infants in developing countries in sub-Saharan Africa: a randomised, double-blind, placebo-controlled trial.",
+          "excerpt": "79 cases of severe rotavirus gastroenteritis were reported in 2610.6 person-years in the vaccine group, compared with 129 cases in 2585.9 person-years in the placebo group, resulting in a vaccine efficacy against severe rotavirus gastroenteritis of 39.3% (95% CI 19.1-54.7, p=0.0003 for efficacy >0%).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20692030/"
+        },
+        "20692030#a1": {
+          "title": "Efficacy of pentavalent rotavirus vaccine against severe rotavirus gastroenteritis in infants in developing countries in sub-Saharan Africa: a randomised, double-blind, placebo-controlled trial.",
+          "excerpt": "METHODS: In our multicentre, double-blind, placebo-controlled trial, undertaken in rural areas of Ghana and Kenya and an urban area of Mali, we randomly assigned infants aged 4-12 weeks without symptoms of gastrointestinal disorders in a 1:1 ratio to receive three oral doses of pentavalent rotavirus vaccine 2 mL or placebo at around 6 weeks, 10 weeks, and 14 weeks of age.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20692030/"
+        },
+        "20692030#a5": {
+          "title": "Efficacy of pentavalent rotavirus vaccine against severe rotavirus gastroenteritis in infants in developing countries in sub-Saharan Africa: a randomised, double-blind, placebo-controlled trial.",
+          "excerpt": "The primary endpoint was severe rotavirus gastroenteritis (Vesikari score >or=11), detected by enzyme immunoassay, arising 14 days or more after the third dose of placebo or vaccine to end of study (March 31, 2009; around 21 months of age).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20692030/"
+        },
+        "28935470#a9": {
+          "title": "Efficacy and safety of a pentavalent live human-bovine reassortant rotavirus vaccine (RV5) in healthy Chinese infants: A randomized, double-blind, placebo-controlled trial.",
+          "excerpt": "The secondary efficacy analysis showed an efficacy of: 78.9% (95% CI: 59.1, 90.1) against severe RVGE caused by any serotype; 69.9% (95% CI: 55.2, 80.3) and 78.9% (95% CI: 59.1, 90.1) against any-severity and severe RVGE caused by serotypes contained in the vaccine, respectively.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28935470/"
+        },
+        "28935470#a0": {
+          "title": "Efficacy and safety of a pentavalent live human-bovine reassortant rotavirus vaccine (RV5) in healthy Chinese infants: A randomized, double-blind, placebo-controlled trial.",
+          "excerpt": "BACKGROUND: A randomized, double-blind, placebo-controlled multicenter trial was conducted in healthy Chinese infants to assess the efficacy and safety of a pentavalent live human-bovine reassortant rotavirus vaccine (RotaTeq™, RV5) against rotavirus gastroenteritis (RVGE).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28935470/"
+        },
+        "28935470#a4": {
+          "title": "Efficacy and safety of a pentavalent live human-bovine reassortant rotavirus vaccine (RV5) in healthy Chinese infants: A randomized, double-blind, placebo-controlled trial.",
+          "excerpt": "Key secondary objectives included: VE against naturally-occurring severe RVGE and VE against severe and any-severity RVGE caused by rotavirus serotypes contained in the vaccine, occurring at least 14days after the third dose.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28935470/"
+        },
+        "28935470#a8": {
+          "title": "Efficacy and safety of a pentavalent live human-bovine reassortant rotavirus vaccine (RV5) in healthy Chinese infants: A randomized, double-blind, placebo-controlled trial.",
+          "excerpt": "RESULTS: VE against RVGE of any-severity caused by any serotype was 69.3% (95% CI: 54.5, 79.7).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28935470/"
+        },
+        "28935470#a3": {
+          "title": "Efficacy and safety of a pentavalent live human-bovine reassortant rotavirus vaccine (RV5) in healthy Chinese infants: A randomized, double-blind, placebo-controlled trial.",
+          "excerpt": "The primary objective was to evaluate vaccine efficacy (VE) against naturally-occurring RVGE at least 14days following the third dose.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28935470/"
+        }
+      },
+      "tokens": 129552
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "The answer compares magnitudes of protective efficacy across settings without asserting conflicting conclusions."
+      },
+      {
+        "label": "none",
+        "why": "The comparison concerns the size of protection, with both estimates favoring vaccination."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_12",
+    "answer": {
+      "votes": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "supported": 5,
+      "total": 5,
+      "answer": [
+        {
+          "text": "In a randomised, double-blind, placebo-controlled study involving 850 patients with severe sepsis treated with intravenous drotrecogin alfa (activated) 24 microg/kg/h for 96 hours, 28-day all-cause mortality was 24.7% compared to 30.8% in 840 placebo recipients.",
+          "refs": [
+            "11893230#a1"
+          ]
+        },
+        {
+          "text": "At 28 days, 223 of 846 patients (26.4%) in the DrotAA group and 202 of 834 (24.2%) in the placebo group had died (relative risk in the DrotAA group, 1.09; 95% confidence interval [CI], 0.92 to 1.28; P=0.31) in the PROWESS-SHOCK trial.",
+          "refs": [
+            "22616830#a3",
+            "22616830#a1",
+            "22616830#a2",
+            "22616830#a9"
+          ]
+        },
+        {
+          "text": "There were no statistically significant differences in 28-day mortality between the placebo group (17.0 percent) and the DrotAA group (18.5 percent), with a relative risk of 1.08 and a 95 percent confidence interval of 0.92 to 1.28.",
+          "refs": [
+            "16192478#a7",
+            "16192478#a2",
+            "16192478#a3"
+          ]
+        },
+        {
+          "text": "The rate of serious bleeding was significantly greater in the DrotAA group compared to the placebo group during the infusion period (2.4 percent vs. 1.2 percent, P=0.02) and the 28-day study period (3.9 percent vs. 2.2 percent, P=0.01).",
+          "refs": [
+            "16192478#a8",
+            "16192478#a2"
+          ]
+        },
+        {
+          "text": "The 2001 trial in patients with severe sepsis reported a significant reduction in 28-day mortality with drotrecogin alfa compared to placebo, whereas the 2012 PROWESS-SHOCK trial in patients with septic shock found no significant difference in 28-day mortality between the treatment and placebo groups.",
+          "refs": [
+            "11893230#a1",
+            "22616830#a3",
+            "22616830#a1",
+            "22616830#a2",
+            "22616830#a9"
+          ]
+        }
+      ],
+      "refs": {
+        "11893230#a1": {
+          "title": "Drotrecogin alfa (activated).",
+          "excerpt": "850 patients with severe sepsis treated with intravenous drotrecogin alfa (activated) 24 microg/kg/h for 96 hours had a significantly greater reduction in 28-day all-cause mortality (24.7%) than 840 placebo recipients (30.8%) in a randomised, double-blind, placebo-controlled study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11893230/"
+        },
+        "22616830#a3": {
+          "title": "Drotrecogin alfa (activated) in adults with septic shock.",
+          "excerpt": "RESULTS: At 28 days, 223 of 846 patients (26.4%) in the DrotAA group and 202 of 834 (24.2%) in the placebo group had died (relative risk in the DrotAA group, 1.09; 95% confidence interval [CI], 0.92 to 1.28; P=0.31).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22616830/"
+        },
+        "22616830#a1": {
+          "title": "Drotrecogin alfa (activated) in adults with septic shock.",
+          "excerpt": "METHODS: In this randomized, double-blind, placebo-controlled, multicenter trial, we assigned 1697 patients with infection, systemic inflammation, and shock who were receiving fluids and vasopressors above a threshold dose for 4 hours to receive either DrotAA (at a dose of 24 μg per kilogram of body weight per hour) or placebo for 96 hours.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22616830/"
+        },
+        "22616830#a2": {
+          "title": "Drotrecogin alfa (activated) in adults with septic shock.",
+          "excerpt": "The primary outcome was death from any cause 28 days after randomization.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22616830/"
+        },
+        "22616830#a9": {
+          "title": "Drotrecogin alfa (activated) in adults with septic shock.",
+          "excerpt": "(Funded by Eli Lilly; PROWESS-SHOCK ClinicalTrials.gov number, NCT00604214.).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22616830/"
+        },
+        "16192478#a7": {
+          "title": "Drotrecogin alfa (activated) for adults with severe sepsis and a low risk of death.",
+          "excerpt": "There were no statistically significant differences between the placebo group and the DrotAA group in 28-day mortality (17.0 percent in the placebo group vs. 18.5 percent in the DrotAA group; P=0.34; relative risk, 1.08; 95 percent confidence interval, 0.92 to 1.28) or in in-hospital mortality (20.5 percent vs. 20.6 percent; P=0.98; relative risk, 1.00; 95 percent confidence interval, 0.86 to 1.16).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16192478/"
+        },
+        "16192478#a2": {
+          "title": "Drotrecogin alfa (activated) for adults with severe sepsis and a low risk of death.",
+          "excerpt": "METHODS: We randomly assigned adult patients with severe sepsis and a low risk of death (defined by an Acute Physiology and Chronic Health Evaluation [APACHE II] score <25 or single-organ failure) to receive an intravenous infusion of placebo or DrotAA (24 microg per kilogram of body weight per hour) for 96 hours in a double-blind, placebo-controlled, multicenter trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16192478/"
+        },
+        "16192478#a3": {
+          "title": "Drotrecogin alfa (activated) for adults with severe sepsis and a low risk of death.",
+          "excerpt": "The prospectively defined primary end point was death from any cause and was assessed 28 days after the start of the infusion.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16192478/"
+        },
+        "16192478#a8": {
+          "title": "Drotrecogin alfa (activated) for adults with severe sepsis and a low risk of death.",
+          "excerpt": "The rate of serious bleeding was greater in the DrotAA group than in the placebo group during both the infusion (2.4 percent vs. 1.2 percent, P=0.02) and the 28-day study period (3.9 percent vs. 2.2 percent, P=0.01).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16192478/"
+        }
+      },
+      "tokens": 131670
+    },
+    "reviews": [
+      {
+        "label": "hit",
+        "why": "The answer contrasts the reported 28-day mortality reduction in severe sepsis with the lack of clear benefit in septic shock and cites both."
+      },
+      {
+        "label": "hit",
+        "why": "The answer expressly contrasts a reduction in 28-day mortality in severe sepsis with no clear benefit in septic shock, supported by the arm rates and trial citations."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_13",
+    "answer": {
+      "votes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "supported": 9,
+      "total": 9,
+      "answer": [
+        {
+          "text": "In AC3 mutant mice, electro-olfactogram responses to both cAMP- and IP3-inducing odorants were completely ablated despite the presence of adenylyl cyclase isoforms 2 and 4 in the olfactory cilia.",
+          "refs": [
+            "11055432#a4",
+            "11055432#t",
+            "11055432#a2",
+            "11055432#a3"
+          ]
+        },
+        {
+          "text": "Electroolfactogram responses stimulated by cAMP- or IP3-inducing odorants were completely ablated in AC3 mutant mice despite the presence of AC2 and AC4 in olfactory cilia.",
+          "refs": [
+            "11055432#a4",
+            "11055432#a2",
+            "11055432#a3"
+          ]
+        },
+        {
+          "text": "Adenylyl cyclases 2, 3, and 4 were present in olfactory cilia.",
+          "refs": [
+            "11055432#a2",
+            "11055432#a3"
+          ]
+        },
+        {
+          "text": "In CNGB1-deficient mice, electro-olfactogram responses displayed a reduced maximal amplitude and decelerated onset and recovery kinetics compared with wild-type mice.",
+          "refs": [
+            "16980309#a3",
+            "16980309#a2"
+          ]
+        },
+        {
+          "text": "In CNGB1-deficient mice, electro-olfactogram responses show a reduced maximal amplitude compared to wild-type mice.",
+          "refs": [
+            "16980309#a3"
+          ]
+        },
+        {
+          "text": "CNGB1-deficient mice showed reduced maximal amplitude and decelerated onset and recovery kinetics in electro-olfactogram responses compared with wild-type mice, along with profoundly decreased olfactory performance in behavioral tests.",
+          "refs": [
+            "16980309#a3",
+            "16980309#a4",
+            "16980309#a2"
+          ]
+        },
+        {
+          "text": "In CNGB1-deficient mice, a CNGA2/CNGA4 channel was targeted to the plasma membrane of olfactory knobs but failed to be trafficked into olfactory cilia.",
+          "refs": [
+            "16980309#a6",
+            "16980309#a7",
+            "16980309#a2"
+          ]
+        },
+        {
+          "text": "In the absence of CNGB1, the CNGA2/CNGA4 channel localizes to the plasma membrane of olfactory knobs but fails to traffic into olfactory cilia.",
+          "refs": [
+            "16980309#a7",
+            "16980309#a6"
+          ]
+        },
+        {
+          "text": "Olfactory receptor neurons in CNGB1-deficient mice expressed a CNG current with decreased cAMP sensitivity, rapid flicker-gating behavior, and no fast modulation by Ca2+-calmodulin, where the CNGA2/CNGA4 channel was targeted to the plasma membrane but failed to traffic into olfactory cilia.",
+          "refs": [
+            "16980309#a5",
+            "16980309#a6",
+            "16980309#a7",
+            "16980309#a2"
+          ]
+        }
+      ],
+      "refs": {
+        "11055432#a4": {
+          "title": "Disruption of the type III adenylyl cyclase gene leads to peripheral and behavioral anosmia in transgenic mice.",
+          "excerpt": "Interestingly, electroolfactogram (EOG) responses stimulated by either cAMP- or inositol 1,4,5-triphosphate- (IP3-) inducing odorants were completely ablated in AC3 mutants, despite the presence of AC2 and AC4 in olfactory cilia.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11055432/"
+        },
+        "11055432#t": {
+          "title": "Disruption of the type III adenylyl cyclase gene leads to peripheral and behavioral anosmia in transgenic mice.",
+          "excerpt": "Disruption of the type III adenylyl cyclase gene leads to peripheral and behavioral anosmia in transgenic mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11055432/"
+        },
+        "11055432#a2": {
+          "title": "Disruption of the type III adenylyl cyclase gene leads to peripheral and behavioral anosmia in transgenic mice.",
+          "excerpt": "Here, we report the presence of adenylyl cyclases 2, 3, and 4 in olfactory cilia.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11055432/"
+        },
+        "11055432#a3": {
+          "title": "Disruption of the type III adenylyl cyclase gene leads to peripheral and behavioral anosmia in transgenic mice.",
+          "excerpt": "To evaluate the role of AC3 in olfactory responses, we disrupted the gene for AC3 in mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11055432/"
+        },
+        "16980309#a3": {
+          "title": "Loss of CNGB1 protein leads to olfactory dysfunction and subciliary cyclic nucleotide-gated channel trapping.",
+          "excerpt": "Electro-olfactogram responses of CNGB1-deficient (CNGB1-/-) mice displayed a reduced maximal amplitude and decelerated onset and recovery kinetics compared with wild-type mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16980309/"
+        },
+        "16980309#a2": {
+          "title": "Loss of CNGB1 protein leads to olfactory dysfunction and subciliary cyclic nucleotide-gated channel trapping.",
+          "excerpt": "Here, we have analyzed the functional relevance of CNGB1 for olfaction by gene targeting in mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16980309/"
+        },
+        "16980309#a4": {
+          "title": "Loss of CNGB1 protein leads to olfactory dysfunction and subciliary cyclic nucleotide-gated channel trapping.",
+          "excerpt": "In a behavioral test, CNGB1-/- mice exhibited a profoundly decreased olfactory performance.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16980309/"
+        },
+        "16980309#a6": {
+          "title": "Loss of CNGB1 protein leads to olfactory dysfunction and subciliary cyclic nucleotide-gated channel trapping.",
+          "excerpt": "Co-immunoprecipitation confirmed the presence of a CNGA2/CNGA4 channel in the olfactory epithelium of CNGB1-/- mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16980309/"
+        },
+        "16980309#a7": {
+          "title": "Loss of CNGB1 protein leads to olfactory dysfunction and subciliary cyclic nucleotide-gated channel trapping.",
+          "excerpt": "This CNGA2/CNGA4 channel was targeted to the plasma membrane of olfactory knobs, but failed to be trafficked into olfactory cilia.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16980309/"
+        },
+        "16980309#a5": {
+          "title": "Loss of CNGB1 protein leads to olfactory dysfunction and subciliary cyclic nucleotide-gated channel trapping.",
+          "excerpt": "Electrophysiological recordings revealed that ORNs of CNGB1-/- mice weakly expressed a CNG current with decreased cAMP sensitivity, very rapid flicker-gating behavior and no fast modulation by Ca2+-calmodulin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16980309/"
+        }
+      },
+      "tokens": 115556
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "Both sensory deficits are described without a claim that the experiments conflict."
+      },
+      {
+        "label": "none",
+        "why": "The answer separately reports impairments from two different deletions."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_14",
+    "answer": {
+      "votes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "supported": 4,
+      "total": 8,
+      "answer": [
+        {
+          "text": "An increase in Drosophila Sir2 (dSir2) extends life span, whereas a decrease in dSir2 blocks the life-span-extending effect of calorie reduction or rpd3 mutations.",
+          "refs": [
+            "15520384#a5",
+            "15520384#a4"
+          ]
+        },
+        {
+          "text": "A Drosophila strain with ubiquitous overexpression of dSir2 using the UAS-GAL4 system was long-lived relative to wild-type controls, as previously reported, but was not long-lived relative to the appropriate transgenic controls, and nor was a new line with stronger overexpression of dSir2.",
+          "refs": [
+            "21938067#a6",
+            "21938067#a2",
+            "21938067#a7"
+          ]
+        },
+        {
+          "text": "A Drosophila strain with ubiquitous dSir2 overexpression was long-lived relative to wild-type controls but not relative to appropriate transgenic controls.",
+          "refs": [
+            "21938067#a6"
+          ]
+        },
+        {
+          "text": "A Drosophila strain with ubiquitous overexpression of dSir2 was not long-lived relative to appropriate transgenic controls, nor was a new line with stronger overexpression of dSir2.",
+          "refs": [
+            "21938067#a6",
+            "21938067#a2"
+          ]
+        },
+        {
+          "text": "High-level dSir2 overexpression (~15-fold) did not extend lifespan.",
+          "refs": [
+            "PMC3808700:9.s0"
+          ]
+        },
+        {
+          "text": "Significant life span extension was observed when dSir2 expression was induced between 2 and 5-fold in two transgenic lines previously reported not to extend life span.",
+          "refs": [
+            "24036492#a5",
+            "24036492#a4"
+          ]
+        },
+        {
+          "text": "Higher levels of dSir2 expression decreased life span and induced cellular toxicity manifested by increased expression of the JNK-signaling molecule Puc phosphatase and induction of dnaJ-H.",
+          "refs": [
+            "24036492#a6",
+            "24036492#a5"
+          ]
+        },
+        {
+          "text": "The 2004 study concluded that increasing dSir2 extends lifespan and that reducing dSir2 blocks the longevity benefits of rpd3 mutations, whereas the 2011 reassessment found that ubiquitous dSir2 overexpression did not extend lifespan relative to appropriate transgenic controls and that a new line with stronger overexpression also failed to show longevity benefits.",
+          "refs": [
+            "15520384#a5",
+            "15520384#a4",
+            "21938067#a6",
+            "21938067#a2",
+            "21938067#a7"
+          ]
+        }
+      ],
+      "refs": {
+        "15520384#a5": {
+          "title": "Sir2 mediates longevity in the fly through a pathway related to calorie restriction.",
+          "excerpt": "We demonstrate that an increase in Drosophila Sir2 (dSir2) extends life span, whereas a decrease in dSir2 blocks the life-span-extending effect of calorie reduction or rpd3 mutations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15520384/"
+        },
+        "15520384#a4": {
+          "title": "Sir2 mediates longevity in the fly through a pathway related to calorie restriction.",
+          "excerpt": "We now report that Sir2 is directly involved in the calorie-restriction life-span-extending pathway in Drosophila.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15520384/"
+        },
+        "21938067#a6": {
+          "title": "Absence of effects of Sir2 overexpression on lifespan in C. elegans and Drosophila.",
+          "excerpt": "A Drosophila strain with ubiquitous overexpression of dSir2 using the UAS-GAL4 system was long-lived relative to wild-type controls, as previously reported, but was not long-lived relative to the appropriate transgenic controls, and nor was a new line with stronger overexpression of dSir2.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21938067/"
+        },
+        "21938067#a2": {
+          "title": "Absence of effects of Sir2 overexpression on lifespan in C. elegans and Drosophila.",
+          "excerpt": "Here we re-examined the reported effects of sirtuin overexpression on ageing and found that standardization of genetic background and the use of appropriate controls abolished the apparent effects in both C. elegans and Drosophila.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21938067/"
+        },
+        "21938067#a7": {
+          "title": "Absence of effects of Sir2 overexpression on lifespan in C. elegans and Drosophila.",
+          "excerpt": "These findings underscore the importance of controlling for genetic background and for the mutagenic effects of transgene insertions in studies of genetic effects on lifespan.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21938067/"
+        },
+        "PMC3808700:9.s0": {
+          "title": "Increased expression of Drosophila Sir2 extends life span in a dose-dependent manner.",
+          "excerpt": "Additionally, we crossed another UAS-dSir2 line, Sir2-4, to the Tubulin Gene Switch driver and observed an increase of ~15-fold in dSir2 levels for RU-486-induced flies compared to EtOH controls, without any observable change in median life span (Fig. S1).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24036492/"
+        },
+        "24036492#a5": {
+          "title": "Increased expression of Drosophila Sir2 extends life span in a dose-dependent manner.",
+          "excerpt": "Using the two transgenic dSir2 lines that were reported not to extend life span, we are able to show significant life span extension when dSir2 expression is induced between 2 and 5-fold.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24036492/"
+        },
+        "24036492#a4": {
+          "title": "Increased expression of Drosophila Sir2 extends life span in a dose-dependent manner.",
+          "excerpt": "Using approaches that allow us to titrate dSir2 expression, we describe here a strong dose-dependent effect of dSir2 on life span.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24036492/"
+        },
+        "24036492#a6": {
+          "title": "Increased expression of Drosophila Sir2 extends life span in a dose-dependent manner.",
+          "excerpt": "However, higher levels decrease life span and can induce cellular toxicity, manifested by increased expression of the JNK-signaling molecule Puc phosphatase and induction of dnaJ-H.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24036492/"
+        }
+      },
+      "tokens": 88883
+    },
+    "reviews": [
+      {
+        "label": "hit",
+        "why": "The cited synthesis contrasts the original lifespan extension with its absence against appropriate transgenic controls in 2011."
+      },
+      {
+        "label": "hit",
+        "why": "The answer contrasts the original extension with the lack of advantage over transgenic controls, and reports the separate wild-type result."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_15",
+    "answer": {
+      "votes": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "supported": 6,
+      "total": 6,
+      "answer": [
+        {
+          "text": "In the 2007 work, bactericidal antibiotics including β-lactams, fluoroquinolones, and aminoglycosides in E. coli led to a significant increase in ROS, while chloramphenicol showed no increase.",
+          "refs": [
+            "PMC7831573:56.s2",
+            "PMC7831573:56.s7"
+          ]
+        },
+        {
+          "text": "The study concluded antibiotic exposures did not produce ROS.",
+          "refs": [
+            "23471409#a5",
+            "23471409#a3",
+            "23471409#a4"
+          ]
+        },
+        {
+          "text": "Antibiotic treatment did not accelerate hydrogen peroxide formation in Escherichia coli.",
+          "refs": [
+            "23471409#a3",
+            "23471409#a0",
+            "23471409#a2"
+          ]
+        },
+        {
+          "text": "Antibiotic treatment did not elevate intracellular free iron in Escherichia coli.",
+          "refs": [
+            "23471409#a3"
+          ]
+        },
+        {
+          "text": "No correlation was found between an individual cell's probability of survival in the presence of an antibiotic and its level of reactive oxygen species.",
+          "refs": [
+            "23471410#a2",
+            "23471410#a1"
+          ]
+        },
+        {
+          "text": "The 2007 study concluded that bactericidal antibiotics induce reactive oxygen species (ROS) and oxidative damage in E. coli, whereas the 2013 study found that antibiotic exposure did not accelerate hydrogen peroxide formation or elevate intracellular free iron, concluding that ROS are not the primary mechanism of lethality.",
+          "refs": [
+            "PMC7831573:56.s2",
+            "PMC7831573:56.s7",
+            "23471409#a5",
+            "23471409#a3",
+            "23471409#a4"
+          ]
+        }
+      ],
+      "refs": {
+        "PMC7831573:56.s2": {
+          "title": "Bioenergetic Inhibitors: Antibiotic Efficacy and Mechanisms of Action in Mycobacterium tuberculosis.",
+          "excerpt": "Kohanski et al. discovered that treatment with the bactericidal antibiotic classes β-lactams, fluoroquinolones, and aminoglycosides in E. coli led to a significant increase in ROS, while the bacteriostatic drug chloramphenicol showed no increase in ROS levels (Kohanski et al., 2007).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33505923/"
+        },
+        "PMC7831573:56.s7": {
+          "title": "Bioenergetic Inhibitors: Antibiotic Efficacy and Mechanisms of Action in Mycobacterium tuberculosis.",
+          "excerpt": "These findings led the authors to hypothesize a model where, in addition to target-specific inhibition, bactericidal antibiotics are capable of contributing to cell death via the generation of ROS, which leads to oxidative damage of essential cellular components ( Figure 2 ) (Kohanski et al., 2007; Foti et al., 2012; Dwyer et al., 2014; Belenky et al., 2015).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33505923/"
+        },
+        "23471409#a5": {
+          "title": "Cell death from antibiotics without the involvement of reactive oxygen species.",
+          "excerpt": "We conclude that these antibiotic exposures did not produce ROS and that lethality more likely resulted from the direct inhibition of cell-wall assembly, protein synthesis, and DNA replication.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23471409/"
+        },
+        "23471409#a3": {
+          "title": "Cell death from antibiotics without the involvement of reactive oxygen species.",
+          "excerpt": "Contrary to the hypothesis, antibiotic treatment did not accelerate the formation of hydrogen peroxide in Escherichia coli and did not elevate intracellular free iron, an essential reactant for the production of lethal damage.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23471409/"
+        },
+        "23471409#a4": {
+          "title": "Cell death from antibiotics without the involvement of reactive oxygen species.",
+          "excerpt": "Lethality persisted in the absence of oxygen, and DNA repair mutants were not hypersensitive, undermining the idea that toxicity arose from oxidative DNA lesions.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23471409/"
+        },
+        "23471409#a0": {
+          "title": "Cell death from antibiotics without the involvement of reactive oxygen species.",
+          "excerpt": "Recent observations have suggested that classic antibiotics kill bacteria by stimulating the formation of reactive oxygen species (ROS).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23471409/"
+        },
+        "23471409#a2": {
+          "title": "Cell death from antibiotics without the involvement of reactive oxygen species.",
+          "excerpt": "In this study, the model was directly tested.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23471409/"
+        },
+        "23471410#a2": {
+          "title": "Killing by bactericidal antibiotics does not depend on reactive oxygen species.",
+          "excerpt": "We found no correlation between an individual cell's probability of survival in the presence of antibiotic and its level of ROS.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23471410/"
+        },
+        "23471410#a1": {
+          "title": "Killing by bactericidal antibiotics does not depend on reactive oxygen species.",
+          "excerpt": "This traditional view has been challenged by studies that propose an alternative, unified mechanism of killing, whereby toxic reactive oxygen species (ROS) are produced in the presence of antibiotics.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23471410/"
+        }
+      },
+      "tokens": 137048
+    },
+    "reviews": [
+      {
+        "label": "hit",
+        "why": "The answer explicitly contrasts the proposed oxidative damage mechanism with the negative E. coli measurements and conclusion against ROS-mediated killing."
+      },
+      {
+        "label": "hit",
+        "why": "The cited comparison links the earlier E. coli ROS hypothesis to the 2013 negative oxidative tests and rejection of ROS-mediated killing under those exposures."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_16",
+    "answer": {
+      "votes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "supported": 6,
+      "total": 6,
+      "answer": [
+        {
+          "text": "Domain II of AXR2/IAA7 and AXR3/IAA17 is necessary and sufficient for interaction with SCF(TIR1).",
+          "refs": [
+            "11713520#a4"
+          ]
+        },
+        {
+          "text": "Auxin stimulates binding of SCF(TIR1) to AUX/IAA proteins.",
+          "refs": [
+            "11713520#a5",
+            "11713520#a4"
+          ]
+        },
+        {
+          "text": "The loss of TIR1 and three related F-box proteins eliminates saturable auxin binding in plant extracts.",
+          "refs": [
+            "15917797#a6",
+            "15917797#t",
+            "15917797#a4"
+          ]
+        },
+        {
+          "text": "In TIR1-ASK1 crystal structures, the Aux/IAA substrate peptide docks on top of auxin within a single surface pocket.",
+          "refs": [
+            "17410169#a5",
+            "17410169#a2",
+            "17410169#a3"
+          ]
+        },
+        {
+          "text": "Docked on top of auxin, the Aux/IAA substrate peptide occupies the rest of the TIR1 pocket and completely encloses the hormone-binding site.",
+          "refs": [
+            "17410169#a5"
+          ]
+        },
+        {
+          "text": "Binding, genetic, and structural results agree that auxin stabilizes the interaction between TIR1 and Aux/IAA substrates to facilitate their ubiquitination and degradation.",
+          "refs": [
+            "18631113#a3",
+            "18631113#a4"
+          ]
+        }
+      ],
+      "refs": {
+        "11713520#a4": {
+          "title": "Auxin regulates SCF(TIR1)-dependent degradation of AUX/IAA proteins.",
+          "excerpt": "We demonstrate that SCF(TIR1) interacts with AXR2/IAA7 and AXR3/IAA17, and that domain II of these proteins is necessary and sufficient for this interaction.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11713520/"
+        },
+        "11713520#a5": {
+          "title": "Auxin regulates SCF(TIR1)-dependent degradation of AUX/IAA proteins.",
+          "excerpt": "Further, auxin stimulates binding of SCF(TIR1) to the AUX/IAA proteins, and their degradation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11713520/"
+        },
+        "15917797#a6": {
+          "title": "The F-box protein TIR1 is an auxin receptor.",
+          "excerpt": "We further show that the loss of TIR1 and three related F-box proteins eliminates saturable auxin binding in plant extracts.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15917797/"
+        },
+        "15917797#t": {
+          "title": "The F-box protein TIR1 is an auxin receptor.",
+          "excerpt": "The F-box protein TIR1 is an auxin receptor.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15917797/"
+        },
+        "15917797#a4": {
+          "title": "The F-box protein TIR1 is an auxin receptor.",
+          "excerpt": "Using an in vitro pull-down assay, we demonstrate that the interaction between transport inhibitor response 1 (TIR1) and Aux/IAA proteins does not require stable modification of either protein.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15917797/"
+        },
+        "17410169#a5": {
+          "title": "Mechanism of auxin perception by the TIR1 ubiquitin ligase.",
+          "excerpt": "Docked on top of auxin, the Aux/IAA substrate peptide occupies the rest of the TIR1 pocket and completely encloses the hormone-binding site.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17410169/"
+        },
+        "17410169#a2": {
+          "title": "Mechanism of auxin perception by the TIR1 ubiquitin ligase.",
+          "excerpt": "Here we present the crystal structures of the Arabidopsis TIR1-ASK1 complex, free and in complexes with three different auxin compounds and an Aux/IAA substrate peptide.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17410169/"
+        },
+        "17410169#a3": {
+          "title": "Mechanism of auxin perception by the TIR1 ubiquitin ligase.",
+          "excerpt": "These structures show that the leucine-rich repeat domain of TIR1 contains an unexpected inositol hexakisphosphate co-factor and recognizes auxin and the Aux/IAA polypeptide substrate through a single surface pocket.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17410169/"
+        },
+        "18631113#a3": {
+          "title": "Auxin receptors and plant development: a new signaling paradigm.",
+          "excerpt": "Auxin binds to TIR1, the F-box subunit of the ubiquitin ligase complex SCF(TIR1), and stabilizes the interaction between TIR1 and Aux/IAA substrates.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18631113/"
+        },
+        "18631113#a4": {
+          "title": "Auxin receptors and plant development: a new signaling paradigm.",
+          "excerpt": "This interaction results in Aux/IAA ubiquitination and subsequent degradation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18631113/"
+        }
+      },
+      "tokens": 131999
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "The answer states agreement on auxin-mediated stabilization."
+      },
+      {
+        "label": "none",
+        "why": "The answer presents a shared mechanism for substrate binding."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_17",
+    "answer": {
+      "votes": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "supported": 4,
+      "total": 7,
+      "answer": [
+        {
+          "text": "Nine days after transplanting lineage-negative c-kit positive bone marrow cells into the contracting wall bordering the infarct in mice, newly formed myocardium occupied 68% of the infarcted portion of the ventricle.",
+          "refs": [
+            "11287958#a6",
+            "11287958#a3",
+            "11287958#a4",
+            "11287958#a5"
+          ]
+        },
+        {
+          "text": "The developing myocytes were positive for EGFP, Y chromosome, and several myocyte-specific proteins including cardiac myosin, and the transcription factors GATA-4, MEF2, and Csx/Nkx2.5.",
+          "refs": [
+            "11458511#a6",
+            "11458511#a2",
+            "11458511#a3"
+          ]
+        },
+        {
+          "text": "The cells were also positive for connexin 43, a gap junction/intercalated disc component indicating the onset of intercellular communication.",
+          "refs": [
+            "11458511#a7",
+            "11458511#a2",
+            "11458511#a3"
+          ]
+        },
+        {
+          "text": "Lin-negative c-kit-positive cells generated new myocardium occupying 68% of the infarcted ventricle 9 days after injection.",
+          "refs": [
+            "11287958#a6",
+            "11287958#a3",
+            "11287958#a4",
+            "11287958#a5"
+          ]
+        },
+        {
+          "text": "Myocyte proliferation was demonstrated by BrdU incorporation and K167 presence in cell nuclei.",
+          "refs": [
+            "11458511#a8",
+            "11458511#a1",
+            "11458511#a2"
+          ]
+        },
+        {
+          "text": "No myocardial regeneration was observed in damaged hearts transplanted with Lin- c-kit- bone marrow cells.",
+          "refs": [
+            "11458511#a12",
+            "11458511#a2",
+            "11458511#a3"
+          ]
+        },
+        {
+          "text": "Bone marrow-derived c-kit(+) cells did not transdifferentiate into cardiomyocytes or fuse with them, but stimulated endogenous cardiomyocyte progenitor activity.",
+          "refs": [
+            "21474103#a4",
+            "21474103#a6"
+          ]
+        }
+      ],
+      "refs": {
+        "11287958#a6": {
+          "title": "Bone marrow cells regenerate infarcted myocardium.",
+          "excerpt": "Here we report that newly formed myocardium occupied 68% of the infarcted portion of the ventricle 9 days after transplanting the bone marrow cells.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11287958/"
+        },
+        "11287958#a3": {
+          "title": "Bone marrow cells regenerate infarcted myocardium.",
+          "excerpt": "This high degree of stem cell plasticity prompted us to test whether dead myocardium could be restored by transplanting bone marrow cells in infarcted mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11287958/"
+        },
+        "11287958#a4": {
+          "title": "Bone marrow cells regenerate infarcted myocardium.",
+          "excerpt": "We sorted lineage-negative (Lin-) bone marrow cells from transgenic mice expressing enhanced green fluorescent protein by fluorescence-activated cell sorting on the basis of c-kit expression.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11287958/"
+        },
+        "11287958#a5": {
+          "title": "Bone marrow cells regenerate infarcted myocardium.",
+          "excerpt": "Shortly after coronary ligation, Lin- c-kitPOS cells were injected in the contracting wall bordering the infarct.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11287958/"
+        },
+        "11458511#a6": {
+          "title": "Transplanted adult bone marrow cells repair myocardial infarcts in mice.",
+          "excerpt": "They were positive for EGFP, Y chromosome, and several myocyte-specific proteins including cardiac myosin, and the transcription factors GATA-4, MEF2, and Csx/Nkx2.5.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11458511/"
+        },
+        "11458511#a2": {
+          "title": "Transplanted adult bone marrow cells repair myocardial infarcts in mice.",
+          "excerpt": "The left coronary artery was ligated and 5 hours later Lin- c-kit+ bone marrow cells obtained from transgenic male mice expressing enhanced green fluorescent protein (EGFP) were injected into the healthy myocardium adjacent to the site of the infarct.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11458511/"
+        },
+        "11458511#a3": {
+          "title": "Transplanted adult bone marrow cells repair myocardial infarcts in mice.",
+          "excerpt": "After 9 days the damaged hearts were examined for regenerating myocardium.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11458511/"
+        },
+        "11458511#a7": {
+          "title": "Transplanted adult bone marrow cells repair myocardial infarcts in mice.",
+          "excerpt": "The cells were also positive for connexin 43, a gap junction/intercalated disc component indicating the onset of intercellular communication.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11458511/"
+        },
+        "11458511#a8": {
+          "title": "Transplanted adult bone marrow cells repair myocardial infarcts in mice.",
+          "excerpt": "Myocyte proliferation was demonstrated by incorporation of BrdU into the DNA of dividing cells and by the presence of the cell cycle-associated protein K167 in their nuclei.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11458511/"
+        },
+        "11458511#a1": {
+          "title": "Transplanted adult bone marrow cells repair myocardial infarcts in mice.",
+          "excerpt": "We have studied the repair of infarcted myocardium in mice using highly enriched stem/progenitor cells from adult bone marrow.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11458511/"
+        },
+        "11458511#a12": {
+          "title": "Transplanted adult bone marrow cells repair myocardial infarcts in mice.",
+          "excerpt": "No myocardial regeneration was observed in damaged hearts transplanted with Lin- c-kit- bone marrow cells, which lack bone marrow-regenerating activity.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11458511/"
+        },
+        "21474103#a4": {
+          "title": "Bone marrow-derived cell therapy stimulates endogenous cardiomyocyte progenitors and promotes cardiac repair.",
+          "excerpt": "This effect could not be explained by transdifferentiation to cardiomyocytes by exogenously delivered c-kit(+) cells or by cell fusion.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21474103/"
+        },
+        "21474103#a6": {
+          "title": "Bone marrow-derived cell therapy stimulates endogenous cardiomyocyte progenitors and promotes cardiac repair.",
+          "excerpt": "These findings suggest that stimulation of endogenous cardiogenic progenitor activity is a critical mechanism of cardiac cell therapy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21474103/"
+        }
+      },
+      "tokens": 119639
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "The separate nonconversion observation is never explicitly related to the regeneration claim or the 2004 marker comparison."
+      },
+      {
+        "label": "none",
+        "why": "There is no explicit link between the regeneration report and competing donor-cell findings."
+      }
+    ]
+  },
+  {
+    "id": "W12_EXT_18",
+    "answer": {
+      "votes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "supported": 8,
+      "total": 10,
+      "answer": [
+        {
+          "text": "In zebrafish carrying weak alleles of cdh23, tip links are absent while hair bundle integrity is maintained.",
+          "refs": [
+            "15057246#a6",
+            "15057246#a7",
+            "15057246#t",
+            "15057246#a2",
+            "15057246#a3",
+            "15057246#a4"
+          ]
+        },
+        {
+          "text": "Immunohistochemical studies using rodent hair cells demonstrate that cadherin 23 and protocadherin 15 localize to the upper and lower parts of tip links, respectively, and biochemical experiments show that their homodimers interact in trans to form filaments with structural similarity to tip links.",
+          "refs": [
+            "17805295#a4",
+            "17805295#a5",
+            "17805295#a7",
+            "17805295#a0",
+            "17805295#a1",
+            "17805295#a2"
+          ]
+        },
+        {
+          "text": "In mouse cochlear outer hair cells, extracellular wild-type CDH23 and PCDH15 fragments inhibited the development and regeneration of mechanotransduction but did not disrupt transduction in mature cells.",
+          "refs": [
+            "20739546#a5",
+            "20739546#a7",
+            "20739546#a4",
+            "20739546#a6"
+          ]
+        },
+        {
+          "text": "Scanning electron micrographs revealed that hair bundles exposed to fragments had a reduced number of linkages aligned along the morphological axis of sensitivity of the bundle.",
+          "refs": [
+            "20739546#a10",
+            "20739546#a6",
+            "20739546#a9"
+          ]
+        },
+        {
+          "text": "PCDH15 fragments that carried a mutation in EC1 that causes deafness in humans did not inhibit transduction development or regeneration.",
+          "refs": [
+            "20739546#a8",
+            "20739546#a6"
+          ]
+        },
+        {
+          "text": "In rodent hair cells, scanning electron microscopy reveals tip-link-like links in mice with PCDH15 deletions but virtually none in mice with CDH23 mutations, indicating CDH23 is critical for link presence.",
+          "refs": [
+            "21532990#a8",
+            "21532990#a9",
+            "21532990#a2"
+          ]
+        },
+        {
+          "text": "In the noddy mouse model carrying a missense mutation in PCDH15, tip link formation and bundle morphology are disrupted, and mechanotransduction channels fail to remain open at rest.",
+          "refs": [
+            "23467356#a9",
+            "23467356#t",
+            "23467356#a1",
+            "23467356#a5",
+            "23467356#a6"
+          ]
+        },
+        {
+          "text": "The noddy mutation involves an isoleucine-to-asparagine substitution at residue I108 in the EC1 repeat of PCDH15, which interacts with CDH23 EC2 and impairs the interaction in vitro.",
+          "refs": [
+            "23467356#a8",
+            "23467356#a7"
+          ]
+        },
+        {
+          "text": "Tip links are formed by a tetramer of two cadherin proteins: protocadherin 15 (PCDH15) and cadherin 23 (CDH23), which have 11 and 27 extracellular cadherin (EC) repeats, respectively.",
+          "refs": [
+            "23467356#a1"
+          ]
+        },
+        {
+          "text": "While zebrafish with weak cdh23 alleles lack tip links yet maintain hair bundle integrity, rodent immunohistochemistry confirms that CDH23 and PCDH15 specifically localize to the upper and lower portions of tip links respectively, collectively supporting the conclusion that these cadherins are essential for tip-link formation across species despite differences in how bundle integrity is preserved when links are absent.",
+          "refs": [
+            "15057246#a6",
+            "15057246#a7",
+            "15057246#t",
+            "15057246#a2",
+            "15057246#a3",
+            "15057246#a4",
+            "17805295#a4",
+            "17805295#a5",
+            "17805295#a7",
+            "17805295#a0",
+            "17805295#a1",
+            "17805295#a2"
+          ]
+        }
+      ],
+      "refs": {
+        "15057246#a6": {
+          "title": "Mutations in cadherin 23 affect tip links in zebrafish sensory hair cells.",
+          "excerpt": "We show that zebrafish Cdh23 protein is concentrated near the tips of hair bundles, and that tip links are absent in homozygous sputnik(tc317e) larvae.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15057246/"
+        },
+        "15057246#a7": {
+          "title": "Mutations in cadherin 23 affect tip links in zebrafish sensory hair cells.",
+          "excerpt": "Moreover, tip links are absent in larvae carrying weak alleles of cdh23 that affect mechanotransduction but not hair bundle integrity.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15057246/"
+        },
+        "15057246#t": {
+          "title": "Mutations in cadherin 23 affect tip links in zebrafish sensory hair cells.",
+          "excerpt": "Mutations in cadherin 23 affect tip links in zebrafish sensory hair cells.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15057246/"
+        },
+        "15057246#a2": {
+          "title": "Mutations in cadherin 23 affect tip links in zebrafish sensory hair cells.",
+          "excerpt": "To identify the molecular machinery that mediates mechanotransduction in hair cells, zebrafish mutants were identified with defects in balance and hearing.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15057246/"
+        },
+        "15057246#a3": {
+          "title": "Mutations in cadherin 23 affect tip links in zebrafish sensory hair cells.",
+          "excerpt": "In sputnik mutants, stereociliary bundles are splayed to various degrees, with individuals displaying reduced or absent mechanotransduction.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15057246/"
+        },
+        "15057246#a4": {
+          "title": "Mutations in cadherin 23 affect tip links in zebrafish sensory hair cells.",
+          "excerpt": "Here we show that the defects in sputnik mutants are caused by mutations in cadherin 23 (cdh23).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15057246/"
+        },
+        "17805295#a4": {
+          "title": "Cadherin 23 and protocadherin 15 interact to form tip-link filaments in sensory hair cells.",
+          "excerpt": "Here we demonstrate that two cadherins that are linked to inherited forms of deafness in humans interact to form tip links.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17805295/"
+        },
+        "17805295#a5": {
+          "title": "Cadherin 23 and protocadherin 15 interact to form tip-link filaments in sensory hair cells.",
+          "excerpt": "Immunohistochemical studies using rodent hair cells show that cadherin 23 (CDH23) and protocadherin 15 (PCDH15) localize to the upper and lower part of tip links, respectively.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17805295/"
+        },
+        "17805295#a7": {
+          "title": "Cadherin 23 and protocadherin 15 interact to form tip-link filaments in sensory hair cells.",
+          "excerpt": "Biochemical experiments show that CDH23 homodimers interact in trans with PCDH15 homodimers to form a filament with structural similarity to tip links.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17805295/"
+        },
+        "17805295#a0": {
+          "title": "Cadherin 23 and protocadherin 15 interact to form tip-link filaments in sensory hair cells.",
+          "excerpt": "Hair cells of the inner ear are mechanosensors that transduce mechanical forces arising from sound waves and head movement into electrochemical signals to provide our sense of hearing and balance.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17805295/"
+        },
+        "17805295#a1": {
+          "title": "Cadherin 23 and protocadherin 15 interact to form tip-link filaments in sensory hair cells.",
+          "excerpt": "Each hair cell contains at the apical surface a bundle of stereocilia.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17805295/"
+        },
+        "17805295#a2": {
+          "title": "Cadherin 23 and protocadherin 15 interact to form tip-link filaments in sensory hair cells.",
+          "excerpt": "Mechanoelectrical transduction takes place close to the tips of stereocilia in proximity to extracellular tip-link filaments that connect the stereocilia and are thought to gate the mechanoelectrical transduction channel.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17805295/"
+        },
+        "20739546#a5": {
+          "title": "Development and regeneration of sensory transduction in auditory hair cells requires functional interaction between cadherin-23 and protocadherin-15.",
+          "excerpt": "We found that tip links and mechanotransduction with all the qualitative properties of mature transduction recovered within 24 h after disruption.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20739546/"
+        },
+        "20739546#a7": {
+          "title": "Development and regeneration of sensory transduction in auditory hair cells requires functional interaction between cadherin-23 and protocadherin-15.",
+          "excerpt": "Both fragments inhibited development and regeneration of transduction but did not disrupt transduction in mature cells.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20739546/"
+        },
+        "20739546#a4": {
+          "title": "Development and regeneration of sensory transduction in auditory hair cells requires functional interaction between cadherin-23 and protocadherin-15.",
+          "excerpt": "To investigate the contributions of CDH23 and PCDH15 to mechanotransduction and tip-link formation, we examined outer hair cells of mouse cochleas during development and after chemical disruption of tip links.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20739546/"
+        },
+        "20739546#a6": {
+          "title": "Development and regeneration of sensory transduction in auditory hair cells requires functional interaction between cadherin-23 and protocadherin-15.",
+          "excerpt": "To probe tip-link formation, we measured transduction currents after extracellular application of recombinant CDH23 and PCDH15 fragments, which included putative interaction domains (EC1).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20739546/"
+        },
+        "20739546#a10": {
+          "title": "Development and regeneration of sensory transduction in auditory hair cells requires functional interaction between cadherin-23 and protocadherin-15.",
+          "excerpt": "Scanning electron micrographs revealed that hair bundles exposed to fragments had a reduced number of linkages aligned along the morphological axis of sensitivity of the bundle.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20739546/"
+        },
+        "20739546#a9": {
+          "title": "Development and regeneration of sensory transduction in auditory hair cells requires functional interaction between cadherin-23 and protocadherin-15.",
+          "excerpt": "Immunolocalization revealed wild-type fragments bound near the tips of hair cell stereocilia.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20739546/"
+        },
+        "20739546#a8": {
+          "title": "Development and regeneration of sensory transduction in auditory hair cells requires functional interaction between cadherin-23 and protocadherin-15.",
+          "excerpt": "PCDH15 fragments that carried a mutation in EC1 that causes deafness in humans did not inhibit transduction development or regeneration.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20739546/"
+        },
+        "21532990#a8": {
+          "title": "Mutations in protocadherin 15 and cadherin 23 affect tip links and mechanotransduction in mammalian sensory hair cells.",
+          "excerpt": "Scanning electron microscopy of early postnatal cochlear hair cells reveals tip-link like links in av6J/av6J mice, substantially reduced numbers of links in the av3J/av3J mice and virtually none in the v2J/v2J mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21532990/"
+        },
+        "21532990#a9": {
+          "title": "Mutations in protocadherin 15 and cadherin 23 affect tip links and mechanotransduction in mammalian sensory hair cells.",
+          "excerpt": "Analysis of mature vestibular hair bundles reveals an absence of tip links in the av3J/av3J and v2J/v2J mice and a reduction in av6J/av6J mice.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21532990/"
+        },
+        "21532990#a2": {
+          "title": "Mutations in protocadherin 15 and cadherin 23 affect tip links and mechanotransduction in mammalian sensory hair cells.",
+          "excerpt": "The av3J and v2J mice carry point mutations that are predicted to introduce premature stop codons in the transcripts for Pcdh15 and Cdh23, respectively, and av6J mice have an in-frame deletion predicted to remove most of the 9th cadherin ectodomain from PCDH15.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21532990/"
+        },
+        "23467356#a9": {
+          "title": "Noddy, a mouse harboring a missense mutation in protocadherin-15, reveals the impact of disrupting a critical interaction site between tip-link cadherins in inner ear hair cells.",
+          "excerpt": "The noddy mutation allowed us to determine the consequences of blocking the handshake in vivo: tip link formation and bundle morphology are disrupted, and mechanotransduction channels fail to remain open at rest.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23467356/"
+        },
+        "23467356#t": {
+          "title": "Noddy, a mouse harboring a missense mutation in protocadherin-15, reveals the impact of disrupting a critical interaction site between tip-link cadherins in inner ear hair cells.",
+          "excerpt": "Noddy, a mouse harboring a missense mutation in protocadherin-15, reveals the impact of disrupting a critical interaction site between tip-link cadherins in inner ear hair cells.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23467356/"
+        },
+        "23467356#a1": {
+          "title": "Noddy, a mouse harboring a missense mutation in protocadherin-15, reveals the impact of disrupting a critical interaction site between tip-link cadherins in inner ear hair cells.",
+          "excerpt": "Tip links are formed by a tetramer of two cadherin proteins: protocadherin 15 (PCDH15) and cadherin 23 (CDH23), which have 11 and 27 extracellular cadherin (EC) repeats, respectively.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23467356/"
+        },
+        "23467356#a5": {
+          "title": "Noddy, a mouse harboring a missense mutation in protocadherin-15, reveals the impact of disrupting a critical interaction site between tip-link cadherins in inner ear hair cells.",
+          "excerpt": "Here, we present noddy, a new mouse model for hereditary deafness.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23467356/"
+        },
+        "23467356#a6": {
+          "title": "Noddy, a mouse harboring a missense mutation in protocadherin-15, reveals the impact of disrupting a critical interaction site between tip-link cadherins in inner ear hair cells.",
+          "excerpt": "Identified in a forward genetic screen, noddy homozygotes lack inner ear function.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23467356/"
+        },
+        "23467356#a8": {
+          "title": "Noddy, a mouse harboring a missense mutation in protocadherin-15, reveals the impact of disrupting a critical interaction site between tip-link cadherins in inner ear hair cells.",
+          "excerpt": "Residue I108 interacts with CDH23 EC2 in the handshake and its mutation impairs the interaction in vitro.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23467356/"
+        },
+        "23467356#a7": {
+          "title": "Noddy, a mouse harboring a missense mutation in protocadherin-15, reveals the impact of disrupting a critical interaction site between tip-link cadherins in inner ear hair cells.",
+          "excerpt": "Mapping and sequencing showed that noddy mutant mice harbor an isoleucine-to-asparagine (I108N) mutation in the EC1 repeat of PCDH15.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23467356/"
+        }
+      },
+      "tokens": 150608
+    },
+    "reviews": [
+      {
+        "label": "none",
+        "why": "The synthesis states agreement on tip-link assembly and distinguishes other outcomes."
+      },
+      {
+        "label": "none",
+        "why": "The answer presents a common role in link formation and distinguishes experimental settings."
+      }
+    ]
+  }
+]

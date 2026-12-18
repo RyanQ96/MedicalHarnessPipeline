@@ -522,4 +522,7 @@ class Harness:
         if self.cfg.get("study_binding"):
             from . import study_binding
             study_binding.update(self, s)
+        if self.cfg.get("scope_synthesis"):
+            from . import scope_synthesis
+            scope_synthesis.update(self, s, self.cfg["scope_synthesis"]["view"])
         return s
