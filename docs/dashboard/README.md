@@ -1,5 +1,7 @@
 # MedHarness research dashboard
 
+For the GitHub-native view, open [the progress report](../README.md). The repository file viewer does not execute JavaScript. Keep `index.html` here as the single interactive copy. After refreshing the study snapshots, run `python3 docs/dashboard/github_view.py` from the root and commit `docs/README.md` with them. `--check` detects stale output. Register new cohorts and update the interpretation in `github_view.py` when the study changes. The [offline expert pilot](../calibration/README.md) has a separate, blinded export.
+
 Open [`index.html`](index.html) directly in a browser. This is the self-contained **English offline report**; no server, model, package install or API key is needed. Use **Workflow → Full run · Q6** or open `index.html#workflow/run/6-plan`. The question selector keeps the same step when switching samples. `#workflow/run/6-claim_decision` opens the candidate decisions, and `#workflow/run/5-focus_core` shows the ASPREE cutoff.
 
 ## Update the page

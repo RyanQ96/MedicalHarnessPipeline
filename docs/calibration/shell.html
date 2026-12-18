@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>MedHarness · Evidence review</title><style>@@CSS@@</style></head><body><main>
+<header><b>MedHarness <span>/ Medical evidence</span></b><small>Offline · 30 items</small></header>
+<h1 id="title"></h1><div id="intro"></div><div class="row"><nav><button id="load">Import JSONL</button><input hidden id="file" type="file" accept=".jsonl,.txt"><button class="primary" id="save">Export JSONL</button></nav><span id="count"></span></div>
+<details class="entry" id="transfer"><summary>Transfer as text</summary><p class="hint">If file transfer is unavailable, paste the entire JSONL export here. Loading replaces this tab's current review.</p><textarea id="text" rows="5" spellcheck="false" aria-label="JSONL export"></textarea><nav><button id="paste">Load text</button><button id="copy">Select text</button></nav></details>
+<p id="message" role="status"></p><div id="body"></div><footer>Research only · No network requests. Do not enter patient or personal identifiers. Batch <span id="batch"></span></footer></main>
+<script type="application/json" id="packet">@@DATA@@</script><script>@@JS@@</script></body></html>

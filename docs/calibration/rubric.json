@@ -1,0 +1,26 @@
+{
+  "gate": {
+    "name": "Candidate verification",
+    "ask": "Would you accept this candidate?",
+    "rule": "Judge only the supplied lines from one report. Require all material details to be linked to the same analysis. Reject an unsupported detail or ambiguous attribution. Do not assess whether it answers a particular question.",
+    "labels": ["Accept", "Reject"]
+  },
+  "support": {
+    "name": "Citation support",
+    "ask": "Does the cited text support this sentence?",
+    "rule": "Use only these excerpts. Full: all assertions follow. Partial: only some follow. None: no finding follows. Contradiction: the source gives a materially incompatible finding. Do not use outside knowledge.",
+    "labels": ["Full", "Partial", "None", "Contradiction"]
+  },
+  "coverage": {
+    "name": "Target coverage",
+    "ask": "Is the target covered with supporting evidence?",
+    "rule": "Read the linked excerpts. Allow equivalent units, paraphrase, implied question context and multiple sentences from this answer. All required relations and quantities must be present and supported. Flag a questionable target separately.",
+    "labels": ["Covered", "Not covered"]
+  },
+  "scope": {
+    "name": "Question scope",
+    "ask": "Does this evidence fit a requested part of the question?",
+    "rule": "Check the report, population, time constraint and requested endpoint. Distinguish publication year from enrollment or follow-up. A statement can be accurate yet answer a different question. Choose Unsure if the evidence cannot resolve this.",
+    "labels": ["In scope", "Out of scope"]
+  }
+}

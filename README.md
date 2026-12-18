@@ -1,5 +1,9 @@
 # MedHarness: evidence-synthesis harness for NIH SPARK PubMed/PMC Task 2
 
+**[Research dashboard · read on GitHub](docs/README.md)** · [Interactive HTML](docs/dashboard/index.html) · [Expert calibration](docs/calibration/README.md)
+
+For the interactive version, choose **Download raw file** on the HTML file page and open the saved file in your browser. No server is required.
+
 A competition system and a research framework built on the same code. It answers open-ended
 biomedical questions with sentence-level citations and verbatim evidence excerpts from the
 challenge corpus. Every decision is logged, so the harness also produces the traces and
