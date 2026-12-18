@@ -1,0 +1,313 @@
+{
+  "1": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          11
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "The Finnish lifestyle-versus-control reduction is 58% in 12819313#a7. The longer follow-up's 43% estimate concerns another period."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "11832527#a7 gives 58% versus placebo. The placebo and metformin arms distinguish the DPP in 1."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports 11% and 23%. The 4.3 and 7.4 figures are person-year rates over total follow-up."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "why": "Both arm rates are supported by 11832527#a6 or 19878986#a12. Sentences 7 and 13 cite the relative changes alone."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "why": "30280640#a9 supports the 24-month mortality HR and interval. Sentence 2 can be identified as COAPT via the 24-month trial in 1 or the significant COAPT mortality reduction in 5."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "why": "30145927#a5 gives the HR and interval spanning 1. The MITRA-FR 12-month death component in 30145927#a3 supplies the horizon stated alongside mortality in 7 and 9 or by 4 for 3."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Recurrent HF hospitalizations through 24 months captures the total-event endpoint in 30134187#a5. Sentence 7 lacks a supporting citation for the COAPT hospitalization endpoint."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "30145927#a3 and 31476260#a3 support both 12-month composite components, including unplanned HF admission."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "23984728#a7 supports 0.55 and the 97.5% bounds for the 10 mg versus placebo primary comparison."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "The question ties selexipag to GRIPHON. Both state the primary HR 0.60 with the published 99% interval from 26699168#a4."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The AMBITION primary endpoint in the question is clinical failure. Sentence 3 gives the initial combination versus pooled monotherapy HR and 95% bounds supported by 26308684#a1, #a2 and #a5."
+    },
+    {
+      "groups": [],
+      "why": "No answer reports the 81.9% share. The proportions experiencing any primary event by treatment arm have different denominators."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          9
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "why": "Sentence 9 gives EchoCRT deaths by randomized arm with HR and interval. For 1 the same trial report is identified by 6 or 8. 23998714#a3 and #a8 verify CRT on versus off and mortality."
+    },
+    {
+      "groups": [],
+      "why": "No sentence gives the RAFT mortality comparison, HR or interval."
+    },
+    {
+      "groups": [],
+      "why": "The CARE-HF value of 0.77 in 22552183 is from long-term follow-up. The original 0.64 estimate and interval are absent."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both state the strict entry cutoff of less than 130 ms supported by 23998714#a2."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "why": "Sentence 2 supplies the cardiovascular HR and interval from 19213680#a8. Sentences 4 and 9 name ATHENA for 0.71. Sentence 3 identifies PALLAS as the other cardiovascular comparison in the question."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "22082198#a8 supports the PALLAS cardiovascular HR of 2.11 and both 95% bounds. Sentences 4 and 9 omit the bounds."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Only ANDROMEDA is queried for all-cause death. Both give the mortality HR and 95% interval from the heart failure study in 18565860#a2 and #a5."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "22082198#a3 supports the minimum of six months of permanent AF in PALLAS."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          12
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "why": "29668352#a4 supports the 0.75 estimate and 95% interval against umeclidinium-vilanterol. Sentence 10 identifies the unnamed comparison in 5 as IMPACT via the same comparator and trial report."
+    },
+    {
+      "groups": [],
+      "why": "The TRIBUTE sentence gives only a direction of effect. It omits the specific dual regimen, rate ratio and interval."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "The question links budesonide to ETHOS. Both specify 320 μg, glycopyrrolate-formoterol, the exacerbation endpoint, rate ratio and interval from 32579807#a5. Other summaries omit the exact dose and comparator."
+    },
+    {
+      "groups": [
+        [
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Both state the severe hospitalized exacerbation rate ratio and bounds for the correct IMPACT arms, supported by 29668352#a5."
+    }
+  ]
+}

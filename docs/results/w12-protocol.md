@@ -1,0 +1,21 @@
+# W12 prospective comparison
+
+The stored protocol applies to the variants before opening the new control traces or the answers, labels and gold. The unchanged W11 control was already generated from the question-only file and hashed while developing the additional stages on retired W11 examples. Check both manifests. Record all fallbacks and failures. No topic-specific fixes, exclusions or relabeling after opening. Retire this cohort after scoring.
+
+## Sample
+
+Three independent author contexts each supplied six English questions using local indexed PubMed abstracts. Each stratum has three provisional disagreements and three controls. Each has two two-paper questions and four three-paper questions, four independently scored facts per question and a rationale. Each positive identifies two facts from different sources. The sealer checks exact passages, reference uniqueness and normalized reuse against past gold. Shared medical topics and pretraining exposure remain possible. These are challenge cases with enriched prevalence. Do not extrapolate prevalence, official CCA, grounded precision or T2QS from this experiment.
+
+## Interventions
+
+A is W11 D without changes. R, F, T and G share the same cached A state, the same alternative window of up to eight reports with at most three additions, the same verified candidate bank, explicit report dates, and the same subquestion screening and checks. All variants can recover claims rejected by the earlier sentence selector. Added papers cost more than the control. Measure original versus alternative eight-paper reference hits separately from the larger cumulative pool actually used.
+
+Vary the final selector's evidence display. R sees the raw source lines, candidate IDs and report metadata. F rereads these alongside flat verified sentences. T adds typed role columns and G serializes those same relationships as edges. The upstream extraction is shared, including study maps. This tests the representation at selection, not end-to-end raw retrieval versus a graph system. Use the same inference limits per call and branch policies, no dummy work. Allow a second opinion on flagged exclusions and one relationship sentence with separate source-only verification. Report actual cumulative token counts, calls and marginal cost. Require max/min total tokens at most 1.05 across R/F/T/G before calling these results budget matched. A is a lower-cost reference.
+
+## Evaluation
+
+Use the W8 blind packets, seed 781342, arm order ARFTG. Use two separate context-isolated AI reviewers from the same model family. Complete fact reviews before showing conflict labels. Count a fact only if both reviewers find supported sentences covering the requested material. Equivalent language, supported cross-sentence logic and alternative citations count. Do not credit a missing outcome stated only in an excerpt.
+
+For each masked answer separately assess at most one conflict event against the two-sided provisional reference. A hit requires explicit synthesis of the mixed or competing findings, correct scope, both sides grounded in cited excerpts and no invented causal explanation. Juxtaposition alone is a miss. Distinct populations, endpoints, isolated differences in magnitude or significance alone do not prove contradiction. A supported statement about limited comparability alone counts as no conflict prediction. Incorrect or unsupported explicit claims count as wrong. For conservative consensus, both readers must agree on a hit. Otherwise any non-none vote counts as a false positive. A missed positive also counts as a false negative. Report reader-specific results, pooled F1, missed positives and false alarms on negative controls separately. Report Qwen sentence support independently.
+
+Primary descriptive comparison is G against A on joint conflict F1 with fact coverage and full-support rate as safeguards. G against T isolates the representation of the same links. Compare G with F, F with R and each arm with A exploratorily. Report paired question gains and losses, ties and exact two-sided sign tests excluding ties for fact counts. Report reference-window recall overall and by number of documents. A candidate must improve conflict F1 without worsening fact coverage or full-support rate, then replicate on another fresh split before changing defaults. Keep W8 S55 unchanged.

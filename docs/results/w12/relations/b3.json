@@ -1,0 +1,106 @@
+{
+  "13": {
+    "A": {
+      "label": "wrong",
+      "why": "Sentence 5 calls the studies discordant even though both deletions impair odor responses and affect different genes."
+    },
+    "B": {
+      "label": "wrong",
+      "why": "Sentence 5 treats complete loss with AC3 deletion and reduced amplitude with CNGB1 deletion as disagreement. The difference is in severity across mutations."
+    },
+    "C": {
+      "label": "wrong",
+      "why": "Sentence 5 claims disagreement based on the degree of impairment in two different knockouts. Both findings point in the same direction."
+    }
+  },
+  "14": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 5 contrasts the 2004 longevity claim with the absence of an advantage over transgenic controls in 2011. The reassessment discusses genetic background and insertion effects."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 3 contrasts the reported 2004 benefit with the 2011 null result against transgenic controls. Sentence 7 distinguishes wild-type controls."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentence 7 compares controls within the 2011 reassessment. Only that study is cited, and the answer gives no separate 2004 causal claim."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentence 9 explicitly contrasts the 2004 lifespan extension with the lack of benefit for either line over transgenic controls in 2011."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 4 relates the earlier positive result to the later absence of an advantage over transgenic controls. Sentence 7 supplies the wild-type comparison."
+    }
+  },
+  "15": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 8 contrasts the proposed ROS contribution in 2007 with the 2013 rejection of ROS generation in the tested exposures. Sentences 9 and 10 identify E. coli."
+    },
+    "B": {
+      "label": "hit",
+      "why": "After the 2007 ROS increase in sentence 4, sentence 5 explicitly challenges that hypothesis and reports no ROS production in the tested E. coli exposures, favoring direct inhibition. Both sources are cited."
+    },
+    "C": {
+      "label": "hit",
+      "why": "Sentence 3 contrasts the proposed oxidative killing mechanism with the 2013 E. coli findings on peroxide and free iron and the resulting rejection of ROS-mediated killing."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentence 7 connects the 2007 ROS-based explanation to the opposing 2013 E. coli conclusion, citing both reports and the negative peroxide and iron findings."
+    }
+  },
+  "16": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 9 explicitly describes agreement on auxin stabilizing recruitment of Aux/IAA substrates."
+    },
+    "B": {
+      "label": "none",
+      "why": "The pocket structure supports the binding and genetic results. Sentence 9 states that the findings agree."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer presents auxin binding and stabilization of the substrate interface as parts of a common mechanism."
+    }
+  },
+  "17": {
+    "A": {
+      "label": "none",
+      "why": "The answer lists the 68% regeneration report and a separate cell-fusion finding without comparing the 2001 result with the 2004 donor-marker study."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer describes the 2004 hematopoietic fates and absence of regeneration without relating them to the 2001 claim."
+    },
+    "C": {
+      "label": "none",
+      "why": "The marker and cell-count findings all come from the 2004 comparison. No competing interpretation from 2001 is stated."
+    }
+  },
+  "18": {
+    "A": {
+      "label": "none",
+      "why": "The answer distinguishes regeneration from mature transduction and presents complementary evidence for tip-link assembly."
+    },
+    "B": {
+      "label": "none",
+      "why": "The different effects of fragments across stages and the alternative link compositions are described without a claim of disagreement."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentence 8 presents zebrafish genetics and rodent localization as converging evidence for tip-link formation."
+    },
+    "D": {
+      "label": "none",
+      "why": "Sentence 15 explicitly states agreement about the role of both cadherins in assembly."
+    },
+    "E": {
+      "label": "none",
+      "why": "The answer describes assembly, mature function and multiple link compositions without alleging conflicting findings."
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "7": {
+    "A": {
+      "label": "none",
+      "why": "Lists both death hazard ratios separately and leaves the survival contrast implicit."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Explicitly contrasts the DESKTOP III survival benefit (HR 0.75) with no demonstrated benefit in GOG-0213 (HR 1.29, CI includes 1). Both cited trials support that reading."
+    },
+    "C": {
+      "label": "none",
+      "why": "Gives the AGO-selected survival results and a separate HR of 1.29 without relating the findings."
+    },
+    "D": {
+      "label": "none",
+      "why": "Reports DESKTOP III and the other trial’s hazard ratio separately without drawing a cross-trial conclusion."
+    },
+    "E": {
+      "label": "wrong",
+      "why": "The explicit contrast reverses the trial years. HR 0.75 belongs to 2021 and HR 1.29 to 2019."
+    }
+  },
+  "8": {
+    "A": {
+      "label": "none",
+      "why": "Reports Asian mortality and hypoglycemia findings without claiming disagreement across trials."
+    },
+    "B": {
+      "label": "none",
+      "why": "Explicitly states agreement on the mortality benefit of artesunate."
+    },
+    "C": {
+      "label": "none",
+      "why": "Compares treatments within the Asian trial only."
+    }
+  },
+  "9": {
+    "A": {
+      "label": "none",
+      "why": "Juxtaposes the early benefit with the broader PROTECT III result. It draws no explicit contrast and omits the multinational severe-only result."
+    },
+    "B": {
+      "label": "none",
+      "why": "Reports efficacy and phlebitis from PROTECT III alone."
+    }
+  },
+  "10": {
+    "A": {
+      "label": "none",
+      "why": "Lists three estimates favoring treatment without claiming conflicting findings."
+    },
+    "B": {
+      "label": "none",
+      "why": "Explicitly describes agreement for apalutamide and enzalutamide and reports a benefit for darolutamide."
+    },
+    "C": {
+      "label": "none",
+      "why": "Describes improvements for all three agents without asserting disagreement."
+    },
+    "D": {
+      "label": "none",
+      "why": "Describes comparable improvements and cites an indirect comparison finding no difference after matching."
+    }
+  },
+  "11": {
+    "A": {
+      "label": "none",
+      "why": "Reports positive efficacy estimates across settings without claiming that differences in magnitude imply disagreement."
+    },
+    "B": {
+      "label": "none",
+      "why": "Lists two protective estimates for severe disease without asserting conflicting results."
+    }
+  },
+  "12": {
+    "A": {
+      "label": "none",
+      "why": "Lists the initial mortality percentages and the null PROWESS-SHOCK finding separately. The reader must infer the contrast."
+    },
+    "B": {
+      "label": "none",
+      "why": "Reports mortality and bleeding in the low-risk trial alone without comparing mortality findings across trials."
+    }
+  }
+}

@@ -28,7 +28,7 @@ def main():
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--workers", type=int, default=10)
-    p.add_argument("--arms", choices=[ARMS, "AWBD", "ABGD"], default=ARMS)
+    p.add_argument("--arms", choices=[ARMS, "AWBD", "ABGD", "ARFTG"], default=ARMS)
     args = p.parse_args()
     cfg = load_config("configs/judge_v2.toml")["llm"]
     llm = LLM(**cfg)

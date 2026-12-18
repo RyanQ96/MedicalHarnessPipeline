@@ -1,0 +1,118 @@
+{
+  "1": {
+    "A": {
+      "label": "none",
+      "why": "Both trials are said to show a 58% reduction. The comparison of absolute rates makes no claim of disagreement."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer explicitly affirms a shared 58% reduction. A further 43% estimate concerns magnitude only."
+    },
+    "C": {
+      "label": "none",
+      "why": "The closing sentence describes agreement on the 58% reduction."
+    },
+    "D": {
+      "label": "none",
+      "why": "Separate trial estimates show the same direction without a conflict claim."
+    },
+    "E": {
+      "label": "none",
+      "why": "The answer ends with agreement on a 58% reduction despite listing an additional Finnish estimate."
+    }
+  },
+  "2": {
+    "A": {
+      "label": "wrong",
+      "why": "Sentence 9 frames the mortality contrast as arising despite a shared 12-month composite. COAPT counted recurrent admissions over 24 months, and sentence 5 substitutes a composite for MITRA-FR mortality."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer lists the two mortality estimates and primary outcomes without explicitly relating the mortality findings."
+    },
+    "C": {
+      "label": "hit",
+      "why": "Sentence 7 contrasts COAPT's lower 24-month mortality with MITRA-FR's inconclusive mortality estimate in the 12-month study. Both mortality intervals support this reading."
+    },
+    "D": {
+      "label": "wrong",
+      "why": "Sentence 11 gives the mortality estimates but explicitly grounds the contrast in a false shared primary composite. COAPT counted hospitalizations alone. Sentence 5 compares different outcomes."
+    },
+    "E": {
+      "label": "wrong",
+      "why": "The claimed mortality disagreement compares COAPT mortality to the MITRA-FR death-or-hospitalization composite. The cited review gives no separate MITRA-FR mortality result."
+    }
+  },
+  "3": {
+    "A": {
+      "label": "none",
+      "why": "The three composite hazard ratios all favor treatment and are reported separately."
+    },
+    "B": {
+      "label": "none",
+      "why": "The comparison explicitly says both macitentan and selexipag lowered primary event risk."
+    },
+    "C": {
+      "label": "none",
+      "why": "The added GRIPHON statement reinforces the favorable direction and makes no claim of conflict."
+    }
+  },
+  "4": {
+    "A": {
+      "label": "none",
+      "why": "The answer lists mortality estimates separately and never contrasts EchoCRT with RAFT."
+    },
+    "B": {
+      "label": "none",
+      "why": "CARE-HF follow-up and EchoCRT mortality figures appear side by side without an explicit comparison to RAFT."
+    },
+    "C": {
+      "label": "none",
+      "why": "The EchoCRT subgroup and composite findings supply no explicit cross-trial mortality contrast."
+    },
+    "D": {
+      "label": "none",
+      "why": "The two mortality reports and the QRS criterion are simply listed. RAFT is absent."
+    }
+  },
+  "5": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 4 links lower cardiovascular mortality in ATHENA to higher cardiovascular mortality in PALLAS, identifying the permanent AF population. Both trial excerpts support the directions."
+    },
+    "B": {
+      "label": "none",
+      "why": "The opposing cardiovascular mortality estimates appear separately without an explicit comparison."
+    },
+    "C": {
+      "label": "wrong",
+      "why": "Sentence 8 claims disagreement using general ATHENA safety and efficacy. Its cited review supplies no ATHENA cardiovascular mortality result to compare with PALLAS."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentence 9 explicitly contrasts cardiovascular death HRs of 0.71 and 2.11 in the two trials. The PALLAS excerpt reports P=0.046 despite the rounded lower bound of 1.00."
+    }
+  },
+  "6": {
+    "A": {
+      "label": "none",
+      "why": "The answer describes consistent benefit across IMPACT and ETHOS."
+    },
+    "B": {
+      "label": "none",
+      "why": "TRIBUTE is explicitly described as consistent with IMPACT and ETHOS."
+    },
+    "C": {
+      "label": "none",
+      "why": "The comparison says both IMPACT and higher-dose ETHOS reduced exacerbations."
+    },
+    "D": {
+      "label": "none",
+      "why": "The answer links two reductions in annual exacerbations and claims no disagreement."
+    },
+    "E": {
+      "label": "none",
+      "why": "The wording explicitly aligns the IMPACT and ETHOS benefits."
+    }
+  }
+}

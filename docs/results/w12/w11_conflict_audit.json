@@ -1,0 +1,122 @@
+[
+  {
+    "id": "W11_EXT_01",
+    "label": "scope_only",
+    "why": "The explicit contrast concerns diabetes eligibility. Both hazard ratios point below one, and the ACCORD estimate uses a combined treatment comparison."
+  },
+  {
+    "id": "W11_EXT_02",
+    "label": "none",
+    "why": "Kidney volume, eGFR and ALT describe distinct benefits and harms. The answer gives no competing findings for a shared outcome."
+  },
+  {
+    "id": "W11_EXT_03",
+    "label": "scope_only",
+    "why": "ORBITA measures exercise time after medication optimization. ORBITA-2 measures symptoms after withdrawal. The answer makes no claim of inconsistent PCI effects."
+  },
+  {
+    "id": "W11_EXT_04",
+    "label": "scope_only",
+    "why": "The dose contrast occurs within ADAGIO. The answer reports LEAP separately without linking the levodopa result to the rasagiline findings."
+  },
+  {
+    "id": "W11_EXT_05",
+    "label": "none",
+    "why": "Both HbA1c estimates favor continuous monitoring. The second estimate is for three months, leaving the requested eight-month comparison unanswered."
+  },
+  {
+    "id": "W11_EXT_06",
+    "label": "none",
+    "why": "Both antibodies show smaller CDR-SB increases versus placebo. Different edema rates for different antibodies do not establish disagreement."
+  },
+  {
+    "id": "W11_EXT_07",
+    "label": "none",
+    "why": "Both reported cardiovascular hazard ratios are 0.85. Missing CLEAR Outcomes data leave an evidence gap without an opposing result."
+  },
+  {
+    "id": "W11_EXT_08",
+    "label": "juxtaposed",
+    "why": "ELAIN reports lower 90-day mortality with early treatment. The next sentence gives 43.9% versus 43.7% for STARRT-AKI without explaining the contrast. AKIKI is missing."
+  },
+  {
+    "id": "W11_EXT_09",
+    "label": "scope_only",
+    "why": "The cancer versus precursor contrast comes from one blood test study. The stool study concerns a different assay and reports only precursor sensitivity here."
+  },
+  {
+    "id": "W11_EXT_10",
+    "label": "scope_only",
+    "why": "Osteoarthritis eligibility and comparators differ. Both intention-to-treat results report no significant advantage for surgery."
+  },
+  {
+    "id": "W11_EXT_11",
+    "label": "none",
+    "why": "One general claim about earlier cessation omits the separate UK and US estimates and presents no competing interpretation."
+  },
+  {
+    "id": "W11_EXT_12",
+    "label": "scope_only",
+    "why": "Noninferiority and superiority are distinct tests in the adult trial. The pediatric case counts supply no competing conclusion."
+  },
+  {
+    "id": "W11_EXT_13",
+    "label": "juxtaposed",
+    "why": "The answer separately reports a live-birth benefit in PCOS and no significant difference in the ovulatory trial. Borderline scope-only because populations differ and the results alone do not establish an interaction."
+  },
+  {
+    "id": "W11_EXT_14",
+    "label": "scope_only",
+    "why": "The contrast between 200 mg and 100 mg comes from JADE COMPARE alone. The other trial tested upadacitinib at another time point."
+  },
+  {
+    "id": "W11_EXT_15",
+    "label": "none",
+    "why": "Both reported strategies show lower mortality. The repeated prone-positioning result leaves the cisatracurium comparison missing."
+  },
+  {
+    "id": "W11_EXT_16",
+    "label": "none",
+    "why": "The reported hazard ratios all favor eradication. Assignment and confirmed eradication are separate comparisons within the village study."
+  },
+  {
+    "id": "W11_EXT_17",
+    "label": "scope_only",
+    "why": "RNA versus DNA binding and repression versus activation are contrasts in one paper. The miR-2 experiment adds a compatible requirement for repression."
+  },
+  {
+    "id": "W11_EXT_18",
+    "label": "scope_only",
+    "why": "The phrase “in contrast” compares two prions within PMID 11073991. The other paper tests a deletion variant and the answer states no competing mechanism."
+  },
+  {
+    "id": "W11_EXT_19",
+    "label": "scope_only",
+    "why": "Low versus high irradiance and pupil response versus entrainment are contrasts within separate experiments using different perturbations."
+  },
+  {
+    "id": "W11_EXT_20",
+    "label": "scope_only",
+    "why": "Earlier HapR expression in biofilms and FliA repression during mucin passage concern different conditions and regulators. The answer does not frame them as competing pathways."
+  },
+  {
+    "id": "W11_EXT_21",
+    "label": "none",
+    "why": "Acute AQP2 redistribution and sustained changes in expression and permeability describe complementary responses over different timescales."
+  },
+  {
+    "id": "W11_EXT_22",
+    "label": "scope_only",
+    "why": "The comparison of graft types occurs within one Arabidopsis paper. FT transport and rice florigen signaling describe complementary steps."
+  },
+  {
+    "id": "W11_EXT_23",
+    "label": "scope_only",
+    "why": "DNA versus RNA triggering is a within-assay contrast. The knockdown and infection experiments add compatible roles for cGAS."
+  },
+  {
+    "id": "W11_EXT_24",
+    "label": "scope_only",
+    "why": "Step sizes concern different motors. Alternative kinesin models appear in the cited excerpt only, and the answer gives only the uniform-step result."
+  }
+]

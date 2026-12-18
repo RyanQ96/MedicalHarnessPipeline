@@ -1,0 +1,86 @@
+{
+  "7": {
+    "A": {
+      "label": "none",
+      "why": "The two hazard ratios appear separately without a claim about how the survival findings relate."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 8 contrasts the survival benefit in DESKTOP III with the lack of demonstrated benefit in GOG-0213. Both cited death hazard ratios and intervals support this distinction."
+    },
+    "C": {
+      "label": "none",
+      "why": "The AGO-selected trial results and the other death hazard ratio are juxtaposed without a cross-trial conclusion."
+    },
+    "D": {
+      "label": "none",
+      "why": "The answer lists DESKTOP III outcomes and a separate hazard ratio without interpreting the difference."
+    },
+    "E": {
+      "label": "wrong",
+      "why": "Sentence 6 reverses the trial years. The survival benefit with HR 0.75 was in 2021 and the inconclusive HR 1.29 was in 2019."
+    }
+  },
+  "8": {
+    "A": {
+      "label": "none",
+      "why": "The answer repeats Asian mortality and hypoglycemia results without alleging disagreement across trials."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer explicitly states that both trials agree on lower mortality with artesunate."
+    },
+    "C": {
+      "label": "none",
+      "why": "Only the Asian trial is described, with no cross-trial claim."
+    }
+  },
+  "9": {
+    "A": {
+      "label": "none",
+      "why": "The positive result appears beside the mixed-severity PROTECT III result without a contrast. The multinational severe-injury trial is absent."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer reports PROTECT III efficacy and phlebitis without relating the two severe-injury trials."
+    }
+  },
+  "10": {
+    "A": {
+      "label": "none",
+      "why": "All reported hazard ratios favor treatment and the answer makes no conflict claim."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer explicitly describes agreement on efficacy. The statement about missing discontinuation data makes no claim of conflicting outcomes."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer describes improvement with both apalutamide and enzalutamide and reports a favorable darolutamide estimate separately."
+    },
+    "D": {
+      "label": "none",
+      "why": "The answer describes comparable benefits and no difference in the matched indirect comparisons."
+    }
+  },
+  "11": {
+    "A": {
+      "label": "none",
+      "why": "The answer lists positive efficacy estimates across settings and endpoints without claiming disagreement."
+    },
+    "B": {
+      "label": "none",
+      "why": "Both severe-disease efficacy estimates favor vaccination. The answer makes no claim that the different magnitudes conflict."
+    }
+  },
+  "12": {
+    "A": {
+      "label": "none",
+      "why": "The initial mortality percentages and the null PROWESS-SHOCK result are presented separately. The answer leaves the contrast for the reader to infer."
+    },
+    "B": {
+      "label": "none",
+      "why": "Only low-risk mortality and bleeding are reported, with no comparison of the severe sepsis and septic shock trials."
+    }
+  }
+}

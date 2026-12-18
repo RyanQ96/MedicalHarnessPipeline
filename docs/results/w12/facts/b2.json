@@ -1,0 +1,213 @@
+{
+  "7": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both identify GOG-0213 and give the death HR 1.29 and full CI spanning 1. Sentence 10 leaves the trial unspecified, and 6 reverses the years."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "The DESKTOP III statements and the distinctive AGO-positive trial report HR 0.75 with CI 0.59 to 0.96, supporting better survival. Sentence 1 leaves the trial unnamed."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 3 counts those assigned, while the target counts only those operated on. Sentence 11 gives that denominator without identifying the trial. Sentence 8 omits this distinction and lacks a resection citation."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "why": "Sentence 5 identifies DESKTOP III and gives 75.5% among operated patients. In C the AGO-positive trial description in 9 anchors the operated subgroup in 7."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Both place 15% with artesunate and 22% with quinine in the four-country Asian trial. The repeated figures in 5 and 7 lack independent trial attribution."
+    },
+    {
+      "groups": [],
+      "why": "The African mortality percentages occur only in the cited excerpt. Sentence 1 gives a direction alone."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Each states the Asian hypoglycemia RR of 3.2 for quinine relative to artesunate."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports the African post-treatment hypoglycemia odds ratio."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The requested six-month dichotomized GOS comparison favors progesterone with P = 0.048, identifying the single-center result in context."
+    },
+    {
+      "groups": [],
+      "why": "Neither severe-injury arm percentage appears in either answer."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The question specifies the extended-scale trial for relative benefit. Sentence 1 gives the six-month favorable outcome, nonsignificance, 0.95 and the full 95% CI, all supported by the same trial."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The named PROTECT III trial reports more phlebitis or thrombophlebitis with progesterone, RR 3.03 and CI 1.96 to 4.66."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          10
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "Each reports apalutamide versus placebo with HR 0.28 and CI 0.23 to 0.35 for metastasis or death, favoring longer metastasis-free survival."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "Each gives enzalutamide versus placebo with HR 0.29 and CI 0.24 to 0.35 for metastasis or death. The entire CI favors treatment."
+    },
+    {
+      "groups": [
+        [
+          11
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Both give the favorable darolutamide effect versus placebo, HR 0.41 and CI 0.34 to 0.50, for the specified endpoint."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "Both give adverse-event discontinuation rates of 8.9% with darolutamide and 8.7% with placebo."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The nested substudy sentence supplies the first full season, severe G1–G4 disease and efficacy 98.0% with CI 88.3% to 100%."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 4 reports the estimate and CI for severe disease but leaves the trial and follow-up period unspecified. Only its excerpts locate the result in Ghana, Kenya and Mali through study end."
+    },
+    {
+      "groups": [],
+      "why": "No answer gives 78.9% efficacy or its CI against severe disease across Chinese serotypes."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The question uniquely assigns any severity across all serotypes to the Chinese trial. Sentence 3 supplies that endpoint, 69.3% and both CI limits."
+    }
+  ],
+  "12": [
+    {
+      "groups": [],
+      "why": "Sentence 2 gives the arm percentages but omits statistical significance and P = 0.005."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 reports no significant reduction in PROWESS-SHOCK but omits the arm rates and P = 0.31."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 4 gives both 28-day rates and nonsignificance, but P = 0.34 appears only in its excerpt."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The question uniquely specifies the low-risk trial for bleeding. Sentence 3 distinguishes the full 28-day rates of 3.9% and 2.2% from infusion-only rates."
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "13": [
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both sentences explicitly report complete loss of EOGs to both odorant classes in AC3 mutants (11055432#a4)."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "All four state reduced maximal EOG amplitude after CNGB1 deletion. The question supplies the wild-type reference in 5, confirmed by 16980309#a3."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both identify persistent ciliary AC2 and AC4 in AC3 mutants (11055432#a4). Sentence 4 describes the general isoform distribution."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both specify the knob plasma membrane and failure to reach cilia (16980309#a6–a7). Sentence 2 leaves the membrane location unspecified."
+    }
+  ],
+  "14": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "All report that raising dSir2 extended fly lifespan in the original experiment (15520384#a5)."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both give the wild-type advantage and absence of advantage over transgenic controls for the ubiquitous line. The question identifies the UAS-GAL4 strain, as does 21938067#a6."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Each states that reducing dSir2 blocked the lifespan effect of rpd3 mutations (15520384#a5)."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Each reports no longevity advantage over the appropriate transgenic controls in the stronger new line (21938067#a6)."
+    }
+  ],
+  "15": [
+    {
+      "groups": [],
+      "why": "The 2007 account describes ROS in E. coli. It never identifies hydroxyl radicals or extends the proposed killing mechanism to both Gram groups."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Only 5 combines no ROS production with direct inhibition of cell-wall assembly, protein synthesis and DNA replication as the more likely cause (23471409#a5)."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "why": "Four sentences give both negative measurements. Sentences 9 and 10 give them separately in the same E. coli experiment (23471409#a3)."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both report no association between individual-cell survival and ROS during exposure (23471410#a2)."
+    }
+  ],
+  "16": [
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both identify domain II of both specified proteins as necessary and sufficient for SCF(TIR1) interaction (11713520#a4)."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Sentences 1, 3 and 10 state enhanced SCF binding directly. Sentences 8 and 9 describe enhanced or stabilized binding at the TIR1 substrate-recognition subunit in the same interaction (17410169#a6, 18631113#a3)."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "Sentence 4 specifies all four missing proteins and elimination of saturable auxin binding in extracts (15917797#a6)."
+    },
+    {
+      "groups": [
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "why": "In 5 the peptide sits on top, fills the rest of the pocket and encloses the hormone, placing auxin at the bottom (17410169#a5). Each companion gives enhanced or stabilized binding of this substrate. Sentence 8 also explains how filling the cavity strengthens binding."
+    }
+  ],
+  "17": [
+    {
+      "groups": [
+        [
+          9
+        ]
+      ],
+      "why": "Sentence 9 specifies local delivery of Lin-negative c-kit-positive marrow cells and the 68% infarct-region measurement at nine days (11287958#a4–a6)."
+    },
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "Sentence 8 gives absence of cardiac markers and predominance of CD45 and Gr-1, identifying hematopoietic cells (15034594#a6)."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Sentence 1 states both abundance at day 10 and scarcity at day 30 in the myocardium (15034594#a5)."
+    },
+    {
+      "groups": [],
+      "why": "The three-population comparison and the separate CFP fusion experiment cannot establish the requested finding from the 2004 restricted and ubiquitous reporter study."
+    }
+  ],
+  "18": [
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "All four link weak cdh23 alleles to absent tip links with intact bundles in the zebrafish experiment (15057246#a7)."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          8
+        ],
+        [
+          10
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "Each places CDH23 above and PCDH15 below in rodent hair-cell tip links (17805295#a5)."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "All three report that both extracellular fragments inhibited regeneration. The question specifies mouse outer hair cells and prior link disruption (20739546#a6–a7)."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "All three report that both fragments spared established transduction in mature cells (20739546#a6–a7)."
+    }
+  ]
+}

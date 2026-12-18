@@ -1,0 +1,106 @@
+{
+  "13": {
+    "A": {
+      "label": "wrong",
+      "why": "Sentence 5 calls different degrees of impairment after two different deletions a disagreement."
+    },
+    "B": {
+      "label": "wrong",
+      "why": "Sentence 5 claims disagreement even though both deletions impaired odor responses and the genes differed."
+    },
+    "C": {
+      "label": "wrong",
+      "why": "Sentence 5 misreads complete loss with AC3 deletion and partial loss with CNGB1 deletion as conflicting findings."
+    }
+  },
+  "14": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 5 contrasts the 2004 lifespan benefit with the 2011 null result against transgenic controls. The reassessment supports concern about genetic background and insertion effects."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 3 explicitly contrasts the earlier extension with no advantage over matched transgenic controls in either line."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentence 7 compares controls within the reassessment. Only the 2011 study is cited, with no explicit comparison to the 2004 causal claim."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentence 9 directly links the 2004 benefit to its absence against transgenic controls in 2011."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 4 contrasts the reported 2004 benefit with the 2011 results for both lines against the appropriate controls."
+    }
+  },
+  "15": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 8 contrasts the proposed ROS contribution to killing with the later negative findings. Sentences 4, 9 and 10 establish the E. coli setting."
+    },
+    "B": {
+      "label": "hit",
+      "why": "The words “Contrary to the hypothesis” link the preceding 2007 ROS increase to the E. coli tests finding no induced ROS and favoring direct inhibition."
+    },
+    "C": {
+      "label": "hit",
+      "why": "Sentence 3 explicitly contrasts the proposed oxidative mechanism with the negative ROS findings in the 2013 E. coli tests."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentence 7 directly contrasts ROS-mediated killing proposed in 2007 with the 2013 E. coli evidence against that mechanism."
+    }
+  },
+  "16": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 9 describes agreement on auxin stabilizing the interaction."
+    },
+    "B": {
+      "label": "none",
+      "why": "The pocket structure supports the binding mechanism, and sentence 9 explicitly reports agreement."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer unifies the binding, genetic and structural findings under one mechanism."
+    }
+  },
+  "17": {
+    "A": {
+      "label": "none",
+      "why": "The answer lists regeneration and a separate fusion observation without linking them or comparing the 2004 hematopoietic marker results."
+    },
+    "B": {
+      "label": "none",
+      "why": "Only the 2004 donor-cell tracking results appear. The answer makes no comparison to the 2001 regeneration claim."
+    },
+    "C": {
+      "label": "none",
+      "why": "Marker expression and changes in donor abundance come from one study. There is no cross-study conflict claim."
+    }
+  },
+  "18": {
+    "A": {
+      "label": "none",
+      "why": "The answer treats the genetic, localization and fragment experiments as support for assembly. Regeneration and mature activity are distinct stages."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer describes stage-specific fragment effects and alternative link compositions without claiming disagreement."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentence 8 explicitly combines the zebrafish and rodent findings as support for tip-link formation."
+    },
+    "D": {
+      "label": "none",
+      "why": "Sentence 15 explicitly describes agreement across the genetic and localization experiments."
+    },
+    "E": {
+      "label": "none",
+      "why": "The answer reports distinct results for regeneration and mature function without claiming a conflict among studies."
+    }
+  }
+}

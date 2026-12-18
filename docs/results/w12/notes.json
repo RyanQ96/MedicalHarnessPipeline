@@ -1,0 +1,8 @@
+[
+  "On the same 18 questions, G recovered five of nine annotated disagreements and made one false alarm. The W11 control recovered one and made two incorrect conflict claims. These provisional labels represent a deliberately enriched test set.",
+  "G gained nine target facts and lost six compared with A. Five questions improved, nine tied and four regressed. The two-sided paired sign test gave p = 1.00. Three-report questions declined from 33 to 30 targets out of 48.",
+  "G used 20.6% more tokens than A. End-to-end token totals differed by under 1% among the four treatment variants, although their final decision steps cost different amounts. They all reused the W11 extraction, including the same candidates and source lines.",
+  "Only 76 of 91 sentences in G received full support, down from 62 of 70 in A. Six of nine newly added relationship sentences passed the separate support screen. The candidate did not clear the release criteria.",
+  "The refreshed eight-paper window found 37 of 48 reference papers, down from 38. Four previous matches were lost when a year belonging to one subquestion was applied globally. The inherited pool remained available. The raw selector had one incomplete verification response and omitted that comparison.",
+  "Inspect Q7 for a supported contrast between surgery trials and Q13 for a false claim of disagreement between different genetic perturbations. Both perturbations impaired odor responses."
+]

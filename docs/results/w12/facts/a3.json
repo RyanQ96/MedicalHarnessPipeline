@@ -1,0 +1,333 @@
+{
+  "13": [
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both sentences report complete loss of EOG responses to each odorant class in AC3 mutants."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Each reports reduced maximal EOG amplitude after CNGB1 deletion. In 5 the question supplies the wild-type reference, confirmed by the citation."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both specify residual AC2 and AC4 in mutant cilia. Sentence 4 describes cilia generally."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both specify delivery to the knob plasma membrane and exclusion from cilia. Sentence 2 leaves the membrane location unspecified."
+    }
+  ],
+  "14": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "All give the lifespan increase with higher dSir2 reported in the original fly experiments."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both give the ubiquitous line’s advantage over wild type and lack of advantage over transgenic controls. The question identifies the UAS-GAL4 line in 1."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Each states that reducing dSir2 blocked the lifespan benefit of rpd3 mutations."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Each explicitly includes the stronger new line and its lack of lifespan extension versus transgenic controls."
+    }
+  ],
+  "15": [
+    {
+      "groups": [],
+      "why": "The answers discuss general ROS in E. coli. None specifies hydroxyl radicals and a lethal contribution in both Gram groups."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Only 5 reports both no ROS production and direct inhibition of cellular targets as the more likely explanation for killing."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "why": "Four sentences give both negative measurements from the 2013 E. coli study. Sentences 9 and 10 give one measurement each."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both report no association of a cell’s ROS level with its chance of surviving antibiotic exposure."
+    }
+  ],
+  "16": [
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both specify domain II, both repressors and the necessary and sufficient interaction with SCF(TIR1)."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Each reports auxin-enhanced binding of the SCF complex to Aux/IAA. Sentences 8 and 9 describe binding to its TIR1 subunit."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "Sentence 4 gives the combined loss of TIR1 and three relatives and disappearance of saturable binding in extracts."
+    },
+    {
+      "groups": [
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "why": "Sentence 5 places auxin beneath the peptide filling the rest of the pocket and enclosing the hormone. Each partner supplies the enhanced or stabilized substrate interaction."
+    }
+  ],
+  "17": [
+    {
+      "groups": [
+        [
+          9
+        ]
+      ],
+      "why": "Sentence 9 gives the local Lin-negative c-kit-positive graft, nine-day interval and 68% of the infarcted ventricular region."
+    },
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "Sentence 8 reports absence of cardiac markers and CD45 and Gr-1 in most GFP-positive cells, identifying hematopoietic and myeloid markers."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Sentence 1 gives both the abundant myocardial GFP-positive cells at day 10 and the few remaining at day 30."
+    },
+    {
+      "groups": [],
+      "why": "The marrow population comparison and a separate fusion study cannot establish the specific negative result of the requested reporter-transgene study."
+    }
+  ],
+  "18": [
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "All four describe missing tip links with intact bundles in the weak cdh23 zebrafish model. The cited larval study supports each formulation."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          8
+        ],
+        [
+          10
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "Each assigns CDH23 to the upper and PCDH15 to the lower tip-link region in rodent hair cells."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "All three report extracellular fragments of both cadherins inhibiting transduction regeneration in the mouse post-disruption experiment specified by the question."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Each reports preservation of ongoing transduction in mature cells exposed to the two fragments."
+    }
+  ]
+}
