@@ -1,0 +1,6 @@
+extends = "w12_candidate.toml"
+name = "w13-policy-experiment"
+
+# Post-verification cap. Independent of the legacy pre-verification [policy].
+[evidence_policy]
+max_rounds = 2

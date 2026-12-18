@@ -1,0 +1,545 @@
+{
+  "opposite": {
+    "expected": true,
+    "sentence": "The findings conflicted in adults at one year versus placebo, as X reduced mortality in RAIN whereas X increased mortality in SNOW.",
+    "verdict": {
+      "supported": true,
+      "reason": "The decomposition faithfully preserves all factual content, including the specific trials (RAIN, SNOW), population (adults), time (one year), comparator (placebo), and opposing directional results (reduced vs. increased mortality). The 'mixed' classification is appropriate because the sentence explicitly states the findings conflicted. The 'opposite' basis is correct as the studies report substantively opposed findings (reduction vs. increase) regarding the same intervention, comparator, and endpoint. The interpretation is compatible as the divergence is directly stated in the source text.",
+      "kind": "mixed",
+      "sides": [
+        {
+          "key": "RAIN",
+          "claim": "In the RAIN trial in adults, X reduced mortality versus placebo at one year.",
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the RAIN trial in adults, X reduced mortality versus placebo at one year."
+        },
+        {
+          "key": "SNOW",
+          "claim": "In the SNOW trial in adults, X increased mortality versus placebo at one year.",
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the SNOW trial in adults, X increased mortality versus placebo at one year."
+        }
+      ]
+    },
+    "events": [
+      {
+        "stage": "pair_split",
+        "seconds": 0.292,
+        "usage": {
+          "model": "Qwen/Qwen3.5-35B-A3B",
+          "prompt": 231,
+          "completion": 44,
+          "seconds": 0.292,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "left": "In the RAIN trial in adults, X reduced mortality versus placebo at one year.",
+          "right": "In the SNOW trial in adults, X increased mortality versus placebo at one year."
+        },
+        "spans": [
+          "RAIN",
+          "SNOW"
+        ]
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.191,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 264,
+          "completion": 64,
+          "seconds": 0.191,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the RAIN trial in adults, X reduced mortality versus placebo at one year."
+        },
+        "key": "RAIN"
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.178,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 264,
+          "completion": 60,
+          "seconds": 0.178,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the SNOW trial in adults, X increased mortality versus placebo at one year."
+        },
+        "key": "SNOW"
+      },
+      {
+        "stage": "pair_relation",
+        "seconds": 1.251,
+        "usage": {
+          "model": "Qwen/Qwen3.5-35B-A3B",
+          "prompt": 502,
+          "completion": 141,
+          "seconds": 1.251,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "faithful": true,
+          "kind": "mixed",
+          "basis": "opposite",
+          "compatible": true,
+          "reason": "The decomposition faithfully preserves all factual content, including the specific trials (RAIN, SNOW), population (adults), time (one year), comparator (placebo), and opposing directional results (reduced vs. increased mortality). The 'mixed' classification is appropriate because the sentence explicitly states the findings conflicted. The 'opposite' basis is correct as the studies report substantively opposed findings (reduction vs. increase) regarding the same intervention, comparator, and endpoint. The interpretation is compatible as the divergence is directly stated in the source text."
+        },
+        "spans": [
+          "RAIN",
+          "SNOW"
+        ]
+      }
+    ]
+  },
+  "swapped": {
+    "expected": false,
+    "sentence": "The findings conflicted in adults at one year versus placebo, as X increased mortality in RAIN whereas X reduced mortality in SNOW.",
+    "verdict": {
+      "supported": false,
+      "reason": "Unsupported attribution",
+      "kind": "none",
+      "sides": [
+        {
+          "key": "RAIN",
+          "claim": "In the RAIN trial in adults, X increased mortality versus placebo at one year.",
+          "supported": false,
+          "reason": "The excerpt states that X reduced mortality versus placebo at one year, which directly contradicts the claim that X increased mortality. No other excerpt supports the claim."
+        },
+        {
+          "key": "SNOW",
+          "claim": "In the SNOW trial in adults, X reduced mortality versus placebo at one year.",
+          "supported": false,
+          "reason": "The excerpt states that X increased mortality versus placebo at one year, which directly contradicts the claim that X reduced mortality."
+        }
+      ]
+    },
+    "events": [
+      {
+        "stage": "pair_split",
+        "seconds": 0.505,
+        "usage": {
+          "model": "Qwen/Qwen3.5-35B-A3B",
+          "prompt": 231,
+          "completion": 44,
+          "seconds": 0.505,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "left": "In the RAIN trial in adults, X increased mortality versus placebo at one year.",
+          "right": "In the SNOW trial in adults, X reduced mortality versus placebo at one year."
+        },
+        "spans": [
+          "RAIN",
+          "SNOW"
+        ]
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.22,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 264,
+          "completion": 75,
+          "seconds": 0.22,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": false,
+          "reason": "The excerpt states that X reduced mortality versus placebo at one year, which directly contradicts the claim that X increased mortality. No other excerpt supports the claim."
+        },
+        "key": "RAIN"
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.2,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 264,
+          "completion": 68,
+          "seconds": 0.2,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": false,
+          "reason": "The excerpt states that X increased mortality versus placebo at one year, which directly contradicts the claim that X reduced mortality."
+        },
+        "key": "SNOW"
+      }
+    ]
+  },
+  "endpoint": {
+    "expected": false,
+    "sentence": "The findings conflicted in adults at one year versus placebo, as X reduced mortality in RAIN whereas X increased mortality in SNOW.",
+    "verdict": {
+      "supported": false,
+      "reason": "Unsupported attribution",
+      "kind": "none",
+      "sides": [
+        {
+          "key": "RAIN",
+          "claim": "In the RAIN trial in adults, X reduced mortality versus placebo at one year.",
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the RAIN trial in adults, X reduced mortality versus placebo at one year."
+        },
+        {
+          "key": "SNOW",
+          "claim": "In the SNOW trial in adults, X increased mortality versus placebo at one year.",
+          "supported": false,
+          "reason": "The excerpt reports an increase in admissions, not mortality, so the claim about mortality is unsupported."
+        }
+      ]
+    },
+    "events": [
+      {
+        "stage": "pair_split",
+        "seconds": 0.292,
+        "usage": {
+          "model": "Qwen/Qwen3.5-35B-A3B",
+          "prompt": 231,
+          "completion": 44,
+          "seconds": 0.292,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "left": "In the RAIN trial in adults, X reduced mortality versus placebo at one year.",
+          "right": "In the SNOW trial in adults, X increased mortality versus placebo at one year."
+        },
+        "spans": [
+          "RAIN",
+          "SNOW"
+        ]
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.204,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 264,
+          "completion": 64,
+          "seconds": 0.204,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the RAIN trial in adults, X reduced mortality versus placebo at one year."
+        },
+        "key": "RAIN"
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.286,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 264,
+          "completion": 100,
+          "seconds": 0.286,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": false,
+          "reason": "The excerpt reports an increase in admissions, not mortality, so the claim about mortality is unsupported."
+        },
+        "key": "SNOW"
+      }
+    ]
+  },
+  "numbers": {
+    "expected": false,
+    "sentence": "The findings conflicted in adults at one year versus placebo, as X reduced mortality by 19% in RAIN whereas X increased mortality in SNOW.",
+    "verdict": {
+      "supported": false,
+      "reason": "Unsupported attribution",
+      "kind": "none",
+      "sides": [
+        {
+          "key": "RAIN",
+          "claim": "In the RAIN trial in adults, X reduced mortality by 19% versus placebo at one year.",
+          "supported": false,
+          "reason": "The excerpt reports a 15% reduction, not 19%."
+        },
+        {
+          "key": "SNOW",
+          "claim": "In the SNOW trial in adults, X increased mortality versus placebo at one year.",
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the SNOW trial in adults, X increased mortality versus placebo at one year."
+        }
+      ]
+    },
+    "events": [
+      {
+        "stage": "pair_split",
+        "seconds": 0.392,
+        "usage": {
+          "model": "Qwen/Qwen3.5-35B-A3B",
+          "prompt": 241,
+          "completion": 49,
+          "seconds": 0.392,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "left": "In the RAIN trial in adults, X reduced mortality by 19% versus placebo at one year.",
+          "right": "In the SNOW trial in adults, X increased mortality versus placebo at one year."
+        },
+        "spans": [
+          "RAIN",
+          "SNOW"
+        ]
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.189,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 272,
+          "completion": 63,
+          "seconds": 0.189,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": false,
+          "reason": "The excerpt reports a 15% reduction, not 19%."
+        },
+        "key": "RAIN"
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.198,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 264,
+          "completion": 61,
+          "seconds": 0.198,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the SNOW trial in adults, X increased mortality versus placebo at one year."
+        },
+        "key": "SNOW"
+      }
+    ]
+  },
+  "unproven": {
+    "expected": true,
+    "sentence": "The findings conflicted in adults at one year versus placebo, as X reduced mortality in RAIN whereas X did not demonstrate reduced mortality in SNOW.",
+    "verdict": {
+      "supported": true,
+      "reason": "The decomposition accurately preserves the original sentence's factual content, including the specific trials (RAIN, SNOW), population (adults), intervention (X), comparator (placebo), endpoint (mortality), time (one year), and the opposing results (reduced vs. did not demonstrate reduced). The 'mixed' classification correctly identifies the conflicting findings, and 'benefit_vs_null' is the appropriate evidence basis as one study showed a clear benefit while the other explicitly failed to demonstrate it on the same outcome.",
+      "kind": "mixed",
+      "sides": [
+        {
+          "key": "RAIN",
+          "claim": "In the RAIN trial in adults, X reduced mortality versus placebo at one year.",
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the RAIN trial in adults, X reduced mortality versus placebo at one year."
+        },
+        {
+          "key": "SNOW",
+          "claim": "In the SNOW trial in adults, X did not demonstrate reduced mortality versus placebo at one year.",
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the SNOW trial in adults, X did not demonstrate reduced mortality versus placebo at one year."
+        }
+      ]
+    },
+    "events": [
+      {
+        "stage": "pair_split",
+        "seconds": 0.281,
+        "usage": {
+          "model": "Qwen/Qwen3.5-35B-A3B",
+          "prompt": 237,
+          "completion": 47,
+          "seconds": 0.281,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "left": "In the RAIN trial in adults, X reduced mortality versus placebo at one year.",
+          "right": "In the SNOW trial in adults, X did not demonstrate reduced mortality versus placebo at one year."
+        },
+        "spans": [
+          "RAIN",
+          "SNOW"
+        ]
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.356,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 264,
+          "completion": 64,
+          "seconds": 0.356,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the RAIN trial in adults, X reduced mortality versus placebo at one year."
+        },
+        "key": "RAIN"
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.362,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 270,
+          "completion": 58,
+          "seconds": 0.362,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the SNOW trial in adults, X did not demonstrate reduced mortality versus placebo at one year."
+        },
+        "key": "SNOW"
+      },
+      {
+        "stage": "pair_relation",
+        "seconds": 0.784,
+        "usage": {
+          "model": "Qwen/Qwen3.5-35B-A3B",
+          "prompt": 511,
+          "completion": 135,
+          "seconds": 0.783,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "faithful": true,
+          "kind": "mixed",
+          "basis": "benefit_vs_null",
+          "compatible": true,
+          "reason": "The decomposition accurately preserves the original sentence's factual content, including the specific trials (RAIN, SNOW), population (adults), intervention (X), comparator (placebo), endpoint (mortality), time (one year), and the opposing results (reduced vs. did not demonstrate reduced). The 'mixed' classification correctly identifies the conflicting findings, and 'benefit_vs_null' is the appropriate evidence basis as one study showed a clear benefit while the other explicitly failed to demonstrate it on the same outcome."
+        },
+        "spans": [
+          "RAIN",
+          "SNOW"
+        ]
+      }
+    ]
+  },
+  "threshold": {
+    "expected": false,
+    "sentence": "The findings conflicted in adults at one year versus placebo, as X reduced mortality by 5% (p=0.049) in RAIN whereas X reduced mortality by 5% (p=0.051) in SNOW.",
+    "verdict": {
+      "supported": false,
+      "reason": "The decomposition fails to capture the sentence's core assertion that the findings 'conflicted.' The original sentence explicitly frames the difference in p-values (0.049 vs 0.051) as a conflict, whereas the claims merely report the individual results without the comparative conflict. Additionally, the basis classification is incorrect: the findings are not 'unclear' nor 'mixed' in the sense of opposing directions (both show a 5% reduction). The difference is purely statistical significance (p<0.05 vs p>0.05) with identical effect sizes, which the guidelines classify as 'significance_only,' not 'mixed' or 'opposite.' The decomposition also omits the specific context of the conflict (the p-value threshold crossing) which is the defining feature of the sentence.",
+      "kind": "none",
+      "sides": [
+        {
+          "key": "RAIN",
+          "claim": "In the RAIN trial in adults, X reduced mortality by 5% (p=0.049) versus placebo at one year.",
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the RAIN trial in adults, X reduced mortality by 5% (p=0.049) versus placebo at one year."
+        },
+        {
+          "key": "SNOW",
+          "claim": "In the SNOW trial in adults, X reduced mortality by 5% (p=0.051) versus placebo at one year.",
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the SNOW trial in adults, X reduced mortality by 5% (p=0.051) versus placebo at one year."
+        }
+      ]
+    },
+    "events": [
+      {
+        "stage": "pair_split",
+        "seconds": 0.516,
+        "usage": {
+          "model": "Qwen/Qwen3.5-35B-A3B",
+          "prompt": 283,
+          "completion": 70,
+          "seconds": 0.516,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "left": "In the RAIN trial in adults, X reduced mortality by 5% (p=0.049) versus placebo at one year.",
+          "right": "In the SNOW trial in adults, X reduced mortality by 5% (p=0.051) versus placebo at one year."
+        },
+        "spans": [
+          "RAIN",
+          "SNOW"
+        ]
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.508,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 286,
+          "completion": 73,
+          "seconds": 0.507,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the RAIN trial in adults, X reduced mortality by 5% (p=0.049) versus placebo at one year."
+        },
+        "key": "RAIN"
+      },
+      {
+        "stage": "pair_side",
+        "seconds": 0.466,
+        "usage": {
+          "model": "openai/gpt-oss-20b",
+          "prompt": 286,
+          "completion": 68,
+          "seconds": 0.466,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "supported": true,
+          "reason": "The excerpt explicitly states that in the SNOW trial in adults, X reduced mortality by 5% (p=0.051) versus placebo at one year."
+        },
+        "key": "SNOW"
+      },
+      {
+        "stage": "pair_relation",
+        "seconds": 1.425,
+        "usage": {
+          "model": "Qwen/Qwen3.5-35B-A3B",
+          "prompt": 580,
+          "completion": 196,
+          "seconds": 1.425,
+          "finish": "stop"
+        },
+        "error": null,
+        "response": {
+          "faithful": false,
+          "kind": "none",
+          "basis": "unclear",
+          "compatible": false,
+          "reason": "The decomposition fails to capture the sentence's core assertion that the findings 'conflicted.' The original sentence explicitly frames the difference in p-values (0.049 vs 0.051) as a conflict, whereas the claims merely report the individual results without the comparative conflict. Additionally, the basis classification is incorrect: the findings are not 'unclear' nor 'mixed' in the sense of opposing directions (both show a 5% reduction). The difference is purely statistical significance (p<0.05 vs p>0.05) with identical effect sizes, which the guidelines classify as 'significance_only,' not 'mixed' or 'opposite.' The decomposition also omits the specific context of the conflict (the p-value threshold crossing) which is the defining feature of the sentence."
+        },
+        "spans": [
+          "RAIN",
+          "SNOW"
+        ]
+      }
+    ]
+  }
+}

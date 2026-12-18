@@ -1,0 +1,70 @@
+{
+  "13": {
+    "A": {
+      "label": "hit",
+      "why": "The comparison explicitly contrasts faster beta-amyloid clearance during sleep with slower fluorescent tracer clearance during sleep and anesthesia."
+    },
+    "B": {
+      "label": "hit",
+      "why": "After citing faster beta-amyloid clearance, the answer explicitly says the decline in male mice runs contrary to enhanced brain clearance. It does not claim a reversal for beta-amyloid itself."
+    }
+  },
+  "14": {
+    "A": {
+      "label": "none",
+      "why": "The answer describes agreement on rapid TIM loss. The TIM and PER comparison concerns different proteins."
+    },
+    "B": {
+      "label": "none",
+      "why": "Both studies report rapid TIM loss. The answer presents phase shifts and RNA findings without alleging disagreement."
+    },
+    "C": {
+      "label": "none",
+      "why": "The synthesis explicitly agrees on TIM loss and treats phase and RNA measurements as complementary."
+    }
+  },
+  "15": {
+    "A": {
+      "label": "none",
+      "why": "The answer states agreement on testis development and contrasts Sox9 expression across genotypes."
+    },
+    "B": {
+      "label": "none",
+      "why": "Lower efficiency than Sry and transient ovarian poles are compatible with eventual sex reversal. The answer claims no conflict."
+    }
+  },
+  "16": {
+    "A": {
+      "label": "hit",
+      "why": "The synthesis directly contrasts distal corticospinal regrowth in young A/B mutants with no obvious enhancement in either mutant line after dorsal hemisection."
+    },
+    "B": {
+      "label": "none",
+      "why": "The distal regrowth report and negative tracing results are listed separately without an explicit comparison."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer reports the positive and negative findings in sequence but leaves their disagreement implicit."
+    }
+  },
+  "17": {
+    "A": {
+      "label": "hit",
+      "why": "The answer explicitly says the independent 1–2% estimate refutes the one-sixth proposal and identifies contamination as the explanation for most earlier candidates."
+    },
+    "B": {
+      "label": "hit",
+      "why": "The answer contrasts the original one-sixth estimate with at most 1–2% functional transfer and explicitly attributes most earlier candidates to contamination."
+    }
+  },
+  "18": {
+    "A": {
+      "label": "none",
+      "why": "The response contrast concerns ob/ob and db/db genotypes. It does not allege conflicting study results."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer distinguishes responses by genotype and reports complementary metabolic changes without claiming disagreement."
+    }
+  }
+}

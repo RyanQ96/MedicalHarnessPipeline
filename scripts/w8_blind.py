@@ -9,13 +9,13 @@ from scripts.w7_blind import memberships, packet, read_votes
 from scripts.w8_metrics import fact_id
 
 
-def build(gold, runs, seed):
+def build(gold, runs, seed, *, allow_empty=False):
     rng = random.Random(seed)
     packets = {}
     for i, g in enumerate(gold, 1):
         traces = {name: json.loads((run / "traces" / (g["qid"] + ".json")).read_text())
                   for name, run in runs.items()}
-        packets[str(i)] = packet(g, traces, rng)
+        packets[str(i)] = packet(g, traces, rng, allow_empty=allow_empty)
     return packets
 
 
@@ -46,6 +46,7 @@ def main():
     p.add_argument("--packets", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--seed", type=int, default=781342)
+    p.add_argument("--allow-empty", action="store_true", help="Retain an abstention with no supported targets")
     p.add_argument("--runs", nargs="+", required=True, help="name=path")
     p.add_argument("--first", nargs="+", type=Path)
     p.add_argument("--second", nargs="+", type=Path)
@@ -56,7 +57,7 @@ def main():
     if len(runs) != len(args.runs):
         p.error("Repeated run names")
     gold = read_jsonl(args.gold)
-    packets = build(gold, runs, args.seed)
+    packets = build(gold, runs, args.seed, allow_empty=args.allow_empty)
     if args.mode == "prepare":
         args.packets.mkdir(parents=True, exist_ok=False, mode=0o700)
         for i, (doc, _) in packets.items():

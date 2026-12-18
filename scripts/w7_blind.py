@@ -13,11 +13,11 @@ from pathlib import Path
 from scripts.w7_eval import fact_id, frozen_targets
 
 
-def packet(gold, answers, rng):
+def packet(gold, answers, rng, *, allow_empty=False):
     texts, sources, entries = {}, {}, {}
     for name, trace in answers.items():
         trace_ids = []
-        if trace["qid"] != gold["qid"] or trace["question"] != gold["question"] or not trace["answer"]:
+        if trace["qid"] != gold["qid"] or trace["question"] != gold["question"] or (not allow_empty and not trace["answer"]):
             raise ValueError("Question mismatch or empty answer")
         for row in trace["answer"]:
             if not row["spans"]:

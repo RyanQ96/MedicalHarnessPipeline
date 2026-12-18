@@ -1,0 +1,232 @@
+{
+  "1": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Each gives the REDUCE-IT primary endpoint, lower event rate with icosapent ethyl, HR 0.75 and CI 0.68–0.83."
+    },
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "The named 4 g/day STRENGTH omega-3 carboxylic acid formulation identifies the trial intervention versus corn oil. HR 0.99 and CI 0.90–1.09 show no significant difference."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both explicitly assign the 3.1% and 2.1% hospitalization rates to the correct REDUCE-IT arms."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The STRENGTH gastrointestinal event rates and arms match the cited result."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The named obesity trial reports both 56-week means. The question specifies 3.0 mg and the cited methods confirm that dose."
+    },
+    {
+      "groups": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "why": "Sentence 1 supplies the week-56 3.0 mg and placebo losses. Sentence 2 distinguishes the other trial’s larger losses within the two-trial question, while 4 explicitly links the lower result to SCALE Diabetes."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "The named obesity trial gives the correct 5% threshold and both percentages for the dose specified in the question."
+    },
+    {
+      "groups": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "why": "Sentence 3 gives the 3.0 mg and placebo responder rates. Sentence 5 identifies the other trial’s higher rates, or 4 identifies the lower responder result as SCALE Diabetes."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The stated SAVOR-TIMI 53 heart failure hospitalization HR and CI lie above one and match the cited comparison."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "The TECOS hospitalization HR is 1.00 and the interval 0.83–1.20 includes one."
+    },
+    {
+      "groups": [
+        [
+          7
+        ]
+      ],
+      "why": "This states the SAVOR-TIMI 53 primary composite comparison, estimate, CI and successful noninferiority test."
+    },
+    {
+      "groups": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "why": "Sentence 4 identifies linagliptin versus placebo as CARMELINA. Either 3 or 6 supplies that comparison’s primary outcome HR, CI and P < .001 for noninferiority. The question identifies the primary cardiovascular composite."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "why": "Sentence 5 specifies online versus low-flux treatment, mortality HR and CI. Sentence 1 names CONTRAST for that exact estimate, or 4 identifies it as the trial with no significant difference."
+    },
+    {
+      "groups": [],
+      "why": "The only ESHOL estimate is 0.76 (0.59–0.97), which differs from 0.70 (0.53–0.92)."
+    },
+    {
+      "groups": [
+        [
+          2,
+          4
+        ]
+      ],
+      "why": "Sentence 4 identifies the high-dose versus high-flux comparison as CONVINCE and 2 gives the lower mortality HR and interval."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The question asks for the cardiovascular composite only in CONTRAST. Sentence 3 names the study by title and gives that endpoint, the correct treatment arms, HR and CI."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The named INPULSIS-1 rates establish slower decline with nintedanib and the reported difference and interval match."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The named INPULSIS-2 rates establish slower decline with nintedanib and the reported difference and interval match."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "The question uniquely specifies the overall population for INBUILD. Both versions give the annual rates, slower decline and 107.0 mL/year difference with CI 65.4–148.5."
+    },
+    {
+      "groups": [
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "why": "Sentence 6 reports the primary estimate and CI. Either 3 or 7 connects the favorable result from the same cited systemic sclerosis study to SENSCIS."
+    }
+  ],
+  "6": [
+    {
+      "groups": [],
+      "why": "Sentence 7 gives the AMPLIFY percentages and comparator. No sentence states that apixaban met noninferiority."
+    },
+    {
+      "groups": [],
+      "why": "Sentences 1 and 4 state RE-COVER noninferiority but omit both efficacy percentages. The rivaroxaban data come from another trial."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both give Hokusai-VTE efficacy rates of 3.2% and 3.5% and state that edoxaban met noninferiority."
+    },
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "The AMPLIFY major bleeding rates of 0.6% and 1.8% match the corresponding trial arms."
+    }
+  ]
+}

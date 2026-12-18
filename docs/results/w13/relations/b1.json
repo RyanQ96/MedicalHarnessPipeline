@@ -1,0 +1,66 @@
+{
+  "1": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 2 contrasts the benefit of icosapent ethyl in REDUCE-IT with no observed benefit of omega-3 CA in STRENGTH. Both placebo and corn oil comparisons support this reading."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 5 explicitly contrasts the primary cardiovascular results by formulation and control. The cited hazard ratios of 0.75 and 0.99 support the distinction."
+    }
+  },
+  "2": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 4 compares magnitudes of weight loss and response. Both trials favor liraglutide."
+    },
+    "B": {
+      "label": "none",
+      "why": "Only SCALE Obesity and Prediabetes is described. There is no claim of disagreement."
+    }
+  },
+  "3": {
+    "A": {
+      "label": "none",
+      "why": "Sentences 1 and 5 list separate heart failure hospitalization estimates without explicitly contrasting their findings."
+    },
+    "B": {
+      "label": "none",
+      "why": "The two heart failure hazard ratios appear side by side. No sentence links the increased risk in SAVOR-TIMI 53 to the neutral result in TECOS."
+    }
+  },
+  "4": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 4 explicitly contrasts the inconclusive CONTRAST result with the ESHOL survival benefit. The CONTRAST report and the cited reanalysis support this contrast, with the latter giving an unadjusted ESHOL HR of 0.76."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer contains no statements."
+    }
+  },
+  "5": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 3 explicitly describes agreement on slower FVC decline."
+    },
+    "B": {
+      "label": "none",
+      "why": "Sentence 7 acknowledges a benefit in both studies and compares only its magnitude."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer reports four estimates without asserting any conflict."
+    }
+  },
+  "6": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 4 explicitly reports consistent noninferiority conclusions in RE-COVER and Hokusai-VTE."
+    },
+    "B": {
+      "label": "none",
+      "why": "The only statement reports noninferiority in Hokusai-VTE without any comparison across trials."
+    }
+  }
+}

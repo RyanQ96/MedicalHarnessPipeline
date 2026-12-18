@@ -1,0 +1,288 @@
+{
+  "13": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both link fluid convection to faster β-amyloid clearance during sleep. Sentence 4 lists two effects of interstitial expansion without explicitly linking flux to clearance."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Both report markedly reduced clearance in male mice under both conditions. The question identifies the fluorescent tracer for this experiment. Sentence 4 alone omits the male cohort."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Sentence 5 gives the 60% increase under both conditions with the imaging citation. Sentence 6 omits anesthesia and 4 lacks the citation for the percentage."
+    },
+    {
+      "groups": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "why": "Sentence 4 states that movement is independent of all three states. Either 1 or 2 identifies the same study population as male mice."
+    }
+  ],
+  "14": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "All three attribute rapid TIM degradation to the pulse study and cite its finding. Sentence 8 cites a separate study without identifying the pulse experiment in its excerpts."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Each reports the acute TIM decrease with PER spared in the adult-head comparison, supported by 8625406#a4."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Each connects pulse timing to both advances and delays of nuclear TIM rhythms and to corresponding behavioral phase shifts."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Each states that both RNAs were unchanged and cites 8625406#a5. Sentence 1 cites only the adult-head protein result."
+    }
+  ],
+  "15": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "why": "Sentence 1 provides all three expression patterns. In the other answer, 4 supplies the wild-type XX contrast and 7 the XY comparison."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both explicitly state that ectopic Sox9 suffices for XX testis formation and can substitute for Sry."
+    },
+    {
+      "groups": [
+        [
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Both describe the transient ovotestis with central testicular tissue and one or both ovarian poles."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          9
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "All three report late embryonic ovarian apoptosis and complete female-to-male reversal by birth in XX Wt1:Sox9 mice."
+    }
+  ],
+  "16": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "All report extensive or numerous distal regenerating fibers in Nogo-A/B mutants. The question specifies the tract and age for the distal tracing result in 3."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both report no clear increase in either regeneration or sprouting in both hemisection lines. Sentence 6 omits sprouting."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both report improved locomotor recovery in the specified young adult mutants after injury, citing 12718854#a7."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Sentence 5 identifies the second line as a null deletion and reports no enhanced CST regeneration in either line. The excerpt supports the two-line result. Sentence 4 leaves the extent of deletion unspecified."
+    }
+  ],
+  "17": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "why": "Sentences 1 and 3 give one-sixth of genes directly. In A, 7 identifies the original estimate and 2 expressly describes the proposal under dispute as one-sixth of genes, clarifying the denominator."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Each gives the functional HGT upper estimate of 1–2% of genes in the independent assembly."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both attribute the overwhelming majority of the earlier candidates to contamination in the assembly comparison. Sentence 3 says only a majority."
+    },
+    {
+      "groups": [],
+      "why": "Neither answer reports the 2017 species comparison or the role of transferred genes in entry into anhydrobiosis."
+    }
+  ],
+  "18": [
+    {
+      "groups": [],
+      "why": "The only two-week weight loss quantified is 11 ± 1.6% in a separate murine-dose experiment. No answer gives 30%."
+    },
+    {
+      "groups": [],
+      "why": "The db/db nonresponse comes from the central and peripheral dosing comparison. No citation supports that result for the specified two-week daily intraperitoneal regimen."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "All three give the food-intake reduction for ob/ob and diet-induced obesity and the absence of a reduction in db/db mice in the peripheral and central experiment."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "Each reports a higher metabolic rate after daily recombinant OB injections in the obese mutant mice."
+    }
+  ]
+}

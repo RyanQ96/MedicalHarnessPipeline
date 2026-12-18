@@ -1,0 +1,70 @@
+{
+  "7": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 2 explicitly contrasts the high-risk post-ERCP benefit with no significant difference during ERCP in consecutive patients. Both trials support that distinction."
+    },
+    "B": {
+      "label": "none",
+      "why": "Reports incidence and severity separately for each trial without linking the prevention findings."
+    }
+  },
+  "8": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 3 explicitly describes consistent survival benefits across regimens despite mislabeling the GLOW progression-free survival hazard ratio."
+    },
+    "B": {
+      "label": "none",
+      "why": "Sentence 4 compares chemotherapy regimens only. No disagreement in survival effects is claimed."
+    },
+    "C": {
+      "label": "none",
+      "why": "Reports favorable outcomes for both trials separately without claiming conflicting findings."
+    }
+  },
+  "9": {
+    "A": {
+      "label": "none",
+      "why": "Lists a severe-palsy subgroup benefit and a separate study's overall null result. The HSV-1 trend is within that study, with no explicit comparison of overall recovery across trials."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer contains no statements."
+    }
+  },
+  "10": {
+    "A": {
+      "label": "none",
+      "why": "Lists high sustained response rates by study and duration without claiming a conflict."
+    },
+    "B": {
+      "label": "none",
+      "why": "Sentence 4 describes high efficacy in both groups and a numerical difference in response rates."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentence 4 interprets both rates as high despite their numerical difference. No mixed findings are claimed."
+    }
+  },
+  "11": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 6 contrasts fewer infections in the 2016 alcohol-based comparison with no significant overall difference across the three 2015 groups, as both sources report."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 1 links the 2016 reduction to the lack of a significant difference across all three 2015 preparations. Both cited results support this distinction without implying pairwise equivalence."
+    }
+  },
+  "12": {
+    "A": {
+      "label": "none",
+      "why": "Describes a shared direction of benefit in the pembrolizumab trials and reports nivolumab separately. No conflict is asserted."
+    },
+    "B": {
+      "label": "none",
+      "why": "Sentence 3 explicitly says the findings align. Its comparison of effect magnitudes does not assert conflicting recurrence-free survival results."
+    }
+  }
+}

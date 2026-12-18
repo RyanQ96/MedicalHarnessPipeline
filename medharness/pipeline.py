@@ -469,7 +469,8 @@ class Harness:
         s.log("compose", t0, usage, sentences=len(answer), changes=changes, decisions=decisions, answer=answer)
 
     # ------------------------------------------------------------ loop
-    def initial(self, qid, question, plan=None):
+    def draft(self, qid, question, plan=None):
+        """Checkpoint immediately before any optional acquisition actions."""
         s = State(qid, question)
         if plan is None:
             self.plan(s)
@@ -479,6 +480,9 @@ class Harness:
         self.retrieve(s, s.plan["queries"] + [question], tag="initial")
         self.select(s)
         self.compose(s)
+        return s
+
+    def from_draft(self, s):
         choose = policy.POLICIES[self.cfg["policy"]["name"]]
         for _ in range(self.cfg["policy"].get("max_rounds", 0)):
             t0 = time.time()
@@ -493,8 +497,19 @@ class Harness:
         self.verify(s)
         return s, bool(self.cfg.get("expansion") and self.acquire(s))
 
+    def initial(self, qid, question, plan=None):
+        return self.from_draft(self.draft(qid, question, plan))
+
     def run(self, qid, question, plan=None):
-        s, acquired = self.initial(qid, question, plan)
+        state = self.finish_initial(*self.initial(qid, question, plan))
+        if self.cfg.get("evidence_policy"):
+            from . import evidence_policy
+            cap = self.cfg["evidence_policy"]["max_rounds"]
+            for _ in evidence_policy.checkpoints(self, state, cap):
+                pass
+        return state
+
+    def finish_initial(self, s, acquired):
         if acquired:
             if self.cfg.get("focus"):
                 from . import focus

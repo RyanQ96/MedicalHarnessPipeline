@@ -27,7 +27,7 @@ def fact_id(qid, nugget):
     return f"{int(prefix[1])}.{int(suffix[1])}"
 
 
-def check_run(run, gold, rows, manifest):
+def check_run(run, gold, rows, manifest, *, allow_empty=False):
     answers = {r["metadata"]["info_need_id"]: r for r in rows}
     if (not gold or manifest["errors"] or manifest["n"] != len(gold) or len(gold) != len(rows)
             or set(answers) != {g["qid"] for g in gold} or export.audit(rows)["warnings"]):
@@ -48,7 +48,7 @@ def check_run(run, gold, rows, manifest):
         obj = json.loads((run / "traces" / f"{qid}.json").read_text())
         trace = SimpleNamespace(**obj)
         field = "record_id" if row["references"] and "record_id" in row["references"][0] else "citation"
-        if (trace.qid != qid or trace.question != g["question"] or not trace.answer
+        if (trace.qid != qid or trace.question != g["question"] or (not allow_empty and not trace.answer)
                 or any(not a["text"].strip() for a in trace.answer) or export.verbatim_issues(trace)
                 or row != export.render(trace, meta["team_id"], meta["submission_id"], field)):
             raise ValueError(f"Invalid answer, trace or citation for {qid}")

@@ -1,0 +1,286 @@
+{
+  "7": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "why": "1 identifies the high-risk cohort and reports both rates and P. In A, 2 identifies the significant reduction in 5 as the high-risk result."
+    },
+    {
+      "groups": [
+        [
+          2,
+          9
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "why": "2 assigns the nonsignificant result in 9 to the consecutive cohort. In B, 1 fixes the high-risk comparison, leaving the other reported comparison (6 or 9, P=.33) for the consecutive cohort."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both give 4.4% versus 8.8% for the two arms. The question asks for moderate-to-severe percentages only for the high-risk study."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both report similar PEP severity in the randomized groups. The question specifies the consecutive trial for this severity comparison."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Each gives both SPOTLIGHT mFOLFOX6 median PFS values in the correct order. The unrelated GLOW death HR in 3 is wrong."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Each gives both CAPOX PFS medians by arm. The separate attribution of 0.687 to mortality in 3 is incorrect."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          10
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          12
+        ]
+      ],
+      "why": "1 and 10 directly give the mFOLFOX6 mortality HR and CI. 12 gives the SPOTLIGHT HR and CI. 3 or 4 maps it to mFOLFOX6 directly, or the other listed sentences identify GLOW as CAPOX, leaving mFOLFOX6 for SPOTLIGHT in the two-trial comparison."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "The reported overall-survival HR equals the death HR, 0.771 with 95% CI 0.615–0.965. GLOW's 0.687 concerns progression-free survival."
+    }
+  ],
+  "9": [
+    {
+      "groups": [],
+      "why": "Neither sentence reports the overall 96.5% and 89.7% recovery rates. The subgroup cannot supply them."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The HSV-1 reactivation reference identifies the study. The overall recovery comparison is expressly nonsignificant and distinguished from the subgroup trend."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The question singles out this study for complete or severe palsy. 1 reports both recovery percentages, and the cited intervention defines VP and PP as valacyclovir and placebo added to prednisolone."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports the four-arm trial's time-to-recovery HR or confidence interval."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both identify untreated ION-1, the ribavirin-free 12-week course, SVR12 and 99% (96–100%). 4 omits course duration and response timing."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "2 states the prior nonresponse, regimen, duration, endpoint and 94% (87–97%). 5 contradicts prior treatment by calling these patients untreated. 4 lacks both time specifications."
+    },
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "why": "8 and its citations cover the full result. In C, 3 gives the 12-week course and percentages. 6 cites the same trial's endpoint definition confirming the 12-week post-treatment window missing from the excerpts cited by 3."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both identify the three-arm trial's eight-week ribavirin-free regimen and SVR12 of 94% (90–97%)."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The question fixes 30 days for this iodine-alcohol comparison. 4 cites both the 30-day definition and the 4.0% versus 7.3% result with P=.02. 3 cites the rates alone, with no cited 30-day definition for that trial in B."
+    },
+    {
+      "groups": [
+        [
+          7
+        ]
+      ],
+      "why": "The three preparations and nonemergent births identify the trial. 7 states all three 30-day rates and the overall P=.85."
+    },
+    {
+      "groups": [],
+      "why": "2 reports the rates and P, and 5 reports endometritis separately. Only the excerpts say endometritis was included in the primary infection outcome."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "5 reports both CAPICA endometritis percentages with explicit assignment to chlorhexidine-alcohol and aqueous povidone-iodine."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "why": "2 or 8 supplies the overall pembrolizumab HR and 98.4% interval. 6 identifies the distinct stage IIB/IIC pembrolizumab result, assigning the other result to stage III in this two-cohort comparison."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "6 ties the second interim stage IIB/IIC analysis to pembrolizumab versus placebo and RFS HR 0.61 (95% CI 0.45–0.82)."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both give the CheckMate 76K nivolumab-placebo RFS HR and CI. The question identifies only one nivolumab trial."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Both report grade 3 or 4 treatment-related events in 10.3% versus 2.3% with the correct treatment assignments."
+    }
+  ]
+}

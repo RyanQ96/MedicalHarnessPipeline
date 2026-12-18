@@ -1,0 +1,70 @@
+{
+  "13": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 4 explicitly contrasts faster beta-amyloid clearance with slower fluorescent tracer clearance, as the two studies report."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 1 explicitly counters the enhancement in sentence 7. The later source supports reduced brain clearance in male mice, without claiming it measured beta-amyloid."
+    }
+  },
+  "14": {
+    "A": {
+      "label": "none",
+      "why": "The answer states that both studies found rapid TIM loss. The TIM and PER comparison concerns distinct proteins."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer describes consistent TIM loss and related changes in clock rhythms and protein binding."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentence 1 explicitly presents rapid TIM loss as a shared finding and the other measurements as complementary."
+    }
+  },
+  "15": {
+    "A": {
+      "label": "none",
+      "why": "The answer states agreement on Sox9 and distinguishes expression patterns across genotypes."
+    },
+    "B": {
+      "label": "none",
+      "why": "The transient ovotestis and lower efficiency of Wt1:Sox9 describe development within one model. The answer claims no disagreement about eventual testis formation."
+    }
+  },
+  "16": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 1 explicitly contrasts distal fiber regrowth in young A/B mutants with no obvious increase after dorsal hemisection in either mutant line. Both studies support this comparison."
+    },
+    "B": {
+      "label": "none",
+      "why": "The positive tracing result and the two negative results are reported separately without an explicit comparison."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer lists the regrowth and null findings in separate sentences without explicitly relating them."
+    }
+  },
+  "17": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 2 explicitly challenges the original one-sixth estimate with the 1–2% upper bound, and sentence 4 attributes most earlier candidates to contamination. Both assemblies are cited."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 3 directly compares the two estimates and identifies contamination as the competing explanation, citing both studies."
+    }
+  },
+  "18": {
+    "A": {
+      "label": "none",
+      "why": "The contrast is between ob/ob and db/db responses. The answer claims no disagreement between experiments."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer describes genotype-dependent responses and complementary metabolic effects without alleging conflicting studies."
+    }
+  }
+}

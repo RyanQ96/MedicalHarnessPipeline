@@ -1,0 +1,70 @@
+{
+  "7": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 2 contrasts reduced pancreatitis in high-risk patients treated after ERCP with no significant difference in consecutive patients treated during ERCP. Both trials support this distinction."
+    },
+    "B": {
+      "label": "none",
+      "why": "The incidence and severity figures appear separately without an explicit comparison of the two trials' prevention findings."
+    }
+  },
+  "8": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 3 explicitly describes consistent survival benefits across regimens. Its GLOW hazard ratio error does not express disagreement."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer contrasts chemotherapy regimens and gives survival results without claiming conflicting effects."
+    },
+    "C": {
+      "label": "none",
+      "why": "Separate survival estimates favor zolbetuximab in both trials. The answer makes no mixed claim."
+    }
+  },
+  "9": {
+    "A": {
+      "label": "none",
+      "why": "The first result concerns severe palsy only. The second contrasts a subgroup trend with its own trial's overall result. Neither links overall recovery across the two trials."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer contains no sentences."
+    }
+  },
+  "10": {
+    "A": {
+      "label": "none",
+      "why": "The answer lists high sustained response rates across populations and durations without claiming disagreement."
+    },
+    "B": {
+      "label": "none",
+      "why": "Sentence 4 emphasizes high efficacy in both populations despite the numerical difference between 99% and 94%."
+    },
+    "C": {
+      "label": "none",
+      "why": "The comparison describes high efficacy in both ION trials. The difference in response percentages alone conveys no conflict."
+    }
+  },
+  "11": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 6 contrasts the lower infection rate with chlorhexidine in 2016 with no significant difference across the three preparations in 2015. Both cited results support that scope."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 1 explicitly contrasts the 2016 two-arm benefit with the 2015 overall three-arm null result, consistent with both reports and without implying pairwise equivalence."
+    }
+  },
+  "12": {
+    "A": {
+      "label": "none",
+      "why": "The answer presents the pembrolizumab reports as agreeing and gives a favorable nivolumab result separately."
+    },
+    "B": {
+      "label": "none",
+      "why": "Sentence 3 explicitly says the recurrence-free survival findings align. Its comparative magnitude claim does not assert a conflict."
+    }
+  }
+}

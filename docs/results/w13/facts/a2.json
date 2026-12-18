@@ -1,0 +1,272 @@
+{
+  "7": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "why": "1 identifies high-risk patients and gives both rates and P. In A, 2 assigns the significant reduction reported in 5 to the high-risk trial."
+    },
+    {
+      "groups": [
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "why": "2 assigns the nonsignificant comparison in 9 to the consecutive cohort. In B, 1 identifies the other rate pair as the high-risk result, leaving 6 or 9 for the consecutive cohort."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both give the correct arm-specific moderate-to-severe rates, an endpoint requested only for the high-risk trial."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both describe similar PEP severity across groups. The question specifies this qualitative comparison for the consecutive cohort and the citations confirm the arms."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Both give the correct mFOLFOX6 median PFS values in months. The erroneous GLOW death hazard ratio in 3 does not change the SPOTLIGHT PFS result."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Each states the two GLOW PFS medians with the correct regimen and direction. In 3 the separate death hazard ratio is mislabeled, but the PFS medians are supported."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          10
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          12
+        ]
+      ],
+      "why": "1 and 10 state the mFOLFOX6 death hazard ratio and interval. 12 gives both for SPOTLIGHT, which 3 or 4 identifies as the mFOLFOX6 trial."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Each reports the CAPOX hazard ratio for death or overall survival with its exact 95% interval. The 0.687 ratio is for progression-free survival."
+    }
+  ],
+  "9": [
+    {
+      "groups": [],
+      "why": "Neither sentence reports the overall recovery percentages for the study excluding zoster sine herpete."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "2 states the nonsignificant overall comparison and distinguishes it from the HSV-1 subgroup trend."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "1 reports the exact severe or complete palsy recovery percentages. Its intervention citation defines the VP and PP abbreviations."
+    },
+    {
+      "groups": [],
+      "why": "There is no four-arm time-to-recovery result or hazard ratio and interval."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "1 and 9 explicitly report the ION-1 result. 4 gives the same trial, rate and interval under the question's specified 12-week regimen and endpoint, confirmed by its citations."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "2 states the complete ION-2 result. 4 identifies the prior nonresponders, rate and interval under the specified 12-week comparison. 5 contradicts the prior treatment history by calling them untreated."
+    },
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "why": "8 has direct support for both the 12-week course and SVR12. 3 gives the correct result but its own excerpts omit endpoint timing. 6 supplies that timing and its citation for the same trial."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both report the eight-week ribavirin-free arm, SVR12 rate and interval in the three-arm trial."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "4 gives the correct rates and P value for the iodine-alcohol comparison and cites the 30-day endpoint specified in the question. 3 lacks cited support for that window."
+    },
+    {
+      "groups": [
+        [
+          7
+        ]
+      ],
+      "why": "7 reports all three arm-specific 30-day rates and the nonsignificant overall P value."
+    },
+    {
+      "groups": [],
+      "why": "2 gives the correct rates and P value, but neither 2 nor 5 says that endometritis was included in the primary infection endpoint. That relationship appears only in the excerpts."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "5 reports the CAPICA endometritis rates with the aqueous comparator explicitly identified."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          2,
+          6
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "why": "2 and 8 report the full-population pembrolizumab estimate and 98.4% interval. In each answer 6 distinguishes the stage IIB or IIC pembrolizumab analysis, assigning the other estimate to stage III."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "6 identifies the second interim population and gives the correct recurrence-free survival hazard ratio and interval."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both give the exact CheckMate 76K nivolumab versus placebo recurrence-free survival hazard ratio and interval."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Both identify grade 3 or 4 treatment-related events and the two correct arm percentages."
+    }
+  ]
+}

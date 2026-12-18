@@ -1,0 +1,250 @@
+{
+  "1": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Each names REDUCE-IT, gives the correct arms and primary endpoint, and reports HR 0.75 with the full interval below 1."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 8 gives the correct STRENGTH primary HR and interval spanning 1. Neither the answer nor its excerpts establish that the omega-3 carboxylic acid formulation contains both EPA and DHA."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Each reports the REDUCE-IT hospitalization endpoint and both percentages with the correct arm assignments."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "Sentence 4 gives both STRENGTH gastrointestinal event percentages with their arms."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Sentence 2 names SCALE Obesity and Prediabetes and gives both week-56 means. The question specifies 3.0 mg and the cited methods confirm it."
+    },
+    {
+      "groups": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          3,
+          5
+        ]
+      ],
+      "why": "Sentence 1 has both week-56 masses at the specified doses. Sentence 2 distinguishes the other trial's figures, or 4 identifies the lower-loss trial as SCALE Diabetes. The matching two-dose groups in 1 and 3 also distinguish this trial from the named comparison in 5."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Sentence 5 gives both percentages at the correct threshold for SCALE Obesity and Prediabetes. The question and cited methods specify 3.0 mg."
+    },
+    {
+      "groups": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "why": "Sentence 3 gives the 3.0 mg and placebo response rates. Sentence 5 distinguishes the other trial or 4 names the lower-response trial. Alternatively 1 and 2 distinguish the trials and the two-dose regimen links 3 to 1."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The SAVOR-TIMI 53 hospitalization HR is 1.27 and the entire 95% interval exceeds 1."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "The TECOS hospitalization HR is 1.00 and the reported 95% interval spans 1."
+    },
+    {
+      "groups": [
+        [
+          7
+        ]
+      ],
+      "why": "Sentence 7 gives the trial, primary comparison, HR, interval, and successful noninferiority test."
+    },
+    {
+      "groups": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "why": "Sentence 4 identifies CARMELINA as the linagliptin comparison. Either primary-outcome sentence gives the exact HR, interval and significant noninferiority test. The cited analyses use the same arm sizes."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "why": "Sentence 5 gives the specific dialysis modes, mortality HR and interval crossing 1. Sentence 1 links that exact result to CONTRAST, or 4 identifies CONTRAST as the only nonsignificant mortality result."
+    },
+    {
+      "groups": [],
+      "why": "The ESHOL estimate in 1 is 0.76 with interval 0.59 to 0.97. The requested 0.70 and 0.53 to 0.92 are absent."
+    },
+    {
+      "groups": [
+        [
+          2,
+          4
+        ]
+      ],
+      "why": "Sentence 4 names CONVINCE for the high-dose versus high-flux mortality benefit. Sentence 2 supplies the matching HR and interval."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The question singles out CONTRAST for major cardiovascular events. Sentence 3 identifies the study by title and gives the exact comparison and interval. Its cited methods define the composite."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "Sentence 4 reports both INPULSIS-1 annual changes, the smaller decline on nintedanib, and the published difference and interval."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Sentence 1 gives the INPULSIS-2 annual rates, direction, difference and full interval."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "The question specifically requests the overall INBUILD population. Both sentences use that population qualifier and give the correct annual rates, difference and interval."
+    },
+    {
+      "groups": [
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          1,
+          2,
+          4,
+          6
+        ],
+        [
+          1,
+          4,
+          5,
+          6
+        ]
+      ],
+      "why": "Sentence 6 gives the primary-analysis rates, difference and interval. Sentences 3 or 7 identify the SENSCIS finding alongside INBUILD. Alternatively 1, 4 and either overall-population sentence account for the other three trials, leaving the primary 41.0 mL/year result for SENSCIS."
+    }
+  ],
+  "6": [
+    {
+      "groups": [],
+      "why": "Sentence 7 reports the AMPLIFY efficacy rates and comparator. No sentence reports that apixaban met noninferiority, which the raw percentages cannot establish."
+    },
+    {
+      "groups": [],
+      "why": "Sentences 1 and 4 establish RE-COVER noninferiority. Both required efficacy percentages are missing for that study."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Each sentence gives Hokusai-VTE's primary efficacy percentages in the correct arms and states that edoxaban met noninferiority."
+    },
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "Sentence 8 gives both major bleeding percentages in AMPLIFY with the correct treatments."
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "13": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "All three connect increased convective fluid flux during sleep to increased beta-amyloid clearance. The 2013 excerpt identifies the fluid as interstitial."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Both report markedly reduced brain clearance during sleep and anesthesia in male mice. The question identifies the 2024 tracer as fluorescent, confirmed by both citations. Sentence 4 omits the male population."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "why": "Sentence 5 gives both states and 60% directly. Sentence 4 mentions both states and the percentage but lacks the imaging citation. Sentence 6 adds the matching sleep result with the imaging excerpt supporting both states."
+    },
+    {
+      "groups": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "why": "Sentence 4 reports movement independent of wake, sleep and anesthesia. Either 1 or 2 identifies the same 2024 population as male mice, a qualification absent from the question."
+    }
+  ],
+  "14": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Each identifies rapid light-induced TIM degradation in the pulse study. Sentence 8 cites a different complex study whose excerpt does not establish the pulse-study attribution."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Each gives a rapid TIM decrease with PER spared, supported by the adult-head protein result."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Each states the pulse-time dependence, advances and delays of nuclear TIM, and correspondence with behavioral phase shifts."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Each states both RNAs were unchanged and cites the RNA result. Sentence 1 lacks that citation."
+    }
+  ],
+  "15": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "why": "Sentence 1 covers all three genotypes. Sentence 4 supplies the wild-type XX contrast and 7 the corresponding XY pattern."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Each states that ectopic Sox9 suffices for XX testis formation and can replace Sry in the experiment."
+    },
+    {
+      "groups": [
+        [
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Both specify transient ovotestes, a testicular center and one or both ovarian poles. Sentence 5 omits the poles."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          9
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "Each reports late embryonic ovarian-cell apoptosis and complete female-to-male reversal by birth."
+    }
+  ],
+  "16": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "All report extensive or numerous regenerated distal fibers in the A/B mutants. The question and tracing citations identify the corticospinal tract and young adult cohort for 3."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both cover the negative regeneration and sprouting findings in both lines after dorsal hemisection. Sentence 6 omits sprouting."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both state that locomotor recovery improved in injured young adult A/B mutants."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Sentence 5 calls the new Nogo line null and states the negative CST result for both lines. The excerpt confirms the outcome in either line. Sentence 4 says only deletion, which does not specify complete loss."
+    }
+  ],
+  "17": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both estimate one-sixth of genes. Sentence 7 instead gives a fraction of the genome, which need not equal the fraction of genes."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Each states the 1–2% upper estimate for functional transfer in H. dujardini."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both attribute the overwhelming majority of earlier candidates to contaminants in the comparison. Sentence 3 only states a majority."
+    },
+    {
+      "groups": [],
+      "why": "No sentence covers the 2017 comparison or a role during entry into anhydrobiosis."
+    }
+  ],
+  "18": [
+    {
+      "groups": [],
+      "why": "The two-week weight loss reported here is 11% in a different experiment. No sentence gives 30%."
+    },
+    {
+      "groups": [],
+      "why": "The db/db weight result comes from the peripheral and central dosing comparison. No citation links it to the two-week daily injection regimen."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "All three describe the food intake response for both routes across the two responsive groups and the db/db nonresponders."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "Both report increased metabolic rate after daily recombinant OB injections in the obese mutant mice."
+    }
+  ]
+}
