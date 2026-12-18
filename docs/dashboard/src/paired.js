@@ -17,6 +17,42 @@ function pairedChange(questions,key,base){
   return {gained,lost,more,less,tied:questions.length-more-less};
 }
 
+function pairedGroups(keys,title,groups,cls){
+  const rows=groups.map(([label,group])=>{
+    const targets=sum(group,q=>q.targets.length);
+    const total=key=>sum(group,q=>targetCredit(q.arms[key]));
+    return [label,group.length,...keys.map(k=>total(k)+' / '+targets),signedChange(total('D')-total('A'))];
+  });
+  return table([title,'N',...keys,'D − A'],rows,'right studyMini '+cls);
+}
+
+function primaryComparison(page){
+  const {primary,notes=[]}=D[page];
+  return `<div class="card studyNotes ${page}Notes">
+      <h3>Primary comparison · D vs A</h3>
+      <p>The paired sign test excluded tied questions and gave p = ${E(primary.p)}. Leaving out one question at a time put the net change in credited targets between ${primary.leave_one_out.map(signedChange).join(' and ')}.</p>
+      ${notes.length?`<ul>${map(notes,n=>`<li>${E(n)}</li>`)}</ul>`:''}
+    </div>`;
+}
+
+function pairedComparisons(page,keys,pairs){
+  const {questions}=D[page],sources=questions[0].papers!=null;
+  const comparisons=table(['Pair','Net targets','Gained / lost','More / tied / fewer'],
+    pairs.map(([a,b])=>{
+      const {gained,lost,more,tied,less}=pairedChange(questions,a,b);
+      return [a+' vs '+b,signedChange(gained-lost),gained+' / '+lost,more+' / '+tied+' / '+less];
+    }),`right studyPairs studyMini ${page}Pairs`);
+  const byQuestion=table(['Question',...(sources?['Papers']:[]),...keys,'D − A'],questions.map(({arms,papers},i)=>[
+    go(page+'/'+(i+1),'Q'+(i+1)),...(sources?[E(papers)]:[]),...keys.map(k=>targetCredit(arms[k])),
+    signedChange(targetCredit(arms.D)-targetCredit(arms.A)),
+  ]),`right studyMini ${page}Coverage`);
+  return detail('Paired comparisons and coverage by question',`
+    <p>Each row compares the first variant with the second on the same targets. The last column counts questions where the first variant covered more, the same number or fewer. Secondary comparisons are descriptive.</p>
+    ${comparisons}
+    <h4>Credited targets out of four</h4>
+    ${byQuestion}`);
+}
+
 function pairedStudy(id,page,{
   labels,title,lead,dLabel,findings,design,groupKeys=Object.keys(labels),diagnostic,
 }){
@@ -47,12 +83,7 @@ function pairedStudy(id,page,{
       `<b>${a.credited} / ${nTargets}</b> · ${pct(a.credited,nTargets)}<div class="axis mt8"><i style="width:${pct(a.credited,nTargets)}"></i></div>`,
       a.key==='A'?'—':`${a.gained} / ${a.lost}`,a.split,support(a),a.tokens==null?'—':N(a.tokens),
     ].map((value,i)=>i?`<span class="studyLabel" aria-hidden="true">${columns[i]}</span>${value}`:value)),`right studyResults ${page}Results`);
-  const subgroups=Object.entries(kinds).map(([kind,label])=>{
-    const group=questions.filter(q=>q.kind===kind);
-    const targets=sum(group,q=>q.targets.length);
-    const total=key=>sum(group,q=>targetCredit(q.arms[key]))+' / '+targets;
-    return [label,group.length,...groupKeys.map(total),signedChange(sum(group,delta))];
-  });
+  const subgroups=Object.entries(kinds).map(([kind,label])=>[label,questions.filter(q=>q.kind===kind)]);
 
   function answer(key){
     const arm=selected.arms[key];
@@ -96,7 +127,7 @@ function pairedStudy(id,page,{
       <p class="hint">This small synthetic set cannot establish performance on hidden NIH questions. The AI readers may share errors. W6 used different questions and scoring.</p>
       ${detail('Question groups, study design and prompts',`
         <p>N counts questions in each group. Each variant shows credited targets out of all targets in the group. The final column shows the net change from A to D.</p>
-        ${table(['Question type','N',...groupKeys,'D − A'],subgroups,'right studyGroups studyMini')}
+        ${pairedGroups(groupKeys,'Question type',subgroups,'studyGroups')}
         ${design}
         ${map(prompts,p=>detail(E(p.name),copyblock(p.text)))}`)}
     </section>
@@ -110,7 +141,8 @@ function pairedStudy(id,page,{
         </aside>
         <article id="${page}Question" class="stack studyQuestion stickytitle">
           <div class="pane">
-            <div class="actionrow mb"><div class="tags">${tag('Q'+(index+1)+' · '+selected.id,'on')}${tag(kinds[selected.kind])}</div>
+            <div class="actionrow mb"><div class="tags">${tag('Q'+(index+1)+' · '+selected.id,'on')}${tag(kinds[selected.kind])}
+              ${selected.papers==null?'':tag(selected.papers+' source papers')}</div>
               ${tag('D vs A · '+signedChange(delta(selected))+(Math.abs(delta(selected))===1?' target':' targets'))}</div>
             <h3 class="question">${E(selected.question)}</h3>
             <p class="hint mt">Each number shows how many readers credited this target. A score of 2 counts toward coverage.</p>

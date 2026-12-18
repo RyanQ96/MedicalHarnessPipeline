@@ -1,0 +1,7 @@
+extends = "w10_candidate.toml"
+name = "w11-candidate"
+
+[study_binding]
+workers = 3
+checks = 16
+retries = 8

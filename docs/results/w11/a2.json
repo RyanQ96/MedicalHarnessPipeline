@@ -1,0 +1,177 @@
+{
+  "7": [
+    {
+      "groups": [],
+      "why": "Sentence 4 identifies bempedoic acid but reports no CLEAR Outcomes hazard ratio or interval."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "Sentence 6 reports the FOURIER primary composite for evolocumab versus placebo with HR 0.85 and 95% CI 0.79–0.92."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 gives the right alirocumab estimate but never identifies ODYSSEY OUTCOMES. Sentence 5 names the trial but lacks the interval and never occurs with 1."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 3 states that the CLEAR gout percentages are unavailable."
+    }
+  ],
+  "8": [
+    {
+      "groups": [],
+      "why": "No answer reports day 60 mortality in AKIKI."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Sentence 1 identifies ELAIN and reports significantly lower mortality at day 90, 39.3% versus 54.7%."
+    },
+    {
+      "groups": [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "why": "Sentence 5 supplies both day 90 mortality percentages and P = 0.92, which indicates nonsignificance. Each of 2, 3 and 4 identifies the accelerated versus standard comparison as STARRT-AKI."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Sentence 3 reports dependence among STARRT-AKI day 90 survivors as 10.4% versus 6.0%."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Sentence 5 reports 13.2% sensitivity for advanced precancerous lesions with blood cfDNA."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Sentence 2 gives the ECLIPSE cfDNA cancer sensitivity of 83.1% in the specified screening setting. Its citation confirms the colonoscopy reference."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 3 reports 57.2% for lesions from a separate cross-validation study. No answer reports 43.4%."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 reports 95.2% for cancer from a separate cross-validation study. No answer reports 93.9%."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "why": "Sentence 3 identifies the sham comparison. Either 4 or 6 supplies the absence of knee osteoarthritis in that trial."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Sentence 3 explicitly reports no significant advantage on any primary outcome over sham at 12 months by intention to treat."
+    },
+    {
+      "groups": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "why": "Sentence 2 specifies mild-to-moderate osteoarthritis on imaging. Either 1 or 5 identifies the physical therapy comparison."
+    },
+    {
+      "groups": [],
+      "why": "Sentences 1 and 5 give the six-month intention-to-treat functional result but neither specifies that surgery was followed by physical therapy. That treatment detail appears only in the excerpt."
+    }
+  ],
+  "11": [
+    {
+      "groups": [],
+      "why": "The general statement about quitting before age 40 lacks the UK all-cause mortality relative risk."
+    },
+    {
+      "groups": [],
+      "why": "No lung cancer mortality relative risk is reported for UK women."
+    },
+    {
+      "groups": [],
+      "why": "The US estimate of nine years gained by quitting at 35–44 is absent."
+    },
+    {
+      "groups": [],
+      "why": "The US estimate of six years gained by quitting at 45–54 is absent."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Sentence 2 explicitly reports the adjusted 13.4-point completion difference and identifies the higher completion arm and both pediatric regimens."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Sentence 1 reports zero pediatric active tuberculosis cases with rifampin and two with isoniazid."
+    },
+    {
+      "groups": [],
+      "why": "The adult statements concern prevention and case counts. Neither gives the 15.1-point completion difference."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Sentence 3 reports noninferiority without superiority for the two adult regimens. The question explicitly scopes this comparison to prevention of active tuberculosis, which the cited trial confirms."
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "13": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The PCOS trial reports higher first-transfer live birth with freezing, 49.3% versus 42.0%, with P = 0.004."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The PCOS comparison gives 1.3% with frozen and 7.1% with fresh transfer for ovarian hyperstimulation."
+    },
+    {
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "Sentence 2 identifies the ovulatory population of the same trial. Sentence 3 reports no significant live-birth difference (P = 0.50) for the first-transfer endpoint specified in the question and trial."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "In ovulatory women the frozen and fresh hyperstimulation rates are 0.6% and 2.0%, respectively."
+    }
+  ],
+  "14": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The week 1 mean worst-itch improvements are 31.4% for upadacitinib 30 mg and 8.8% for dupilumab."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The Heads Up safety comparison explicitly places serious infections higher with upadacitinib."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both statements specify week 2 superiority to dupilumab for 200 mg of abrocitinib alone, with no superiority for 100 mg."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "The trial reports nausea in 11.1% at 200 mg and 4.2% at 100 mg. The other rates come from a pooled safety cohort."
+    }
+  ],
+  "15": [
+    {
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "Sentence 3 gives the tidal-volume mortality comparison and P = 0.007. The question assigns the discharge endpoint to this comparison, and the same trial citation in sentence 2 confirms that endpoint."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The cited tidal-volume trial gives means of 12 versus 10 ventilator-free days through day 28 for lower versus traditional volumes."
+    },
+    {
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "why": "Sentence 4 identifies severe ARDS and sessions of at least 16 hours. Sentence 5 gives P < 0.001 for the same 16.0% versus 32.8% day 28 comparison."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports the 90-day in-hospital mortality comparison for cisatracurium and usual care."
+    }
+  ],
+  "16": [
+    {
+      "groups": [],
+      "why": "The 0.45 treatment-assignment hazard ratio in infected first-degree relatives is missing."
+    },
+    {
+      "groups": [],
+      "why": "The 0.46 estimate concerns a different population. No sentence reports 0.27 for confirmed eradication in first-degree relatives."
+    },
+    {
+      "groups": [],
+      "why": "The estimates of 0.339 and 2.02 come from other studies. The latter compares untreated controls with eradication in an open-label trial and cannot establish the requested placebo comparison."
+    },
+    {
+      "groups": [],
+      "why": "The village estimate of 0.57 does not provide the intention-to-treat hazard ratio of 0.86 for quadruple therapy."
+    }
+  ],
+  "17": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The arginine 54 substitution changed RNA binding and preserved DNA binding."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The mutants retained activation of transcriptional targets despite loss of translational repression."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The sentence links mutation of the caudal 3′ UTR miR-2 site to complete loss of Bicoid repression in the cited sensor experiment."
+    },
+    {
+      "groups": [
+        [
+          1,
+          2
+        ]
+      ],
+      "why": "Sentence 2 identifies the mutated caudal site and Bicoid repression. Sentence 1 states that the compensatory microRNA only partly reversed the loss of repression."
+    }
+  ],
+  "18": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The N-terminal deletion variant Hsp104Δ147 supported [PSI+] propagation."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The overexpressed deletion variant failed to cure [PSI+]."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Each statement explicitly reports unchanged [URE3] stability on Hsp104 overproduction."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Each statement reports both gradual loss and eventual complete clearance of [URE3] on Ydj1p overproduction."
+    }
+  ]
+}

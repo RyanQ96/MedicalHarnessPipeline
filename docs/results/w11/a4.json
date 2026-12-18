@@ -1,0 +1,189 @@
+{
+  "19": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The knockout and wild type had indistinguishable reflexes at low irradiance."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The knockout reflex was incomplete at high irradiance."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Ablating Brn3b-positive ipRGCs severely impaired the pupil reflex."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The same selective ablation left circadian photoentrainment intact."
+    }
+  ],
+  "20": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The sentence directly compares CAI-1 concentrations and gives the higher value to biofilms."
+    },
+    {
+      "groups": [],
+      "why": "Earlier HapR expression alone does not report earlier quorum-sensing induction measured by HapR expression and activity. Only the excerpt reports that result."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Mucin penetration broke flagella and triggered FlgM secretion."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "FliA is named explicitly and the sentence gives its repressive effect on hapR."
+    }
+  ],
+  "21": [
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both sentences report a twofold AQP2 ratio increase without pretreatment. The question fixes the acute measurement at 20 minutes, and both cite that protocol."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The question specifies 20 minutes for both acute groups. This sentence reports a 2.9-fold increase after 12 hours of water loading and cites the matching protocol."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Five days of vasopressin raised AQP-CD protein nearly threefold versus vehicle in Brattleboro rats."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The five-day comparison in Brattleboro rats shows threefold higher inner medullary collecting duct osmotic water permeability."
+    }
+  ],
+  "22": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Grafting one wild-type cotyledon strongly suppressed late flowering in ft-10."
+    },
+    {
+      "groups": [],
+      "why": "The tagged scion protein was detected in one or two days in a different experiment. No sentence reports crossing the cotyledon junction at six days."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The sentence identifies 14-3-3 proteins as the partners that bind Hd3a in rice shoot apical cells and carry the signal into the nucleus, describing their receptor function."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The Hd3a, 14-3-3 and OsFD1 complex induced OsMADS15 transcription. AP1 belongs to the other species."
+    }
+  ],
+  "23": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Knockdown inhibited the activation of IRF3 by DNA transfection."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The cell-free extract made cGAMP from the two named triphosphates, ATP and GTP."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The same assay produced cGAMP with DNA but not RNA."
+    },
+    {
+      "groups": [],
+      "why": "The answer reports that cGAS promoted autophagic targeting of M. tuberculosis. Only the excerpt links that effect to sensing cytosolic DNA."
+    }
+  ],
+  "24": [
+    {
+      "groups": [],
+      "why": "The 8 nm kinesin step does not establish the 17.3 nm mean for a single Cy3-labeled head."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The quantum dot experiment gave a 72 nm step for an individual myosin V head on actin."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The two myosin V heads were 36 nm apart during pauses."
+    },
+    {
+      "groups": [],
+      "why": "No sentence describes dynein processivity or the inactive partner."
+    }
+  ]
+}

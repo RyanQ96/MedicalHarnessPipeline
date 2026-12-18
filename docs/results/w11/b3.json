@@ -1,0 +1,200 @@
+{
+  "13": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The PCOS trial reports more first-transfer live births with frozen embryos, with P=0.004."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The PCOS comparison gives frozen and fresh hyperstimulation rates of 1.3% and 7.1%, respectively."
+    },
+    {
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "Sentence 2 identifies the ovulatory population of the trial in 3. The first-transfer live-birth comparison specified in the question was nonsignificant at P=0.50."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Among ovulatory women, the frozen and fresh hyperstimulation rates were 0.6% and 2.0%."
+    }
+  ],
+  "14": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The week 1 mean improvements in worst itch match both drugs and the 30 mg dose."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "Heads Up reported more serious infections with upadacitinib than with dupilumab."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both versions identify superiority over dupilumab at week 2 only for the 200 mg dose."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "JADE COMPARE reported nausea in 11.1% at 200 mg and 4.2% at 100 mg. Sentence 6 uses a pooled cohort."
+    }
+  ],
+  "15": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "For the mortality endpoint specified for tidal volumes in the question, the lower and traditional arms had rates of 31.0% and 39.8%, with P=0.007."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The sentence gives both mean ventilator-free day counts and the 28-day window for the tidal-volume arms."
+    },
+    {
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "why": "Sentence 4 specifies severe ARDS and prone sessions of at least 16 hours. Sentence 5 adds P<0.001 for the same 28-day comparison of 16.0% versus 32.8%."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports the cisatracurium comparison or its 90-day in-hospital mortality."
+    }
+  ],
+  "16": [
+    {
+      "groups": [],
+      "why": "No sentence gives the randomized treatment hazard ratio of 0.45 in infected first-degree relatives."
+    },
+    {
+      "groups": [],
+      "why": "The confirmed-eradication comparison reported here is 0.46 in another population. The relatives' estimate of 0.27 is absent."
+    },
+    {
+      "groups": [],
+      "why": "The 0.339 estimate is from a different trial. The reverse adjusted ratio of 2.02 comes from an open-label study without placebo and cannot supply the requested placebo comparison."
+    },
+    {
+      "groups": [],
+      "why": "The Chinese study cited reports 0.57. No sentence supplies the quadruple-therapy trial's intention-to-treat estimate of 0.86."
+    }
+  ],
+  "17": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Arginine 54 replacement altered RNA binding and preserved DNA binding."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The mutants retained transcriptional activation despite losing translational repression."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Both statements report abolished repression. The site in sentence 1 refers to the single miR-2 site in the caudal sensor specified in the question."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The compensatory microRNA only partly reversed the loss of Bicoid repression."
+    }
+  ],
+  "18": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The N-terminal deletion variant supported propagation of [PSI+]."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The overexpressed deletion variant failed to cure [PSI+]."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Both statements report unchanged [URE3] stability with excess Hsp104."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both statements specify gradual and complete [URE3] loss with Ydj1p overproduction."
+    }
+  ]
+}

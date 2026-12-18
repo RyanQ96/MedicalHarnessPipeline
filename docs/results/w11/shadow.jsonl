@@ -1,0 +1,4 @@
+{"qid": "W11_EXT_01", "key": "24595629", "name": "ACCORD", "year": 2014, "decision": "report_year"}
+{"qid": "W11_EXT_01", "key": "28512184", "name": "SPRINT", "year": 2017, "decision": "report_year"}
+{"qid": "W11_EXT_07", "key": "36055295", "name": "ODYSSEY", "year": 2022, "decision": "partial_name"}
+{"traces": 24, "additions": 3, "counts": {"report_year": 2, "partial_name": 1}, "rollback": ["W11_EXT_09"]}

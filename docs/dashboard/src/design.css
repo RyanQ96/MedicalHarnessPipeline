@@ -33,12 +33,39 @@ html[data-theme]{--paper:var(--color-background-body);--card:var(--color-backgro
 
 .studyOverview summary{overflow-wrap:anywhere}
 .studyMini td,.studyMini th{padding-block:8px}
-.w10Notes{overflow-wrap:anywhere}
-.w10Notes ul{padding-left:20px;margin-bottom:0}
-.w10Notes li+li{margin-top:6px}
-.w10Pairs td:first-child{white-space:nowrap}
-.w10Pairs tr:first-child td{background:var(--greenlight);font-weight:600}
+.studyNotes{overflow-wrap:anywhere}
+.studyNotes ul{padding-left:20px;margin-bottom:0}
+.studyNotes li+li{margin-top:6px}
+.studyPairs td:first-child{white-space:nowrap}
+.studyPairs tr:first-child td{background:var(--greenlight);font-weight:600}
 @media(max-width:630px){
 table.studyMini :is(th,td){padding-inline:5px}
 .studyGroups td,.studyGroups th{font-size:11px}
+}
+@media(min-width:1111px){nav:has([data-tab="w11"]){gap:15px;justify-content:space-between}}
+@media(max-width:630px){.item h4{overflow-wrap:anywhere}}
+.w11Graph{overflow-wrap:anywhere}
+.w11Report{background:var(--greenlight);border:1px solid var(--green);border-radius:10px;padding:14px;margin-top:14px}
+.w11Report p{margin-block:4px 10px}
+.w11Graph .paper p,.w11Claim{white-space:pre-wrap;font-size:14px;font-weight:400}
+.w11Graph .tags{align-items:center}
+.w11Graph .tag{text-transform:none;letter-spacing:normal}
+.w11Graph summary{gap:7px;padding:11px 13px}
+.w11Graph summary>span{min-width:0}
+.w11Branch{border-left:2px solid var(--green);margin-left:18px;padding:18px 0 0 23px}
+.w11Branch h4{position:relative;margin-bottom:8px}
+.w11Branch h4:before{content:'';position:absolute;top:50%;left:-23px;width:16px;border-top:2px solid var(--green)}
+.w11Branch:last-child{border:0;padding-left:25px}
+.w11Branch:last-child h4:before{left:-25px;height:30px;top:-18px;border:solid var(--green);border-width:0 0 2px 2px;border-bottom-left-radius:9px}
+.w11Roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start;gap:8px}
+.w11Roles details{margin:0}
+.w11Roles details[open]{grid-column:1/-1}
+.w11Roles summary .tag{flex:none}
+.w11Claim{display:block;line-height:1.5;margin-top:5px}
+@media(max-width:630px){
+.w11Branch{margin-left:6px;padding-left:13px}
+.w11Branch:last-child{padding-left:15px}
+.w11Branch h4:before{left:-13px;width:9px}
+.w11Branch:last-child h4:before{left:-15px}
+.w11Sources td,.w11Sources th{font-size:11px}
 }

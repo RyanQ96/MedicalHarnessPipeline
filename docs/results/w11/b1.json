@@ -1,0 +1,201 @@
+{
+  "1": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The eligibility contrast identifies the ACCORD cohort as having type 2 diabetes, consistent with the ACCORD-BP participant description."
+    },
+    {
+      "groups": [],
+      "why": "Neither ACCORD estimate is the full-trial 0.88 (0.73–1.06). Both concern comparisons conditioned on glycemia treatment."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Both enrollment without diabetes and exclusion of people with a history of diabetes describe SPRINT eligibility."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The cited SPRINT results confirm the primary cardiovascular composite HR of 0.75 (95% CI 0.64–0.89) for intensive versus standard treatment."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The TEMPO 3:4 source confirms annual total kidney volume growth of 2.8% and 5.5% in the specified arms."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports the two TEMPO 3:4 discontinuation rates."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both give the REPRISE one-year eGFR changes of −2.34 and −3.61 in the correct arms and units. The study interpolated to one year."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Both report ALT above three times the upper limit of normal in 5.6% on tolvaptan and 1.2% on placebo in REPRISE."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The sentence and ORBITA methods establish six weeks of medication optimization before randomization."
+    },
+    {
+      "groups": [],
+      "why": "The two-week preparatory phase is described without the symptom assessment or the sequence of stopping all drugs before it. Only the citation gives those details."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "The ordered comparison matches the requested PCI-minus-placebo contrast, confirmed by the cited 16.6 seconds (95% CI −8.9 to 42.0)."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Both give the 12-week mean angina symptom scores of 2.9 and 5.6 for PCI and placebo. The question uniquely assigns this endpoint and time to ORBITA-2."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Early treatment at 1 mg daily met all primary endpoints. The same sentence identifies the three endpoints and the cited results list each."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Both specify the 2 mg daily failure on the early versus delayed comparison of UPDRS change from baseline to week 72."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The week-80 comparison identifies LEAP in context. The ordered early versus delayed UPDRS change difference is +1.0 (95% CI −1.5 to 3.5), as reported."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The levodopa comparison identifies LEAP and explicitly reports no significant difference in rates for both dyskinesia and motor fluctuations."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "DIAMOND reports an adjusted 24-week HbA1c difference of −0.6 percentage points favoring CGM. Its control arm received usual care."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The type 1 injection cohort and endpoint identify DIAMOND. Median minutes per day below 70 mg/dL were 43 with CGM and 80 with usual care."
+    },
+    {
+      "groups": [],
+      "why": "The MOBILE HbA1c result is −0.6 percentage points at three months. The eight-month −0.4 result is absent."
+    },
+    {
+      "groups": [],
+      "why": "The MOBILE time-in-range sentence reports a three-month adjusted difference only. Neither arm’s requested mean is stated."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Clarity AD reports a lecanemab-minus-placebo CDR-SB change difference of −0.45 points at 18 months."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The named trial and question identify donanemab. The 76-week combined tau contrast is −0.7 points, distinct from the low/medium tau result."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The cited Clarity AD safety table confirms the 12.6% incidence of edema or effusion with lecanemab."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The TRAILBLAZER-ALZ 2 results confirm edema or effusion in 24.0% of donanemab recipients."
+    }
+  ]
+}

@@ -519,4 +519,7 @@ class Harness:
         if self.cfg.get("report_reader"):
             from .report_reader import update
             update(self, s)
+        if self.cfg.get("study_binding"):
+            from . import study_binding
+            study_binding.update(self, s)
         return s

@@ -1,0 +1,275 @@
+{
+  "total": {
+    "maps": 195,
+    "labeled": 55,
+    "findings": 1002,
+    "graph_checks": 72,
+    "graph_accepted": 58,
+    "repair_accepted": 70,
+    "repair_in_final": 9,
+    "attempts": 114,
+    "submitted": 104,
+    "error_route": 1
+  },
+  "rows": {
+    "W11_EXT_01": {
+      "maps": 10,
+      "labeled": 5,
+      "findings": 59,
+      "graph_checks": 2,
+      "graph_accepted": 2,
+      "repair_accepted": 1,
+      "repair_in_final": 0,
+      "attempts": 1,
+      "submitted": 1
+    },
+    "W11_EXT_02": {
+      "maps": 8,
+      "labeled": 5,
+      "findings": 42,
+      "graph_checks": 3,
+      "graph_accepted": 3,
+      "attempts": 0,
+      "submitted": 0
+    },
+    "W11_EXT_03": {
+      "maps": 8,
+      "labeled": 5,
+      "findings": 48,
+      "graph_checks": 3,
+      "graph_accepted": 1,
+      "repair_accepted": 4,
+      "repair_in_final": 1,
+      "attempts": 6,
+      "submitted": 5
+    },
+    "W11_EXT_04": {
+      "maps": 8,
+      "labeled": 3,
+      "findings": 45,
+      "graph_checks": 3,
+      "graph_accepted": 2,
+      "repair_accepted": 5,
+      "repair_in_final": 1,
+      "attempts": 8,
+      "submitted": 7
+    },
+    "W11_EXT_05": {
+      "maps": 8,
+      "labeled": 5,
+      "findings": 50,
+      "graph_checks": 4,
+      "graph_accepted": 1,
+      "repair_accepted": 6,
+      "repair_in_final": 1,
+      "attempts": 8,
+      "submitted": 7
+    },
+    "W11_EXT_06": {
+      "maps": 8,
+      "labeled": 7,
+      "findings": 45,
+      "graph_checks": 4,
+      "graph_accepted": 3,
+      "repair_accepted": 3,
+      "repair_in_final": 0,
+      "attempts": 7,
+      "submitted": 6
+    },
+    "W11_EXT_07": {
+      "maps": 9,
+      "labeled": 6,
+      "findings": 53,
+      "graph_checks": 2,
+      "graph_accepted": 1,
+      "repair_accepted": 8,
+      "repair_in_final": 2,
+      "attempts": 8,
+      "submitted": 8
+    },
+    "W11_EXT_08": {
+      "maps": 8,
+      "labeled": 3,
+      "findings": 47,
+      "graph_checks": 3,
+      "graph_accepted": 3,
+      "repair_accepted": 4,
+      "repair_in_final": 0,
+      "attempts": 7,
+      "submitted": 6
+    },
+    "W11_EXT_09": {
+      "maps": 8,
+      "labeled": 2,
+      "findings": 42,
+      "graph_checks": 3,
+      "graph_accepted": 3,
+      "repair_accepted": 6,
+      "repair_in_final": 1,
+      "attempts": 7,
+      "submitted": 6
+    },
+    "W11_EXT_10": {
+      "maps": 8,
+      "labeled": 4,
+      "findings": 48,
+      "graph_checks": 2,
+      "graph_accepted": 2,
+      "repair_accepted": 4,
+      "repair_in_final": 0,
+      "attempts": 5,
+      "submitted": 4
+    },
+    "W11_EXT_11": {
+      "maps": 8,
+      "labeled": 1,
+      "findings": 48,
+      "graph_checks": 1,
+      "graph_accepted": 1,
+      "repair_accepted": 1,
+      "repair_in_final": 0,
+      "attempts": 1,
+      "submitted": 1
+    },
+    "W11_EXT_12": {
+      "maps": 8,
+      "labeled": 2,
+      "findings": 45,
+      "graph_checks": 3,
+      "graph_accepted": 2,
+      "repair_accepted": 4,
+      "repair_in_final": 0,
+      "attempts": 7,
+      "submitted": 6
+    },
+    "W11_EXT_13": {
+      "error_route": 1,
+      "maps": 8,
+      "labeled": 2,
+      "findings": 41,
+      "graph_checks": 4,
+      "graph_accepted": 4,
+      "repair_accepted": 4,
+      "repair_in_final": 0,
+      "attempts": 6,
+      "submitted": 5
+    },
+    "W11_EXT_14": {
+      "maps": 8,
+      "labeled": 3,
+      "findings": 47,
+      "graph_checks": 4,
+      "graph_accepted": 4,
+      "repair_accepted": 4,
+      "repair_in_final": 0,
+      "attempts": 5,
+      "submitted": 5
+    },
+    "W11_EXT_15": {
+      "maps": 8,
+      "labeled": 1,
+      "findings": 33,
+      "graph_checks": 4,
+      "graph_accepted": 4,
+      "repair_accepted": 4,
+      "repair_in_final": 1,
+      "attempts": 7,
+      "submitted": 7
+    },
+    "W11_EXT_16": {
+      "maps": 8,
+      "labeled": 1,
+      "findings": 38,
+      "graph_checks": 2,
+      "graph_accepted": 1,
+      "repair_accepted": 3,
+      "repair_in_final": 0,
+      "attempts": 6,
+      "submitted": 5
+    },
+    "W11_EXT_17": {
+      "maps": 8,
+      "labeled": 0,
+      "findings": 17,
+      "graph_checks": 2,
+      "graph_accepted": 2,
+      "attempts": 0,
+      "submitted": 0
+    },
+    "W11_EXT_18": {
+      "maps": 8,
+      "labeled": 0,
+      "findings": 44,
+      "graph_checks": 4,
+      "graph_accepted": 4,
+      "repair_accepted": 3,
+      "repair_in_final": 1,
+      "attempts": 3,
+      "submitted": 3
+    },
+    "W11_EXT_19": {
+      "maps": 8,
+      "labeled": 0,
+      "findings": 35,
+      "graph_checks": 2,
+      "graph_accepted": 2,
+      "repair_accepted": 1,
+      "repair_in_final": 0,
+      "attempts": 3,
+      "submitted": 3
+    },
+    "W11_EXT_20": {
+      "maps": 8,
+      "labeled": 0,
+      "findings": 28,
+      "graph_checks": 4,
+      "graph_accepted": 3,
+      "repair_accepted": 1,
+      "repair_in_final": 0,
+      "attempts": 5,
+      "submitted": 5
+    },
+    "W11_EXT_21": {
+      "maps": 8,
+      "labeled": 0,
+      "findings": 48,
+      "graph_checks": 3,
+      "graph_accepted": 2,
+      "repair_accepted": 1,
+      "repair_in_final": 1,
+      "attempts": 3,
+      "submitted": 3
+    },
+    "W11_EXT_22": {
+      "maps": 8,
+      "labeled": 0,
+      "findings": 36,
+      "graph_checks": 3,
+      "graph_accepted": 2,
+      "repair_accepted": 1,
+      "repair_in_final": 0,
+      "attempts": 5,
+      "submitted": 5
+    },
+    "W11_EXT_23": {
+      "maps": 8,
+      "labeled": 0,
+      "findings": 29,
+      "graph_checks": 3,
+      "graph_accepted": 3,
+      "repair_accepted": 2,
+      "repair_in_final": 0,
+      "attempts": 5,
+      "submitted": 5
+    },
+    "W11_EXT_24": {
+      "maps": 8,
+      "labeled": 0,
+      "findings": 34,
+      "graph_checks": 4,
+      "graph_accepted": 3,
+      "attempts": 1,
+      "submitted": 1
+    }
+  }
+}

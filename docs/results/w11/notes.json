@@ -1,0 +1,10 @@
+[
+  "D covered 66 of 96 targets against 55 for A. It gained 13 and lost two. The primary comparison cleared the prespecified screening criteria. Replication on fresh topics is still needed. W8 S55 remains the default.",
+  "G contributed ten net targets after B. It also used more inference and another synthesis pass. This study cannot isolate the value of the graph representation alone.",
+  "The correction step added three targets and lost two. In Q9 a supported result from a 2025 report displaced two requested 2024 findings. Source support and relevance to the question need separate checks.",
+  "Of the 30 missed targets, three had their designated source outside the admitted pool, 13 had it outside rereading and 14 had the reference passage available. Alternative citations still qualified for credit.",
+  "The supplement step added three papers. None was a designated reference. Q7 matched the ODYSSEY name to a pediatric HIV trial. That paper never entered the answer.",
+  "A post hoc check of full trial names and publication years flagged all three supplements and the Q9 regression. It left three prior development successes intact. The frozen results exclude this check.",
+  "D used 39.4% more generation tokens than A. Both open strata improved. D still covered only 12 of 24 targets on questions combining three papers.",
+  "Each target required agreement by two context-isolated AI reviewers from the same model family. Questions and provisional targets were model-authored. No clinician reviewed them. Q13 used the shared query fallback after a truncated routing response. All 24 questions were retained."
+]

@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 PAGE = HERE / "index.html"
 START = '<script type="application/json" id="data">'
-STUDIES = ("w9", "w10")
+STUDIES = ("w9", "w10", "w11")
 JS = (
     "overview",
     "examples",
@@ -210,11 +210,11 @@ def read_run(data, run):
     return data
 
 
-def validate_study(study, name, keys):
+def validate_study(study, name, keys, counts=(3, 3, 6)):
+    kinds = ("clinical_named", "clinical_open", "basic_open")
     questions = study["questions"]
     require(
-        Counter(q["kind"] for q in questions)
-        == {"clinical_named": 3, "clinical_open": 3, "basic_open": 6},
+        Counter(q["kind"] for q in questions) == dict(zip(kinds, counts, strict=True)),
         f"{name} cohort mismatch",
     )
     require(
@@ -253,12 +253,11 @@ def validate_w9(study):
     validate_study(study, "W9", "ABRCD")
 
 
-def validate_w10(study):
-    validate_study(study, "W10", "AWBD")
+def validate_primary(study, name):
     notes = study.get("notes", [])
     require(
         isinstance(notes, list) and all(isinstance(note, str) for note in notes),
-        "W10 notes must be a list of strings",
+        f"{name} notes must be a list of strings",
     )
     # Verify the paired result against the exact target votes shown in the UI.
     changes = [
@@ -272,18 +271,58 @@ def validate_w10(study):
     require(
         primary["gained"] == sum(row.count(1) for row in changes)
         and primary["lost"] == sum(row.count(-1) for row in changes),
-        "W10 paired target counts disagree with votes",
+        f"{name} paired target counts disagree with votes",
     )
     net = primary["gained"] - primary["lost"]
     omitted = [net - sum(row) for row in changes]
     require(
         primary["leave_one_out"] == [min(omitted), max(omitted)],
-        "W10 leave-one-out range disagrees with votes",
+        f"{name} leave-one-out range disagrees with votes",
     )
     require(
         type(primary["p"]) in (float, int) and 0 <= primary["p"] <= 1,
-        "Invalid W10 sign test",
+        f"Invalid {name} sign test",
     )
+
+
+def validate_w10(study):
+    validate_study(study, "W10", "AWBD")
+    validate_primary(study, "W10")
+
+
+def validate_w11(study):
+    validate_study(study, "W11", "ABGD", (8, 8, 8))
+    validate_primary(study, "W11")
+    counts = [q.get("papers") for q in study["questions"]]
+    require(
+        all(type(n) is int for n in counts) and Counter(counts) == {2: 18, 3: 6},
+        "W11 source paper counts disagree with the cohort",
+    )
+    for q in study["questions"]:
+        graph = q.get("graph")
+        if graph is None:
+            continue
+        where = f'W11 graph for {q["id"]}'
+        lines = graph["lines"]
+        require(
+            isinstance(graph["title"], str)
+            and isinstance(graph["identity"], str)
+            and isinstance(lines, dict)
+            and all(isinstance(v, str) and v.strip() for v in lines.values()),
+            f"Invalid report in {where}",
+        )
+        for field, key, labels in [
+            ("edges", "ids", ("role",)),
+            ("claims", "refs", ("text", "status")),
+        ]:
+            require(isinstance(graph[field], list), f"Invalid {field} in {where}")
+            for node in graph[field]:
+                require(
+                    all(isinstance(node[label], str) for label in labels)
+                    and isinstance(node[key], list)
+                    and all(ref in lines for ref in node[key]),
+                    f"Invalid {field} or missing source line in {where}",
+                )
 
 
 def validate(data):
@@ -291,6 +330,8 @@ def validate(data):
         validate_w9(data["w9"])
     if "w10" in data:
         validate_w10(data["w10"])
+    if "w11" in data:
+        validate_w11(data["w11"])
     require(len(data["qs"]) == 6, "Expected six demos")
     for q in data["qs"]:
         x = q["execution"]

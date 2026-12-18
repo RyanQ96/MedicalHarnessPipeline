@@ -12,6 +12,7 @@ from scripts.w9_report import compare, sign_test
 from scripts.w9_run import ARMS
 from scripts.w9_seal import identities
 from scripts.w10_run import ARMS as NEW_ARMS
+from scripts.w11_run import ARMS as STUDY_ARMS
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +33,7 @@ class PublishedStudy(unittest.TestCase):
                                                         p=1.0, leave_one_out=[-2, 0]))
 
     def test_cohort(self):
-        for cohort in ["w9", "w10"]:
+        for cohort in ["w9", "w10", "w11"]:
             with self.subTest(cohort=cohort):
                 self.check_cohort(cohort)
 
@@ -55,6 +56,7 @@ class PublishedStudy(unittest.TestCase):
         new = RESULTS.parent / "w10"
         self.check_votes("w9", RESULTS, source / "w9.json", ARMS)
         self.check_votes("w10", new, source / "w10.json", NEW_ARMS)
+        self.check_votes("w11", RESULTS.parent / "w11", source / "w11.json", STUDY_ARMS)
         self.check_votes("w9", new / "replay", new / "replay/dashboard.json", NEW_ARMS)
 
     def check_votes(self, cohort, results, snapshot, arms):
@@ -74,7 +76,7 @@ class PublishedStudy(unittest.TestCase):
             packets[str(i)] = packet(g, traces, rng)
 
         def votes(key):
-            return read_votes([results / f"{key}{batch}.json" for batch in (1, 2)])
+            return read_votes([results / f"{key}{batch}.json" for batch in range(1, 1 + len(gold) // 6)])
 
         result = score(gold, packets, votes("a"), votes("b"))
         for i, (card, row) in enumerate(zip(page["questions"], summary["rows"], strict=True), 1):

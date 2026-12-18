@@ -1,0 +1,183 @@
+{
+  "19": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The knockout and wild-type reflexes were indistinguishable at low irradiance."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The knockout reflex was incomplete at high irradiance."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Selective Brn3b-positive ipRGC ablation severely impaired the reflex."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The same selective ablation left circadian photoentrainment intact."
+    }
+  ],
+  "20": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The answer directly compares CAI-1 concentrations and reports higher levels in biofilms."
+    },
+    {
+      "groups": [],
+      "why": "The answer reports earlier HapR expression. Only the excerpt says that expression and activity showed earlier quorum-sensing induction."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Mucin penetration broke flagella and thereby triggered FlgM secretion."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The answer explicitly identifies FliA as repressing hapR expression."
+    }
+  ],
+  "21": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Sentence 3 gives the untreated group's twofold ratio increase at 20 minutes. Sentence 2 alone omits the time."
+    },
+    {
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "Sentence 2 gives the 2.9-fold rise after 12 hours of water loading alongside the same untreated result that sentence 3 dates to 20 minutes. Both cite the same two-group assay."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The answer specifies nearly threefold higher AQP-CD protein expression after five days of vasopressin versus vehicle in Brattleboro rats."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The answer specifies a threefold increase in inner medullary collecting duct osmotic water permeability for that five-day comparison."
+    }
+  ],
+  "22": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "A single wild-type cotyledon graft strongly suppressed late flowering in ft-10 mutants."
+    },
+    {
+      "groups": [],
+      "why": "The answer reports detection in recipient apical tissue within one or two days. It omits the six-day observation at the cotyledon graft junction."
+    },
+    {
+      "groups": [],
+      "why": "The answer and cited excerpts show Hd3a binding to 14-3-3 proteins in shoot apical cells without establishing their intracellular receptor role."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The described Hd3a, 14-3-3 and OsFD1 complex induces OsMADS15 transcription. The cited study identifies this as the rice florigen activation complex."
+    }
+  ],
+  "23": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The answer states that knocking down cGAS inhibited IRF3 activation after DNA transfection."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The cell-free assay used mammalian cytosolic extracts and names ATP and GTP in full."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The answer explicitly contrasts synthesis in the presence of DNA with the lack of synthesis with RNA."
+    },
+    {
+      "groups": [],
+      "why": "The answer describes cGAS promoting autophagic targeting of M. tuberculosis. Only the cited excerpt links that effect to sensing cytosolic DNA."
+    }
+  ],
+  "24": [
+    {
+      "groups": [],
+      "why": "The answer gives an 8-nm step for kinesin and omits the 17.3-nm mean for a Cy3-labeled head."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The answer gives 72-nm steps on actin for an individual myosin V head tracked with quantum dots."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The answer specifies 36 nm between myosin V heads during pauses."
+    },
+    {
+      "groups": [],
+      "why": "The answer omits both dynein processivity and the fate of the inactive head."
+    }
+  ]
+}

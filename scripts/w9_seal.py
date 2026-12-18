@@ -86,16 +86,16 @@ def check_quote(qid, row, text_key, ids_key, doc):
     require(nonempty(text) and text in abstract and sentences(text) == parts[start:end], qid, text_key)
 
 
-def check_gold(g, pubmed):
+def check_gold(g, pubmed, *, papers=2):
     qid = g["qid"]
     require(nonempty(g.get("topic_family")), qid, "topic_family")
     require(g.get("out_of_corpus_pmids", []) == [], qid, "out_of_corpus_pmids")
     sources, nuggets = g.get("sources"), g.get("nuggets")
-    require(isinstance(sources, list) and len(sources) == 2 and all(isinstance(s, dict) for s in sources),
+    require(isinstance(sources, list) and len(sources) == papers and all(isinstance(s, dict) for s in sources),
             qid, "sources")
     pmids = [s.get("source_pmid") for s in sources]
     require(all(nonempty(p) and re.fullmatch("[1-9][0-9]*", p) for p in pmids)
-            and len(set(pmids)) == 2 and g.get("pmids") == pmids, qid, "pmids")
+            and len(set(pmids)) == papers and g.get("pmids") == pmids, qid, "pmids")
     docs = {}
     question = normalized(g["question"])
     for src, pmid in zip(sources, pmids):
@@ -132,17 +132,17 @@ def check_gold(g, pubmed):
         require(isinstance(elements, list) and elements and all(map(nonempty, elements)), qid, "key_elements")
         require(normalized(n["text"]) not in question and normalized(n["source_span"]) not in question,
                 qid, "info_need")
-    require(counts == {p: 2 for p in pmids}, qid, "nuggets.source_pmid")
+    require(sorted(counts.values()) == ([2, 2] if papers == 2 else [1, 1, 2]), qid, "nuggets.source_pmid")
 
 
-def seal(source, out, pubmed, prior, *, qids=QIDS):
+def seal(source, out, pubmed, prior, *, qids=QIDS, strata=STRATA, three=frozenset()):
     require(not out.exists() and not out.is_symlink(), "out", "already exists")
     require(source.resolve() not in out.resolve().parents, "out", "inside source")
     earlier = sorted(prior.glob("*gold*.jsonl"))
     require(earlier, "eval", "gold")
     seen = {item for path in earlier for g in rows(path.read_bytes(), "eval") for item in identities(g)}
     inputs, questions, gold = {}, {}, {}
-    for group, expected in STRATA.items():
+    for group, expected in strata.items():
         batches = {}
         for kind, key in (("questions", "info_need_id"), ("gold", "qid")):
             name = f"{group}_{kind}.jsonl"
@@ -154,14 +154,14 @@ def seal(source, out, pubmed, prior, *, qids=QIDS):
                 require(isinstance(qid, str) and qid in qids and qid not in batch and qid not in gold,
                         f"{name} row {i}", key)
                 batch[qid] = row
-            require(len(batch) == 6, name, "rows")
+            require(len(batch) == sum(expected.values()), name, "rows")
         require(batches["questions"].keys() == batches["gold"].keys(), group, "qid")
         for qid, g in batches["gold"].items():
             q = batches["questions"][qid]
             require(set(q) == {"info_need_id", "info_need"}, qid, "question fields")
             require(nonempty(q["info_need"]) and q["info_need"] == g.get("question"), qid, "info_need")
             require(g.get("stratum") in list(expected), qid, "stratum")
-            check_gold(g, pubmed)
+            check_gold(g, pubmed, papers=3 if qid in three else 2)
             items = set(identities(g))
             for field, value in sorted(items):
                 require((field, value) not in seen, qid, f"duplicate {field}")
@@ -170,6 +170,7 @@ def seal(source, out, pubmed, prior, *, qids=QIDS):
         questions.update(batches["questions"])
         gold.update(batches["gold"])
 
+    require(gold.keys() == qids, "cohort", "ids")
     files = {}
     for name, records in (("questions.jsonl", questions), ("gold.jsonl", gold)):
         files[name] = "".join(json.dumps(records[qid], sort_keys=True, ensure_ascii=False) + "\n"

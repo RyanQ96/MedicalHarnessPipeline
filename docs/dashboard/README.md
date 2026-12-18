@@ -34,6 +34,14 @@ This reads the saved traces, exports and score files only. It checks question ID
 
 `python3 docs/dashboard/build.py --check` is the deterministic content check. Each `tests/check*.js` file is a standalone browser-console function; evaluate it as `(<file contents>)()` with the dashboard loaded. Run separately at desktop and mobile sizes. Expect `errors: []` for each. `check_run.js` walks all 174 question/step views and all 91 candidate histories. `check_map.js` exercises the architecture and `check.js` covers the older tabs. Browser back/forward and hash URLs use client-side state only. Commit the refreshed HTML, assets and tests together. Do not commit local indices, original run directories or model caches as dashboard dependencies.
 
+## W11 paired trial
+
+Open [W11 study](index.html#w11) to compare four variants on 24 synthetic questions, each with four targets. A applies the combined W10 approach to these questions. B can add up to two primary studies that match explicitly named trials. G extracts an evidence graph from each report before seeing the question and verifies its synthesis. D adds a bounded correction step. The primary comparison is D against A. **Coverage by number of source papers** splits the questions into 18 built from two papers and six built from three. Expand **Question groups, study design and prompts** for the three groups of eight questions each.
+
+In the [question inspector](index.html#w11/1), the example evidence graph links one study to its recorded roles and candidate decisions. Expand a role or candidate to read the original excerpts. Match line IDs within that report. The answer cards below use separate reference IDs for each variant.
+
+The build reads `src/w11.json` when present. Use `--w11 PATH` for a different copy of the same study. Each question adds an integer `papers` count to the paired format. An optional `graph` records the report title, study identity, source lines, role edges and candidate claims. Both edge IDs and claim references must resolve to lines in that report. The build checks the cohort, linked excerpts, votes and primary comparison. Run `tests/check_w11.js` to exercise each question, graph, decision and citation.
+
 ## W10 paired trial
 
 Open [W10 study](index.html#w10) for the four variants on the same 12 synthetic questions. The primary comparison is D against A. W applies the W9 approach to these questions. The W9 tab keeps its own cohort. Expand **Paired comparisons and coverage by question** for the secondary comparisons and links to each answer. Use **Question groups, study design and prompts** for group totals and prompt text. In [question 3](index.html#w10/3), select an answer sentence to read each quoted passage.
