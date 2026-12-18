@@ -146,3 +146,12 @@ def recheck(h, s):
     s.answer = kept
     s.log("attribution_audit", start, recovered=accepted, excluded=excluded, answer=kept, sentences=len(kept))
     return s
+
+
+def audit_focus(h, s):
+    """Only recheck reconciled focus proposals with stable claim identifiers."""
+    final = s.events[-1] if s.events else {}
+    if (s.answer and final.get("stage") == "compose" and "selected" in final
+            and any(e["stage"] == "focus_write" and e["answer"] for e in s.events)):
+        recheck(h, s)
+    return s

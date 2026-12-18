@@ -5,6 +5,7 @@ unfilled slots unknown. Separate verification decides whether to cite the result
 """
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from itertools import zip_longest
 import json
 from copy import deepcopy
 
@@ -203,22 +204,43 @@ def _render_views(rows):
             for mode, data in (("table", table), ("graph", graph))}
 
 
-def paired_records(evidence, memory):
-    """Accept whole results in evidence order only when both encodings fit the writer budget."""
-    rows = []
+def _candidates(evidence, memory):
     for n, sid in enumerate(evidence, 1):
         for fact in memory.get(sid, ()):
             if len(fact["quote"]) > 512:
                 continue
             source = dict(line=f"E{n}", paper=fact["key"], span=sid, start=fact["start"],
                           end=fact["end"], quote=fact["quote"])
-            row = (source, compact(fact))
-            candidate = _render_views([*rows, row])
-            if max(map(len, candidate.values())) > 6000:
-                continue
-            rows.append(row)
-            if len(rows) == 20:
-                return rows
+            yield source, compact(fact)
+
+
+def _round_robin(candidates, question):
+    """Rank within each paper, breaking ties in original evidence order."""
+    from .pipeline import stems
+
+    terms = set(stems(question))
+    papers = defaultdict(list)
+    for row in candidates:
+        papers[row[0]["paper"]].append(row)
+    for group in papers.values():
+        group.sort(key=lambda row: len(terms.intersection(stems(row[0]["quote"]))), reverse=True)
+    for batch in zip_longest(*papers.values()):
+        yield from (row for row in batch if row is not None)
+
+
+def paired_records(evidence, memory, *, balanced=False, question=""):
+    """Accept whole results only when both encodings fit the writer budget."""
+    candidates = _candidates(evidence, memory)
+    if balanced:
+        candidates = _round_robin(candidates, question)
+    rows = []
+    for row in candidates:
+        candidate = _render_views([*rows, row])
+        if max(map(len, candidate.values())) > 6000:
+            continue
+        rows.append(row)
+        if len(rows) == 20:
+            break
     return rows
 
 

@@ -419,15 +419,11 @@ without losing the subject or a second related endpoint. Do not introduce this i
     return rows
 
 
-def update(h, s):
-    from . import adaptive
-
+def prepare_window(h, s):
     cfg = h.cfg["focus"]
     kind, queries = route(h, s)
     if kind == "focused":
-        adaptive.update(h, s)
-        return s
-    original = s.answer
+        return None
     if kind == "comparison":
         registry.retrieve(h, s, h.cfg["registry"])
     keys, dense = search(h, s, kind, queries, cfg)
@@ -442,7 +438,25 @@ def update(h, s):
             chosen = order_for(s, short, ranking, selection.get("policy", "A"), selection)
         if revision:
             keys = paper_pool(s, short)
-    retained = read_window(h, s, chosen, kind, cfg)
+    return kind, chosen, keys
+
+
+def open_window(h, s, window):
+    kind, chosen, _ = window
+    if h.cfg.get("primary", {}).get("enabled"):
+        from .primary import promote
+
+        chosen = promote(s, chosen)
+    return read_window(h, s, chosen, kind, h.cfg["focus"])
+
+
+def synthesize(h, s, window, retained):
+    from . import adaptive
+
+    kind, _, keys = window
+    cfg = h.cfg["focus"]
+    revision = h.cfg.get("coverage_revision")
+    original = s.answer
     proposal = compose(h, s, kind, cfg)
     s.evidence = list(dict.fromkeys(s.evidence + retained))
     if not proposal:
@@ -461,3 +475,13 @@ def update(h, s):
 
         revise(h, s, keys, revision)
     return s
+
+
+def update(h, s):
+    from . import adaptive
+
+    window = prepare_window(h, s)
+    if window is None:
+        adaptive.update(h, s)
+        return s
+    return synthesize(h, s, window, open_window(h, s, window))

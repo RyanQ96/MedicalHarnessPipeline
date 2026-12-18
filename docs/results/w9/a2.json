@@ -1,0 +1,191 @@
+{
+  "7": [
+    {
+      "groups": [],
+      "why": "Zona penetration is reported, but no answer also states that mutant sperm bind the zona. Oolemma binding concerns a different surface."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 3 reports failed fusion. Male sterility appears only in its excerpt, and the infertility stated elsewhere concerns Juno-deficient females."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          14
+        ],
+        [
+          26
+        ]
+      ],
+      "why": "Each names Juno as folate receptor 4 on the egg and identifies its recognition of sperm IZUMO1."
+    },
+    {
+      "groups": [
+        [
+          18
+        ],
+        [
+          23
+        ]
+      ],
+      "why": "Each explicitly reports that Juno-deficient mouse eggs fail to fuse with normal sperm."
+    }
+  ],
+  "8": [
+    {
+      "groups": [],
+      "why": "The STMN2 cryptic exon is mentioned, but premature polyadenylation appears only in the cited excerpt."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 4 reports axon rescue by other interventions. Neither splice suppression by dCasRx or antisense oligonucleotides nor lysosome trafficking is reported."
+    },
+    {
+      "groups": [],
+      "why": "The UNC13A exon and protein effects are described without attribution to both human brain and neuronal models. The model-specific statement concerns STMN2."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 reports increased inclusion under partial TDP-43 loss but never locates the variants in the UNC13A intron containing the cryptic exon."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both describe brisk proliferation and many months of differentiated progeny from Lgr5-positive crypt base cells lacking Paneth cell support in Atoh1 mutants."
+    },
+    {
+      "groups": [
+        [
+          10
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Both give the sorted-cell gene expression result and intact Wnt signaling despite Paneth cell loss."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          17
+        ]
+      ],
+      "why": "Both identify ablation using the receptor at the P-lysozyme locus and unchanged Lgr5-positive stem cell maintenance."
+    },
+    {
+      "groups": [],
+      "why": "Sentences 5 and 15 name both cell types and describe their positions and Notch supply, but the sole cited excerpt says only “these cells” and does not identify either type."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          17
+        ],
+        [
+          20
+        ]
+      ],
+      "why": "Each attributes asprosin-driven hepatic glucose production or release to Olfr734, the mouse olfactory receptor."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          18
+        ]
+      ],
+      "why": "Both report attenuation of cAMP and hepatic glucose production in knockout mice responding to asprosin."
+    },
+    {
+      "groups": [],
+      "why": "The answers identify Ptprd and AgRP neurons, but high binding affinity appears only in the source."
+    },
+    {
+      "groups": [
+        [
+          15
+        ]
+      ],
+      "why": "Only sentence 15 reports both loss of appetite and loss of the feeding response to asprosin after Ptprd ablation."
+    }
+  ],
+  "11": [
+    {
+      "groups": [],
+      "why": "No answer quantifies individual muscle weight in constitutive knockouts relative to wild type. The twofold results concern overload in satellite cell experiments."
+    },
+    {
+      "groups": [],
+      "why": "No answer attributes constitutive knockout muscle growth to both hyperplasia and hypertrophy."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 5 gives the mature induction, 25% gain and three-month interval, but only the excerpt specifies both sexes."
+    },
+    {
+      "groups": [
+        [
+          14
+        ],
+        [
+          5,
+          24
+        ]
+      ],
+      "why": "Sentence 14 directly gives sufficiency after maturity. Sentence 5 anchors the postnatal hypertrophy explanation in 24 to the same mature tamoxifen-induced cohort."
+    }
+  ],
+  "12": [
+    {
+      "groups": [],
+      "why": "No sentence reports rapid ferroportin ubiquitination in either cell system."
+    },
+    {
+      "groups": [],
+      "why": "Several sentences report loss of hepcidin binding. None reports the absent ubiquitination response."
+    },
+    {
+      "groups": [
+        [
+          11
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "why": "Sentence 11 describes all three compartments. Sentences 8 and 12 together give hepatic overload and depletion in both cell populations."
+    },
+    {
+      "groups": [
+        [
+          10,
+          3,
+          1
+        ]
+      ],
+      "why": "Sentence 10 identifies the homozygous cohort, 3 reports acinar iron and degeneration, and 1 directly associates pancreatic iron overload with exocrine failure in the same study."
+    }
+  ]
+}

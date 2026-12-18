@@ -1,0 +1,11 @@
+extends = "w8_study.toml"
+name = "w9-candidate"
+
+[primary]
+enabled = true
+
+[writer_input]
+balanced = true
+
+[study_context]
+enabled = true

@@ -1,0 +1,198 @@
+{
+  "7": [
+    {
+      "groups": [],
+      "why": "3, 11 and 24 report zona penetration. None states that the sperm still bind the zona itself. The binding results concern the egg membrane."
+    },
+    {
+      "groups": [],
+      "why": "3 reports failed fusion. Male sterility appears only in its excerpt, and the infertility in 18 and 23 is female."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          14
+        ],
+        [
+          26
+        ]
+      ],
+      "why": "Each names Juno as folate receptor 4 and identifies it as the egg receptor recognizing sperm IZUMO1."
+    },
+    {
+      "groups": [
+        [
+          23
+        ],
+        [
+          18
+        ]
+      ],
+      "why": "Both explicitly say that Juno-deficient eggs fail to fuse with normal sperm."
+    }
+  ],
+  "8": [
+    {
+      "groups": [],
+      "why": "2 describes cryptic splicing but assigns decay to both transcripts. Premature STMN2 polyadenylation occurs only in an excerpt."
+    },
+    {
+      "groups": [],
+      "why": "4 reports axonal rescue by upregulation or stabilization. Neither cryptic splice correction by the named methods nor lysosome trafficking is reported."
+    },
+    {
+      "groups": [],
+      "why": "2 describes cryptic inclusion and protein loss, but omits the human brain and neuronal model evidence. 3 concerns STMN2 alone."
+    },
+    {
+      "groups": [],
+      "why": "1 describes enhanced inclusion during partial TDP-43 loss but does not locate the variants in the UNC13A intron containing the cryptic exon."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          9
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both give the conditional Atoh1 setting, rapid Lgr5-positive CBC proliferation and differentiated progeny over many months, matching 22355124#a8 in the question's lineage context."
+    },
+    {
+      "groups": [
+        [
+          10
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Both specify intact Wnt signaling from gene expression in sorted Lgr5-positive Atoh1-deficient cells despite Paneth cell loss."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          17
+        ]
+      ],
+      "why": "Both report the P-lysozyme receptor ablation method and preservation of Lgr5-positive stem cells."
+    },
+    {
+      "groups": [],
+      "why": "5 and 15 give the expected cell types, positions and signal. Their sole excerpt, 31843916#a4, only says 'these cells'. No supplied excerpt identifies the cells as enteroendocrine and tuft cells."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          17
+        ],
+        [
+          8
+        ],
+        [
+          20
+        ]
+      ],
+      "why": "Each directly identifies Olfr734 as mediating asprosin-induced hepatic glucose production or release. The cited studies identify the olfactory receptor."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          18
+        ]
+      ],
+      "why": "Both specify diminished cAMP and hepatic glucose production after asprosin in Olfr734 knockout mice."
+    },
+    {
+      "groups": [],
+      "why": "The answers identify Ptprd and AgRP neurons, but high affinity is stated only in 35298903#a3. Receptor specificity does not establish affinity."
+    },
+    {
+      "groups": [
+        [
+          15
+        ]
+      ],
+      "why": "15 states both loss of appetite and loss of the feeding response to asprosin. 22 only describes the latter and neural activation."
+    }
+  ],
+  "11": [
+    {
+      "groups": [],
+      "why": "The constitutive knockout descriptions do not quantify muscle weights relative to wild type. Twofold increases concern overload in a different experiment."
+    },
+    {
+      "groups": [],
+      "why": "No sentence attributes constitutive knockout growth to both hyperplasia and hypertrophy."
+    },
+    {
+      "groups": [],
+      "why": "5 gives the mature tamoxifen model, magnitude and duration, but both sexes appear only in 17148752#a4."
+    },
+    {
+      "groups": [
+        [
+          14
+        ],
+        [
+          5,
+          24
+        ]
+      ],
+      "why": "14 directly reports sufficient hypertrophy after maturation. 5 supplies the mature tamoxifen model for the postnatal hypertrophy result in 24. The excerpt supports sufficiency without proving hyperplasia was absent."
+    }
+  ],
+  "12": [
+    {
+      "groups": [],
+      "why": "Neither rapid hepcidin-dependent ubiquitination nor the two cell systems is reported."
+    },
+    {
+      "groups": [],
+      "why": "The answers report impaired hepcidin binding but do not address C326S ubiquitination."
+    },
+    {
+      "groups": [
+        [
+          8,
+          12
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "8 and 12 give hepatic overload and depletion in both cell types. 11 provides all three findings together."
+    },
+    {
+      "groups": [
+        [
+          10,
+          3,
+          1,
+          2
+        ],
+        [
+          10,
+          3,
+          1,
+          5
+        ]
+      ],
+      "why": "10 states homozygosity, 3 reports acinar iron and degeneration, and 1 explicitly links pancreatic overload to exocrine failure. Only 2 or 5 cites 25100063#a3 to substantiate the homozygous cohort, alongside the pathology in #a4."
+    }
+  ]
+}

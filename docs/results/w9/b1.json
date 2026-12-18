@@ -1,0 +1,173 @@
+{
+  "1": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Each CLEOPATRA statement rules out prior chemotherapy and biological treatment for metastatic disease, encompassing anti-HER2 treatment here."
+    },
+    {
+      "groups": [],
+      "why": "Only B gives both medians. It omits trastuzumab and docetaxel in both arms, and the final analysis appears only in a citation."
+    },
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "12 names EMILIA and 8 identifies its distinctive T-DM1 versus lapatinib plus capecitabine comparison. Both give the two prior treatments. 16 alone does not identify which trial enrolled the patients."
+    },
+    {
+      "groups": [
+        [
+          11,
+          15
+        ]
+      ],
+      "why": "Only C reports both second-interim median survivals with the correct regimens. The question assigns that analysis to EMILIA."
+    }
+  ],
+  "2": [
+    {
+      "groups": [],
+      "why": "A has the correct HIV incidences but no population. The population statements occur in other answers."
+    },
+    {
+      "groups": [],
+      "why": "5, 7 and 11 give both percentages but never assign them to HPTN 083. Both trials used the same arms and measured this endpoint. C names 083 but gives only one percentage."
+    },
+    {
+      "groups": [],
+      "why": "The HPTN 084 population and superiority are stated, but neither arm's HIV incidence is reported."
+    },
+    {
+      "groups": [],
+      "why": "8 reports the direction for HPTN 084. Both percentages appear only in the excerpt."
+    }
+  ],
+  "3": [
+    {
+      "groups": [],
+      "why": "Neither the 3.2-year mean follow-up nor the overall efficacy with its confidence interval is stated. The Asian subset cannot substitute."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "All three report the correct grade 3 symptom percentages for both arms. The question identifies this endpoint with ZOE-50 and the citations agree."
+    },
+    {
+      "groups": [],
+      "why": "No answer gives the 3.7-year mean follow-up and overall ZOE-70 efficacy with its interval. The age-specific estimates are separate."
+    },
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "8 identifies ZOE-70, both types of solicited reaction, the seven-day period and both arm percentages."
+    }
+  ],
+  "4": [
+    {
+      "groups": [],
+      "why": "The standard therapy comparison is identified, but 20% and 60% annual risks differ from the requested cumulative one-year death rates."
+    },
+    {
+      "groups": [],
+      "why": "The 15.3% rate pools transfemoral recipients in two cohorts. No answer gives both 30-day rates for the inoperable cohort."
+    },
+    {
+      "groups": [],
+      "why": "The high-risk surgical comparison is identified but the 24.2% and 26.8% one-year mortality rates are absent."
+    },
+    {
+      "groups": [],
+      "why": "No answer supplies the two 30-day major vascular complication rates for high-risk candidates. The one-year rates and the valve-to-valve comparison are different outcomes or comparisons."
+    }
+  ],
+  "5": [
+    {
+      "groups": [],
+      "why": "1 gives both dose reductions but the four-week mepolizumab schedule is supplied only by the excerpt."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "4 states the two annualized rates during the tapering scenario in the question. Their relative decrease, 1 minus 1.44 divided by 2.12, rounds to 32%."
+    },
+    {
+      "groups": [],
+      "why": "2 states the percentages but omits week 28. Its citation also omits the median and the two schedules."
+    },
+    {
+      "groups": [],
+      "why": "3 correctly pairs both percentage reductions with their intervals but neither the 28-week duration nor the initial dosing phase appears in the sentence or citation."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          11
+        ]
+      ],
+      "why": "11 reports all four median monthly convulsive seizure counts. The question supplies the Dravet dose and time period, confirmed by the cited methods."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "All three report more overall withdrawals on cannabidiol. The question singles out Dravet for overall withdrawals, with placebo as the sole comparator, and the cited trial confirms this."
+    },
+    {
+      "groups": [],
+      "why": "The placebo reduction is reported but neither active-dose reduction is stated. Both appear only in a citation."
+    },
+    {
+      "groups": [
+        [
+          1,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "why": "Both pairs give six and one adverse-event discontinuations by the trial's 20-mg and 10-mg group labels. The question identifies the two-dose withdrawal endpoint with Lennox-Gastaut and the cited report explicitly equates these discontinuations with withdrawals."
+    }
+  ]
+}

@@ -469,7 +469,7 @@ class Harness:
         s.log("compose", t0, usage, sentences=len(answer), changes=changes, decisions=decisions, answer=answer)
 
     # ------------------------------------------------------------ loop
-    def run(self, qid, question, plan=None):
+    def initial(self, qid, question, plan=None):
         s = State(qid, question)
         if plan is None:
             self.plan(s)
@@ -491,7 +491,11 @@ class Harness:
             self.select(s)
             self.compose(s)
         self.verify(s)
-        if self.cfg.get("expansion") and self.acquire(s):
+        return s, bool(self.cfg.get("expansion") and self.acquire(s))
+
+    def run(self, qid, question, plan=None):
+        s, acquired = self.initial(qid, question, plan)
+        if acquired:
             if self.cfg.get("focus"):
                 from . import focus
                 focus.update(self, s)
@@ -500,10 +504,16 @@ class Harness:
                 adaptive.update(self, s)
             else:
                 self.update(s, incremental=bool(self.cfg.get("revision")))
+        return self.finalize(s)
+
+    def finalize(self, s):
         # Acquisition may find no new evidence, or the focused rewrite can be empty.
         # The original draft must pass the same checks before export.
         if self.cfg.get("claim_verification") and s.answer and not any(
                 e["stage"] == "claim_decision" for e in s.events):
             from . import adaptive
             adaptive.reconcile(self, s, [], preserve_order=True)
+        if self.cfg.get("study_context", {}).get("enabled"):
+            from .study_context import audit_focus
+            audit_focus(self, s)
         return s

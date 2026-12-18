@@ -20,6 +20,32 @@ _OUTCOME = re.compile(r"\b(?:risk|ratio|CI|p\s*[=<>]|no |not |decreas\w*|increas
                       r"reduc\w*|unchanged|associated|observed|found|conclu\w*)\b|%", re.I)
 _METHODS = re.compile(r"\b(?:randomi[zs]\w*|assigned|enrolled|eligib\w*|participants|"
                       r"follow.up|primary (?:outcome|endpoint)|placebo|inclusion)\b", re.I)
+_QUALIFIER = re.compile(r"\b(?:control(?:s| group| arm)?|compar(?:ed with|ed to|ator)|versus|"
+                        r"usual care|untreated|subgroups?|stratifi\w*|restricted to|only in|"
+                        r"except|excluded|exclusion|dose|dosage|regimen|at baseline|methods)\b", re.I)
+
+
+def _nearby_qualifiers(s, findings):
+    """Keep the closest qualifying context on each side, within two lines of the same report."""
+    groups = defaultdict(list)
+    for sid in s.evidence:
+        sp = s.spans[sid]
+        if sp["view"] != "title":
+            groups[sp["key"]].append(sid)
+    context = set()
+    for group in groups.values():
+        for i, sid in enumerate(group):
+            if sid not in findings:
+                continue
+            for neighbors in (reversed(group[max(0, i-2):i]), group[i+1:i+3]):
+                for other in neighbors:
+                    if other in findings:
+                        break
+                    text = s.spans[other]["text"]
+                    if _QUALIFIER.search(text) or _METHODS.search(text):
+                        context.add(other)
+                        break
+    return context
 
 
 def study_index(s, records):
@@ -101,12 +127,16 @@ def writer_input(h, s):
         raise ValueError("Expected the W7 graph and Writer memory")
     memory = result_memory.prepare(h, s, s.evidence)
     start = time.time()
-    records = result_memory.paired_records(s.evidence, memory)
+    balanced = cfg.get("balanced", False)
+    records = result_memory.paired_records(s.evidence, memory, balanced=balanced, question=s.question)
     index = study_index(s, records)
     pinned = {source["span"] for source, _ in records}
+    if balanced:
+        qualifiers = _nearby_qualifiers(s, pinned)
+        pinned.update(qualifiers)
     for papers in index["registrations"].values():
         pinned.update(s.evidence[int(line[1:])-1] for line in papers.values())
-    fraction = cfg.get("fraction", 1.0)
+    fraction = cfg.get("fraction", .55 if balanced else 1.0)
     ids = select_lines(s, memory, pinned, fraction)
     study = cfg.get("study", False)
     if study:
@@ -117,7 +147,13 @@ def writer_input(h, s):
     def size(keys):
         return sum(len(s.spans[k]["text"]) + 15 for k in keys)
 
-    s.log("writer_input", start, study=study, fraction=fraction, spans=ids, original_chars=size(s.evidence),
-          chars=size(ids), pinned=[k for k in s.evidence if k in pinned], registry=index["registrations"],
-          findings=len(records), hint_chars=len(suffix), memory=index if study else None)
+    original, chars = size(s.evidence), size(ids)
+    detail = {}
+    if balanced:
+        target = int(original * fraction)
+        detail = dict(balanced=True, target_chars=target, overhead_chars=max(0, chars - target),
+                      qualifier_spans=[sid for sid in s.evidence if sid in qualifiers])
+    s.log("writer_input", start, study=study, fraction=fraction, spans=ids, original_chars=original,
+          chars=chars, pinned=[k for k in s.evidence if k in pinned], registry=index["registrations"],
+          findings=len(records), hint_chars=len(suffix), memory=index if study else None, **detail)
     return set(ids), suffix

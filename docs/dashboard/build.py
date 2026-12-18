@@ -16,7 +16,9 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 PAGE = HERE / "index.html"
 START = '<script type="application/json" id="data">'
-JS = ("overview", "examples", "diagram", "work", "audit", "run", "execution", "routes")
+JS = (
+    "overview", "examples", "diagram", "work", "audit", "run", "execution", "w9", "routes"
+)
 
 
 def require(ok, why):
@@ -198,7 +200,46 @@ def read_run(data, run):
     return data
 
 
+def validate_w9(study):
+    questions = study["questions"]
+    require(
+        Counter(q["kind"] for q in questions)
+        == {"clinical_named": 3, "clinical_open": 3, "basic_open": 6},
+        "W9 cohort mismatch",
+    )
+    require(len({str(q["id"]) for q in questions}) == len(questions), "Duplicate W9 ID")
+    for q in questions:
+        require(len(q["targets"]) == 4 and all(q["targets"]), "Missing W9 target")
+        require(set(q["arms"]) == set("ABRCD"), "Unpaired W9 question")
+        for key, arm in q["arms"].items():
+            where = f'W9 {q["id"]} arm {key}'
+            require(
+                len(arm["votes"]) == len(q["targets"])
+                and all(type(v) is int and 0 <= v <= 2 for v in arm["votes"]),
+                f"Invalid reader votes in {where}",
+            )
+            supported, total = arm["supported"], arm["total"]
+            require(
+                (supported is None and total is None)
+                or (
+                    type(supported) is int
+                    and type(total) is int
+                    and 0 <= supported <= total
+                ),
+                f"Invalid sentence counts in {where}",
+            )
+            for sentence in arm["answer"]:
+                for ref_id in sentence["refs"]:
+                    ref = arm["refs"].get(str(ref_id))
+                    require(
+                        ref and ref.get("excerpt"),
+                        f"Missing citation {ref_id} in {where}",
+                    )
+
+
 def validate(data):
+    if "w9" in data:
+        validate_w9(data["w9"])
     require(len(data["qs"]) == 6, "Expected six demos")
     for q in data["qs"]:
         x = q["execution"]
@@ -283,6 +324,11 @@ def main():
         "--run", type=Path, help="Local path to the matching W6 archive"
     )
     parser.add_argument(
+        "--w9",
+        type=Path,
+        help="Paired W9 results JSON (defaults to src/w9.json if present)",
+    )
+    parser.add_argument(
         "--snapshot",
         type=Path,
         help="Read a different frozen report HTML as data source",
@@ -292,6 +338,8 @@ def main():
     )
     args = parser.parse_args()
     data = embedded(args.snapshot or PAGE)
+    if args.w9 or (SRC / "w9.json").is_file():
+        data["w9"] = load(args.w9 or SRC / "w9.json")
     if args.run:
         read_run(data, args.run)
     result = render(data)
@@ -301,6 +349,8 @@ def main():
         tmp = PAGE.with_suffix(".html.tmp")
         tmp.write_text(result, encoding="utf-8")
         tmp.replace(PAGE)
+    if "w9" in data:
+        print("Verified", len(data["w9"]["questions"]), "paired W9 questions")
     print(
         "Verified",
         len(data["qs"]),

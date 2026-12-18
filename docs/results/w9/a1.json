@@ -1,0 +1,169 @@
+{
+  "1": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Each gives CLEOPATRA’s exclusion of previous chemotherapy or biological therapy for metastatic disease, covering anti-HER2 treatment."
+    },
+    {
+      "groups": [],
+      "why": "Only B gives both survival medians. It omits trastuzumab and docetaxel in both combinations. The full regimens appear only in other answers."
+    },
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "12 names EMILIA and both prior therapies. 8 identifies EMILIA by its distinctive treatment arms and gives both prior therapies. The disease setting is in the question. 16 alone leaves the study unspecified."
+    },
+    {
+      "groups": [
+        [
+          11,
+          15
+        ]
+      ],
+      "why": "Only C reports both second-interim survival medians with the correct EMILIA treatments. The treatment pair identifies the trial."
+    }
+  ],
+  "2": [
+    {
+      "groups": [],
+      "why": "Only A gives 0.41 and 1.22 per 100 person-years. It never identifies the HPTN 083 population."
+    },
+    {
+      "groups": [],
+      "why": "5, 7 and 11 give both rates but never assign them to HPTN 083. Both trials use identical arms and B discusses both populations. C names HPTN 083 but lacks 31.3%."
+    },
+    {
+      "groups": [],
+      "why": "10 identifies the HPTN 084 population and efficacy direction. No answer gives both incidence rates."
+    },
+    {
+      "groups": [],
+      "why": "8 reports more reactions in HPTN 084. The 38.0% and 10.7% figures appear only in its excerpt."
+    }
+  ],
+  "3": [
+    {
+      "groups": [],
+      "why": "No answer gives 3.2 years of mean follow-up or the overall efficacy with confidence interval. The age-stratum range and Asian subgroup estimates differ."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "Each gives the exact vaccine and placebo grade 3 rates. The question uniquely associates that endpoint with ZOE-50, and each cites its report."
+    },
+    {
+      "groups": [],
+      "why": "The age-stratum estimates omit the ZOE-70 overall efficacy and interval. The mean 3.7-year follow-up is also missing."
+    },
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "8 names ZOE-70 and reports the seven-day solicited injection-site and systemic reaction percentages for both arms."
+    }
+  ],
+  "4": [
+    {
+      "groups": [],
+      "why": "PARTNER-B annualized risks of 20% and 60% do not give one-year mortality of 30.7% and 50.7%."
+    },
+    {
+      "groups": [],
+      "why": "The pooled transfemoral rate of 15.3% cannot establish the 16.2% and 1.1% rates in inoperable patients."
+    },
+    {
+      "groups": [],
+      "why": "The surgical comparison appears, but no answer gives one-year all-cause mortality of 24.2% and 26.8% in high-risk candidates."
+    },
+    {
+      "groups": [],
+      "why": "No answer gives 11.0% versus 3.2% at 30 days in high-risk candidates. The pooled, one-year and device comparisons address different questions."
+    }
+  ],
+  "5": [
+    {
+      "groups": [],
+      "why": "1 gives the correct median dose reductions but the four-week mepolizumab schedule appears only in the excerpt."
+    },
+    {
+      "groups": [],
+      "why": "4 reports the two annualized rates. The requested 32% relative reduction requires a calculation and is absent from the answer."
+    },
+    {
+      "groups": [],
+      "why": "2 omits week 28. Its cited excerpt also does not establish medians for both schedules."
+    },
+    {
+      "groups": [],
+      "why": "3 gives both percentage decreases and dosing intervals but omits the 28-week duration and the initial dosing phase for the eight-week schedule."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          11
+        ]
+      ],
+      "why": "11 gives all four median monthly convulsive seizure counts. The question specifies Dravet, 20 mg/kg/day and 14 weeks for this endpoint, confirmed by the cited trial."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "All three report more overall withdrawals with cannabidiol in the two-arm Dravet trial. Placebo is the only comparator, and the question distinguishes overall from adverse-event withdrawals."
+    },
+    {
+      "groups": [],
+      "why": "6 and 14 report only placebo. Neither 41.9% nor 37.2% for the active doses appears in an answer."
+    },
+    {
+      "groups": [
+        [
+          1,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "why": "Both pairs give six and one adverse-event discontinuations by dose, using the trial’s 20-mg and 10-mg group names. The cited Lennox-Gastaut trial explicitly confirms these discontinuations were withdrawals."
+    }
+  ]
+}
