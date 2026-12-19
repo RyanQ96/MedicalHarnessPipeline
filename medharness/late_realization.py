@@ -46,7 +46,7 @@ def _lines(s, fid, item):
 
 
 def _flags(text, lines):
-    if (not isinstance(text, str) or len(sentences(text)) != 1
+    if (not isinstance(text, str) or "{" in text or "}" in text or len(sentences(text)) != 1
             or re.search(r"\[(?:[EV]?\d+)(?:[, ]+[EV]?\d+)*\]|\b(?:PMID|PMCID)\b", text)):
         return ["invalid_sentence"]
     flags = claims._guard(text, lines)

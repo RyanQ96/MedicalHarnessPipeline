@@ -73,6 +73,17 @@ class LateRealizationTest(TestCase):
                     self.assertEqual(realize(self.h, self.s, self.verified), self.raw)
             verifier.assert_not_called()
 
+    def test_json_fragments_revert_only_the_malformed_edit(self):
+        with patch("medharness.late_realization.LLM") as verifier:
+            for tail in (" {", "}"):
+                self.s.events.clear()
+                self.h.llm.chat.return_value = (dict(V1=self.edit + tail, V2=self.raw[1]["text"]), {})
+                result = realize(self.h, self.s, self.verified)
+                self.assertEqual(result, self.raw)
+                self.assertEqual(self.s.events[1]["flags"], ["invalid_sentence"])
+                self.assertEqual(self.s.events[2]["action"], "unchanged")
+            verifier.assert_not_called()
+
     def test_truncated_writer_returns_control(self):
         self.h.llm.chat.return_value = (dict(V1=self.edit), dict(finish="length"))
         self.assertEqual(realize(self.h, self.s, self.verified), self.raw)
