@@ -1,0 +1,449 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "4 gives the correct bleeding rates and risk difference, but describes a 6–12 month treatment range and omits initial heparin. The 12-month observation period is missing."
+    },
+    {
+      "groups": [
+        [
+          1,
+          3,
+          5
+        ]
+      ],
+      "why": "1 reports both bleeding rates, HR, CI and P=0.60. The matching arms in 3 identify Caravaggio and 5 specifies its six-month course."
+    },
+    {
+      "groups": [],
+      "why": "2 reports the correct recurrence estimates but gives the range of treatment durations without specifying a 12-month assessment."
+    },
+    {
+      "groups": [
+        [
+          3,
+          5
+        ]
+      ],
+      "why": "3 gives Caravaggio recurrence rates and the HR with its CI. The next sentence fixes the course at six months."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "1 states the IFM maintenance duration, both PFS medians, adjusted HR and RVD reference."
+    },
+    {
+      "groups": [],
+      "why": "5 gives both medians and the correctly oriented HR. Maintenance until progression or unacceptable toxicity appears only in the excerpt."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "why": "6 is self-contained. In the same IFM passage, either 1 or 2 identifies the trial and arms for the four-year comparison in 4."
+    },
+    {
+      "groups": [],
+      "why": "3 reports both five-year survival rates and a death HR with a CI. It leaves the conclusion about an overall survival benefit unstated."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "4 reports longer survival with pembrolizumab, P=0.005, the CPS cutoff and the HR with its CI. 1 gives the estimate alone without the significance test or a conclusion."
+    },
+    {
+      "groups": [],
+      "why": "5 reports the IC2/3 analysis but never defines the requested 5% tumor-infiltrating immune-cell cutoff. Only the excerpt defines it."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both sentences tie the correct grade 3–5 rates to the KEYNOTE-045 arms."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both sentences specify IMvigor211, the two treatment arms and the grade 3–4 treatment-related event rates."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "why": "4 identifies the distinctive 391-patient BRCA1/2 cohort and gives the PFS effect. 6 supplies the post-platinum response setting or 9 explicitly names the matching SOLO1 maintenance regimen."
+    },
+    {
+      "groups": [],
+      "why": "5 gives a qualitative niraparib PFS finding. The numerical niraparib estimates concern overall survival, and the requested PFS HR and CI are absent."
+    },
+    {
+      "groups": [],
+      "why": "1 gives the 806-patient PFS result and both regimens, but neither it nor the other PAOLA-1 statements identifies the post-response maintenance setting."
+    },
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "8 names PAOLA-1, specifies HRD-positive tumors without BRCA mutations and compares both regimens with the correct progression-or-death HR and CI."
+    }
+  ],
+  "5": [
+    {
+      "groups": [],
+      "why": "1 gives the six-month office difference, interval and P value in severe resistant hypertension, but never identifies which arms were compared or the subtraction order."
+    },
+    {
+      "groups": [],
+      "why": "Neither answer reports the 2018 office measurement or names the one-to-three-drug cohort."
+    },
+    {
+      "groups": [],
+      "why": "2 reports a rounded ambulatory estimate and nonsignificance. It omits the six-month assessment and the denervation versus sham arm order."
+    },
+    {
+      "groups": [],
+      "why": "Neither answer reports ambulatory results from the 2018 trial on one to three drugs."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "3 explicitly reports the ADRENAL ventilated septic shock cohort, arms, 90-day rates, nonsignificance, OR and CI."
+    },
+    {
+      "groups": [],
+      "why": "7 names APROCCHSS and reports its 90-day mortality rates and RR with CI, but gives neither a significance test nor the conclusion about statistical significance."
+    },
+    {
+      "groups": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "why": "3 establishes the ventilated cohort. Both 4 and 2 report faster recovery, the correct arm-specific medians and P<0.001 in that ADRENAL passage."
+    },
+    {
+      "groups": [
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "why": "7 identifies the APROCCHSS septic shock cohort and ordered arms. Each of 6, 9 and 5 adds the day-28 comparison and P value. The excerpt does not support the median label in 1."
+    }
+  ],
+  "7": [
+    {
+      "groups": [],
+      "why": "4 reports longer-term follow-up only. No answer gives the nine-month mortality result or the mixed-HIV cohort's relative risk."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The 520 HIV-positive adults distinguish the trial. 3 gives the arms, 12-month death HR, CI and P=0.22."
+    },
+    {
+      "groups": [],
+      "why": "The serious event counts for the earlier trial are absent. The safety data in 2 concern the HIV-positive cohort."
+    },
+    {
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "3 establishes the cohort of 520 HIV-positive adults, and 2 reports the affected participants, denominators and P=0.52 by arm."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "2 gives both BASICS event rates and the RR with CI. 3 identifies the six-hour window, defines the 90-day outcome and states the lack of significant benefit."
+    },
+    {
+      "groups": [],
+      "why": "4 gives the endpoint and estimates, but its control is unspecified. 3 describes a 12-hour window that the provided Chinese trial excerpts do not verify."
+    },
+    {
+      "groups": [],
+      "why": "1 gives the rate ratio and proportions but omits the 6–24 hour window, 90-day timing and medical-only comparator. The adjacent 90-day result concerns another trial."
+    },
+    {
+      "groups": [],
+      "why": "No answer reports either arm's result or the adjusted rate ratio for the original 0–4 cutoff."
+    }
+  ],
+  "9": [
+    {
+      "groups": [],
+      "why": "5 reports the male result only. No sentence reports the absence of a significant female effect in that study."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Each sentence identifies the B6 study and explicitly reports longer lifespan with SIRT6 overexpression in both sexes."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "3 gives the full male Sirt6 transgenic versus wild-type comparison with lower IGF1. The intervening B6 study leaves the generic transgenic males in 8 ambiguous."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Both name the aged SIRT6-transgenic cohort and connect maintained liver glucose production to better use of both lactate and glycerol, the two gluconeogenic precursors identified in the excerpt."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "8 identifies high-speed imaging and gives the ordered substeps of the 120° rotation. The opening of 2 gives the same sequence and names the study. 1 lacks an imaging or study identifier."
+    },
+    {
+      "groups": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "why": "8 or 2 identifies the high-speed imaging study. 7 or 3 explicitly ties ATP binding to the 90° movement and cites the supporting observation. The excerpts cited by 2 alone omit this attribution."
+    },
+    {
+      "groups": [],
+      "why": "5 reports longer dwells in the two conditions but fails to specify ATP as the mutant substrate. The mutant hydrolyzing ATPγS in 12 is a distinct experiment."
+    },
+    {
+      "groups": [
+        [
+          12
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "why": "12 identifies the mutant ATPγS experiment, dwell and 1-ms event. Alternatively, 5 identifies the perturbation experiment or 2 identifies the 2003 study, with 4, 11 or 6 supporting the 1-ms timing. The citations to 2 alone omit timing."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Either sentence identifies Nanog iPS clones and gives seven yielding adult chimeras and one showing germline transmission."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "why": "4 and 5 each link the Nanog-selected offspring to the tumor fraction and c-Myc reactivation. 6 gives the outcome with the Nanog cohort supplied by 3 or 2."
+    },
+    {
+      "groups": [
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "why": "1 states the significant reduction in non-iPS cells. The neighboring Myc-omission descriptions in 7 and 8 or the explicit protocol description in 5 identify the modification."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Each identifies the Myc-free iPS protocol and reports no tumors in derived mice during the study period."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "why": "4 explicitly links the 2020 model and midbrain conversion to PTBP1 depletion. 2 or 7 identifies the matched chemical Parkinson's model as a mouse experiment."
+    },
+    {
+      "groups": [
+        [
+          9
+        ]
+      ],
+      "why": "9 gives the distinctive in vivo experiment with efficient PTBP1 knockdown and no conversion of genetically traced resident astrocytes. The shorter repeats omit the knockdown condition."
+    },
+    {
+      "groups": [],
+      "why": "1 correctly reports the model, intervention and negative result in both regions. No answer describes tracing reactive astrocytes in that model, and the 2021 tracing result belongs to another study."
+    },
+    {
+      "groups": [
+        [
+          1,
+          10
+        ]
+      ],
+      "why": "1 identifies the 6-OHDA study. In the same passage 10 explicitly reports observed leakage to nearby neurons. 5 reports a possibility and 6 goes beyond the excerpt by assigning a dopaminergic identity."
+    }
+  ]
+}

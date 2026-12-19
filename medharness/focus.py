@@ -222,6 +222,8 @@ def read_window(h, s, keys, kind, cfg):
     """Reserve each abstract, then add ranked body sentences with local context in source order."""
     start = time.time()
     old = list(dict.fromkeys(i for a in s.answer for i in a["spans"]))
+    if getattr(h, "cfg", {}).get("draft_ablation") == "B":
+        old = next(e["retained"] for e in reversed(s.events) if e["stage"] == "draft_ablation")
     words = set(stems(s.question))
     hints = set(stems(" ".join(s.plan["facets"])))
     groups = {}
@@ -464,8 +466,8 @@ def synthesize(h, s, window, retained):
     proposal = compose(h, s, kind, cfg)
     s.evidence = list(dict.fromkeys(s.evidence + retained))
     if not proposal:
-        s.log("compose", time.time(), answer=original, sentences=len(original), kept_previous=True,
-              note="empty focus proposal")
+        s.log("compose", time.time(), answer=original, sentences=len(original),
+              kept_previous=h.cfg.get("draft_ablation") not in ("B", "C"), note="empty focus proposal")
         return s
     s.answer = proposal
     h.verify(s)

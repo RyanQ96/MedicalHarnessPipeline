@@ -483,6 +483,17 @@ class Harness:
         s.log("compose", t0, usage, sentences=len(answer), changes=changes, decisions=decisions, answer=answer)
 
     # ------------------------------------------------------------ loop
+    def _draft_arm(self):
+        """The draft study intervenes only on the single-write, zero-round path."""
+        arm = self.cfg.get("draft_ablation", "A")
+        if arm not in ("A", "B", "C"):
+            raise ValueError("Unknown draft ablation arm")
+        if arm != "A" and (self.cfg["policy"].get("max_rounds", 0) or any(
+                self.cfg.get(k, {}).get("early_recompositions", 0)
+                for k in ("condition_graph", "question_graph"))):
+            raise ValueError("Draft ablation requires one initial opportunity and no policy rounds")
+        return arm
+
     def draft(self, qid, question, plan=None):
         """Checkpoint immediately before any optional acquisition actions."""
         s = State(qid, question)
@@ -493,10 +504,19 @@ class Harness:
             s.log("plan", time.time(), plan=s.plan, replay=True)
         self.retrieve(s, s.plan["queries"] + [question], tag="initial")
         self.select(s)
-        self.compose(s)
+        if self._draft_arm() != "C":
+            self.compose(s)
         return s
 
     def from_draft(self, s):
+        arm = self._draft_arm()
+        if arm != "A":
+            if any(e["stage"] in ("claim_decision", "draft_ablation") for e in s.events):
+                raise ValueError("Draft ablation requires a fresh checkpoint")
+            drafts = [e for e in s.events if e["stage"] == "compose"]
+            if len(drafts) != int(arm == "B") or (arm == "C" and s.answer):
+                raise ValueError("Unexpected initial draft for arm " + arm)
+            initial = list(s.evidence)
         choose = policy.POLICIES[self.cfg["policy"]["name"]]
         for _ in range(self.cfg["policy"].get("max_rounds", 0)):
             t0 = time.time()
@@ -508,8 +528,19 @@ class Harness:
             policy.execute(self, s, action)
             self.select(s)
             self.compose(s)
-        self.verify(s)
-        return s, bool(self.cfg.get("expansion") and self.acquire(s))
+        if arm != "C":
+            self.verify(s)
+        acquired = bool(self.cfg.get("expansion") and self.acquire(s))
+        if arm != "A":
+            # Expansion has consumed B's citations. Keep only their IDs for the deep
+            # window. Clearing prose here also disables accidental kept_previous reuse.
+            retained = list(dict.fromkeys(i for row in s.answer for i in row["spans"]))
+            s.log("draft_ablation", time.time(), arm=arm, draft_sentences=len(s.answer),
+                  retained=retained, acquired=acquired)
+            s.answer = []
+            if not acquired:
+                s.evidence = initial
+        return s, acquired
 
     def initial(self, qid, question, plan=None):
         return self.from_draft(self.draft(qid, question, plan))
@@ -545,6 +576,9 @@ class Harness:
         return state
 
     def finish_initial(self, s, acquired):
+        ablated = self.cfg.get("draft_ablation") in ("B", "C")
+        if ablated:
+            window = list(s.evidence)
         if acquired:
             if self.cfg.get("focus"):
                 from . import focus
@@ -554,6 +588,14 @@ class Harness:
                 adaptive.update(self, s)
             else:
                 self.update(s, incremental=bool(self.cfg.get("revision")))
+        if ablated and not s.answer and (not acquired or s.events[-1].get("note") == "empty focus proposal"):
+            # No early answer is available as a fallback. Give the generic writer
+            # the last usable window once. finalize checks the new A candidates.
+            s.evidence = window
+            s.log("draft_fallback", time.time(), spans=list(window),
+                  reason="empty focus proposal" if acquired else "no expansion evidence")
+            self.compose(s)
+            self.verify(s)
         return self.finalize(s)
 
     def finalize(self, s):

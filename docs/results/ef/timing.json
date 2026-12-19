@@ -1,0 +1,66 @@
+[
+  {
+    "qid": "W17_EXT_01",
+    "arm": "A",
+    "repeat": 1,
+    "elapsed": 38.639,
+    "sentences": 7,
+    "route": "focused"
+  },
+  {
+    "qid": "W17_EXT_02",
+    "arm": "A",
+    "repeat": 1,
+    "elapsed": 28.976,
+    "sentences": 4,
+    "route": "clinical"
+  },
+  {
+    "qid": "W17_EXT_01",
+    "arm": "A",
+    "repeat": 2,
+    "elapsed": 32.4,
+    "sentences": 8,
+    "route": "focused"
+  },
+  {
+    "qid": "W17_EXT_02",
+    "arm": "A",
+    "repeat": 2,
+    "elapsed": 34.525,
+    "sentences": 3,
+    "route": "clinical"
+  },
+  {
+    "qid": "W17_EXT_01",
+    "arm": "C",
+    "repeat": 1,
+    "elapsed": 31.638,
+    "sentences": 6,
+    "route": "focused"
+  },
+  {
+    "qid": "W17_EXT_02",
+    "arm": "C",
+    "repeat": 1,
+    "elapsed": 26.649,
+    "sentences": 6,
+    "route": "clinical"
+  },
+  {
+    "qid": "W17_EXT_01",
+    "arm": "C",
+    "repeat": 2,
+    "elapsed": 30.188,
+    "sentences": 5,
+    "route": "focused"
+  },
+  {
+    "qid": "W17_EXT_02",
+    "arm": "C",
+    "repeat": 2,
+    "elapsed": 24.994,
+    "sentences": 7,
+    "route": "clinical"
+  }
+]

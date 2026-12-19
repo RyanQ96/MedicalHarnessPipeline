@@ -1,0 +1,450 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "Only the 6–12 month treatment range is given. Neither fixed 12-month ascertainment nor the initial heparin step is stated."
+    },
+    {
+      "groups": [
+        [
+          1,
+          3,
+          5
+        ]
+      ],
+      "why": "The bleeding rates, HR, CI and P=0.60 are linked to Caravaggio by the adjacent apixaban comparison and its six-month duration."
+    },
+    {
+      "groups": [],
+      "why": "The recurrence percentages and risk difference match, but a variable treatment course does not establish the 12-month outcome window."
+    },
+    {
+      "groups": [
+        [
+          3,
+          5
+        ]
+      ],
+      "why": "The named trial and recurrence rates, HR and CI pair with the following six-month duration."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The IFM sentence includes one year of maintenance, the two PFS medians and the adjusted HR with RVD as reference."
+    },
+    {
+      "groups": [],
+      "why": "Maintenance until progression or unacceptable toxicity appears only in the cited methods."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "why": "One sentence names IFM and gives both four-year rates and the null result. The other rate sentence can also use the IFM context of either preceding comparison."
+    },
+    {
+      "groups": [],
+      "why": "The five-year percentages and death HR are reported, but the answer leaves the conclusion about an overall survival benefit unstated."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The named CPS ≥10% comparison reports longer median survival, HR 0.57 with its interval and P=0.005."
+    },
+    {
+      "groups": [],
+      "why": "IC2/3 is given without the requested ≥5% tumor-infiltrating immune-cell cutoff, which appears only in the methods."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both KEYNOTE-045 comparisons explicitly give grade 3–5 treatment-related rates of 15.0% and 49.4% by arm."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both IMvigor211 safety statements give the grade 3–4 treatment-related rates of 20% and 43% for the correct arms."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "why": "The 391-patient BRCA1/2 cohort and PFS estimate identify SOLO1. Either the post-platinum response setting or the matching named maintenance cohort establishes the treatment setting."
+    },
+    {
+      "groups": [],
+      "why": "The niraparib statements give a qualitative PFS benefit or later OS estimates. None reports the initial PFS HR and CI."
+    },
+    {
+      "groups": [
+        [
+          1,
+          8
+        ]
+      ],
+      "why": "The 806-patient PFS comparison gives both regimens and the overall HR and interval. The adjacent matching PAOLA-1 subgroup names the study and cites its first-line maintenance report."
+    },
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "The named HRD-positive, BRCA-negative PAOLA-1 subgroup gives both combination arms, the progression endpoint and HR 0.43 with its interval."
+    }
+  ],
+  "5": [
+    {
+      "groups": [],
+      "why": "The office estimate, interval and six-month time are present, but neither answer names the arms or the denervation-minus-sham contrast."
+    },
+    {
+      "groups": [],
+      "why": "Neither answer reports the office effect for the trial on one to three drugs."
+    },
+    {
+      "groups": [],
+      "why": "The rounded SYMPLICITY ambulatory result lacks both the six-month assessment and the arm order."
+    },
+    {
+      "groups": [],
+      "why": "No ambulatory result is given for the trial on one to three drugs."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "ADRENAL is identified as the ventilated septic shock cohort and the 90-day percentages, OR, CI and null result are explicit."
+    },
+    {
+      "groups": [],
+      "why": "The APROCCHSS rates, RR and CI are present. The answer leaves statistical significance unstated and omits the source's P=0.03."
+    },
+    {
+      "groups": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "The ventilated cohort is specified in the ADRENAL introduction. Each shock-duration comparison supplies the arms, 3 versus 4 days and P<0.001."
+    },
+    {
+      "groups": [
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "why": "The APROCCHSS introduction establishes septic shock and arm order for each day-28 count and P value. The separate claim that the counts are medians lacks excerpt support."
+    }
+  ],
+  "7": [
+    {
+      "groups": [],
+      "why": "The 545-person Vietnamese follow-up reports two- and five-year survival only. The nine-month relative risk is missing."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The 520 HIV-positive adults distinguish this trial. The 12-month comparison reports the HR, CI and P=0.22."
+    },
+    {
+      "groups": [],
+      "why": "The earlier Vietnamese trial's serious event counts and P value are absent."
+    },
+    {
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "The adjacent HIV-positive cohort description anchors the arm-specific counts and denominators with P=0.52."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "The BASICS estimate pairs with the six-hour window, day-90 Rankin definition and explicit absence of a significant benefit."
+    },
+    {
+      "groups": [],
+      "why": "The answer pairs the correct rates and adjusted ratio with a 12-hour window, but the excerpts omit that window and neither the trial statement nor its excerpts identify the control as medical care."
+    },
+    {
+      "groups": [],
+      "why": "The 217-patient comparison gives the correct percentages and adjusted ratio but omits the 6–24 hour window and the 90-day endpoint time."
+    },
+    {
+      "groups": [],
+      "why": "No answer reports the original Rankin 0–4 analysis or its changed significance."
+    }
+  ],
+  "9": [
+    {
+      "groups": [],
+      "why": "The male lifespan advantage is stated, but neither answer gives the corresponding female null result for that study."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both formulations identify the B6 study and report lifespan extension in both sexes with SIRT6 overexpression."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "why": "The detailed male Sirt6 comparison names both groups and the lower serum IGF1. The shorter comparison needs the matching male transgenic versus wild-type mouse context."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Both aged SIRT6 mouse statements link preserved hepatic glucose production to improved use of both gluconeogenic substrates. Lactate alone is insufficient."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "The distinctive 120° partition into 90° then 30° matches the imaging excerpt in each case. The 80° and 40° results concern different experiments."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both cite the binding attribution for the 90° movement and distinguish the 30° product-release step. Sentence 2 lacks the binding attribution in its cited excerpts."
+    },
+    {
+      "groups": [],
+      "why": "The two preparations and longer dwells appear, but ATP as the mutant substrate is left unstated. The later mutant ATPγS test is a separate experiment."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "why": "The catalytic dwell descriptions and mutant timing result support the approximately 1 ms placement. The one-of-two-events statement also supplies timing for either cited interim-dwell localization."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both Nanog clone statements identify seven adult-chimera clones and one germline transmission."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "why": "The Nanog-linked or dated statements give the fraction and mechanism directly. Either clone account supplies the antecedent for the shorter offspring statement."
+    },
+    {
+      "groups": [
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "why": "The reduction in background cells requires the accompanying description of the modified protocol as omitting Myc."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Each statement links the Myc-free iPS cells to no observed tumors during the study period."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "why": "The dated synthesis supplies PTBP1 depletion. Either account of the chemically induced mouse model establishes the species and the same midbrain conversion."
+    },
+    {
+      "groups": [
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "why": "Sentence 9 states the efficient in vivo PTBP1 knockdown and negative tracing result. Each companion identifies the same resident-astrocyte analysis and cites the mouse-brain methods."
+    },
+    {
+      "groups": [],
+      "why": "The lesion model, both regions and negative result are given, but only the cited methods specify lineage tracing of reactive astrocytes."
+    },
+    {
+      "groups": [
+        [
+          1,
+          10
+        ]
+      ],
+      "why": "The 6-OHDA description anchors the observed leakage to nearby neurons. The cited account only raises leakage specifically into endogenous dopaminergic neurons as a possibility."
+    }
+  ]
+}

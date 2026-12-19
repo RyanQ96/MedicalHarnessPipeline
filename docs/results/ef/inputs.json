@@ -1,0 +1,545 @@
+{
+  "questions": [
+    {
+      "id": "W17_EXT_01",
+      "question": "For cancer-associated venous thromboembolism, did Hokusai VTE Cancer and Caravaggio both find an increase in major bleeding with an oral anticoagulant versus dalteparin? Identify the oral drug and observation period in each trial. For major bleeding and recurrent venous thromboembolism separately, give both arm percentages and the reported effect estimate with its 95% confidence interval, using risk differences for Hokusai VTE Cancer and hazard ratios for Caravaggio.",
+      "prefix_sha256": "38a78877fef4cb80e418ce05aac796b12eca8406173ca7aa50137554cb361505",
+      "targets": [
+        {
+          "id": "1.1",
+          "text": "In Hokusai VTE Cancer, major bleeding over 12 months was more frequent with edoxaban after initial heparin than with dalteparin (6.9% vs 4.0%, risk difference +2.9 percentage points, 95% CI +0.1 to +5.6).",
+          "pmid": "29231094",
+          "spans": [
+            "29231094#a8"
+          ],
+          "excerpt": "Major bleeding occurred in 36 patients (6.9%) in the edoxaban group and in 21 patients (4.0%) in the dalteparin group (difference in risk, 2.9 percentage points; 95% CI, 0.1 to 5.6)."
+        },
+        {
+          "id": "1.2",
+          "text": "In Caravaggio, major bleeding over 6 months showed no significant increase with apixaban versus dalteparin (3.8% vs 4.0%, HR 0.82, 95% CI 0.40 to 1.69).",
+          "pmid": "32223112",
+          "spans": [
+            "32223112#a8"
+          ],
+          "excerpt": "Major bleeding occurred in 22 patients (3.8%) in the apixaban group and in 23 patients (4.0%) in the dalteparin group (hazard ratio, 0.82; 95% CI, 0.40 to 1.69; P = 0.60)."
+        },
+        {
+          "id": "1.3",
+          "text": "In Hokusai VTE Cancer, recurrent venous thromboembolism over 12 months occurred in 7.9% with edoxaban and 11.3% with dalteparin (risk difference -3.4 percentage points, 95% CI -7.0 to +0.2).",
+          "pmid": "29231094",
+          "spans": [
+            "29231094#a7"
+          ],
+          "excerpt": "Recurrent venous thromboembolism occurred in 41 patients (7.9%) in the edoxaban group and in 59 patients (11.3%) in the dalteparin group (difference in risk, -3.4 percentage points; 95% CI, -7.0 to 0.2)."
+        },
+        {
+          "id": "1.4",
+          "text": "In Caravaggio, recurrent venous thromboembolism over 6 months occurred in 5.6% with apixaban and 7.9% with dalteparin (HR 0.63, 95% CI 0.37 to 1.07).",
+          "pmid": "32223112",
+          "spans": [
+            "32223112#a7"
+          ],
+          "excerpt": "RESULTS: Recurrent venous thromboembolism occurred in 32 of 576 patients (5.6%) in the apixaban group and in 46 of 579 patients (7.9%) in the dalteparin group (hazard ratio, 0.63; 95% confidence interval [CI], 0.37 to 1.07; P<0.001 for noninferiority)."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_02",
+      "question": "In newly diagnosed multiple myeloma, what did IFM 2009 and DETERMINATION find about adding upfront autologous transplantation to lenalidomide, bortezomib and dexamethasone (RVD)? For each trial, give the planned duration of lenalidomide maintenance, the median progression-free survival by arm and the reported hazard ratio for progression or death, specifying the reference arm. Was there an overall survival benefit at four years in IFM 2009 or five years in DETERMINATION? Give the survival percentages for both arms.",
+      "prefix_sha256": "5260709f68f97a9e53062968d22a8085c2d892ffcc9bd63e941ea6ba04807dae",
+      "targets": [
+        {
+          "id": "2.1",
+          "text": "In IFM 2009, with one year of lenalidomide maintenance, median progression-free survival was 50 months with transplantation versus 36 months with RVD alone (adjusted HR for progression or death 0.65, RVD alone as reference).",
+          "pmid": "28379796",
+          "spans": [
+            "28379796#a5"
+          ],
+          "excerpt": "RESULTS: Median progression-free survival was significantly longer in the group that underwent transplantation than in the group that received RVD alone (50 months vs. 36 months; adjusted hazard ratio for disease progression or death, 0.65; P<0.001)."
+        },
+        {
+          "id": "2.2",
+          "text": "In DETERMINATION, with lenalidomide maintenance until progression or unacceptable toxicity, median progression-free survival was 46.2 months with RVD alone versus 67.5 months with transplantation (HR for progression or death 1.53, transplantation as reference).",
+          "pmid": "35660812",
+          "spans": [
+            "35660812#a5"
+          ],
+          "excerpt": "RESULTS: Among 357 patients in the RVD-alone group and 365 in the transplantation group, at a median follow-up of 76.0 months, 328 events of disease progression or death occurred; the risk was 53% higher in the RVD-alone group than in the transplantation group (hazard ratio, 1.53; 95% confidence interval [CI], 1.23 to 1.91; P<0.001); median progression-free survival was 46.2 months and 67.5 months."
+        },
+        {
+          "id": "2.3",
+          "text": "In IFM 2009, four-year overall survival was 81% with transplantation and 82% with RVD alone, with no significant difference.",
+          "pmid": "28379796",
+          "spans": [
+            "28379796#a8"
+          ],
+          "excerpt": "Overall survival at 4 years did not differ significantly between the transplantation group and the RVD-alone group (81% and 82%, respectively)."
+        },
+        {
+          "id": "2.4",
+          "text": "In DETERMINATION, five-year overall survival was 79.2% with RVD alone and 80.7% with transplantation, with no demonstrated overall survival benefit.",
+          "pmid": "35660812",
+          "spans": [
+            "35660812#a6",
+            "35660812#a7",
+            "35660812#a8",
+            "35660812#a9"
+          ],
+          "excerpt": "The percentage of patients with a partial response or better was 95.0% in the RVD-alone group and 97.5% in the transplantation group (P = 0.55); 42.0% and 46.8%, respectively, had a complete response or better (P = 0.99). Treatment-related adverse events of grade 3 or higher occurred in 78.2% and 94.2%, respectively; 5-year survival was 79.2% and 80.7% (hazard ratio for death, 1.10; 95% CI, 0.73 to 1.65).\nCONCLUSIONS: Among adults with multiple myeloma, RVD plus ASCT was associated with longer progression-free survival than RVD alone. No overall survival benefit was observed."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_03",
+      "question": "After platinum therapy for advanced urothelial cancer, did KEYNOTE-045 and IMvigor211 both show longer overall survival with checkpoint inhibition than with chemotherapy in their respective high PD-L1 groups? Identify each drug and PD-L1 cutoff, then give the subgroup hazard ratio for death with its 95% confidence interval. For the broader safety comparison in each report, what percentages in each arm had severe treatment-related adverse events, and which grades did the report count?",
+      "prefix_sha256": "de716b7afa95fab497765706d5d321bfc0d851902047465d0f71ef9e38073de7",
+      "targets": [
+        {
+          "id": "3.1",
+          "text": "In KEYNOTE-045, patients with a PD-L1 combined positive score of at least 10% had significantly longer overall survival on pembrolizumab than on chemotherapy (HR for death 0.57, 95% CI 0.37 to 0.88).",
+          "pmid": "28212060",
+          "spans": [
+            "28212060#a4"
+          ],
+          "excerpt": "The median overall survival among patients who had a tumor PD-L1 combined positive score of 10% or more was 8.0 months (95% CI, 5.0 to 12.3) in the pembrolizumab group, as compared with 5.2 months (95% CI, 4.0 to 7.4) in the chemotherapy group (hazard ratio, 0.57; 95% CI, 0.37 to 0.88; P=0.005)."
+        },
+        {
+          "id": "3.2",
+          "text": "In IMvigor211, among patients with PD-L1 expression on at least 5% of tumor-infiltrating immune cells (IC2/3), atezolizumab did not significantly prolong overall survival versus chemotherapy (stratified HR for death 0.87, 95% CI 0.63 to 1.21).",
+          "pmid": "29268948",
+          "spans": [
+            "29268948#a10"
+          ],
+          "excerpt": "In the IC2/3 population (n=234), overall survival did not differ significantly between patients in the atezolizumab group and those in the chemotherapy group (median 11·1 months [95% CI 8·6-15·5; n=116] vs 10·6 months [8·4-12·2; n=118]; stratified hazard ratio [HR] 0·87, 95% CI 0·63-1·21; p=0·41), thus precluding further formal statistical analysis."
+        },
+        {
+          "id": "3.3",
+          "text": "KEYNOTE-045 reported grade 3 to 5 treatment-related adverse events in 15.0% of patients receiving pembrolizumab versus 49.4% receiving chemotherapy.",
+          "pmid": "28212060",
+          "spans": [
+            "28212060#a6"
+          ],
+          "excerpt": "Fewer treatment-related adverse events of any grade were reported in the pembrolizumab group than in the chemotherapy group (60.9% vs. 90.2%); there were also fewer events of grade 3, 4, or 5 severity reported in the pembrolizumab group than in the chemotherapy group (15.0% vs. 49.4%)."
+        },
+        {
+          "id": "3.4",
+          "text": "IMvigor211 reported grade 3 to 4 treatment-related adverse events in 20% of patients receiving atezolizumab versus 43% receiving chemotherapy.",
+          "pmid": "29268948",
+          "spans": [
+            "29268948#a13"
+          ],
+          "excerpt": "In the intention-to-treat population, patients receiving atezolizumab had fewer grade 3-4 treatment-related adverse events than did those receiving chemotherapy (91 [20%] of 459 vs 189 [43%] of 443 patients), and fewer adverse events leading to treatment discontinuation (34 [7%] vs 78 [18%] patients)."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_04",
+      "question": "What did the initial SOLO1, PRIMA and PAOLA-1 reports show about PARP inhibitor maintenance after a response to first-line platinum therapy for advanced ovarian cancer? For each trial's full study population, identify the treatment and control regimens and give the hazard ratio for progression or death with its 95% confidence interval. Specify the BRCA eligibility restriction in SOLO1. In PAOLA-1, did patients with homologous recombination deficiency but no tumor BRCA mutation also benefit? Give that subgroup's hazard ratio and 95% confidence interval.",
+      "prefix_sha256": "21817c7a45856e88baeb376937f14f29c1ae4f7dc616471f766de3ae530212fb",
+      "targets": [
+        {
+          "id": "4.1",
+          "text": "In SOLO1, which required a BRCA1 or BRCA2 mutation, maintenance olaparib reduced the hazard of progression or death versus placebo (HR 0.30, 95% CI 0.23 to 0.41).",
+          "pmid": "30345884",
+          "spans": [
+            "30345884#a7"
+          ],
+          "excerpt": "After a median follow-up of 41 months, the risk of disease progression or death was 70% lower with olaparib than with placebo (Kaplan-Meier estimate of the rate of freedom from disease progression and from death at 3 years, 60% vs. 27%; hazard ratio for disease progression or death, 0.30; 95% confidence interval, 0.23 to 0.41; P<0.001)."
+        },
+        {
+          "id": "4.2",
+          "text": "In the overall PRIMA population, maintenance niraparib reduced the hazard of progression or death versus placebo (HR 0.62, 95% CI 0.50 to 0.76).",
+          "pmid": "31562799",
+          "spans": [
+            "31562799#a6",
+            "31562799#a7"
+          ],
+          "excerpt": "Among the patients in this category, the median progression-free survival was significantly longer in the niraparib group than in the placebo group (21.9 months vs. 10.4 months; hazard ratio for disease progression or death, 0.43; 95% confidence interval [CI], 0.31 to 0.59; P<0.001). In the overall population, the corresponding progression-free survival was 13.8 months and 8.2 months (hazard ratio, 0.62; 95% CI, 0.50 to 0.76; P<0.001)."
+        },
+        {
+          "id": "4.3",
+          "text": "In the overall PAOLA-1 population, maintenance olaparib plus bevacizumab reduced the hazard of progression or death versus placebo plus bevacizumab (HR 0.59, 95% CI 0.49 to 0.72).",
+          "pmid": "31851799",
+          "spans": [
+            "31851799#a8"
+          ],
+          "excerpt": "After a median follow-up of 22.9 months, the median progression-free survival was 22.1 months with olaparib plus bevacizumab and 16.6 months with placebo plus bevacizumab (hazard ratio for disease progression or death, 0.59; 95% confidence interval [CI], 0.49 to 0.72; P<0.001)."
+        },
+        {
+          "id": "4.4",
+          "text": "In the PAOLA-1 subgroup with homologous recombination deficiency and no tumor BRCA mutation, adding olaparib to bevacizumab also reduced the hazard of progression or death versus placebo plus bevacizumab (HR 0.43, 95% CI 0.28 to 0.66).",
+          "pmid": "31851799",
+          "spans": [
+            "31851799#a9"
+          ],
+          "excerpt": "The hazard ratio (olaparib group vs. placebo group) for disease progression or death was 0.33 (95% CI, 0.25 to 0.45) in patients with tumors positive for homologous-recombination deficiency (HRD), including tumors that had BRCA mutations (median progression-free survival, 37.2 vs. 17.7 months), and 0.43 (95% CI, 0.28 to 0.66) in patients with HRD-positive tumors that did not have BRCA mutations (median progression-free survival, 28.1 vs. 16.6 months)."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_05",
+      "question": "In people taking antihypertensive medication, did renal denervation lower systolic blood pressure more than a sham procedure at six months? Compare the 2014 trial in severe resistant hypertension with the 2018 proof-of-concept trial in uncontrolled hypertension on one to three drugs. For both office and 24-hour ambulatory readings in each trial, give the between-group difference in change from baseline in mm Hg (denervation minus sham), its 95% confidence interval and whether the difference was significant.",
+      "prefix_sha256": "c11c017ae562313da5e1b8a42c6df91d11afc9bed34299a51f2090afdcf8d0fc",
+      "targets": [
+        {
+          "id": "5.1",
+          "text": "In the 2014 severe resistant hypertension trial, the six-month difference in office systolic blood pressure change with renal denervation versus sham was -2.39 mm Hg (95% CI -6.89 to 2.12). Superiority was not established.",
+          "pmid": "24678939",
+          "spans": [
+            "24678939#a7"
+          ],
+          "excerpt": "The mean (±SD) change in systolic blood pressure at 6 months was -14.13±23.93 mm Hg in the denervation group as compared with -11.74±25.94 mm Hg in the sham-procedure group (P<0.001 for both comparisons of the change from baseline), for a difference of -2.39 mm Hg (95% confidence interval [CI], -6.89 to 2.12; P=0.26 for superiority with a margin of 5 mm Hg)."
+        },
+        {
+          "id": "5.2",
+          "text": "In the 2018 trial on one to three drugs, office systolic blood pressure fell significantly more with renal denervation than with sham at six months (difference -6.8 mm Hg, 95% CI -12.5 to -1.1).",
+          "pmid": "29803589",
+          "spans": [
+            "29803589#a14"
+          ],
+          "excerpt": "The change in blood pressure was significantly greater at 6 months in the renal denervation group than the sham-control group for office systolic blood pressure (difference -6·8 mm Hg, 95% CI -12·5 to -1·1; p=0·0205), 24 h systolic blood pressure (difference -7·4 mm Hg, -12·5 to -2·3; p=0·0051), office diastolic blood pressure (difference -3·5 mm Hg, -7·0 to -0·0; p=0·0478), and 24 h diastolic blood pressure (difference -4·1 mm Hg, -7·8 to -0·4; p=0·0292)."
+        },
+        {
+          "id": "5.3",
+          "text": "In the 2014 severe resistant hypertension trial, the six-month difference in 24-hour ambulatory systolic blood pressure change with renal denervation versus sham was -1.96 mm Hg (95% CI -4.97 to 1.06). Superiority was not established.",
+          "pmid": "24678939",
+          "spans": [
+            "24678939#a8"
+          ],
+          "excerpt": "The change in 24-hour ambulatory systolic blood pressure was -6.75±15.11 mm Hg in the denervation group and -4.79±17.25 mm Hg in the sham-procedure group, for a difference of -1.96 mm Hg (95% CI, -4.97 to 1.06; P=0.98 for superiority with a margin of 2 mm Hg)."
+        },
+        {
+          "id": "5.4",
+          "text": "In the 2018 trial on one to three drugs, 24-hour ambulatory systolic blood pressure fell significantly more with renal denervation than with sham at six months (difference -7.4 mm Hg, 95% CI -12.5 to -2.3).",
+          "pmid": "29803589",
+          "spans": [
+            "29803589#a14"
+          ],
+          "excerpt": "The change in blood pressure was significantly greater at 6 months in the renal denervation group than the sham-control group for office systolic blood pressure (difference -6·8 mm Hg, 95% CI -12·5 to -1·1; p=0·0205), 24 h systolic blood pressure (difference -7·4 mm Hg, -12·5 to -2·3; p=0·0051), office diastolic blood pressure (difference -3·5 mm Hg, -7·0 to -0·0; p=0·0478), and 24 h diastolic blood pressure (difference -4·1 mm Hg, -7·8 to -0·4; p=0·0292)."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_06",
+      "question": "Did the two large 2018 placebo-controlled trials of hydrocortisone for septic shock agree on survival and circulatory recovery? Compare hydrocortisone alone in mechanically ventilated patients with hydrocortisone plus fludrocortisone in adults. For each trial give 90-day mortality by arm, the reported relative effect measure and its 95% confidence interval. Also compare median shock duration by arm in the first trial and vasopressor-free days through day 28 by arm in the second, with the P value for each recovery outcome.",
+      "prefix_sha256": "9a2878446c6c7c65719ff14fdc1e6f5297993a0127c7769fb86d11e3a595bac5",
+      "targets": [
+        {
+          "id": "6.1",
+          "text": "In mechanically ventilated patients with septic shock, 90-day mortality was 27.9% with hydrocortisone alone and 28.8% with placebo (odds ratio 0.95, 95% CI 0.82 to 1.10), a nonsignificant difference.",
+          "pmid": "29347874",
+          "spans": [
+            "29347874#a5"
+          ],
+          "excerpt": "At 90 days, 511 patients (27.9%) in the hydrocortisone group and 526 (28.8%) in the placebo group had died (odds ratio, 0.95; 95% confidence interval [CI], 0.82 to 1.10; P=0.50)."
+        },
+        {
+          "id": "6.2",
+          "text": "In the combination trial in adults with septic shock, 90-day mortality was significantly lower with hydrocortisone plus fludrocortisone than with placebo (43.0% versus 49.1%, relative risk 0.88, 95% CI 0.78 to 0.99).",
+          "pmid": "29490185",
+          "spans": [
+            "29490185#a7",
+            "29490185#a8"
+          ],
+          "excerpt": "RESULTS: Among the 1241 patients included in the trial, the 90-day mortality was 43.0% (264 of 614 patients) in the hydrocortisone-plus-fludrocortisone group and 49.1% (308 of 627 patients) in the placebo group (P=0.03). The relative risk of death in the hydrocortisone-plus-fludrocortisone group was 0.88 (95% confidence interval, 0.78 to 0.99)."
+        },
+        {
+          "id": "6.3",
+          "text": "In the mechanically ventilated cohort, shock resolved faster with hydrocortisone alone than with placebo (median duration 3 versus 4 days, P<0.001).",
+          "pmid": "29347874",
+          "spans": [
+            "29347874#a7"
+          ],
+          "excerpt": "Patients who had been assigned to receive hydrocortisone had faster resolution of shock than those assigned to the placebo group (median duration, 3 days [interquartile range, 2 to 5] vs. 4 days [interquartile range, 2 to 9]; hazard ratio, 1.32; 95% CI, 1.23 to 1.41; P<0.001)."
+        },
+        {
+          "id": "6.4",
+          "text": "Adults with septic shock given hydrocortisone plus fludrocortisone had more vasopressor-free days through day 28 than those given placebo (17 versus 15 days, P<0.001).",
+          "pmid": "29490185",
+          "spans": [
+            "29490185#a10"
+          ],
+          "excerpt": "The number of vasopressor-free days to day 28 was significantly higher in the hydrocortisone-plus-fludrocortisone group than in the placebo group (17 vs. 15 days, P<0.001), as was the number of organ-failure-free days (14 vs. 12 days, P=0.003)."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_07",
+      "question": "How consistent were the survival and safety findings for adjunctive dexamethasone versus placebo in tuberculous meningitis? Compare the 2004 Vietnamese trial of adolescents and adults with or without HIV with the 2023 trial of adults with HIV in Vietnam and Indonesia. For each overall trial population, give the mortality follow-up period, the reported relative effect on death with its 95% confidence interval, and the serious adverse event counts with arm denominators and P value. Indicate which differences were statistically significant.",
+      "prefix_sha256": "dfb503d04ee22b69684184454027d3462d62aaad42ec5a04ebc6acc6c720185f",
+      "targets": [
+        {
+          "id": "7.1",
+          "text": "In the 2004 Vietnamese trial including patients with and without HIV, adjunctive dexamethasone significantly reduced nine-month mortality versus placebo (relative risk 0.69, 95% CI 0.52 to 0.92).",
+          "pmid": "15496623",
+          "spans": [
+            "15496623#a6"
+          ],
+          "excerpt": "Treatment with dexamethasone was associated with a reduced risk of death (relative risk, 0.69; 95 percent confidence interval, 0.52 to 0.92; P=0.01)."
+        },
+        {
+          "id": "7.2",
+          "text": "In the 2023 trial in adults with HIV, the hazard ratio for death over 12 months with dexamethasone versus placebo was 0.85 (95% CI 0.66 to 1.10), without a statistically significant survival benefit.",
+          "pmid": "37819954",
+          "spans": [
+            "37819954#a7"
+          ],
+          "excerpt": "During the 12 months of follow-up, death occurred in 116 of 263 participants (44.1%) in the dexamethasone group and in 126 of 257 participants (49.0%) in the placebo group (hazard ratio, 0.85; 95% confidence interval, 0.66 to 1.10; P = 0.22)."
+        },
+        {
+          "id": "7.3",
+          "text": "The 2004 trial including patients with and without HIV reported significantly fewer serious adverse events with dexamethasone than with placebo (26 of 274 versus 45 of 271, P=0.02).",
+          "pmid": "15496623",
+          "spans": [
+            "15496623#a9"
+          ],
+          "excerpt": "Significantly fewer serious adverse events occurred in the dexamethasone group than in the placebo group (26 of 274 patients vs. 45 of 271 patients, P=0.02)."
+        },
+        {
+          "id": "7.4",
+          "text": "In the 2023 trial in adults with HIV, the numbers of participants with at least one serious adverse event were similar with dexamethasone and placebo (192 of 263 versus 194 of 257, P=0.52).",
+          "pmid": "37819954",
+          "spans": [
+            "37819954#a10"
+          ],
+          "excerpt": "The numbers of participants with at least one serious adverse event were similar in the dexamethasone group (192 of 263 participants [73.0%]) and the placebo group (194 of 257 participants [75.5%]) (P = 0.52)."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_08",
+      "question": "For stroke due to basilar artery occlusion, how consistent was the benefit of endovascular treatment over medical care for reaching a modified Rankin score of 0 to 3 at 90 days? Compare the 2021 trial randomizing within 6 hours and the two 2022 Chinese trials with windows of up to 12 hours and 6 to 24 hours. Give the percentages by arm, the reported ratio and its 95% confidence interval for each. In the 6-to-24-hour trial, how did the same results and the conclusion about benefit change using the original cutoff of 0 to 4?",
+      "prefix_sha256": "c9c1223cbcd8fe144854d272f3032760408b780b716ce7f003b89386c7e4165a",
+      "targets": [
+        {
+          "id": "8.1",
+          "text": "In the 2021 trial randomizing within 6 hours, 44.2% with endovascular therapy and 37.7% with medical care reached a modified Rankin score of 0 to 3 at 90 days (risk ratio 1.18, 95% CI 0.92 to 1.50). The benefit was uncertain.",
+          "pmid": "34010530",
+          "spans": [
+            "34010530#a7"
+          ],
+          "excerpt": "A favorable functional outcome occurred in 68 of 154 patients (44.2%) in the endovascular group and 55 of 146 patients (37.7%) in the medical care group (risk ratio, 1.18; 95% confidence interval [CI], 0.92 to 1.50)."
+        },
+        {
+          "id": "8.2",
+          "text": "In the 2022 Chinese trial randomizing within 12 hours, 46% with thrombectomy versus 23% with medical care reached a modified Rankin score of 0 to 3 at 90 days (adjusted rate ratio 2.06, 95% CI 1.46 to 2.91), a significant benefit.",
+          "pmid": "36239644",
+          "spans": [
+            "36239644#a8"
+          ],
+          "excerpt": "Good functional status at 90 days occurred in 104 patients (46%) in the thrombectomy group and in 26 (23%) in the control group (adjusted rate ratio, 2.06; 95% confidence interval [CI], 1.46 to 2.91, P<0.001)."
+        },
+        {
+          "id": "8.3",
+          "text": "In the 2022 Chinese trial enrolling patients presenting 6 to 24 hours after symptom onset, 46% with thrombectomy versus 24% with medical therapy alone reached a modified Rankin score of 0 to 3 at 90 days (adjusted rate ratio 1.81, 95% CI 1.26 to 2.60), a significant benefit.",
+          "pmid": "36239645",
+          "spans": [
+            "36239645#a7"
+          ],
+          "excerpt": "A modified Rankin scale score of 0 to 3 (primary outcome) occurred in 51 patients (46%) in the thrombectomy group and in 26 (24%) in the control group (adjusted rate ratio, 1.81; 95% confidence interval [CI], 1.26 to 2.60; P<0.001)."
+        },
+        {
+          "id": "8.4",
+          "text": "Using the original 90-day modified Rankin cutoff of 0 to 4 in the 6-to-24-hour trial, 55% with thrombectomy versus 43% with medical therapy alone met the endpoint (adjusted rate ratio 1.21, 95% CI 0.95 to 1.54). The benefit was no longer statistically significant.",
+          "pmid": "36239645",
+          "spans": [
+            "36239645#a7",
+            "36239645#a8"
+          ],
+          "excerpt": "A modified Rankin scale score of 0 to 3 (primary outcome) occurred in 51 patients (46%) in the thrombectomy group and in 26 (24%) in the control group (adjusted rate ratio, 1.81; 95% confidence interval [CI], 1.26 to 2.60; P<0.001). The results for the original primary outcome of a modified Rankin scale score of 0 to 4 were 55% and 43%, respectively (adjusted rate ratio, 1.21; 95% CI, 0.95 to 1.54)."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_09",
+      "question": "Did SIRT6 overexpression extend lifespan in the same sexes in the 2012 transgenic mouse study and the 2021 study in B6 mice? Describe the lifespan findings for males and females in each study. What difference in serum IGF1 did the 2012 investigators find in transgenic males compared with wild-type males? Which two substrates did the 2021 investigators link to the maintenance of hepatic glucose output in aged transgenic mice?",
+      "prefix_sha256": "b10ceb63b919598fc3be114cd89a2479e291baa2a70573cea2c88a9ae091b377",
+      "targets": [
+        {
+          "id": "9.1",
+          "text": "In 2012, male Sirt6 transgenic mice lived significantly longer than wild-type mice, while females showed no significant lifespan extension.",
+          "pmid": "22367546",
+          "spans": [
+            "22367546#a5",
+            "22367546#a6"
+          ],
+          "excerpt": "Here we show that male, but not female, transgenic mice overexpressing Sirt6 (ref. 4) have a significantly longer lifespan than wild-type mice."
+        },
+        {
+          "id": "9.2",
+          "text": "The 2021 study found that SIRT6 overexpression extended lifespan in both male and female B6 mice.",
+          "pmid": "34050173",
+          "spans": [
+            "34050173#a2"
+          ],
+          "excerpt": "Here, we show that SIRT6 overexpression leads to a reduction in frailty and lifespan extension in both male and female B6 mice."
+        },
+        {
+          "id": "9.3",
+          "text": "The 2012 study found lower serum IGF1 in male Sirt6 transgenic mice than in wild-type males.",
+          "pmid": "22367546",
+          "spans": [
+            "22367546#a7"
+          ],
+          "excerpt": "Gene expression analysis revealed significant differences between male Sirt6-transgenic mice and male wild-type mice: transgenic males displayed lower serum levels of insulin-like growth factor 1 (IGF1), higher levels of IGF-binding protein 1 and altered phosphorylation levels of major components of IGF1 signalling, a key pathway in the regulation of lifespan."
+        },
+        {
+          "id": "9.4",
+          "text": "The 2021 study linked preserved hepatic glucose output in aged SIRT6 transgenic mice to improved use of lactate and glycerol for gluconeogenesis.",
+          "pmid": "34050173",
+          "spans": [
+            "34050173#a3",
+            "34050173#a4"
+          ],
+          "excerpt": "A combination of physiological assays, in vivo multi-omics analyses and 13C lactate tracing identified an age-dependent decline in glucose homeostasis and hepatic glucose output in wild type mice. In contrast, aged SIRT6-transgenic mice preserve hepatic glucose output and glucose homeostasis through an improvement in the utilization of two major gluconeogenic precursors, lactate and glycerol."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_10",
+      "question": "How did two single-motor studies place ATP binding and cleavage within a rotary step of F1-ATPase? In the 2001 high-speed imaging experiments, what approximate angular displacements made up a 120° step, and which movement did the authors attribute to ATP binding? In the 2003 experiments on F1 from thermophilic Bacillus PS3, how did slowing hydrolysis with a catalytic-site mutation or with ATPγS affect the pause between movements? When in the cycle did the authors place ATP cleavage, and on what timescale?",
+      "prefix_sha256": "6fc8cbf500f1dbc862047f20dff353f0087193149d14d03655d236f8ecb7a756",
+      "targets": [
+        {
+          "id": "10.1",
+          "text": "The 2001 high-speed imaging study resolved each 120° step into movements of roughly 90° and 30°, in that order.",
+          "pmid": "11309608",
+          "spans": [
+            "11309608#a3"
+          ],
+          "excerpt": "Here we show by high-speed imaging that the 120 degrees step consists of roughly 90 degrees and 30 degrees substeps, each taking only a fraction of a millisecond."
+        },
+        {
+          "id": "10.2",
+          "text": "The 2001 investigators attributed the first, roughly 90° movement of F1-ATPase to ATP binding.",
+          "pmid": "11309608",
+          "spans": [
+            "11309608#a3",
+            "11309608#a4"
+          ],
+          "excerpt": "Here we show by high-speed imaging that the 120 degrees step consists of roughly 90 degrees and 30 degrees substeps, each taking only a fraction of a millisecond. ATP binding drives the 90 degrees substep, and the 30 degrees substep is probably driven by release of a hydrolysis product."
+        },
+        {
+          "id": "10.3",
+          "text": "In the 2003 Bacillus PS3 experiments, the interim dwell lengthened both in the catalytic-site mutant hydrolyzing ATP and in wild-type F1 hydrolyzing ATPγS.",
+          "pmid": "14657340",
+          "spans": [
+            "14657340#a3",
+            "14657340#a4"
+          ],
+          "excerpt": "To discover which steps, we analyzed rotations of F1 subcomplex (alpha 3 beta 3 gamma) from thermophilic Bacillus PS3 under conditions where cleavage of ATP at the catalytic site is decelerated: hydrolysis of ATP by the catalytic-site mutant F1 and hydrolysis of a slowly hydrolyzable substrate ATP gamma S (adenosine 5'-[gamma-thio]triphosphate) by wild-type F1. In both cases, interim dwells were extended as expected from bulk phase kinetics, confirming that cleavage of ATP takes place during the interim dwell."
+        },
+        {
+          "id": "10.4",
+          "text": "The 2003 study placed ATP cleavage in an approximately 1 ms event during the pause between the rotational substeps.",
+          "pmid": "14657340",
+          "spans": [
+            "14657340#a4",
+            "14657340#a5",
+            "14657340#a6"
+          ],
+          "excerpt": "In both cases, interim dwells were extended as expected from bulk phase kinetics, confirming that cleavage of ATP takes place during the interim dwell. Furthermore, the results of ATP gamma S hydrolysis by the mutant F1 ensure that cleavage of ATP most likely corresponds to one of the two 1-ms events and not some other faster undetected event. Thus, cleavage of ATP on F1 occurs in 1 ms during the interim dwell, and we call this interim dwell catalytic dwell."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_11",
+      "question": "How did tumor findings compare between the 2007 mouse fibroblast reprogramming study that selected induced pluripotent stem cells for Nanog expression and the 2008 study that omitted the Myc retrovirus? For the Nanog-selected cells, how many clones produced adult chimeras and how many contributed to the next generation through the germ line? What fraction of the offspring developed tumors attributed to c-Myc reactivation? In the modified protocol, what happened to the yield of non-iPS background cells, and did any mice derived from the resulting iPS cells develop tumors during the study period?",
+      "prefix_sha256": "c6a4dbe2e8caca3bd879b496da9eca0d1fc9c07d3b254831b74e11f8cfb5b75b",
+      "targets": [
+        {
+          "id": "11.1",
+          "text": "In the 2007 study, seven Nanog-selected iPS cell clones produced adult chimeras and one clone showed germline transmission to the next generation.",
+          "pmid": "17554338",
+          "spans": [
+            "17554338#a4"
+          ],
+          "excerpt": "We obtained adult chimaeras from seven Nanog iPS cell clones, with one clone being transmitted through the germ line to the next generation."
+        },
+        {
+          "id": "11.2",
+          "text": "The 2007 investigators attributed tumors in approximately 20% of the offspring to reactivation of the c-Myc transgene.",
+          "pmid": "17554338",
+          "spans": [
+            "17554338#a4",
+            "17554338#a5"
+          ],
+          "excerpt": "We obtained adult chimaeras from seven Nanog iPS cell clones, with one clone being transmitted through the germ line to the next generation. Approximately 20% of the offspring developed tumours attributable to reactivation of the c-myc transgene."
+        },
+        {
+          "id": "11.3",
+          "text": "In the 2008 study, reprogramming without the Myc retrovirus yielded significantly fewer non-iPS background cells.",
+          "pmid": "18059259",
+          "spans": [
+            "18059259#a4",
+            "18059259#a5"
+          ],
+          "excerpt": "Here we describe a modified protocol for the generation of iPS cells that does not require the Myc retrovirus. With this protocol, we obtained significantly fewer non-iPS background cells, and the iPS cells generated were consistently of high quality."
+        },
+        {
+          "id": "11.4",
+          "text": "The 2008 investigators observed no tumors during the study period in mice derived from iPS cells generated without the Myc retrovirus.",
+          "pmid": "18059259",
+          "spans": [
+            "18059259#a4",
+            "18059259#a5",
+            "18059259#a6"
+          ],
+          "excerpt": "Here we describe a modified protocol for the generation of iPS cells that does not require the Myc retrovirus. With this protocol, we obtained significantly fewer non-iPS background cells, and the iPS cells generated were consistently of high quality. Mice derived from Myc(-) iPS cells did not develop tumors during the study period."
+        }
+      ]
+    },
+    {
+      "id": "W17_EXT_12",
+      "question": "Does suppressing PTBP1 convert resident mouse astrocytes into neurons in vivo? Compare the fate of midbrain astrocytes reported in the 2020 chemically induced Parkinson’s model with the fate of genetically traced resident astrocytes after PTBP1 knockdown in the 2021 study. In the 2022 study using Aldh1l1-CreERT2 lineage tracing after a 6-hydroxydopamine lesion, did reactive astrocytes give rise to dopaminergic neurons in the substantia nigra or striatum? What did the investigators observe about the viral vector that could complicate interpretation of a reporter signal?",
+      "prefix_sha256": "298d79069b3428ee23b2411081f59d1c280e8b5ff4ed5e93c30ea69f89696f95",
+      "targets": [
+        {
+          "id": "12.1",
+          "text": "The 2020 study reported that depleting PTB (PTBP1) converted midbrain astrocytes into dopaminergic neurons in a chemically induced mouse model of Parkinson’s disease.",
+          "pmid": "32581380",
+          "spans": [
+            "32581380#a3",
+            "32581380#a4",
+            "32581380#a5",
+            "32581380#a6"
+          ],
+          "excerpt": "Here we report an efficient one-step conversion of isolated mouse and human astrocytes to functional neurons by depleting the RNA-binding protein PTB (also known as PTBP1). Applying this approach to the mouse brain, we demonstrate progressive conversion of astrocytes to new neurons that innervate into and repopulate endogenous neural circuits. Astrocytes from different brain regions are converted to different neuronal subtypes. Using a chemically induced model of Parkinson's disease in mouse, we show conversion of midbrain astrocytes to dopaminergic neurons, which provide axons to reconstruct the nigrostriatal circuit."
+        },
+        {
+          "id": "12.2",
+          "text": "The 2021 lineage-tracing study found no conversion of genetically traced resident mouse astrocytes into neurons despite efficient PTBP1 knockdown in vivo.",
+          "pmid": "34582787",
+          "spans": [
+            "34582787#a2",
+            "34582787#a3",
+            "34582787#a4",
+            "34582787#a5",
+            "34582787#a6"
+          ],
+          "excerpt": "However, using stringent lineage tracing in the mouse brain, we show that the presumed astrocyte-converted neurons are actually endogenous neurons. AAV-mediated co-expression of NEUROD1 and a reporter specifically and efficiently induces reporter-labeled neurons. However, these neurons cannot be traced retrospectively to quiescent or reactive astrocytes using lineage-mapping strategies. Instead, through a retrograde labeling approach, our results reveal that endogenous neurons are the source for these viral-reporter-labeled neurons. Similarly, despite efficient knockdown of PTBP1 in vivo, genetically traced resident astrocytes were not converted into neurons."
+        },
+        {
+          "id": "12.3",
+          "text": "In the 2022 6-OHDA mouse model, lineage tracing found no dopaminergic neurons derived from reactive astrocytes in either the substantia nigra or the striatum after PTBP1 knockdown.",
+          "pmid": "35535997",
+          "spans": [
+            "35535997#a6",
+            "35535997#a7"
+          ],
+          "excerpt": "In this study, we used Aldh1l1-CreERT2-mediated specific astrocyte-lineage-tracing method to investigate whether reactive astrocytes could be converted to DAns in a 6-hydroxydopamine (6-OHDA) mouse model of PD. However, we found that no astrocyte-originated DAn was generated after effective and persistent knockdown of astroglial PTBP1 either in the substantia nigra or in striatum, while AAV 'leakage' to nearby neurons was easily observed."
+        },
+        {
+          "id": "12.4",
+          "text": "In the 2022 lineage-tracing experiment, the researchers observed leakage of the AAV vector into nearby neurons.",
+          "pmid": "35535997",
+          "spans": [
+            "35535997#a6",
+            "35535997#a7"
+          ],
+          "excerpt": "In this study, we used Aldh1l1-CreERT2-mediated specific astrocyte-lineage-tracing method to investigate whether reactive astrocytes could be converted to DAns in a 6-hydroxydopamine (6-OHDA) mouse model of PD. However, we found that no astrocyte-originated DAn was generated after effective and persistent knockdown of astroglial PTBP1 either in the substantia nigra or in striatum, while AAV 'leakage' to nearby neurons was easily observed."
+        }
+      ]
+    }
+  ]
+}
