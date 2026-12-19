@@ -1,0 +1,6 @@
+extends = "w15_candidate.toml"
+name = "w15-recheck-only-research"
+
+[reconsider]
+mode = "check"
+confirm = true

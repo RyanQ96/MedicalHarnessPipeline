@@ -1,0 +1,22 @@
+# W15 | One decision after scope synthesis
+
+Use the retired W14 A, B2 and C1 outputs as three starting conditions on the same 18 questions. A is the main diagnostic, B2 is a strong repetition control and C1 includes the known failure. Report each separately. Neither these conditions nor their 54 states are independent test samples.
+
+Freeze all earlier generation. Compare stopping, rechecking vetoed records, and writing a missing detail from unused eligible single-report evidence. Never delete or change an earlier sentence. Both selectors see the same available actions and records. Choose before executing any action. The rule prioritizes rechecking, then rewriting, then stopping. The model may stop at any point. Evaluate every available action once and share that outcome across selectors. No further retrieval, comparison generation, tuning, or reference access. Allow two proposed additions and ten total sentences. Report actual logical marginal inference tokens including selection. Equal action ceilings do not guarantee equal token costs.
+
+Measure incremental full support with the existing independent Qwen3 screen. Count new provisional targets only when two independent masked reviewers find them newly covered with evidence. Audit redundancy, wrong-scope additions and support failures. The original answer is retained verbatim. This design cannot repair a false comparison or test whether a new contrast should be made. Do not promote on these data.
+
+Separately, use a blinded diagnostic set from six unseen papers with three cases per paper (supported in scope, supported outside scope, and a changed assertion). Compare the old two-vote scope exclusion and a new affirmative scope check against the same independent evidence check. Measure false restoration and false rejection separately. This small challenge tests components, not general answer quality. Lock outputs before joining the author key. Neither AI evaluations nor synthetic references constitute expert validation.
+
+
+Execution note. A first run stopped on a truncated model response before evaluation. Preserve all such bounded outcomes under the frozen policy (a truncated selector stops and a truncated action or check cannot add a finding), record the failure and charge usage. Abort on transport errors. Restart all states together with unchanged prompts and model parameters.
+
+## Revision after development
+
+The first implementation combined novelty and question relevance in one request, failed to restore any sentence, and truncated eight selector responses in 54 states. The first stress set omitted titles from the source channel. Retire it for debugging. For the second pass, keep the same actions, data and ceilings. Require separate affirmative source, scope (literal question phrase and a non-title line index), and novelty checks in independent calls to the same verifier. The action chooser emits an enum. A rewrite sees one report and its proposed finding, without the earlier answer. Include literal titles in the source evidence as well as the scope metadata. Keep the original quantitative guard. Test on six additional papers after this revision, using the same acceptance rule for both sides except for the scope decision. Evaluate scope on supported cases separately. Earlier W14 scores are reference points only.
+
+A second development pass frequently produced an unclear categorical label even when its own explanation described a direct match. Before opening the second transfer set, replace free-form quotes with indices into question sentences and excerpt lines. Ask the writer family to identify one requested part before choosing an action or admitting evidence, leaving the blind source and separate novelty checks to the verifier. Freeze this third pass for both the retrospective audit and the new component challenge. Do not tune on the second transfer set.
+
+## Final confirmation
+
+The second set was examined once. Its six supported distractors exposed false acceptances and rule out promotion. Leave those predictions untouched. On an additional eight previously unseen triplets, compare the old scope decisions, the indexed match and a final independent request to check constraints on proposed additions. All share the same support verdict. No changes after opening these labels. On the development replays apply this last filter to frozen proposals only. Report both passes, include all false positives and keep the research configuration opt-in. A claim passing this additional gate does not establish clinical validity.

@@ -507,6 +507,11 @@ class Harness:
 
     def run(self, qid, question, plan=None):
         state = self.finish_initial(*self.initial(qid, question, plan))
+        if self.cfg.get("reconsider"):
+            if self.cfg.get("evidence_policy") or not self.cfg.get("scope_synthesis"):
+                raise ValueError("Reconsideration requires scope synthesis and no competing late policy")
+            from . import reconsider
+            reconsider.run(self, state)
         if self.cfg.get("evidence_policy"):
             from . import evidence_policy
             cap = self.cfg["evidence_policy"]["max_rounds"]

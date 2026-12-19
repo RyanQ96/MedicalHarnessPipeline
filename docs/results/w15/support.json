@@ -1,0 +1,80 @@
+{
+  "4e71c4b4ee390746b6aad12f0ff0daeb1a15990ae4bb2ea8cfb54e08859661e7": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "Excerpt directly reports the exact percentages (17.2%, 15.0%, 28.9%) for Grade 3-4 all-cause AEs in the three arms of CheckMate 914, matching the sentence precisely."
+  },
+  "d24bdaba68939ee34d99de607609bd7b9db96602c34379d7c051b1fa2ed69e2a": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "The excerpt directly reports the same day 21 outcome, numbers (17 vs 6), P-value (.035), relative risk (3.3), and 95% CI (1.55–7.03) as stated in the sentence, with matching study design and population (52 infants with colic, randomized, double-blind, placebo-controlled trial)."
+  },
+  "e1d267deb0d1222c480e7cc6a86edcda0a8aa318c96847c3d0cf8f109d3725ff": {
+    "r1_contributes": true,
+    "support": "partial",
+    "overreach": false,
+    "reason": "The excerpt confirms dramatic effects in breastfed infants and insignificance in formula-fed infants, but the limitation about insufficient data for formula-fed infants contradicts the assertion that intervention effects were 'insignificant'—this is a causal overreach; the data do not support a conclusion of insignificance, only lack of evidence."
+  },
+  "722d22d0d2215bec28b0463bf7e767c8ff58071412c759d8e42eae0017f4b5dc": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "Excerpt r1 directly reports the exact mean changes, standard deviations, and p-values for each group at week 12, matching the sentence precisely and confirming the study source (NCT01292473)."
+  },
+  "56c76b67a9fcc55655d4bd67c256e13e0dc1469826f350aa782467cb77c65783": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "Excerpt confirms wild-type ovaries grafted into GFP-expressing hosts acquired GFP-positive germ cells that formed follicles, directly supporting the sentence."
+  },
+  "c5f53dcc8805f856f1c44bd32f40b70db2e1a4f2f6d67dc2e9fd2ac0f2ab8e2b": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "Excerpt r1 directly supports the sentence's claims about mitotically active germ cells in juvenile and adult mouse ovaries and their role in replenishing the follicle pool based on oocyte degeneration and clearance."
+  },
+  "81708e9b1356e7d5f5041eaebcda7700ade4cf8718d7b5096ec2e636e67ce6b2": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "Excerpt confirms cas9 dependence and spacer manipulation effects on phage resistance in S. thermophilus, matching all claims in the sentence."
+  },
+  "c4ac93c74423cb26a956ec81d42af5638a1ea6294fa9e548a085033532e931b5": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "Excerpt confirms ZIP injection in nucleus accumbens reduces cocaine-CPP expression in Prkcz(-/-) mice, directly supporting the sentence's core claim."
+  },
+  "676f1500cc61ed248b7bf9dcdb81dd8d4ceb7d2f4c4cad4baf98c26e47298357": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "r1 directly states that insertion (addition) of phage-targeting spacers enhances resistance, and deletion (removal) reduces it, matching the sentence's claims about genetic enhancement and reduction of phage resistance."
+  },
+  "dbcb6cfc87e6a91f96a9d1a3c5f7bd799b93c8c74dd60a3ce6fa7f27fce612b7": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "Excerpt r1 directly reports the median PFS (7.4 vs. 4.8 months), hazard ratio (0.60), and 95% CI (0.48–0.77) for the PD-L1-positive population in IMpassion130, matching the sentence exactly."
+  },
+  "3135ce17f422e5944df15a1e4fd806a50816917ccf1d2c81040ca310f9ed3da4": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "Excerpt r1 directly reports the least-squares mean difference in CRP levels at 3 months between colchicine and placebo groups, including the value (-1.28 mg/L) and 95% CI (-1.81 to -0.75), with adjustment for baseline values, matching the sentence exactly."
+  },
+  "60336e005acbda0e10f25fae899e2745534845cc749ef25b223e00423de8ec9a": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "Excerpt r1 directly reports the same event rates, hazard ratio, confidence interval, p-value, follow-up duration, and trial details as stated in the sentence, with no discrepancies."
+  },
+  "7118af5e6aa7635e88dc5ebf3b6e9f433252a2cd05f35b96a2d3645dc07000bc": {
+    "r1_contributes": true,
+    "support": "full",
+    "overreach": false,
+    "reason": "Excerpt r1 directly states the least-squares mean difference in CRP levels between colchicine and placebo groups at 3 months, adjusted for baseline, with the exact value and 95% CI matching the sentence."
+  }
+}

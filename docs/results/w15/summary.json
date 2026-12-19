@@ -1,0 +1,470 @@
+[
+  {
+    "base": "A",
+    "stage": "linked",
+    "selector": "check",
+    "n": 18,
+    "changed": 6,
+    "added": 8,
+    "full": 7,
+    "gain": 5,
+    "useful": 5,
+    "outside": 2,
+    "unsupported": 1,
+    "other": 0,
+    "tokens": 21177,
+    "actions": {
+      "STOP": 12,
+      "RECHECK_VERIFIER": 6
+    }
+  },
+  {
+    "base": "A",
+    "stage": "linked",
+    "selector": "write",
+    "n": 18,
+    "changed": 0,
+    "added": 0,
+    "full": 0,
+    "gain": 0,
+    "useful": 0,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 38929,
+    "actions": {
+      "REWRITE": 11,
+      "STOP": 7
+    }
+  },
+  {
+    "base": "A",
+    "stage": "linked",
+    "selector": "rule",
+    "n": 18,
+    "changed": 6,
+    "added": 8,
+    "full": 7,
+    "gain": 5,
+    "useful": 5,
+    "outside": 2,
+    "unsupported": 1,
+    "other": 0,
+    "tokens": 42702,
+    "actions": {
+      "REWRITE": 7,
+      "STOP": 5,
+      "RECHECK_VERIFIER": 6
+    }
+  },
+  {
+    "base": "A",
+    "stage": "linked",
+    "selector": "model",
+    "n": 18,
+    "changed": 5,
+    "added": 7,
+    "full": 6,
+    "gain": 5,
+    "useful": 5,
+    "outside": 1,
+    "unsupported": 1,
+    "other": 0,
+    "tokens": 61934,
+    "actions": {
+      "REWRITE": 8,
+      "STOP": 5,
+      "RECHECK_VERIFIER": 5
+    }
+  },
+  {
+    "base": "A",
+    "stage": "confirmed",
+    "selector": "check",
+    "n": 18,
+    "changed": 4,
+    "added": 4,
+    "full": 4,
+    "gain": 4,
+    "useful": 3,
+    "outside": 0,
+    "unsupported": 1,
+    "other": 0,
+    "tokens": 27388,
+    "actions": {
+      "STOP": 12,
+      "RECHECK_VERIFIER": 6
+    }
+  },
+  {
+    "base": "A",
+    "stage": "confirmed",
+    "selector": "write",
+    "n": 18,
+    "changed": 0,
+    "added": 0,
+    "full": 0,
+    "gain": 0,
+    "useful": 0,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 38929,
+    "actions": {
+      "REWRITE": 11,
+      "STOP": 7
+    }
+  },
+  {
+    "base": "A",
+    "stage": "confirmed",
+    "selector": "rule",
+    "n": 18,
+    "changed": 4,
+    "added": 4,
+    "full": 4,
+    "gain": 4,
+    "useful": 3,
+    "outside": 0,
+    "unsupported": 1,
+    "other": 0,
+    "tokens": 48913,
+    "actions": {
+      "REWRITE": 7,
+      "STOP": 5,
+      "RECHECK_VERIFIER": 6
+    }
+  },
+  {
+    "base": "A",
+    "stage": "confirmed",
+    "selector": "model",
+    "n": 18,
+    "changed": 4,
+    "added": 4,
+    "full": 4,
+    "gain": 4,
+    "useful": 3,
+    "outside": 0,
+    "unsupported": 1,
+    "other": 0,
+    "tokens": 67317,
+    "actions": {
+      "REWRITE": 8,
+      "STOP": 5,
+      "RECHECK_VERIFIER": 5
+    }
+  },
+  {
+    "base": "B2",
+    "stage": "linked",
+    "selector": "check",
+    "n": 18,
+    "changed": 5,
+    "added": 6,
+    "full": 5,
+    "gain": 3,
+    "useful": 4,
+    "outside": 2,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 18430,
+    "actions": {
+      "STOP": 12,
+      "RECHECK_VERIFIER": 6
+    }
+  },
+  {
+    "base": "B2",
+    "stage": "linked",
+    "selector": "write",
+    "n": 18,
+    "changed": 0,
+    "added": 0,
+    "full": 0,
+    "gain": 0,
+    "useful": 0,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 30985,
+    "actions": {
+      "REWRITE": 10,
+      "STOP": 8
+    }
+  },
+  {
+    "base": "B2",
+    "stage": "linked",
+    "selector": "rule",
+    "n": 18,
+    "changed": 5,
+    "added": 6,
+    "full": 5,
+    "gain": 3,
+    "useful": 4,
+    "outside": 2,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 33099,
+    "actions": {
+      "REWRITE": 6,
+      "STOP": 6,
+      "RECHECK_VERIFIER": 6
+    }
+  },
+  {
+    "base": "B2",
+    "stage": "linked",
+    "selector": "model",
+    "n": 18,
+    "changed": 3,
+    "added": 4,
+    "full": 3,
+    "gain": 2,
+    "useful": 3,
+    "outside": 1,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 49657,
+    "actions": {
+      "REWRITE": 6,
+      "STOP": 8,
+      "RECHECK_VERIFIER": 4
+    }
+  },
+  {
+    "base": "B2",
+    "stage": "confirmed",
+    "selector": "check",
+    "n": 18,
+    "changed": 2,
+    "added": 2,
+    "full": 2,
+    "gain": 2,
+    "useful": 2,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 22955,
+    "actions": {
+      "STOP": 12,
+      "RECHECK_VERIFIER": 6
+    }
+  },
+  {
+    "base": "B2",
+    "stage": "confirmed",
+    "selector": "write",
+    "n": 18,
+    "changed": 0,
+    "added": 0,
+    "full": 0,
+    "gain": 0,
+    "useful": 0,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 30985,
+    "actions": {
+      "REWRITE": 10,
+      "STOP": 8
+    }
+  },
+  {
+    "base": "B2",
+    "stage": "confirmed",
+    "selector": "rule",
+    "n": 18,
+    "changed": 2,
+    "added": 2,
+    "full": 2,
+    "gain": 2,
+    "useful": 2,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 37624,
+    "actions": {
+      "REWRITE": 6,
+      "STOP": 6,
+      "RECHECK_VERIFIER": 6
+    }
+  },
+  {
+    "base": "B2",
+    "stage": "confirmed",
+    "selector": "model",
+    "n": 18,
+    "changed": 2,
+    "added": 2,
+    "full": 2,
+    "gain": 2,
+    "useful": 2,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 52666,
+    "actions": {
+      "REWRITE": 6,
+      "STOP": 8,
+      "RECHECK_VERIFIER": 4
+    }
+  },
+  {
+    "base": "C1",
+    "stage": "linked",
+    "selector": "check",
+    "n": 18,
+    "changed": 2,
+    "added": 3,
+    "full": 3,
+    "gain": 2,
+    "useful": 2,
+    "outside": 1,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 11662,
+    "actions": {
+      "RECHECK_VERIFIER": 4,
+      "STOP": 14
+    }
+  },
+  {
+    "base": "C1",
+    "stage": "linked",
+    "selector": "write",
+    "n": 18,
+    "changed": 1,
+    "added": 1,
+    "full": 1,
+    "gain": 1,
+    "useful": 1,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 32640,
+    "actions": {
+      "REWRITE": 12,
+      "STOP": 6
+    }
+  },
+  {
+    "base": "C1",
+    "stage": "linked",
+    "selector": "rule",
+    "n": 18,
+    "changed": 2,
+    "added": 3,
+    "full": 3,
+    "gain": 2,
+    "useful": 2,
+    "outside": 1,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 32654,
+    "actions": {
+      "RECHECK_VERIFIER": 4,
+      "STOP": 5,
+      "REWRITE": 9
+    }
+  },
+  {
+    "base": "C1",
+    "stage": "linked",
+    "selector": "model",
+    "n": 18,
+    "changed": 2,
+    "added": 3,
+    "full": 3,
+    "gain": 2,
+    "useful": 2,
+    "outside": 1,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 44147,
+    "actions": {
+      "RECHECK_VERIFIER": 4,
+      "STOP": 6,
+      "REWRITE": 8
+    }
+  },
+  {
+    "base": "C1",
+    "stage": "confirmed",
+    "selector": "check",
+    "n": 18,
+    "changed": 1,
+    "added": 1,
+    "full": 1,
+    "gain": 1,
+    "useful": 1,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 14268,
+    "actions": {
+      "RECHECK_VERIFIER": 4,
+      "STOP": 14
+    }
+  },
+  {
+    "base": "C1",
+    "stage": "confirmed",
+    "selector": "write",
+    "n": 18,
+    "changed": 1,
+    "added": 1,
+    "full": 1,
+    "gain": 1,
+    "useful": 1,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 33364,
+    "actions": {
+      "REWRITE": 12,
+      "STOP": 6
+    }
+  },
+  {
+    "base": "C1",
+    "stage": "confirmed",
+    "selector": "rule",
+    "n": 18,
+    "changed": 1,
+    "added": 1,
+    "full": 1,
+    "gain": 1,
+    "useful": 1,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 35260,
+    "actions": {
+      "RECHECK_VERIFIER": 4,
+      "STOP": 5,
+      "REWRITE": 9
+    }
+  },
+  {
+    "base": "C1",
+    "stage": "confirmed",
+    "selector": "model",
+    "n": 18,
+    "changed": 1,
+    "added": 1,
+    "full": 1,
+    "gain": 1,
+    "useful": 1,
+    "outside": 0,
+    "unsupported": 0,
+    "other": 0,
+    "tokens": 46753,
+    "actions": {
+      "RECHECK_VERIFIER": 4,
+      "STOP": 6,
+      "REWRITE": 8
+    }
+  }
+]

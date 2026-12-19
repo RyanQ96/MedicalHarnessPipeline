@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Biomedical evidence review</title>
+<style>/* stylesheet */</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <h1>
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M16 8Q10 4 2 5v20q8-1 14 3 6-4 14-3V5Q22 4 16 8v20M6 11l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/>
+      </svg>
+      Biomedical evidence review
+    </h1>
+    <div class="tools">
+      <button id="resume">Import JSONL</button><input type="file" id="file" accept=".jsonl,.txt" hidden>
+      <button class="primary" id="save" disabled>Export JSONL</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Open this file locally in a browser with JavaScript enabled to complete the review.</noscript>
+  <div class="intro">
+    <details id="guide">
+      <summary>Reviewer guide</summary>
+      <p>Make one independent judgment per item using only the supplied material. Start with the citation checks before reading the research questions. Each task has its own decision rule. You can revisit items using the numbers below.</p>
+      <p>Choose <strong>Unsure</strong> if the evidence cannot resolve a judgment. Choose <strong>Skip</strong> to pass. After a choice, you can flag a problem with the material or suggest the smallest correction. Leave out names, patient information and other identifiers.</p>
+      <p>This file works offline and keeps your work in this tab. Export a JSONL file before closing. Import that file here to resume with the same random reviewer code. Each export contains every marked item, including skips, flags and comments. Return only your latest file privately to the coordinator.</p>
+    </details>
+    <span id="status" role="status">Offline · Export anytime to save your work before closing.</span>
+  </div>
+  <nav aria-label="Review items">
+    <div id="steps"></div>
+    <span id="progress"></span>
+  </nav>
+  <section id="case" aria-labelledby="title">
+    <div id="reading">
+      <div id="counter" class="eyebrow"></div>
+      <h2 id="title" tabindex="-1"></h2>
+      <div id="materials"></div>
+    </div>
+    <aside>
+      <fieldset>
+        <legend id="ask"></legend>
+        <p id="rule"></p>
+        <div id="choices"></div>
+      </fieldset>
+      <label class="flag"><input type="checkbox" id="flag" disabled><span id="flagText"></span></label>
+      <label for="comment" id="notes">Issue or smallest correction <span>Optional</span></label>
+      <textarea id="comment" maxlength="500" rows="2" disabled placeholder="Leave out identifying details"></textarea>
+      <div class="actions">
+        <button id="back">Back</button>
+        <button id="next" class="primary">Next</button>
+      </div>
+    </aside>
+  </section>
+  <footer>Use only the material shown. Return your exported file privately. Nothing is sent automatically.</footer>
+</main>
+<script id="packet" type="application/json">{{packet}}</script>
+<script>/* application */</script>
+</body>
+</html>

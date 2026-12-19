@@ -1,0 +1,1 @@
+{"id": "W14_EXT_11", "base": "B2", "sha256": "b13bbf5e9bb3a101e4f699036fb21964f2f9f7ea40c9e0d5421ca31542266d14", "choices": {"rule": "STOP", "model": "STOP"}, "events": [], "actions": {"STOP": {"events": [{"stage": "reconsider_action", "seconds": 0.0, "usage": null, "action": "STOP", "available": ["STOP"]}], "additions": []}}}

@@ -1,0 +1,6 @@
+extends = "w12_candidate.toml"
+name = "w15-reconsider-research"
+
+[reconsider]
+mode = "model"
+confirm = true

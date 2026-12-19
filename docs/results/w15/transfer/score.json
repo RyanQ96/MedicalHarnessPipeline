@@ -1,0 +1,29 @@
+{
+  "prior_scope": {
+    "FN": 4,
+    "TP": 8,
+    "TN": 5,
+    "FP": 1
+  },
+  "scope": {
+    "TP": 8,
+    "FN": 4,
+    "FP": 3,
+    "TN": 3
+  },
+  "support": {
+    "TP": 12,
+    "TN": 6
+  },
+  "prior_accept": {
+    "FN": 1,
+    "TN": 11,
+    "TP": 5,
+    "FP": 1
+  },
+  "accept": {
+    "TP": 6,
+    "TN": 9,
+    "FP": 3
+  }
+}

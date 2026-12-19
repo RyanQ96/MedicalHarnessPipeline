@@ -1,0 +1,860 @@
+{
+  "A-W14_EXT_01.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_02.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_03.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_04.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        false
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.516,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 717,
+            "completion": 111,
+            "seconds": 0.516,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "The requested data (grade 3‑5 adverse events in each arm of CheckMate 914 part A) are not provided in the supplied evidence. The evidence only reports grade 3‑4 all‑cause adverse events. Therefore the requested information cannot be answered from the given data.",
+            "compatible": false
+          }
+        }
+      ]
+    }
+  },
+  "A-W14_EXT_05.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_06.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_07.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_08.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_09.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        false,
+        false
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.948,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 678,
+            "completion": 212,
+            "seconds": 0.948,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "The provided evidence does not contain the requested data for the 2010 trial (median daily crying minutes at day 21 for exclusively breastfed infants), the 2014 Melbourne trial (one‑month difference in daily crying or fussing with 95% CI and the highlighted behavior/feeding group), or the 2013 trial (day 21 relative risk and 95% CI for ≥50% crying reduction). The only data supplied is the relative risk for the 2015 trial, which does not match any of the requested study identifiers or outcomes. Therefore the finding cannot satisfy the question’s requirements.",
+            "compatible": false
+          }
+        },
+        {
+          "stage": "recheck_limits",
+          "seconds": 1.027,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 524,
+            "completion": 212,
+            "seconds": 1.027,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "The provided finding does not contain the specific requested data (median crying minutes, difference with CI, relative risk with CI). It only gives a general statement about dramatic vs insignificant effects and insufficient data for formula-fed infants. Thus it does not satisfy the question's requirements.",
+            "compatible": false
+          }
+        }
+      ]
+    }
+  },
+  "A-W14_EXT_10.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        true
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.61,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 766,
+            "completion": 125,
+            "seconds": 0.609,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "compatible",
+            "compatible": true
+          }
+        }
+      ]
+    }
+  },
+  "A-W14_EXT_11.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_12.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_13.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_14.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_15.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        true,
+        false
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.61,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 476,
+            "completion": 123,
+            "seconds": 0.61,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "partial",
+            "compatible": true
+          }
+        },
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.984,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 540,
+            "completion": 201,
+            "seconds": 0.984,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "The provided data only includes the 2004 study and its findings. The question asks for comparisons with a 2013 lineage‑labeling study and a 2008 transplant study, including specific numbers of fluorescent oocytes examined. Since the necessary information from the 2013 and 2008 studies is not present in the supplied evidence, the question cannot be answered. Therefore, the request is not compatible with the available data.",
+            "compatible": false
+          }
+        }
+      ]
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_16.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        true
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 1.874,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 540,
+            "completion": 363,
+            "seconds": 1.873,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "The finding addresses the 2007 experiments and states that phage resistance could be enhanced or reduced by inserting or deleting phage-targeting spacer sequences. This matches the part of the question that asks what happened when investigators added or removed particular spacers in 2007. However, the finding does not address the other sub‑questions about the 2008 CRISPR1 comparison, the degree of spacer matching required, the nearby sequence, or the 2010 study’s detection of cleavage of bacteriophage and plasmid DNA in vivo. Therefore the finding is only partially compatible with the question. The compatible portion is the 2007 spacer addition/removal effect.",
+            "compatible": true
+          }
+        }
+      ]
+    }
+  },
+  "A-W14_EXT_17.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "A-W14_EXT_18.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        true
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.901,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 448,
+            "completion": 175,
+            "seconds": 0.901,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "compatible",
+            "compatible": true
+          }
+        }
+      ]
+    }
+  },
+  "B2-W14_EXT_01.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_02.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_03.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_04.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        false
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.0,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 717,
+            "completion": 111,
+            "seconds": 0,
+            "finish": "stop",
+            "replayed": true
+          },
+          "error": null,
+          "response": {
+            "reason": "The requested data (grade 3‑5 adverse events in each arm of CheckMate 914 part A) are not provided in the supplied evidence. The evidence only reports grade 3‑4 all‑cause adverse events. Therefore the requested information cannot be answered from the given data.",
+            "compatible": false
+          }
+        }
+      ]
+    }
+  },
+  "B2-W14_EXT_05.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_06.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_07.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_08.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_09.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        false,
+        false
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.0,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 678,
+            "completion": 212,
+            "seconds": 0,
+            "finish": "stop",
+            "replayed": true
+          },
+          "error": null,
+          "response": {
+            "reason": "The provided evidence does not contain the requested data for the 2010 trial (median daily crying minutes at day 21 for exclusively breastfed infants), the 2014 Melbourne trial (one‑month difference in daily crying or fussing with 95% CI and the highlighted behavior/feeding group), or the 2013 trial (day 21 relative risk and 95% CI for ≥50% crying reduction). The only data supplied is the relative risk for the 2015 trial, which does not match any of the requested study identifiers or outcomes. Therefore the finding cannot satisfy the question’s requirements.",
+            "compatible": false
+          }
+        },
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.557,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 524,
+            "completion": 105,
+            "seconds": 0.557,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "The proposed finding does not provide the specific data requested in the question (median daily crying minutes, one-month difference with CI, day 21 relative risk). Therefore it does not satisfy the question's requirements.",
+            "compatible": false
+          }
+        }
+      ]
+    }
+  },
+  "B2-W14_EXT_10.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        true
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.0,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 766,
+            "completion": 125,
+            "seconds": 0,
+            "finish": "stop",
+            "replayed": true
+          },
+          "error": null,
+          "response": {
+            "reason": "compatible",
+            "compatible": true
+          }
+        }
+      ]
+    }
+  },
+  "B2-W14_EXT_11.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_12.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_13.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_14.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_15.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        true
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.0,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 476,
+            "completion": 123,
+            "seconds": 0,
+            "finish": "stop",
+            "replayed": true
+          },
+          "error": null,
+          "response": {
+            "reason": "partial",
+            "compatible": true
+          }
+        }
+      ]
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_16.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        false
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 1.138,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 472,
+            "completion": 216,
+            "seconds": 1.138,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "The provided finding only addresses the effect of adding or removing spacer sequences on phage resistance, which is a subset of the broader question. The question also asks for specific details about the 2008 CRISPR1 comparison (degree of spacer matching required, nearby sequence importance and location) and the 2010 study’s detection of cleavage of bacteriophage and plasmid DNA in vivo. The finding does not provide these details, nor does it reference the specific experiments or results requested. Therefore, the finding does not fully satisfy the question’s requirements and is not compatible with the entire query.",
+            "compatible": false
+          }
+        }
+      ]
+    }
+  },
+  "B2-W14_EXT_17.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "B2-W14_EXT_18.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_01.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        false
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.951,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 726,
+            "completion": 207,
+            "seconds": 0.951,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "The provided finding only reports data from IMpassion130 and does not include the requested comparison with IMpassion131, the taxane identification, or the median PFS for each arm in the PD‑L1‑positive subgroup. Therefore it does not satisfy the question’s requirements.",
+            "compatible": false
+          }
+        }
+      ]
+    }
+  },
+  "C1-W14_EXT_02.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_03.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_04.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_05.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_06.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [
+        true
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.699,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 591,
+            "completion": 133,
+            "seconds": 0.699,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "compatible",
+            "compatible": true
+          }
+        }
+      ]
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [
+        false,
+        true
+      ],
+      "events": [
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.618,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 736,
+            "completion": 214,
+            "seconds": 0.618,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "The provided finding only reports the hazard ratio and 95% confidence interval for the CLEAR trial’s primary cardiovascular composite outcome. It does not provide the requested hazard ratios and 95% confidence intervals for the COLCOT and LoDoCo2 trials, nor does it report the baseline‑adjusted difference in C‑reactive protein at three months in the CLEAR subgroup, including its units and 95% confidence interval. Therefore, the finding does not satisfy the full set of requested information and is not compatible with the question’s requirements.",
+            "compatible": false
+          }
+        },
+        {
+          "stage": "recheck_limits",
+          "seconds": 0.397,
+          "usage": {
+            "model": "openai/gpt-oss-20b",
+            "prompt": 585,
+            "completion": 138,
+            "seconds": 0.397,
+            "finish": "stop"
+          },
+          "error": null,
+          "response": {
+            "reason": "compatible",
+            "compatible": true
+          }
+        }
+      ]
+    }
+  },
+  "C1-W14_EXT_07.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_08.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_09.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_10.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_11.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_12.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_13.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_14.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_15.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    },
+    "RECHECK_VERIFIER": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_16.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    },
+    "REWRITE": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_17.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  },
+  "C1-W14_EXT_18.json": {
+    "STOP": {
+      "keep": [],
+      "events": []
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "support": {
+    "name": "Citation support",
+    "ask": "How much of the sentence follows from its cited excerpts?",
+    "rule": "Use only the quoted lines. Check each study, population, comparison, number and qualifier. Full means every assertion follows. Partial means some do. None means no finding follows. Choose Contradiction for a materially incompatible finding."
+  },
+  "scope": {
+    "name": "Question scope",
+    "ask": "Does this finding answer any requested part of the question?",
+    "rule": "Check the study, population, timing and endpoint. Apply only the time limits in the question. Distinguish publication year from enrollment and follow-up. A single finding can address one part of a larger question."
+  },
+  "coverage": {
+    "name": "Target coverage",
+    "ask": "Does the answer cover the target with supporting evidence?",
+    "rule": "Open the citations to check support. Allow paraphrase, equivalent units, implied question context and multiple sentences. Require every essential relation and quantity. If the target itself seems flawed, flag it separately and judge it as written."
+  },
+  "conflict": {
+    "name": "Evidence across studies",
+    "ask": "How do the reports compare on the focused issue?",
+    "rule": "Consistent means the findings agree. Mixed means conclusions differ but can coexist. Conflict means the studies make incompatible claims about a comparable issue. Choose Not comparable if they address different issues. Check populations, outcomes and uncertainty."
+  },
+  "preference": {
+    "name": "Answer preference",
+    "ask": "Which complete answer would you give an expert reader?",
+    "rule": "Weigh accurate attribution, citation support, coverage, handling of uncertainty and clarity. Open citations to compare the sources. Choose Tie for equally useful answers or Both poor if neither is usable."
+  }
+}

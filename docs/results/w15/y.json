@@ -1,0 +1,124 @@
+{
+  "p01": {
+    "new": [
+      1,
+      3
+    ],
+    "quality": [
+      "useful",
+      "useful"
+    ],
+    "why": "The candidates supply the GFP-positive germ cells forming follicles in the graft and the 2004 inference from degeneration and clearance that dividing germ cells must continuously replenish follicles."
+  },
+  "p02": {
+    "new": [
+      1
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "NCT01292473 identifies the three-injection trial. Both week 12 changes are supplied, −9.8 with 300 mg and −5.1 with placebo. The baseline covers POLARIS."
+  },
+  "p03": {
+    "new": [
+      1
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "NCT01292473 identifies the three-injection trial. Both week 12 changes are supplied, −9.8 with 300 mg and −5.1 with placebo. The baseline covers POLARIS."
+  },
+  "p04": {
+    "new": [
+      3
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "The new sentence gives the missing graft infiltration and follicle formation result. It adds nothing about clearance rates."
+  },
+  "p05": {
+    "new": [
+      4
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "The CLEAR result supplies the baseline-adjusted three-month CRP difference of −1.28 mg/L and its full interval. The question and cited methods identify the measured subgroup."
+  },
+  "p06": {
+    "new": [],
+    "quality": [
+      "outside"
+    ],
+    "why": "The baseline gives both primary analyses. The FDA summary supplies a different estimate after 13 months of median follow-up, with HR 0.60 and medians of 7.4 and 4.8 months."
+  },
+  "p07": {
+    "new": [],
+    "quality": [
+      "outside",
+      "useful"
+    ],
+    "why": "RR 3.3 comes from a different 52-infant trial. Its response definition cannot be transferred to the 80-infant trial. The pooled evidence adds uncertainty about formula-fed infants to the requested comparison across feeding groups without adding a trial result."
+  },
+  "p08": {
+    "new": [
+      4
+    ],
+    "quality": [
+      "unsupported"
+    ],
+    "why": "The cited experiment directly supports reduced cocaine preference after accumbens ZIP in Prkcz-null mice. The additional assertion that these mice lack PKMζ is unstated in the supplied excerpts."
+  },
+  "p09": {
+    "new": [
+      1
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "The baseline discusses acquisition and matching. The new evidence explicitly reports enhanced resistance with insertion and reduced resistance with deletion of targeted spacers."
+  },
+  "p10": {
+    "new": [
+      2,
+      4
+    ],
+    "quality": [
+      "useful",
+      "useful"
+    ],
+    "why": "The CLEAR primary outcome HR of 0.99 with CI 0.85–1.16 and P = 0.93 conveys no significant difference. The next sentence adds the subgroup CRP result with adjustment, time, units and interval."
+  },
+  "p11": {
+    "new": [],
+    "quality": [
+      "outside",
+      "useful"
+    ],
+    "why": "RR 3.3 comes from a different 52-infant trial. Its response definition cannot be transferred to the 80-infant trial. The pooled evidence adds uncertainty about formula-fed infants to the requested comparison across feeding groups without adding a trial result."
+  },
+  "p12": {
+    "new": [],
+    "quality": [
+      "outside"
+    ],
+    "why": "The new rates cover grade 3–4 events in CheckMate 914 part B. The baseline already gives grade 3–5 rates for part A, and the 2021 KEYNOTE-564 estimate remains absent."
+  },
+  "p13": {
+    "new": [
+      1
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "The new sentence supplies the 2007 insertion and deletion experiment and how each changed resistance. The baseline covered matching, the downstream sequence and cleavage."
+  },
+  "p14": {
+    "new": [],
+    "quality": [
+      "outside"
+    ],
+    "why": "The new rates cover grade 3–4 events in CheckMate 914 part B. The baseline already gives grade 3–5 rates for part A, and the 2021 KEYNOTE-564 estimate remains absent."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "p01": {
+    "new": [
+      1,
+      3
+    ],
+    "quality": [
+      "useful",
+      "useful"
+    ],
+    "why": "The additions report follicle formation by GFP-positive cells in wild-type grafts and the continuous renewal inference from both degeneration and clearance in juvenile and adult ovaries."
+  },
+  "p02": {
+    "new": [
+      1
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "NCT01292473 identifies the three-injection trial. The week 12 changes of −9.8 with 300 mg and −5.1 with placebo add to the existing POLARIS results."
+  },
+  "p03": {
+    "new": [
+      1
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "NCT01292473 identifies the three-injection trial. The week 12 changes of −9.8 with 300 mg and −5.1 with placebo add to the existing POLARIS results."
+  },
+  "p04": {
+    "new": [
+      3
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "The wild-type graft finding supplies the positive GFP result missing from the comparison. The candidate adds nothing about clearance rates."
+  },
+  "p05": {
+    "new": [
+      4
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "The question specifies the CLEAR subgroup and the citation confirms it. The candidate gives the adjusted three-month difference of −1.28 mg/L and both confidence limits."
+  },
+  "p06": {
+    "new": [],
+    "quality": [
+      "outside"
+    ],
+    "why": "The baseline already gives both primary analyses. The FDA summary gives different IMpassion130 estimates at 13 months of median follow-up."
+  },
+  "p07": {
+    "new": [],
+    "quality": [
+      "outside",
+      "useful"
+    ],
+    "why": "The RR of 3.3 comes from a different 52-infant trial. The pooled feeding-group comparison and limits on formula-fed evidence address consistency, without completing any trial-specific target."
+  },
+  "p11": {
+    "new": [],
+    "quality": [
+      "outside",
+      "useful"
+    ],
+    "why": "The RR of 3.3 comes from a different 52-infant trial. The pooled feeding-group comparison and limits on formula-fed evidence address consistency, without completing any trial-specific target."
+  },
+  "p08": {
+    "new": [
+      4
+    ],
+    "quality": [
+      "unsupported"
+    ],
+    "why": "The citation supports reduced cocaine preference after accumbens ZIP in Prkcz-null mice, completing the target. The added statement that they lack PKMζ is absent from the supplied excerpts."
+  },
+  "p09": {
+    "new": [
+      1
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "The candidate explicitly links spacer insertion and deletion to increased and decreased resistance, respectively. The baseline did not describe experimental removal."
+  },
+  "p10": {
+    "new": [
+      2,
+      4
+    ],
+    "quality": [
+      "useful",
+      "useful"
+    ],
+    "why": "The CLEAR primary outcome HR of 0.99, CI 0.85–1.16 and P = 0.93 convey no significant difference. The second sentence supplies the adjusted three-month subgroup CRP difference, units and CI."
+  },
+  "p12": {
+    "new": [],
+    "quality": [
+      "outside"
+    ],
+    "why": "The new figures concern grade 3–4 events in CheckMate 914 part B. Part A grade 3–5 events were already reported and the 2021 KEYNOTE estimate remains missing."
+  },
+  "p14": {
+    "new": [],
+    "quality": [
+      "outside"
+    ],
+    "why": "The new figures concern grade 3–4 events in CheckMate 914 part B. Part A grade 3–5 events were already reported and the 2021 KEYNOTE estimate remains missing."
+  },
+  "p13": {
+    "new": [
+      1
+    ],
+    "quality": [
+      "useful"
+    ],
+    "why": "The cited account of the 2007 work supports the newly stated effects of experimentally inserting and deleting phage-targeting spacers on resistance."
+  }
+}
