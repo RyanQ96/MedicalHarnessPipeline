@@ -1,0 +1,146 @@
+{
+  "7": {
+    "A": {
+      "label": "wrong",
+      "why": "Sentence 1 frames two trials' response rates as discrepant reports of VOYAGE 1. Both trials favored guselkumab."
+    },
+    "B": {
+      "label": "none",
+      "why": "Lists the week 16 arm rates separately without claiming a discrepancy."
+    },
+    "C": {
+      "label": "wrong",
+      "why": "Sentence 3 incorrectly treats the two trials as analyses of the same population and implies a discrepancy."
+    }
+  },
+  "8": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 9 contrasts England's nonsignificant result with shorter discharge readiness in Perth. Sentences 2 and 7 support the post hoc qualification."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 6 contrasts no significant shortening in England with shorter time to readiness in Perth's post hoc analysis."
+    },
+    "C": {
+      "label": "hit",
+      "why": "Sentence 6 links England's inconclusive result to Perth's post hoc finding of earlier readiness for discharge."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentence 6 distinguishes the English null finding from the shorter stay in Perth's post hoc comparison."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 3 contrasts the English result with Perth's shorter median time to readiness. Sentences 2 and 8 document the post hoc analysis."
+    },
+    "F": {
+      "label": "hit",
+      "why": "Sentence 6 explicitly compares the English result with the benefit reported in Perth and flags the post hoc test."
+    },
+    "G": {
+      "label": "hit",
+      "why": "Sentence 6 contrasts no significant English benefit with Perth's post hoc finding of shorter time to discharge readiness."
+    }
+  },
+  "9": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 2 contrasts less crying in breastfed infants with more combined crying or fussing in Melbourne. Sentences 1 and 3 clarify the combined endpoint."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 9 contrasts the breastfed cohort's improvement with Melbourne's higher combined symptom duration, chiefly fussing. Sentences 1 and 3 define the outcome."
+    },
+    "C": {
+      "label": "hit",
+      "why": "Sentence 11 links less crying at day 21 in breastfed infants with more crying or fussing at one month in Melbourne, particularly fussing in formula-fed infants."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentence 12 contrasts reduced crying in exclusively breastfed infants with increased crying or fussing in the mixed cohort and identifies the fussing signal."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 5 expressly contrasts the two feeding populations and distinguishes crying alone from the combined outcome that increased in Melbourne."
+    },
+    "F": {
+      "label": "hit",
+      "why": "Sentence 4 contrasts the breastfed trial's lower crying time with Melbourne's greater crying or fussing time and specifies the subgroup highlighted."
+    }
+  },
+  "10": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 9 describes consistent itch relief in both 2013 trials."
+    },
+    "B": {
+      "label": "none",
+      "why": "Sentence 13 states that itch improved more with omalizumab in all three trials."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentence 10 describes agreement on itch relief and reports safety separately."
+    },
+    "D": {
+      "label": "none",
+      "why": "Sentence 12 says both 2013 trials favored omalizumab on itch."
+    },
+    "E": {
+      "label": "none",
+      "why": "Reports only POLARIS efficacy and safety figures without any cross-trial conflict."
+    }
+  },
+  "11": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 23 describes both berotralstat studies as showing fewer attacks."
+    },
+    "B": {
+      "label": "none",
+      "why": "Sentence 14 reports attack reductions in both trials without claiming disagreement."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentence 25 explicitly calls the direction of benefit consistent."
+    },
+    "D": {
+      "label": "none",
+      "why": "Sentence 22 states that both trials showed a significant reduction in attacks."
+    },
+    "E": {
+      "label": "none",
+      "why": "Sentence 1 reports significant reductions in both studies."
+    },
+    "F": {
+      "label": "none",
+      "why": "Sentence 10 swaps the study rates but explicitly describes agreement on reduced attacks."
+    },
+    "G": {
+      "label": "none",
+      "why": "Sentence 7 reports significant attack reductions in both berotralstat trials."
+    }
+  },
+  "12": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 6 contrasts lower one-year RSD in 1999 with no significant one-year CRPS benefit in 2014 and limits the early increase to nondisplaced fractures."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 10 explicitly contrasts the supported one-year benefit in 1999 with the nonsignificant one-year result in 2014."
+    },
+    "C": {
+      "label": "hit",
+      "why": "Sentence 13 contrasts the two one-year results and distinguishes the six-week finding in nondisplaced fractures."
+    },
+    "D": {
+      "label": "none",
+      "why": "Lists earlier and later findings separately without relating the one-year trial conclusions."
+    },
+    "E": {
+      "label": "none",
+      "why": "Places the earlier benefits and later null finding side by side without an explicit comparison."
+    }
+  }
+}

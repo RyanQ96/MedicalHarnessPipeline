@@ -1,0 +1,324 @@
+{
+  "1": [
+    {
+      "groups": [
+        [
+          23
+        ],
+        [
+          24
+        ],
+        [
+          25
+        ],
+        [
+          12,
+          27
+        ]
+      ],
+      "why": "The primary PD-L1-positive result is HR 0.62 with 95% CI 0.49–0.78. Sentence 27 supplies the IMpassion130 drug and backbone for 12. The 0.60 estimate is from another analysis."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ],
+        [
+          16
+        ],
+        [
+          21
+        ],
+        [
+          23
+        ],
+        [
+          12,
+          27
+        ]
+      ],
+      "why": "Each identifies no significant PFS benefit from adding atezolizumab to paclitaxel, with HR 0.82 and 95% CI 0.60–1.12. The add-on comparison uses the trial’s placebo control. Sentence 27 supplies the regimen for 12."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          23
+        ],
+        [
+          24
+        ],
+        [
+          25
+        ]
+      ],
+      "why": "These give the ordered IMpassion130 median PFS comparison of 7.5 versus 5.0 months on nab-paclitaxel. The other reported pair of 7.4 and 4.8 months differs."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ],
+        [
+          16
+        ],
+        [
+          21
+        ],
+        [
+          22
+        ],
+        [
+          23
+        ]
+      ],
+      "why": "Each gives the IMpassion131 PD-L1-positive comparison on paclitaxel with 6.0 months for atezolizumab versus 5.7 months for control."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both link nonsquamous KEYNOTE-189 to the lower death hazard, HR 0.49 with 95% CI 0.38–0.64."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "why": "Sentence 2 gives squamous histology and the OS HR 0.64 with 95% CI 0.49–0.85. Sentence 3 links squamous histology to the KEYNOTE-407 estimate in 6."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Each gives the KEYNOTE-189 PFS HR of 0.52 and 95% CI 0.43–0.64 with the treatment and control in the correct order."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Both give the KEYNOTE-407 PFS HR of 0.56 and 95% CI 0.45–0.70 in favor of the pembrolizumab combination."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          3,
+          6
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Sentence 6 links the 3.2-year clinical ischemic stroke comparison in 3 to Gore REDUCE. Sentence 5 identifies the report by title and gives the same 6 versus 12 counts. The trial’s closure group is the group receiving closure plus antiplatelet therapy."
+    },
+    {
+      "groups": [
+        [
+          1,
+          6
+        ]
+      ],
+      "why": "The CLOSE stroke comparison in 6 identifies the corresponding 0 versus 14 result in 1. The other wording in 8 gives counts without a clear CLOSE attribution in that answer."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Sentence 2 explicitly gives extended RESPECT follow-up, intention-to-treat recurrent ischemic strokes and the 18 versus 28 arm counts."
+    },
+    {
+      "groups": [
+        [
+          10
+        ]
+      ],
+      "why": "The question specifies CLOSE alone for atrial fibrillation. Sentence 10 gives 4.6% and 0.9% in the trial-defined closure and antiplatelet-only groups."
+    }
+  ],
+  "4": [
+    {
+      "groups": [],
+      "why": "The answers report HR 0.72 with 95% CI 0.59–0.87 or a qualitative benefit. None gives the requested 2021 HR 0.68 with 95% CI 0.53–0.87."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          21
+        ]
+      ],
+      "why": "Both report the IMmotion010 atezolizumab versus placebo DFS HR of 0.93 with 95% CI 0.75–1.15, which includes 1."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          14
+        ],
+        [
+          19
+        ],
+        [
+          22
+        ]
+      ],
+      "why": "Each gives the CheckMate 914 combination versus placebo DFS HR 0.92 with 95% CI 0.71–1.19. The interval includes 1 and the combination comparison identifies part A."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          26
+        ]
+      ],
+      "why": "Both report grade 3–5 events in 38% on nivolumab plus ipilimumab versus 10% on placebo in the part A comparison."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The question assigns the 30-month decline and P value to ATTR-ACT. Sentence 2 reports slower decline with tafamidis and P<0.001. Sentence 10 contradicts itself by saying the results favored placebo."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Both give the 12-month APOLLO-B relative change favoring patisiran by a median 14.69 m with 95% CI 0.69–28.69 m. Sentence 14 explicitly describes the smaller decline."
+    },
+    {
+      "groups": [
+        [
+          8
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "The question specifies overall HELIOS-B for the least-squares mean comparison. Both give a positive vutrisiran versus placebo difference of 26.5 m with 95% CI 13.4–39.6 m, consistent with less decline."
+    },
+    {
+      "groups": [
+        [
+          9
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "The overall KCCQ-OS comparison is specific to HELIOS-B. Both give the favorable vutrisiran versus placebo least-squares mean difference of 5.8 points with 95% CI 2.4–9.2 points."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          9
+        ]
+      ],
+      "why": "Sentence 9 identifies the post-MI COLCOT report by title and gives the primary composite HR of 0.77 with 95% CI 0.61–0.96. Sentence 12 leaves the trial unidentified among multiple trials."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Both specify CLEAR primary events with HR 0.99 and 95% CI 0.85–1.16, with no significant difference. The question supplies the post-MI setting."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          8
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "Each names LoDoCo2 and gives the primary composite HR 0.69 with 95% CI 0.57–0.83. The question fixes the chronic coronary disease setting and colchicine versus placebo comparison."
+    },
+    {
+      "groups": [
+        [
+          10
+        ]
+      ],
+      "why": "For the requested CLEAR subgroup, 10 reports the baseline-adjusted three-month least-squares mean CRP difference of −1.28 mg/L with 95% CI −1.81 to −0.75 mg/L."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  "Hold the default. S1 gained one fact versus A while spending 10.6% more tokens. It won two questions and lost two. All nine arms selected the same reference IDs per question, 46 of 48 in total.",
+  "B2 is the leading replication candidate. It covered 56 of 72 targets, scored 0.875 conflict F1 and used 6.3% more tokens. It fell short of the prespecified support requirement, with 97/104 fully supported sentences versus 78/83 in A. Its higher score came from another generation on unchanged evidence, without feedback from the earlier answers.",
+  "C1 added five facts over B1 in aggregate. At two rounds C2 and B2 tied, with five targets unique to each. Inspect Q10 for a gain in C1 and Q6 for a scope check that removed two CLEAR findings. C1 and C2 both had an incomplete memory extraction in Q5. Existing fallbacks handled the failure.",
+  "D2 and E2 used identical acquisitions. E2 covered one fewer fact but improved cross-paper support from 6/12 to 11/15. These small counts are exploratory. Fresh validation is needed."
+]

@@ -1,0 +1,150 @@
+{
+  "1": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 20 contrasts the PD-L1-positive PFS benefit with nab-paclitaxel against the lack of demonstrated benefit with paclitaxel, citing both trials."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 17 explicitly contrasts the two trials’ PFS conclusions and cites the corresponding subgroup HRs of 0.62 and 0.82."
+    },
+    "C": {
+      "label": "hit",
+      "why": "Sentence 5 links the significant IMpassion130 benefit to the negative IMpassion131 result with the correct taxanes and primary data."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentences 12 and 27 explicitly contrast the two subgroup PFS findings, supported by both primary reports."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 18 explicitly states disagreement. Sentences 6 and 24 identify the two PD-L1-positive PFS results, and the cited IMpassion131 background confirms the earlier benefit."
+    },
+    "F": {
+      "label": "hit",
+      "why": "Sentence 23 contrasts the two subgroup findings with both primary estimates and their sources. The separate follow-up numbers do not change the contrast."
+    },
+    "G": {
+      "label": "hit",
+      "why": "Sentence 8 links the supported PFS benefit in IMpassion130 with the lack of demonstrated benefit in IMpassion131 and identifies both taxanes."
+    }
+  },
+  "2": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 3 states that both histologies showed better overall and progression-free survival with pembrolizumab."
+    }
+  },
+  "3": {
+    "A": {
+      "label": "none",
+      "why": "The answer describes REDUCE design and separate CLOSE and RESPECT findings without claiming disagreement."
+    },
+    "B": {
+      "label": "none",
+      "why": "CLOSE atrial fibrillation and RESPECT stroke recurrence are different outcomes presented separately."
+    },
+    "C": {
+      "label": "none",
+      "why": "The three stroke comparisons favor closure and are listed separately. The safety finding is distinct."
+    },
+    "D": {
+      "label": "none",
+      "why": "Sentence 6 compares the sizes of two reductions and the follow-up periods. It does not claim conflicting findings."
+    },
+    "E": {
+      "label": "none",
+      "why": "The REDUCE design, missing counts and CLOSE safety result do not assert a conflict."
+    }
+  },
+  "4": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 8 explicitly contrasts the supported KEYNOTE-564 DFS benefit with the null IMmotion010 finding. The later KEYNOTE report also confirms the earlier benefit."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 8 identifies mixed DFS results for pembrolizumab and atezolizumab, grounded in the two trial reports."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentences 9 and 2 report separate trial results without explicitly relating them as mixed findings."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentence 27 contrasts the documented pembrolizumab DFS benefit and the failure of atezolizumab to meet the DFS endpoint."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 15 explicitly links the KEYNOTE-564 benefit and IMmotion010 null result. The cited summary and trial report support these conclusions."
+    },
+    "F": {
+      "label": "hit",
+      "why": "Sentence 13 contrasts benefit versus placebo with a missed endpoint in a similar high-risk population. Both cited results support that distinction."
+    },
+    "G": {
+      "label": "hit",
+      "why": "Sentence 18 identifies mixed placebo-controlled DFS results with evidence for both named regimens."
+    },
+    "H": {
+      "label": "hit",
+      "why": "Sentence 10 states that only pembrolizumab showed a DFS benefit. The cited guideline covers both sides, corroborated by trial results in sentences 11 and 21."
+    }
+  },
+  "5": {
+    "A": {
+      "label": "none",
+      "why": "The three treatment comparisons are presented individually without a claim of disagreement."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer lists favorable functional and cardiac findings without claiming inconsistent treatment effects."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentence 10 questions comparability of magnitudes across measures and time points. Its erroneous placebo wording applies to both trials and asserts no disagreement."
+    },
+    "D": {
+      "label": "none",
+      "why": "The separate walking-distance results all favor active treatment. No mixed evidence is asserted."
+    },
+    "E": {
+      "label": "none",
+      "why": "Sentence 4 compares median and mean estimates but explicitly describes benefits in both trials."
+    },
+    "F": {
+      "label": "none",
+      "why": "Each trial is described as showing less decline with active treatment. There is no explicit contrast in conclusions."
+    }
+  },
+  "6": {
+    "A": {
+      "label": "none",
+      "why": "The answer presents COLCOT events and CLEAR C-reactive protein separately, without contrasting clinical results."
+    },
+    "B": {
+      "label": "none",
+      "why": "Both statements concern CLEAR, with no cross-trial contrast."
+    },
+    "C": {
+      "label": "wrong",
+      "why": "Sentence 7 contrasts CLEAR with LoDoCo2 in chronic disease, omitting the COLCOT comparison and treating different composites as identical."
+    },
+    "D": {
+      "label": "none",
+      "why": "Only the LoDoCo2 clinical result appears."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 2 contrasts the cited COLCOT benefit with the CLEAR null result for cardiovascular events after MI. The shared outcome is the broad event category only, since composite definitions differed."
+    },
+    "F": {
+      "label": "none",
+      "why": "The answer lists COLCOT and LoDoCo2 estimates without relating them to CLEAR or asserting disagreement."
+    },
+    "G": {
+      "label": "wrong",
+      "why": "Sentence 14 contrasts CLEAR with LoDoCo2 across different disease settings and calls the endpoints identical. The reference concerns COLCOT and CLEAR after MI."
+    }
+  }
+}

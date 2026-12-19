@@ -1,0 +1,334 @@
+{
+  "7": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "VOYAGE 1 is named and the week 16 IGA 0/1 proportions are correctly assigned to both arms."
+    },
+    {
+      "groups": [],
+      "why": "Sentences 6 and 8 give the right IGA rates but never tie them to withdrawal and retreatment. Neither cited excerpt identifies that design, and the summaries conflate the trials."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The continuous treatment study, PASI 90, week 16 and both arm percentages are explicit."
+    },
+    {
+      "groups": [],
+      "why": "Sentences 5 and 7 give both PASI 90 percentages but lack an attribution to the withdrawal trial. The cited methods do not establish withdrawal or retreatment."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          10
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "All three give the nonsignificant hospitalization result, 0.90 ratio and exact interval. The hour-based results identify the England comparison in the question."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Only 2 specifies the unadjusted post hoc superiority estimate, both arms and interval. The ratio below one indicates a shorter stay. Sentence 4 omits the unadjusted qualifier."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          10
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "Each gives the English trial durations in arm order, placebo 13.9 hours and prednisolone 11.0 hours."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "Both give the median times to discharge readiness with the correct arm assignments. Sentence 14 describes discharge itself."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both give the day 21 daily medians for the exclusively breastfed trial, 35 minutes on probiotic and 90 on placebo."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Each gives the requested one-month crying or fussing difference, direction and confidence interval. The question specifies the daily measure for Melbourne."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "Each links the probiotic excess principally to fussing and specifically highlights formula-fed infants. Sentence 10 omits the feeding subgroup."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 8 reports the correct day 21 relative risk and interval for treatment success, but only the cited excerpt defines success as at least halving daily crying."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          9
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "Sentence 7 identifies the three-injection study by registration number, and 9 and 12 match the mean changes to the licensed-dose study. The other numerical sentences leave the study unspecified."
+    },
+    {
+      "groups": [
+        [
+          9
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "The paired summaries explicitly assign the week 12 mean changes of −8.6 and −4.0 to the combination study. Sentences 1, 3 and 11 do not distinguish that study from the other trials."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "The POLARIS population, 300 mg and placebo arms, mean changes and week 12 are explicit."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The named POLARIS trial and both overall adverse event percentages match the cited safety results."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          11
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          18
+        ],
+        [
+          22
+        ],
+        [
+          23
+        ],
+        [
+          32
+        ]
+      ],
+      "why": "These assign 1.11 and 2.18 to the Japanese or APeX-J arms. The question specifies daily dosing. Unlabeled comparisons cannot distinguish the two berotralstat trials, and 10 reverses them."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          14
+        ],
+        [
+          19
+        ],
+        [
+          22
+        ],
+        [
+          23
+        ],
+        [
+          30
+        ],
+        [
+          9,
+          31
+        ],
+        [
+          17,
+          31
+        ]
+      ],
+      "why": "The single sentences identify APeX-2 or the multinational trial with both arm rates. Sentence 31 also pairs with either matching placebo statement. Sentence 28 lacks trial attribution and 10 reverses the trials."
+    },
+    {
+      "groups": [
+        [
+          16
+        ],
+        [
+          27
+        ],
+        [
+          29
+        ],
+        [
+          33
+        ]
+      ],
+      "why": "All four give 0.26 versus 1.97 for the 300 mg every-two-week schedule and placebo. Sentence 20 has no separate placebo statement in its answers apart from 29, which is sufficient alone."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          13
+        ],
+        [
+          29
+        ],
+        [
+          12,
+          33
+        ],
+        [
+          21,
+          24
+        ]
+      ],
+      "why": "Three sentences independently give both rates. In E, 33 supplies the common placebo for 12. In G, 21 supplies it for 24. These are the same lanadelumab trial."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          14
+        ],
+        [
+          2,
+          12
+        ]
+      ],
+      "why": "The question specifies one-year RSD for the 1999 study. Sentence 14 supplies both wrist proportions, while 2 and 12 give the same comparison one arm each."
+    },
+    {
+      "groups": [
+        [
+          7
+        ]
+      ],
+      "why": "Only 7 states the one-year null CRPS comparison for both nondisplaced and displaced fractures. The other null statements omit the fracture categories."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both explicitly report the 500 mg relative risk of 0.17 and its matching interval for the dose study. The daily regimen and placebo reference are specified in the question."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Each reports higher CRPS with vitamin C for nondisplaced fractures at six weeks with P = 0.022. The two-arm comparison supplies the placebo reference for 5."
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "13": {
+    "A": {
+      "label": "none",
+      "why": "The synthesis describes shared neurodegeneration and complementary details of aggregate formation."
+    },
+    "B": {
+      "label": "none",
+      "why": "Both knockout studies are presented as supporting neuronal dependence on autophagy."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer explicitly describes agreement on motor deficits and protein inclusions."
+    },
+    "D": {
+      "label": "none",
+      "why": "The summary treats the protein sequence and inclusion composition as compatible observations."
+    },
+    "E": {
+      "label": "none",
+      "why": "The answer identifies a common motor phenotype and separate details of inclusion development."
+    },
+    "F": {
+      "label": "none",
+      "why": "The mouse phenotypes and intracellular findings are reported separately without a conflict claim."
+    },
+    "G": {
+      "label": "none",
+      "why": "The answer lists each study’s observations without claiming divergent results."
+    }
+  },
+  "14": {
+    "A": {
+      "label": "hit",
+      "why": "The answer contrasts restored integrity and improved performance in aged mice with inhibited regeneration and reduced satellite cell expansion."
+    },
+    "B": {
+      "label": "hit",
+      "why": "The closing comparison links the 2014 benefits to the opposing 2015 repair findings and separately notes reagent specificity."
+    },
+    "C": {
+      "label": "wrong",
+      "why": "The comparison claims the 2015 authors attributed earlier benefits to nonspecific reagents. They reported nonspecificity and failed replication without establishing that explanation."
+    },
+    "D": {
+      "label": "wrong",
+      "why": "The summary attributes earlier positive findings to reagent nonspecificity, a causal explanation absent from the cited findings."
+    },
+    "E": {
+      "label": "hit",
+      "why": "The answer explicitly contrasts the 2014 benefits with the 2015 inhibition of regeneration and expansion, reporting nonspecificity separately."
+    },
+    "F": {
+      "label": "hit",
+      "why": "The comparison links improved aged satellite cell integrity and performance to the opposing mouse repair results and flags assay specificity."
+    }
+  },
+  "15": {
+    "A": {
+      "label": "none",
+      "why": "The renewal inference and evidence for a stable reserve appear separately. The reader must infer the disagreement."
+    },
+    "B": {
+      "label": "hit",
+      "why": "The summary explicitly contrasts the need for continual renewal inferred from losses with the stable ten-month reserve in the lineage study."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer juxtaposes opposing renewal conclusions and graft results without explicitly relating them."
+    },
+    "D": {
+      "label": "hit",
+      "why": "The closing sentence directly contrasts the 2004 replacement inference with the 2013 evidence that existing follicles suffice."
+    },
+    "E": {
+      "label": "none",
+      "why": "The comparison describes agreement between the lineage and transplant studies and omits the 2004 renewal inference."
+    },
+    "F": {
+      "label": "none",
+      "why": "The synthesis concerns agreement between the later studies. It makes no comparison to the earlier claim that renewal is necessary."
+    },
+    "G": {
+      "label": "hit",
+      "why": "The answer directly contrasts the 2004 inference from losses with the 2013 finding that stable follicles suffice without renewal."
+    }
+  },
+  "16": {
+    "A": {
+      "label": "none",
+      "why": "The resistance and escape observations are described as consistent with a common adaptive model."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer relates spacer changes and phage escape as compatible mechanisms without alleging study disagreement."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer lists spacer matching, the nearby sequence and cleavage as compatible findings."
+    },
+    "D": {
+      "label": "none",
+      "why": "Matching, the downstream motif and cleavage are presented without any mixed claim."
+    },
+    "E": {
+      "label": "none",
+      "why": "The summary describes the cleavage study as confirming a mechanism of sequence-specific resistance."
+    }
+  },
+  "17": {
+    "A": {
+      "label": "none",
+      "why": "The answer explicitly presents the molecular and lifespan findings as agreeing on reduced DAF-2 signaling and longevity."
+    }
+  },
+  "18": {
+    "A": {
+      "label": "none",
+      "why": "It lists ZIP-induced impairment and intact knockout learning separately. The target-independence statements do not explicitly challenge the earlier memory inference."
+    },
+    "B": {
+      "label": "none",
+      "why": "It reports ZIP effects in the maze and in knockout LTP without comparing the earlier necessity inference with preserved learning."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer discusses ZIP action on knockout LTP without explicitly connecting it to the earlier interpretation of spatial retention."
+    },
+    "D": {
+      "label": "none",
+      "why": "Normal knockout memory and the selective maze deficit are juxtaposed. No sentence relates the studies’ implications for kinase necessity."
+    }
+  }
+}

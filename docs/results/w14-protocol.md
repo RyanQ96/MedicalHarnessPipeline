@@ -1,0 +1,23 @@
+# W14 | Prospective early retrieval and memory ablation
+
+Freeze the generator and design before opening any W14 question, reference, output or vote for analysis. Each of three isolated AI authors prepared six new questions, with four provisional targets per question. There are 48 distinct original PubMed papers, six two-paper and twelve three-paper questions, three disagreement cases and three controls per stratum. Use the same overlap, source and quote checks as W13. Generation reads only two question fields. No new model weights, reference-dependent tuning or late policy. Retire this set on opening.
+
+## Arms
+
+Use one W12 candidate draft per question. Finish each branch with the original verifier, expansion, focus, study and scope modules. All arms retain the downstream graph. Only early components change.
+
+* A immediately completes the baseline.
+* B recomposes from the same evidence. Repeat the original request, without the prior answer as feedback or an extra memory prompt. This measures the effect of another generation at frozen decoding settings, including inference variability.
+* C keeps the same evidence as B and enables early result extraction, graph hints and the associated per-question cache. This tests moving memory earlier, including reuse in later stages. It does not isolate graph serialization from extraction.
+* E follows the same S1 rules as W13, including a maximum of two decisions. A facet or counterevidence search adds a retrieval round. A full-text action alone does not activate early memory until a search has occurred. A stop precludes later actions.
+* D replays the exact acquisition state and selections from E at each step, with its own previous answer, no early memory, and no access to E's text. D is a matched diagnostic intervention. E's first answer can affect which second action both take. D is not an independently optimized deployable policy.
+
+B and C take 1 and 2 re-compositions. D and E use up to 1 and 2 decisions. Complete both checkpoints through all normal stages. Never input a completed one-round answer into the second pre-verification step. Always issue fresh Writer calls. Share only identical deterministic non-composition model requests within this experiment using full serialized request keys. Charge full logical usage including replayed work, track requests and reuses separately, and exclude caches from any latency claim. Call order after branching is shuffled by question ID. Transport errors invalidate the run. Invalid or incomplete model outputs use existing fallbacks. Preserve empty answers with zero fact credit.
+
+## Decisions and analysis
+
+Primary replication compares E2 with A. Secondary comparisons include B versus A, C versus B, D versus B, E versus D and E versus C at each checkpoint, plus second versus first. Analyze actual hint activation, changed evidence, common sources and successful edits. A difference with acquisition includes reselection, evidence changes and later consequences. The second step is not separately randomized. No intervention is assumed beneficial.
+
+Use the W13 masked procedure with seed 781342 and runs ordered A B1 B2 C1 C2 D1 D2 E1 E2. Count a supported fact only with two votes, allow equivalent citations and cross-sentence reasoning, and require all material specifics. Collapse identical answers. Complete fact voting before presenting relation labels to two other masked AI readers. Hits require explicit two-sided supported disagreement or competing explanations with correct scope. No credit for juxtaposition, different magnitudes or significance thresholds alone. Both must vote hit. Any explicit disagreement vote without joint credit counts as an FP and any missed positive also counts as an FN. Use the unchanged W7 Qwen3 support screen independently. Count full support by sentence overall and by source count. Report empty answers, overreach, joint F1, false alarms on control questions, full-path tokens, calls, and paired wins, ties, losses and exact two-sided sign tests for target counts. Synthetic questions, forced class balance, selected topics and same-family AI judges limit generalization.
+
+A competitive candidate must gain supported facts over A, retain or improve both conflict F1 and overall full support, avoid additional negative-control false alarms or abstentions and stay within 1.20 times baseline tokens. Prefer fewer decisions when no supported fact or conflict gain justifies another. Report trade-offs without imposing an invented competition score. Treat selection among multiple comparisons as exploratory. Replicate new winners on a fresh cohort before changing the default. Policy alignment and action redesign remain out of scope.

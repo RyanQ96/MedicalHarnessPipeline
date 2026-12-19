@@ -1,0 +1,150 @@
+{
+  "1": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 20 contrasts the PD-L1-positive PFS benefit with nab-paclitaxel against no demonstrated benefit with paclitaxel, citing both trials."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 17 directly compares the supported IMpassion130 benefit (HR 0.62) with the inconclusive IMpassion131 result (HR 0.82)."
+    },
+    "C": {
+      "label": "hit",
+      "why": "Sentence 5 explicitly gives the two primary PD-L1-positive PFS findings and cites both, despite a separate alternate estimate."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentences 12 and 27 connect benefit in IMpassion130 with lack of demonstrated benefit in IMpassion131, supported by both reports."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 18 states disagreement, and 6 and 24 supply the two cited PD-L1-positive PFS results with their respective taxanes."
+    },
+    "F": {
+      "label": "hit",
+      "why": "Sentence 23 explicitly contrasts the primary PFS results with both trial citations, independent of the additional FDA estimates."
+    },
+    "G": {
+      "label": "hit",
+      "why": "Sentence 8 contrasts the two PD-L1-positive PFS findings by taxane and cites both reports."
+    }
+  },
+  "2": {
+    "A": {
+      "label": "none",
+      "why": "Both histologies are explicitly described as showing survival and progression-free survival benefits."
+    }
+  },
+  "3": {
+    "A": {
+      "label": "none",
+      "why": "The trial design and individual stroke counts appear without a claim of inconsistent findings."
+    },
+    "B": {
+      "label": "none",
+      "why": "Atrial fibrillation and recurrent stroke are separate outcomes, with no claim of conflicting results."
+    },
+    "C": {
+      "label": "none",
+      "why": "The three stroke comparisons are listed individually and all favor closure."
+    },
+    "D": {
+      "label": "none",
+      "why": "Sentence 6 compares the size of two stroke reductions and follow-up times. Both results favor closure."
+    },
+    "E": {
+      "label": "none",
+      "why": "The answer discusses unavailable counts and atrial fibrillation without alleging conflicting stroke results."
+    }
+  },
+  "4": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 8 cites the KEYNOTE-564 benefit and IMmotion010 null result and explicitly calls the DFS evidence mixed."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 8 directly contrasts the supported pembrolizumab and atezolizumab DFS findings."
+    },
+    "C": {
+      "label": "none",
+      "why": "The answer lists positive and negative DFS findings individually without explicitly relating them."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentence 27 explicitly contrasts the KEYNOTE-564 DFS benefit with the missed IMmotion010 endpoint, with both findings cited."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 15 connects the supported pembrolizumab benefit and lack of demonstrated atezolizumab benefit in the adjuvant setting."
+    },
+    "F": {
+      "label": "hit",
+      "why": "Sentence 13 explicitly relates the two placebo comparisons in similar high-risk populations, with a citation for each result."
+    },
+    "G": {
+      "label": "hit",
+      "why": "Sentence 18 explicitly identifies mixed DFS findings, supported by the KEYNOTE-564 summary and IMmotion010 results."
+    },
+    "H": {
+      "label": "hit",
+      "why": "Sentence 10 identifies benefit only with pembrolizumab. The cited guideline and individual trial reports support the contrast with atezolizumab."
+    }
+  },
+  "5": {
+    "A": {
+      "label": "none",
+      "why": "The separate walking outcomes all favor treatment, with no mixed claim."
+    },
+    "B": {
+      "label": "none",
+      "why": "Treatment results and subgroup analyses are listed without any assertion of conflicting findings."
+    },
+    "C": {
+      "label": "none",
+      "why": "Sentence 10 misstates the shared direction but only cautions about comparing effect sizes across measures and time windows."
+    },
+    "D": {
+      "label": "none",
+      "why": "The walking results are presented separately and favor active treatment throughout."
+    },
+    "E": {
+      "label": "none",
+      "why": "Sentence 4 compares different numerical summaries and explicitly describes benefits in both trials."
+    },
+    "F": {
+      "label": "none",
+      "why": "All three results describe less decline on treatment without asserting disagreement."
+    }
+  },
+  "6": {
+    "A": {
+      "label": "none",
+      "why": "COLCOT clinical events and CLEAR C-reactive protein are reported separately without a conflict claim."
+    },
+    "B": {
+      "label": "none",
+      "why": "Only CLEAR results appear and the answer makes no explicit mixed claim."
+    },
+    "C": {
+      "label": "wrong",
+      "why": "Sentence 7 contrasts CLEAR with LoDoCo2 in chronic disease and calls the composites identical. The reference compares the two post-infarction trials."
+    },
+    "D": {
+      "label": "none",
+      "why": "The answer describes LoDoCo2 alone."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 2 explicitly contrasts the two cited post-infarction results for cardiovascular events. The same outcome wording fits the broad event category only, since composite definitions differ."
+    },
+    "F": {
+      "label": "none",
+      "why": "The two estimates favor colchicine and the answer makes no conflict claim."
+    },
+    "G": {
+      "label": "wrong",
+      "why": "Sentence 14 contrasts CLEAR with LoDoCo2 instead of COLCOT and overstates the similarity of the composite definitions."
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "13": {
+    "A": {
+      "label": "none",
+      "why": "Both studies are said to link autophagy loss to neurodegeneration. Protein sequence and inclusion growth are complementary."
+    },
+    "B": {
+      "label": "none",
+      "why": "The answer presents a shared conclusion on neuronal survival and describes different inclusion observations."
+    },
+    "C": {
+      "label": "none",
+      "why": "The synthesis explicitly reports agreement on motor deficits and neurodegeneration."
+    },
+    "D": {
+      "label": "none",
+      "why": "The comparison describes agreement on motor dysfunction and complementary protein findings."
+    },
+    "E": {
+      "label": "none",
+      "why": "Both studies are presented as reporting motor dysfunction. The protein findings are compatible."
+    },
+    "F": {
+      "label": "none",
+      "why": "The answer lists motor and protein findings separately without alleging a dispute."
+    },
+    "G": {
+      "label": "none",
+      "why": "The answer separately describes the motor phenotypes and inclusion findings without claiming conflict."
+    }
+  },
+  "14": {
+    "A": {
+      "label": "hit",
+      "why": "Sentence 12 contrasts restored genomic integrity in aged mice with inhibited regeneration and reduced satellite cell expansion. Both primary studies support those directions."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 5 explicitly compares the beneficial 2014 outcomes with the inhibitory 2015 outcomes and notes the specificity concern."
+    },
+    "C": {
+      "label": "wrong",
+      "why": "Sentence 16 correctly contrasts the outcomes but attributes the positive findings to reagent nonspecificity. The later study reports nonspecificity without establishing that explanation."
+    },
+    "D": {
+      "label": "wrong",
+      "why": "Sentence 6 goes beyond the supported contrast by saying the later authors attributed the benefits to nonspecific reagents. The cited text reports both issues without that causal link."
+    },
+    "E": {
+      "label": "hit",
+      "why": "Sentence 21 explicitly contrasts the earlier benefits with later inhibition and identifies the reagent issue without asserting it explained the difference."
+    },
+    "F": {
+      "label": "hit",
+      "why": "Sentence 14 contrasts improved satellite cell genomic integrity with impaired regeneration and expansion, and describes specificity as questioned."
+    }
+  },
+  "15": {
+    "A": {
+      "label": "none",
+      "why": "The need for renewal and the sufficiency of stable follicles appear in separate statements without an explicit comparison."
+    },
+    "B": {
+      "label": "hit",
+      "why": "Sentence 12 explicitly contrasts the inference of continual renewal with the 10-month half-life supporting oogenesis without renewal."
+    },
+    "C": {
+      "label": "none",
+      "why": "The opposing renewal conclusions and graft observations are listed separately without an explicit link."
+    },
+    "D": {
+      "label": "hit",
+      "why": "Sentence 9 directly compares the 2004 need for dividing cells with the 2013 evidence that stable fetal follicles suffice."
+    },
+    "E": {
+      "label": "none",
+      "why": "Sentence 13 claims agreement between the later studies and never compares them with the 2004 renewal claim."
+    },
+    "F": {
+      "label": "none",
+      "why": "Sentence 7 describes agreement between lineage and transplant studies without relating either to the 2004 conclusion."
+    },
+    "G": {
+      "label": "hit",
+      "why": "Sentence 2 directly contrasts the earlier inference of required replacement with lineage evidence for maintenance without renewal."
+    }
+  },
+  "16": {
+    "A": {
+      "label": "none",
+      "why": "The answer describes compatible sequence requirements, cleavage and escape mechanisms."
+    },
+    "B": {
+      "label": "none",
+      "why": "Insertion and deletion change resistance in opposite directions within the same mechanism. No disagreement between studies is claimed."
+    },
+    "C": {
+      "label": "none",
+      "why": "Spacer matching, escape and cleavage are presented as complementary observations."
+    },
+    "D": {
+      "label": "none",
+      "why": "Matching, the downstream motif and cleavage sites are listed without a conflict claim."
+    },
+    "E": {
+      "label": "none",
+      "why": "Sentence 2 describes the cleavage result as confirmation of the sequence-dependent mechanism."
+    }
+  },
+  "17": {
+    "A": {
+      "label": "none",
+      "why": "Sentence 3 explicitly reports agreement on longevity after reduced DAF-2 signaling."
+    }
+  },
+  "18": {
+    "A": {
+      "label": "none",
+      "why": "The answer separately reports selective ZIP effects and intact knockout memory. It never explicitly connects the knockout findings to the earlier inference of necessity."
+    },
+    "B": {
+      "label": "none",
+      "why": "The conclusion about ZIP acting independently in knockout LTP is stated without explicitly contrasting it with the maze study’s interpretation."
+    },
+    "C": {
+      "label": "none",
+      "why": "The maze results and ZIP reversal of knockout LTP are juxtaposed without a comparison of the conclusions about PKMζ."
+    },
+    "D": {
+      "label": "none",
+      "why": "Normal knockout performance and the ZIP results are listed separately. The answer never explicitly contrasts the genetic and inhibitor evidence."
+    }
+  }
+}

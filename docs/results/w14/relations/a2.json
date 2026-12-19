@@ -1,0 +1,146 @@
+{
+  "7": {
+    "A": {
+      "label": "wrong",
+      "why": "The contrast suggests discrepant reports of VOYAGE 1. The two trials enrolled different groups and both favored guselkumab."
+    },
+    "B": {
+      "label": "none",
+      "why": "It lists the week 16 response rates without claiming any disagreement."
+    },
+    "C": {
+      "label": "wrong",
+      "why": "It calls the two sets of rates analyses of the same population, even though the two trials randomized different cohorts."
+    }
+  },
+  "8": {
+    "A": {
+      "label": "hit",
+      "why": "It contrasts England’s inconclusive result with Perth’s shorter median time until discharge readiness and identifies the post hoc analysis."
+    },
+    "B": {
+      "label": "hit",
+      "why": "It explicitly contrasts no significant reduction in England with a shorter stay in Perth’s post hoc superiority analysis."
+    },
+    "C": {
+      "label": "hit",
+      "why": "It links England’s lack of a significant benefit to the positive Perth result and qualifies the latter as post hoc."
+    },
+    "D": {
+      "label": "hit",
+      "why": "It contrasts the English null finding with a post hoc benefit for time until ready for discharge in Perth."
+    },
+    "E": {
+      "label": "hit",
+      "why": "It contrasts England’s nonsignificant result with shorter time to discharge readiness in Perth and explains the post hoc superiority test."
+    },
+    "F": {
+      "label": "hit",
+      "why": "It distinguishes the English trial’s inconclusive comparison from the shorter stay reported in Perth’s post hoc analysis."
+    },
+    "G": {
+      "label": "hit",
+      "why": "It explicitly contrasts the two trial conclusions and confines the Perth benefit to its post hoc analysis."
+    }
+  },
+  "9": {
+    "A": {
+      "label": "hit",
+      "why": "The answer defines Melbourne’s combined measure and contrasts its increase, mainly fussing, with less crying in the exclusively breastfed trial."
+    },
+    "B": {
+      "label": "hit",
+      "why": "It contrasts less crying at day 21 in breastfed infants with more combined crying or fussing at one month in Melbourne, mostly fussing."
+    },
+    "C": {
+      "label": "hit",
+      "why": "It contrasts the breastfed cohort’s lower crying time with the Melbourne cohort’s higher combined time and identifies the fussing subgroup."
+    },
+    "D": {
+      "label": "hit",
+      "why": "It distinguishes reduced crying in the exclusively breastfed trial from greater crying or fussing in the mixed feeding trial."
+    },
+    "E": {
+      "label": "hit",
+      "why": "It directly compares the opposite findings while identifying the different feeding populations, outcomes and follow-up times."
+    },
+    "F": {
+      "label": "hit",
+      "why": "It explicitly compares less crying at day 21 with more crying or fussing at one month, particularly fussing among formula-fed infants."
+    }
+  },
+  "10": {
+    "A": {
+      "label": "none",
+      "why": "It describes consistent itch relief in the two 2013 studies."
+    },
+    "B": {
+      "label": "none",
+      "why": "It states that all three studies favored omalizumab for itch."
+    },
+    "C": {
+      "label": "none",
+      "why": "It describes agreement on itch reduction and discusses adverse events separately."
+    },
+    "D": {
+      "label": "none",
+      "why": "It explicitly says both 2013 trials found a benefit."
+    },
+    "E": {
+      "label": "none",
+      "why": "It gives efficacy and safety results for POLARIS alone."
+    }
+  },
+  "11": {
+    "A": {
+      "label": "none",
+      "why": "It reports that both berotralstat studies found fewer attacks."
+    },
+    "B": {
+      "label": "none",
+      "why": "It describes reductions in both trials relative to their own placebo arms."
+    },
+    "C": {
+      "label": "none",
+      "why": "It explicitly characterizes the directions of benefit as consistent."
+    },
+    "D": {
+      "label": "none",
+      "why": "It describes significant reductions in both the Japanese and multinational trials."
+    },
+    "E": {
+      "label": "none",
+      "why": "It reports concordant reductions in the Japanese and multinational studies."
+    },
+    "F": {
+      "label": "none",
+      "why": "It swaps the two studies’ rates but explicitly says both found fewer attacks. It makes no conflict claim."
+    },
+    "G": {
+      "label": "none",
+      "why": "It concludes that both berotralstat trials showed benefit over placebo."
+    }
+  },
+  "12": {
+    "A": {
+      "label": "hit",
+      "why": "It contrasts the 1999 reduction with the 2014 null result at one year and separates the six-week subgroup finding."
+    },
+    "B": {
+      "label": "hit",
+      "why": "It explicitly compares the 1999 preventive benefit with the 2014 lack of a significant one-year difference. Both sources support this comparison."
+    },
+    "C": {
+      "label": "hit",
+      "why": "It contrasts lower one-year incidence in 1999 with no significant one-year effect in 2014, distinguishing the early subgroup result."
+    },
+    "D": {
+      "label": "none",
+      "why": "It lists the estimates and time points without explicitly relating the two studies’ conclusions."
+    },
+    "E": {
+      "label": "none",
+      "why": "It presents favorable and null results separately and leaves their relationship implicit."
+    }
+  }
+}

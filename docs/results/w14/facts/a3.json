@@ -1,0 +1,341 @@
+{
+  "13": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          17
+        ],
+        [
+          18
+        ],
+        [
+          19
+        ],
+        [
+          24
+        ]
+      ],
+      "why": "Each links neural Atg5 loss to progressive motor impairment, supported by 16625204#a4. Sentence 21 omits progression."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Each reports both abnormal limb clasping and reduced coordinated movement in the CNS Atg7 mutants."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          20
+        ],
+        [
+          23
+        ]
+      ],
+      "why": "Each places diffuse abnormal protein accumulation in Atg5-deficient cells before both aggregates and inclusions, as in 16625204#a5."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          7
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ],
+        [
+          21
+        ],
+        [
+          22
+        ],
+        [
+          24
+        ],
+        [
+          25
+        ],
+        [
+          1,
+          13
+        ]
+      ],
+      "why": "These give polyubiquitinated protein content and increases in size and number with age. In G, 13 supplies composition and 1 supplies the age trends. Sentences 3 and 17 lack a citation supporting these findings."
+    }
+  ],
+  "14": [
+    {
+      "groups": [],
+      "why": "Sentence 9 gives the methods and genomic restoration. No sentence reports reversal of functional impairments specifically in aged satellite cells. Muscle performance alone cannot establish this."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          8
+        ],
+        [
+          12
+        ],
+        [
+          14
+        ],
+        [
+          16
+        ],
+        [
+          21
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          11,
+          18
+        ]
+      ],
+      "why": "Each group reports significant inhibition of regeneration and reduced satellite cell expansion, supported by 26001423#a7. Sentence 4 describes potency without establishing significance."
+    },
+    {
+      "groups": [
+        [
+          20
+        ]
+      ],
+      "why": "Only 20 states both increases and cites 24797481#a3. The summaries mentioning both outcomes cite the satellite cell results alone for 2014."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          16
+        ]
+      ],
+      "why": "Each states that prior GDF11 detection reagents lacked specificity and cites 26001423#a3."
+    }
+  ],
+  "15": [
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "Both use degeneration and clearance rates to infer continuous replenishment by dividing germ cells in juvenile and adult ovaries."
+    },
+    {
+      "groups": [
+        [
+          16
+        ]
+      ],
+      "why": "Only 16 identifies fetal origin, a 10-month adult half-life and sufficiency without renewal. Sentences 9 and 12 omit fetal origin."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "This describes GFP-positive germ cells infiltrating wild-type grafts in GFP hosts and forming follicles."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          13
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "Each reports zero fluorescent oocytes among 819 examined in grafts. Host-derived fluorescence denotes the green marker in this experiment."
+    }
+  ],
+  "16": [
+    {
+      "groups": [
+        [
+          12
+        ]
+      ],
+      "why": "This links inserting and deleting phage-targeting spacers in 2007 to enhanced and reduced resistance, respectively."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          9
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Each requires spacer identity with a phage protospacer in the 2008 comparison. Identity is an exact match."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "All identify the CRISPR1 motif NNAGAAW, its downstream position and its importance for resistance."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "Within the in vivo experiment specified by the question, 6 gives CRISPR1/Cas, both double-stranded DNA substrates and specific sites inside the protospacer."
+    }
+  ],
+  "17": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "This gives the daf-2 mutant phenotype, active fertile adult hermaphrodites and survival beyond twice that of wild type."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Sentence 1 states the daf-16 requirement for the lifespan extension and cites 8247153#a1. Sentence 3 lacks supporting evidence for this requirement in its own citations."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Sentence 3 states the insulin receptor family assignment and cites the diapause study's 9252323#a0."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports antagonism by DAF-2/AGE-1 or identifies the daf-16 products as forkhead transcription factors."
+    }
+  ],
+  "18": [
+    {
+      "groups": [],
+      "why": "The maze sentences report selective disruption of reference memory. None states the authors' interpretation that accurate retention required PKMζ activity."
+    },
+    {
+      "groups": [
+        [
+          13
+        ]
+      ],
+      "why": "Only 13 reports both knockout types and the absence of deficits across several hippocampus-dependent learning and memory tasks. Sentence 12 mentions learning alone."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Each reports reversal of LTP by ZIP in PKCζ/PKMζ knockout mice, supported by 23283174#a8."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          6
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Each links nucleus accumbens ZIP to reduced expression of cocaine-conditioned place preference in the Prkcz knockout experiment, supported by 23283171#a5."
+    }
+  ]
+}

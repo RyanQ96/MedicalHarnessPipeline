@@ -320,7 +320,7 @@ class Harness:
             emap[f"E{i}"] = sid
         return "\n".join(lines), emap
 
-    def compose(self, s):
+    def compose(self, s, *, early_memory=None):
         t0, cfg = time.time(), self.cfg["compose"]
         if not s.evidence:
             s.answer = []
@@ -358,9 +358,13 @@ class Harness:
             system += prompts.TRIALS
         if any(e.get("trial_blocks") for e in s.events):
             system += prompts.REGISTERED_TRIALS
-        if self.cfg.get("claim_verification") and len(s.rounds) > 1:
+        suffix = ""
+        if early_memory is None:
+            early_memory = len(s.rounds) > 1
+        if self.cfg.get("claim_verification") and early_memory:
             from .result_memory import hints
-            user += hints(self, s)
+            suffix = hints(self, s)
+            user += suffix
             t0 = time.time()
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         out, usage = self.llm.chat(msgs, schema, max_tokens=cfg.get("max_tokens", 1500))
@@ -380,6 +384,7 @@ class Harness:
         if not kept:
             s.answer = answer[: cfg["max_sentences"]]
         s.log("compose", t0, usage, sentences=len(s.answer), dropped=dropped, kept_previous=kept, answer=s.answer)
+        return bool(suffix)
 
     def verify(self, s):
         t0 = time.time()

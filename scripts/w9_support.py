@@ -1,4 +1,4 @@
-"""Reference-free, sentence-local W7 support screen for every distinct W9 input."""
+"""Reference-free, sentence-local W7 support screen for each distinct sentence and evidence pair."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -28,12 +28,16 @@ def main():
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--workers", type=int, default=10)
-    p.add_argument("--arms", choices=[ARMS, "AWBD", "ABGD", "ARFTG", "ABVCDE", "H"], default=ARMS)
+    p.add_argument("--arms", choices=[ARMS, "AWBD", "ABGD", "ARFTG", "ABVCDE", "H", "W14"], default=ARMS)
     args = p.parse_args()
     cfg = load_config("configs/judge_v2.toml")["llm"]
     llm = LLM(**cfg)
     requests, inputs = {}, {}
-    for key in args.arms:
+    if args.arms == "W14":
+        from scripts.w14_run import ARMS as arms
+    else:
+        arms = args.arms
+    for key in arms:
         run = args.run / key
         inputs[key] = {}
         for row in read_jsonl(run / "answers.jsonl"):

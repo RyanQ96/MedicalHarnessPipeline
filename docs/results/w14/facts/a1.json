@@ -1,0 +1,290 @@
+{
+  "1": [
+    {
+      "groups": [
+        [
+          24
+        ],
+        [
+          25
+        ]
+      ],
+      "why": "Both give the IMpassion130 subgroup, each treatment including placebo, and HR 0.62 with a 95% CI entirely below 1. The shorter summaries omit the placebo comparison."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          6
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ],
+        [
+          16
+        ],
+        [
+          21
+        ],
+        [
+          4,
+          22
+        ]
+      ],
+      "why": "Each single sentence identifies the paclitaxel and placebo comparison and HR 0.82 with CI 0.60–1.12. Sentence 22 supplies the placebo arm for 4."
+    },
+    {
+      "groups": [
+        [
+          24
+        ],
+        [
+          25
+        ]
+      ],
+      "why": "Both assign 7.5 and 5.0 months to the two correct nab-paclitaxel arms. The 7.4 and 4.8 estimates describe a different analysis."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          6
+        ],
+        [
+          9
+        ],
+        [
+          11
+        ],
+        [
+          16
+        ],
+        [
+          21
+        ],
+        [
+          22
+        ]
+      ],
+      "why": "These specify the PD-L1-positive paclitaxel comparison and tie 6.0 months to atezolizumab and 5.7 to placebo. The two-trial summaries leave placebo unnamed."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both link KEYNOTE-189 to nonsquamous disease and report the mortality HR of 0.49 with CI 0.38–0.64 for the specified arms."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "why": "Sentence 2 gives the squamous histology and OS result together. Sentence 3 supplies the squamous assignment missing from the death HR and CI in 6."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both give KEYNOTE-189’s PFS comparison, HR 0.52 and CI 0.43–0.64. The question identifies the chemotherapy combinations."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Both give KEYNOTE-407’s PFS comparison and the exact HR of 0.56 with CI 0.45–0.70."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Sentence 5 names the report and gives 6 and 12 clinical ischemic strokes in the exact trial arms defined by its methods citation. Sentences 3 and 6 lack support for antiplatelet treatment in the closure arm."
+    },
+    {
+      "groups": [
+        [
+          1,
+          6
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "why": "Sentence 6 identifies CLOSE as the greater reduction and 1 gives 0 versus 14 by the trial’s defined arm names. In C, 5 separates the Gore clinical ischemic stroke counts from the closure versus antiplatelet counts in 8."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Sentence 2 identifies extended RESPECT follow-up, the intention-to-treat analysis and 18 versus 28 recurrent ischemic strokes in the assigned arms."
+    },
+    {
+      "groups": [
+        [
+          10
+        ]
+      ],
+      "why": "Only CLOSE is asked about atrial fibrillation. Sentence 10 gives 4.6% and 0.9% using the trial’s defined closure and antiplatelet-only arm names."
+    }
+  ],
+  "4": [
+    {
+      "groups": [],
+      "why": "The numerical reports use HR 0.72 with CI 0.59–0.87. None gives the requested 2021 HR 0.68 with CI 0.53–0.87."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          21
+        ]
+      ],
+      "why": "Both identify IMmotion010’s atezolizumab versus placebo DFS comparison and HR 0.93 with CI 0.75–1.15, which includes 1."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          14
+        ],
+        [
+          19
+        ],
+        [
+          22
+        ]
+      ],
+      "why": "Each reports the part A combination versus placebo for DFS with HR 0.92 and CI 0.71–1.19. Sentence 14 also gives P=0.53."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          26
+        ]
+      ],
+      "why": "Both give the required grade 3–5 rates of 38% and 10% in the CheckMate 914 combination and placebo arms. The question specifies part A."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The question anchors the 30-month comparison to ATTR-ACT and placebo. Sentence 2 gives tafamidis, slower decline and P<0.001. Sentence 10 contradicts its own direction by saying placebo was favored."
+    },
+    {
+      "groups": [
+        [
+          14
+        ]
+      ],
+      "why": "Only 14 reports less decline, the 12-month patisiran comparison and the median difference with CI. A favorable difference in 6 alone cannot establish that distance declined."
+    },
+    {
+      "groups": [
+        [
+          13
+        ]
+      ],
+      "why": "Sentence 13 gives the overall HELIOS-B comparison, less decline on vutrisiran, and the 26.5 m least-squares mean difference with CI. Sentence 8 omits the decline."
+    },
+    {
+      "groups": [
+        [
+          13
+        ]
+      ],
+      "why": "Sentence 13 gives the overall KCCQ-OS decline comparison and 5.8-point least-squares mean difference with CI. The difference in 9 alone does not establish a decline."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          9
+        ]
+      ],
+      "why": "The named post-MI low-dose colchicine report identifies COLCOT and gives its primary composite HR 0.77 with CI 0.61–0.96. Sentence 12 lacks a trial referent."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Both give the CLEAR primary comparison with HR 0.99, CI 0.85–1.16 and P=0.93 in the question’s post-MI setting."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          8
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "Each gives LoDoCo2’s primary composite HR 0.69 with CI 0.57–0.83. The question fixes the chronic coronary population and colchicine versus placebo comparison."
+    },
+    {
+      "groups": [
+        [
+          10
+        ]
+      ],
+      "why": "The question specifies the subgroup. Sentence 10 reports the three-month baseline-adjusted least-squares mean difference, −1.28 mg/L, and CI −1.81 to −0.75."
+    }
+  ]
+}
