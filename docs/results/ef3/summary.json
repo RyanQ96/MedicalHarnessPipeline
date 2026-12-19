@@ -1,0 +1,110 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "rows": {
+    "W17_EXT_01": {
+      "requirements": 6,
+      "unlinked": 5,
+      "findings": 1,
+      "empty": 0,
+      "X": {
+        "tokens": 8358,
+        "sentences": 1,
+        "full": 1,
+        "overreach": 0
+      },
+      "L": {
+        "tokens": 9137,
+        "sentences": 1,
+        "full": 1,
+        "overreach": 0
+      },
+      "rewrite": 1,
+      "fallback": 0,
+      "unchanged": 0
+    },
+    "W17_EXT_11": {
+      "requirements": 5,
+      "unlinked": 5,
+      "findings": 0,
+      "empty": 1,
+      "X": {
+        "tokens": 5669,
+        "sentences": 0,
+        "full": 0,
+        "overreach": 0
+      },
+      "L": {
+        "tokens": 5669,
+        "sentences": 0,
+        "full": 0,
+        "overreach": 0
+      },
+      "rewrite": 0,
+      "fallback": 0,
+      "unchanged": 0
+    },
+    "EF2_EXT_03": {
+      "requirements": 6,
+      "unlinked": 0,
+      "findings": 3,
+      "empty": 0,
+      "X": {
+        "tokens": 9029,
+        "sentences": 3,
+        "full": 3,
+        "overreach": 0
+      },
+      "L": {
+        "tokens": 10680,
+        "sentences": 3,
+        "full": 3,
+        "overreach": 0
+      },
+      "rewrite": 0,
+      "fallback": 3,
+      "unchanged": 0
+    },
+    "EF2_EXT_06": {
+      "requirements": 6,
+      "unlinked": 0,
+      "findings": 2,
+      "empty": 0,
+      "X": {
+        "tokens": 11300,
+        "sentences": 2,
+        "full": 2,
+        "overreach": 0
+      },
+      "L": {
+        "tokens": 12354,
+        "sentences": 2,
+        "full": 2,
+        "overreach": 0
+      },
+      "rewrite": 0,
+      "fallback": 2,
+      "unchanged": 0
+    }
+  },
+  "totals": {
+    "requirements": 23,
+    "unlinked": 10,
+    "findings": 6,
+    "empty": 1,
+    "rewrite": 1,
+    "fallback": 5,
+    "unchanged": 0,
+    "X": {
+      "tokens": 34356,
+      "sentences": 6,
+      "full": 6,
+      "overreach": 0
+    },
+    "L": {
+      "tokens": 37840,
+      "sentences": 6,
+      "full": 6,
+      "overreach": 0
+    }
+  }
+}
