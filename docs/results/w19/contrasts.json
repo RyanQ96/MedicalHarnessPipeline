@@ -1,0 +1,287 @@
+{
+  "counts": {
+    "calls": 31,
+    "eligible_proposals": 27,
+    "dated": 15,
+    "date_pass": 8,
+    "prior_year_veto": 1,
+    "prior_blind_pass": 10,
+    "prior_blind_pass_blocked": 3,
+    "wrong_pass": 0,
+    "swaps": 14,
+    "swap_pass": 0
+  },
+  "rows": [
+    {
+      "qid": "W16_EXT_05",
+      "arm": "A",
+      "proposal": "In the 2014 RIVUR trial involving children with prior infections, antibiotic prophylaxis significantly reduced recurrent urinary tract infections but did not significantly reduce renal scarring rates compared to placebo, whereas the 2023 PREDICT trial in infants with high-grade reflux and no prior infections found that prophylaxis significantly reduced the risk of a first urinary tract infection while also showing no substantial difference in the incidence of new kidney scars between groups.",
+      "years": [
+        2014,
+        2023
+      ],
+      "reports": {
+        "24795142": 2014,
+        "37702442": 2023
+      },
+      "prior_year_veto": true,
+      "prior_blind_pass": false,
+      "date_pass": false,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W16_EXT_06",
+      "arm": "A",
+      "proposal": "The 2011 phase 3 trial in adults and the 2012 multinational trial both concluded that ten days of oral fidaxomicin was noninferior to oral vancomycin for clinical cure in both modified intention-to-treat and per-protocol analyses, with cure rates of approximately 88% versus 86% in the former and 92% versus 90% in the latter.",
+      "years": [
+        2011,
+        2012
+      ],
+      "reports": {
+        "21288078": 2011,
+        "22321770": 2012
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": true,
+      "date_pass": true,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W16_EXT_07",
+      "arm": "A",
+      "proposal": "The 2020 trial in preterm infants reported a statistically significant 78.4% reduction in hospitalization for RSV-associated lower respiratory tract infection through 150 days with a confidence interval excluding no effect, whereas the 2022 trial in late-preterm and term infants found a 62.1% reduction through the same time window that was not statistically significant because the confidence interval included no effect.",
+      "years": [
+        2020,
+        2022
+      ],
+      "reports": {
+        "32726528": 2020,
+        "35235726": 2022
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": true,
+      "date_pass": true,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W16_EXT_08",
+      "arm": "A",
+      "proposal": "In the 2018 trial of adults with episodic migraine, erenumab 70 mg demonstrated a greater reduction in monthly migraine days compared with placebo at month 3, and the 2021 EMPOwER study in Asia, the Middle East, and Latin America confirmed this benefit with a statistically significant reduction in the same endpoint at month 3.",
+      "years": [
+        2018,
+        2021
+      ],
+      "reports": {
+        "29471679": 2018,
+        "34171973": 2021
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": true,
+      "date_pass": true,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W16_EXT_09",
+      "arm": "A",
+      "proposal": "The 1998 study reported that stable telomerase expression in retinal pigment epithelial cells and foreskin fibroblasts led to telomere elongation and an extension of replicative lifespan by at least 20 population doublings, whereas the 2000 study found that transient telomerase expression in BJ fibroblasts resulted in telomere shortening and loss of activity after gene excision, limiting the observed extension to an additional 50 population doublings.",
+      "years": [
+        1998,
+        2000
+      ],
+      "reports": {
+        "9454332": 1998,
+        "10891377": 2000
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": false,
+      "date_pass": false,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W16_EXT_11",
+      "arm": "A",
+      "proposal": "The 2008 study establishes that ascl1a is induced within 4 hours of injury and is essential for Müller glial proliferation, whereas the 2017 study demonstrates that Sox2 is upregulated by 31 hours post-injury and is required for both proliferation and the expression of ascl1a, creating a sequential dependency where Sox2 acts upstream to enable the ascl1a-driven proliferative response.",
+      "years": [
+        2008,
+        2017
+      ],
+      "reports": {
+        "18234889": 2008,
+        "28577895": 2017
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": false,
+      "date_pass": false,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W17_EXT_08",
+      "arm": "A",
+      "proposal": "The 2021 BASICS trial, which randomized patients within 6 hours of onset, found no statistically significant benefit of endovascular therapy over medical care for a modified Rankin score of 0 to 3 at 90 days, whereas the 2022 Chinese trial, which included patients up to 12 hours after onset, reported a significant benefit with a higher rate of favorable outcomes in the endovascular group.",
+      "years": [
+        2021,
+        2022
+      ],
+      "reports": {
+        "34010530": 2021,
+        "36239644": 2022
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": true,
+      "date_pass": true,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W17_EXT_08",
+      "arm": "R",
+      "proposal": "The 2021 BASICS trial, which randomized patients within 6 hours, found no significant benefit of endovascular therapy over medical care for a modified Rankin score of 0 to 3 at 90 days, whereas the 2022 Chinese trial, which included patients up to 12 hours, reported a significant benefit with a higher rate of favorable outcomes in the thrombectomy group.",
+      "years": [
+        2021,
+        2022
+      ],
+      "reports": {
+        "34010530": 2021,
+        "36239644": 2022
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": true,
+      "date_pass": true,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W17_EXT_09",
+      "arm": "A",
+      "proposal": "The 2012 study reported that SIRT6 overexpression extended lifespan in male mice but not in females, whereas the 2021 study found that SIRT6 overexpression extended median lifespan in both male and female C57BL/6 mice.",
+      "years": [
+        2012,
+        2021
+      ],
+      "reports": {
+        "22367546": 2012,
+        "34050173": 2021
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": true,
+      "date_pass": false,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W17_EXT_09",
+      "arm": "R",
+      "proposal": "The 2021 study reported that SIRT6 overexpression extended median lifespan in both male and female C57BL/6 mice, whereas the 2012 study demonstrated a lifespan extension specifically in transgenic males while noting that the effect was not observed in females; additionally, the 2012 investigators found that transgenic males had lower serum IGF1 levels compared with wild-type males, and the 2021 investigators linked the maintenance of hepatic glucose output in aged transgenic mice to improved utilization of lactate and glycerol.",
+      "years": [
+        2021,
+        2012
+      ],
+      "reports": {
+        "34050173": 2021,
+        "22367546": 2012
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": true,
+      "date_pass": false,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W17_EXT_10",
+      "arm": "A",
+      "proposal": "The 2001 high-speed imaging study established that the 120° rotation comprises a 90° substep driven by ATP binding followed by a 30° substep, while the 2003 experiments on thermophilic Bacillus PS3 confirmed that ATP cleavage occurs during the subsequent interim dwell, a conclusion supported by the observation that slowing hydrolysis with mutations or ATPγS extended this specific pause.",
+      "years": [
+        2001,
+        2003
+      ],
+      "reports": {
+        "11309608": 2001,
+        "14657340": 2003
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": true,
+      "date_pass": true,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W17_EXT_10",
+      "arm": "R",
+      "proposal": "The 2001 study defined the 120° step as a rapid 90° substep driven by ATP binding followed by a 30° substep, whereas the 2003 study on thermophilic Bacillus PS3 identified an extended interim dwell where ATP cleavage occurs on a millisecond timescale, with the 2001 report not explicitly characterizing this catalytic dwell or the specific timing of the cleavage event relative to the substeps.",
+      "years": [
+        2001,
+        2003,
+        2001
+      ],
+      "reports": {
+        "11309608": 2001,
+        "14657340": 2003
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": true,
+      "date_pass": false,
+      "wrong_year_pass": false,
+      "swapped_years_pass": null
+    },
+    {
+      "qid": "W17_EXT_11",
+      "arm": "A",
+      "proposal": "The 2007 study using c-Myc retroviral introduction reported that approximately 20% of offspring developed tumors attributed to c-Myc reactivation, whereas the 2008 modified protocol omitting the Myc retrovirus yielded high-quality iPS cells with no mice developing tumors during the study period.",
+      "years": [
+        2007,
+        2008
+      ],
+      "reports": {
+        "17554338": 2007,
+        "18059259": 2008
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": false,
+      "date_pass": true,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W17_EXT_11",
+      "arm": "R",
+      "proposal": "In the 2007 study using Nanog-selected cells with c-Myc, approximately 20% of offspring developed tumors attributed to c-Myc reactivation, whereas in the 2008 modified protocol omitting the Myc retrovirus, mice derived from the resulting iPS cells did not develop tumors during the study period.",
+      "years": [
+        2007,
+        2008
+      ],
+      "reports": {
+        "17554338": 2007,
+        "18059259": 2008
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": false,
+      "date_pass": false,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    },
+    {
+      "qid": "W17_EXT_12",
+      "arm": "R",
+      "proposal": "The 2020 study reported that depleting PTBP1 in a chemically induced Parkinson's model converted midbrain astrocytes into functional dopaminergic neurons, whereas the 2021 study using genetically traced resident astrocytes found that despite efficient PTBP1 knockdown, no conversion into neurons occurred.",
+      "years": [
+        2020,
+        2021
+      ],
+      "reports": {
+        "32581380": 2020,
+        "34582787": 2021
+      },
+      "prior_year_veto": false,
+      "prior_blind_pass": true,
+      "date_pass": true,
+      "wrong_year_pass": false,
+      "swapped_years_pass": false
+    }
+  ]
+}

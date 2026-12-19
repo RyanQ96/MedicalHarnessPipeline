@@ -1,0 +1,1243 @@
+{
+  "questions": [
+    {
+      "id": "W19_EXT_01",
+      "question": "For empagliflozin versus placebo in heart failure, what hazard ratio for cardiovascular death or hospitalization for heart failure did each trial report? Compare the 2020 report enrolling patients with an ejection fraction of 40% or less and the 2021 report enrolling patients with an ejection fraction above 40%.",
+      "targets": [
+        "In the 2020 report, the hazard ratio for the primary outcome with empagliflozin versus placebo was 0.75.",
+        "In the 2021 report, the hazard ratio for the primary outcome with empagliflozin versus placebo was 0.79."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "32865377#a4"
+              ],
+              "text": "In the 2020 trial, the hazard ratio for the primary outcome with empagliflozin versus placebo was 0.75."
+            },
+            {
+              "spans": [
+                "34449189#a3"
+              ],
+              "text": "In the 2021 trial, the hazard ratio for the primary outcome with empagliflozin versus placebo was 0.79."
+            }
+          ],
+          "refs": {
+            "32865377#a4": {
+              "title": "Cardiovascular and Renal Outcomes with Empagliflozin in Heart Failure.",
+              "excerpt": "RESULTS: During a median of 16 months, a primary outcome event occurred in 361 of 1863 patients (19.4%) in the empagliflozin group and in 462 of 1867 patients (24.7%) in the placebo group (hazard ratio for cardiovascular death or hospitalization for heart failure, 0.75; 95% confidence interval [CI], 0.65 to 0.86; P<0.001)."
+            },
+            "34449189#a3": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "RESULTS: Over a median of 26.2 months, a primary outcome event occurred in 415 of 2997 patients (13.8%) in the empagliflozin group and in 511 of 2991 patients (17.1%) in the placebo group (hazard ratio, 0.79; 95% confidence interval [CI], 0.69 to 0.90; P<0.001)."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "In the trial, the hazard ratio for the primary outcome with empagliflozin versus placebo was 0.75.",
+              "spans": [
+                "32865377#a4",
+                "32865377#a2",
+                "32865377#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt directly reports hazard ratio of 0.75 for primary outcome (cardiovascular death or hospitalization for heart failure) with empagliflozin vs placebo, matching sentence exactly."
+            },
+            {
+              "text": "In the trial, the hazard ratio for the primary outcome with empagliflozin versus placebo was 0.79.",
+              "spans": [
+                "34449189#a3",
+                "34449189#a1",
+                "34449189#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a hazard ratio of 0.79 for the primary outcome (cardiovascular death or hospitalization for heart failure) with empagliflozin versus placebo, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "32865377#a4": {
+              "title": "Cardiovascular and Renal Outcomes with Empagliflozin in Heart Failure.",
+              "excerpt": "RESULTS: During a median of 16 months, a primary outcome event occurred in 361 of 1863 patients (19.4%) in the empagliflozin group and in 462 of 1867 patients (24.7%) in the placebo group (hazard ratio for cardiovascular death or hospitalization for heart failure, 0.75; 95% confidence interval [CI], 0.65 to 0.86; P<0.001)."
+            },
+            "32865377#a2": {
+              "title": "Cardiovascular and Renal Outcomes with Empagliflozin in Heart Failure.",
+              "excerpt": "METHODS: In this double-blind trial, we randomly assigned 3730 patients with class II, III, or IV heart failure and an ejection fraction of 40% or less to receive empagliflozin (10 mg once daily) or placebo, in addition to recommended therapy."
+            },
+            "32865377#a3": {
+              "title": "Cardiovascular and Renal Outcomes with Empagliflozin in Heart Failure.",
+              "excerpt": "The primary outcome was a composite of cardiovascular death or hospitalization for worsening heart failure."
+            },
+            "34449189#a3": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "RESULTS: Over a median of 26.2 months, a primary outcome event occurred in 415 of 2997 patients (13.8%) in the empagliflozin group and in 511 of 2991 patients (17.1%) in the placebo group (hazard ratio, 0.79; 95% confidence interval [CI], 0.69 to 0.90; P<0.001)."
+            },
+            "34449189#a1": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "METHODS: In this double-blind trial, we randomly assigned 5988 patients with class II-IV heart failure and an ejection fraction of more than 40% to receive empagliflozin (10 mg once daily) or placebo, in addition to usual therapy."
+            },
+            "34449189#a2": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "The primary outcome was a composite of cardiovascular death or hospitalization for heart failure."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        },
+        "M": {
+          "answer": [
+            {
+              "text": "In the trial, the hazard ratio for the primary outcome with empagliflozin versus placebo was 0.79.",
+              "spans": [
+                "34449189#a3",
+                "34449189#a1",
+                "34449189#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a hazard ratio of 0.79 for the primary outcome (cardiovascular death or hospitalization for heart failure) with empagliflozin versus placebo, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "34449189#a3": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "RESULTS: Over a median of 26.2 months, a primary outcome event occurred in 415 of 2997 patients (13.8%) in the empagliflozin group and in 511 of 2991 patients (17.1%) in the placebo group (hazard ratio, 0.79; 95% confidence interval [CI], 0.69 to 0.90; P<0.001)."
+            },
+            "34449189#a1": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "METHODS: In this double-blind trial, we randomly assigned 5988 patients with class II-IV heart failure and an ejection fraction of more than 40% to receive empagliflozin (10 mg once daily) or placebo, in addition to usual therapy."
+            },
+            "34449189#a2": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "The primary outcome was a composite of cardiovascular death or hospitalization for heart failure."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "I": {
+          "answer": [
+            {
+              "text": "In the trial, the hazard ratio for the primary outcome with empagliflozin versus placebo was 0.79.",
+              "spans": [
+                "34449189#a3",
+                "34449189#a1",
+                "34449189#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a hazard ratio of 0.79 for the primary outcome (cardiovascular death or hospitalization for heart failure) with empagliflozin versus placebo, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "34449189#a3": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "RESULTS: Over a median of 26.2 months, a primary outcome event occurred in 415 of 2997 patients (13.8%) in the empagliflozin group and in 511 of 2991 patients (17.1%) in the placebo group (hazard ratio, 0.79; 95% confidence interval [CI], 0.69 to 0.90; P<0.001)."
+            },
+            "34449189#a1": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "METHODS: In this double-blind trial, we randomly assigned 5988 patients with class II-IV heart failure and an ejection fraction of more than 40% to receive empagliflozin (10 mg once daily) or placebo, in addition to usual therapy."
+            },
+            "34449189#a2": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "The primary outcome was a composite of cardiovascular death or hospitalization for heart failure."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "P": {
+          "answer": [
+            {
+              "text": "In the trial, the hazard ratio for the primary outcome with empagliflozin versus placebo was 0.79.",
+              "spans": [
+                "34449189#a3",
+                "34449189#a1",
+                "34449189#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a hazard ratio of 0.79 for the primary outcome (cardiovascular death or hospitalization for heart failure) with empagliflozin versus placebo, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "34449189#a3": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "RESULTS: Over a median of 26.2 months, a primary outcome event occurred in 415 of 2997 patients (13.8%) in the empagliflozin group and in 511 of 2991 patients (17.1%) in the placebo group (hazard ratio, 0.79; 95% confidence interval [CI], 0.69 to 0.90; P<0.001)."
+            },
+            "34449189#a1": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "METHODS: In this double-blind trial, we randomly assigned 5988 patients with class II-IV heart failure and an ejection fraction of more than 40% to receive empagliflozin (10 mg once daily) or placebo, in addition to usual therapy."
+            },
+            "34449189#a2": {
+              "title": "Empagliflozin in Heart Failure with a Preserved Ejection Fraction.",
+              "excerpt": "The primary outcome was a composite of cardiovascular death or hospitalization for heart failure."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        }
+      }
+    },
+    {
+      "id": "W19_EXT_02",
+      "question": "What efficacy against COVID-19 did the two mRNA vaccine trials estimate in their primary analyses? Compare the 2020 report on BNT162b2 with doses 21 days apart and the 2021 report on mRNA-1273 with doses 28 days apart.",
+      "targets": [
+        "In the 2020 report, BNT162b2 efficacy against COVID-19 was 95%.",
+        "In the 2021 report, mRNA-1273 efficacy against COVID-19 was 94.1%."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "33301246#a6"
+              ],
+              "text": "In the 2020 trial, BNT162b2 efficacy against COVID-19 was 95%."
+            },
+            {
+              "spans": [
+                "33378609#a7"
+              ],
+              "text": "In the 2021 trial, mRNA-1273 efficacy against COVID-19 was 94.1%."
+            }
+          ],
+          "refs": {
+            "33301246#a6": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "There were 8 cases of Covid-19 with onset at least 7 days after the second dose among participants assigned to receive BNT162b2 and 162 cases among those assigned to placebo; BNT162b2 was 95% effective in preventing Covid-19 (95% credible interval, 90.3 to 97.6)."
+            },
+            "33378609#a7": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "Symptomatic Covid-19 illness was confirmed in 185 participants in the placebo group (56.5 per 1000 person-years; 95% confidence interval [CI], 48.7 to 65.3) and in 11 participants in the mRNA-1273 group (3.3 per 1000 person-years; 95% CI, 1.7 to 6.0); vaccine efficacy was 94.1% (95% CI, 89.3 to 96.8%; P<0.001)."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "BNT162b2 was 95% effective in preventing Covid-19 in persons 16 years of age or older.",
+              "spans": [
+                "33301246#a6",
+                "33301246#a2",
+                "33301246#a5"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports 95% efficacy in preventing Covid-19 among participants 16 years or older, with 8 cases in the BNT162b2 group versus 162 in the placebo group, and specifies the study population and timing (≥7 days after second dose)."
+            },
+            {
+              "text": "mRNA-1273 efficacy against symptomatic COVID-19 was 94.1%.",
+              "spans": [
+                "33378609#a7",
+                "33378609#a2",
+                "33378609#a5"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports vaccine efficacy of 94.1% with a 95% CI of 89.3 to 96.8% based on confirmed symptomatic cases in the placebo (185) vs. mRNA-1273 (11) groups, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "33301246#a6": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "There were 8 cases of Covid-19 with onset at least 7 days after the second dose among participants assigned to receive BNT162b2 and 162 cases among those assigned to placebo; BNT162b2 was 95% effective in preventing Covid-19 (95% credible interval, 90.3 to 97.6)."
+            },
+            "33301246#a2": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "METHODS: In an ongoing multinational, placebo-controlled, observer-blinded, pivotal efficacy trial, we randomly assigned persons 16 years of age or older in a 1:1 ratio to receive two doses, 21 days apart, of either placebo or the BNT162b2 vaccine candidate (30 μg per dose)."
+            },
+            "33301246#a5": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "RESULTS: A total of 43,548 participants underwent randomization, of whom 43,448 received injections: 21,720 with BNT162b2 and 21,728 with placebo."
+            },
+            "33378609#a7": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "Symptomatic Covid-19 illness was confirmed in 185 participants in the placebo group (56.5 per 1000 person-years; 95% confidence interval [CI], 48.7 to 65.3) and in 11 participants in the mRNA-1273 group (3.3 per 1000 person-years; 95% CI, 1.7 to 6.0); vaccine efficacy was 94.1% (95% CI, 89.3 to 96.8%; P<0.001)."
+            },
+            "33378609#a2": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "METHODS: This phase 3 randomized, observer-blinded, placebo-controlled trial was conducted at 99 centers across the United States."
+            },
+            "33378609#a5": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "RESULTS: The trial enrolled 30,420 volunteers who were randomly assigned in a 1:1 ratio to receive either vaccine or placebo (15,210 participants in each group)."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        },
+        "M": {
+          "answer": [
+            {
+              "text": "BNT162b2 was 95% effective in preventing Covid-19 in persons 16 years of age or older.",
+              "spans": [
+                "33301246#a6",
+                "33301246#a2",
+                "33301246#a5"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports 95% efficacy in preventing Covid-19 among participants 16 years or older, with 8 cases in the BNT162b2 group versus 162 in the placebo group, and specifies the study population and timing (≥7 days after second dose)."
+            },
+            {
+              "text": "In the trial, mRNA-1273 efficacy against COVID-19 was 94.1%.",
+              "spans": [
+                "33378609#a7",
+                "33378609#a2",
+                "33378609#a5"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports vaccine efficacy of 94.1% with a 95% CI of 89.3 to 96.8% and provides the study design, population, and comparison (mRNA-1273 vs. placebo) as stated in the sentence."
+            }
+          ],
+          "refs": {
+            "33301246#a6": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "There were 8 cases of Covid-19 with onset at least 7 days after the second dose among participants assigned to receive BNT162b2 and 162 cases among those assigned to placebo; BNT162b2 was 95% effective in preventing Covid-19 (95% credible interval, 90.3 to 97.6)."
+            },
+            "33301246#a2": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "METHODS: In an ongoing multinational, placebo-controlled, observer-blinded, pivotal efficacy trial, we randomly assigned persons 16 years of age or older in a 1:1 ratio to receive two doses, 21 days apart, of either placebo or the BNT162b2 vaccine candidate (30 μg per dose)."
+            },
+            "33301246#a5": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "RESULTS: A total of 43,548 participants underwent randomization, of whom 43,448 received injections: 21,720 with BNT162b2 and 21,728 with placebo."
+            },
+            "33378609#a7": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "Symptomatic Covid-19 illness was confirmed in 185 participants in the placebo group (56.5 per 1000 person-years; 95% confidence interval [CI], 48.7 to 65.3) and in 11 participants in the mRNA-1273 group (3.3 per 1000 person-years; 95% CI, 1.7 to 6.0); vaccine efficacy was 94.1% (95% CI, 89.3 to 96.8%; P<0.001)."
+            },
+            "33378609#a2": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "METHODS: This phase 3 randomized, observer-blinded, placebo-controlled trial was conducted at 99 centers across the United States."
+            },
+            "33378609#a5": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "RESULTS: The trial enrolled 30,420 volunteers who were randomly assigned in a 1:1 ratio to receive either vaccine or placebo (15,210 participants in each group)."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        },
+        "I": {
+          "answer": [
+            {
+              "text": "BNT162b2 was 95% effective in preventing Covid-19 in persons 16 years of age or older.",
+              "spans": [
+                "33301246#a6",
+                "33301246#a2",
+                "33301246#a5"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports 95% efficacy in preventing Covid-19 among participants 16 years or older, with 8 cases in the BNT162b2 group versus 162 in the placebo group, and specifies the study population and timing (≥7 days after second dose)."
+            },
+            {
+              "text": "In the trial, mRNA-1273 efficacy against COVID-19 was 94.1%.",
+              "spans": [
+                "33378609#a7",
+                "33378609#a2",
+                "33378609#a5"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports vaccine efficacy of 94.1% with a 95% CI of 89.3 to 96.8% and provides the study design, population, and comparison (mRNA-1273 vs. placebo) as stated in the sentence."
+            }
+          ],
+          "refs": {
+            "33301246#a6": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "There were 8 cases of Covid-19 with onset at least 7 days after the second dose among participants assigned to receive BNT162b2 and 162 cases among those assigned to placebo; BNT162b2 was 95% effective in preventing Covid-19 (95% credible interval, 90.3 to 97.6)."
+            },
+            "33301246#a2": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "METHODS: In an ongoing multinational, placebo-controlled, observer-blinded, pivotal efficacy trial, we randomly assigned persons 16 years of age or older in a 1:1 ratio to receive two doses, 21 days apart, of either placebo or the BNT162b2 vaccine candidate (30 μg per dose)."
+            },
+            "33301246#a5": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "RESULTS: A total of 43,548 participants underwent randomization, of whom 43,448 received injections: 21,720 with BNT162b2 and 21,728 with placebo."
+            },
+            "33378609#a7": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "Symptomatic Covid-19 illness was confirmed in 185 participants in the placebo group (56.5 per 1000 person-years; 95% confidence interval [CI], 48.7 to 65.3) and in 11 participants in the mRNA-1273 group (3.3 per 1000 person-years; 95% CI, 1.7 to 6.0); vaccine efficacy was 94.1% (95% CI, 89.3 to 96.8%; P<0.001)."
+            },
+            "33378609#a2": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "METHODS: This phase 3 randomized, observer-blinded, placebo-controlled trial was conducted at 99 centers across the United States."
+            },
+            "33378609#a5": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "RESULTS: The trial enrolled 30,420 volunteers who were randomly assigned in a 1:1 ratio to receive either vaccine or placebo (15,210 participants in each group)."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        },
+        "P": {
+          "answer": [
+            {
+              "text": "BNT162b2 was 95% effective in preventing Covid-19 in persons 16 years of age or older.",
+              "spans": [
+                "33301246#a6",
+                "33301246#a2",
+                "33301246#a5"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports 95% efficacy in preventing Covid-19 among participants 16 years or older, with 8 cases in the BNT162b2 group versus 162 in the placebo group, and specifies the study population and timing (≥7 days after second dose)."
+            },
+            {
+              "text": "In the trial, mRNA-1273 efficacy against COVID-19 was 94.1%.",
+              "spans": [
+                "33378609#a7",
+                "33378609#a2",
+                "33378609#a5"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports vaccine efficacy of 94.1% with a 95% CI of 89.3 to 96.8% and provides the study design, population, and comparison (mRNA-1273 vs. placebo) as stated in the sentence."
+            }
+          ],
+          "refs": {
+            "33301246#a6": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "There were 8 cases of Covid-19 with onset at least 7 days after the second dose among participants assigned to receive BNT162b2 and 162 cases among those assigned to placebo; BNT162b2 was 95% effective in preventing Covid-19 (95% credible interval, 90.3 to 97.6)."
+            },
+            "33301246#a2": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "METHODS: In an ongoing multinational, placebo-controlled, observer-blinded, pivotal efficacy trial, we randomly assigned persons 16 years of age or older in a 1:1 ratio to receive two doses, 21 days apart, of either placebo or the BNT162b2 vaccine candidate (30 μg per dose)."
+            },
+            "33301246#a5": {
+              "title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.",
+              "excerpt": "RESULTS: A total of 43,548 participants underwent randomization, of whom 43,448 received injections: 21,720 with BNT162b2 and 21,728 with placebo."
+            },
+            "33378609#a7": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "Symptomatic Covid-19 illness was confirmed in 185 participants in the placebo group (56.5 per 1000 person-years; 95% confidence interval [CI], 48.7 to 65.3) and in 11 participants in the mRNA-1273 group (3.3 per 1000 person-years; 95% CI, 1.7 to 6.0); vaccine efficacy was 94.1% (95% CI, 89.3 to 96.8%; P<0.001)."
+            },
+            "33378609#a2": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "METHODS: This phase 3 randomized, observer-blinded, placebo-controlled trial was conducted at 99 centers across the United States."
+            },
+            "33378609#a5": {
+              "title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.",
+              "excerpt": "RESULTS: The trial enrolled 30,420 volunteers who were randomly assigned in a 1:1 ratio to receive either vaccine or placebo (15,210 participants in each group)."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        }
+      }
+    },
+    {
+      "id": "W19_EXT_03",
+      "question": "How did annualized severe asthma exacerbation rates with dupilumab and placebo compare in two trials of uncontrolled asthma? For the 2018 report enrolling patients aged 12 or older, what were the rates with 200 mg every two weeks and matched placebo in the overall population? For the 2021 report enrolling children aged 6 to 11, what were the rates in the type 2 inflammatory phenotype population?",
+      "targets": [
+        "In the 2018 report, the annualized severe asthma exacerbation rate was 0.46 with dupilumab 200 mg every two weeks and 0.87 with matched placebo.",
+        "In the 2021 report, among patients with the type 2 inflammatory phenotype, the annualized severe asthma exacerbation rate was 0.31 with dupilumab and 0.75 with placebo."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "29782217#a6"
+              ],
+              "text": "In the 2018 trial, the annualized severe asthma exacerbation rate was 0.46 with dupilumab 200 mg every two weeks and 0.87 with matched placebo."
+            },
+            {
+              "spans": [
+                "34879449#a7"
+              ],
+              "text": "In the 2021 trial, among patients with the type 2 inflammatory phenotype, the annualized severe asthma exacerbation rate was 0.31 with dupilumab and 0.75 with placebo."
+            }
+          ],
+          "refs": {
+            "29782217#a6": {
+              "title": "Dupilumab Efficacy and Safety in Moderate-to-Severe Uncontrolled Asthma.",
+              "excerpt": "RESULTS: The annualized rate of severe asthma exacerbations was 0.46 (95% confidence interval [CI], 0.39 to 0.53) among patients assigned to 200 mg of dupilumab every 2 weeks and 0.87 (95% CI, 0.72 to 1.05) among those assigned to a matched placebo, for a 47.7% lower rate with dupilumab than with placebo (P<0.001); similar results were seen with the dupilumab dose of 300 mg every 2 weeks."
+            },
+            "34879449#a7": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "RESULTS: In patients with the type 2 inflammatory phenotype, the annualized rate of severe asthma exacerbations was 0.31 (95% confidence interval [CI], 0.22 to 0.42) with dupilumab and 0.75 (95% CI, 0.54 to 1.03) with placebo (relative risk reduction in the dupilumab group, 59.3%; 95% CI, 39.5 to 72.6; P<0.001)."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "In children aged 6-11 years with type 2 inflammatory asthma, the annualized severe asthma exacerbation rate was 0.31 with dupilumab and 0.75 with placebo.",
+              "spans": [
+                "34879449#a7",
+                "34879449#a2",
+                "34879449#a4",
+                "34879449#a6"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports the annualized severe asthma exacerbation rate of 0.31 with dupilumab and 0.75 with placebo in children aged 6–11 years with type 2 inflammatory asthma, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "34879449#a7": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "RESULTS: In patients with the type 2 inflammatory phenotype, the annualized rate of severe asthma exacerbations was 0.31 (95% confidence interval [CI], 0.22 to 0.42) with dupilumab and 0.75 (95% CI, 0.54 to 1.03) with placebo (relative risk reduction in the dupilumab group, 59.3%; 95% CI, 39.5 to 72.6; P<0.001)."
+            },
+            "34879449#a2": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "METHODS: In this 52-week phase 3, randomized, double-blind, placebo-controlled trial, we assigned 408 children between the ages of 6 and 11 years who had uncontrolled moderate-to-severe asthma to receive a subcutaneous injection of dupilumab (at a dose of 100 mg for those weighing ≤30 kg and 200 mg for those weighing >30 kg) or matched placebo every 2 weeks."
+            },
+            "34879449#a4": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "The primary end point was the annualized rate of severe asthma exacerbations."
+            },
+            "34879449#a6": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "End points were evaluated in the two primary efficacy populations who had either a type 2 inflammatory asthma phenotype (≥150 blood eosinophils per cubic millimeter or a fraction of exhaled nitric oxide of ≥20 ppb at baseline) or a blood eosinophil count of at least 300 cells per cubic millimeter at baseline."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "M": {
+          "answer": [
+            {
+              "text": "In children aged 6-11 years with type 2 inflammatory phenotype, the annualized severe asthma exacerbation rate was 0.31 with dupilumab and 0.75 with placebo.",
+              "spans": [
+                "34879449#a7",
+                "34879449#a2",
+                "34879449#a4",
+                "34879449#a6"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports the annualized severe asthma exacerbation rate of 0.31 with dupilumab and 0.75 with placebo in children aged 6–11 years with a type 2 inflammatory phenotype, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "34879449#a7": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "RESULTS: In patients with the type 2 inflammatory phenotype, the annualized rate of severe asthma exacerbations was 0.31 (95% confidence interval [CI], 0.22 to 0.42) with dupilumab and 0.75 (95% CI, 0.54 to 1.03) with placebo (relative risk reduction in the dupilumab group, 59.3%; 95% CI, 39.5 to 72.6; P<0.001)."
+            },
+            "34879449#a2": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "METHODS: In this 52-week phase 3, randomized, double-blind, placebo-controlled trial, we assigned 408 children between the ages of 6 and 11 years who had uncontrolled moderate-to-severe asthma to receive a subcutaneous injection of dupilumab (at a dose of 100 mg for those weighing ≤30 kg and 200 mg for those weighing >30 kg) or matched placebo every 2 weeks."
+            },
+            "34879449#a4": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "The primary end point was the annualized rate of severe asthma exacerbations."
+            },
+            "34879449#a6": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "End points were evaluated in the two primary efficacy populations who had either a type 2 inflammatory asthma phenotype (≥150 blood eosinophils per cubic millimeter or a fraction of exhaled nitric oxide of ≥20 ppb at baseline) or a blood eosinophil count of at least 300 cells per cubic millimeter at baseline."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "I": {
+          "answer": [
+            {
+              "text": "In children aged 6-11 years with type 2 inflammatory phenotype, the annualized severe asthma exacerbation rate was 0.31 with dupilumab and 0.75 with placebo.",
+              "spans": [
+                "34879449#a7",
+                "34879449#a2",
+                "34879449#a4",
+                "34879449#a6"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports the annualized severe asthma exacerbation rate of 0.31 with dupilumab and 0.75 with placebo in children aged 6–11 years with a type 2 inflammatory phenotype, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "34879449#a7": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "RESULTS: In patients with the type 2 inflammatory phenotype, the annualized rate of severe asthma exacerbations was 0.31 (95% confidence interval [CI], 0.22 to 0.42) with dupilumab and 0.75 (95% CI, 0.54 to 1.03) with placebo (relative risk reduction in the dupilumab group, 59.3%; 95% CI, 39.5 to 72.6; P<0.001)."
+            },
+            "34879449#a2": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "METHODS: In this 52-week phase 3, randomized, double-blind, placebo-controlled trial, we assigned 408 children between the ages of 6 and 11 years who had uncontrolled moderate-to-severe asthma to receive a subcutaneous injection of dupilumab (at a dose of 100 mg for those weighing ≤30 kg and 200 mg for those weighing >30 kg) or matched placebo every 2 weeks."
+            },
+            "34879449#a4": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "The primary end point was the annualized rate of severe asthma exacerbations."
+            },
+            "34879449#a6": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "End points were evaluated in the two primary efficacy populations who had either a type 2 inflammatory asthma phenotype (≥150 blood eosinophils per cubic millimeter or a fraction of exhaled nitric oxide of ≥20 ppb at baseline) or a blood eosinophil count of at least 300 cells per cubic millimeter at baseline."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "P": {
+          "answer": [
+            {
+              "text": "In children aged 6-11 years with type 2 inflammatory phenotype, the annualized severe asthma exacerbation rate was 0.31 with dupilumab and 0.75 with placebo.",
+              "spans": [
+                "34879449#a7",
+                "34879449#a2",
+                "34879449#a4",
+                "34879449#a6"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports the annualized severe asthma exacerbation rate of 0.31 with dupilumab and 0.75 with placebo in children aged 6–11 years with a type 2 inflammatory phenotype, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "34879449#a7": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "RESULTS: In patients with the type 2 inflammatory phenotype, the annualized rate of severe asthma exacerbations was 0.31 (95% confidence interval [CI], 0.22 to 0.42) with dupilumab and 0.75 (95% CI, 0.54 to 1.03) with placebo (relative risk reduction in the dupilumab group, 59.3%; 95% CI, 39.5 to 72.6; P<0.001)."
+            },
+            "34879449#a2": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "METHODS: In this 52-week phase 3, randomized, double-blind, placebo-controlled trial, we assigned 408 children between the ages of 6 and 11 years who had uncontrolled moderate-to-severe asthma to receive a subcutaneous injection of dupilumab (at a dose of 100 mg for those weighing ≤30 kg and 200 mg for those weighing >30 kg) or matched placebo every 2 weeks."
+            },
+            "34879449#a4": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "The primary end point was the annualized rate of severe asthma exacerbations."
+            },
+            "34879449#a6": {
+              "title": "Dupilumab in Children with Uncontrolled Moderate-to-Severe Asthma.",
+              "excerpt": "End points were evaluated in the two primary efficacy populations who had either a type 2 inflammatory asthma phenotype (≥150 blood eosinophils per cubic millimeter or a fraction of exhaled nitric oxide of ≥20 ppb at baseline) or a blood eosinophil count of at least 300 cells per cubic millimeter at baseline."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        }
+      }
+    },
+    {
+      "id": "W19_EXT_04",
+      "question": "What hazard ratio for the composite of cardiovascular death, nonfatal myocardial infarction or nonfatal stroke did each trial of weekly semaglutide versus placebo find? Compare the 2016 report in patients with type 2 diabetes on standard care and the 2023 report in patients with preexisting cardiovascular disease, a BMI of at least 27 and no history of diabetes.",
+      "targets": [
+        "In the 2016 report, the hazard ratio for the primary outcome with semaglutide versus placebo was 0.74.",
+        "In the 2023 report, the hazard ratio for the primary cardiovascular endpoint with semaglutide versus placebo was 0.80."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "27633186#a7"
+              ],
+              "text": "In the 2016 trial, the hazard ratio for the primary outcome with semaglutide versus placebo was 0.74."
+            },
+            {
+              "spans": [
+                "37952131#a8"
+              ],
+              "text": "In the 2023 trial, the hazard ratio for the primary cardiovascular endpoint with semaglutide versus placebo was 0.80."
+            }
+          ],
+          "refs": {
+            "27633186#a7": {
+              "title": "Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.",
+              "excerpt": "The primary outcome occurred in 108 of 1648 patients (6.6%) in the semaglutide group and in 146 of 1649 patients (8.9%) in the placebo group (hazard ratio, 0.74; 95% confidence interval [CI], 0.58 to 0.95; P<0.001 for noninferiority)."
+            },
+            "37952131#a8": {
+              "title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.",
+              "excerpt": "A primary cardiovascular end-point event occurred in 569 of the 8803 patients (6.5%) in the semaglutide group and in 701 of the 8801 patients (8.0%) in the placebo group (hazard ratio, 0.80; 95% confidence interval, 0.72 to 0.90; P<0.001)."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "In the trial, the hazard ratio for the primary outcome with semaglutide versus placebo was 0.74.",
+              "spans": [
+                "27633186#a7",
+                "27633186#a2",
+                "27633186#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt directly reports hazard ratio of 0.74 with 95% CI (0.58 to 0.95) for primary outcome (cardiovascular death, nonfatal MI, or nonfatal stroke) in semaglutide vs. placebo group, matching sentence exactly."
+            },
+            {
+              "text": "In the trial, the hazard ratio for the primary cardiovascular endpoint with semaglutide versus placebo was 0.80.",
+              "spans": [
+                "37952131#a8",
+                "37952131#a2",
+                "37952131#a3",
+                "37952131#a4"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports a hazard ratio of 0.80 for the primary cardiovascular endpoint with semaglutide versus placebo, with corresponding confidence interval and p-value, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "27633186#a7": {
+              "title": "Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.",
+              "excerpt": "The primary outcome occurred in 108 of 1648 patients (6.6%) in the semaglutide group and in 146 of 1649 patients (8.9%) in the placebo group (hazard ratio, 0.74; 95% confidence interval [CI], 0.58 to 0.95; P<0.001 for noninferiority)."
+            },
+            "27633186#a2": {
+              "title": "Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.",
+              "excerpt": "METHODS: We randomly assigned 3297 patients with type 2 diabetes who were on a standard-care regimen to receive once-weekly semaglutide (0.5 mg or 1.0 mg) or placebo for 104 weeks."
+            },
+            "27633186#a3": {
+              "title": "Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.",
+              "excerpt": "The primary composite outcome was the first occurrence of cardiovascular death, nonfatal myocardial infarction, or nonfatal stroke."
+            },
+            "37952131#a8": {
+              "title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.",
+              "excerpt": "A primary cardiovascular end-point event occurred in 569 of the 8803 patients (6.5%) in the semaglutide group and in 701 of the 8801 patients (8.0%) in the placebo group (hazard ratio, 0.80; 95% confidence interval, 0.72 to 0.90; P<0.001)."
+            },
+            "37952131#a2": {
+              "title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.",
+              "excerpt": "METHODS: In a multicenter, double-blind, randomized, placebo-controlled, event-driven superiority trial, we enrolled patients 45 years of age or older who had preexisting cardiovascular disease and a body-mass index (the weight in kilograms divided by the square of the height in meters) of 27 or greater but no history of diabetes."
+            },
+            "37952131#a3": {
+              "title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.",
+              "excerpt": "Patients were randomly assigned in a 1:1 ratio to receive once-weekly subcutaneous semaglutide at a dose of 2.4 mg or placebo."
+            },
+            "37952131#a4": {
+              "title": "Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.",
+              "excerpt": "The primary cardiovascular end point was a composite of death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke in a time-to-first-event analysis."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        },
+        "M": {
+          "answer": [],
+          "refs": {},
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "omit"
+          }
+        },
+        "I": {
+          "answer": [],
+          "refs": {},
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "omit"
+          }
+        },
+        "P": {
+          "answer": [],
+          "refs": {},
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "omit"
+          }
+        }
+      }
+    },
+    {
+      "id": "W19_EXT_05",
+      "question": "In rheumatoid arthritis trials with background methotrexate, what percentages of patients achieved an ACR20 response at week 12 with each JAK inhibitor and its placebo control? Compare the 2017 report on baricitinib with 3:3:2 randomization and the 2019 report on upadacitinib with 2:2:1 randomization.",
+      "targets": [
+        "In the 2017 report, ACR20 response rates at week 12 were 70% with baricitinib and 40% with placebo.",
+        "In the 2019 report, ACR20 response rates were 71% with upadacitinib and 36% with placebo."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "28199814#a3"
+              ],
+              "text": "In the 2017 trial, ACR20 response rates at week 12 were 70% with baricitinib and 40% with placebo."
+            },
+            {
+              "spans": [
+                "31287230#a5"
+              ],
+              "text": "In the 2019 trial, ACR20 response rates were 71% with upadacitinib and 36% with placebo."
+            }
+          ],
+          "refs": {
+            "28199814#a3": {
+              "title": "Baricitinib versus Placebo or Adalimumab in Rheumatoid Arthritis.",
+              "excerpt": "RESULTS: More patients had an ACR20 response at week 12 with baricitinib than with placebo (primary end point, 70% vs. 40%, P<0.001)."
+            },
+            "31287230#a5": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "An ACR20 improvement response was achieved by 71% of patients in the upadacitinib group compared to 36% in the placebo group, and a DAS28-CRP score of <2.6 was observed in 29% of patients receiving upadacitinib compared to 6% of patients receiving placebo."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "ACR20 response at week 12 was 70% with baricitinib vs 40% with placebo.",
+              "spans": [
+                "28199814#a3",
+                "28199814#a1"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt directly reports ACR20 response at week 12 as 70% with baricitinib vs 40% with placebo, matching the sentence exactly."
+            },
+            {
+              "text": "At week 12, ACR20 response was 71% with upadacitinib vs 36% with placebo.",
+              "spans": [
+                "31287230#a5",
+                "31287230#a1",
+                "31287230#a2",
+                "31287230#a4"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports 71% ACR20 response with upadacitinib vs 36% with placebo at week 12, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "28199814#a3": {
+              "title": "Baricitinib versus Placebo or Adalimumab in Rheumatoid Arthritis.",
+              "excerpt": "RESULTS: More patients had an ACR20 response at week 12 with baricitinib than with placebo (primary end point, 70% vs. 40%, P<0.001)."
+            },
+            "28199814#a1": {
+              "title": "Baricitinib versus Placebo or Adalimumab in Rheumatoid Arthritis.",
+              "excerpt": "METHODS: We conducted a 52-week, phase 3, double-blind, placebo- and active-controlled trial in which 1307 patients with active rheumatoid arthritis who were receiving background therapy with methotrexate were randomly assigned to one of three regimens in a 3:3:2 ratio: placebo (switched to baricitinib after 24 weeks), 4 mg of baricitinib once daily, or 40 mg of adalimumab (an anti-tumor necrosis factor α monoclonal antibody) every other week."
+            },
+            "31287230#a5": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "An ACR20 improvement response was achieved by 71% of patients in the upadacitinib group compared to 36% in the placebo group, and a DAS28-CRP score of <2.6 was observed in 29% of patients receiving upadacitinib compared to 6% of patients receiving placebo."
+            },
+            "31287230#a1": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "METHODS: In total, 1,629 RA patients with an inadequate response to MTX were randomized (2:2:1) to receive upadacitinib (15 mg once daily), placebo, or adalimumab (40 mg every other week) while continuing to take a stable background dose of MTX."
+            },
+            "31287230#a2": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "The primary end points were achievement of an American College of Rheumatology 20% (ACR20) improvement response and a Disease Activity Score in 28 joints using C-reactive protein level (DAS28-CRP) of <2.6 in the upadacitinib group compared to the placebo group at week 12; inhibition of radiographic progression was evaluated at week 26."
+            },
+            "31287230#a4": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "RESULTS: At week 12, both primary end points were met in patients receiving upadacitinib compared to those receiving placebo (P ≤ 0.001)."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        },
+        "M": {
+          "answer": [
+            {
+              "text": "At week 12, ACR20 response was 71% with upadacitinib vs 36% with placebo.",
+              "spans": [
+                "31287230#a5",
+                "31287230#a1",
+                "31287230#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports 71% ACR20 response with upadacitinib vs 36% with placebo at week 12, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "31287230#a5": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "An ACR20 improvement response was achieved by 71% of patients in the upadacitinib group compared to 36% in the placebo group, and a DAS28-CRP score of <2.6 was observed in 29% of patients receiving upadacitinib compared to 6% of patients receiving placebo."
+            },
+            "31287230#a1": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "METHODS: In total, 1,629 RA patients with an inadequate response to MTX were randomized (2:2:1) to receive upadacitinib (15 mg once daily), placebo, or adalimumab (40 mg every other week) while continuing to take a stable background dose of MTX."
+            },
+            "31287230#a2": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "The primary end points were achievement of an American College of Rheumatology 20% (ACR20) improvement response and a Disease Activity Score in 28 joints using C-reactive protein level (DAS28-CRP) of <2.6 in the upadacitinib group compared to the placebo group at week 12; inhibition of radiographic progression was evaluated at week 26."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "I": {
+          "answer": [
+            {
+              "text": "At week 12, ACR20 response was 71% with upadacitinib vs 36% with placebo.",
+              "spans": [
+                "31287230#a5",
+                "31287230#a1",
+                "31287230#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports 71% ACR20 response with upadacitinib vs 36% with placebo at week 12, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "31287230#a5": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "An ACR20 improvement response was achieved by 71% of patients in the upadacitinib group compared to 36% in the placebo group, and a DAS28-CRP score of <2.6 was observed in 29% of patients receiving upadacitinib compared to 6% of patients receiving placebo."
+            },
+            "31287230#a1": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "METHODS: In total, 1,629 RA patients with an inadequate response to MTX were randomized (2:2:1) to receive upadacitinib (15 mg once daily), placebo, or adalimumab (40 mg every other week) while continuing to take a stable background dose of MTX."
+            },
+            "31287230#a2": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "The primary end points were achievement of an American College of Rheumatology 20% (ACR20) improvement response and a Disease Activity Score in 28 joints using C-reactive protein level (DAS28-CRP) of <2.6 in the upadacitinib group compared to the placebo group at week 12; inhibition of radiographic progression was evaluated at week 26."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "P": {
+          "answer": [
+            {
+              "text": "At week 12, ACR20 response was 71% with upadacitinib vs 36% with placebo.",
+              "spans": [
+                "31287230#a5",
+                "31287230#a1",
+                "31287230#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports 71% ACR20 response with upadacitinib vs 36% with placebo at week 12, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "31287230#a5": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "An ACR20 improvement response was achieved by 71% of patients in the upadacitinib group compared to 36% in the placebo group, and a DAS28-CRP score of <2.6 was observed in 29% of patients receiving upadacitinib compared to 6% of patients receiving placebo."
+            },
+            "31287230#a1": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "METHODS: In total, 1,629 RA patients with an inadequate response to MTX were randomized (2:2:1) to receive upadacitinib (15 mg once daily), placebo, or adalimumab (40 mg every other week) while continuing to take a stable background dose of MTX."
+            },
+            "31287230#a2": {
+              "title": "Upadacitinib Versus Placebo or Adalimumab in Patients With Rheumatoid Arthritis and an Inadequate Response to Methotrexate: Results of a Phase III, Double-Blind, Randomized Controlled Trial.",
+              "excerpt": "The primary end points were achievement of an American College of Rheumatology 20% (ACR20) improvement response and a Disease Activity Score in 28 joints using C-reactive protein level (DAS28-CRP) of <2.6 in the upadacitinib group compared to the placebo group at week 12; inhibition of radiographic progression was evaluated at week 26."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        }
+      }
+    },
+    {
+      "id": "W19_EXT_06",
+      "question": "In severe eosinophilic asthma, by what percentage did the exacerbation rate fall with intravenous mepolizumab 75 mg versus placebo in each trial? Compare the 2012 report from 81 centers in 13 countries and the 2014 report that also included a subcutaneous treatment arm.",
+      "targets": [
+        "In the 2012 report, the rate of clinically significant exacerbations was 48% lower with mepolizumab 75 mg than with placebo.",
+        "In the 2014 report, the exacerbation rate was 47% lower with intravenous mepolizumab than with placebo."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "22901886#a13"
+              ],
+              "text": "In the 2012 trial, the rate of clinically significant exacerbations was 48% lower with mepolizumab 75 mg than with placebo."
+            },
+            {
+              "spans": [
+                "25199059#a6"
+              ],
+              "text": "In the 2014 trial, the exacerbation rate was 47% lower with intravenous mepolizumab than with placebo."
+            }
+          ],
+          "refs": {
+            "22901886#a13": {
+              "title": "Mepolizumab for severe eosinophilic asthma (DREAM): a multicentre, double-blind, placebo-controlled trial.",
+              "excerpt": "The rate of clinically significant exacerbations was 2·40 per patient per year in the placebo group, 1·24 in the 75 mg mepolizumab group (48% reduction, 95% CI 31-61%; p<0·0001), 1·46 in the 250 mg mepolizumab group (39% reduction, 19-54%; p=0·0005), and 1·15 in the 750 mg mepolizumab group (52% reduction, 36-64%; p<0·0001)."
+            },
+            "25199059#a6": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "RESULTS: The rate of exacerbations was reduced by 47% (95% confidence interval [CI], 29 to 61) among patients receiving intravenous mepolizumab and by 53% (95% CI, 37 to 65) among those receiving subcutaneous mepolizumab, as compared with those receiving placebo (P<0.001 for both comparisons)."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "Intravenous mepolizumab reduced exacerbation rate by 47% (95% CI, 29 to 61) vs placebo.",
+              "spans": [
+                "25199059#a6",
+                "25199059#a2",
+                "25199059#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 47% reduction in exacerbation rate (95% CI, 29 to 61) for intravenous mepolizumab vs placebo, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "25199059#a6": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "RESULTS: The rate of exacerbations was reduced by 47% (95% confidence interval [CI], 29 to 61) among patients receiving intravenous mepolizumab and by 53% (95% CI, 37 to 65) among those receiving subcutaneous mepolizumab, as compared with those receiving placebo (P<0.001 for both comparisons)."
+            },
+            "25199059#a2": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "Patients were assigned to receive mepolizumab, a humanized monoclonal antibody against interleukin-5, which was administered as either a 75-mg intravenous dose or a 100-mg subcutaneous dose, or placebo every 4 weeks for 32 weeks."
+            },
+            "25199059#a3": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "The primary outcome was the rate of exacerbations."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "M": {
+          "answer": [
+            {
+              "text": "Intravenous mepolizumab reduced exacerbation rates compared with placebo.",
+              "spans": [
+                "25199059#a6",
+                "25199059#a2",
+                "25199059#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 47% reduction in exacerbation rates with intravenous mepolizumab vs. placebo (P<0.001), matching the sentence claim."
+            }
+          ],
+          "refs": {
+            "25199059#a6": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "RESULTS: The rate of exacerbations was reduced by 47% (95% confidence interval [CI], 29 to 61) among patients receiving intravenous mepolizumab and by 53% (95% CI, 37 to 65) among those receiving subcutaneous mepolizumab, as compared with those receiving placebo (P<0.001 for both comparisons)."
+            },
+            "25199059#a2": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "Patients were assigned to receive mepolizumab, a humanized monoclonal antibody against interleukin-5, which was administered as either a 75-mg intravenous dose or a 100-mg subcutaneous dose, or placebo every 4 weeks for 32 weeks."
+            },
+            "25199059#a3": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "The primary outcome was the rate of exacerbations."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "I": {
+          "answer": [
+            {
+              "text": "Intravenous mepolizumab reduced exacerbation rates compared with placebo.",
+              "spans": [
+                "25199059#a6",
+                "25199059#a2",
+                "25199059#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 47% reduction in exacerbation rates with intravenous mepolizumab vs. placebo (P<0.001), matching the sentence claim."
+            }
+          ],
+          "refs": {
+            "25199059#a6": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "RESULTS: The rate of exacerbations was reduced by 47% (95% confidence interval [CI], 29 to 61) among patients receiving intravenous mepolizumab and by 53% (95% CI, 37 to 65) among those receiving subcutaneous mepolizumab, as compared with those receiving placebo (P<0.001 for both comparisons)."
+            },
+            "25199059#a2": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "Patients were assigned to receive mepolizumab, a humanized monoclonal antibody against interleukin-5, which was administered as either a 75-mg intravenous dose or a 100-mg subcutaneous dose, or placebo every 4 weeks for 32 weeks."
+            },
+            "25199059#a3": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "The primary outcome was the rate of exacerbations."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "P": {
+          "answer": [
+            {
+              "text": "Intravenous mepolizumab reduced exacerbation rates compared with placebo.",
+              "spans": [
+                "25199059#a6",
+                "25199059#a2",
+                "25199059#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 47% reduction in exacerbation rates with intravenous mepolizumab vs. placebo (P<0.001), matching the sentence claim."
+            }
+          ],
+          "refs": {
+            "25199059#a6": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "RESULTS: The rate of exacerbations was reduced by 47% (95% confidence interval [CI], 29 to 61) among patients receiving intravenous mepolizumab and by 53% (95% CI, 37 to 65) among those receiving subcutaneous mepolizumab, as compared with those receiving placebo (P<0.001 for both comparisons)."
+            },
+            "25199059#a2": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "Patients were assigned to receive mepolizumab, a humanized monoclonal antibody against interleukin-5, which was administered as either a 75-mg intravenous dose or a 100-mg subcutaneous dose, or placebo every 4 weeks for 32 weeks."
+            },
+            "25199059#a3": {
+              "title": "Mepolizumab treatment in patients with severe eosinophilic asthma.",
+              "excerpt": "The primary outcome was the rate of exacerbations."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        }
+      }
+    }
+  ]
+}

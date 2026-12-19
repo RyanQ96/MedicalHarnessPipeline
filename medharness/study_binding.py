@@ -4,7 +4,7 @@ import json
 import re
 import time
 
-from . import registry, report_reader as reader, study_context
+from . import registry, report_identity, report_reader as reader, study_context
 from .llm import LLM
 from .study_reader import _ask
 
@@ -217,6 +217,7 @@ def combine(h, s, events, stage):
     limit = h.cfg["focus"]["max_sentences"]
     schema = {"type": "object", "required": ["ids"], "properties": {"ids": {"type": "array",
               "maxItems": limit, "items": {"type": "string", "enum": list(items)}}}}
+    report_identity.annotate(h, s, facts, items)
     prompt = dict(question=s.question, limit=limit, facts=facts)
     out, usage, error = ask(h.llm, reader.merge_prompt(h), prompt, schema, 400)
     ids = [] if error else list(dict.fromkeys(i for i in out.get("ids", []) if i in items))[:limit]

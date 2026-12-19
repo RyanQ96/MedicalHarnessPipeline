@@ -265,24 +265,120 @@ def independent(s, left, right):
     return not (codes(x) & codes(y))
 
 
-_NAMED_DATE = re.compile(
-    r"\b((?:19|20)\d{2})\s+([A-Z][A-Z0-9-]{1,}(?:\s+(?:[A-Z][A-Z0-9-]*|\d+[a-z]?)){0,3})"
-    r"\s+(?i:study|trial|report|paper|analysis)\b")
+_YEAR = re.compile(r"(?<![\w.])(?:19|20)\d{2}(?!\w|[.,]\d)")
+_REPORT = r"(?:trials?|stud(?:y|ies)|reports?|papers?|publications?|analys(?:is|es)|experiments?|protocols?)\b"
+# Limit the descriptor to the local noun phrase. Never search through another year,
+# a coordinating conjunction or an intervening clinical event for a report noun.
+_WORD = r"(?!(?:and|or|vs|versus|whereas|while|in|from|for|on|to|of|with|among|19\d\d|20\d\d)\b)[\w-]+"
+_AFTER = re.compile(rf"^\s+((?:{_WORD}\s+){{0,6}}?){_REPORT}", re.I)
+_BEFORE = re.compile(r"\b(?:(?:published|reported|appeared)(?:\s+in)?|"
+                     r"(?:report|paper|publication)\s+(?:from|of|in))\s*\(?$", re.I)
+_EVENT = re.compile(r"\b(?:enroll\w*|recruit\w*|conducted|followed|follow.up|diagnos\w*|"
+                    r"randomi[sz]ed|treated|accrual|events?)\s+(?:in|from|during|since|through)\s*\(?$", re.I)
+_QUANTITY = re.compile(r"^\s*(?:%|[- ]?(?:(?:study|trial)\s+)?(?:participants?|patients?|subjects?|"
+                       r"cases?|adults|individuals?|people|children|days?|weeks?|months?|years?|"
+                       r"hours?|mg|g|ml|mcg|IU)\b)", re.I)
+_TRIAL_NAME = re.compile(r"\b[A-Z][A-Z0-9-]+\s+$")
+_ACRONYM = re.compile(r"\b[A-Z][\w-]*[A-Z][\w-]*(?:\s+(?:[IVX]+|\d+[a-z]?))?\b")
+_PHASE = re.compile(r"\bphase[- ]+([1-4]|I{1,3}|IV)\b", re.I)
+_GROUP = re.compile(r"^\s+(?:in|among|of|from|using|involving|on)\s+([\w-]+(?:\s+[\w-]+){0,5})", re.I)
+_BOUNDARY = re.compile(r"\b(?:and|or|while|whereas|versus|vs|both|reported|found|showed|demonstrated|"
+                       r"concluded|confirmed|compared|identified|was|were|had|did)\b|[,;:]", re.I)
+
+
+def _report_mentions(text):
+    """Yield explicit report years and their local descriptors, preserving source offsets."""
+    for m in _YEAR.finditer(text):
+        before, after = text[:m.start()], text[m.end():]
+        if _QUANTITY.match(after) or _EVENT.search(before):
+            continue
+        published = _BEFORE.search(before)
+        if published or (before.endswith("(") and after.startswith(")")):
+            context = before[:published.start()] if published else before[:-1]
+            context = re.sub(r"\b(?:was|were|is)\s*$", "", context, flags=re.I)
+            yield m, _BOUNDARY.split(context)[-1].strip()
+            continue
+        head = _AFTER.match(after)
+        if not head:
+            # An unlabelled year in a coordinated list cannot be silently skipped.
+            paired = re.match(r"^\s*(?:,|/|and\b|or\b)\s*(?:the\s+)?(?:19|20)\d{2}\b", after, re.I)
+            if paired and _AFTER.match(after[paired.end():]):
+                yield m, ""
+            continue
+        # A year embedded in a study identifier such as IFM 2009 is not its publication date.
+        if not head[1] and _TRIAL_NAME.search(before):
+            continue
+        group = _GROUP.match(after[head.end():])
+        qualifier = _BOUNDARY.split(group[1])[0] if group else ""
+        yield m, (head[1] + qualifier).strip()
+
+
+def report_year_spans(text):
+    """Half-open offsets for explicit publication-year tokens only."""
+    return tuple(m.span() for m, _ in _report_mentions(text))
+
+
+def report_years(text):
+    """Potential publication years in mention order. Attribution is checked separately."""
+    return tuple(int(m[0]) for m, _ in _report_mentions(text))
+
+
+def _possible_reports(label, sources):
+    """Resolve names, design and population against each cited report without using dates."""
+    possible = set(sources)
+    for name in _ACRONYM.findall(_PHASE.sub("", label)):
+        exact = re.compile(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", re.I)
+        possible &= {k for k, source in sources.items() if exact.search(source)}
+    phase = _PHASE.search(label)
+    if phase:
+        def number(n):
+            return {"i": "1", "ii": "2", "iii": "3", "iv": "4"}.get(n.lower(), n)
+        possible &= {k for k, source in sources.items()
+                     if any(number(x) == number(phase[1]) for x in _PHASE.findall(source))}
+    # A distinctive word may narrow a generic descriptor, never override a named link.
+    for word in re.findall(r"\b[^\W\d_][\w-]{3,}\b", _PHASE.sub("", label).casefold()):
+        if word in {"with", "from", "this", "that", "trial", "study", "report", "paper", "clinical"}:
+            continue
+        pattern = re.compile(r"(?<![\w-])" + re.escape(word) + r"(?![\w-])", re.I)
+        hits = {k for k, source in sources.items() if pattern.search(source)}
+        if hits:
+            possible &= hits
+    return possible
 
 
 def dates_supported(s, rows, text):
-    """Match each explicit year + trial name to one cited paper, never to the union of years."""
-    for year, label in _NAMED_DATE.findall(text):
-        pattern = re.compile(r"(?<![\w-])" + re.escape(label) + r"(?![\w-])")
-        matches = set()
-        for row in rows:
-            for sid in row["spans"]:
-                sp = s.spans[sid]
-                if pattern.search(sp["text"]) or pattern.search(s.docs[sp["key"]]["title"]):
-                    matches.add(sp["key"])
-        if len(matches) != 1 or str(s.docs[next(iter(matches))].get("year")) != year:
+    """Report attribution for contrast generation and evidence_policy.admit.
+
+    Only bibliographic dates are tested. Scientific conditions, including enrollment
+    dates, still need excerpt support. Neither the question nor row order identifies
+    which paper a phrase denotes.
+    """
+    mentions = list(_report_mentions(text))
+    if not mentions:
+        return True
+    lines = defaultdict(list)
+    for row in rows:
+        for sid in row["spans"]:
+            sp = s.spans[sid]
+            key = sp["key"]
+            doc = s.docs.get(key)
+            if (not doc or doc.get("key", key) != key or doc.get("pmid", key) != key
+                    or sp.get("id", sid) != sid or ("#" in sid and sid.split("#")[0] != key)
+                    or (sp.get("view") == "fulltext" and sid.split(":")[0] != doc.get("pmcid"))):
+                return False
+            lines[key].append(sp["text"])
+    sources = {k: "\n".join([s.docs[k].get("title") or "", *v]) for k, v in lines.items()}
+    possible = [_possible_reports(label, sources) for _, label in mentions]
+    if len(mentions) == len(sources) == 2 and re.search(
+            r"\b(?:and|versus|vs\.?|whereas|while|compared (?:with|to))\s+(?:the\s+)?$", text[:mentions[1][0].start()], re.I):
+        # In a coordinated pair, one independent identity anchor can disambiguate
+        # the other side. A year match alone must never choose between mappings.
+        assignments = [(a, b) for a in possible[0] for b in possible[1] if a != b]
+        if len(assignments) != 1:
             return False
-    return True
+        possible = [{k} for k in assignments[0]]
+    return all(len(ids) == 1 and str(s.docs[next(iter(ids))].get("year")) == m[0]
+               for (m, _), ids in zip(mentions, possible, strict=True))
 
 
 def compare(h, s, records):
@@ -294,7 +390,13 @@ def compare(h, s, records):
             for i, row in records.items()}
     choices = dict(type="string", enum=list(records))
     schema = dict(_RELATION, properties=dict(_RELATION["properties"], left=choices, right=choices))
-    out = _call(s, h.llm, "contrast", _RELATE, dict(question=s.question, records=data), schema, 480)
+    instruction = _RELATE
+    if h.cfg.get("report_identity"):
+        from .report_identity import GUIDE, reports
+        instruction += GUIDE
+        for i, row in records.items():
+            data[i]["publications"] = reports(s, row["spans"])
+    out = _call(s, h.llm, "contrast", instruction, dict(question=s.question, records=data), schema, 480)
     a, b = out.get("left"), out.get("right")
     text = out.get("text", "").strip()
     if (out.get("kind") not in ("agree", "scope", "mixed") or not 24 <= len(text) <= 650

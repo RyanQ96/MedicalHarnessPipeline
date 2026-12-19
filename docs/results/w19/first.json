@@ -1,0 +1,91 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "Sentence 2 gives the verified hazard ratio of 0.75 but never identifies the trial enrolling patients with an ejection fraction of 40% or less."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 gives 0.79 without linking it to the trial enrolling patients with an ejection fraction above 40%. Both trials used the same drug and endpoint."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "BNT162b2 identifies the 2020 trial. The results confirm 95% efficacy against COVID-19 and the methods confirm enrollment from age 16."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Each sentence names mRNA-1273 and gives the verified 94.1% efficacy against COVID-19. Sentence 3 also specifies symptomatic illness, as in the results."
+    }
+  ],
+  "3": [
+    {
+      "groups": [],
+      "why": "Both sentences concern children aged 6–11. Neither reports the overall rates of 0.46 and 0.87 for the 200 mg every two weeks and matched placebo groups in the older population."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Each sentence identifies children aged 6–11 with the type 2 inflammatory phenotype and gives the verified annualized severe exacerbation rates of 0.31 with dupilumab and 0.75 with placebo."
+    }
+  ],
+  "4": [
+    {
+      "groups": [],
+      "why": "Sentence 2 gives the verified hazard ratio of 0.74 without identifying the standard-care trial in patients with type 2 diabetes. The shared primary outcome cannot distinguish the trials."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 gives 0.80 but omits the trial year and any distinguishing population detail such as absence of diabetes. Both trials had the same cardiovascular endpoint."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Baricitinib identifies the 2017 trial. The results confirm week 12 ACR20 responses of 70% with baricitinib and 40% with placebo."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Each sentence identifies upadacitinib and reports 71% versus 36% with placebo for ACR20 at week 12. The cited primary endpoint and results support both the timing and percentages."
+    }
+  ],
+  "6": [
+    {
+      "groups": [],
+      "why": "Neither sentence reports the 48% reduction or identifies the 2012 multicenter trial."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 gives the verified 47% reduction, but intravenous treatment was common to both trials. Neither sentence identifies the trial that also included a subcutaneous arm, and sentence 2 omits the percentage."
+    }
+  ]
+}

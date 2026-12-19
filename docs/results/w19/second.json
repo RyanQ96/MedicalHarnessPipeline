@@ -1,0 +1,91 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "Sentence 2 gives the correct HR of 0.75 but never links it to the trial with ejection fraction at or below 40%."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 gives HR 0.79 without identifying the trial with ejection fraction above 40%. Both trials used the same drug and endpoint."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "BNT162b2 identifies the 21-day trial. The cited result confirms its 95% efficacy against COVID-19."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both sentences name mRNA-1273 and give the 94.1% efficacy estimate. The cited endpoint was symptomatic COVID-19."
+    }
+  ],
+  "3": [
+    {
+      "groups": [],
+      "why": "Both answers concern children aged 6 to 11. Neither gives the overall rates of 0.46 and 0.87 for the older cohort."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Both identify children aged 6 to 11 with type 2 inflammatory asthma and give the annualized severe exacerbation rates of 0.31 and 0.75 in the correct arms."
+    }
+  ],
+  "4": [
+    {
+      "groups": [],
+      "why": "Sentence 2 reports HR 0.74 without identifying the trial in patients with type 2 diabetes. The primary composite was common to both trials."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 reports HR 0.80 without identifying the trial in patients without diabetes. Both trials used a primary cardiovascular endpoint."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Baricitinib identifies the trial. The cited week 12 ACR20 rates were 70% with baricitinib and 40% with placebo."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both identify upadacitinib and give week 12 ACR20 rates of 71% versus 36%. Both cite the endpoint timing and the arm-specific results."
+    }
+  ],
+  "6": [
+    {
+      "groups": [],
+      "why": "Neither answer reports a 48% reduction or identifies the 81-center trial."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 gives the 47% reduction but only describes the intravenous comparison shared by both trials. Neither answer identifies the trial with a subcutaneous arm. Sentence 2 also omits the percentage."
+    }
+  ]
+}

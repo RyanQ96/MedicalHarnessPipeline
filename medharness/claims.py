@@ -9,7 +9,7 @@ import json
 import re
 import time
 
-from . import grounding, readback, result_memory
+from . import grounding, readback, report_identity, result_memory
 from .study_reader import _ask
 
 
@@ -69,9 +69,12 @@ def _wrong_expansion(text, anchor, definitions):
         for x in stated - reported for y in reported if definitions[x] not in anchor.casefold()))
 
 
-def _guard(text, spans):
+def _guard(text, spans, *, percent_decimal=False):
     """Do not use terms from a separate effect statement as arm or subgroup context."""
     source = [sp["text"] for sp in spans]
+    if percent_decimal:
+        text = grounding.percent_point(text)
+        source = [grounding.percent_point(line) for line in source]
     safe = [source[0]]
     for line in source[1:]:
         if not _RESULT.search(line):
@@ -88,7 +91,7 @@ def _guard(text, spans):
     return flags
 
 
-def _locate(llm, text, spans, memory, *, repair=False):
+def _locate(llm, text, spans, memory, *, repair=False, publication=None):
     rows = {}
     for i, sp in enumerate(spans, 1):
         row = dict(paper=sp["key"], text=sp["text"])
@@ -102,7 +105,11 @@ def _locate(llm, text, spans, memory, *, repair=False):
 A separate check has found an unsupported detail. Return a narrower sentence based on
 the result itself, even if the original sounds plausible. Never transfer details from a
 different outcome. Omit unsupported specificity, keeping the original subject and endpoint."""
-    out, usage, error = _ask(llm, instruction, json.dumps(dict(lines=rows, claim=text), ensure_ascii=False),
+    payload = dict(lines=rows, claim=text)
+    if publication and all(sp["key"] == publication["pmid"] for sp in spans):
+        payload["publication"] = publication
+        instruction += report_identity.LOCATE
+    out, usage, error = _ask(llm, instruction, json.dumps(payload, ensure_ascii=False),
                              _SCHEMA, 440)
     chosen = []
     context = out.get("context")
@@ -130,21 +137,34 @@ def _blocked(event):
     return event.get("error") or event.get("verdict", {}).get("status") in {"unavailable", "contradicted"}
 
 
-def _check_one(h, verifier, memory, sentence, direct, articles):
+def _check_one(h, verifier, memory, sentence, direct, articles, context=None):
     """Locate a witness, then check only those exact excerpts with an independent model."""
     events = []
     text = sentence["text"]
+    context = context or {}
+    decimal = h.cfg.get("report_identity", {}).get("percent_decimal", False)
+
+    def guard(candidate, chosen):
+        flags = _guard(candidate, chosen, percent_decimal=True) if decimal else _guard(candidate, chosen)
+        if context:
+            from .scope_synthesis import report_years
+            years = report_years(candidate)
+            if years and (context["status"] != "match" or list(years) != context["years"]):
+                flags.append("unresolved_report_year")
+        return flags
 
     def verify(candidate, lines, action):
-        verdict, usage = grounding.verify(verifier, candidate, [sp["text"] for sp in lines])
+        kwargs = {"percent_decimal": True} if decimal else {}
+        verdict, usage = grounding.verify(verifier, candidate, [sp["text"] for sp in lines], **kwargs)
         events.append(dict(stage="check_sentence", action=action, verdict=verdict, usage=usage,
                            candidate=dict(text=candidate, spans=[sp["id"] for sp in lines])))
         if verdict["status"] == "supported":
             return events[-1]["candidate"]
 
     def locate(candidate, lines, action, repair=False):
-        out, chosen, usage, error = _locate(h.llm, candidate, lines, memory, repair=repair)
-        flags = _guard(candidate, chosen) if chosen else ["no_single_source"]
+        out, chosen, usage, error = _locate(h.llm, candidate, lines, memory, repair=repair,
+                                            publication=context.get("publication"))
+        flags = guard(candidate, chosen) if chosen else ["no_single_source"]
         if chosen:
             definitions = _defined_names([v for v in lines if v["key"] == chosen[0]["key"]])
             if _wrong_expansion(candidate, chosen[0]["text"], definitions):
@@ -183,7 +203,21 @@ def _check_one(h, verifier, memory, sentence, direct, articles):
             # for competing definitions elsewhere in the paper before acceptance.
             source = direct[0]["text"]
             orphan = _names(source) - _names(text) - _defined_names(direct).keys()
-            if _guard(text, direct) or (orphan and any(c.isdigit() for c in text)):
+            # A cached methods descriptor can replace only a leading report label.
+            # Recheck the unchanged result against its own anchor and exact methods lines.
+            if "replacement" in context:
+                proposed = context["replacement"]
+                lines = direct + [v for v in context["context"] if v["id"] != direct[0]["id"]]
+                flags = guard(proposed, lines)
+                if _wrong_expansion(proposed, source, _defined_names(lines)):
+                    flags.append("different_expanded_endpoint")
+                events.append(dict(stage="identity_repair", proposal=proposed, flags=flags,
+                                   sources=[v["id"] for v in lines]))
+                if not flags and revision_ok(proposed, lines):
+                    result = verify(proposed, lines, "identity")
+                    if result or _blocked(events[-1]):
+                        return result, events
+            if guard(text, direct) or (orphan and any(c.isdigit() for c in text)):
                 return None, events
             return verify(text, direct, "original"), events
         if len({sp["key"] for sp in direct}) > 1:
@@ -236,7 +270,7 @@ def _check_one(h, verifier, memory, sentence, direct, articles):
         # An unrelated result may have supplied the unsupported qualifier.
         # Exclude it from the proposed replacement and its final citation.
         chosen = [chosen[0]] + [sp for sp in chosen[1:] if not _RESULT.search(sp["text"])]
-        if (_guard(narrower, chosen) or _wrong_expansion(narrower, chosen[0]["text"], _defined_names(lines))
+        if (guard(narrower, chosen) or _wrong_expansion(narrower, chosen[0]["text"], _defined_names(lines))
                 or not revision_ok(narrower, chosen)):
             continue
         result = verify(narrower, chosen, "narrow")
@@ -252,6 +286,7 @@ def check(h, s, items, verifier):
     memory = result_memory.prepare(h, s, ids)
     direct = {k: [s.spans[i] for i in dict.fromkeys(row["spans"]) if s.spans[i]["view"] != "title"]
               for k, row in items.items()}
+    contexts = report_identity.prepare(h, s, items, direct)
     results = dict.fromkeys(items)
 
     def record(k, logs):
@@ -260,7 +295,8 @@ def check(h, s, items, verifier):
 
     def batch(keys, articles=None):
         def one(k):
-            return _check_one(h, verifier, memory, items[k], direct[k], None if articles is None else articles[k])
+            return _check_one(h, verifier, memory, items[k], direct[k],
+                              None if articles is None else articles[k], contexts.get(k))
 
         retry = []
         with ThreadPoolExecutor(cfg["workers"]) as pool:

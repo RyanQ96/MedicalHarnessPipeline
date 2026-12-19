@@ -1,0 +1,5 @@
+extends = "w15_recheck.toml"
+name = "w19-report-identity-research"
+
+[report_identity]
+mode = "preserve"

@@ -2,7 +2,6 @@
 import json
 import re
 from decimal import Decimal
-from functools import partial
 
 from . import intervals
 
@@ -117,11 +116,17 @@ def _mismatches(text, excerpts):
     return sorted(flags)
 
 
-def verify(llm, text, excerpts, *, normalize_age=True):
+def percent_point(text):
+    """Match a middle-dot decimal in a percentage only. Never rewrite source excerpts."""
+    return re.sub(r"(?<![\w.·])([0-9]{1,2})·([0-9]+)(?=\s*%)", r"\1.\2", text)
+
+
+def verify(llm, text, excerpts, *, normalize_age=True, percent_decimal=False):
     """Return a verdict and safe usage metadata. Repairs are proposals for rechecking."""
     if not excerpts or not all(isinstance(x, str) and x.strip() for x in excerpts):
         return dict(status="insufficient", issue="Missing cited text.", repair="", flags=[]), None
-    normalize = partial(_normalize, normalize_age=normalize_age)
+    def normalize(value, context=()):
+        return _normalize(percent_point(value) if percent_decimal else value, context, normalize_age=normalize_age)
     claim = normalize(text, excerpts)
     sources = [normalize(x) for x in excerpts]
     flags = _mismatches(claim, sources)

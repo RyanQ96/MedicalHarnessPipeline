@@ -372,6 +372,9 @@ class Harness:
             system += instructions
             user += links
             t0 = time.time()
+        if self.cfg.get("report_identity"):
+            from .report_identity import GUIDE
+            system += GUIDE
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         out, usage = self.llm.chat(msgs, schema, max_tokens=cfg.get("max_tokens", 1500))
         if out is None:  # truncated/degenerate JSON: one sampled retry escapes greedy repetition loops

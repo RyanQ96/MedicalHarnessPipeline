@@ -4,7 +4,7 @@ import json
 import re
 import time
 
-from . import claims, grounding, registry, relevance, study_context
+from . import claims, grounding, registry, relevance, report_identity, study_context
 from .llm import LLM
 from .study_reader import _ask
 
@@ -168,6 +168,9 @@ def inspect_report(h, verifier, question, lines, year=None):
     content = {i: sp["text"] for i, sp in enumerate(lines, 1)}
     data = dict(question=question, lines=content)
     events, prompt = [], _READ
+    if getattr(h, "cfg", {}).get("report_identity"):
+        data["indexed_report_year"] = year
+        prompt += report_identity.GUIDE
     if getattr(h, "cfg", {}).get("question_graph"):
         from . import question_graph
         event, instructions = question_graph.report(h, question, lines, year)
@@ -257,6 +260,7 @@ def merge(h, s, keys, cache):
             "ids": {"type": "array", "maxItems": limit, "items": {"type": "string", "enum": list(options)}}}}
         facts = {k: dict(text=row["text"], reports=list(dict.fromkeys(
             s.docs[s.spans[sid]["key"]]["title"] for sid in row["spans"]))) for k, row in options.items()}
+        report_identity.annotate(h, s, facts, options)
         prompt = json.dumps(dict(question=s.question, limit=limit, facts=facts), ensure_ascii=False)
         out, usage, error = _ask(h.llm, merge_prompt(h), prompt, schema, 384)
         ids = out.get("ids")

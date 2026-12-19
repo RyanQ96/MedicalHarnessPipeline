@@ -407,7 +407,11 @@ without losing the subject or a second related endpoint. Do not introduce this i
         from .result_memory import hints
         prompt += hints(h, s) if suffix is None else suffix
         start = time.time()
-    out, usage, error = _ask(h.llm, _WRITE, prompt, schema, 2048)
+    instruction = _WRITE
+    if h.cfg.get("report_identity"):
+        from .report_identity import GUIDE
+        instruction += GUIDE
+    out, usage, error = _ask(h.llm, instruction, prompt, schema, 2048)
     rows = []
     for entry in out.get("sentences", []):
         text = _MARKERS.sub("", entry["text"]).strip()
