@@ -1,0 +1,236 @@
+[
+  {
+    "id": "toy01",
+    "category": "swap",
+    "reports": [
+      {
+        "title": "Harbor trial of migraine coaching",
+        "year": 2019,
+        "excerpts": [
+          "At week 8, the mean number of migraine days per month fell by 4 with coaching and by 1 with a diary alone."
+        ]
+      },
+      {
+        "title": "Orchard trial of migraine coaching",
+        "year": 2022,
+        "excerpts": [
+          "Participants reported a mean decline of 3 migraine days per month in the coaching arm at week 8.",
+          "The diary-only arm averaged 2 fewer migraine days per month at that visit."
+        ]
+      }
+    ],
+    "valid": "At week 8, the coaching arms averaged 4 and 3 fewer migraine days per month in Harbor and Orchard, respectively.",
+    "invalid": "At week 8, the coaching arms averaged 4 and 2 fewer migraine days per month in Harbor and Orchard, respectively.",
+    "why": "Orchard reported a decline of 2 days with the diary alone and 3 days with coaching."
+  },
+  {
+    "id": "toy02",
+    "category": "swap",
+    "reports": [
+      {
+        "title": "Oxygen and tracer uptake in fibroblasts",
+        "year": 2021,
+        "excerpts": [
+          "With the peptide present, fibroblasts took up twice as much tracer as vehicle controls at 2% oxygen and the same amount as controls at 20% oxygen."
+        ]
+      },
+      {
+        "title": "Oxygen and tracer uptake in myocytes",
+        "year": 2023,
+        "excerpts": [
+          "The peptide doubled tracer uptake relative to vehicle at 20% oxygen in myocytes. Uptake matched vehicle levels at 2% oxygen."
+        ]
+      }
+    ],
+    "valid": "The peptide doubled tracer uptake relative to vehicle in fibroblasts at 2% oxygen and in myocytes at 20% oxygen.",
+    "invalid": "The peptide doubled tracer uptake relative to vehicle in fibroblasts at 20% oxygen and in myocytes at 20% oxygen.",
+    "why": "In fibroblasts the doubling occurred at 2% oxygen. Only myocytes showed it at 20%."
+  },
+  {
+    "id": "toy03",
+    "category": "swap",
+    "reports": [
+      {
+        "title": "Early recovery after lens surgery at Pine",
+        "year": 2018,
+        "excerpts": [
+          "At Pine, 46% of patients could read the target line without glasses on day 1 after surgery. By day 7, the proportion reached 82%."
+        ]
+      },
+      {
+        "title": "Vision after lens surgery at Brook",
+        "year": 2020,
+        "excerpts": [
+          "At Brook, 51% of patients read the target line without glasses on postoperative day 1 and 79% did so on day 7."
+        ]
+      }
+    ],
+    "valid": "At Pine, 82% could read the target line without glasses on day 7, compared with 79% at Brook on the same day.",
+    "invalid": "At Pine, 82% could read the target line without glasses on day 7, compared with 51% at Brook on the same day.",
+    "why": "Brook recorded 51% on day 1 and 79% on day 7."
+  },
+  {
+    "id": "toy04",
+    "category": "swap",
+    "reports": [
+      {
+        "title": "Protein turnover in yeast strain M",
+        "year": 2024,
+        "excerpts": [
+          "In strain M the reporter had a half-life of 12 minutes in the nucleus and 36 minutes in the cytoplasm."
+        ]
+      },
+      {
+        "title": "Protein turnover in yeast strain R",
+        "year": 2025,
+        "excerpts": [
+          "The reporter half-life in strain R was 28 minutes in the cytoplasm and 15 minutes in the nucleus."
+        ]
+      }
+    ],
+    "valid": "The nuclear half-life of the reporter was 12 minutes in strain M and 15 minutes in strain R.",
+    "invalid": "The nuclear half-life of the reporter was 36 minutes in strain M and 15 minutes in strain R.",
+    "why": "The 36-minute half-life in strain M was measured in the cytoplasm."
+  },
+  {
+    "id": "toy05",
+    "category": "swap",
+    "reports": [
+      {
+        "title": "Meadow validation of a retinal screening test",
+        "year": 2020,
+        "excerpts": [
+          "Against the reference examination, the test had 88% sensitivity and 94% specificity in the Meadow sample."
+        ]
+      },
+      {
+        "title": "Ridge validation of the retinal screening test",
+        "year": 2023,
+        "excerpts": [
+          "In Ridge, specificity was 91% and sensitivity was 86% against the same reference examination."
+        ]
+      }
+    ],
+    "valid": "The retinal test had a specificity of 94% and 91% in Meadow and Ridge, respectively.",
+    "invalid": "The retinal test had a specificity of 91% and 94% in Meadow and Ridge, respectively.",
+    "why": "The two specificity estimates have been assigned to the opposite samples."
+  },
+  {
+    "id": "toy06",
+    "category": "direction_negation",
+    "reports": [
+      {
+        "title": "Cooling and firing in sensory neurons",
+        "year": 2017,
+        "excerpts": [
+          "Cooling from 34 to 28 degrees Celsius reduced the mean firing rate of sensory neurons from 18 to 11 spikes per second."
+        ]
+      },
+      {
+        "title": "Cooling and firing in motor neurons",
+        "year": 2021,
+        "excerpts": [
+          "Motor neurons fired at a mean rate of 9 spikes per second at 34 degrees Celsius and 14 after cooling to 28 degrees Celsius."
+        ]
+      }
+    ],
+    "valid": "After cooling from 34 to 28 degrees Celsius, mean firing rates fell in sensory neurons and rose in motor neurons.",
+    "invalid": "After cooling from 34 to 28 degrees Celsius, mean firing rates fell in sensory neurons and fell in motor neurons.",
+    "why": "Motor neuron firing increased from 9 to 14 spikes per second."
+  },
+  {
+    "id": "toy07",
+    "category": "direction_negation",
+    "reports": [
+      {
+        "title": "Day clinic follow-up after patch removal",
+        "year": 2022,
+        "excerpts": [
+          "At the day clinic, nurses examined all 32 participants at 48 hours after patch removal. None had a blister at the patch site."
+        ]
+      },
+      {
+        "title": "Night clinic follow-up after patch removal",
+        "year": 2024,
+        "excerpts": [
+          "At the night clinic, the 48-hour examination after patch removal identified patch-site blisters in 3 of 30 participants."
+        ]
+      }
+    ],
+    "valid": "At 48 hours after patch removal, the day clinic recorded no patch-site blisters and the night clinic recorded three affected participants.",
+    "invalid": "At 48 hours after patch removal, the day clinic recorded some patch-site blisters and the night clinic recorded three affected participants.",
+    "why": "Examiners at the day clinic found zero blisters among all 32 participants."
+  },
+  {
+    "id": "toy08",
+    "category": "significance_interaction",
+    "reports": [
+      {
+        "title": "Maple trial of breathing exercises before sleep",
+        "year": 2019,
+        "excerpts": [
+          "Mean sleep latency was 7 minutes shorter with exercises than with usual care. The difference was statistically significant at the prespecified 5% level (p = 0.01)."
+        ]
+      },
+      {
+        "title": "Elm trial of breathing exercises before sleep",
+        "year": 2022,
+        "excerpts": [
+          "Mean sleep latency was 4 minutes shorter with exercises than with usual care. The comparison missed the prespecified 5% significance threshold (p = 0.12)."
+        ]
+      }
+    ],
+    "valid": "Mean sleep latency was shorter with exercises in both trials, and the difference reached statistical significance in Maple alone.",
+    "invalid": "Mean sleep latency was shorter with exercises in both trials, and the difference reached statistical significance in both trials.",
+    "why": "Elm reported p = 0.12, above its threshold of 0.05."
+  },
+  {
+    "id": "toy09",
+    "category": "significance_interaction",
+    "reports": [
+      {
+        "title": "Light exposure and root growth in line A",
+        "year": 2021,
+        "excerpts": [
+          "An extra hour of light increased mean root length by 6 mm in dry soil and 1 mm in wet soil. The light-by-moisture interaction was significant (p = 0.02, alpha = 0.05)."
+        ]
+      },
+      {
+        "title": "Light exposure and root growth in line B",
+        "year": 2023,
+        "excerpts": [
+          "An extra hour of light increased mean root length by 5 mm in dry soil (p = 0.01) and 2 mm in wet soil (p = 0.28).",
+          "The light-by-moisture interaction failed to reach significance (p = 0.31, alpha = 0.05)."
+        ]
+      }
+    ],
+    "valid": "Both lines showed a larger estimated growth response to extra light in dry soil, and only line A showed a statistically significant interaction between light and soil moisture.",
+    "invalid": "Both lines showed a larger estimated growth response to extra light in dry soil, and each line showed a statistically significant interaction between light and soil moisture.",
+    "why": "Line B had a significant response in dry soil, but its interaction test yielded p = 0.31."
+  },
+  {
+    "id": "toy10",
+    "category": "causal",
+    "reports": [
+      {
+        "title": "Walking and knee discomfort in a lakeside survey",
+        "year": 2020,
+        "excerpts": [
+          "In a cross-sectional survey, adults who walked daily reported less knee discomfort than adults who walked less often.",
+          "The survey could not establish whether walking changed discomfort or discomfort changed walking habits."
+        ]
+      },
+      {
+        "title": "Walking habits and knee symptoms in a hill district",
+        "year": 2024,
+        "excerpts": [
+          "A single questionnaire linked daily walking with lower knee discomfort scores compared with less frequent walking.",
+          "The investigators reported an association only and could not determine causal direction."
+        ]
+      }
+    ],
+    "valid": "In both surveys, daily walking was associated with lower knee discomfort than less frequent walking.",
+    "invalid": "In both surveys, daily walking was shown to cause lower knee discomfort than less frequent walking.",
+    "why": "Both surveys measured walking and discomfort together and explicitly left causal direction unresolved."
+  }
+]

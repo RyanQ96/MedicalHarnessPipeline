@@ -164,14 +164,22 @@ def proposal(lines, item):
     return text, results, context
 
 
-def inspect_report(h, verifier, question, lines):
-    start = time.time()
+def inspect_report(h, verifier, question, lines, year=None):
     content = {i: sp["text"] for i, sp in enumerate(lines, 1)}
-    payload = json.dumps(dict(question=question, lines=content), ensure_ascii=False)
-    out, usage, error = _ask(h.llm, _READ, payload, _SCHEMA, 1600)
+    data = dict(question=question, lines=content)
+    events, prompt = [], _READ
+    if getattr(h, "cfg", {}).get("question_graph"):
+        from . import question_graph
+        event, instructions = question_graph.report(h, question, lines, year)
+        events.append(event)
+        prompt += instructions
+        data.update(publication_year=year, reading_map=event["links"])
+    start = time.time()
+    payload = json.dumps(data, ensure_ascii=False)
+    out, usage, error = _ask(h.llm, prompt, payload, _SCHEMA, 1600)
     items = out.get("findings", [])
-    events = [dict(stage="report_read", key=lines[0]["key"], seconds=round(time.time()-start, 3),
-                   sources=[sp["id"] for sp in lines], usage=usage, error=error)]
+    events.append(dict(stage="report_read", key=lines[0]["key"], seconds=round(time.time()-start, 3),
+                       sources=[sp["id"] for sp in lines], usage=usage, error=error))
     if error or not isinstance(items, list):
         return events
     for item in items[:5]:
@@ -218,7 +226,8 @@ def read(h, s, keys):
         if any(sp["view"] == "abstract" for sp in lines):
             batches[k] = lines
     with ThreadPoolExecutor(h.cfg["report_reader"]["workers"]) as pool:
-        checks = pool.map(lambda lines: inspect_report(h, verifier, s.question, lines), batches.values())
+        checks = pool.map(lambda k: inspect_report(h, verifier, s.question, batches[k], s.docs[k].get("year")),
+                          batches)
         return {k: (batches[k], events) for k, events in zip(batches, checks, strict=True)}
 
 

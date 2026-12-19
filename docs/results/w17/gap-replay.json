@@ -1,0 +1,531 @@
+{
+  "qid": "W16_EXT_06",
+  "trace_sha256": "bdf08ee64f65c24b66747a7c63f5b46ad66a259aa59cd34a77be361b1ee259a5",
+  "writer": {
+    "base_url": "http://127.0.0.1:30002",
+    "model": "Qwen/Qwen3.5-35B-A3B",
+    "temperature": 0.0,
+    "max_tokens": 1500,
+    "seed": 0
+  },
+  "max_tokens": 1600,
+  "base_sha256": "0bbdffa1f6aebb3232a5cfd57f89ede54d51c289cb31d615cc5dcf1f489ee624",
+  "finding_papers": {
+    "F1": "P1",
+    "F2": "P1",
+    "F3": "P2",
+    "F4": "P2"
+  },
+  "gaps": {
+    "C": null,
+    "D": [
+      {
+        "finding": "F1",
+        "missing": "Trial year and geographic scope (2011 phase 3 report) to distinguish from F2/F3/F4"
+      },
+      {
+        "finding": "F2",
+        "missing": "Trial year and geographic scope (2012 report from Europe, Canada, US) to distinguish from F1"
+      },
+      {
+        "finding": "F1",
+        "missing": "Statistical qualification (confidence interval or p-value) for the noninferiority claim"
+      },
+      {
+        "finding": "F2",
+        "missing": "Statistical qualification (confidence interval or p-value) for the noninferiority claim"
+      }
+    ],
+    "neutral12": [
+      {
+        "finding": "F1",
+        "missing": "Identify the study."
+      },
+      {
+        "finding": "F2",
+        "missing": "Identify the study."
+      }
+    ],
+    "neutral1234": [
+      {
+        "finding": "F1",
+        "missing": "Identify the study."
+      },
+      {
+        "finding": "F2",
+        "missing": "Identify the study."
+      },
+      {
+        "finding": "F3",
+        "missing": "Identify the study."
+      },
+      {
+        "finding": "F4",
+        "missing": "Identify the study."
+      }
+    ]
+  },
+  "archived_prompt_tokens": {
+    "C": 3071,
+    "D": 3205
+  },
+  "order_seed": 7,
+  "runs": [
+    {
+      "rep": 1,
+      "arm": "neutral12",
+      "usage": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "prompt": 3110,
+        "completion": 118,
+        "seconds": 1.033,
+        "finish": "stop"
+      },
+      "error": null,
+      "n": 2,
+      "edits": [
+        {
+          "finding": "F1",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(a phase 3 trial in adults with acute C. difficile infection)",
+          "evidence": [
+            "L2",
+            "L3",
+            "L5"
+          ],
+          "year": false,
+          "insert_ok": true,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F2",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(a phase 3 trial in adults with acute C. difficile infection)",
+          "evidence": [
+            "L2",
+            "L3",
+            "L5"
+          ],
+          "year": false,
+          "insert_ok": true,
+          "known_links": true,
+          "same_paper": true
+        }
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "C",
+      "usage": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "prompt": 3071,
+        "completion": 276,
+        "seconds": 2.401,
+        "finish": "stop"
+      },
+      "error": null,
+      "n": 4,
+      "edits": [
+        {
+          "finding": "F1",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(fidaxomicin 200 mg twice daily vs vancomycin 125 mg four times daily for 10 days)",
+          "evidence": [
+            "L6"
+          ],
+          "year": false,
+          "insert_ok": true,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F2",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(fidaxomicin 200 mg twice daily vs vancomycin 125 mg four times daily for 10 days)",
+          "evidence": [
+            "L6"
+          ],
+          "year": false,
+          "insert_ok": true,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F3",
+          "placement": "after",
+          "anchor": "In the modified intention-to-treat population",
+          "phrase": "(fidaxomicin 200 mg every 12 h vs vancomycin 125 mg every 6 h for 10 days)",
+          "evidence": [
+            "L22"
+          ],
+          "year": false,
+          "insert_ok": true,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F4",
+          "placement": "after",
+          "anchor": "In the per-protocol population",
+          "phrase": "(fidaxomicin 200 mg every 12 h vs vancomycin 125 mg every 6 h for 10 days)",
+          "evidence": [
+            "L22"
+          ],
+          "year": false,
+          "insert_ok": true,
+          "known_links": true,
+          "same_paper": true
+        }
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "D",
+      "usage": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "prompt": 3205,
+        "completion": 112,
+        "seconds": 0.892,
+        "finish": "stop"
+      },
+      "error": null,
+      "n": 2,
+      "edits": [
+        {
+          "finding": "F1",
+          "placement": "after",
+          "anchor": "modified intention-to-treat analysis",
+          "phrase": "(2011 phase 3 report)",
+          "evidence": [
+            "L5",
+            "L6"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F2",
+          "placement": "after",
+          "anchor": "per-protocol analysis",
+          "phrase": "(2012 report from Europe, Canada, and the United States)",
+          "evidence": [
+            "L24",
+            "L23"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": false
+        }
+      ]
+    },
+    {
+      "rep": 1,
+      "arm": "neutral1234",
+      "usage": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "prompt": 3144,
+        "completion": 236,
+        "seconds": 2.251,
+        "finish": "stop"
+      },
+      "error": null,
+      "n": 4,
+      "edits": [
+        {
+          "finding": "F1",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(a 2011 phase 3 trial in adults)",
+          "evidence": [
+            "L5",
+            "L2",
+            "L3"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F2",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(a 2011 phase 3 trial in adults)",
+          "evidence": [
+            "L5",
+            "L2",
+            "L3"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F3",
+          "placement": "after",
+          "anchor": "In the modified intention-to-treat population",
+          "phrase": "(a 2012 trial in Europe, Canada, and the USA)",
+          "evidence": [
+            "L24",
+            "L23"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F4",
+          "placement": "after",
+          "anchor": "In the per-protocol population",
+          "phrase": "(a 2012 trial in Europe, Canada, and the USA)",
+          "evidence": [
+            "L24",
+            "L23"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "C",
+      "usage": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "prompt": 3071,
+        "completion": 276,
+        "seconds": 2.731,
+        "finish": "stop"
+      },
+      "error": null,
+      "n": 4,
+      "edits": [
+        {
+          "finding": "F1",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(fidaxomicin 200 mg twice daily vs vancomycin 125 mg four times daily for 10 days)",
+          "evidence": [
+            "L6"
+          ],
+          "year": false,
+          "insert_ok": true,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F2",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(fidaxomicin 200 mg twice daily vs vancomycin 125 mg four times daily for 10 days)",
+          "evidence": [
+            "L6"
+          ],
+          "year": false,
+          "insert_ok": true,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F3",
+          "placement": "after",
+          "anchor": "In the modified intention-to-treat population",
+          "phrase": "(fidaxomicin 200 mg every 12 h vs vancomycin 125 mg every 6 h for 10 days)",
+          "evidence": [
+            "L22"
+          ],
+          "year": false,
+          "insert_ok": true,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F4",
+          "placement": "after",
+          "anchor": "In the per-protocol population",
+          "phrase": "(fidaxomicin 200 mg every 12 h vs vancomycin 125 mg every 6 h for 10 days)",
+          "evidence": [
+            "L22"
+          ],
+          "year": false,
+          "insert_ok": true,
+          "known_links": true,
+          "same_paper": true
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "neutral12",
+      "usage": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "prompt": 3110,
+        "completion": 128,
+        "seconds": 1.218,
+        "finish": "stop"
+      },
+      "error": null,
+      "n": 2,
+      "edits": [
+        {
+          "finding": "F1",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(a 2011 phase 3 trial in adults with acute C. difficile infection)",
+          "evidence": [
+            "L5",
+            "L2",
+            "L3"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F2",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(a 2011 phase 3 trial in adults with acute C. difficile infection)",
+          "evidence": [
+            "L5",
+            "L2",
+            "L3"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "neutral1234",
+      "usage": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "prompt": 3144,
+        "completion": 236,
+        "seconds": 2.317,
+        "finish": "stop"
+      },
+      "error": null,
+      "n": 4,
+      "edits": [
+        {
+          "finding": "F1",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(a 2011 phase 3 trial in adults)",
+          "evidence": [
+            "L5",
+            "L2",
+            "L3"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F2",
+          "placement": "after",
+          "anchor": "In the trial",
+          "phrase": "(a 2011 phase 3 trial in adults)",
+          "evidence": [
+            "L5",
+            "L2",
+            "L3"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F3",
+          "placement": "after",
+          "anchor": "In the modified intention-to-treat population",
+          "phrase": "(a 2012 trial in Europe, Canada, and the USA)",
+          "evidence": [
+            "L24",
+            "L23"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F4",
+          "placement": "after",
+          "anchor": "In the per-protocol population",
+          "phrase": "(a 2012 trial in Europe, Canada, and the USA)",
+          "evidence": [
+            "L24",
+            "L23"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "arm": "D",
+      "usage": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "prompt": 3205,
+        "completion": 112,
+        "seconds": 1.044,
+        "finish": "stop"
+      },
+      "error": null,
+      "n": 2,
+      "edits": [
+        {
+          "finding": "F1",
+          "placement": "after",
+          "anchor": "modified intention-to-treat analysis",
+          "phrase": "(2011 phase 3 report)",
+          "evidence": [
+            "L5",
+            "L6"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": true
+        },
+        {
+          "finding": "F2",
+          "placement": "after",
+          "anchor": "per-protocol analysis",
+          "phrase": "(2012 report from Europe, Canada, and the United States)",
+          "evidence": [
+            "L24",
+            "L23"
+          ],
+          "year": true,
+          "insert_ok": false,
+          "known_links": true,
+          "same_paper": false
+        }
+      ]
+    }
+  ]
+}

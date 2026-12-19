@@ -1,0 +1,531 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "The bleeding figures are correct, but variable treatment for 6–12 months does not specify 12-month observation. The initial heparin course is also missing."
+    },
+    {
+      "groups": [
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "why": "Caravaggio bleeding rates, HR, CI and P value in 7 are paired with the six-month period in 2, 5 or 6."
+    },
+    {
+      "groups": [],
+      "why": "The answers report 6–12 months of treatment without identifying the fixed 12-month recurrence window."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "why": "Sentence 6 supplies both recurrence rates, HR, CI and six months. Sentence 4 needs the Caravaggio duration from 2 or 5."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          7
+        ]
+      ],
+      "why": "Sentence 1 is complete. The ordered transplant versus RVD comparison and adjusted HR in 10 identify RVD as reference, with one year of maintenance in 9, 12 or 7."
+    },
+    {
+      "groups": [],
+      "why": "The medians and HR are reported, but the maintenance descriptions omit unacceptable toxicity as a stopping criterion."
+    },
+    {
+      "groups": [
+        [
+          13
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "why": "Sentence 13 explicitly gives both IFM four-year rates and the null finding. The same result in 3 follows the IFM arm descriptions in 1 and 10."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both give the DETERMINATION five-year arm rates and a death HR whose confidence interval includes one."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "Each identifies the KEYNOTE-045 CPS threshold, drug comparison and death HR. The CI lies below one."
+    },
+    {
+      "groups": [
+        [
+          10,
+          13
+        ]
+      ],
+      "why": "Sentence 10 defines the immune-cell threshold. Sentence 13 provides the stratified death HR, CI and null result for that subgroup. IC2/3 alone omits the requested cutoff."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "The grade 3–5 treatment-related rates are explicitly assigned to the two arms. Sentence 2 uses different follow-up figures."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "why": "Each reports grade 3–4 treatment-related events with the correct IMvigor211 arms and percentages."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          8
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "why": "Sentences 3 and 8 identify the BRCA-mutated SOLO1 population and both drug arms with the PFS HR and CI. Sentence 2 identifies the eligibility restriction for the same randomized result in 6."
+    },
+    {
+      "groups": [],
+      "why": "The PRIMA estimate is for overall survival. No answer reports the requested progression or death estimate."
+    },
+    {
+      "groups": [
+        [
+          9
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Each gives the trial-wide PAOLA-1 progression or death HR and CI with bevacizumab in both arms and olaparib versus placebo."
+    },
+    {
+      "groups": [
+        [
+          11
+        ]
+      ],
+      "why": "The HR and CI below one apply specifically to HRD-positive tumors without BRCA mutations and both regimens are explicit."
+    }
+  ],
+  "5": [
+    {
+      "groups": [],
+      "why": "Sentence 2 gives the correct office estimate, CI and nonsignificant P value. Neither sentence specifies renal denervation versus sham or the direction of the subtraction."
+    },
+    {
+      "groups": [],
+      "why": "No office result is provided for the trial on one to three medications."
+    },
+    {
+      "groups": [],
+      "why": "The rounded ambulatory result is consistent numerically, but the arm identities and contrast are missing. The six-month reference in 2 concerns office readings."
+    },
+    {
+      "groups": [],
+      "why": "No ambulatory result is provided for the trial on one to three medications."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both identify ventilated septic shock patients and give the 90-day arm percentages, odds ratio, CI and nonsignificant result."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both name APROCCHSS in septic shock, report mortality by arm at 90 days and give the relative risk with a CI below one."
+    },
+    {
+      "groups": [
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "why": "The ADRENAL cohort descriptions in 6 and 7 establish mechanical ventilation for the paired shock medians and P values in 2 and 3."
+    },
+    {
+      "groups": [
+        [
+          5,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "why": "The APROCCHSS septic shock descriptions in 1 and 5 anchor the day-28 vasopressor-free counts, treatment comparison and P value in 4 or 8."
+    }
+  ],
+  "7": [
+    {
+      "groups": [],
+      "why": "No answer reports nine-month mortality in the earlier mixed-HIV-status trial."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "ACT HIV identifies the later trial. The 12-month death HR, CI, arms and P value indicate no significant survival benefit."
+    },
+    {
+      "groups": [],
+      "why": "The earlier trial’s safety counts and P value are absent."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "why": "Sentences 3 and 4 name ACT HIV and give both participant counts and P value. The repeats in 2 and 6 are linked by matching arms and denominators to 1 or by the HIV-positive adult population in 5."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "why": "The BASICS rates and risk ratio in 1 need the six-hour window and explicit 90-day mRS cutoff in 2 or 5."
+    },
+    {
+      "groups": [
+        [
+          3,
+          2
+        ]
+      ],
+      "why": "The 12-hour result and its cited control definition in 3 link to the shared medical comparison and 90-day endpoint in 2. The excerpts for 4 and 5 alone do not establish the 12-hour assignment or control regimen."
+    },
+    {
+      "groups": [],
+      "why": "No 6–24-hour trial result appears for mRS 0–3."
+    },
+    {
+      "groups": [],
+      "why": "No result appears for the original mRS 0–4 cutoff."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          5,
+          9
+        ]
+      ],
+      "why": "Sentence 5 supplies the significant male-only effect against wild type. Sentence 9 identifies that finding as the 2012 study."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Each identifies both sexes and the B6 background, including its C57BL/6JOlaHsd designation, and reports extended lifespan."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Only 3 clearly assigns lower male serum IGF1 versus wild type to the 2012 investigators. Sentence 1 follows a different study’s lifespan result."
+    },
+    {
+      "groups": [
+        [
+          8,
+          3
+        ]
+      ],
+      "why": "Sentence 3 attributes the hepatic glucose result to 2021. Sentence 8 supplies the supporting evidence for improved use of both gluconeogenic precursors in aged transgenic mice."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Each identifies the year or high-speed imaging experiment and describes the 120-degree step as approximately 90 then 30 degrees."
+    },
+    {
+      "groups": [
+        [
+          2,
+          7
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "why": "The binding attribution is supported by the excerpts in 7 or 3. The paired imaging or dated study statement identifies the first substep and experiment."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 8 names the mutant and the wild type with ATPγS, but never specifies ATP as the mutant’s substrate. The dated summaries do not supply that pairing."
+    },
+    {
+      "groups": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "why": "Sentence 5 supplies the 1 ms cleavage event during the interim dwell. The dated summaries link the dwell to the 2003 study."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Each identifies the Nanog iPS study and gives seven adult-chimera clones and one germline-transmitting clone."
+    },
+    {
+      "groups": [
+        [
+          4,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "why": "The Nanog germline result identifies the offspring in the following 20% tumor statement, which attributes tumors to reactivated c-Myc."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          9
+        ]
+      ],
+      "why": "Sentence 5 states both the Myc omission and reduced background. The modified protocol in 3 is identified by 2 or the adjoining Myc-negative result in 9."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both specify the Myc-free iPS cells, derived mice and absence of tumors during observation."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          12
+        ]
+      ],
+      "why": "Sentence 12 links PTBP1 depletion, mouse midbrain astrocytes and dopaminergic conversion in chemical parkinsonism. Sentence 1 omits the species and 5 omits the manipulation."
+    },
+    {
+      "groups": [
+        [
+          14
+        ]
+      ],
+      "why": "The genetically traced resident astrocytes, efficient in vivo knockdown and lack of conversion in 14 identify the lineage-tracing experiment. Sentence 15 omits efficiency and 1 omits the in vivo setting."
+    },
+    {
+      "groups": [
+        [
+          8,
+          10
+        ]
+      ],
+      "why": "The 6-OHDA mouse lineage experiment in 8 and the anatomical results in 10 jointly exclude astrocyte-derived dopaminergic neurons at both sites. Sentence 11 omits tracing."
+    },
+    {
+      "groups": [],
+      "why": "The evidence confirms leakage to nearby neurons. Sentences 3 and 13 overstate confirmed leakage to dopaminergic neurons specifically, and 6 reports only a possibility."
+    }
+  ]
+}

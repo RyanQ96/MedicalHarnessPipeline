@@ -1,0 +1,6 @@
+extends = "w15_recheck.toml"
+name = "w17-question-graph-research"
+
+[question_graph]
+early_recompositions = 2
+audit = true

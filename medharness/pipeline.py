@@ -366,6 +366,12 @@ class Harness:
             suffix = hints(self, s)
             user += suffix
             t0 = time.time()
+        if self.cfg.get("question_graph"):
+            from . import question_graph
+            instructions, links = question_graph.initial(self, s, emap)
+            system += instructions
+            user += links
+            t0 = time.time()
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         out, usage = self.llm.chat(msgs, schema, max_tokens=cfg.get("max_tokens", 1500))
         if out is None:  # truncated/degenerate JSON: one sampled retry escapes greedy repetition loops
@@ -507,9 +513,12 @@ class Harness:
 
     def run(self, qid, question, plan=None):
         binding = self.cfg.get("condition_graph")
-        if binding:
+        early = self.cfg.get("question_graph")
+        if binding and early:
+            raise ValueError("Choose one graph intervention")
+        if binding or early:
             state = self.draft(qid, question, plan)
-            for _ in range(binding.get("early_recompositions", 0)):
+            for _ in range((binding or early).get("early_recompositions", 0)):
                 self.compose(state, early_memory=False)
             state = self.finish_initial(*self.from_draft(state))
         else:
@@ -522,6 +531,9 @@ class Harness:
         if binding:
             from . import condition_graph
             condition_graph.update(self, state, binding["view"])
+        if early and early.get("audit"):
+            from . import dependency_audit
+            dependency_audit.audit(self, state)
         if self.cfg.get("evidence_policy"):
             from . import evidence_policy
             cap = self.cfg["evidence_policy"]["max_rounds"]
