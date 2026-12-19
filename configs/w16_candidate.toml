@@ -1,0 +1,6 @@
+extends = "w15_recheck.toml"
+name = "w16-binding-research"
+
+[condition_graph]
+view = "D"
+early_recompositions = 2

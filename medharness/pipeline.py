@@ -506,12 +506,22 @@ class Harness:
         return self.from_draft(self.draft(qid, question, plan))
 
     def run(self, qid, question, plan=None):
-        state = self.finish_initial(*self.initial(qid, question, plan))
+        binding = self.cfg.get("condition_graph")
+        if binding:
+            state = self.draft(qid, question, plan)
+            for _ in range(binding.get("early_recompositions", 0)):
+                self.compose(state, early_memory=False)
+            state = self.finish_initial(*self.from_draft(state))
+        else:
+            state = self.finish_initial(*self.initial(qid, question, plan))
         if self.cfg.get("reconsider"):
             if self.cfg.get("evidence_policy") or not self.cfg.get("scope_synthesis"):
                 raise ValueError("Reconsideration requires scope synthesis and no competing late policy")
             from . import reconsider
             reconsider.run(self, state)
+        if binding:
+            from . import condition_graph
+            condition_graph.update(self, state, binding["view"])
         if self.cfg.get("evidence_policy"):
             from . import evidence_policy
             cap = self.cfg["evidence_policy"]["max_rounds"]

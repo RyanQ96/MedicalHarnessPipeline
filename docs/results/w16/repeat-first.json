@@ -1,0 +1,188 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "Sentence 3 gives the correct DAPA-HF composite HR and CI. Sentence 2 lists both pooled EF ranges but never assigns ≤40% to DAPA-HF. Only the methods excerpt makes that link."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 5 gives the correct DELIVER composite HR and CI. The pooled ranges in 2 do not establish that DELIVER enrolled the >40% group. Only the methods excerpt assigns it."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The DAPA-HF first worsening event comparison and the cited HR 0.70 with 95% CI 0.59–0.83 match."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "The DELIVER worsening heart failure comparison gives the supported HR 0.79 with 95% CI 0.69–0.91 separately from cardiovascular death."
+    }
+  ],
+  "2": [
+    {
+      "groups": [],
+      "why": "Sentence 3 gives the post-infection comparison, HR and CI, but only a cited methods excerpt specifies trimethoprim-sulfamethoxazole."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 9 gives the first-UTI HR and CI, 6 supplies the grades, and 1 names the untreated arm. Only the methods excerpt specifies continuous prophylaxis."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both RIVUR variants correctly assign 11.9% to prophylaxis and 10.2% to placebo and state the difference was nonsignificant."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both variants identify PREDICT and report no substantial difference in new kidney scars between prophylaxis and untreated infants."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "The adult phase 3 description or NCT00314951 identifies the trial. Each gives the correct modified intention-to-treat rates and noninferiority. The generic wording in 1 leaves the trial unidentified."
+    },
+    {
+      "groups": [
+        [
+          9
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Both statements identify the multinational trial and report modified intention-to-treat cure of 87.7% versus 86.8% with noninferiority. Sentence 2 lacks a distinguishing trial reference."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "The trial identifier or adult phase 3 description anchors the supported per-protocol rates of 92.1% versus 89.8% and noninferiority. Sentence 6 omits that attribution."
+    },
+    {
+      "groups": [
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "why": "Sentence 3 gives per-protocol cure of 91.7% versus 90.6% and noninferiority. Each immediately preceding multinational-trial description identifies the study for this paired analysis. Sentence 10 does not map exact rates to trials."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both preterm-trial statements give the placebo comparison through 150 days and 78.4% reduction with 95% CI 51.9–90.3%, entirely above zero."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          7
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "why": "MELODY sentences 1 and 7 include 150 days and the exact efficacy and CI spanning zero. Sentence 4 needs 8 for the 150-day period, linked by the 62.1% estimate."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "The question identifies only one standard-care comparison. Both statements give hospitalization efficacy of 83.2% with 95% CI 67.8–92.0%, excluding zero."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The HARMONIE statement reports very severe disease versus standard care with supported efficacy of 75.7% and 95% CI 32.8–92.9%."
+    }
+  ],
+  "5": [
+    {
+      "groups": [],
+      "why": "Only the source excerpt gives the four-hour ascl1a induction time. The 31-hour observations concern Sox2."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The ascl1a knockdown statement directly reports blocked Müller glial proliferation in the retinal injury experiment."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both light-damage statements directly report fewer proliferating Müller glia after Sox2 knockdown."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The Sox2 statement explicitly reports that ascl1a expression after retinal damage required Sox2."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "n": 12,
+  "nuggets": 48,
+  "pmids": 26,
+  "sha256": {
+    "gold.jsonl": "e50ff07fa45ecdf67df8d47a326baf6731b123a6f69e4e3f89cde141ff4084c4",
+    "questions.jsonl": "f6a9cb922dab53e49080fcbc27ede5a5e4f3cbf835f06f4af85fdd45230cf1d0"
+  },
+  "source_sha256": {
+    "basic_gold.jsonl": "3cabc5e55dd635e225062016bc66b89ec58b931c6171fca74bf2892ada1040be",
+    "basic_questions.jsonl": "f59549e8449d0cf37e60928b2aff3f1c231e79d4ec76ead434cc2b4c62b4e7b2",
+    "named_gold.jsonl": "4719d16caff278e4dcefb41369f883a9ab36806597d312bb220e413b81f12dc1",
+    "named_questions.jsonl": "97e46a1d63b37823cd028f6eaa0ee4998c2f1e42420e8792e65b831b979d726d",
+    "open_gold.jsonl": "e4a86ce7239b5f83400545004dbada7138c077ab49bcdeb754e3a65b97ef9f82",
+    "open_questions.jsonl": "032e154d136e83bd95aa5dde3e279335c674be00188ef9bc32084fe4005da488"
+  },
+  "strata": {
+    "basic_open": 4,
+    "clinical_named": 4,
+    "clinical_open": 4
+  }
+}

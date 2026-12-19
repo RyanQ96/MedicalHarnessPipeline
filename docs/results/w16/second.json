@@ -1,0 +1,436 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "The LEADER estimates are correct, but high cardiovascular risk is stated only in the excerpts. The question specifies diabetes alone."
+    },
+    {
+      "groups": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          10
+        ]
+      ],
+      "why": "Sentence 2 supplies the weekly regimen, both conclusions and exact composite statistics. Each companion independently identifies exenatide as the EXSCEL drug. Only that attribution is needed from 3."
+    },
+    {
+      "groups": [
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      "why": "Sentence 6 gives the nonsignificant numerical reduction in heart failure admissions. Either companion connects liraglutide to LEADER."
+    },
+    {
+      "groups": [],
+      "why": "The table cited by 3 is restricted to participants without prior heart failure and does not establish the overall hospitalization result. The subgroup analyses cannot establish it either."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The one-year EARLY-AF recurrence percentages match both assigned arms. The question identifies the ablation method and documented recurrence endpoint."
+    },
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "The named trial, Kaplan-Meier method, time and percentages for both treatments are explicit."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Both EARLY-AF serious adverse event percentages are given in the correct arms."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 6 reports the correct arm, endpoint, estimate and time but does not say the ablation arm alone was assessed. Only its citation says that."
+    }
+  ],
+  "3": [
+    {
+      "groups": [],
+      "why": "Sentence 5 has the composite estimate. Sentence 4 lists two pooled EF ranges without assigning the lower range to DAPA-HF. Only the trial excerpt makes the assignment explicit."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 2 has the composite estimate. Sentence 4 does not specify that the above-40% range belongs to DELIVER."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The first worsening event is identified with DAPA-HF, both groups and the exact hazard ratio and interval."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "The DELIVER worsening event estimate and interval are distinguished from cardiovascular death."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "Sentence 5 names SWITCH 1 and type 1 diabetes and reports both maintenance percentages and the P value."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          1,
+          3,
+          4
+        ]
+      ],
+      "why": "Each standalone version provides the trial, type 2 population and maintenance result. In the same SWITCH 2 report, 3 identifies the population, 1 supplies the severe outcome and nonsignificant P value, and 4 names the trial."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The maintenance rate ratio and interval show a reduction for degludec in SWITCH 1."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The maintenance rate ratio and interval show a reduction for degludec in SWITCH 2."
+    }
+  ],
+  "5": [
+    {
+      "groups": [],
+      "why": "The recurrence result is given in 3, but only the excerpt identifies trimethoprim-sulfamethoxazole."
+    },
+    {
+      "groups": [],
+      "why": "The infant cohort, untreated arm and first-infection estimate can be recovered, but the continuous dosing regimen appears only in the excerpts."
+    },
+    {
+      "groups": [
+        [
+          5
+        ]
+      ],
+      "why": "RIVUR is the placebo comparison. The sentence assigns both scarring percentages and reports no significant difference."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Each identifies the PREDICT comparison by trial and arms and reports no substantial difference in new scars."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The adult phase 3 description identifies the 2011 trial, with both modified intention-to-treat rates and noninferiority. Sentence 8 lacks that trial identification."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "The named regions identify the 2012 trial and both modified intention-to-treat rates and noninferiority are explicit. Sentence 7 alone does not identify the trial."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The adult phase 3 description links these exact per-protocol rates and noninferiority to 2011. Sentence 5 does not distinguish the trials."
+    },
+    {
+      "groups": [
+        [
+          3,
+          6
+        ]
+      ],
+      "why": "Sentence 3 has both per-protocol rates and noninferiority. The preceding population description in 6 identifies the multinational trial. The approximate summary in 4 does not assign each exact result to a trial."
+    }
+  ],
+  "7": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both versions give the preterm trial, placebo comparison, 150-day hospitalization reduction and entirely positive interval."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          9
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "why": "Both timed MELODY versions show an interval spanning zero. Sentence 2 adds the 150-day window to the same estimate in 6."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Both give the overall hospitalization estimate and entirely positive interval versus standard care, the unique pragmatic trial comparator."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The HARMONIE very severe disease estimate, interval and standard-care comparison are explicit."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Months 4 to 6 uniquely identify the 2017 report. The 70 mg and placebo reductions are explicit."
+    },
+    {
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "why": "Sentence 2 gives both changes at month 3. Sentence 3 attributes the corresponding comparison to 2018 and distinguishes it from EMPOwER."
+    },
+    {
+      "groups": [
+        [
+          3,
+          4
+        ]
+      ],
+      "why": "Sentence 3 identifies the regions and 2021 EMPOwER study. Sentence 4 supplies its month-3 reductions in the correct arms."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports medication-use days. Migraine days are a different endpoint."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The telomerase-expressing clones had elongated telomeres, matching the first experiment in the question."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The report states that the clones had already exceeded their usual lifespan by at least 20 doublings."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Cre excision identifies the BJ experiment in the question, with shortening over 50 additional population doublings."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Transient expression in human fibroblasts is explicitly associated with a 50% lifespan increase."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "All three connect impaired apatite orientation in osteocalcin-deficient bone with reduced strength. This identifies the alignment study."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The bending test comparison explicitly names homozygous knockouts and wild-type littermates. Sentences 1 and 5 identify the double knockout but omit zygosity."
+    },
+    {
+      "groups": [],
+      "why": "The alignment investigators' bone quantity conclusion appears in an excerpt only. The negative mass finding in the sentences concerns the other study."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The micro-CT comparison names homozygous knockout mice and wild-type littermates and reports no mass difference. Other versions omit zygosity."
+    }
+  ],
+  "11": [
+    {
+      "groups": [],
+      "why": "The four-hour ascl1a induction is confined to an excerpt. The 31-hour observation concerns Sox2."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The ascl1a knockdown experiment explicitly reports blocked Müller glial proliferation."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Sox2 knockdown reduced proliferating Müller glial counts following light damage."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The sentence states that post-damage ascl1a expression required Sox2."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both report increased energy expenditure after IL-4 and specify macrophage dependence."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Each reports failure of chronic IL-4 to raise energy expenditure in wild-type mice."
+    },
+    {
+      "groups": [
+        [
+          9
+        ]
+      ],
+      "why": "Cold activation of adipose macrophages and their catecholamine secretion are linked in the same finding."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Each directly reports absent norepinephrine release by IL-4-stimulated bone marrow-derived macrophages."
+    }
+  ]
+}

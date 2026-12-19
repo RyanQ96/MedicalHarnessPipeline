@@ -1,0 +1,188 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "Sentence 3 gives the composite HR and CI. Sentence 2 lists both pooled EF ranges without assigning the ≤40% criterion to DAPA-HF. Only the methods excerpt makes that assignment."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 5 gives the composite HR and CI. The pooled ranges in 2 do not specify that DELIVER enrolled patients above 40% EF. That link appears only in the methods excerpt."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Sentence 1 directly compares first worsening events in DAPA-HF and reports HR 0.70 with 95% CI 0.59 to 0.83, supported by 31535829#a5."
+    },
+    {
+      "groups": [
+        [
+          6
+        ]
+      ],
+      "why": "Sentence 6 reports the DELIVER worsening heart failure comparison with HR 0.79 and 95% CI 0.69 to 0.91, matching 36027570#a5."
+    }
+  ],
+  "2": [
+    {
+      "groups": [],
+      "why": "Sentence 3 gives the correct recurrence HR and interval after a prior UTI. Only 24795142#a2 names trimethoprim-sulfamethoxazole. No answer sentence identifies that drug."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 9 gives the correct first UTI HR and CI. Sentences 1 and 6 clarify the comparator and grades, but only 37702442#a1 specifies continuous prophylaxis."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both RIVUR variants assign 11.9% to prophylaxis and 10.2% to placebo and report no significant difference, as in 24795142#a6."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Each identifies PREDICT and states that new kidney scar incidence at 24 months did not differ substantially between prophylaxis and no treatment, matching 37702442#a8 and #a1."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "The adult phase 3 description or trial title and registration identify the first study. Both give the exact mITT rates and noninferiority finding in 21288078#a8. Sentence 1 lacks a study identifier in a two-trial comparison."
+    },
+    {
+      "groups": [
+        [
+          9
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Both identify the European and North American trial and give 87.7% versus 86.8% and mITT noninferiority, matching 22321770#a14. Sentence 2 lacks a trial identifier."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Each identifies the first trial and states per-protocol noninferiority at 92.1% versus 89.8%, as in 21288078#a8. Sentence 6 does not identify which trial."
+    },
+    {
+      "groups": [
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          11
+        ]
+      ],
+      "why": "Sentence 3 gives the exact per-protocol result in 22321770#a13. The immediately preceding mITT sentence 9 or 11 identifies the multinational trial. In answer C the study for these rates remains unspecified. Sentence 10 gives rounded rates without a unique mapping."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both identify the preterm study, placebo, the 150-day hospitalization endpoint and the 78.4% reduction. The 95% CI of 51.9% to 90.3% excludes zero, as shown in 32726528#a7 and #a5."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          7
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "why": "Sentences 1 and 7 each identify MELODY, specify 150 days and give the placebo comparison with efficacy 62.1% and 95% CI −8.6% to 86.8%, which includes zero. Sentence 4 needs 8 to supply the window. The endpoint and results match 35235726#a5 and #a8."
+    },
+    {
+      "groups": [
+        [
+          5
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Only the pragmatic trial used standard care. Each sentence gives the hospitalization result of 83.2% with 95% CI 67.8% to 92.0%, excluding zero, supported by 38157500#a1 and #a5."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Sentence 2 names HARMONIE and gives the standard-care comparison for very severe disease, 75.7% with 95% CI 32.8% to 92.9%, matching 38157500#a6."
+    }
+  ],
+  "5": [
+    {
+      "groups": [],
+      "why": "Only the excerpt 18234889#a5 gives the four-hour induction time. The 31-hour observation concerns Sox2 in the other study."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "Sentence 4 explicitly states that ascl1a knockdown blocks Müller glial proliferation, matching 18234889#a6."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both variants describe fewer proliferating Müller glia after Sox2 knockdown in the light damage model, supported by 28577895#a3 and #a4."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "Sentence 2 explicitly states that post-damage ascl1a expression required Sox2, matching 28577895#a8."
+    }
+  ]
+}
