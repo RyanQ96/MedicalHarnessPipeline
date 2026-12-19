@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evidence first · MedHarness research</title>
+<style>
+:root{--ink:#152f38;--teal:#00695c;--paper:#f3f5f2;--line:#d3ddd9;--muted:#4d646b;--wash:#e3f2ed;--rust:#963f24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header{background:#112e36;color:white}
+.wrap,main{width:min(1160px,94%);margin:auto}
+.wrap,.row,nav,.tools,.tabs{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.wrap,.row{justify-content:space-between}
+.wrap{padding:.75rem 0}
+.logo{font-weight:740;letter-spacing:-.03em;font-size:1.1rem}
+.logo i{font-style:normal;color:#76d3bd}
+main{padding:2rem 0 4rem}
+h1,h2,h3,p{margin:0 0 .65rem}
+h1{font:500 clamp(2rem,4.2vw,3.55rem)/1.1 Georgia,serif;letter-spacing:-.035em;max-width:850px}
+h2{font-size:1.32rem;line-height:1.35;letter-spacing:-.022em}
+h3{font-size:1.04rem}
+small,.note,.eyebrow{font-size:.84rem;color:var(--muted)}
+.eyebrow{font-weight:720;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem;color:var(--teal)}
+.lead{max-width:860px;font-size:1.06rem;color:#35545a}
+label{font-size:.83rem;font-weight:600;display:grid;gap:.2rem}
+button,select{font:inherit;background:white;color:var(--ink);border:1px solid #a9bcb8;border-radius:7px;padding:.54rem .76rem;cursor:pointer;max-width:100%}
+button:hover,select:hover,summary:hover{color:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid #c1672c;outline-offset:3px}
+nav button{border:0;background:transparent;color:#c9dfdf;font-weight:640;font-size:.89rem}
+nav button:hover{color:white}
+nav button[aria-current=true]{background:#285059;color:white}
+.tabs button[aria-pressed=true],.go{background:var(--teal);color:white;border-color:var(--teal)}
+.tools{align-items:end;margin:.9rem 0}
+.split,.cards,.qgrid{display:grid;gap:1rem;margin:1rem 0}
+.split{grid-template-columns:repeat(2,1fr)}
+.cards{grid-template-columns:repeat(3,1fr)}
+.qgrid{grid-template-columns:repeat(6,1fr);gap:.52rem}
+.qgrid button{text-align:left;font-weight:650}
+.qgrid small{display:block;font-weight:450}
+.panel,.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:1.15rem}
+.panel{margin:1rem 0}
+.card{border-top:4px solid #637c88}
+.card.B{border-top-color:#9e6932}
+.card.C{border-top-color:var(--teal)}
+.card.W{border-top-color:#9e6932}.card.D{border-top-color:#586598}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1040px){.cards.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.cards.four{grid-template-columns:1fr}}
+.big{font-size:2.25rem;line-height:1.3;font-weight:670;letter-spacing:-.035em}
+.track{height:6px;border-radius:9px;background:#e5ebe9;margin:.4rem 0 .78rem;overflow:hidden}
+.track span{display:block;background:var(--teal);height:100%}
+.scroll{overflow-x:auto;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:.91rem;text-align:right}
+th,td{padding:.52rem .65rem;border-bottom:1px solid var(--line)}
+th{background:#edf2f0;text-align:inherit;font-size:.84rem}
+tr>*:first-child{text-align:left}
+td{white-space:nowrap}
+.pill{background:#e8eeef;color:#425763;font-size:.79rem;font-weight:670;border-radius:.34rem;padding:.18rem .44rem;display:inline-block}
+.ok{background:var(--wash);color:#005d50}
+.warn{color:var(--rust);background:#fff0e7}
+.hint{border-left:3px solid #76bba8;padding:.7rem 1rem;background:#e9f2ee;border-radius:0 6px 6px 0}
+details{margin:.65rem 0}
+summary{cursor:pointer;font-weight:610;color:#294f58}
+blockquote{margin:.5rem 0;padding:.2rem .75rem;border-left:2px solid #9bb9b2;font-size:.94rem}
+.sentence,.item{border-top:1px solid var(--line);padding:.85rem 0}
+.sentence.pick{background:#edf7f3;padding:.75rem;border-radius:8px}
+.sentence .row{margin-bottom:.5rem}
+code{font-size:.83rem;color:var(--muted)}
+.stage{display:inline-block;padding:.2rem .44rem;border:1px solid var(--line);margin:.25rem .2rem .25rem 0;border-radius:5px;font-size:.81rem}
+p:last-child{margin-bottom:0}
+@media(max-width:830px){.cards,.split{grid-template-columns:1fr}.qgrid{grid-template-columns:repeat(3,1fr)}.card p{margin-bottom:.3rem}.big{font-size:1.8rem}main{padding-top:1.2rem}}
+@media(max-width:525px){body{font-size:15px}.panel,.card{padding:.86rem}.wrap,main{width:94%}nav{gap:.15rem;width:100%}nav button{flex:1;padding:.46rem .1rem;font-size:.82rem}.qgrid{grid-template-columns:repeat(2,1fr)}.tools label{width:100%}button,select{padding:.5rem}.tabs{gap:.25rem}th,td{padding:.48rem .35rem}.tabs button{font-size:.88rem}.split{gap:.55rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">MedHarness <i> / Evidence first</i></div>
+<nav aria-label="Report"><button data-tab="context">Context</button><button data-tab="cases">Q&amp;A</button><button data-tab="map">Shadow map</button></nav></div></header>
+<main></main>
+<script id="payload" type="application/json">__REPORT_DATA__</script>
+<script>
+'use strict';
+const D=JSON.parse(document.querySelector('#payload').textContent);
+const second=D.panel==='EF2', count=D.cases.length, total=count*4;
+const names=second?{A:'One draft',C:'No draft',W:'Raw relevance',D:'Facet map'}:{A:'One draft',B:'Keep citations',C:'No draft'};
+const arms=Object.keys(names);
+const notes={
+ A:'Write once, carry citations forward and admit verified early claims to final selection.',
+ B:'Write the same draft and protect its citations. Clear its prose before later writing and checks.',
+ C:'Start at the evidence window. Skip the early writer. Keep expansion, later writing, verification and selection.',
+ W:'Skip the draft and reserve up to six lines from the first window by question term relevance. The expanded window holds up to 36 lines.',
+ D:'Skip the draft. Use question facets and methods and result cues to reserve up to six lines within the same 36-line budget.'
+};
+const pairs=second?{
+ 'D-W':'W → D · Facets vs relevance','C-A':'A → C · Remove the draft',
+ 'W-C':'C → W · Protect relevant lines','D-C':'C → D · Protect by facet',
+ 'W-A':'A → W · Relevance vs draft','D-A':'A → D · Facets vs draft'
+}:{'C-A':'A → C · Remove the draft','B-A':'A → B · Remove early claims','C-B':'B → C · Remove citation retention'};
+const ui={tab:'context',q:0,pair:second?'D-W':'C-A',arm:second?'D':'C',target:0};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:1});
+const signed=n=>n>0?'+'+n:String(n);
+const ratio=(x,n)=>n?fmt(x)+' / '+fmt(n):'—';
+const delta=(x,y)=>signed(+(100*(x/y-1)).toFixed(1))+'%';
+const list=(xs,fn)=>xs.map(fn).join('');
+const entries=(obj,fn)=>Object.entries(obj).map(([k,v])=>fn(k,v)).join('');
+const tag=(x,style='')=>'<span class="pill '+style+'">'+esc(x)+'</span>';
+const fold=(title,body)=>'<details><summary>'+esc(title)+'</summary>'+body+'</details>';
+const opt=(v,title,cur)=>'<option value="'+esc(v)+'" '+(v===cur?'selected':'')+'>'+esc(title)+'</option>';
+const q=()=>D.cases[ui.q], pair=()=>ui.pair.split('-').reverse();
+const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+list(heads,h=>'<th scope="col">'+esc(h)+'</th>')+'</tr></thead><tbody>'+list(rows,r=>'<tr>'+list(r,v=>'<td>'+esc(v)+'</td>')+'</tr>')+'</tbody></table></div>';
+const pairPicker=()=>'<label>Comparison<select id="pair">'+entries(pairs,(p,n)=>opt(p,n,ui.pair))+'</select></label>';
+const questionPicker=()=>'<label>Question<select id="question">'+list(D.cases,(v,i)=>opt(i,'Q'+(i+1)+' · '+v.question.slice(0,55)+'…',ui.q))+'</select></label>';
+function overview(){
+ const [base,alt]=pair(), p=D.pairs[ui.pair].grounded;
+ const t=D.totals;
+ return `<div class="eyebrow">Study ${second?'02':'01'} &nbsp; / &nbsp; Research branch · Unmerged</div>
+ <h1>${second?'Which evidence should survive expansion?':'What does an early draft contribute?'}</h1>
+ <p class="lead">SPARK Task 2 asks for a biomedical synthesis with evidence for every sentence. ${second?'Six new targeted clinical questions test whether mapping evidence to parts of the question improves selection. Both retention methods have the same line budget. No reference answers were available during generation.':'We tested whether writing before evidence expansion helps the final answer. The three paths start from the same saved selection on 12 retired W17 development questions.'}</p>
+ <div class="cards ${second?'four':''}">${entries(names,(a,name)=>`<article class="card ${a}"><h2>${a} · ${name}</h2>
+ <div class="big">${ratio(t[a].grounded,total)}</div><small>grounded targets</small>
+ <div class="track"><span style="width:${100*t[a].grounded/total}%"></span></div><p>${notes[a]}</p></article>`)}</div>
+ <section class="panel"><div class="row"><h2>Verification and cost</h2>${tag(total+' provisional targets')}</div>
+ ${table(['Path','Grounded','Both readers','Full sentences','Full multi-paper','Overreach','Empty answers','Rereads','Logical tokens'],arms.map(a=>{const r=t[a];return [a,ratio(r.grounded,total),ratio(r.both,total),ratio(r.supported,r.sentences),ratio(r.multi_supported,r.multi_sentences),r.overreach,ratio(r.empty,count),r.readbacks,fmt(r.tokens)]}))}
+ <p class="note">Two masked AI readers from the same family judge whether the answer expresses each target. Grounded credit requires both readers to identify a complete supporting sentence group that also passes the independent Qwen citation screen. Multi-paper counts sentences citing more than one report. Empty answers contribute no sentences.</p>
+ ${fold('Draft checks and timing',timing())}</section>
+ <section class="panel"><div class="row"><h2>Where did grounded credit change?</h2>${pairPicker()}</div>
+ <p>${alt} gained <strong>${p.gains}</strong> targets and lost <strong>${p.lost}</strong> against ${base}. Across questions, ${p.wins} improved, ${p.ties} tied and ${p.losses} declined. Logical tokens changed by <strong>${delta(t[alt].tokens,t[base].tokens)}</strong>.</p>
+ <div class="qgrid">${list(D.cases,(c,i)=>{const r=c.pairs[ui.pair];return `<button data-q="${i}">Q${i+1} &nbsp; ${tag(signed(r.grounded_delta),r.grounded_delta>0?'ok':r.grounded_delta<0?'warn':'')}<small>${esc(r.route)} · +${r.grounded_gained.length} / −${r.grounded_lost.length}</small></button>`})}</div>
+ <p class="note">Open any question for the provisional targets, complete answers and cited passages. The route refers to the reference path. A tied count can hide a change in which targets passed.</p></section>
+ <section class="panel"><h2>How to read this study</h2><p>${second?'The primary comparison is W → D. It tests whether matching question facets helps beyond direct relevance. Compare W and D with C to assess the effect of reserving evidence without a draft.':'The primary comparison is A → C. A → B isolates the contribution of verified draft claims. B → C tests the remaining influence of early writing and its citations.'} Matching deterministic requests were shared and charged to each path.</p>
+ <p>The study uses frozen weights, the W18 single-write configuration and the baseline publication date check from ced3a33. ${second?'Only D used the selection map. The Shadow map tab reconstructs the recorded evidence after each run. This small, bounded panel cannot establish performance on the competition.':'The read-only shadow map never influenced selection. These development results need confirmation on unseen questions before any change to competition settings.'}</p></section>`;
+}
+function timing(){
+ const audit=table(['Path','Draft tokens','Draft check tokens','Shared origins','Draft-only matches','Fallbacks','Replayed calls','Request s'],arms.map(a=>{const t=D.totals[a];return [a,fmt(t.draft_tokens),fmt(t.draft_check_tokens),t.shared_origins,t.draft_only_final,t.fallback,t.replayed_calls,fmt(t.downstream_request_seconds)]}));
+ return audit+`<p class="note">A shared origin means an early and a later claim had identical normalized text and ordered citations. Draft-only matches are final sentences matching verified early claims without an exact recorded alternative. Logical tokens include the prefix and shared calls. Request seconds sum uncached downstream calls across concurrent workers. They cannot estimate user-facing latency.</p>`+
+ (D.timing.length?`<h3>Separate live timing sample</h3>${table(['Case','Repeat','Order','A seconds','C seconds'],D.timing.map(r=>['Q'+r.q,r.repeat,r.order.split('').join(' → '),fmt(r.A),fmt(r.C)]))}<p class="note">Elapsed time after initial selection, one worker and two repeats with reversed order. A wrote a fresh draft. Application sharing was disabled. Servers could reuse prefixes. Model startup, retrieval of the initial window, export and offline scoring are excluded. Only two cases were timed.</p>`:'<p>No separate live timing sample was attached.</p>');
+}
+function heading(){
+ const c=q();
+ return `<div class="eyebrow">${second?'Team question':'Development question'} ${ui.q+1} / ${count} · ${esc(c.id)}</div>
+ <h2>${esc(c.question)}</h2><div class="tools">${questionPicker()}${ui.tab==='cases'?pairPicker():`<label>Path<select id="arm">${entries(names,(a,n)=>opt(a,a+' · '+n,ui.arm))}</select></label>`}
+ <button data-step="-1" aria-label="Previous question">←</button><button data-step="1" aria-label="Next question">→</button></div>`;
+}
+function quote(id,text,title){
+ return `<blockquote><code>${esc(id)}</code>${title?'<p><strong>'+esc(title)+'</strong></p>':''}<p>${esc(text)}</p></blockquote>`;
+}
+function carried(m,a){
+ const [first,expanded]=m.windows;
+ if(!expanded)return '<p>No second window recorded.</p>';
+ const ids=expanded.spans.filter(i=>first.spans.includes(i));
+ return '<div><h3>'+a+' · '+names[a]+'</h3>'+fold(ids.length+' shared lines in '+expanded.spans.length+' expansion slots',list(ids,i=>quote(i,m.spans[i].text))||'No overlap.')+'</div>';
+}
+function status(v){
+ return v.grounded?tag('Grounded','ok'):v.credited?tag('Credit only','warn'):tag(v.groups.some(g=>g.length)?'Split':'No credit');
+}
+function compareCase(){
+ const c=q(), t=c.targets[ui.target], path=c.pairs[ui.pair];
+ const fields={retained:'Protected citations',window:'Expansion window',writer_spans:'Writer evidence',proposal:'Later proposal',papers:'Report slate',eligible:'Eligible IDs',final:'Final answer'};
+ return heading()+`<section class="panel">
+ <div class="row"><h2>Provisional targets</h2>${tag('Grounded change '+signed(path.grounded_delta))}</div>
+ <div class="tabs">${list(c.targets,(v,i)=>`<button data-target="${i}" aria-pressed="${i===ui.target}">T${i+1} ${path.grounded_gained.includes(v.id)?'↑':path.grounded_lost.includes(v.id)?'↓':''}</button>`)}</div>
+ <p class="item"><strong>${esc(t.id)}</strong> · ${esc(t.text)}</p>
+ ${fold('Reference · PMID '+t.pmid,quote(t.spans.join(' · '),t.excerpt||'No reference excerpt recorded.'))}
+ <div class="split">${list(pair(),a=>target(a,t.id))}</div>
+ <p class="note">The stages above contain all designated reference lines, possibly spread across sentences. Their presence alone cannot establish target credit. The readers could also credit equivalent evidence. Arrows mark grounded gains or losses.</p></section>
+ ${second?'<section class="panel"><h2>Which source lines carried forward?</h2><p class="note">These exact IDs occur in both the initial window and the expansion window. Retention alone cannot establish answer coverage.</p><div class="split">'+list(pair(),a=>carried(c.arms[a].shadow,a))+'</div></section>':''}
+ <h2>Final answers</h2><p class="note">Highlighted sentences belong to at least one reader’s group for the selected target. Open a sentence to see the independent support verdict and verbatim citations.</p>
+ <div class="split">${list(pair(),a=>answer(a,t.id))}</div>
+ <section class="panel"><h2>Where did the two paths diverge?</h2>
+ ${entries(fields,(field,label)=>`<span class="stage">${label} · ${path[field+'_changed']?'changed':'same'}</span>`)}
+ <p class="note">These compare recorded lists and their order. An ID can refer to different text after reordering. A proposal can change without affecting the final target decision.</p>
+ ${fold('Shared input checkpoint','<code>'+esc(c.prefix_sha256)+'</code>')}</section>`;
+}
+function target(a,id){
+ const v=q().arms[a].targets[id];
+ const stage={initial:'Initial window',draft:'Draft citation',window:'Expanded window',writer:'Writer window',proposal:'Proposal citation',reader:'Report reader',candidates:'Candidate citation',final:'Final citation'};
+ return `<div><h3>${a} · ${names[a]} &nbsp;${status(v)}</h3>
+ ${list(v.groups,(groups,i)=>`<div class="note">Reader ${i+1} · ${groups.map(g=>g.map(n=>'S'+n).join(' + ')).join(' or ')||'No matching group'}</div>`)}
+ ${list(v.cited_at,s=>'<span class="stage">'+esc(stage[s]||s)+'</span>')||'<span class="stage">No complete line set</span>'}</div>`;
+}
+function answer(a,id){
+ const arm=q().arms[a], r=arm.stats, picks=arm.targets[id].groups.flat(2);
+ return `<section class="card ${a}"><h2>${a} · ${names[a]}</h2>
+ <p class="note">${esc(r.route)} route · ${r.grounded}/4 grounded · ${ratio(r.supported,r.sentences)} full · ${fmt(r.tokens)} tokens</p>
+ ${arm.fallback?tag('Fallback · '+arm.fallback,'warn'):''}
+ ${list(arm.answer,(s,i)=>`<div class="sentence ${picks.includes(i+1)?'pick':''}">
+ <div class="row"><strong>S${i+1}</strong><div>${tag(s.support,s.support==='full'?'ok':'warn')} ${s.overreach?tag('Overreach','warn'):''}</div></div>
+ ${esc(s.text)}
+ ${fold('Support review · '+s.spans.length+' cited lines','<p class="note">'+esc(s.reason)+'</p>'+list(s.spans,k=>quote(k,arm.refs[k].excerpt,arm.refs[k].title)))}</div>`)||'<p class="hint">Empty answer</p>'}
+ ${fold('Claims sent for verification',`<p class="note">In verification records, D1 is an early claim and A1 a later proposal. These labels are independent of the experiment path. Exact duplicates share a check. Submission for checking does not imply acceptance or final use.</p>`+
+ list((arm.lineage||[]).flat(),v=>`<div class="item"><strong>${esc(v.origins.join(' + '))} → ${esc(v.checked)}</strong><p>${esc(v.text)}</p><code>${esc(v.spans.join(' · '))}</code></div>`))}
+ <button class="go" data-map="${a}">Inspect ${a} evidence →</button></section>`;
+}
+function shadow(){
+ const m=q().arms[ui.arm].shadow;
+ const refs=ids=>list(ids,k=>quote(k,m.spans[k].text));
+ const scoped=(k,v)=>`<div class="item"><h3>${esc(k)} ${tag(v.eligible?'Eligible':'Outside scope')} </h3><p>${esc(v.text)}</p>
+ <p class="note">Report and study checks · ${v.report_checks.map(n=>'#'+n).join(', ')||'No exact match'}<br>Claim decisions · ${list(v.claim_decisions,o=>esc(o.id)+' (#'+o.event+') ')||'No exact match'}</p>${fold('Cited lines',refs(v.spans))}</div>`;
+ const reports=Object.entries(m.reports).sort((a,b)=>b[1].proposals.length-a[1].proposals.length);
+ return heading()+`<p class="hint"><strong>Read-only shadow map</strong> · Ends at event #${m.end_event}, before final selection. A nomination identifies a possible answer. It cannot establish completeness, agreement across reports or medical correctness.</p>
+ <div class="cards"><div class="panel"><div class="eyebrow">Acquisition</div><h2>${m.windows.length} windows</h2>${list(m.windows,w=>fold('#'+w.event+' · '+w.spans.length+' lines',refs(w.spans)))}</div>
+ <div class="panel"><div class="eyebrow">Evidence checks</div><h2>${m.checks.filter(r=>r.accepted).length} / ${m.checks.length} accepted</h2><p class="note">Single-report and study checks before selection. Conflicts remain unassessed here.</p></div>
+ <div class="panel"><div class="eyebrow">Scope</div><h2>${m.parts.filter(p=>p.nominated.length).length} / ${m.parts.length} nominated</h2><p class="note">Parts with at least one eligible candidate. The original plan and scope review can use different parts.</p></div></div>
+ <section class="panel"><h2>Inspect a requested part</h2>
+ ${fold('Original planning facets','<ul>'+list(m.planned,p=>'<li>'+esc(p)+'</li>')+'</ul>')}
+ <label>Scope review<select id="part">${opt('','Every candidate',ui.part)}${list(m.parts,(p,i)=>opt(String(i),p.part+' · '+p.nominated.length+' nominated',ui.part))}</select></label>
+ <div id="pool">${entries(m.candidates,(k,v)=>ui.part===''||m.parts[+ui.part].nominated.includes(k)?scoped(k,v):'')||'<p>No eligible candidate was nominated for this part.</p>'}</div></section>
+ <section class="panel"><h2>Trace a report</h2><p class="note">Result lines and contextual evidence have separate roles. Hints elsewhere in a paper can guide a reread. Only the listed citations went to that check.</p>
+ ${reports.length?`<label>Report identifier<select id="report">${list(reports,([k,p],i)=>opt(String(i),k+' · '+(p.publication?.indexed_report_year||'year unavailable')+' · '+p.reads.length+' reads',ui.report))}</select></label><div id="source">${report(m,...reports[+ui.report||0],refs)}</div>`:'No recorded report reads.'}
+ </section>`;
+}
+function report(m,key,p,refs){
+ const checks=m.checks.filter(c=>c.key===key);
+ const title=m.spans[key+'#t']?.text;
+ return `<p>${esc(title)}</p>
+ ${fold('Source reads · '+p.reads.length,list(p.reads,r=>fold('#'+r.event+' · '+r.stage+' · '+r.sources.length+' lines',refs(r.sources))))}
+ ${fold('Extracted quotes · '+p.quotes.length,list(p.quotes,r=>quote(r.span,r.quote)+entries(r.fields,(k,v)=>'<span class="stage">'+esc(k)+' · '+esc(v.text)+'</span>')))}
+ ${fold('Study proposals · '+p.proposals.length,list(p.proposals,v=>`<div class="item">Result · ${esc(v.result.join(', '))}<br>Context · ${esc(v.context.join(', ')||'None')}</div>`))}
+ ${list(checks,c=>`<div class="item"><h3>#${c.event} · ${esc(c.stage)} ${tag(c.accepted?'Accepted':'Not accepted',c.accepted?'ok':'warn')}</h3>
+ <p>${esc(c.text)}</p>${fold('Result · '+c.result.length+' lines',refs(c.result))}
+ ${c.context.length?fold('Context · '+c.context.length+' lines',refs(c.context)):'<p class="note">No additional context cited.</p>'}
+ <p class="note">Cited role hints · ${esc(Object.keys(c.cited_role_hints).join(', ')||'None')}<br>Uncited role hints · ${esc(c.uncited_roles.join(', ')||'None')}</p></div>`)||'<p class="note">No individual study or report check was recorded for this source.</p>'}`;
+}
+function render(reset=true){
+ if(reset){ui.report='0';ui.part=''}
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===ui.tab));
+ document.querySelector('main').innerHTML=({context:overview,cases:compareCase,map:shadow})[ui.tab]();
+}
+function visit(tab){ui.tab=tab;render();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.tab)visit(d.tab);
+ if(d.map){ui.arm=d.map;visit('map')}
+ if(d.q!==undefined||d.step){ui.q=d.step?(ui.q+Number(d.step)+count)%count:+d.q;ui.target=0;visit(d.step?ui.tab:'cases')}
+ if(d.target!==undefined){ui.target=+d.target;render()}
+});
+document.addEventListener('change',e=>{
+ const {id,value}=e.target;
+ if(id==='question'){ui.q=+value;ui.target=0;visit(ui.tab);return}
+ const local=['report','part'].includes(id);
+ ui[id]=value;
+ if(local){
+   const node=document.querySelector(id==='part'?'#pool':'#source');
+   const copy=document.createElement('div');copy.innerHTML=shadow();
+   node.replaceChildren(...copy.querySelector('#'+node.id).childNodes);
+ }else render();
+});
+render();
+</script>
+</body>
+</html>

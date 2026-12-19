@@ -1,0 +1,262 @@
+{
+  "questions": [
+    {
+      "id": "EF2_EXT_01",
+      "question": "For metastatic pancreatic cancer, what survival outcomes did the original randomized reports find for FOLFIRINOX versus gemcitabine alone and for nab-paclitaxel plus gemcitabine versus gemcitabine alone? For each regimen, give median overall and progression-free survival in both arms in months and the hazard ratio with its 95% confidence interval for each endpoint.",
+      "prefix_sha256": "55f74d8f26e3672c9d2623b2e365e0d67e5171845c0e45b3f56a6d4e87161b36",
+      "targets": [
+        {
+          "id": "1.1",
+          "text": "Median overall survival was 11.1 months with FOLFIRINOX versus 6.8 months with gemcitabine alone (hazard ratio for death 0.57, 95% CI 0.45 to 0.73).",
+          "pmid": "21561347",
+          "spans": [
+            "21561347#a4"
+          ],
+          "excerpt": "RESULTS: The median overall survival was 11.1 months in the FOLFIRINOX group as compared with 6.8 months in the gemcitabine group (hazard ratio for death, 0.57; 95% confidence interval [CI], 0.45 to 0.73; P<0.001)."
+        },
+        {
+          "id": "1.2",
+          "text": "Median overall survival was 8.5 months with nab-paclitaxel plus gemcitabine versus 6.7 months with gemcitabine alone (hazard ratio for death 0.72, 95% CI 0.62 to 0.83).",
+          "pmid": "24131140",
+          "spans": [
+            "24131140#a6"
+          ],
+          "excerpt": "The median overall survival was 8.5 months in the nab-paclitaxel-gemcitabine group as compared with 6.7 months in the gemcitabine group (hazard ratio for death, 0.72; 95% confidence interval [CI], 0.62 to 0.83; P<0.001)."
+        },
+        {
+          "id": "1.3",
+          "text": "Median progression-free survival was 6.4 months with FOLFIRINOX versus 3.3 months with gemcitabine alone (hazard ratio for progression 0.47, 95% CI 0.37 to 0.59).",
+          "pmid": "21561347",
+          "spans": [
+            "21561347#a5"
+          ],
+          "excerpt": "Median progression-free survival was 6.4 months in the FOLFIRINOX group and 3.3 months in the gemcitabine group (hazard ratio for disease progression, 0.47; 95% CI, 0.37 to 0.59; P<0.001)."
+        },
+        {
+          "id": "1.4",
+          "text": "Median progression-free survival was 5.5 months with nab-paclitaxel plus gemcitabine versus 3.7 months with gemcitabine alone (hazard ratio for progression or death 0.69, 95% CI 0.58 to 0.82).",
+          "pmid": "24131140",
+          "spans": [
+            "24131140#a8"
+          ],
+          "excerpt": "The median progression-free survival was 5.5 months in the nab-paclitaxel-gemcitabine group, as compared with 3.7 months in the gemcitabine group (hazard ratio for disease progression or death, 0.69; 95% CI, 0.58 to 0.82; P<0.001); the response rate according to independent review was 23% versus 7% in the two groups (P<0.001)."
+        }
+      ]
+    },
+    {
+      "id": "EF2_EXT_02",
+      "question": "In people with type 2 diabetes and chronic kidney disease, what effect did finerenone versus placebo have on the kidney and cardiovascular composite outcomes in FIDELIO-DKD and FIGARO-DKD? For each outcome in each report, give the percentages in both arms, the hazard ratio and its 95% confidence interval. Use the kidney composite that includes a sustained eGFR decline of at least 40%.",
+      "prefix_sha256": "9e9e6652ddc5cd04bd6656ce7576c84713ca749af00a01b15dbb0d7bab59a649",
+      "targets": [
+        {
+          "id": "2.1",
+          "text": "In FIDELIO-DKD the primary kidney composite occurred in 17.8% with finerenone versus 21.1% with placebo (HR 0.82, 95% CI 0.73 to 0.93).",
+          "pmid": "33264825",
+          "spans": [
+            "33264825#a7"
+          ],
+          "excerpt": "RESULTS: During a median follow-up of 2.6 years, a primary outcome event occurred in 504 of 2833 patients (17.8%) in the finerenone group and 600 of 2841 patients (21.1%) in the placebo group (hazard ratio, 0.82; 95% confidence interval [CI], 0.73 to 0.93; P = 0.001)."
+        },
+        {
+          "id": "2.2",
+          "text": "In FIGARO-DKD the secondary kidney composite occurred in 9.5% with finerenone versus 10.8% with placebo (HR 0.87, 95% CI 0.76 to 1.01).",
+          "pmid": "34449181",
+          "spans": [
+            "34449181#a10"
+          ],
+          "excerpt": "The secondary composite outcome occurred in 350 patients (9.5%) in the finerenone group and in 395 (10.8%) in the placebo group (hazard ratio, 0.87; 95% CI, 0.76 to 1.01)."
+        },
+        {
+          "id": "2.3",
+          "text": "In FIDELIO-DKD the key secondary cardiovascular composite occurred in 13.0% with finerenone versus 14.8% with placebo (HR 0.86, 95% CI 0.75 to 0.99).",
+          "pmid": "33264825",
+          "spans": [
+            "33264825#a8"
+          ],
+          "excerpt": "A key secondary outcome event occurred in 367 patients (13.0%) and 420 patients (14.8%) in the respective groups (hazard ratio, 0.86; 95% CI, 0.75 to 0.99; P = 0.03)."
+        },
+        {
+          "id": "2.4",
+          "text": "In FIGARO-DKD the primary cardiovascular composite occurred in 12.4% with finerenone versus 14.2% with placebo (HR 0.87, 95% CI 0.76 to 0.98).",
+          "pmid": "34449181",
+          "spans": [
+            "34449181#a9"
+          ],
+          "excerpt": "Among the patients included in the analysis, during a median follow-up of 3.4 years, a primary outcome event occurred in 458 of 3686 patients (12.4%) in the finerenone group and in 519 of 3666 (14.2%) in the placebo group (hazard ratio, 0.87; 95% confidence interval [CI], 0.76 to 0.98; P = 0.03), with the benefit driven primarily by a lower incidence of hospitalization for heart failure (hazard ratio, 0.71; 95% CI, 0.56 to 0.90)."
+        }
+      ]
+    },
+    {
+      "id": "EF2_EXT_03",
+      "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+      "prefix_sha256": "8f38c64b87426de4075a52b53a14f83630782f6865c82aeb4fd64b1a0d7e630f",
+      "targets": [
+        {
+          "id": "3.1",
+          "text": "For bivalent RSVpreF versus placebo, efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms was 66.7% (96.66% CI 28.8% to 85.8%).",
+          "pmid": "37018468",
+          "spans": [
+            "37018468#a6"
+          ],
+          "excerpt": "RSV-associated lower respiratory tract illness with at least two signs or symptoms occurred in 11 participants in the vaccine group (1.19 cases per 1000 person-years of observation) and 33 participants in the placebo group (3.58 cases per 1000 person-years of observation) (vaccine efficacy, 66.7%; 96.66% confidence interval [CI], 28.8 to 85.8); 2 cases (0.22 cases per 1000 person-years of observation) and 14 cases (1.52 cases per 1000 person-years of observation), respectively, occurred with at least three signs or symptoms (vaccine efficacy, 85.7%; 96.66% CI, 32.0 to 98.7)."
+        },
+        {
+          "id": "3.2",
+          "text": "For mRNA-1345 versus placebo, efficacy against RSV-associated lower respiratory tract disease with at least two signs or symptoms was 83.7% (95.88% CI 66.0% to 92.2%).",
+          "pmid": "38091530",
+          "spans": [
+            "38091530#a9"
+          ],
+          "excerpt": "Vaccine efficacy was 83.7% (95.88% confidence interval [CI], 66.0 to 92.2) against RSV-associated lower respiratory tract disease with at least two signs or symptoms and 82.4% (96.36% CI, 34.8 to 95.3) against the disease with at least three signs or symptoms."
+        },
+        {
+          "id": "3.3",
+          "text": "For bivalent RSVpreF versus placebo, efficacy against RSV-associated acute respiratory illness was 62.1% (95% CI 37.1% to 77.9%).",
+          "pmid": "37018468",
+          "spans": [
+            "37018468#a7"
+          ],
+          "excerpt": "RSV-associated acute respiratory illness occurred in 22 participants in the vaccine group (2.38 cases per 1000 person-years of observation) and 58 participants in the placebo group (6.30 cases per 1000 person-years of observation) (vaccine efficacy, 62.1%; 95% CI, 37.1 to 77.9)."
+        },
+        {
+          "id": "3.4",
+          "text": "For mRNA-1345 versus placebo, efficacy against RSV-associated acute respiratory disease was 68.4% (95% CI 50.9% to 79.7%).",
+          "pmid": "38091530",
+          "spans": [
+            "38091530#a10"
+          ],
+          "excerpt": "Vaccine efficacy was 68.4% (95% CI, 50.9 to 79.7) against RSV-associated acute respiratory disease."
+        }
+      ]
+    },
+    {
+      "id": "EF2_EXT_04",
+      "question": "For neuromyelitis optica spectrum disorder, what did the 2019 randomized reports show for eculizumab versus placebo in AQP4-IgG-positive adults and for satralizumab versus placebo added to stable immunosuppression in the overall population? Give each arm’s first-relapse percentage and the hazard ratio, then the between-group difference in EDSS change for eculizumab and in week 24 VAS pain change for satralizumab. Include 95% confidence intervals for all four effects.",
+      "prefix_sha256": "240e80e70dc619c21215777bab9faaa33e038101c23f52a7e13cf19a65c386da",
+      "targets": [
+        {
+          "id": "4.1",
+          "text": "In AQP4-IgG-positive neuromyelitis optica spectrum disorder, adjudicated relapse occurred in 3% with eculizumab versus 43% with placebo (HR 0.06, 95% CI 0.02 to 0.20).",
+          "pmid": "31050279",
+          "spans": [
+            "31050279#a9"
+          ],
+          "excerpt": "Adjudicated relapses occurred in 3 of 96 patients (3%) in the eculizumab group and 20 of 47 (43%) in the placebo group (hazard ratio, 0.06; 95% confidence interval [CI], 0.02 to 0.20; P<0.001)."
+        },
+        {
+          "id": "4.2",
+          "text": "In the overall population on stable immunosuppression, protocol-defined relapse occurred in 20% with add-on satralizumab versus 43% with placebo (HR 0.38, 95% CI 0.16 to 0.88).",
+          "pmid": "31774956",
+          "spans": [
+            "31774956#a10"
+          ],
+          "excerpt": "Relapse occurred in 8 patients (20%) receiving satralizumab and in 18 (43%) receiving placebo (hazard ratio, 0.38; 95% confidence interval [CI], 0.16 to 0.88)."
+        },
+        {
+          "id": "4.3",
+          "text": "For eculizumab versus placebo in AQP4-IgG-positive adults, the least-squares mean difference in EDSS change was -0.29 points (95% CI -0.59 to 0.01).",
+          "pmid": "31050279",
+          "spans": [
+            "31050279#a11"
+          ],
+          "excerpt": "The mean change in the EDSS score was -0.18 in the eculizumab group and 0.12 in the placebo group (least-squares mean difference, -0.29; 95% CI, -0.59 to 0.01)."
+        },
+        {
+          "id": "4.4",
+          "text": "For add-on satralizumab versus placebo, the between-group difference in VAS pain score change at week 24 was 4.08 points (95% CI -8.44 to 16.61).",
+          "pmid": "31774956",
+          "spans": [
+            "31774956#a13"
+          ],
+          "excerpt": "The between-group difference in the change in the mean VAS pain score was 4.08 (95% CI, -8.44 to 16.61); the between-group difference in the change in the mean FACIT-F score was -3.10 (95% CI, -8.38 to 2.18)."
+        }
+      ]
+    },
+    {
+      "id": "EF2_EXT_05",
+      "question": "What outcomes did REACH2 and REACH3 report for ruxolitinib versus investigator-selected control therapy in glucocorticoid-refractory acute graft-versus-host disease and in refractory or dependent chronic disease? Give overall response by arm and the odds ratio at day 28 for acute disease and week 24 for chronic disease. Also give median failure-free survival by arm and the hazard ratio in each report. Include 95% confidence intervals where the primary abstracts provide them.",
+      "prefix_sha256": "a0a806d3fcb826216f3db90f59c57dbbc461a39dae30c026c43aa33180e80dc4",
+      "targets": [
+        {
+          "id": "5.1",
+          "text": "In REACH2 for acute graft-versus-host disease, overall response at day 28 was 62% with ruxolitinib versus 39% with control (OR 2.64, 95% CI 1.65 to 4.22).",
+          "pmid": "32320566",
+          "spans": [
+            "32320566#a6"
+          ],
+          "excerpt": "Overall response at day 28 was higher in the ruxolitinib group than in the control group (62% [96 patients] vs. 39% [61]; odds ratio, 2.64; 95% confidence interval [CI], 1.65 to 4.22; P<0.001)."
+        },
+        {
+          "id": "5.2",
+          "text": "In REACH3 for chronic graft-versus-host disease, overall response at week 24 was 49.7% with ruxolitinib versus 25.6% with control (OR 2.99).",
+          "pmid": "34260836",
+          "spans": [
+            "34260836#a6"
+          ],
+          "excerpt": "Overall response at week 24 was greater in the ruxolitinib group than in the control group (49.7% vs. 25.6%; odds ratio, 2.99; P<0.001)."
+        },
+        {
+          "id": "5.3",
+          "text": "In REACH2 for acute graft-versus-host disease, median failure-free survival was 5.0 months with ruxolitinib versus 1.0 month with control (HR 0.46, 95% CI 0.35 to 0.60).",
+          "pmid": "32320566",
+          "spans": [
+            "32320566#a9"
+          ],
+          "excerpt": "The median failure-free survival was considerably longer with ruxolitinib than with control (5.0 months vs. 1.0 month; hazard ratio for relapse or progression of hematologic disease, non-relapse-related death, or addition of new systemic therapy for acute GVHD, 0.46; 95% CI, 0.35 to 0.60)."
+        },
+        {
+          "id": "5.4",
+          "text": "In REACH3 for chronic graft-versus-host disease, median failure-free survival was greater than 18.6 months with ruxolitinib versus 5.7 months with control (HR 0.37).",
+          "pmid": "34260836",
+          "spans": [
+            "34260836#a7"
+          ],
+          "excerpt": "Ruxolitinib led to longer median failure-free survival than control (>18.6 months vs. 5.7 months; hazard ratio, 0.37; P<0.001) and higher symptom response (24.2% vs. 11.0%; odds ratio, 2.62; P = 0.001)."
+        }
+      ]
+    },
+    {
+      "id": "EF2_EXT_06",
+      "question": "How did fezolinetant 45 mg once daily versus placebo affect moderate to severe menopausal vasomotor symptoms? In SKYLIGHT 2, give the week 12 differences in change from baseline for daily frequency and severity with their standard errors. In the 24-week randomized report in people considered unsuitable for hormone therapy, give the week 24 differences in change for daily frequency and the PROMIS sleep disturbance score with 95% confidence intervals.",
+      "prefix_sha256": "f4a6c1fe5a92455f7d86186b6eddad6735b8825416cd4dfc4645d24c4ae966de",
+      "targets": [
+        {
+          "id": "6.1",
+          "text": "In SKYLIGHT 2 at week 12, the difference in change in daily vasomotor symptom frequency for fezolinetant 45 mg versus placebo was -2.53 episodes per day (SE 0.55).",
+          "pmid": "36734148",
+          "spans": [
+            "36734148#a7"
+          ],
+          "excerpt": "For VMS frequency, W4 least squares mean (SE) reduction vs placebo: fezolinetant 30 mg, -1.82 (0.46; P < .001); 45 mg, -2.55 (0.46; P < .001); W12: 30 mg, -1.86 (0.55; P < .001); 45 mg, -2.53 (0.55; P < .001)."
+        },
+        {
+          "id": "6.2",
+          "text": "In people considered unsuitable for hormone therapy, the week 24 least-squares mean difference in change in daily vasomotor symptom frequency for fezolinetant 45 mg versus placebo was -1.93 episodes per day (95% CI -2.64 to -1.22).",
+          "pmid": "39557487",
+          "spans": [
+            "39557487#a10"
+          ],
+          "excerpt": "At week 24, fezolinetant significantly reduced the frequency (least squares mean difference -1.93, 95% confidence interval (CI) -2.64 to -1.22; P<0.001) and severity of vasomotor symptoms (-0.39, -0.57 to -0.21; P<0.001)."
+        },
+        {
+          "id": "6.3",
+          "text": "In SKYLIGHT 2 at week 12, the difference in change in vasomotor symptom severity for fezolinetant 45 mg versus placebo was -0.29 (SE 0.08).",
+          "pmid": "36734148",
+          "spans": [
+            "36734148#a8"
+          ],
+          "excerpt": "For VMS severity, W4: 30 mg, -0.15 (0.06; P < .05); 45 mg, -0.29 (0.06; P < .001); W12: 30 mg, -0.16 (0.08; P < .05); 45 mg, -0.29 (0.08; P < .001)."
+        },
+        {
+          "id": "6.4",
+          "text": "In people considered unsuitable for hormone therapy, the week 24 difference in change in PROMIS SD-SF 8b sleep disturbance score for fezolinetant 45 mg versus placebo was -2.5 points (95% CI -3.9 to -1.1).",
+          "pmid": "39557487",
+          "spans": [
+            "39557487#a11"
+          ],
+          "excerpt": "At week 24, the fezolinetant group had a greater reduction in sleep disturbance (PROMIS SD-SF 8b total score) compared with placebo (-2.5, -3.9 to -1.1; P<0.001)."
+        }
+      ]
+    }
+  ]
+}

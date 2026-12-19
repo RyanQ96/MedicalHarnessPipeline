@@ -1,0 +1,217 @@
+{
+  "1": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "Each gives both overall survival medians for the named arms, the death HR of 0.57 and its full 95% CI. The comparisons in 4 and 8 omit the HR."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          14
+        ]
+      ],
+      "why": "Each names nab-paclitaxel plus gemcitabine and gemcitabine alone and gives 8.5 versus 6.7 months, HR 0.72 and both 95% limits."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          6
+        ],
+        [
+          13
+        ],
+        [
+          15
+        ]
+      ],
+      "why": "All four identify both arms and report median progression-free survival of 6.4 versus 3.3 months with the full progression HR and CI."
+    },
+    {
+      "groups": [
+        [
+          10
+        ]
+      ],
+      "why": "The explicit treatment arms, median progression-free survival, HR 0.69 and 95% CI identify the result. The source defines this endpoint as progression or death."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The named FIDELIO primary kidney composite uniquely identifies the sustained eGFR decline endpoint, defined as at least 40% in the cited methods. Both percentages, HR and CI agree."
+    },
+    {
+      "groups": [],
+      "why": "The FIGARO kidney comparison in 2 is qualitative. No answer reports the required arm percentages, HR and interval."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "FIDELIO, the key secondary cardiovascular components, both event rates, HR 0.86 and its interval are explicit."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 5 has the right numbers but calls the event only a primary outcome. It neither identifies FIGARO nor defines the cardiovascular composite, and the preceding text concerns FIDELIO."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both identify RSVpreF versus placebo in RENOIR adults aged at least 60 and report the two-sign-or-symptom endpoint, 66.7% and the 96.66% interval."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 3 gives the right efficacy and interval but no answer identifies mRNA-1345 or assigns that estimate to its comparison with placebo."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "why": "Sentence 4 states the entire comparison. In the other wording, 5 identifies the RENOIR vaccine as RSVpreF and 7 supplies the acute illness estimate, 95% interval and placebo comparison."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 6 reports 68.4% and the 95% interval without naming mRNA-1345 or its comparator. The neighboring vaccine descriptions belong to other trials."
+    }
+  ],
+  "4": [
+    {
+      "groups": [],
+      "why": "Only 5 gives the adjudicated relapse rates, HR and CI. Its answer does not establish the AQP4-IgG-positive population."
+    },
+    {
+      "groups": [
+        [
+          6,
+          12
+        ]
+      ],
+      "why": "Sentence 6 specifies first relapse in the overall population with the correct rates, HR and CI, and cites the protocol definition. Sentence 12 establishes background immunosuppression. In the other answers 1 and 3 say only relapse, and 10 lacks the add-on setting."
+    },
+    {
+      "groups": [
+        [
+          11,
+          4,
+          7
+        ]
+      ],
+      "why": "Sentence 11 specifies the least-squares contrast and CI, 7 names AQP4-IgG-positive adults and 4 supplies the cited trial title confirming serostatus. The generic EDSS contrasts omit the least-squares qualification."
+    },
+    {
+      "groups": [],
+      "why": "Only 2 specifies week 24. Its neighboring comparison in 10 omits stable background immunosuppression. The explicit add-on comparison in 12 lacks the time point."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Both identify REACH2 and give day 28 response by arm, OR 2.64 and both 95% limits. The cited trial concerns acute disease."
+    },
+    {
+      "groups": [
+        [
+          9
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "Both identify REACH3 and report 49.7% versus 25.6% at week 24 and OR 2.99, as in the chronic disease report."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "why": "Sentence 6 names REACH2 and gives both medians, HR and CI. The repeated result in 5 also has an unambiguous REACH2 context from either 4 or 8 in the same opening sequence."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both give the original REACH3 medians, preserving the greater-than qualifier, and HR 0.37. The 38.4-month estimates in 7 and 10 come from the three-year analysis."
+    }
+  ],
+  "6": [
+    {
+      "groups": [],
+      "why": "No sentence reports week 12 frequency in SKYLIGHT 2 or its standard error."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 1 supplies the week 24 frequency contrast and interval, but neither sentence identifies the 45 mg dose or the population unsuitable for hormone therapy."
+    },
+    {
+      "groups": [],
+      "why": "No sentence reports the week 12 severity contrast or standard error in SKYLIGHT 2."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 2 gives the week 24 PROMIS difference and limits. Neither sentence identifies the 45 mg dose or says participants were unsuitable for hormone therapy."
+    }
+  ]
+}

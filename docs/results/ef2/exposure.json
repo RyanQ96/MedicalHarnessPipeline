@@ -1,0 +1,5108 @@
+[
+  {
+    "qid": "EF2_EXT_01",
+    "arms": {
+      "A": {
+        "retained": [
+          "21561347#a4",
+          "24131140#a6",
+          "25638248#a7"
+        ],
+        "expansion": [
+          "21561347#a4",
+          "21561347#a5",
+          "21561347#a8",
+          "21561347#a9",
+          "24131140#a6",
+          "25638248#a0",
+          "25638248#a7",
+          "25638248#a8",
+          "25638248#a11",
+          "PMC11707629:10.s1",
+          "PMC11707629:10.s2",
+          "PMC11707629:29.s2",
+          "PMC11707629:31.s2",
+          "PMC5675623:4.s7",
+          "PMC5675623:20.s0",
+          "PMC5675623:22.s0",
+          "PMC3752657:8.s2",
+          "PMC3752657:10.s1",
+          "PMC3752657:16.s2",
+          "PMC3752657:9.s8",
+          "PMC4984865:5.s0",
+          "PMC4984865:5.s1",
+          "PMC4984865:5.s2",
+          "24559766#a0",
+          "24559766#a2",
+          "24559766#a9",
+          "35608115#a0",
+          "35608115#a2",
+          "37239063#a2",
+          "PMC10216251:21.s1",
+          "36672366#a1",
+          "36672366#a4",
+          "PMC10400136:6.s0",
+          "35579260#a0",
+          "21800112#a11",
+          "PMC3265723:6.s1"
+        ],
+        "writer": [
+          "21561347#a4",
+          "21561347#a5",
+          "21561347#a8",
+          "21561347#a9",
+          "24131140#a6",
+          "25638248#a0",
+          "25638248#a7",
+          "25638248#a8",
+          "25638248#a11",
+          "PMC11707629:10.s1",
+          "PMC11707629:10.s2",
+          "PMC11707629:29.s2",
+          "PMC11707629:31.s2",
+          "PMC5675623:4.s7",
+          "PMC5675623:20.s0",
+          "PMC5675623:22.s0",
+          "PMC3752657:8.s2",
+          "PMC3752657:10.s1",
+          "PMC3752657:16.s2",
+          "PMC3752657:9.s8",
+          "PMC4984865:5.s0",
+          "PMC4984865:5.s1",
+          "PMC4984865:5.s2",
+          "24559766#a0",
+          "24559766#a2",
+          "24559766#a9",
+          "35608115#a0",
+          "35608115#a2",
+          "37239063#a2",
+          "PMC10216251:21.s1",
+          "36672366#a1",
+          "36672366#a4",
+          "PMC10400136:6.s0",
+          "35579260#a0",
+          "21800112#a11",
+          "PMC3265723:6.s1"
+        ],
+        "fallback": false,
+        "characters": 10054,
+        "writer_prompt_tokens": 7740,
+        "papers": [
+          "21561347",
+          "24131140",
+          "25638248",
+          "39777438",
+          "39159648",
+          "29152071",
+          "27022826",
+          "24559766"
+        ],
+        "read": [
+          "21561347",
+          "24131140",
+          "25638248",
+          "39777438",
+          "39159648",
+          "29152071",
+          "27022826",
+          "24559766",
+          "33338442",
+          "41072417",
+          "41545349"
+        ],
+        "post_slate": [
+          "33338442",
+          "41072417",
+          "41545349"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Missing specific landmark trial identifiers for FOLFIRINOX",
+            "query": "FOLFIRINOX versus gemcitabine metastatic pancreatic cancer phase III"
+          },
+          {
+            "gap": "Missing specific landmark trial identifiers for nab-paclitaxel",
+            "query": "nab-paclitaxel plus gemcitabine metastatic pancreatic cancer phase III"
+          },
+          {
+            "gap": "Missing long-term survival follow-up data for FOLFIRINOX",
+            "query": "FOLFIRINOX gemcitabine metastatic pancreatic cancer long term survival"
+          },
+          {
+            "gap": "Missing specific hazard ratio reporting in trial titles",
+            "query": "FOLFIRINOX gemcitabine hazard ratio overall survival metastatic pancreatic"
+          },
+          {
+            "gap": "Missing specific hazard ratio reporting for nab-paclitaxel trials",
+            "query": "nab-paclitaxel gemcitabine hazard ratio overall survival metastatic pancreatic"
+          },
+          {
+            "gap": "Missing progression free survival specific endpoints in titles",
+            "query": "FOLFIRINOX gemcitabine progression free survival metastatic pancreatic cancer"
+          }
+        ],
+        "errors": []
+      },
+      "C": {
+        "retained": [],
+        "expansion": [
+          "PMC11707629:10.s1",
+          "PMC11707629:10.s2",
+          "PMC11707629:29.s2",
+          "PMC11707629:31.s2",
+          "PMC5675623:4.s2",
+          "PMC5675623:4.s7",
+          "PMC5675623:20.s0",
+          "PMC5675623:22.s0",
+          "PMC3752657:8.s2",
+          "PMC3752657:10.s1",
+          "PMC3752657:16.s2",
+          "PMC3752657:9.s8",
+          "25638248#a0",
+          "25638248#a8",
+          "25638248#a11",
+          "21561347#a5",
+          "21561347#a8",
+          "21561347#a9",
+          "PMC4984865:5.s0",
+          "PMC4984865:5.s1",
+          "PMC4984865:5.s2",
+          "24559766#a0",
+          "24559766#a2",
+          "24559766#a9",
+          "35608115#a0",
+          "35608115#a2",
+          "37239063#a2",
+          "37239063#a7",
+          "PMC10216251:21.s1",
+          "36672366#a1",
+          "36672366#a4",
+          "PMC10400136:6.s0",
+          "PMC10400136:5.s2",
+          "35579260#a0",
+          "21800112#a11",
+          "PMC3265723:6.s1"
+        ],
+        "writer": [
+          "PMC11707629:10.s1",
+          "PMC11707629:10.s2",
+          "PMC11707629:29.s2",
+          "PMC11707629:31.s2",
+          "PMC5675623:4.s2",
+          "PMC5675623:4.s7",
+          "PMC5675623:20.s0",
+          "PMC5675623:22.s0",
+          "PMC3752657:8.s2",
+          "PMC3752657:10.s1",
+          "PMC3752657:16.s2",
+          "PMC3752657:9.s8",
+          "25638248#a0",
+          "25638248#a8",
+          "25638248#a11",
+          "21561347#a5",
+          "21561347#a8",
+          "21561347#a9",
+          "PMC4984865:5.s0",
+          "PMC4984865:5.s1",
+          "PMC4984865:5.s2",
+          "24559766#a0",
+          "24559766#a2",
+          "24559766#a9",
+          "35608115#a0",
+          "35608115#a2",
+          "37239063#a2",
+          "37239063#a7",
+          "PMC10216251:21.s1",
+          "36672366#a1",
+          "36672366#a4",
+          "PMC10400136:6.s0",
+          "PMC10400136:5.s2",
+          "35579260#a0",
+          "21800112#a11",
+          "PMC3265723:6.s1"
+        ],
+        "fallback": false,
+        "characters": 10139,
+        "writer_prompt_tokens": 7220,
+        "papers": [
+          "39777438",
+          "29152071",
+          "24327864",
+          "25638248",
+          "24131140",
+          "21561347",
+          "24559766",
+          "35608115"
+        ],
+        "read": [
+          "39777438",
+          "29152071",
+          "24327864",
+          "25638248",
+          "24131140",
+          "21561347",
+          "24559766",
+          "35608115",
+          "33338442",
+          "41072417",
+          "41545349"
+        ],
+        "post_slate": [
+          "33338442",
+          "41072417",
+          "41545349"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Missing specific landmark trial identifiers for FOLFIRINOX",
+            "query": "FOLFIRINOX versus gemcitabine metastatic pancreatic cancer phase III"
+          },
+          {
+            "gap": "Missing specific landmark trial identifiers for nab-paclitaxel",
+            "query": "nab-paclitaxel plus gemcitabine metastatic pancreatic cancer phase III"
+          },
+          {
+            "gap": "Missing long-term survival follow-up data for FOLFIRINOX",
+            "query": "FOLFIRINOX gemcitabine metastatic pancreatic cancer long term survival"
+          },
+          {
+            "gap": "Missing specific hazard ratio reporting in trial titles",
+            "query": "FOLFIRINOX gemcitabine hazard ratio overall survival metastatic pancreatic"
+          },
+          {
+            "gap": "Missing specific hazard ratio reporting for nab-paclitaxel trials",
+            "query": "nab-paclitaxel gemcitabine hazard ratio overall survival metastatic pancreatic"
+          },
+          {
+            "gap": "Missing progression free survival specific endpoints in titles",
+            "query": "FOLFIRINOX gemcitabine progression free survival metastatic pancreatic cancer"
+          }
+        ],
+        "errors": []
+      },
+      "W": {
+        "retained": [
+          "25638248#a7",
+          "24131140#a6",
+          "34347727#a8",
+          "21561347#a4",
+          "34347727#a9",
+          "41072417#a0"
+        ],
+        "expansion": [
+          "25638248#a0",
+          "25638248#a7",
+          "25638248#a11",
+          "24131140#a6",
+          "34347727#a8",
+          "34347727#a9",
+          "21561347#a4",
+          "21561347#a5",
+          "21561347#a8",
+          "41072417#a0",
+          "PMC11707629:10.s1",
+          "PMC11707629:10.s2",
+          "PMC11707629:29.s2",
+          "PMC11707629:31.s2",
+          "PMC5675623:4.s7",
+          "PMC5675623:20.s0",
+          "PMC5675623:22.s0",
+          "PMC3752657:8.s2",
+          "PMC3752657:10.s1",
+          "PMC3752657:16.s2",
+          "PMC3752657:9.s8",
+          "PMC4984865:5.s0",
+          "PMC4984865:5.s1",
+          "PMC4984865:5.s2",
+          "24559766#a0",
+          "24559766#a2",
+          "24559766#a9",
+          "35608115#a0",
+          "35608115#a2",
+          "37239063#a2",
+          "PMC10216251:21.s1",
+          "36672366#a1",
+          "36672366#a4",
+          "PMC10400136:6.s0",
+          "35579260#a0",
+          "21800112#a11"
+        ],
+        "writer": [
+          "25638248#a0",
+          "25638248#a7",
+          "25638248#a11",
+          "24131140#a6",
+          "34347727#a8",
+          "34347727#a9",
+          "21561347#a4",
+          "21561347#a5",
+          "21561347#a8",
+          "41072417#a0",
+          "PMC11707629:10.s1",
+          "PMC11707629:10.s2",
+          "PMC11707629:29.s2",
+          "PMC11707629:31.s2",
+          "PMC5675623:4.s7",
+          "PMC5675623:20.s0",
+          "PMC5675623:22.s0",
+          "PMC3752657:8.s2",
+          "PMC3752657:10.s1",
+          "PMC3752657:16.s2",
+          "PMC3752657:9.s8",
+          "PMC4984865:5.s0",
+          "PMC4984865:5.s1",
+          "PMC4984865:5.s2",
+          "24559766#a0",
+          "24559766#a2",
+          "24559766#a9",
+          "35608115#a0",
+          "35608115#a2",
+          "37239063#a2",
+          "PMC10216251:21.s1",
+          "36672366#a1",
+          "36672366#a4",
+          "PMC10400136:6.s0",
+          "35579260#a0",
+          "21800112#a11"
+        ],
+        "fallback": false,
+        "characters": 10108,
+        "writer_prompt_tokens": 7928,
+        "papers": [
+          "25638248",
+          "24131140",
+          "34347727",
+          "21561347",
+          "39159648",
+          "41072417",
+          "39777438",
+          "29152071"
+        ],
+        "read": [
+          "25638248",
+          "24131140",
+          "34347727",
+          "21561347",
+          "39159648",
+          "41072417",
+          "39777438",
+          "29152071",
+          "33338442",
+          "41545349"
+        ],
+        "post_slate": [
+          "33338442",
+          "41545349"
+        ],
+        "plan": {
+          "policy": "relevance",
+          "slots": 6,
+          "facets": [
+            "FOLFIRINOX versus gemcitabine median overall survival",
+            "FOLFIRINOX versus gemcitabine median progression-free survival",
+            "FOLFIRINOX versus gemcitabine hazard ratio overall survival",
+            "nab-paclitaxel plus gemcitabine versus gemcitabine median overall survival",
+            "nab-paclitaxel plus gemcitabine versus gemcitabine median progression-free survival",
+            "nab-paclitaxel plus gemcitabine versus gemcitabine hazard ratio overall survival"
+          ],
+          "choices": [
+            {
+              "sid": "25638248#a7",
+              "report": "25638248",
+              "relevance": 3.8577529033120226,
+              "leads": []
+            },
+            {
+              "sid": "24131140#a6",
+              "report": "24131140",
+              "relevance": 3.8004037238632744,
+              "leads": []
+            },
+            {
+              "sid": "34347727#a8",
+              "report": "34347727",
+              "relevance": 3.545682116085929,
+              "leads": []
+            },
+            {
+              "sid": "21561347#a4",
+              "report": "21561347",
+              "relevance": 3.501119459618562,
+              "leads": []
+            },
+            {
+              "sid": "34347727#a9",
+              "report": "34347727",
+              "relevance": 3.3880165740249817,
+              "leads": []
+            },
+            {
+              "sid": "41072417#a0",
+              "report": "41072417",
+              "relevance": 3.342478545388677,
+              "leads": []
+            }
+          ],
+          "unlinked": null
+        },
+        "leads": [
+          {
+            "gap": "Missing specific landmark trial identifiers for FOLFIRINOX",
+            "query": "FOLFIRINOX versus gemcitabine metastatic pancreatic cancer phase III"
+          },
+          {
+            "gap": "Missing specific landmark trial identifiers for nab-paclitaxel",
+            "query": "nab-paclitaxel plus gemcitabine metastatic pancreatic cancer phase III"
+          },
+          {
+            "gap": "Missing long-term survival follow-up data for FOLFIRINOX",
+            "query": "FOLFIRINOX gemcitabine metastatic pancreatic cancer long term survival"
+          },
+          {
+            "gap": "Missing specific hazard ratio reporting in trial titles",
+            "query": "FOLFIRINOX gemcitabine hazard ratio overall survival metastatic pancreatic"
+          },
+          {
+            "gap": "Missing specific hazard ratio reporting for nab-paclitaxel trials",
+            "query": "nab-paclitaxel gemcitabine hazard ratio overall survival metastatic pancreatic"
+          },
+          {
+            "gap": "Missing progression free survival specific endpoints in titles",
+            "query": "FOLFIRINOX gemcitabine progression free survival metastatic pancreatic cancer"
+          }
+        ],
+        "errors": []
+      },
+      "D": {
+        "retained": [
+          "24131140#a6",
+          "41072417#a0",
+          "41072417#a2",
+          "35988408#a7",
+          "21561347#a4",
+          "24882381#a3"
+        ],
+        "expansion": [
+          "24131140#a6",
+          "41072417#a0",
+          "41072417#a2",
+          "35988408#a7",
+          "21561347#a4",
+          "21561347#a5",
+          "21561347#a8",
+          "24882381#a3",
+          "PMC11707629:10.s1",
+          "PMC11707629:10.s2",
+          "PMC11707629:29.s2",
+          "PMC11707629:31.s2",
+          "PMC5675623:4.s7",
+          "PMC5675623:20.s0",
+          "PMC5675623:22.s0",
+          "PMC3752657:8.s2",
+          "PMC3752657:10.s1",
+          "PMC3752657:16.s2",
+          "PMC3752657:9.s8",
+          "25638248#a0",
+          "25638248#a11",
+          "PMC4984865:5.s0",
+          "PMC4984865:5.s1",
+          "PMC4984865:5.s2",
+          "24559766#a0",
+          "24559766#a2",
+          "24559766#a9",
+          "35608115#a0",
+          "35608115#a2",
+          "37239063#a2",
+          "PMC10216251:21.s1",
+          "36672366#a1",
+          "36672366#a4",
+          "PMC10400136:6.s0",
+          "35579260#a0",
+          "21800112#a11"
+        ],
+        "writer": [
+          "24131140#a6",
+          "41072417#a0",
+          "41072417#a2",
+          "35988408#a7",
+          "21561347#a4",
+          "21561347#a5",
+          "21561347#a8",
+          "24882381#a3",
+          "PMC11707629:10.s1",
+          "PMC11707629:10.s2",
+          "PMC11707629:29.s2",
+          "PMC11707629:31.s2",
+          "PMC5675623:4.s7",
+          "PMC5675623:20.s0",
+          "PMC5675623:22.s0",
+          "PMC3752657:8.s2",
+          "PMC3752657:10.s1",
+          "PMC3752657:16.s2",
+          "PMC3752657:9.s8",
+          "25638248#a0",
+          "25638248#a11",
+          "PMC4984865:5.s0",
+          "PMC4984865:5.s1",
+          "PMC4984865:5.s2",
+          "24559766#a0",
+          "24559766#a2",
+          "24559766#a9",
+          "35608115#a0",
+          "35608115#a2",
+          "37239063#a2",
+          "PMC10216251:21.s1",
+          "36672366#a1",
+          "36672366#a4",
+          "PMC10400136:6.s0",
+          "35579260#a0",
+          "21800112#a11"
+        ],
+        "fallback": false,
+        "characters": 10154,
+        "writer_prompt_tokens": 7972,
+        "papers": [
+          "24131140",
+          "41072417",
+          "35988408",
+          "21561347",
+          "39159648",
+          "24882381",
+          "39777438",
+          "29152071"
+        ],
+        "read": [
+          "24131140",
+          "41072417",
+          "35988408",
+          "21561347",
+          "39159648",
+          "24882381",
+          "39777438",
+          "29152071",
+          "33338442",
+          "41545349",
+          "31912800"
+        ],
+        "post_slate": [
+          "33338442",
+          "41545349",
+          "31912800"
+        ],
+        "plan": {
+          "policy": "requirements",
+          "slots": 6,
+          "facets": [
+            "FOLFIRINOX versus gemcitabine median overall survival",
+            "FOLFIRINOX versus gemcitabine median progression-free survival",
+            "FOLFIRINOX versus gemcitabine hazard ratio overall survival",
+            "nab-paclitaxel plus gemcitabine versus gemcitabine median overall survival",
+            "nab-paclitaxel plus gemcitabine versus gemcitabine median progression-free survival",
+            "nab-paclitaxel plus gemcitabine versus gemcitabine hazard ratio overall survival"
+          ],
+          "choices": [
+            {
+              "sid": "24131140#a6",
+              "report": "24131140",
+              "relevance": 3.8004037238632744,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 1.217702722304871
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 1.217702722304871
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.8360783445459754
+                },
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 0.8360783445459754
+                },
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 1.6140812839978613
+                },
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 1.6140812839978613
+                },
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 1.7888616788162748
+                },
+                {
+                  "facet": 3,
+                  "role": "result",
+                  "gain": 1.7888616788162748
+                },
+                {
+                  "facet": 4,
+                  "role": "any",
+                  "gain": 1.407237301057379
+                },
+                {
+                  "facet": 4,
+                  "role": "result",
+                  "gain": 1.407237301057379
+                },
+                {
+                  "facet": 5,
+                  "role": "any",
+                  "gain": 2.185240240509265
+                },
+                {
+                  "facet": 5,
+                  "role": "result",
+                  "gain": 2.185240240509265
+                }
+              ]
+            },
+            {
+              "sid": "41072417#a0",
+              "report": "41072417",
+              "relevance": 3.342478545388677,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "methods",
+                  "gain": 0.8823476862760037
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.04626934173002828
+                },
+                {
+                  "facet": 1,
+                  "role": "methods",
+                  "gain": 0.8823476862760037
+                },
+                {
+                  "facet": 2,
+                  "role": "methods",
+                  "gain": 0.8823476862760037
+                },
+                {
+                  "facet": 3,
+                  "role": "methods",
+                  "gain": 1.6233572104964509
+                },
+                {
+                  "facet": 4,
+                  "role": "any",
+                  "gain": 0.21611990943907178
+                },
+                {
+                  "facet": 4,
+                  "role": "methods",
+                  "gain": 1.6233572104964509
+                },
+                {
+                  "facet": 5,
+                  "role": "methods",
+                  "gain": 1.6233572104964509
+                }
+              ]
+            },
+            {
+              "sid": "41072417#a2",
+              "report": "41072417",
+              "relevance": 3.14924370744636,
+              "leads": [
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.6520444384015297
+                },
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 0.698313780131558
+                },
+                {
+                  "facet": 1,
+                  "role": "methods",
+                  "gain": 0.6520444384015297
+                },
+                {
+                  "facet": 4,
+                  "role": "result",
+                  "gain": 0.1271548236201543
+                }
+              ]
+            },
+            {
+              "sid": "35988408#a7",
+              "report": "35988408",
+              "relevance": 3.240503895617677,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.00927736136856172
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.4818071181204686
+                },
+                {
+                  "facet": 4,
+                  "role": "any",
+                  "gain": 0.6507926278723741
+                }
+              ]
+            },
+            {
+              "sid": "21561347#a4",
+              "report": "21561347",
+              "relevance": 3.501119459618562,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.2625973308981293
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.27187469226669103
+                },
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 0.27187469226669103
+                },
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 0.27187469226669103
+                }
+              ]
+            },
+            {
+              "sid": "24882381#a3",
+              "report": "24882381",
+              "relevance": 2.4211175805493363,
+              "leads": [
+                {
+                  "facet": 4,
+                  "role": "result",
+                  "gain": 0.1393885634682499
+                }
+              ]
+            }
+          ],
+          "unlinked": []
+        },
+        "leads": [
+          {
+            "gap": "Missing specific landmark trial identifiers for FOLFIRINOX",
+            "query": "FOLFIRINOX versus gemcitabine metastatic pancreatic cancer phase III"
+          },
+          {
+            "gap": "Missing specific landmark trial identifiers for nab-paclitaxel",
+            "query": "nab-paclitaxel plus gemcitabine metastatic pancreatic cancer phase III"
+          },
+          {
+            "gap": "Missing long-term survival follow-up data for FOLFIRINOX",
+            "query": "FOLFIRINOX gemcitabine metastatic pancreatic cancer long term survival"
+          },
+          {
+            "gap": "Missing specific hazard ratio reporting in trial titles",
+            "query": "FOLFIRINOX gemcitabine hazard ratio overall survival metastatic pancreatic"
+          },
+          {
+            "gap": "Missing specific hazard ratio reporting for nab-paclitaxel trials",
+            "query": "nab-paclitaxel gemcitabine hazard ratio overall survival metastatic pancreatic"
+          },
+          {
+            "gap": "Missing progression free survival specific endpoints in titles",
+            "query": "FOLFIRINOX gemcitabine progression free survival metastatic pancreatic cancer"
+          }
+        ],
+        "errors": []
+      }
+    },
+    "comparison": {
+      "retained": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 3
+      },
+      "writer": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 33
+      },
+      "papers": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 6
+      },
+      "read": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 8
+      },
+      "post_slate": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 2
+      }
+    },
+    "same_leads": true
+  },
+  {
+    "qid": "EF2_EXT_02",
+    "arms": {
+      "A": {
+        "retained": [
+          "PMC9346301:8.s5",
+          "35451488#a7",
+          "34775784#a1",
+          "35451488#a0",
+          "42248158#a8",
+          "42248158#a9"
+        ],
+        "expansion": [
+          "PMC9346301:10.s0",
+          "PMC9346301:9.s0",
+          "PMC9346301:9.s4",
+          "PMC9346301:8.s5",
+          "35451488#a0",
+          "35451488#a1",
+          "35451488#a2",
+          "35451488#a7",
+          "34775784#a0",
+          "34775784#a1",
+          "34775784#a3",
+          "42248158#a8",
+          "42248158#a9",
+          "PMC11330426:3.s0",
+          "PMC11330426:14.s0",
+          "PMC11330426:14.s2",
+          "PMC11330426:15.s0",
+          "PMC8314731:29.s1",
+          "PMC8314731:23.s1",
+          "PMC8314731:16.s0",
+          "42060537#a7",
+          "PMC13322682:17.s0",
+          "39340711#a0",
+          "PMC11649709:7.s2",
+          "PMC11649709:34.s1",
+          "36927680#a1",
+          "36927680#a6",
+          "41915602#a0",
+          "41915602#a8",
+          "35023547#a8",
+          "37745646#a8",
+          "PMC10514441:26.s1",
+          "33198491#a9",
+          "33198491#a11",
+          "PMC13379278:27.s3",
+          "39218030#a7"
+        ],
+        "writer": [
+          "PMC9346301:10.s0",
+          "PMC9346301:9.s0",
+          "PMC9346301:9.s4",
+          "PMC9346301:8.s5",
+          "35451488#a0",
+          "35451488#a1",
+          "35451488#a2",
+          "35451488#a7",
+          "34775784#a0",
+          "34775784#a1",
+          "34775784#a3",
+          "42248158#a8",
+          "42248158#a9",
+          "PMC11330426:3.s0",
+          "PMC11330426:14.s0",
+          "PMC11330426:14.s2",
+          "PMC11330426:15.s0",
+          "PMC8314731:29.s1",
+          "PMC8314731:23.s1",
+          "PMC8314731:16.s0",
+          "42060537#a7",
+          "PMC13322682:17.s0",
+          "39340711#a0",
+          "PMC11649709:7.s2",
+          "PMC11649709:34.s1",
+          "36927680#a1",
+          "36927680#a6",
+          "41915602#a0",
+          "41915602#a8",
+          "35023547#a8",
+          "37745646#a8",
+          "PMC10514441:26.s1",
+          "33198491#a9",
+          "33198491#a11",
+          "PMC13379278:27.s3",
+          "39218030#a7"
+        ],
+        "fallback": false,
+        "characters": 11137,
+        "writer_prompt_tokens": 6629,
+        "papers": [
+          "35937973",
+          "35451488",
+          "34775784",
+          "42248158",
+          "34449181",
+          "33264825",
+          "34312158",
+          "39340711"
+        ],
+        "read": [
+          "35937973",
+          "35451488",
+          "34775784",
+          "42248158",
+          "34449181",
+          "33264825",
+          "34312158",
+          "39340711",
+          "35061867",
+          "33198491",
+          "38785209"
+        ],
+        "post_slate": [
+          "35061867",
+          "33198491",
+          "38785209"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Missing specific renal composite definition including sustained eGFR decline",
+            "query": "FIDELIO-DKD finerenone eGFR decline 40 percent"
+          },
+          {
+            "gap": "Missing specific cardiovascular composite definition in FIGARO-DKD",
+            "query": "FIGARO-DKD finerenone cardiovascular composite events"
+          },
+          {
+            "gap": "Missing direct comparison of hazard ratios for renal outcomes",
+            "query": "FIDELIO-DKD finerenone placebo renal hazard ratio"
+          },
+          {
+            "gap": "Missing direct comparison of hazard ratios for cardiovascular outcomes",
+            "query": "FIGARO-DKD finerenone placebo cardiovascular hazard ratio"
+          },
+          {
+            "gap": "Missing pooled analysis of kidney and cardiovascular outcomes",
+            "query": "FIDELIO-FIGARO finerenone kidney cardiovascular outcomes"
+          },
+          {
+            "gap": "Missing long-term follow-up data on composite endpoints",
+            "query": "FIDELIO-DKD FIGARO-DKD long-term finerenone outcomes"
+          }
+        ],
+        "errors": [
+          {
+            "stage": "recheck_limits",
+            "error": "incomplete"
+          }
+        ]
+      },
+      "C": {
+        "retained": [],
+        "expansion": [
+          "PMC11330426:3.s0",
+          "PMC11330426:14.s0",
+          "PMC11330426:14.s2",
+          "PMC11330426:15.s0",
+          "PMC9346301:10.s0",
+          "PMC9346301:9.s0",
+          "PMC9346301:9.s4",
+          "PMC9346301:6.s1",
+          "PMC8314731:29.s1",
+          "PMC8314731:23.s1",
+          "PMC8314731:16.s0",
+          "35451488#a1",
+          "35451488#a2",
+          "35451488#a3",
+          "42060537#a7",
+          "PMC13322682:17.s0",
+          "34775784#a0",
+          "34775784#a3",
+          "39340711#a0",
+          "PMC11649709:7.s2",
+          "PMC11649709:34.s1",
+          "PMC11649709:0.s0",
+          "36927680#a1",
+          "36927680#a6",
+          "36927680#a7",
+          "41915602#a0",
+          "41915602#a8",
+          "35023547#a4",
+          "35023547#a8",
+          "37745646#a8",
+          "PMC10514441:26.s1",
+          "33198491#a1",
+          "33198491#a9",
+          "33198491#a11",
+          "PMC13379278:27.s3",
+          "39218030#a7"
+        ],
+        "writer": [
+          "PMC11330426:3.s0",
+          "PMC11330426:14.s0",
+          "PMC11330426:14.s2",
+          "PMC11330426:15.s0",
+          "PMC9346301:10.s0",
+          "PMC9346301:9.s0",
+          "PMC9346301:9.s4",
+          "PMC9346301:6.s1",
+          "PMC8314731:29.s1",
+          "PMC8314731:23.s1",
+          "PMC8314731:16.s0",
+          "35451488#a1",
+          "35451488#a2",
+          "35451488#a3",
+          "42060537#a7",
+          "PMC13322682:17.s0",
+          "34775784#a0",
+          "34775784#a3",
+          "39340711#a0",
+          "PMC11649709:7.s2",
+          "PMC11649709:34.s1",
+          "PMC11649709:0.s0",
+          "36927680#a1",
+          "36927680#a6",
+          "36927680#a7",
+          "41915602#a0",
+          "41915602#a8",
+          "35023547#a4",
+          "35023547#a8",
+          "37745646#a8",
+          "PMC10514441:26.s1",
+          "33198491#a1",
+          "33198491#a9",
+          "33198491#a11",
+          "PMC13379278:27.s3",
+          "39218030#a7"
+        ],
+        "fallback": false,
+        "characters": 10974,
+        "writer_prompt_tokens": 7047,
+        "papers": [
+          "39028367",
+          "35937973",
+          "34312158",
+          "35451488",
+          "34449181",
+          "33264825",
+          "34775784",
+          "39340711"
+        ],
+        "read": [
+          "39028367",
+          "35937973",
+          "34312158",
+          "35451488",
+          "34449181",
+          "33264825",
+          "34775784",
+          "39340711",
+          "35061867",
+          "33198491",
+          "38785209"
+        ],
+        "post_slate": [
+          "35061867",
+          "33198491",
+          "38785209"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Missing specific renal composite definition including sustained eGFR decline",
+            "query": "FIDELIO-DKD finerenone eGFR decline 40 percent"
+          },
+          {
+            "gap": "Missing specific cardiovascular composite definition in FIGARO-DKD",
+            "query": "FIGARO-DKD finerenone cardiovascular composite events"
+          },
+          {
+            "gap": "Missing direct comparison of hazard ratios for renal outcomes",
+            "query": "FIDELIO-DKD finerenone placebo renal hazard ratio"
+          },
+          {
+            "gap": "Missing direct comparison of hazard ratios for cardiovascular outcomes",
+            "query": "FIGARO-DKD finerenone placebo cardiovascular hazard ratio"
+          },
+          {
+            "gap": "Missing pooled analysis of kidney and cardiovascular outcomes",
+            "query": "FIDELIO-FIGARO finerenone kidney cardiovascular outcomes"
+          },
+          {
+            "gap": "Missing long-term follow-up data on composite endpoints",
+            "query": "FIDELIO-DKD FIGARO-DKD long-term finerenone outcomes"
+          }
+        ],
+        "errors": []
+      },
+      "W": {
+        "retained": [
+          "36927680#a5",
+          "PMC9346301:8.s5",
+          "35972218#a0",
+          "PMC8314731:23.s3",
+          "35023547#a0",
+          "34775784#a1"
+        ],
+        "expansion": [
+          "36927680#a1",
+          "36927680#a5",
+          "36927680#a6",
+          "PMC9346301:10.s0",
+          "PMC9346301:9.s0",
+          "PMC9346301:9.s4",
+          "PMC9346301:8.s5",
+          "35972218#a0",
+          "PMC8314731:29.s1",
+          "PMC8314731:23.s1",
+          "PMC8314731:23.s3",
+          "PMC8314731:16.s0",
+          "35023547#a0",
+          "35023547#a8",
+          "34775784#a0",
+          "34775784#a1",
+          "34775784#a3",
+          "PMC11330426:3.s0",
+          "PMC11330426:14.s0",
+          "PMC11330426:14.s2",
+          "PMC11330426:15.s0",
+          "35451488#a1",
+          "35451488#a2",
+          "42060537#a7",
+          "PMC13322682:17.s0",
+          "39340711#a0",
+          "PMC11649709:7.s2",
+          "PMC11649709:34.s1",
+          "41915602#a0",
+          "41915602#a8",
+          "37745646#a8",
+          "PMC10514441:26.s1",
+          "33198491#a9",
+          "33198491#a11",
+          "PMC13379278:27.s3",
+          "39218030#a7"
+        ],
+        "writer": [
+          "36927680#a1",
+          "36927680#a5",
+          "36927680#a6",
+          "PMC9346301:10.s0",
+          "PMC9346301:9.s0",
+          "PMC9346301:9.s4",
+          "PMC9346301:8.s5",
+          "35972218#a0",
+          "PMC8314731:29.s1",
+          "PMC8314731:23.s1",
+          "PMC8314731:23.s3",
+          "PMC8314731:16.s0",
+          "35023547#a0",
+          "35023547#a8",
+          "34775784#a0",
+          "34775784#a1",
+          "34775784#a3",
+          "PMC11330426:3.s0",
+          "PMC11330426:14.s0",
+          "PMC11330426:14.s2",
+          "PMC11330426:15.s0",
+          "35451488#a1",
+          "35451488#a2",
+          "42060537#a7",
+          "PMC13322682:17.s0",
+          "39340711#a0",
+          "PMC11649709:7.s2",
+          "PMC11649709:34.s1",
+          "41915602#a0",
+          "41915602#a8",
+          "37745646#a8",
+          "PMC10514441:26.s1",
+          "33198491#a9",
+          "33198491#a11",
+          "PMC13379278:27.s3",
+          "39218030#a7"
+        ],
+        "fallback": false,
+        "characters": 10991,
+        "writer_prompt_tokens": 6187,
+        "papers": [
+          "36927680",
+          "35937973",
+          "35972218",
+          "34312158",
+          "34449181",
+          "33264825",
+          "34775784",
+          "35451488"
+        ],
+        "read": [
+          "36927680",
+          "35937973",
+          "35972218",
+          "34312158",
+          "34449181",
+          "33264825",
+          "34775784",
+          "35451488",
+          "35061867",
+          "33198491",
+          "38785209"
+        ],
+        "post_slate": [
+          "35061867",
+          "33198491",
+          "38785209"
+        ],
+        "plan": {
+          "policy": "relevance",
+          "slots": 6,
+          "facets": [
+            "FIDELIO-DKD trial design and population",
+            "FIGARO-DKD trial design and population",
+            "Finerenone versus placebo kidney composite outcomes",
+            "Finerenone versus placebo cardiovascular composite outcomes",
+            "Hazard ratios and 95% confidence intervals for both trials"
+          ],
+          "choices": [
+            {
+              "sid": "36927680#a5",
+              "report": "36927680",
+              "relevance": 4.646271736092139,
+              "leads": []
+            },
+            {
+              "sid": "PMC9346301:8.s5",
+              "report": "35937973",
+              "relevance": 4.578383555683681,
+              "leads": []
+            },
+            {
+              "sid": "35972218#a0",
+              "report": "35972218",
+              "relevance": 4.565547624999675,
+              "leads": []
+            },
+            {
+              "sid": "PMC8314731:23.s3",
+              "report": "34312158",
+              "relevance": 4.336051319693714,
+              "leads": []
+            },
+            {
+              "sid": "35023547#a0",
+              "report": "35023547",
+              "relevance": 4.24946628101934,
+              "leads": []
+            },
+            {
+              "sid": "34775784#a1",
+              "report": "34775784",
+              "relevance": 3.7154690668989807,
+              "leads": []
+            }
+          ],
+          "unlinked": null
+        },
+        "leads": [
+          {
+            "gap": "Missing specific renal composite definition including sustained eGFR decline",
+            "query": "FIDELIO-DKD finerenone eGFR decline 40 percent"
+          },
+          {
+            "gap": "Missing specific cardiovascular composite definition in FIGARO-DKD",
+            "query": "FIGARO-DKD finerenone cardiovascular composite events"
+          },
+          {
+            "gap": "Missing direct comparison of hazard ratios for renal outcomes",
+            "query": "FIDELIO-DKD finerenone placebo renal hazard ratio"
+          },
+          {
+            "gap": "Missing direct comparison of hazard ratios for cardiovascular outcomes",
+            "query": "FIGARO-DKD finerenone placebo cardiovascular hazard ratio"
+          },
+          {
+            "gap": "Missing pooled analysis of kidney and cardiovascular outcomes",
+            "query": "FIDELIO-FIGARO finerenone kidney cardiovascular outcomes"
+          },
+          {
+            "gap": "Missing long-term follow-up data on composite endpoints",
+            "query": "FIDELIO-DKD FIGARO-DKD long-term finerenone outcomes"
+          }
+        ],
+        "errors": []
+      },
+      "D": {
+        "retained": [
+          "PMC9346301:8.s5",
+          "36927680#a5",
+          "39028367#a1",
+          "35451488#a9",
+          "35972218#a0",
+          "PMC8314731:23.s3"
+        ],
+        "expansion": [
+          "PMC9346301:10.s0",
+          "PMC9346301:9.s0",
+          "PMC9346301:9.s4",
+          "PMC9346301:8.s5",
+          "36927680#a1",
+          "36927680#a5",
+          "36927680#a6",
+          "39028367#a1",
+          "PMC11330426:3.s0",
+          "PMC11330426:14.s0",
+          "PMC11330426:14.s2",
+          "PMC11330426:15.s0",
+          "35451488#a1",
+          "35451488#a2",
+          "35451488#a9",
+          "35972218#a0",
+          "PMC8314731:29.s1",
+          "PMC8314731:23.s1",
+          "PMC8314731:23.s3",
+          "PMC8314731:16.s0",
+          "42060537#a7",
+          "PMC13322682:17.s0",
+          "34775784#a0",
+          "34775784#a3",
+          "39340711#a0",
+          "PMC11649709:7.s2",
+          "PMC11649709:34.s1",
+          "41915602#a0",
+          "41915602#a8",
+          "35023547#a8",
+          "37745646#a8",
+          "PMC10514441:26.s1",
+          "33198491#a9",
+          "33198491#a11",
+          "PMC13379278:27.s3",
+          "39218030#a7"
+        ],
+        "writer": [
+          "PMC9346301:10.s0",
+          "PMC9346301:9.s0",
+          "PMC9346301:9.s4",
+          "PMC9346301:8.s5",
+          "36927680#a1",
+          "36927680#a5",
+          "36927680#a6",
+          "39028367#a1",
+          "PMC11330426:3.s0",
+          "PMC11330426:14.s0",
+          "PMC11330426:14.s2",
+          "PMC11330426:15.s0",
+          "35451488#a1",
+          "35451488#a2",
+          "35451488#a9",
+          "35972218#a0",
+          "PMC8314731:29.s1",
+          "PMC8314731:23.s1",
+          "PMC8314731:23.s3",
+          "PMC8314731:16.s0",
+          "42060537#a7",
+          "PMC13322682:17.s0",
+          "34775784#a0",
+          "34775784#a3",
+          "39340711#a0",
+          "PMC11649709:7.s2",
+          "PMC11649709:34.s1",
+          "41915602#a0",
+          "41915602#a8",
+          "35023547#a8",
+          "37745646#a8",
+          "PMC10514441:26.s1",
+          "33198491#a9",
+          "33198491#a11",
+          "PMC13379278:27.s3",
+          "39218030#a7"
+        ],
+        "fallback": false,
+        "characters": 10760,
+        "writer_prompt_tokens": 6132,
+        "papers": [
+          "35937973",
+          "36927680",
+          "39028367",
+          "35451488",
+          "34449181",
+          "33264825",
+          "35972218",
+          "34775784"
+        ],
+        "read": [
+          "35937973",
+          "36927680",
+          "39028367",
+          "35451488",
+          "34449181",
+          "33264825",
+          "35972218",
+          "34775784",
+          "35061867",
+          "33198491",
+          "38785209"
+        ],
+        "post_slate": [
+          "35061867",
+          "33198491",
+          "38785209"
+        ],
+        "plan": {
+          "policy": "requirements",
+          "slots": 6,
+          "facets": [
+            "FIDELIO-DKD trial design and population",
+            "FIGARO-DKD trial design and population",
+            "Finerenone versus placebo kidney composite outcomes",
+            "Finerenone versus placebo cardiovascular composite outcomes",
+            "Hazard ratios and 95% confidence intervals for both trials"
+          ],
+          "choices": [
+            {
+              "sid": "PMC9346301:8.s5",
+              "report": "35937973",
+              "relevance": 4.578383555683681,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.8775467129493979
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.8775467129493979
+                },
+                {
+                  "facet": 0,
+                  "role": "methods",
+                  "gain": 0.8775467129493979
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.5706272024263445
+                },
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 0.5706272024263445
+                },
+                {
+                  "facet": 1,
+                  "role": "methods",
+                  "gain": 0.5706272024263445
+                },
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 0.7460526312936091
+                },
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 0.7460526312936091
+                },
+                {
+                  "facet": 2,
+                  "role": "methods",
+                  "gain": 0.7460526312936091
+                },
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 0.5910135769626262
+                },
+                {
+                  "facet": 3,
+                  "role": "result",
+                  "gain": 0.5910135769626262
+                },
+                {
+                  "facet": 3,
+                  "role": "methods",
+                  "gain": 0.5910135769626262
+                },
+                {
+                  "facet": 4,
+                  "role": "any",
+                  "gain": 1.8048901539161972
+                },
+                {
+                  "facet": 4,
+                  "role": "result",
+                  "gain": 1.8048901539161972
+                },
+                {
+                  "facet": 4,
+                  "role": "methods",
+                  "gain": 1.8048901539161972
+                }
+              ]
+            },
+            {
+              "sid": "36927680#a5",
+              "report": "36927680",
+              "relevance": 4.646271736092139,
+              "leads": [
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 0.7086020978003453
+                },
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 0.7086020978003453
+                },
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 1.172380677964405
+                },
+                {
+                  "facet": 3,
+                  "role": "result",
+                  "gain": 1.172380677964405
+                },
+                {
+                  "facet": 4,
+                  "role": "any",
+                  "gain": 0.6377148405681188
+                },
+                {
+                  "facet": 4,
+                  "role": "result",
+                  "gain": 0.6377148405681188
+                }
+              ]
+            },
+            {
+              "sid": "39028367#a1",
+              "report": "39028367",
+              "relevance": 2.1237014367096987,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.5404751284861706
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.7793134110822647
+                }
+              ]
+            },
+            {
+              "sid": "35451488#a9",
+              "report": "35451488",
+              "relevance": 2.4979535066578515,
+              "leads": [
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 0.5036004068050737
+                },
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 0.5036004068050737
+                }
+              ]
+            },
+            {
+              "sid": "35972218#a0",
+              "report": "35972218",
+              "relevance": 4.565547624999675,
+              "leads": [
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 0.215059257258011
+                }
+              ]
+            },
+            {
+              "sid": "PMC8314731:23.s3",
+              "report": "34312158",
+              "relevance": 4.336051319693714,
+              "leads": []
+            }
+          ],
+          "unlinked": []
+        },
+        "leads": [
+          {
+            "gap": "Missing specific renal composite definition including sustained eGFR decline",
+            "query": "FIDELIO-DKD finerenone eGFR decline 40 percent"
+          },
+          {
+            "gap": "Missing specific cardiovascular composite definition in FIGARO-DKD",
+            "query": "FIGARO-DKD finerenone cardiovascular composite events"
+          },
+          {
+            "gap": "Missing direct comparison of hazard ratios for renal outcomes",
+            "query": "FIDELIO-DKD finerenone placebo renal hazard ratio"
+          },
+          {
+            "gap": "Missing direct comparison of hazard ratios for cardiovascular outcomes",
+            "query": "FIGARO-DKD finerenone placebo cardiovascular hazard ratio"
+          },
+          {
+            "gap": "Missing pooled analysis of kidney and cardiovascular outcomes",
+            "query": "FIDELIO-FIGARO finerenone kidney cardiovascular outcomes"
+          },
+          {
+            "gap": "Missing long-term follow-up data on composite endpoints",
+            "query": "FIDELIO-DKD FIGARO-DKD long-term finerenone outcomes"
+          }
+        ],
+        "errors": [
+          {
+            "stage": "recheck_novel",
+            "error": "incomplete"
+          }
+        ]
+      }
+    },
+    "comparison": {
+      "retained": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 4
+      },
+      "writer": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 34
+      },
+      "papers": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 7
+      },
+      "read": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 10
+      },
+      "post_slate": {
+        "same_order": true,
+        "same_set": true,
+        "overlap": 3
+      }
+    },
+    "same_leads": true
+  },
+  {
+    "qid": "EF2_EXT_03",
+    "arms": {
+      "A": {
+        "retained": [
+          "37018468#a3",
+          "37018468#a4",
+          "37018468#a6",
+          "37018468#a7",
+          "38091530#a2",
+          "38091530#a3",
+          "38091530#a9",
+          "38091530#a10"
+        ],
+        "expansion": [
+          "37018468#a2",
+          "37018468#a3",
+          "37018468#a4",
+          "37018468#a5",
+          "37018468#a6",
+          "37018468#a7",
+          "38091530#a2",
+          "38091530#a3",
+          "38091530#a4",
+          "38091530#a6",
+          "38091530#a9",
+          "38091530#a10",
+          "PMC10360650:17.s0",
+          "PMC10360650:11.s0",
+          "PMC10360650:10.s0",
+          "PMC10360650:16.s0",
+          "PMC10578951:4.s0",
+          "PMC10578951:3.s2",
+          "PMC10578951:13.s1",
+          "PMC10578951:6.s1",
+          "40610413#a1",
+          "PMC10519952:20.s10",
+          "PMC10519952:16.s8",
+          "38035791#a0",
+          "PMC11093660:4.s0",
+          "PMC11093660:0.s0",
+          "40464662#a1",
+          "39928572#a2",
+          "PMC13313274:21.s1",
+          "PMC13313274:21.s2",
+          "36791160#a9",
+          "36791160#a14",
+          "37698366#a0",
+          "PMC10810713:7.s4",
+          "38793751#a4",
+          "40888695#a1"
+        ],
+        "writer": [
+          "37018468#a2",
+          "37018468#a3",
+          "37018468#a4",
+          "37018468#a5",
+          "37018468#a6",
+          "37018468#a7",
+          "38091530#a2",
+          "38091530#a3",
+          "38091530#a4",
+          "38091530#a6",
+          "38091530#a9",
+          "38091530#a10",
+          "PMC10360650:17.s0",
+          "PMC10360650:11.s0",
+          "PMC10360650:10.s0",
+          "PMC10360650:16.s0",
+          "PMC10578951:4.s0",
+          "PMC10578951:3.s2",
+          "PMC10578951:13.s1",
+          "PMC10578951:6.s1",
+          "40610413#a1",
+          "PMC10519952:20.s10",
+          "PMC10519952:16.s8",
+          "38035791#a0",
+          "PMC11093660:4.s0",
+          "PMC11093660:0.s0",
+          "40464662#a1",
+          "39928572#a2",
+          "PMC13313274:21.s1",
+          "PMC13313274:21.s2",
+          "36791160#a9",
+          "36791160#a14",
+          "37698366#a0",
+          "PMC10810713:7.s4",
+          "38793751#a4",
+          "40888695#a1"
+        ],
+        "fallback": false,
+        "characters": 10698,
+        "writer_prompt_tokens": 7565,
+        "papers": [
+          "37018468",
+          "38091530",
+          "37471262",
+          "37824423",
+          "40610413",
+          "37749081",
+          "38035791",
+          "40464662"
+        ],
+        "read": [
+          "37018468",
+          "38091530",
+          "37471262",
+          "37824423",
+          "40610413",
+          "37749081",
+          "38035791",
+          "40464662",
+          "37018474",
+          "36791161",
+          "36791160"
+        ],
+        "post_slate": [
+          "37018474",
+          "36791161",
+          "36791160"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Specific primary trial results for bivalent RSVpreF efficacy against LRTI and ARI with confidence intervals",
+            "query": "bivalent RSVpreF efficacy lower respiratory tract illness"
+          },
+          {
+            "gap": "Specific primary trial results for mRNA-1345 efficacy against LRTI and ARI with confidence intervals",
+            "query": "mRNA-1345 efficacy acute respiratory illness confidence interval"
+          },
+          {
+            "gap": "Landmark clinical trial names for RSV vaccine efficacy in older adults published in 2023",
+            "query": "bivalent RSVpreF phase 3 trial results 2023"
+          },
+          {
+            "gap": "Landmark clinical trial names for RSV vaccine efficacy in older adults published in 2023",
+            "query": "mRNA-1345 phase 3 trial results 2023"
+          },
+          {
+            "gap": "Direct comparison of vaccine efficacy against RSV-associated lower respiratory tract illness with two or more symptoms",
+            "query": "RSV vaccine efficacy lower respiratory tract illness two symptoms"
+          },
+          {
+            "gap": "Reported confidence intervals for RSV vaccine efficacy against acute respiratory illness in elderly populations",
+            "query": "RSV vaccine efficacy acute respiratory illness confidence interval elderly"
+          }
+        ],
+        "errors": []
+      },
+      "C": {
+        "retained": [],
+        "expansion": [
+          "PMC10360650:17.s0",
+          "PMC10360650:11.s0",
+          "PMC10360650:10.s0",
+          "PMC10360650:16.s0",
+          "PMC10578951:4.s0",
+          "PMC10578951:3.s2",
+          "PMC10578951:13.s1",
+          "PMC10578951:6.s1",
+          "40610413#a1",
+          "40610413#a2",
+          "PMC10519952:20.s10",
+          "PMC10519952:16.s8",
+          "PMC10519952:14.s3",
+          "38035791#a0",
+          "PMC11093660:4.s0",
+          "PMC11093660:0.s0",
+          "38091530#a4",
+          "38091530#a6",
+          "40464662#a1",
+          "40464662#a10",
+          "39928572#a2",
+          "37018468#a2",
+          "37018468#a5",
+          "PMC13313274:21.s1",
+          "PMC13313274:21.s2",
+          "36791160#a9",
+          "36791160#a14",
+          "37698366#a0",
+          "PMC10810713:0.s0",
+          "PMC10810713:7.s4",
+          "38793751#a4",
+          "40888695#a1",
+          "40888695#a9",
+          "41771131#a8",
+          "PMC13008504:19.s4",
+          "PMC13008504:27.s7"
+        ],
+        "writer": [
+          "PMC10360650:17.s0",
+          "PMC10360650:11.s0",
+          "PMC10360650:10.s0",
+          "PMC10360650:16.s0",
+          "PMC10578951:4.s0",
+          "PMC10578951:3.s2",
+          "PMC10578951:13.s1",
+          "PMC10578951:6.s1",
+          "40610413#a1",
+          "40610413#a2",
+          "PMC10519952:20.s10",
+          "PMC10519952:16.s8",
+          "PMC10519952:14.s3",
+          "38035791#a0",
+          "PMC11093660:4.s0",
+          "PMC11093660:0.s0",
+          "38091530#a4",
+          "38091530#a6",
+          "40464662#a1",
+          "40464662#a10",
+          "39928572#a2",
+          "37018468#a2",
+          "37018468#a5",
+          "PMC13313274:21.s1",
+          "PMC13313274:21.s2",
+          "36791160#a9",
+          "36791160#a14",
+          "37698366#a0",
+          "PMC10810713:0.s0",
+          "PMC10810713:7.s4",
+          "38793751#a4",
+          "40888695#a1",
+          "40888695#a9",
+          "41771131#a8",
+          "PMC13008504:19.s4",
+          "PMC13008504:27.s7"
+        ],
+        "fallback": false,
+        "characters": 11022,
+        "writer_prompt_tokens": 7671,
+        "papers": [
+          "37471262",
+          "37824423",
+          "40610413",
+          "37749081",
+          "38035791",
+          "38091530",
+          "40464662",
+          "39928572"
+        ],
+        "read": [
+          "37471262",
+          "37824423",
+          "40610413",
+          "37749081",
+          "38035791",
+          "38091530",
+          "40464662",
+          "39928572",
+          "37018468",
+          "37018474",
+          "36791161"
+        ],
+        "post_slate": [
+          "37018468",
+          "37018474",
+          "36791161"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Specific primary trial results for bivalent RSVpreF efficacy against LRTI and ARI with confidence intervals",
+            "query": "bivalent RSVpreF efficacy lower respiratory tract illness"
+          },
+          {
+            "gap": "Specific primary trial results for mRNA-1345 efficacy against LRTI and ARI with confidence intervals",
+            "query": "mRNA-1345 efficacy acute respiratory illness confidence interval"
+          },
+          {
+            "gap": "Landmark clinical trial names for RSV vaccine efficacy in older adults published in 2023",
+            "query": "bivalent RSVpreF phase 3 trial results 2023"
+          },
+          {
+            "gap": "Landmark clinical trial names for RSV vaccine efficacy in older adults published in 2023",
+            "query": "mRNA-1345 phase 3 trial results 2023"
+          },
+          {
+            "gap": "Direct comparison of vaccine efficacy against RSV-associated lower respiratory tract illness with two or more symptoms",
+            "query": "RSV vaccine efficacy lower respiratory tract illness two symptoms"
+          },
+          {
+            "gap": "Reported confidence intervals for RSV vaccine efficacy against acute respiratory illness in elderly populations",
+            "query": "RSV vaccine efficacy acute respiratory illness confidence interval elderly"
+          }
+        ],
+        "errors": []
+      },
+      "W": {
+        "retained": [
+          "37018468#a3",
+          "38091530#a14",
+          "38091530#a9",
+          "PMC12116436:30.s1",
+          "38091530#a3",
+          "37018468#a6"
+        ],
+        "expansion": [
+          "37018468#a2",
+          "37018468#a3",
+          "37018468#a5",
+          "37018468#a6",
+          "38091530#a3",
+          "38091530#a4",
+          "38091530#a6",
+          "38091530#a9",
+          "38091530#a14",
+          "PMC12116436:30.s1",
+          "PMC10360650:17.s0",
+          "PMC10360650:11.s0",
+          "PMC10360650:10.s0",
+          "PMC10360650:16.s0",
+          "PMC10578951:4.s0",
+          "PMC10578951:3.s2",
+          "PMC10578951:13.s1",
+          "PMC10578951:6.s1",
+          "40610413#a1",
+          "PMC10519952:20.s10",
+          "PMC10519952:16.s8",
+          "38035791#a0",
+          "PMC11093660:4.s0",
+          "PMC11093660:0.s0",
+          "40464662#a1",
+          "39928572#a2",
+          "PMC13313274:21.s1",
+          "PMC13313274:21.s2",
+          "36791160#a9",
+          "36791160#a14",
+          "37698366#a0",
+          "PMC10810713:7.s4",
+          "38793751#a4",
+          "40888695#a1",
+          "41771131#a8",
+          "PMC13008504:27.s7"
+        ],
+        "writer": [
+          "37018468#a2",
+          "37018468#a3",
+          "37018468#a5",
+          "37018468#a6",
+          "38091530#a3",
+          "38091530#a4",
+          "38091530#a6",
+          "38091530#a9",
+          "38091530#a14",
+          "PMC12116436:30.s1",
+          "PMC10360650:17.s0",
+          "PMC10360650:11.s0",
+          "PMC10360650:10.s0",
+          "PMC10360650:16.s0",
+          "PMC10578951:4.s0",
+          "PMC10578951:3.s2",
+          "PMC10578951:13.s1",
+          "PMC10578951:6.s1",
+          "40610413#a1",
+          "PMC10519952:20.s10",
+          "PMC10519952:16.s8",
+          "38035791#a0",
+          "PMC11093660:4.s0",
+          "PMC11093660:0.s0",
+          "40464662#a1",
+          "39928572#a2",
+          "PMC13313274:21.s1",
+          "PMC13313274:21.s2",
+          "36791160#a9",
+          "36791160#a14",
+          "37698366#a0",
+          "PMC10810713:7.s4",
+          "38793751#a4",
+          "40888695#a1",
+          "41771131#a8",
+          "PMC13008504:27.s7"
+        ],
+        "fallback": false,
+        "characters": 11098,
+        "writer_prompt_tokens": 7874,
+        "papers": [
+          "37018468",
+          "38091530",
+          "40438110",
+          "37471262",
+          "37824423",
+          "40610413",
+          "37749081",
+          "38035791"
+        ],
+        "read": [
+          "37018468",
+          "38091530",
+          "40438110",
+          "37471262",
+          "37824423",
+          "40610413",
+          "37749081",
+          "38035791",
+          "37018474",
+          "36791161",
+          "36791160"
+        ],
+        "post_slate": [
+          "37018474",
+          "36791161",
+          "36791160"
+        ],
+        "plan": {
+          "policy": "relevance",
+          "slots": 6,
+          "facets": [
+            "Bivalent RSVpreF vaccine efficacy",
+            "mRNA-1345 vaccine efficacy",
+            "RSV lower respiratory tract illness efficacy",
+            "RSV acute respiratory illness efficacy",
+            "95% confidence intervals",
+            "2023 clinical trial reports"
+          ],
+          "choices": [
+            {
+              "sid": "37018468#a3",
+              "report": "37018468",
+              "relevance": 4.713767153084342,
+              "leads": []
+            },
+            {
+              "sid": "38091530#a14",
+              "report": "38091530",
+              "relevance": 4.403097369460684,
+              "leads": []
+            },
+            {
+              "sid": "38091530#a9",
+              "report": "38091530",
+              "relevance": 4.255440787985097,
+              "leads": []
+            },
+            {
+              "sid": "PMC12116436:30.s1",
+              "report": "40438110",
+              "relevance": 3.9819801258125045,
+              "leads": []
+            },
+            {
+              "sid": "38091530#a3",
+              "report": "38091530",
+              "relevance": 3.825031814515937,
+              "leads": []
+            },
+            {
+              "sid": "37018468#a6",
+              "report": "37018468",
+              "relevance": 3.8169328735146575,
+              "leads": []
+            }
+          ],
+          "unlinked": null
+        },
+        "leads": [
+          {
+            "gap": "Specific primary trial results for bivalent RSVpreF efficacy against LRTI and ARI with confidence intervals",
+            "query": "bivalent RSVpreF efficacy lower respiratory tract illness"
+          },
+          {
+            "gap": "Specific primary trial results for mRNA-1345 efficacy against LRTI and ARI with confidence intervals",
+            "query": "mRNA-1345 efficacy acute respiratory illness confidence interval"
+          },
+          {
+            "gap": "Landmark clinical trial names for RSV vaccine efficacy in older adults published in 2023",
+            "query": "bivalent RSVpreF phase 3 trial results 2023"
+          },
+          {
+            "gap": "Landmark clinical trial names for RSV vaccine efficacy in older adults published in 2023",
+            "query": "mRNA-1345 phase 3 trial results 2023"
+          },
+          {
+            "gap": "Direct comparison of vaccine efficacy against RSV-associated lower respiratory tract illness with two or more symptoms",
+            "query": "RSV vaccine efficacy lower respiratory tract illness two symptoms"
+          },
+          {
+            "gap": "Reported confidence intervals for RSV vaccine efficacy against acute respiratory illness in elderly populations",
+            "query": "RSV vaccine efficacy acute respiratory illness confidence interval elderly"
+          }
+        ],
+        "errors": []
+      },
+      "D": {
+        "retained": [
+          "PMC12116436:30.s1",
+          "PMC10519952:20.s11",
+          "38091530#a9",
+          "37018468#a6",
+          "37018468#a7",
+          "37824423#a3"
+        ],
+        "expansion": [
+          "PMC12116436:30.s1",
+          "PMC10519952:20.s10",
+          "PMC10519952:20.s11",
+          "PMC10519952:16.s8",
+          "38091530#a4",
+          "38091530#a6",
+          "38091530#a9",
+          "37018468#a2",
+          "37018468#a5",
+          "37018468#a6",
+          "37018468#a7",
+          "37824423#a3",
+          "PMC10578951:4.s0",
+          "PMC10578951:3.s2",
+          "PMC10578951:13.s1",
+          "PMC10578951:6.s1",
+          "PMC10360650:17.s0",
+          "PMC10360650:11.s0",
+          "PMC10360650:10.s0",
+          "PMC10360650:16.s0",
+          "40610413#a1",
+          "38035791#a0",
+          "PMC11093660:4.s0",
+          "PMC11093660:0.s0",
+          "40464662#a1",
+          "39928572#a2",
+          "PMC13313274:21.s1",
+          "PMC13313274:21.s2",
+          "36791160#a9",
+          "36791160#a14",
+          "37698366#a0",
+          "PMC10810713:7.s4",
+          "38793751#a4",
+          "40888695#a1",
+          "41771131#a8",
+          "PMC13008504:27.s7"
+        ],
+        "writer": [
+          "PMC12116436:30.s1",
+          "PMC10519952:20.s10",
+          "PMC10519952:20.s11",
+          "PMC10519952:16.s8",
+          "38091530#a4",
+          "38091530#a6",
+          "38091530#a9",
+          "37018468#a2",
+          "37018468#a5",
+          "37018468#a6",
+          "37018468#a7",
+          "37824423#a3",
+          "PMC10578951:4.s0",
+          "PMC10578951:3.s2",
+          "PMC10578951:13.s1",
+          "PMC10578951:6.s1",
+          "PMC10360650:17.s0",
+          "PMC10360650:11.s0",
+          "PMC10360650:10.s0",
+          "PMC10360650:16.s0",
+          "40610413#a1",
+          "38035791#a0",
+          "PMC11093660:4.s0",
+          "PMC11093660:0.s0",
+          "40464662#a1",
+          "39928572#a2",
+          "PMC13313274:21.s1",
+          "PMC13313274:21.s2",
+          "36791160#a9",
+          "36791160#a14",
+          "37698366#a0",
+          "PMC10810713:7.s4",
+          "38793751#a4",
+          "40888695#a1",
+          "41771131#a8",
+          "PMC13008504:27.s7"
+        ],
+        "fallback": false,
+        "characters": 11124,
+        "writer_prompt_tokens": 7947,
+        "papers": [
+          "40438110",
+          "37749081",
+          "38091530",
+          "37018468",
+          "37824423",
+          "37471262",
+          "40610413",
+          "38035791"
+        ],
+        "read": [
+          "40438110",
+          "37749081",
+          "38091530",
+          "37018468",
+          "37824423",
+          "37471262",
+          "40610413",
+          "38035791",
+          "37018474",
+          "36791161",
+          "36791160"
+        ],
+        "post_slate": [
+          "37018474",
+          "36791161",
+          "36791160"
+        ],
+        "plan": {
+          "policy": "requirements",
+          "slots": 6,
+          "facets": [
+            "Bivalent RSVpreF vaccine efficacy",
+            "mRNA-1345 vaccine efficacy",
+            "RSV lower respiratory tract illness efficacy",
+            "RSV acute respiratory illness efficacy",
+            "95% confidence intervals",
+            "2023 clinical trial reports"
+          ],
+          "choices": [
+            {
+              "sid": "PMC12116436:30.s1",
+              "report": "40438110",
+              "relevance": 3.9819801258125045,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.43988518576684066
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.43988518576684066
+                },
+                {
+                  "facet": 0,
+                  "role": "methods",
+                  "gain": 0.43988518576684066
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.8347752713855517
+                },
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 0.8347752713855517
+                },
+                {
+                  "facet": 1,
+                  "role": "methods",
+                  "gain": 0.8347752713855517
+                },
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 1.0184775339808212
+                },
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 1.0184775339808212
+                },
+                {
+                  "facet": 2,
+                  "role": "methods",
+                  "gain": 1.0184775339808212
+                },
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 0.8746842169066155
+                },
+                {
+                  "facet": 3,
+                  "role": "result",
+                  "gain": 0.8746842169066155
+                },
+                {
+                  "facet": 3,
+                  "role": "methods",
+                  "gain": 0.8746842169066155
+                },
+                {
+                  "facet": 5,
+                  "role": "any",
+                  "gain": 0.8797703715336813
+                },
+                {
+                  "facet": 5,
+                  "role": "result",
+                  "gain": 0.8797703715336813
+                },
+                {
+                  "facet": 5,
+                  "role": "methods",
+                  "gain": 0.8797703715336813
+                }
+              ]
+            },
+            {
+              "sid": "PMC10519952:20.s11",
+              "report": "37749081",
+              "relevance": 3.227724618968537,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.02221293460645618
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.02221293460645618
+                },
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 0.6816029966734813
+                },
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 0.6816029966734813
+                },
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 1.4304929692937698
+                },
+                {
+                  "facet": 3,
+                  "role": "result",
+                  "gain": 1.4304929692937698
+                },
+                {
+                  "facet": 4,
+                  "role": "any",
+                  "gain": 0.7675283643313486
+                },
+                {
+                  "facet": 4,
+                  "role": "result",
+                  "gain": 0.7675283643313486
+                }
+              ]
+            },
+            {
+              "sid": "38091530#a9",
+              "report": "38091530",
+              "relevance": 4.255440787985097,
+              "leads": [
+                {
+                  "facet": 4,
+                  "role": "any",
+                  "gain": 0.6805314035267309
+                },
+                {
+                  "facet": 4,
+                  "role": "result",
+                  "gain": 0.6805314035267309
+                }
+              ]
+            },
+            {
+              "sid": "37018468#a6",
+              "report": "37018468",
+              "relevance": 3.8169328735146575,
+              "leads": [
+                {
+                  "facet": 2,
+                  "role": "methods",
+                  "gain": 0.12478495730953698
+                },
+                {
+                  "facet": 4,
+                  "role": "methods",
+                  "gain": 0.8682676857340568
+                }
+              ]
+            },
+            {
+              "sid": "37018468#a7",
+              "report": "37018468",
+              "relevance": 1.9830895595613314,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.00619542027339165
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.00619542027339165
+                },
+                {
+                  "facet": 0,
+                  "role": "methods",
+                  "gain": 0.02840835487984783
+                },
+                {
+                  "facet": 3,
+                  "role": "methods",
+                  "gain": 0.38791332702162207
+                }
+              ]
+            },
+            {
+              "sid": "37824423#a3",
+              "report": "37824423",
+              "relevance": 1.0284033185796295,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.3987335010412346
+                }
+              ]
+            }
+          ],
+          "unlinked": []
+        },
+        "leads": [
+          {
+            "gap": "Specific primary trial results for bivalent RSVpreF efficacy against LRTI and ARI with confidence intervals",
+            "query": "bivalent RSVpreF efficacy lower respiratory tract illness"
+          },
+          {
+            "gap": "Specific primary trial results for mRNA-1345 efficacy against LRTI and ARI with confidence intervals",
+            "query": "mRNA-1345 efficacy acute respiratory illness confidence interval"
+          },
+          {
+            "gap": "Landmark clinical trial names for RSV vaccine efficacy in older adults published in 2023",
+            "query": "bivalent RSVpreF phase 3 trial results 2023"
+          },
+          {
+            "gap": "Landmark clinical trial names for RSV vaccine efficacy in older adults published in 2023",
+            "query": "mRNA-1345 phase 3 trial results 2023"
+          },
+          {
+            "gap": "Direct comparison of vaccine efficacy against RSV-associated lower respiratory tract illness with two or more symptoms",
+            "query": "RSV vaccine efficacy lower respiratory tract illness two symptoms"
+          },
+          {
+            "gap": "Reported confidence intervals for RSV vaccine efficacy against acute respiratory illness in elderly populations",
+            "query": "RSV vaccine efficacy acute respiratory illness confidence interval elderly"
+          }
+        ],
+        "errors": []
+      }
+    },
+    "comparison": {
+      "retained": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 3
+      },
+      "writer": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 33
+      },
+      "papers": {
+        "same_order": false,
+        "same_set": true,
+        "overlap": 8
+      },
+      "read": {
+        "same_order": false,
+        "same_set": true,
+        "overlap": 11
+      },
+      "post_slate": {
+        "same_order": true,
+        "same_set": true,
+        "overlap": 3
+      }
+    },
+    "same_leads": true
+  },
+  {
+    "qid": "EF2_EXT_04",
+    "arms": {
+      "A": {
+        "retained": [
+          "31050279#a9",
+          "31050279#a11",
+          "31774956#a10",
+          "31774956#a15"
+        ],
+        "expansion": [
+          "31050279#a3",
+          "31050279#a9",
+          "31050279#a10",
+          "31050279#a11",
+          "31050279#a14",
+          "31774956#a0",
+          "31774956#a8",
+          "31774956#a10",
+          "31774956#a12",
+          "31774956#a13",
+          "31774956#a15",
+          "36873431#a1",
+          "PMC9982113:7.s2",
+          "PMC9982113:47.s1",
+          "PMC9982113:46.s7",
+          "32333898#a0",
+          "32333898#a11",
+          "32333898#a12",
+          "32333898#a14",
+          "33586143#a0",
+          "33586143#a9",
+          "33586143#a12",
+          "33724534#a3",
+          "PMC8252046:5.s4",
+          "PMC8252046:18.s0",
+          "33310418#a5",
+          "33310418#a7",
+          "PMC9247462:15.s7",
+          "PMC8068715:4.s3",
+          "PMC8068715:30.s2",
+          "PMC12214357:12.s1",
+          "PMC12214357:27.s2",
+          "PMC6619057:37.s0",
+          "PMC8721118:15.s2",
+          "34498507#a0",
+          "PMC8642862:13.s1"
+        ],
+        "writer": [
+          "31050279#a3",
+          "31050279#a9",
+          "31050279#a10",
+          "31050279#a11",
+          "31050279#a14",
+          "31774956#a0",
+          "31774956#a8",
+          "31774956#a10",
+          "31774956#a12",
+          "31774956#a13",
+          "31774956#a15",
+          "36873431#a1",
+          "PMC9982113:7.s2",
+          "PMC9982113:47.s1",
+          "PMC9982113:46.s7",
+          "32333898#a0",
+          "32333898#a11",
+          "32333898#a12",
+          "32333898#a14",
+          "33586143#a0",
+          "33586143#a9",
+          "33586143#a12",
+          "33724534#a3",
+          "PMC8252046:5.s4",
+          "PMC8252046:18.s0",
+          "33310418#a5",
+          "33310418#a7",
+          "PMC9247462:15.s7",
+          "PMC8068715:4.s3",
+          "PMC8068715:30.s2",
+          "PMC12214357:12.s1",
+          "PMC12214357:27.s2",
+          "PMC6619057:37.s0",
+          "PMC8721118:15.s2",
+          "34498507#a0",
+          "PMC8642862:13.s1"
+        ],
+        "fallback": false,
+        "characters": 10445,
+        "writer_prompt_tokens": 5711,
+        "papers": [
+          "31050279",
+          "31774956",
+          "36873431",
+          "32333898",
+          "33586143",
+          "33724534",
+          "33310418",
+          "35785363"
+        ],
+        "read": [
+          "31050279",
+          "31774956",
+          "36873431",
+          "32333898",
+          "33586143",
+          "33724534",
+          "33310418",
+          "35785363",
+          "31418043",
+          "30938427",
+          "31276911"
+        ],
+        "post_slate": [
+          "31418043",
+          "30938427",
+          "31276911"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Specific 2019 eculizumab relapse data in AQP4-positive adults",
+            "query": "eculizumab placebo first relapse AQP4 2019"
+          },
+          {
+            "gap": "Specific 2019 eculizumab EDSS change confidence intervals",
+            "query": "eculizumab EDSS change 95% CI 2019"
+          },
+          {
+            "gap": "Specific 2019 satralizumab relapse data in overall population",
+            "query": "satralizumab placebo relapse overall 2019"
+          },
+          {
+            "gap": "Specific 2019 satralizumab VAS pain change confidence intervals",
+            "query": "satralizumab VAS pain change 95% CI 2019"
+          },
+          {
+            "gap": "Direct comparison of eculizumab and satralizumab 2019 trials",
+            "query": "eculizumab satralizumab 2019 randomized trials"
+          },
+          {
+            "gap": "Hazard ratios for eculizumab versus placebo in 2019",
+            "query": "eculizumab hazard ratio relapse 2019"
+          }
+        ],
+        "errors": []
+      },
+      "C": {
+        "retained": [],
+        "expansion": [
+          "36873431#a1",
+          "PMC9982113:7.s2",
+          "PMC9982113:47.s1",
+          "PMC9982113:46.s7",
+          "31774956#a0",
+          "31774956#a8",
+          "31774956#a12",
+          "31774956#a13",
+          "31050279#a3",
+          "31050279#a10",
+          "31050279#a14",
+          "32333898#a0",
+          "32333898#a11",
+          "32333898#a12",
+          "32333898#a14",
+          "33586143#a0",
+          "33586143#a9",
+          "33586143#a12",
+          "33724534#a3",
+          "PMC8252046:5.s4",
+          "PMC8252046:18.s0",
+          "33310418#a5",
+          "33310418#a7",
+          "PMC9247462:1.s0",
+          "PMC9247462:15.s7",
+          "PMC8068715:4.s3",
+          "PMC8068715:29.s2",
+          "PMC8068715:30.s2",
+          "PMC12214357:12.s1",
+          "PMC12214357:27.s2",
+          "PMC6619057:38.s2",
+          "PMC6619057:37.s0",
+          "PMC8721118:15.s2",
+          "34498507#a0",
+          "PMC8642862:13.s1",
+          "39913883#a6"
+        ],
+        "writer": [
+          "36873431#a1",
+          "PMC9982113:7.s2",
+          "PMC9982113:47.s1",
+          "PMC9982113:46.s7",
+          "31774956#a0",
+          "31774956#a8",
+          "31774956#a12",
+          "31774956#a13",
+          "31050279#a3",
+          "31050279#a10",
+          "31050279#a14",
+          "32333898#a0",
+          "32333898#a11",
+          "32333898#a12",
+          "32333898#a14",
+          "33586143#a0",
+          "33586143#a9",
+          "33586143#a12",
+          "33724534#a3",
+          "PMC8252046:5.s4",
+          "PMC8252046:18.s0",
+          "33310418#a5",
+          "33310418#a7",
+          "PMC9247462:1.s0",
+          "PMC9247462:15.s7",
+          "PMC8068715:4.s3",
+          "PMC8068715:29.s2",
+          "PMC8068715:30.s2",
+          "PMC12214357:12.s1",
+          "PMC12214357:27.s2",
+          "PMC6619057:38.s2",
+          "PMC6619057:37.s0",
+          "PMC8721118:15.s2",
+          "34498507#a0",
+          "PMC8642862:13.s1",
+          "39913883#a6"
+        ],
+        "fallback": false,
+        "characters": 10834,
+        "writer_prompt_tokens": 5867,
+        "papers": [
+          "36873431",
+          "31774956",
+          "31050279",
+          "32333898",
+          "33586143",
+          "33724534",
+          "33310418",
+          "35785363"
+        ],
+        "read": [
+          "36873431",
+          "31774956",
+          "31050279",
+          "32333898",
+          "33586143",
+          "33724534",
+          "33310418",
+          "35785363",
+          "31418043",
+          "30938427",
+          "31276911"
+        ],
+        "post_slate": [
+          "31418043",
+          "30938427",
+          "31276911"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Specific 2019 eculizumab relapse data in AQP4-positive adults",
+            "query": "eculizumab placebo first relapse AQP4 2019"
+          },
+          {
+            "gap": "Specific 2019 eculizumab EDSS change confidence intervals",
+            "query": "eculizumab EDSS change 95% CI 2019"
+          },
+          {
+            "gap": "Specific 2019 satralizumab relapse data in overall population",
+            "query": "satralizumab placebo relapse overall 2019"
+          },
+          {
+            "gap": "Specific 2019 satralizumab VAS pain change confidence intervals",
+            "query": "satralizumab VAS pain change 95% CI 2019"
+          },
+          {
+            "gap": "Direct comparison of eculizumab and satralizumab 2019 trials",
+            "query": "eculizumab satralizumab 2019 randomized trials"
+          },
+          {
+            "gap": "Hazard ratios for eculizumab versus placebo in 2019",
+            "query": "eculizumab hazard ratio relapse 2019"
+          }
+        ],
+        "errors": []
+      },
+      "W": {
+        "retained": [
+          "PMC8564264:25.s1",
+          "PMC8564264:21.s1",
+          "31774956#a15",
+          "31050279#a11",
+          "PMC8068715:23.s0",
+          "31774956#a10"
+        ],
+        "expansion": [
+          "PMC8564264:25.s1",
+          "PMC8564264:21.s1",
+          "31774956#a0",
+          "31774956#a8",
+          "31774956#a10",
+          "31774956#a12",
+          "31774956#a13",
+          "31774956#a15",
+          "31050279#a3",
+          "31050279#a10",
+          "31050279#a11",
+          "31050279#a14",
+          "PMC8068715:4.s3",
+          "PMC8068715:23.s0",
+          "PMC8068715:30.s2",
+          "36873431#a1",
+          "PMC9982113:7.s2",
+          "PMC9982113:47.s1",
+          "PMC9982113:46.s7",
+          "32333898#a0",
+          "32333898#a12",
+          "32333898#a14",
+          "33586143#a0",
+          "33586143#a9",
+          "33586143#a12",
+          "33724534#a3",
+          "PMC8252046:5.s4",
+          "PMC8252046:18.s0",
+          "33310418#a5",
+          "33310418#a7",
+          "PMC9247462:15.s7",
+          "PMC12214357:27.s2",
+          "PMC6619057:37.s0",
+          "PMC8721118:15.s2",
+          "34498507#a0",
+          "PMC8642862:13.s1"
+        ],
+        "writer": [
+          "PMC8564264:25.s1",
+          "PMC8564264:21.s1",
+          "31774956#a0",
+          "31774956#a8",
+          "31774956#a10",
+          "31774956#a12",
+          "31774956#a13",
+          "31774956#a15",
+          "31050279#a3",
+          "31050279#a10",
+          "31050279#a11",
+          "31050279#a14",
+          "PMC8068715:4.s3",
+          "PMC8068715:23.s0",
+          "PMC8068715:30.s2",
+          "36873431#a1",
+          "PMC9982113:7.s2",
+          "PMC9982113:47.s1",
+          "PMC9982113:46.s7",
+          "32333898#a0",
+          "32333898#a12",
+          "32333898#a14",
+          "33586143#a0",
+          "33586143#a9",
+          "33586143#a12",
+          "33724534#a3",
+          "PMC8252046:5.s4",
+          "PMC8252046:18.s0",
+          "33310418#a5",
+          "33310418#a7",
+          "PMC9247462:15.s7",
+          "PMC12214357:27.s2",
+          "PMC6619057:37.s0",
+          "PMC8721118:15.s2",
+          "34498507#a0",
+          "PMC8642862:13.s1"
+        ],
+        "fallback": false,
+        "characters": 9435,
+        "writer_prompt_tokens": 5517,
+        "papers": [
+          "33538237",
+          "31774956",
+          "31050279",
+          "33398520",
+          "36873431",
+          "32333898",
+          "33586143",
+          "33724534"
+        ],
+        "read": [
+          "33538237",
+          "31774956",
+          "31050279",
+          "33398520",
+          "36873431",
+          "32333898",
+          "33586143",
+          "33724534",
+          "31418043",
+          "30938427",
+          "31276911"
+        ],
+        "post_slate": [
+          "31418043",
+          "30938427",
+          "31276911"
+        ],
+        "plan": {
+          "policy": "relevance",
+          "slots": 6,
+          "facets": [
+            "Eculizumab versus placebo first relapse rate AQP4-IgG positive",
+            "Eculizumab versus placebo hazard ratio first relapse",
+            "Eculizumab versus placebo EDSS change difference",
+            "Satralizumab versus placebo first relapse rate overall",
+            "Satralizumab versus placebo week 24 VAS pain change difference"
+          ],
+          "choices": [
+            {
+              "sid": "PMC8564264:25.s1",
+              "report": "33538237",
+              "relevance": 4.702894104884488,
+              "leads": []
+            },
+            {
+              "sid": "PMC8564264:21.s1",
+              "report": "33538237",
+              "relevance": 4.635223035779545,
+              "leads": []
+            },
+            {
+              "sid": "31774956#a15",
+              "report": "31774956",
+              "relevance": 4.473277944462789,
+              "leads": []
+            },
+            {
+              "sid": "31050279#a11",
+              "report": "31050279",
+              "relevance": 4.194843795904663,
+              "leads": []
+            },
+            {
+              "sid": "PMC8068715:23.s0",
+              "report": "33398520",
+              "relevance": 4.123329149267082,
+              "leads": []
+            },
+            {
+              "sid": "31774956#a10",
+              "report": "31774956",
+              "relevance": 4.056433880678602,
+              "leads": []
+            }
+          ],
+          "unlinked": null
+        },
+        "leads": [
+          {
+            "gap": "Specific 2019 eculizumab relapse data in AQP4-positive adults",
+            "query": "eculizumab placebo first relapse AQP4 2019"
+          },
+          {
+            "gap": "Specific 2019 eculizumab EDSS change confidence intervals",
+            "query": "eculizumab EDSS change 95% CI 2019"
+          },
+          {
+            "gap": "Specific 2019 satralizumab relapse data in overall population",
+            "query": "satralizumab placebo relapse overall 2019"
+          },
+          {
+            "gap": "Specific 2019 satralizumab VAS pain change confidence intervals",
+            "query": "satralizumab VAS pain change 95% CI 2019"
+          },
+          {
+            "gap": "Direct comparison of eculizumab and satralizumab 2019 trials",
+            "query": "eculizumab satralizumab 2019 randomized trials"
+          },
+          {
+            "gap": "Hazard ratios for eculizumab versus placebo in 2019",
+            "query": "eculizumab hazard ratio relapse 2019"
+          }
+        ],
+        "errors": []
+      },
+      "D": {
+        "retained": [
+          "31050279#a11",
+          "31774956#a10",
+          "PMC8564264:25.s1",
+          "33167776#a6",
+          "33223088#a2",
+          "31774956#a15"
+        ],
+        "expansion": [
+          "31050279#a3",
+          "31050279#a10",
+          "31050279#a11",
+          "31050279#a14",
+          "31774956#a0",
+          "31774956#a8",
+          "31774956#a10",
+          "31774956#a12",
+          "31774956#a13",
+          "31774956#a15",
+          "PMC8564264:25.s1",
+          "33167776#a6",
+          "33223088#a2",
+          "36873431#a1",
+          "PMC9982113:7.s2",
+          "PMC9982113:47.s1",
+          "PMC9982113:46.s7",
+          "32333898#a0",
+          "32333898#a12",
+          "32333898#a14",
+          "33586143#a0",
+          "33586143#a9",
+          "33586143#a12",
+          "33724534#a3",
+          "PMC8252046:5.s4",
+          "PMC8252046:18.s0",
+          "33310418#a5",
+          "33310418#a7",
+          "PMC9247462:15.s7",
+          "PMC8068715:4.s3",
+          "PMC8068715:30.s2",
+          "PMC12214357:27.s2",
+          "PMC6619057:37.s0",
+          "PMC8721118:15.s2",
+          "34498507#a0",
+          "PMC8642862:13.s1"
+        ],
+        "writer": [
+          "31050279#a3",
+          "31050279#a10",
+          "31050279#a11",
+          "31050279#a14",
+          "31774956#a0",
+          "31774956#a8",
+          "31774956#a10",
+          "31774956#a12",
+          "31774956#a13",
+          "31774956#a15",
+          "PMC8564264:25.s1",
+          "33167776#a6",
+          "33223088#a2",
+          "36873431#a1",
+          "PMC9982113:7.s2",
+          "PMC9982113:47.s1",
+          "PMC9982113:46.s7",
+          "32333898#a0",
+          "32333898#a12",
+          "32333898#a14",
+          "33586143#a0",
+          "33586143#a9",
+          "33586143#a12",
+          "33724534#a3",
+          "PMC8252046:5.s4",
+          "PMC8252046:18.s0",
+          "33310418#a5",
+          "33310418#a7",
+          "PMC9247462:15.s7",
+          "PMC8068715:4.s3",
+          "PMC8068715:30.s2",
+          "PMC12214357:27.s2",
+          "PMC6619057:37.s0",
+          "PMC8721118:15.s2",
+          "34498507#a0",
+          "PMC8642862:13.s1"
+        ],
+        "fallback": false,
+        "characters": 9208,
+        "writer_prompt_tokens": 5520,
+        "papers": [
+          "31050279",
+          "31774956",
+          "33538237",
+          "33167776",
+          "33223088",
+          "36873431",
+          "32333898",
+          "33586143"
+        ],
+        "read": [
+          "31050279",
+          "31774956",
+          "33538237",
+          "33167776",
+          "33223088",
+          "36873431",
+          "32333898",
+          "33586143",
+          "31418043",
+          "30938427",
+          "31276911"
+        ],
+        "post_slate": [
+          "31418043",
+          "30938427",
+          "31276911"
+        ],
+        "plan": {
+          "policy": "requirements",
+          "slots": 6,
+          "facets": [
+            "Eculizumab versus placebo first relapse rate AQP4-IgG positive",
+            "Eculizumab versus placebo hazard ratio first relapse",
+            "Eculizumab versus placebo EDSS change difference",
+            "Satralizumab versus placebo first relapse rate overall",
+            "Satralizumab versus placebo week 24 VAS pain change difference"
+          ],
+          "choices": [
+            {
+              "sid": "31050279#a11",
+              "report": "31050279",
+              "relevance": 4.194843795904663,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.8556440965615034
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.8556440965615034
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.8556440965615034
+                },
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 0.8556440965615034
+                },
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 3.162411486141017
+                },
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 3.162411486141017
+                },
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 0.35969492022460847
+                },
+                {
+                  "facet": 3,
+                  "role": "result",
+                  "gain": 0.35969492022460847
+                },
+                {
+                  "facet": 4,
+                  "role": "any",
+                  "gain": 2.0618979484504116
+                },
+                {
+                  "facet": 4,
+                  "role": "result",
+                  "gain": 2.0618979484504116
+                }
+              ]
+            },
+            {
+              "sid": "31774956#a10",
+              "report": "31774956",
+              "relevance": 4.056433880678602,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.08289696941547431
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.08289696941547431
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 1.1393954672327635
+                },
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 1.1393954672327635
+                },
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 0.9953022256365507
+                },
+                {
+                  "facet": 3,
+                  "role": "result",
+                  "gain": 0.9953022256365507
+                }
+              ]
+            },
+            {
+              "sid": "PMC8564264:25.s1",
+              "report": "33538237",
+              "relevance": 4.702894104884488,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "methods",
+                  "gain": 0.261716496897208
+                },
+                {
+                  "facet": 1,
+                  "role": "methods",
+                  "gain": 1.05149666813463
+                },
+                {
+                  "facet": 2,
+                  "role": "methods",
+                  "gain": 0.7016016826640488
+                },
+                {
+                  "facet": 3,
+                  "role": "methods",
+                  "gain": 0.7016016826640488
+                },
+                {
+                  "facet": 4,
+                  "role": "methods",
+                  "gain": 0.261716496897208
+                }
+              ]
+            },
+            {
+              "sid": "33167776#a6",
+              "report": "33167776",
+              "relevance": 2.7122304022897286,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 1.3008772856731314
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 1.3008772856731314
+                }
+              ]
+            },
+            {
+              "sid": "33223088#a2",
+              "report": "33223088",
+              "relevance": 1.4901650942204965,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "methods",
+                  "gain": 0.2469689376011417
+                },
+                {
+                  "facet": 4,
+                  "role": "methods",
+                  "gain": 0.2469689376011417
+                }
+              ]
+            },
+            {
+              "sid": "31774956#a15",
+              "report": "31774956",
+              "relevance": 4.473277944462789,
+              "leads": [
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 0.07748995582691465
+                }
+              ]
+            }
+          ],
+          "unlinked": []
+        },
+        "leads": [
+          {
+            "gap": "Specific 2019 eculizumab relapse data in AQP4-positive adults",
+            "query": "eculizumab placebo first relapse AQP4 2019"
+          },
+          {
+            "gap": "Specific 2019 eculizumab EDSS change confidence intervals",
+            "query": "eculizumab EDSS change 95% CI 2019"
+          },
+          {
+            "gap": "Specific 2019 satralizumab relapse data in overall population",
+            "query": "satralizumab placebo relapse overall 2019"
+          },
+          {
+            "gap": "Specific 2019 satralizumab VAS pain change confidence intervals",
+            "query": "satralizumab VAS pain change 95% CI 2019"
+          },
+          {
+            "gap": "Direct comparison of eculizumab and satralizumab 2019 trials",
+            "query": "eculizumab satralizumab 2019 randomized trials"
+          },
+          {
+            "gap": "Hazard ratios for eculizumab versus placebo in 2019",
+            "query": "eculizumab hazard ratio relapse 2019"
+          }
+        ],
+        "errors": []
+      }
+    },
+    "comparison": {
+      "retained": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 4
+      },
+      "writer": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 34
+      },
+      "papers": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 6
+      },
+      "read": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 9
+      },
+      "post_slate": {
+        "same_order": true,
+        "same_set": true,
+        "overlap": 3
+      }
+    },
+    "same_leads": true
+  },
+  {
+    "qid": "EF2_EXT_05",
+    "arms": {
+      "A": {
+        "retained": [
+          "32320566#a6",
+          "32320566#a9",
+          "34260836#a6",
+          "34260836#a7",
+          "39361234#a3",
+          "39361234#a5",
+          "32043777#a3"
+        ],
+        "expansion": [
+          "32320566#a1",
+          "32320566#a6",
+          "32320566#a9",
+          "34260836#a2",
+          "34260836#a3",
+          "34260836#a6",
+          "34260836#a7",
+          "39361234#a3",
+          "39361234#a5",
+          "32043777#a3",
+          "40472328#a1",
+          "40472328#a2",
+          "40472328#a4",
+          "40472328#a7",
+          "42180389#a2",
+          "42180389#a5",
+          "42180389#a12",
+          "40561385#a0",
+          "40561385#a2",
+          "39506073#a0",
+          "39506073#a2",
+          "PMC8438227:16.s6",
+          "PMC8438227:17.s6",
+          "38796666#a2",
+          "38796666#a9",
+          "PMC12053210:32.s4",
+          "PMC12053210:15.s4",
+          "PMC12053210:18.s6",
+          "PMC8469916:27.s3",
+          "PMC10877010:29.s3",
+          "PMC10877010:28.s4",
+          "32153201#a0",
+          "PMC8779366:12.s3",
+          "PMC8779366:13.s0",
+          "29316837#a5",
+          "41092247#a6"
+        ],
+        "writer": [
+          "32320566#a1",
+          "32320566#a6",
+          "32320566#a9",
+          "34260836#a2",
+          "34260836#a3",
+          "34260836#a6",
+          "34260836#a7",
+          "39361234#a3",
+          "39361234#a5",
+          "32043777#a3",
+          "40472328#a1",
+          "40472328#a2",
+          "40472328#a4",
+          "40472328#a7",
+          "42180389#a2",
+          "42180389#a5",
+          "42180389#a12",
+          "40561385#a0",
+          "40561385#a2",
+          "39506073#a0",
+          "39506073#a2",
+          "PMC8438227:16.s6",
+          "PMC8438227:17.s6",
+          "38796666#a2",
+          "38796666#a9",
+          "PMC12053210:32.s4",
+          "PMC12053210:15.s4",
+          "PMC12053210:18.s6",
+          "PMC8469916:27.s3",
+          "PMC10877010:29.s3",
+          "PMC10877010:28.s4",
+          "32153201#a0",
+          "PMC8779366:12.s3",
+          "PMC8779366:13.s0",
+          "29316837#a5",
+          "41092247#a6"
+        ],
+        "fallback": false,
+        "characters": 8461,
+        "writer_prompt_tokens": 7178,
+        "papers": [
+          "32320566",
+          "34260836",
+          "39361234",
+          "32043777",
+          "40472328",
+          "42180389",
+          "40561385",
+          "39506073"
+        ],
+        "read": [
+          "32320566",
+          "34260836",
+          "39361234",
+          "32043777",
+          "40472328",
+          "42180389",
+          "40561385",
+          "39506073",
+          "30453910",
+          "41092247",
+          "38916740"
+        ],
+        "post_slate": [
+          "30453910",
+          "41092247",
+          "38916740"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Missing specific day 28 response odds ratio data for acute GVHD",
+            "query": "REACH2 ruxolitinib day 28 odds ratio acute GVHD"
+          },
+          {
+            "gap": "Missing specific week 24 response odds ratio data for chronic GVHD",
+            "query": "REACH3 ruxolitinib week 24 odds ratio chronic GVHD"
+          },
+          {
+            "gap": "Missing median failure-free survival comparison for acute disease",
+            "query": "REACH2 ruxolitinib median failure-free survival acute GVHD"
+          },
+          {
+            "gap": "Missing median failure-free survival comparison for chronic disease",
+            "query": "REACH3 ruxolitinib median failure-free survival chronic GVHD"
+          },
+          {
+            "gap": "Missing direct hazard ratio comparisons in primary abstracts",
+            "query": "REACH2 REACH3 ruxolitinib hazard ratio GVHD abstract"
+          },
+          {
+            "gap": "Missing glucocorticoid-refractory subgroup specific outcomes",
+            "query": "ruxolitinib glucocorticoid-refractory REACH2 REACH3 outcomes"
+          }
+        ],
+        "errors": []
+      },
+      "C": {
+        "retained": [],
+        "expansion": [
+          "40472328#a1",
+          "40472328#a2",
+          "40472328#a4",
+          "40472328#a7",
+          "42180389#a1",
+          "42180389#a2",
+          "42180389#a5",
+          "42180389#a12",
+          "40561385#a0",
+          "40561385#a2",
+          "34260836#a2",
+          "34260836#a3",
+          "39506073#a0",
+          "39506073#a2",
+          "39506073#a3",
+          "PMC8438227:16.s6",
+          "PMC8438227:17.s6",
+          "PMC8438227:2.s3",
+          "32320566#a1",
+          "32320566#a5",
+          "38796666#a2",
+          "38796666#a9",
+          "PMC12053210:32.s4",
+          "PMC12053210:32.s5",
+          "PMC12053210:15.s4",
+          "PMC12053210:18.s6",
+          "PMC8469916:44.s1",
+          "PMC8469916:27.s3",
+          "PMC10877010:29.s3",
+          "PMC10877010:28.s4",
+          "PMC10877010:15.s5",
+          "32153201#a0",
+          "PMC8779366:12.s3",
+          "PMC8779366:13.s0",
+          "29316837#a5",
+          "41092247#a6"
+        ],
+        "writer": [
+          "40472328#a1",
+          "40472328#a2",
+          "40472328#a4",
+          "40472328#a7",
+          "42180389#a1",
+          "42180389#a2",
+          "42180389#a5",
+          "42180389#a12",
+          "40561385#a0",
+          "40561385#a2",
+          "34260836#a2",
+          "34260836#a3",
+          "39506073#a0",
+          "39506073#a2",
+          "39506073#a3",
+          "PMC8438227:16.s6",
+          "PMC8438227:17.s6",
+          "PMC8438227:2.s3",
+          "32320566#a1",
+          "32320566#a5",
+          "38796666#a2",
+          "38796666#a9",
+          "PMC12053210:32.s4",
+          "PMC12053210:32.s5",
+          "PMC12053210:15.s4",
+          "PMC12053210:18.s6",
+          "PMC8469916:44.s1",
+          "PMC8469916:27.s3",
+          "PMC10877010:29.s3",
+          "PMC10877010:28.s4",
+          "PMC10877010:15.s5",
+          "32153201#a0",
+          "PMC8779366:12.s3",
+          "PMC8779366:13.s0",
+          "29316837#a5",
+          "41092247#a6"
+        ],
+        "fallback": false,
+        "characters": 8879,
+        "writer_prompt_tokens": 7257,
+        "papers": [
+          "40472328",
+          "42180389",
+          "40561385",
+          "34260836",
+          "39506073",
+          "34531878",
+          "32320566",
+          "38796666"
+        ],
+        "read": [
+          "40472328",
+          "42180389",
+          "40561385",
+          "34260836",
+          "39506073",
+          "34531878",
+          "32320566",
+          "38796666",
+          "30453910",
+          "41092247",
+          "38916740"
+        ],
+        "post_slate": [
+          "30453910",
+          "41092247",
+          "38916740"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Missing specific day 28 response odds ratio data for acute GVHD",
+            "query": "REACH2 ruxolitinib day 28 odds ratio acute GVHD"
+          },
+          {
+            "gap": "Missing specific week 24 response odds ratio data for chronic GVHD",
+            "query": "REACH3 ruxolitinib week 24 odds ratio chronic GVHD"
+          },
+          {
+            "gap": "Missing median failure-free survival comparison for acute disease",
+            "query": "REACH2 ruxolitinib median failure-free survival acute GVHD"
+          },
+          {
+            "gap": "Missing median failure-free survival comparison for chronic disease",
+            "query": "REACH3 ruxolitinib median failure-free survival chronic GVHD"
+          },
+          {
+            "gap": "Missing direct hazard ratio comparisons in primary abstracts",
+            "query": "REACH2 REACH3 ruxolitinib hazard ratio GVHD abstract"
+          },
+          {
+            "gap": "Missing glucocorticoid-refractory subgroup specific outcomes",
+            "query": "ruxolitinib glucocorticoid-refractory REACH2 REACH3 outcomes"
+          }
+        ],
+        "errors": [
+          {
+            "stage": "scope_appeal",
+            "error": "incomplete"
+          }
+        ]
+      },
+      "W": {
+        "retained": [
+          "34260836#a10",
+          "34260836#a0",
+          "32320566#a9",
+          "32043777#a3",
+          "32320566#a6",
+          "39361234#a1"
+        ],
+        "expansion": [
+          "34260836#a0",
+          "34260836#a2",
+          "34260836#a3",
+          "34260836#a10",
+          "32320566#a1",
+          "32320566#a6",
+          "32320566#a9",
+          "32043777#a3",
+          "39361234#a1",
+          "40472328#a1",
+          "40472328#a2",
+          "40472328#a4",
+          "40472328#a7",
+          "42180389#a1",
+          "42180389#a2",
+          "42180389#a5",
+          "42180389#a12",
+          "40561385#a0",
+          "40561385#a2",
+          "39506073#a0",
+          "39506073#a2",
+          "PMC8438227:16.s6",
+          "PMC8438227:17.s6",
+          "38796666#a2",
+          "38796666#a9",
+          "PMC12053210:32.s4",
+          "PMC12053210:15.s4",
+          "PMC12053210:18.s6",
+          "PMC8469916:27.s3",
+          "PMC10877010:29.s3",
+          "PMC10877010:28.s4",
+          "32153201#a0",
+          "PMC8779366:12.s3",
+          "PMC8779366:13.s0",
+          "29316837#a5",
+          "41092247#a6"
+        ],
+        "writer": [
+          "34260836#a0",
+          "34260836#a2",
+          "34260836#a3",
+          "34260836#a10",
+          "32320566#a1",
+          "32320566#a6",
+          "32320566#a9",
+          "32043777#a3",
+          "39361234#a1",
+          "40472328#a1",
+          "40472328#a2",
+          "40472328#a4",
+          "40472328#a7",
+          "42180389#a1",
+          "42180389#a2",
+          "42180389#a5",
+          "42180389#a12",
+          "40561385#a0",
+          "40561385#a2",
+          "39506073#a0",
+          "39506073#a2",
+          "PMC8438227:16.s6",
+          "PMC8438227:17.s6",
+          "38796666#a2",
+          "38796666#a9",
+          "PMC12053210:32.s4",
+          "PMC12053210:15.s4",
+          "PMC12053210:18.s6",
+          "PMC8469916:27.s3",
+          "PMC10877010:29.s3",
+          "PMC10877010:28.s4",
+          "32153201#a0",
+          "PMC8779366:12.s3",
+          "PMC8779366:13.s0",
+          "29316837#a5",
+          "41092247#a6"
+        ],
+        "fallback": false,
+        "characters": 8656,
+        "writer_prompt_tokens": 7089,
+        "papers": [
+          "34260836",
+          "32320566",
+          "32043777",
+          "39361234",
+          "40472328",
+          "42180389",
+          "40561385",
+          "39506073"
+        ],
+        "read": [
+          "34260836",
+          "32320566",
+          "32043777",
+          "39361234",
+          "40472328",
+          "42180389",
+          "40561385",
+          "39506073",
+          "30453910",
+          "41092247",
+          "38916740"
+        ],
+        "post_slate": [
+          "30453910",
+          "41092247",
+          "38916740"
+        ],
+        "plan": {
+          "policy": "relevance",
+          "slots": 6,
+          "facets": [
+            "REACH2 ruxolitinib versus control outcomes",
+            "REACH3 ruxolitinib versus control outcomes",
+            "Overall response rate day 28 acute GVHD",
+            "Overall response rate week 24 chronic GVHD",
+            "Median failure-free survival ruxolitinib arms",
+            "Hazard ratios and confidence intervals REACH trials"
+          ],
+          "choices": [
+            {
+              "sid": "34260836#a10",
+              "report": "34260836",
+              "relevance": 4.663295276618267,
+              "leads": []
+            },
+            {
+              "sid": "34260836#a0",
+              "report": "34260836",
+              "relevance": 4.223884480083859,
+              "leads": []
+            },
+            {
+              "sid": "32320566#a9",
+              "report": "32320566",
+              "relevance": 3.9588422519950033,
+              "leads": []
+            },
+            {
+              "sid": "32043777#a3",
+              "report": "32043777",
+              "relevance": 3.9499791241279847,
+              "leads": []
+            },
+            {
+              "sid": "32320566#a6",
+              "report": "32320566",
+              "relevance": 3.917433981622612,
+              "leads": []
+            },
+            {
+              "sid": "39361234#a1",
+              "report": "39361234",
+              "relevance": 3.6722971238499516,
+              "leads": []
+            }
+          ],
+          "unlinked": null
+        },
+        "leads": [
+          {
+            "gap": "Missing specific day 28 response odds ratio data for acute GVHD",
+            "query": "REACH2 ruxolitinib day 28 odds ratio acute GVHD"
+          },
+          {
+            "gap": "Missing specific week 24 response odds ratio data for chronic GVHD",
+            "query": "REACH3 ruxolitinib week 24 odds ratio chronic GVHD"
+          },
+          {
+            "gap": "Missing median failure-free survival comparison for acute disease",
+            "query": "REACH2 ruxolitinib median failure-free survival acute GVHD"
+          },
+          {
+            "gap": "Missing median failure-free survival comparison for chronic disease",
+            "query": "REACH3 ruxolitinib median failure-free survival chronic GVHD"
+          },
+          {
+            "gap": "Missing direct hazard ratio comparisons in primary abstracts",
+            "query": "REACH2 REACH3 ruxolitinib hazard ratio GVHD abstract"
+          },
+          {
+            "gap": "Missing glucocorticoid-refractory subgroup specific outcomes",
+            "query": "ruxolitinib glucocorticoid-refractory REACH2 REACH3 outcomes"
+          }
+        ],
+        "errors": []
+      },
+      "D": {
+        "retained": [
+          "39361234#a7",
+          "32043777#a3",
+          "32320566#a12",
+          "34260836#a4",
+          "32320566#a3",
+          "39361234#a1"
+        ],
+        "expansion": [
+          "39361234#a1",
+          "39361234#a7",
+          "32043777#a3",
+          "32320566#a1",
+          "32320566#a3",
+          "32320566#a12",
+          "34260836#a2",
+          "34260836#a3",
+          "34260836#a4",
+          "40472328#a1",
+          "40472328#a2",
+          "40472328#a4",
+          "40472328#a7",
+          "42180389#a1",
+          "42180389#a2",
+          "42180389#a5",
+          "42180389#a12",
+          "40561385#a0",
+          "40561385#a2",
+          "39506073#a0",
+          "39506073#a2",
+          "PMC8438227:16.s6",
+          "PMC8438227:17.s6",
+          "38796666#a2",
+          "38796666#a9",
+          "PMC12053210:32.s4",
+          "PMC12053210:15.s4",
+          "PMC12053210:18.s6",
+          "PMC8469916:27.s3",
+          "PMC10877010:29.s3",
+          "PMC10877010:28.s4",
+          "32153201#a0",
+          "PMC8779366:12.s3",
+          "PMC8779366:13.s0",
+          "29316837#a5",
+          "41092247#a6"
+        ],
+        "writer": [
+          "39361234#a1",
+          "39361234#a7",
+          "32043777#a3",
+          "32320566#a1",
+          "32320566#a3",
+          "32320566#a12",
+          "34260836#a2",
+          "34260836#a3",
+          "34260836#a4",
+          "40472328#a1",
+          "40472328#a2",
+          "40472328#a4",
+          "40472328#a7",
+          "42180389#a1",
+          "42180389#a2",
+          "42180389#a5",
+          "42180389#a12",
+          "40561385#a0",
+          "40561385#a2",
+          "39506073#a0",
+          "39506073#a2",
+          "PMC8438227:16.s6",
+          "PMC8438227:17.s6",
+          "38796666#a2",
+          "38796666#a9",
+          "PMC12053210:32.s4",
+          "PMC12053210:15.s4",
+          "PMC12053210:18.s6",
+          "PMC8469916:27.s3",
+          "PMC10877010:29.s3",
+          "PMC10877010:28.s4",
+          "32153201#a0",
+          "PMC8779366:12.s3",
+          "PMC8779366:13.s0",
+          "29316837#a5",
+          "41092247#a6"
+        ],
+        "fallback": false,
+        "characters": 8466,
+        "writer_prompt_tokens": 7018,
+        "papers": [
+          "39361234",
+          "32043777",
+          "32320566",
+          "34260836",
+          "40472328",
+          "42180389",
+          "40561385",
+          "39506073"
+        ],
+        "read": [
+          "39361234",
+          "32043777",
+          "32320566",
+          "34260836",
+          "40472328",
+          "42180389",
+          "40561385",
+          "39506073",
+          "30453910",
+          "41092247",
+          "38916740"
+        ],
+        "post_slate": [
+          "30453910",
+          "41092247",
+          "38916740"
+        ],
+        "plan": {
+          "policy": "requirements",
+          "slots": 6,
+          "facets": [
+            "REACH2 ruxolitinib versus control outcomes",
+            "REACH3 ruxolitinib versus control outcomes",
+            "Overall response rate day 28 acute GVHD",
+            "Overall response rate week 24 chronic GVHD",
+            "Median failure-free survival ruxolitinib arms",
+            "Hazard ratios and confidence intervals REACH trials"
+          ],
+          "choices": [
+            {
+              "sid": "39361234#a7",
+              "report": "39361234",
+              "relevance": 2.6457165137186713,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.21611953848403764
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.21611953848403764
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.21611953848403764
+                },
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 0.21611953848403764
+                },
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 1.5159251801057991
+                },
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 1.5159251801057991
+                },
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 1.9986466612698124
+                },
+                {
+                  "facet": 3,
+                  "role": "result",
+                  "gain": 1.9986466612698124
+                },
+                {
+                  "facet": 4,
+                  "role": "any",
+                  "gain": 1.5254204281516168
+                },
+                {
+                  "facet": 4,
+                  "role": "result",
+                  "gain": 1.5254204281516168
+                }
+              ]
+            },
+            {
+              "sid": "32043777#a3",
+              "report": "32043777",
+              "relevance": 3.9499791241279847,
+              "leads": [
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 1.0199637666905839
+                },
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 1.0199637666905839
+                },
+                {
+                  "facet": 5,
+                  "role": "any",
+                  "gain": 1.5738688366147477
+                },
+                {
+                  "facet": 5,
+                  "role": "result",
+                  "gain": 1.5738688366147477
+                }
+              ]
+            },
+            {
+              "sid": "32320566#a12",
+              "report": "32320566",
+              "relevance": 1.7131210572763038,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.9866740265260455
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.9866740265260455
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.9866740265260455
+                },
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 0.9866740265260455
+                }
+              ]
+            },
+            {
+              "sid": "34260836#a4",
+              "report": "34260836",
+              "relevance": 3.3970059904341805,
+              "leads": [
+                {
+                  "facet": 2,
+                  "role": "methods",
+                  "gain": 0.6214308548589372
+                },
+                {
+                  "facet": 3,
+                  "role": "methods",
+                  "gain": 1.462460768426025
+                },
+                {
+                  "facet": 4,
+                  "role": "methods",
+                  "gain": 1.2761486507065307
+                }
+              ]
+            },
+            {
+              "sid": "32320566#a3",
+              "report": "32320566",
+              "relevance": 3.376760498663824,
+              "leads": [
+                {
+                  "facet": 2,
+                  "role": "methods",
+                  "gain": 1.77384998408274
+                }
+              ]
+            },
+            {
+              "sid": "39361234#a1",
+              "report": "39361234",
+              "relevance": 3.6722971238499516,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "methods",
+                  "gain": 0.16919595848300978
+                },
+                {
+                  "facet": 1,
+                  "role": "methods",
+                  "gain": 0.6980328106356071
+                },
+                {
+                  "facet": 5,
+                  "role": "methods",
+                  "gain": 0.6485400022943576
+                }
+              ]
+            }
+          ],
+          "unlinked": []
+        },
+        "leads": [
+          {
+            "gap": "Missing specific day 28 response odds ratio data for acute GVHD",
+            "query": "REACH2 ruxolitinib day 28 odds ratio acute GVHD"
+          },
+          {
+            "gap": "Missing specific week 24 response odds ratio data for chronic GVHD",
+            "query": "REACH3 ruxolitinib week 24 odds ratio chronic GVHD"
+          },
+          {
+            "gap": "Missing median failure-free survival comparison for acute disease",
+            "query": "REACH2 ruxolitinib median failure-free survival acute GVHD"
+          },
+          {
+            "gap": "Missing median failure-free survival comparison for chronic disease",
+            "query": "REACH3 ruxolitinib median failure-free survival chronic GVHD"
+          },
+          {
+            "gap": "Missing direct hazard ratio comparisons in primary abstracts",
+            "query": "REACH2 REACH3 ruxolitinib hazard ratio GVHD abstract"
+          },
+          {
+            "gap": "Missing glucocorticoid-refractory subgroup specific outcomes",
+            "query": "ruxolitinib glucocorticoid-refractory REACH2 REACH3 outcomes"
+          }
+        ],
+        "errors": []
+      }
+    },
+    "comparison": {
+      "retained": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 2
+      },
+      "writer": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 32
+      },
+      "papers": {
+        "same_order": false,
+        "same_set": true,
+        "overlap": 8
+      },
+      "read": {
+        "same_order": false,
+        "same_set": true,
+        "overlap": 11
+      },
+      "post_slate": {
+        "same_order": true,
+        "same_set": true,
+        "overlap": 3
+      }
+    },
+    "same_leads": true
+  },
+  {
+    "qid": "EF2_EXT_06",
+    "arms": {
+      "A": {
+        "retained": [
+          "40044127#a4",
+          "39557487#a10",
+          "39557487#a4",
+          "39557487#a11"
+        ],
+        "expansion": [
+          "40044127#a2",
+          "40044127#a4",
+          "39557487#a0",
+          "39557487#a3",
+          "39557487#a4",
+          "39557487#a7",
+          "39557487#a10",
+          "39557487#a11",
+          "38749864#a0",
+          "38749864#a7",
+          "38749864#a12",
+          "36924778#a2",
+          "36924778#a10",
+          "36924778#a13",
+          "40253593#a0",
+          "40253593#a2",
+          "38953697#a1",
+          "38953697#a5",
+          "41259888#a5",
+          "41259888#a6",
+          "41259888#a8",
+          "38563867#a8",
+          "38563867#a11",
+          "37974591#a4",
+          "37974591#a6",
+          "38517210#a0",
+          "38517210#a8",
+          "38626380#a7",
+          "38626380#a8",
+          "39809112#a2",
+          "39809112#a7",
+          "36734148#a2",
+          "36897180#a11",
+          "36897180#a15",
+          "PMC12909467:75.s0",
+          "38619017#a2"
+        ],
+        "writer": [
+          "40044127#a2",
+          "40044127#a4",
+          "39557487#a0",
+          "39557487#a3",
+          "39557487#a4",
+          "39557487#a7",
+          "39557487#a10",
+          "39557487#a11",
+          "38749864#a0",
+          "38749864#a7",
+          "38749864#a12",
+          "36924778#a2",
+          "36924778#a10",
+          "36924778#a13",
+          "40253593#a0",
+          "40253593#a2",
+          "38953697#a1",
+          "38953697#a5",
+          "41259888#a5",
+          "41259888#a6",
+          "41259888#a8",
+          "38563867#a8",
+          "38563867#a11",
+          "37974591#a4",
+          "37974591#a6",
+          "38517210#a0",
+          "38517210#a8",
+          "38626380#a7",
+          "38626380#a8",
+          "39809112#a2",
+          "39809112#a7",
+          "36734148#a2",
+          "36897180#a11",
+          "36897180#a15",
+          "PMC12909467:75.s0",
+          "38619017#a2"
+        ],
+        "fallback": false,
+        "characters": 7285,
+        "writer_prompt_tokens": 5549,
+        "papers": [
+          "40044127",
+          "39557487",
+          "38749864",
+          "36924778",
+          "40253593",
+          "38953697",
+          "41259888",
+          "38563867"
+        ],
+        "read": [
+          "40044127",
+          "39557487",
+          "38749864",
+          "36924778",
+          "40253593",
+          "38953697",
+          "41259888",
+          "38563867",
+          "39809112",
+          "31415087",
+          "38818888"
+        ],
+        "post_slate": [
+          "39809112",
+          "31415087",
+          "38818888"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Specific week 12 efficacy data for SKYLIGHT 2 trial",
+            "query": "fezolinetant SKYLIGHT 2 week 12 vasomotor frequency"
+          },
+          {
+            "gap": "Week 12 severity change data with standard errors",
+            "query": "fezolinetant SKYLIGHT 2 severity change standard error"
+          },
+          {
+            "gap": "24-week results for hormone therapy unsuitable population",
+            "query": "fezolinetant 24 week hormone therapy unsuitable vasomotor"
+          },
+          {
+            "gap": "PROMIS sleep disturbance outcomes at 24 weeks",
+            "query": "fezolinetant PROMIS sleep disturbance 24 week randomized"
+          },
+          {
+            "gap": "Confidence intervals for frequency and sleep outcomes",
+            "query": "fezolinetant 95 confidence interval vasomotor sleep 24 weeks"
+          },
+          {
+            "gap": "Direct comparison of fezolinetant versus placebo efficacy",
+            "query": "fezolinetant versus placebo vasomotor symptoms randomized trial"
+          }
+        ],
+        "errors": []
+      },
+      "C": {
+        "retained": [],
+        "expansion": [
+          "38749864#a0",
+          "38749864#a7",
+          "38749864#a8",
+          "38749864#a12",
+          "39557487#a0",
+          "39557487#a3",
+          "39557487#a6",
+          "39557487#a7",
+          "36924778#a2",
+          "36924778#a10",
+          "36924778#a13",
+          "40253593#a0",
+          "40253593#a2",
+          "38953697#a1",
+          "38953697#a5",
+          "41259888#a5",
+          "41259888#a6",
+          "41259888#a8",
+          "38563867#a8",
+          "38563867#a11",
+          "37974591#a4",
+          "37974591#a6",
+          "38517210#a0",
+          "38517210#a8",
+          "38517210#a9",
+          "38626380#a7",
+          "38626380#a8",
+          "39809112#a2",
+          "39809112#a7",
+          "36734148#a2",
+          "36734148#a6",
+          "36897180#a11",
+          "36897180#a15",
+          "40044127#a2",
+          "PMC12909467:75.s0",
+          "38619017#a2"
+        ],
+        "writer": [
+          "38749864#a0",
+          "38749864#a7",
+          "38749864#a8",
+          "38749864#a12",
+          "39557487#a0",
+          "39557487#a3",
+          "39557487#a6",
+          "39557487#a7",
+          "36924778#a2",
+          "36924778#a10",
+          "36924778#a13",
+          "40253593#a0",
+          "40253593#a2",
+          "38953697#a1",
+          "38953697#a5",
+          "41259888#a5",
+          "41259888#a6",
+          "41259888#a8",
+          "38563867#a8",
+          "38563867#a11",
+          "37974591#a4",
+          "37974591#a6",
+          "38517210#a0",
+          "38517210#a8",
+          "38517210#a9",
+          "38626380#a7",
+          "38626380#a8",
+          "39809112#a2",
+          "39809112#a7",
+          "36734148#a2",
+          "36734148#a6",
+          "36897180#a11",
+          "36897180#a15",
+          "40044127#a2",
+          "PMC12909467:75.s0",
+          "38619017#a2"
+        ],
+        "fallback": false,
+        "characters": 7194,
+        "writer_prompt_tokens": 5871,
+        "papers": [
+          "38749864",
+          "39557487",
+          "36924778",
+          "40253593",
+          "38953697",
+          "41259888",
+          "38563867",
+          "37974591"
+        ],
+        "read": [
+          "38749864",
+          "39557487",
+          "36924778",
+          "40253593",
+          "38953697",
+          "41259888",
+          "38563867",
+          "37974591",
+          "39809112",
+          "40044127",
+          "31415087"
+        ],
+        "post_slate": [
+          "39809112",
+          "40044127",
+          "31415087"
+        ],
+        "plan": null,
+        "leads": [
+          {
+            "gap": "Specific week 12 efficacy data for SKYLIGHT 2 trial",
+            "query": "fezolinetant SKYLIGHT 2 week 12 vasomotor frequency"
+          },
+          {
+            "gap": "Week 12 severity change data with standard errors",
+            "query": "fezolinetant SKYLIGHT 2 severity change standard error"
+          },
+          {
+            "gap": "24-week results for hormone therapy unsuitable population",
+            "query": "fezolinetant 24 week hormone therapy unsuitable vasomotor"
+          },
+          {
+            "gap": "PROMIS sleep disturbance outcomes at 24 weeks",
+            "query": "fezolinetant PROMIS sleep disturbance 24 week randomized"
+          },
+          {
+            "gap": "Confidence intervals for frequency and sleep outcomes",
+            "query": "fezolinetant 95 confidence interval vasomotor sleep 24 weeks"
+          },
+          {
+            "gap": "Direct comparison of fezolinetant versus placebo efficacy",
+            "query": "fezolinetant versus placebo vasomotor symptoms randomized trial"
+          }
+        ],
+        "errors": []
+      },
+      "W": {
+        "retained": [
+          "39557487#a5",
+          "39557487#a4",
+          "36924778#a7",
+          "40044127#a5",
+          "40044127#a4",
+          "38619017#a6"
+        ],
+        "expansion": [
+          "39557487#a0",
+          "39557487#a3",
+          "39557487#a4",
+          "39557487#a5",
+          "39557487#a7",
+          "36924778#a2",
+          "36924778#a7",
+          "36924778#a10",
+          "36924778#a13",
+          "40044127#a2",
+          "40044127#a4",
+          "40044127#a5",
+          "38619017#a2",
+          "38619017#a6",
+          "38749864#a0",
+          "38749864#a7",
+          "38749864#a12",
+          "40253593#a0",
+          "40253593#a2",
+          "38953697#a1",
+          "38953697#a5",
+          "41259888#a5",
+          "41259888#a8",
+          "38563867#a8",
+          "38563867#a11",
+          "37974591#a4",
+          "37974591#a6",
+          "38517210#a0",
+          "38517210#a8",
+          "38626380#a7",
+          "38626380#a8",
+          "39809112#a2",
+          "39809112#a7",
+          "36734148#a2",
+          "36897180#a11",
+          "PMC12909467:75.s0"
+        ],
+        "writer": [
+          "39557487#a0",
+          "39557487#a3",
+          "39557487#a4",
+          "39557487#a5",
+          "39557487#a7",
+          "36924778#a2",
+          "36924778#a7",
+          "36924778#a10",
+          "36924778#a13",
+          "40044127#a2",
+          "40044127#a4",
+          "40044127#a5",
+          "38619017#a2",
+          "38619017#a6",
+          "38749864#a0",
+          "38749864#a7",
+          "38749864#a12",
+          "40253593#a0",
+          "40253593#a2",
+          "38953697#a1",
+          "38953697#a5",
+          "41259888#a5",
+          "41259888#a8",
+          "38563867#a8",
+          "38563867#a11",
+          "37974591#a4",
+          "37974591#a6",
+          "38517210#a0",
+          "38517210#a8",
+          "38626380#a7",
+          "38626380#a8",
+          "39809112#a2",
+          "39809112#a7",
+          "36734148#a2",
+          "36897180#a11",
+          "PMC12909467:75.s0"
+        ],
+        "fallback": false,
+        "characters": 7414,
+        "writer_prompt_tokens": 5730,
+        "papers": [
+          "39557487",
+          "36924778",
+          "40044127",
+          "38619017",
+          "38749864",
+          "40253593",
+          "38953697",
+          "41259888"
+        ],
+        "read": [
+          "39557487",
+          "36924778",
+          "40044127",
+          "38619017",
+          "38749864",
+          "40253593",
+          "38953697",
+          "41259888",
+          "39809112",
+          "31415087",
+          "38818888"
+        ],
+        "post_slate": [
+          "39809112",
+          "31415087",
+          "38818888"
+        ],
+        "plan": {
+          "policy": "relevance",
+          "slots": 6,
+          "facets": [
+            "fezolinetant 45 mg dosage",
+            "SKYLIGHT 2 trial week 12 results",
+            "vasomotor symptom frequency change",
+            "vasomotor symptom severity change",
+            "PROMIS sleep disturbance score",
+            "hormone therapy unsuitable population"
+          ],
+          "choices": [
+            {
+              "sid": "39557487#a5",
+              "report": "39557487",
+              "relevance": 4.90305334258353,
+              "leads": []
+            },
+            {
+              "sid": "39557487#a4",
+              "report": "39557487",
+              "relevance": 4.600183064274705,
+              "leads": []
+            },
+            {
+              "sid": "36924778#a7",
+              "report": "36924778",
+              "relevance": 4.403212708088638,
+              "leads": []
+            },
+            {
+              "sid": "40044127#a5",
+              "report": "40044127",
+              "relevance": 4.368450679301699,
+              "leads": []
+            },
+            {
+              "sid": "40044127#a4",
+              "report": "40044127",
+              "relevance": 4.2876808974298095,
+              "leads": []
+            },
+            {
+              "sid": "38619017#a6",
+              "report": "38619017",
+              "relevance": 4.273806527151232,
+              "leads": []
+            }
+          ],
+          "unlinked": null
+        },
+        "leads": [
+          {
+            "gap": "Specific week 12 efficacy data for SKYLIGHT 2 trial",
+            "query": "fezolinetant SKYLIGHT 2 week 12 vasomotor frequency"
+          },
+          {
+            "gap": "Week 12 severity change data with standard errors",
+            "query": "fezolinetant SKYLIGHT 2 severity change standard error"
+          },
+          {
+            "gap": "24-week results for hormone therapy unsuitable population",
+            "query": "fezolinetant 24 week hormone therapy unsuitable vasomotor"
+          },
+          {
+            "gap": "PROMIS sleep disturbance outcomes at 24 weeks",
+            "query": "fezolinetant PROMIS sleep disturbance 24 week randomized"
+          },
+          {
+            "gap": "Confidence intervals for frequency and sleep outcomes",
+            "query": "fezolinetant 95 confidence interval vasomotor sleep 24 weeks"
+          },
+          {
+            "gap": "Direct comparison of fezolinetant versus placebo efficacy",
+            "query": "fezolinetant versus placebo vasomotor symptoms randomized trial"
+          }
+        ],
+        "errors": []
+      },
+      "D": {
+        "retained": [
+          "39557487#a5",
+          "40044127#a5",
+          "39557487#a16",
+          "36924778#a15",
+          "40044127#a3",
+          "36924778#a7"
+        ],
+        "expansion": [
+          "39557487#a0",
+          "39557487#a3",
+          "39557487#a5",
+          "39557487#a7",
+          "39557487#a16",
+          "40044127#a2",
+          "40044127#a3",
+          "40044127#a5",
+          "36924778#a2",
+          "36924778#a7",
+          "36924778#a10",
+          "36924778#a13",
+          "36924778#a15",
+          "38749864#a0",
+          "38749864#a7",
+          "38749864#a12",
+          "40253593#a0",
+          "40253593#a2",
+          "38953697#a1",
+          "38953697#a5",
+          "41259888#a5",
+          "41259888#a8",
+          "38563867#a8",
+          "38563867#a11",
+          "37974591#a4",
+          "37974591#a6",
+          "38517210#a0",
+          "38517210#a8",
+          "38626380#a7",
+          "38626380#a8",
+          "39809112#a2",
+          "39809112#a7",
+          "36734148#a2",
+          "36897180#a11",
+          "PMC12909467:75.s0",
+          "38619017#a2"
+        ],
+        "writer": [
+          "39557487#a0",
+          "39557487#a3",
+          "39557487#a5",
+          "39557487#a7",
+          "39557487#a16",
+          "40044127#a2",
+          "40044127#a3",
+          "40044127#a5",
+          "36924778#a2",
+          "36924778#a7",
+          "36924778#a10",
+          "36924778#a13",
+          "36924778#a15",
+          "38749864#a0",
+          "38749864#a7",
+          "38749864#a12",
+          "40253593#a0",
+          "40253593#a2",
+          "38953697#a1",
+          "38953697#a5",
+          "41259888#a5",
+          "41259888#a8",
+          "38563867#a8",
+          "38563867#a11",
+          "37974591#a4",
+          "37974591#a6",
+          "38517210#a0",
+          "38517210#a8",
+          "38626380#a7",
+          "38626380#a8",
+          "39809112#a2",
+          "39809112#a7",
+          "36734148#a2",
+          "36897180#a11",
+          "PMC12909467:75.s0",
+          "38619017#a2"
+        ],
+        "fallback": false,
+        "characters": 7229,
+        "writer_prompt_tokens": 5469,
+        "papers": [
+          "39557487",
+          "40044127",
+          "36924778",
+          "38749864",
+          "40253593",
+          "38953697",
+          "41259888",
+          "38563867"
+        ],
+        "read": [
+          "39557487",
+          "40044127",
+          "36924778",
+          "38749864",
+          "40253593",
+          "38953697",
+          "41259888",
+          "38563867",
+          "39809112",
+          "31415087",
+          "38818888"
+        ],
+        "post_slate": [
+          "39809112",
+          "31415087",
+          "38818888"
+        ],
+        "plan": {
+          "policy": "requirements",
+          "slots": 6,
+          "facets": [
+            "fezolinetant 45 mg dosage",
+            "SKYLIGHT 2 trial week 12 results",
+            "vasomotor symptom frequency change",
+            "vasomotor symptom severity change",
+            "PROMIS sleep disturbance score",
+            "hormone therapy unsuitable population"
+          ],
+          "choices": [
+            {
+              "sid": "39557487#a5",
+              "report": "39557487",
+              "relevance": 4.90305334258353,
+              "leads": [
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.3182414189532219
+                },
+                {
+                  "facet": 1,
+                  "role": "methods",
+                  "gain": 0.3182414189532219
+                },
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 1.9738057904334596
+                },
+                {
+                  "facet": 2,
+                  "role": "methods",
+                  "gain": 1.9738057904334596
+                },
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 1.5199832987738975
+                },
+                {
+                  "facet": 3,
+                  "role": "methods",
+                  "gain": 1.5199832987738975
+                }
+              ]
+            },
+            {
+              "sid": "40044127#a5",
+              "report": "40044127",
+              "relevance": 4.368450679301699,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.6758235002101534
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.6758235002101534
+                },
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.42217381986517666
+                },
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 0.7404152388183985
+                },
+                {
+                  "facet": 4,
+                  "role": "any",
+                  "gain": 1.8114757264271726
+                },
+                {
+                  "facet": 4,
+                  "role": "result",
+                  "gain": 1.8114757264271726
+                }
+              ]
+            },
+            {
+              "sid": "39557487#a16",
+              "report": "39557487",
+              "relevance": 1.662633816684866,
+              "leads": [
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.10957107979868708
+                },
+                {
+                  "facet": 1,
+                  "role": "result",
+                  "gain": 0.10957107979868708
+                },
+                {
+                  "facet": 5,
+                  "role": "any",
+                  "gain": 1.4051361626301542
+                },
+                {
+                  "facet": 5,
+                  "role": "result",
+                  "gain": 1.4051361626301542
+                }
+              ]
+            },
+            {
+              "sid": "36924778#a15",
+              "report": "36924778",
+              "relevance": 2.320670903500287,
+              "leads": [
+                {
+                  "facet": 2,
+                  "role": "result",
+                  "gain": 1.4291682902525145
+                },
+                {
+                  "facet": 3,
+                  "role": "result",
+                  "gain": 1.4291682902525145
+                }
+              ]
+            },
+            {
+              "sid": "40044127#a3",
+              "report": "40044127",
+              "relevance": 1.061423067620171,
+              "leads": [
+                {
+                  "facet": 0,
+                  "role": "any",
+                  "gain": 0.38559956741001766
+                },
+                {
+                  "facet": 0,
+                  "role": "result",
+                  "gain": 0.38559956741001766
+                },
+                {
+                  "facet": 0,
+                  "role": "methods",
+                  "gain": 1.061423067620171
+                },
+                {
+                  "facet": 1,
+                  "role": "methods",
+                  "gain": 0.44200945639581746
+                }
+              ]
+            },
+            {
+              "sid": "36924778#a7",
+              "report": "36924778",
+              "relevance": 4.403212708088638,
+              "leads": [
+                {
+                  "facet": 1,
+                  "role": "any",
+                  "gain": 0.009605604159954595
+                },
+                {
+                  "facet": 2,
+                  "role": "any",
+                  "gain": 0.3053488184361406
+                },
+                {
+                  "facet": 3,
+                  "role": "any",
+                  "gain": 0.7591713100957027
+                }
+              ]
+            }
+          ],
+          "unlinked": []
+        },
+        "leads": [
+          {
+            "gap": "Specific week 12 efficacy data for SKYLIGHT 2 trial",
+            "query": "fezolinetant SKYLIGHT 2 week 12 vasomotor frequency"
+          },
+          {
+            "gap": "Week 12 severity change data with standard errors",
+            "query": "fezolinetant SKYLIGHT 2 severity change standard error"
+          },
+          {
+            "gap": "24-week results for hormone therapy unsuitable population",
+            "query": "fezolinetant 24 week hormone therapy unsuitable vasomotor"
+          },
+          {
+            "gap": "PROMIS sleep disturbance outcomes at 24 weeks",
+            "query": "fezolinetant PROMIS sleep disturbance 24 week randomized"
+          },
+          {
+            "gap": "Confidence intervals for frequency and sleep outcomes",
+            "query": "fezolinetant 95 confidence interval vasomotor sleep 24 weeks"
+          },
+          {
+            "gap": "Direct comparison of fezolinetant versus placebo efficacy",
+            "query": "fezolinetant versus placebo vasomotor symptoms randomized trial"
+          }
+        ],
+        "errors": []
+      }
+    },
+    "comparison": {
+      "retained": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 3
+      },
+      "writer": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 33
+      },
+      "papers": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 7
+      },
+      "read": {
+        "same_order": false,
+        "same_set": false,
+        "overlap": 10
+      },
+      "post_slate": {
+        "same_order": true,
+        "same_set": true,
+        "overlap": 3
+      }
+    },
+    "same_leads": true
+  }
+]

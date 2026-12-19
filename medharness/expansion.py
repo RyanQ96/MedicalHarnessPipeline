@@ -54,6 +54,12 @@ def expand(llm, question, queries, cfg):
 def update_window(harness, state, cfg, studies=None):
     """Carry exact citations forward and reserve the other slots for newly acquired evidence."""
     previous = list(dict.fromkeys(i for a in state.answer for i in a["spans"]))
+    retention = {}
+    if cfg.get("retention"):
+        from .retention import protect
+        plan = protect(state, cfg["retention"], min(6, cfg.get("spans", 36)))
+        previous = [r["sid"] for r in plan["choices"]]
+        retention["retention_plan"] = plan
     texts = {state.spans[sid]["text"] for sid in state.evidence + previous}
     old = set(state.evidence)
     if studies is not None:
@@ -81,7 +87,7 @@ def update_window(harness, state, cfg, studies=None):
     order = {sp["id"]: i for key in keys for i, sp in enumerate(harness.spans_of(state.docs[key]))}
     extra = chosen[len(previous):]
     state.evidence = sorted(chosen, key=lambda sid: (keys.index(state.spans[sid]["key"]), order[sid]))
-    return dict(candidates=len(candidates), pool=list(dict.fromkeys(keys + [d["key"] for d in articles])),
+    return dict(**retention, candidates=len(candidates), pool=list(dict.fromkeys(keys + [d["key"] for d in articles])),
                 # A later verifier can append citations to the live evidence list.
                 spans=list(state.evidence), retained=previous,
                 acquired=[sid for sid in extra if sid not in old],

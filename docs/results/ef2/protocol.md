@@ -1,0 +1,12 @@
+# Evidence-first study 2 | Does the retention decision need a requirements map?
+
+Freeze before reading this independent six-question panel. Each question targets bounded clinical effects in two studies. Require 12 distinct PubMed reports excluded from prior reference lists. The author checks citations against the local index. Team references are provisional. These questions deliberately exercise the route where discarding old passages changed writer input. They cannot measure overall performance. No training, historical label transfer, change in model prompts or promotion.
+
+Use all six questions regardless of route or output. Plan and retrieve live once per question. Run A, C, W and D on the identical initial state, rotating order. Use the same configuration, deterministic request reuse and charging as study 1. No answer-derived features or reference answers during W/D selection. Keep existing expansion leads, reader, verifier, budget, reconciliation and late selection. Count draft use, retained IDs, actual line counts, late fallbacks, truncations and full logical tokens. No claims about live latency from this panel.
+
+- A writes one early answer, protects its citations and admits checked draft claims.
+- C uses no draft and no protected lines.
+- W uses no draft and protects up to six original lines according to overlap with the raw question, weighted by inverse frequency within the window.
+- D has the same eligible lines, cap and total budget as W. Rank by marginal coverage of planner facets with a bonus for explicit result or methods cues. Use raw relevance for tie-breaking. Record each proposal and source ID. These are leads only. Neither a matched phrase nor an uncited condition confirms a finding.
+
+Primary comparison D minus W tests the proposed selection rule. C minus A, W minus C and D minus C are secondary. Report the paired changes in targets credited by both masked readers with complete independent sentence support, individual sentence support, cross-paper attribution, empty answers, costs and failures. Same two-reader rubric as study 1, new masked IDs and fresh judgments, seed 781342. Do not pool cohorts. A positive result requires additional grounded targets without extra unsupported sentences or empty answers. Inspect regressions before any promotion. This is a first, budgeted retention test. It cannot isolate effects of each feature of D or establish that late writing alone works.
