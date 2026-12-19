@@ -1,4 +1,4 @@
-"""Check the archived per-question rows and prepare the W12–W18 dashboard."""
+"""Check the archived per-question rows and prepare the W12–W19 dashboard."""
 
 import csv
 import json
@@ -109,8 +109,14 @@ def _replay(totals):
 
 def aggregate():
     """Return the internal scorecards. The blinded clinician page is built separately."""
+    if __package__:
+        from . import verification
+    else:
+        import verification
+
     result = {}
     for w in range(12, 19):
         source = json.loads((RESULTS / f"w{w}/summary.json").read_text(encoding="utf8"))
         result[str(w)] = _replay(source) if w == 15 else _paired(w, source)
+    result.update(verification.scorecards())
     return result

@@ -1,4 +1,4 @@
-"""Embed self-contained, read-only versions of the seven experiment notebooks."""
+"""Embed self-contained, read-only versions of the experiment notebooks."""
 
 from base64 import b64decode, b64encode
 import gzip
@@ -37,7 +37,7 @@ def rebuild():
     if Path.cwd().resolve() != REPO:
         raise ValueError("Run --refresh-books from the repository root")
     sys.path.insert(0, str(REPO))
-    from docs.dashboard import drafts
+    from docs.dashboard import drafts, verification
     from scripts import w12_page, w13_page, w14_page, w15_page, w16_page, w17_page
 
     def read(w, stem):
@@ -56,6 +56,7 @@ def rebuild():
         "16": w16_page.build(),
         "17": w17_page.build(),
         "18": drafts.notebook(),
+        **{panel: verification.notebook(panel) for panel in verification.PANELS},
     }
     books = {}
     for week, page in pages.items():

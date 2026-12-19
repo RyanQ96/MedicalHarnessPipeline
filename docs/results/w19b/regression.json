@@ -1,0 +1,349 @@
+{
+  "qid": "W16_EXT_06",
+  "question": "For acute Clostridium difficile infection, did two randomized trials agree on whether ten days of oral fidaxomicin was noninferior to oral vancomycin for clinical cure? Compare the 2011 phase 3 report in adults with the 2012 report from Europe, Canada and the United States. Give the cure percentage for each drug and the noninferiority finding in both the modified intention-to-treat and per-protocol analyses of each trial.",
+  "arms": {
+    "F": {
+      "answer": [
+        {
+          "text": "In the 2011 North American trial, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).",
+          "spans": [
+            "21288078#a8"
+          ]
+        },
+        {
+          "text": "In the 2011 North American trial, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).",
+          "spans": [
+            "21288078#a8"
+          ]
+        },
+        {
+          "text": "In the 2012 multinational trial, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (87.7% vs 86.8%).",
+          "spans": [
+            "22321770#a14"
+          ]
+        },
+        {
+          "text": "In the 2012 multinational trial, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (91.7% vs 90.6%).",
+          "spans": [
+            "22321770#a13"
+          ]
+        }
+      ],
+      "refs": {
+        "21288078#a8": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "The rates of clinical cure with fidaxomicin were noninferior to those with vancomycin in both the modified intention-to-treat analysis (88.2% with fidaxomicin and 85.8% with vancomycin) and the per-protocol analysis (92.1% and 89.8%, respectively)."
+        },
+        "22321770#a14": {
+          "title": "Fidaxomicin versus vancomycin for infection with Clostridium difficile in Europe, Canada, and the USA: a double-blind, non-inferiority, randomised controlled trial.",
+          "excerpt": "Non-inferiority was also shown for clinical cure in the mITT population, with 221 (87·7%) of 252 patients given fidaxomicin and 223 (86·8%) of 257 given vancomycin cured (one-sided 97·5% CI -4·9%)."
+        },
+        "22321770#a13": {
+          "title": "Fidaxomicin versus vancomycin for infection with Clostridium difficile in Europe, Canada, and the USA: a double-blind, non-inferiority, randomised controlled trial.",
+          "excerpt": "198 (91·7%) of 216 patients in the per-protocol population given fidaxomicin achieved clinical cure, compared with 213 (90·6%) of 235 given vancomycin, meeting the criterion for non-inferiority (one-sided 97·5% CI -4·3%)."
+        }
+      }
+    },
+    "A": {
+      "answer": [
+        {
+          "text": "In the trial, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).",
+          "spans": [
+            "21288078#a8",
+            "21288078#a2",
+            "21288078#a3"
+          ],
+          "support": "full",
+          "reason": "Excerpt confirms noninferior clinical cure rates (88.2% vs 85.8%) in modified intention-to-treat analysis, matching sentence exactly.",
+          "overreach": false
+        },
+        {
+          "text": "In the trial, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).",
+          "spans": [
+            "21288078#a8",
+            "21288078#a2",
+            "21288078#a7"
+          ],
+          "support": "full",
+          "reason": "Excerpt confirms fidaxomicin's clinical cure rate (92.1%) was noninferior to vancomycin (89.8%) in the per-protocol analysis, matching the sentence exactly.",
+          "overreach": false
+        }
+      ],
+      "refs": {
+        "21288078#a8": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "The rates of clinical cure with fidaxomicin were noninferior to those with vancomycin in both the modified intention-to-treat analysis (88.2% with fidaxomicin and 85.8% with vancomycin) and the per-protocol analysis (92.1% and 89.8%, respectively)."
+        },
+        "21288078#a2": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "This phase 3 clinical trial compared the efficacy and safety of fidaxomicin with those of vancomycin in treating C. difficile infection."
+        },
+        "21288078#a3": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "METHODS: Adults with acute symptoms of C. difficile infection and a positive result on a stool toxin test were eligible for study entry."
+        },
+        "21288078#a7": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "RESULTS: A total of 629 patients were enrolled, of whom 548 (87.1%) could be evaluated for the per-protocol analysis."
+        }
+      },
+      "actions": {
+        "A1": "narrow",
+        "A2": "narrow",
+        "A3": "omit",
+        "A4": "omit"
+      },
+      "stats": {
+        "calls": 9,
+        "tokens": 7608,
+        "sentences": 2,
+        "supported": 2,
+        "multi_sentences": 0,
+        "multi_supported": 0,
+        "overreach": 0,
+        "empty": 0,
+        "readbacks": 4,
+        "study_descriptors": 0,
+        "usable_descriptors": 0,
+        "identity_attempts": 0,
+        "identity": 0,
+        "narrow": 2,
+        "omit": 2
+      }
+    },
+    "M": {
+      "answer": [
+        {
+          "text": "In the trial, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).",
+          "spans": [
+            "21288078#a8",
+            "21288078#a2",
+            "21288078#a3"
+          ],
+          "support": "full",
+          "reason": "Excerpt confirms noninferior clinical cure rates (88.2% vs 85.8%) in modified intention-to-treat analysis, matching sentence exactly.",
+          "overreach": false
+        },
+        {
+          "text": "In the trial, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).",
+          "spans": [
+            "21288078#a8",
+            "21288078#a2",
+            "21288078#a7"
+          ],
+          "support": "full",
+          "reason": "Excerpt confirms fidaxomicin's clinical cure rate (92.1%) was noninferior to vancomycin (89.8%) in the per-protocol analysis, matching the sentence exactly.",
+          "overreach": false
+        }
+      ],
+      "refs": {
+        "21288078#a8": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "The rates of clinical cure with fidaxomicin were noninferior to those with vancomycin in both the modified intention-to-treat analysis (88.2% with fidaxomicin and 85.8% with vancomycin) and the per-protocol analysis (92.1% and 89.8%, respectively)."
+        },
+        "21288078#a2": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "This phase 3 clinical trial compared the efficacy and safety of fidaxomicin with those of vancomycin in treating C. difficile infection."
+        },
+        "21288078#a3": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "METHODS: Adults with acute symptoms of C. difficile infection and a positive result on a stool toxin test were eligible for study entry."
+        },
+        "21288078#a7": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "RESULTS: A total of 629 patients were enrolled, of whom 548 (87.1%) could be evaluated for the per-protocol analysis."
+        }
+      },
+      "actions": {
+        "A1": "narrow",
+        "A2": "narrow",
+        "A3": "omit",
+        "A4": "omit"
+      },
+      "stats": {
+        "calls": 9,
+        "tokens": 7608,
+        "sentences": 2,
+        "supported": 2,
+        "multi_sentences": 0,
+        "multi_supported": 0,
+        "overreach": 0,
+        "empty": 0,
+        "readbacks": 4,
+        "study_descriptors": 0,
+        "usable_descriptors": 0,
+        "identity_attempts": 0,
+        "identity": 0,
+        "narrow": 2,
+        "omit": 2
+      }
+    },
+    "I": {
+      "answer": [
+        {
+          "text": "In the trial, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).",
+          "spans": [
+            "21288078#a8",
+            "21288078#a2",
+            "21288078#a3"
+          ],
+          "support": "full",
+          "reason": "Excerpt confirms noninferior clinical cure rates (88.2% vs 85.8%) in modified intention-to-treat analysis, matching sentence exactly.",
+          "overreach": false
+        },
+        {
+          "text": "In the trial, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).",
+          "spans": [
+            "21288078#a8",
+            "21288078#a2",
+            "21288078#a7"
+          ],
+          "support": "full",
+          "reason": "Excerpt confirms fidaxomicin's clinical cure rate (92.1%) was noninferior to vancomycin (89.8%) in the per-protocol analysis, matching the sentence exactly.",
+          "overreach": false
+        }
+      ],
+      "refs": {
+        "21288078#a8": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "The rates of clinical cure with fidaxomicin were noninferior to those with vancomycin in both the modified intention-to-treat analysis (88.2% with fidaxomicin and 85.8% with vancomycin) and the per-protocol analysis (92.1% and 89.8%, respectively)."
+        },
+        "21288078#a2": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "This phase 3 clinical trial compared the efficacy and safety of fidaxomicin with those of vancomycin in treating C. difficile infection."
+        },
+        "21288078#a3": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "METHODS: Adults with acute symptoms of C. difficile infection and a positive result on a stool toxin test were eligible for study entry."
+        },
+        "21288078#a7": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "RESULTS: A total of 629 patients were enrolled, of whom 548 (87.1%) could be evaluated for the per-protocol analysis."
+        }
+      },
+      "actions": {
+        "A1": "narrow",
+        "A2": "narrow",
+        "A3": "omit",
+        "A4": "omit"
+      },
+      "stats": {
+        "calls": 11,
+        "tokens": 8301,
+        "sentences": 2,
+        "supported": 2,
+        "multi_sentences": 0,
+        "multi_supported": 0,
+        "overreach": 0,
+        "empty": 0,
+        "readbacks": 4,
+        "study_descriptors": 2,
+        "usable_descriptors": 1,
+        "identity_attempts": 2,
+        "identity": 0,
+        "narrow": 2,
+        "omit": 2
+      }
+    },
+    "P": {
+      "answer": [
+        {
+          "text": "In the trial, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).",
+          "spans": [
+            "21288078#a8",
+            "21288078#a2",
+            "21288078#a3"
+          ],
+          "support": "full",
+          "reason": "Excerpt confirms noninferior clinical cure rates (88.2% vs 85.8%) in modified intention-to-treat analysis, matching sentence exactly.",
+          "overreach": false
+        },
+        {
+          "text": "In the trial, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).",
+          "spans": [
+            "21288078#a8",
+            "21288078#a2",
+            "21288078#a7"
+          ],
+          "support": "full",
+          "reason": "Excerpt confirms fidaxomicin's clinical cure rate (92.1%) was noninferior to vancomycin (89.8%) in the per-protocol analysis, matching the sentence exactly.",
+          "overreach": false
+        },
+        {
+          "text": "In the trial in Europe, USA and Canada, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (87.7% vs 86.8%).",
+          "spans": [
+            "22321770#a14",
+            "22321770#a2"
+          ],
+          "support": "full",
+          "reason": "Excerpt confirms fidaxomicin clinical cure rate of 87.7% vs vancomycin 86.8% in mITT population, with non-inferiority demonstrated via one-sided 97.5% CI (-4.9%), consistent with sentence.",
+          "overreach": false
+        },
+        {
+          "text": "In the trial in Europe, USA and Canada, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (91.7% vs 90.6%).",
+          "spans": [
+            "22321770#a13",
+            "22321770#a2"
+          ],
+          "support": "full",
+          "reason": "Excerpt r1 directly reports clinical cure rates of 91.7% (fidaxomicin) vs 90.6% (vancomycin) in the per-protocol analysis and confirms non-inferiority with a one-sided 97.5% CI of -4.3%, matching the sentence's claims on rates, population, and non-inferiority conclusion.",
+          "overreach": false
+        }
+      ],
+      "refs": {
+        "21288078#a8": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "The rates of clinical cure with fidaxomicin were noninferior to those with vancomycin in both the modified intention-to-treat analysis (88.2% with fidaxomicin and 85.8% with vancomycin) and the per-protocol analysis (92.1% and 89.8%, respectively)."
+        },
+        "21288078#a2": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "This phase 3 clinical trial compared the efficacy and safety of fidaxomicin with those of vancomycin in treating C. difficile infection."
+        },
+        "21288078#a3": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "METHODS: Adults with acute symptoms of C. difficile infection and a positive result on a stool toxin test were eligible for study entry."
+        },
+        "21288078#a7": {
+          "title": "Fidaxomicin versus vancomycin for Clostridium difficile infection.",
+          "excerpt": "RESULTS: A total of 629 patients were enrolled, of whom 548 (87.1%) could be evaluated for the per-protocol analysis."
+        },
+        "22321770#a14": {
+          "title": "Fidaxomicin versus vancomycin for infection with Clostridium difficile in Europe, Canada, and the USA: a double-blind, non-inferiority, randomised controlled trial.",
+          "excerpt": "Non-inferiority was also shown for clinical cure in the mITT population, with 221 (87·7%) of 252 patients given fidaxomicin and 223 (86·8%) of 257 given vancomycin cured (one-sided 97·5% CI -4·9%)."
+        },
+        "22321770#a2": {
+          "title": "Fidaxomicin versus vancomycin for infection with Clostridium difficile in Europe, Canada, and the USA: a double-blind, non-inferiority, randomised controlled trial.",
+          "excerpt": "METHODS: In this multicentre, double-blind, randomised, non-inferiority trial, we enrolled patients from 45 sites in Europe and 41 sites in the USA and Canada between April 19, 2007, and Dec 11, 2009."
+        },
+        "22321770#a13": {
+          "title": "Fidaxomicin versus vancomycin for infection with Clostridium difficile in Europe, Canada, and the USA: a double-blind, non-inferiority, randomised controlled trial.",
+          "excerpt": "198 (91·7%) of 216 patients in the per-protocol population given fidaxomicin achieved clinical cure, compared with 213 (90·6%) of 235 given vancomycin, meeting the criterion for non-inferiority (one-sided 97·5% CI -4·3%)."
+        }
+      },
+      "actions": {
+        "A1": "narrow",
+        "A2": "narrow",
+        "A3": "identity",
+        "A4": "identity"
+      },
+      "stats": {
+        "calls": 12,
+        "tokens": 7400,
+        "sentences": 4,
+        "supported": 4,
+        "multi_sentences": 0,
+        "multi_supported": 0,
+        "overreach": 0,
+        "empty": 0,
+        "readbacks": 2,
+        "study_descriptors": 2,
+        "usable_descriptors": 1,
+        "identity_attempts": 2,
+        "identity": 2,
+        "narrow": 2,
+        "omit": 0
+      }
+    }
+  },
+  "excluded_from_totals": true
+}

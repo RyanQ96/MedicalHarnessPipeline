@@ -2,16 +2,17 @@
 const lib = (() => {
   const records = D.library;
   const isOfficial = x => x.cohort === 'SPARK';
-  const ordinary = records.filter(x=>!x.control);
+  const ordinary = records.filter(x=>!x.control && !x.component);
+  const components = records.filter(x=>x.component);
   const examples = ordinary.filter(isOfficial);
   const trials = records.filter(x=>x.control);
   const get = sel => document.querySelector(sel);
   const esc = v => String(v??'').replace(/[&<>"']/g, c=>({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
   const unique = a => [...new Set(a)];
   const opt = (key,text,active) => `<option value="${esc(key)}" ${active?'selected':''}>${esc(text)}</option>`;
-  const types = [['all','All research questions'],['official','SPARK · competition'],['project','MedHarness · project'],['test','Verifier checks only']];
+  const types = [['all','End-to-end questions'],['official','SPARK · competition'],['project','MedHarness · project'],['component','W19 & W19B · Verification'],['test','W15 · Test claims']];
   const state = {filter:'all',cohort:'',query:'',active:'',seq:0};
-  const allowed = item => (state.filter==='test' ? item.control : !item.control)
+  const allowed = item => (state.filter==='test' ? item.control : state.filter==='component' ? item.component : !item.control && !item.component)
     && (state.filter!=='official'||isOfficial(item))
     && (state.filter!=='project'||!isOfficial(item))
     && (!state.cohort || item.cohort===state.cohort)
@@ -22,7 +23,7 @@ const lib = (() => {
       <h1>Questions, answers &amp; references</h1>
       <p class="qaIntro">Trace the origin of each question, read the sample or local reference, and open the evidence cited by each answer. This unblinded collection is for discussion after independent review.</p>
       <div class="qaPills">
-        ${types.map(([k,t],i)=>`<button data-filter="${k}" aria-pressed="${state.filter===k}">${t} <b>${[ordinary.length,examples.length,ordinary.length-examples.length,trials.length][i]}</b></button>`).join('')}
+        ${types.map(([k,t],i)=>`<button data-filter="${k}" aria-pressed="${state.filter===k}">${t} <b>${[ordinary.length,examples.length,ordinary.length-examples.length,components.length,trials.length][i]}</b></button>`).join('')}
       </div>
       <div class="qaGrid">
         <aside class="qaList">
@@ -46,14 +47,14 @@ const lib = (() => {
   function rows(q,items,mark){
     return items.map((entry,n)=>{
       const cited=entry.refs.map(i=>q.references[i]);
-      const refs=cited.length?`<details class="qaRefs"><summary>View references · ${cited.length}</summary>${cited.map(source).join('')}</details>`:'<div class="hint">No excerpt attached to this record.</div>';
+      const refs=!cited.length&&q.component&&mark==='T'?'':cited.length?`<details class="qaRefs"><summary>View references · ${cited.length}</summary>${cited.map(source).join('')}</details>`:'<div class="hint">No excerpt attached to this record.</div>';
       return `<div class="qaSentence"><span>${mark}${n+1}</span><div>${esc(entry.text)}${refs}</div></div>`;
     }).join('');
   }
   function render(q,choice) {
     const sp=isOfficial(q);
     const tone=q.control?'check':sp?'spark':'internal';
-    const badge=q.control?'Synthetic verifier check':sp?'Competition question':'MedHarness question · '+q.cohort;
+    const badge=q.component?q.cohort+' · Verification study':q.control?'Synthetic verifier check':sp?'Competition question':'MedHarness question · '+q.cohort;
     const intro = `<div class="qaOrigin"><b class="${tone}">${esc(badge)}</b><code>${esc(q.id)}</code></div>
       <h2>${esc(q.question)}</h2>
       <p class="hint">${esc(q.origin)}${q.note?' · '+esc(q.note):''}</p>`;
@@ -67,10 +68,10 @@ const lib = (() => {
       <p class="hint">${sp?'The team derived these targets from the example for local scoring. SPARK supplied the prose above.':'The team prepared these provisional targets for internal evaluation.'} The excerpts show the evidence available for review. Other sources may support the same claim.</p>
       ${rows(q,q.targets,'T')}</details>`:'';
     const answer=q.answers.length?`<section class="qaPanel" id="qaOutput">
-       <div class="qaOrigin"><b class="${q.control?'check':'internal'}">${q.control?'May be deliberately incorrect':'MedHarness · generated output'}</b></div>
-       <div class="qaPair"><h3>${q.control?'Test claims':'Recorded answers'} · ${q.answers.length}</h3>
+       <div class="qaOrigin"><b class="${q.control?'check':'internal'}">${q.component?'MedHarness · component study':q.control?'May be deliberately incorrect':'MedHarness · generated output'}</b></div>
+       <div class="qaPair"><h3>${q.component?'Input and verified outputs':q.control?'Test claims':'Recorded answers'} · ${q.answers.length}</h3>
          ${q.answers.length>1?'<label class="qaCompare"><input id="qaCompare" type="checkbox"> Compare two</label>':''}</div>
-       <p class="hint">${q.control?'These claims are intended to challenge a verifier. They must not be used as medical guidance.':'Each entry retains its run label. Some variants reuse the same answer. Round labels below refer to answer generation, independently of the question source.'}</p>
+       <p class="hint">${q.component?'Compare F with any output to see which details survived verification.':q.control?'These claims are intended to challenge a verifier. They must not be used as medical guidance.':'Each entry retains its run label. Some variants reuse the same answer. Round labels below refer to answer generation, independently of the question source.'}</p>
        <div id="qaAnswers"><div id="qaLeft"></div><div id="qaRight" hidden></div></div></section>`:'<p>No system response was preserved for this question.</p>';
     get('#qaView').innerHTML=intro+sample+targets+answer;
     if(!q.answers.length) return;
@@ -144,7 +145,7 @@ const lib = (() => {
   }
   function start(id,choice){
     const item=records.find(r=>r.id===id);
-    if(item&&!allowed(item)){state.filter=item.control?'test':'all';state.cohort='';state.query='';get('#qaSearch').value='';}
+    if(item&&!allowed(item)){state.filter=item.component?'component':item.control?'test':'all';state.cohort='';state.query='';get('#qaSearch').value='';}
     const sync=()=>document.querySelectorAll('.qa [data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===state.filter)));
     function update(active,initial) {
       const choices=rail();

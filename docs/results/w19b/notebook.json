@@ -1,0 +1,1146 @@
+{
+  "questions": [
+    {
+      "id": "W19B_EXT_01",
+      "question": "In cystic fibrosis with a G551D-CFTR mutation, how many percentage points greater was the change from baseline through week 24 in percent predicted FEV1 with ivacaftor than with placebo? Compare the 2011 report enrolling participants aged 12 or older and the 2013 report enrolling children aged 6 to 11.",
+      "targets": [
+        "In the 2011 report, the change from baseline through week 24 in percent predicted FEV1 was 10.6 percentage points greater with ivacaftor than with placebo.",
+        "In the 2013 report, the change from baseline through week 24 in percent predicted FEV1 was 12.5 percentage points greater with ivacaftor than with placebo."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "22047557#a4"
+              ],
+              "text": "In the 2011 trial, the change from baseline through week 24 in percent predicted FEV1 was 10.6 percentage points greater with ivacaftor than with placebo."
+            },
+            {
+              "spans": [
+                "23590265#a3"
+              ],
+              "text": "In the 2013 trial, the change from baseline through week 24 in percent predicted FEV1 was 12.5 percentage points greater with ivacaftor than with placebo."
+            }
+          ],
+          "refs": {
+            "22047557#a4": {
+              "title": "A CFTR potentiator in patients with cystic fibrosis and the G551D mutation.",
+              "excerpt": "RESULTS: The change from baseline through week 24 in the percent of predicted FEV(1) was greater by 10.6 percentage points in the ivacaftor group than in the placebo group (P<0.001)."
+            },
+            "23590265#a3": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "MEASUREMENTS AND MAIN RESULTS: Despite near-normal mean baseline values in FEV1, patients receiving ivacaftor had a significant increase in percent predicted FEV1 from baseline through Week 24 versus placebo group (treatment effect, 12.5 percentage points; P < 0.001)."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "In patients aged 6-11 years, ivacaftor increased percent predicted FEV1 by 12.5 percentage points versus placebo through Week 24.",
+              "spans": [
+                "23590265#a3",
+                "23590265#a1",
+                "23590265#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 12.5 percentage point increase in percent predicted FEV1 for ivacaftor vs. placebo in patients aged 6–11 years with G551D-CFTR mutation through Week 24, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "23590265#a3": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "MEASUREMENTS AND MAIN RESULTS: Despite near-normal mean baseline values in FEV1, patients receiving ivacaftor had a significant increase in percent predicted FEV1 from baseline through Week 24 versus placebo group (treatment effect, 12.5 percentage points; P < 0.001)."
+            },
+            "23590265#a1": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "OBJECTIVES: This randomized, double-blind, placebo-controlled trial evaluated ivacaftor in patients with cystic fibrosis aged 6-11 years with a G551D-CFTR mutation on at least one allele."
+            },
+            "23590265#a2": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "METHODS: Patients were randomly assigned to receive ivacaftor administered orally at 150 mg (n = 26) or placebo (n = 26) every 12 hours for 48 weeks in addition to existing prescribed cystic fibrosis therapies."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "M": {
+          "answer": [
+            {
+              "text": "In patients aged 6-11 years, ivacaftor increased percent predicted FEV1 by 12.5 percentage points versus placebo through Week 24.",
+              "spans": [
+                "23590265#a3",
+                "23590265#a1",
+                "23590265#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 12.5 percentage point increase in percent predicted FEV1 for ivacaftor vs. placebo in patients aged 6–11 years with G551D-CFTR mutation through Week 24, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "23590265#a3": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "MEASUREMENTS AND MAIN RESULTS: Despite near-normal mean baseline values in FEV1, patients receiving ivacaftor had a significant increase in percent predicted FEV1 from baseline through Week 24 versus placebo group (treatment effect, 12.5 percentage points; P < 0.001)."
+            },
+            "23590265#a1": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "OBJECTIVES: This randomized, double-blind, placebo-controlled trial evaluated ivacaftor in patients with cystic fibrosis aged 6-11 years with a G551D-CFTR mutation on at least one allele."
+            },
+            "23590265#a2": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "METHODS: Patients were randomly assigned to receive ivacaftor administered orally at 150 mg (n = 26) or placebo (n = 26) every 12 hours for 48 weeks in addition to existing prescribed cystic fibrosis therapies."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "I": {
+          "answer": [
+            {
+              "text": "In patients aged 6-11 years, ivacaftor increased percent predicted FEV1 by 12.5 percentage points versus placebo through Week 24.",
+              "spans": [
+                "23590265#a3",
+                "23590265#a1",
+                "23590265#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 12.5 percentage point increase in percent predicted FEV1 for ivacaftor vs. placebo in patients aged 6–11 years with G551D-CFTR mutation through Week 24, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "23590265#a3": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "MEASUREMENTS AND MAIN RESULTS: Despite near-normal mean baseline values in FEV1, patients receiving ivacaftor had a significant increase in percent predicted FEV1 from baseline through Week 24 versus placebo group (treatment effect, 12.5 percentage points; P < 0.001)."
+            },
+            "23590265#a1": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "OBJECTIVES: This randomized, double-blind, placebo-controlled trial evaluated ivacaftor in patients with cystic fibrosis aged 6-11 years with a G551D-CFTR mutation on at least one allele."
+            },
+            "23590265#a2": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "METHODS: Patients were randomly assigned to receive ivacaftor administered orally at 150 mg (n = 26) or placebo (n = 26) every 12 hours for 48 weeks in addition to existing prescribed cystic fibrosis therapies."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "P": {
+          "answer": [
+            {
+              "text": "In patients aged 6-11 years, ivacaftor increased percent predicted FEV1 by 12.5 percentage points versus placebo through Week 24.",
+              "spans": [
+                "23590265#a3",
+                "23590265#a1",
+                "23590265#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 12.5 percentage point increase in percent predicted FEV1 for ivacaftor vs. placebo in patients aged 6–11 years with G551D-CFTR mutation through Week 24, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "23590265#a3": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "MEASUREMENTS AND MAIN RESULTS: Despite near-normal mean baseline values in FEV1, patients receiving ivacaftor had a significant increase in percent predicted FEV1 from baseline through Week 24 versus placebo group (treatment effect, 12.5 percentage points; P < 0.001)."
+            },
+            "23590265#a1": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "OBJECTIVES: This randomized, double-blind, placebo-controlled trial evaluated ivacaftor in patients with cystic fibrosis aged 6-11 years with a G551D-CFTR mutation on at least one allele."
+            },
+            "23590265#a2": {
+              "title": "Efficacy and safety of ivacaftor in patients aged 6 to 11 years with cystic fibrosis with a G551D mutation.",
+              "excerpt": "METHODS: Patients were randomly assigned to receive ivacaftor administered orally at 150 mg (n = 26) or placebo (n = 26) every 12 hours for 48 weeks in addition to existing prescribed cystic fibrosis therapies."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        }
+      }
+    },
+    {
+      "id": "W19B_EXT_02",
+      "question": "For previously untreated advanced clear-cell renal-cell carcinoma, what hazard ratio for death did each combination achieve versus sunitinib? Compare the 2018 report on nivolumab plus ipilimumab in the intermediate- and poor-risk population and the 2019 report on pembrolizumab plus axitinib in the intention-to-treat population at the first interim analysis.",
+      "targets": [
+        "In the 2018 report, among intermediate- and poor-risk patients, the hazard ratio for death with nivolumab plus ipilimumab versus sunitinib was 0.63.",
+        "In the 2019 report, the hazard ratio for death with pembrolizumab plus axitinib versus sunitinib was 0.53."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "29562145#a5"
+              ],
+              "text": "In the 2018 trial, among intermediate- and poor-risk patients, the hazard ratio for death with nivolumab plus ipilimumab versus sunitinib was 0.63."
+            },
+            {
+              "spans": [
+                "30779529#a6"
+              ],
+              "text": "In the 2019 trial, the hazard ratio for death with pembrolizumab plus axitinib versus sunitinib was 0.53."
+            }
+          ],
+          "refs": {
+            "29562145#a5": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "At a median follow-up of 25.2 months in intermediate- and poor-risk patients, the 18-month overall survival rate was 75% (95% confidence interval [CI], 70 to 78) with nivolumab plus ipilimumab and 60% (95% CI, 55 to 65) with sunitinib; the median overall survival was not reached with nivolumab plus ipilimumab versus 26.0 months with sunitinib (hazard ratio for death, 0.63; P<0.001)."
+            },
+            "30779529#a6": {
+              "title": "Pembrolizumab plus Axitinib versus Sunitinib for Advanced Renal-Cell Carcinoma.",
+              "excerpt": "RESULTS: After a median follow-up of 12.8 months, the estimated percentage of patients who were alive at 12 months was 89.9% in the pembrolizumab-axitinib group and 78.3% in the sunitinib group (hazard ratio for death, 0.53; 95% confidence interval [CI], 0.38 to 0.74; P<0.0001)."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "In intermediate- and poor-risk patients, the hazard ratio for death with nivolumab plus ipilimumab versus sunitinib was 0.63.",
+              "spans": [
+                "29562145#a5",
+                "29562145#a1",
+                "29562145#a2",
+                "29562145#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt directly reports hazard ratio for death (0.63) in intermediate- and poor-risk patients comparing nivolumab plus ipilimumab to sunitinib, with statistical significance (P<0.001) and context of median follow-up and survival rates."
+            }
+          ],
+          "refs": {
+            "29562145#a5": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "At a median follow-up of 25.2 months in intermediate- and poor-risk patients, the 18-month overall survival rate was 75% (95% confidence interval [CI], 70 to 78) with nivolumab plus ipilimumab and 60% (95% CI, 55 to 65) with sunitinib; the median overall survival was not reached with nivolumab plus ipilimumab versus 26.0 months with sunitinib (hazard ratio for death, 0.63; P<0.001)."
+            },
+            "29562145#a1": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "This phase 3 trial compared nivolumab plus ipilimumab with sunitinib for previously untreated clear-cell advanced renal-cell carcinoma."
+            },
+            "29562145#a2": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "METHODS: We randomly assigned adults in a 1:1 ratio to receive either nivolumab (3 mg per kilogram of body weight) plus ipilimumab (1 mg per kilogram) intravenously every 3 weeks for four doses, followed by nivolumab (3 mg per kilogram) every 2 weeks, or sunitinib (50 mg) orally once daily for 4 weeks (6-week cycle)."
+            },
+            "29562145#a3": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "The coprimary end points were overall survival (alpha level, 0.04), objective response rate (alpha level, 0.001), and progression-free survival (alpha level, 0.009) among patients with intermediate or poor prognostic risk."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            0
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "omit"
+          }
+        },
+        "M": {
+          "answer": [
+            {
+              "text": "In intermediate- and poor-risk patients, the hazard ratio for death with nivolumab plus ipilimumab versus sunitinib was 0.63.",
+              "spans": [
+                "29562145#a5",
+                "29562145#a1",
+                "29562145#a2",
+                "29562145#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt directly reports hazard ratio for death (0.63) in intermediate- and poor-risk patients comparing nivolumab plus ipilimumab to sunitinib, with statistical significance (P<0.001) and context of median follow-up and survival rates."
+            }
+          ],
+          "refs": {
+            "29562145#a5": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "At a median follow-up of 25.2 months in intermediate- and poor-risk patients, the 18-month overall survival rate was 75% (95% confidence interval [CI], 70 to 78) with nivolumab plus ipilimumab and 60% (95% CI, 55 to 65) with sunitinib; the median overall survival was not reached with nivolumab plus ipilimumab versus 26.0 months with sunitinib (hazard ratio for death, 0.63; P<0.001)."
+            },
+            "29562145#a1": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "This phase 3 trial compared nivolumab plus ipilimumab with sunitinib for previously untreated clear-cell advanced renal-cell carcinoma."
+            },
+            "29562145#a2": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "METHODS: We randomly assigned adults in a 1:1 ratio to receive either nivolumab (3 mg per kilogram of body weight) plus ipilimumab (1 mg per kilogram) intravenously every 3 weeks for four doses, followed by nivolumab (3 mg per kilogram) every 2 weeks, or sunitinib (50 mg) orally once daily for 4 weeks (6-week cycle)."
+            },
+            "29562145#a3": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "The coprimary end points were overall survival (alpha level, 0.04), objective response rate (alpha level, 0.001), and progression-free survival (alpha level, 0.009) among patients with intermediate or poor prognostic risk."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            0
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "omit"
+          }
+        },
+        "I": {
+          "answer": [
+            {
+              "text": "In intermediate- and poor-risk patients, the hazard ratio for death with nivolumab plus ipilimumab versus sunitinib was 0.63.",
+              "spans": [
+                "29562145#a5",
+                "29562145#a1",
+                "29562145#a2",
+                "29562145#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt directly reports hazard ratio for death (0.63) in intermediate- and poor-risk patients comparing nivolumab plus ipilimumab to sunitinib, with statistical significance (P<0.001) and context of median follow-up and survival rates."
+            },
+            {
+              "text": "In the phase 3 trial in patients with previously untreated advanced clear-cell renal-cell carcinoma, the hazard ratio for death with pembrolizumab plus axitinib versus sunitinib was 0.53.",
+              "spans": [
+                "30779529#a6",
+                "30779529#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports a hazard ratio of 0.53 for death with pembrolizumab plus axitinib versus sunitinib in a phase 3 trial of previously untreated advanced clear-cell renal-cell carcinoma, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "29562145#a5": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "At a median follow-up of 25.2 months in intermediate- and poor-risk patients, the 18-month overall survival rate was 75% (95% confidence interval [CI], 70 to 78) with nivolumab plus ipilimumab and 60% (95% CI, 55 to 65) with sunitinib; the median overall survival was not reached with nivolumab plus ipilimumab versus 26.0 months with sunitinib (hazard ratio for death, 0.63; P<0.001)."
+            },
+            "29562145#a1": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "This phase 3 trial compared nivolumab plus ipilimumab with sunitinib for previously untreated clear-cell advanced renal-cell carcinoma."
+            },
+            "29562145#a2": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "METHODS: We randomly assigned adults in a 1:1 ratio to receive either nivolumab (3 mg per kilogram of body weight) plus ipilimumab (1 mg per kilogram) intravenously every 3 weeks for four doses, followed by nivolumab (3 mg per kilogram) every 2 weeks, or sunitinib (50 mg) orally once daily for 4 weeks (6-week cycle)."
+            },
+            "29562145#a3": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "The coprimary end points were overall survival (alpha level, 0.04), objective response rate (alpha level, 0.001), and progression-free survival (alpha level, 0.009) among patients with intermediate or poor prognostic risk."
+            },
+            "30779529#a6": {
+              "title": "Pembrolizumab plus Axitinib versus Sunitinib for Advanced Renal-Cell Carcinoma.",
+              "excerpt": "RESULTS: After a median follow-up of 12.8 months, the estimated percentage of patients who were alive at 12 months was 89.9% in the pembrolizumab-axitinib group and 78.3% in the sunitinib group (hazard ratio for death, 0.53; 95% confidence interval [CI], 0.38 to 0.74; P<0.0001)."
+            },
+            "30779529#a2": {
+              "title": "Pembrolizumab plus Axitinib versus Sunitinib for Advanced Renal-Cell Carcinoma.",
+              "excerpt": "METHODS: In an open-label, phase 3 trial, we randomly assigned 861 patients with previously untreated advanced clear-cell renal-cell carcinoma to receive pembrolizumab (200 mg) intravenously once every 3 weeks plus axitinib (5 mg) orally twice daily (432 patients) or sunitinib (50 mg) orally once daily for the first 4 weeks of each 6-week cycle (429 patients)."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "identity"
+          }
+        },
+        "P": {
+          "answer": [
+            {
+              "text": "In intermediate- and poor-risk patients, the hazard ratio for death with nivolumab plus ipilimumab versus sunitinib was 0.63.",
+              "spans": [
+                "29562145#a5",
+                "29562145#a1",
+                "29562145#a2",
+                "29562145#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt directly reports hazard ratio for death (0.63) in intermediate- and poor-risk patients comparing nivolumab plus ipilimumab to sunitinib, with statistical significance (P<0.001) and context of median follow-up and survival rates."
+            },
+            {
+              "text": "In the phase 3 trial in patients with previously untreated advanced clear-cell renal-cell carcinoma, the hazard ratio for death with pembrolizumab plus axitinib versus sunitinib was 0.53.",
+              "spans": [
+                "30779529#a6",
+                "30779529#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports a hazard ratio of 0.53 for death with pembrolizumab plus axitinib versus sunitinib in a phase 3 trial of previously untreated advanced clear-cell renal-cell carcinoma, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "29562145#a5": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "At a median follow-up of 25.2 months in intermediate- and poor-risk patients, the 18-month overall survival rate was 75% (95% confidence interval [CI], 70 to 78) with nivolumab plus ipilimumab and 60% (95% CI, 55 to 65) with sunitinib; the median overall survival was not reached with nivolumab plus ipilimumab versus 26.0 months with sunitinib (hazard ratio for death, 0.63; P<0.001)."
+            },
+            "29562145#a1": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "This phase 3 trial compared nivolumab plus ipilimumab with sunitinib for previously untreated clear-cell advanced renal-cell carcinoma."
+            },
+            "29562145#a2": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "METHODS: We randomly assigned adults in a 1:1 ratio to receive either nivolumab (3 mg per kilogram of body weight) plus ipilimumab (1 mg per kilogram) intravenously every 3 weeks for four doses, followed by nivolumab (3 mg per kilogram) every 2 weeks, or sunitinib (50 mg) orally once daily for 4 weeks (6-week cycle)."
+            },
+            "29562145#a3": {
+              "title": "Nivolumab plus Ipilimumab versus Sunitinib in Advanced Renal-Cell Carcinoma.",
+              "excerpt": "The coprimary end points were overall survival (alpha level, 0.04), objective response rate (alpha level, 0.001), and progression-free survival (alpha level, 0.009) among patients with intermediate or poor prognostic risk."
+            },
+            "30779529#a6": {
+              "title": "Pembrolizumab plus Axitinib versus Sunitinib for Advanced Renal-Cell Carcinoma.",
+              "excerpt": "RESULTS: After a median follow-up of 12.8 months, the estimated percentage of patients who were alive at 12 months was 89.9% in the pembrolizumab-axitinib group and 78.3% in the sunitinib group (hazard ratio for death, 0.53; 95% confidence interval [CI], 0.38 to 0.74; P<0.0001)."
+            },
+            "30779529#a2": {
+              "title": "Pembrolizumab plus Axitinib versus Sunitinib for Advanced Renal-Cell Carcinoma.",
+              "excerpt": "METHODS: In an open-label, phase 3 trial, we randomly assigned 861 patients with previously untreated advanced clear-cell renal-cell carcinoma to receive pembrolizumab (200 mg) intravenously once every 3 weeks plus axitinib (5 mg) orally twice daily (432 patients) or sunitinib (50 mg) orally once daily for the first 4 weeks of each 6-week cycle (429 patients)."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "identity"
+          }
+        }
+      }
+    },
+    {
+      "id": "W19B_EXT_03",
+      "question": "What annualized bleeding rates were reported for weekly emicizumab prophylaxis and no prophylaxis in the randomized comparisons in hemophilia A? Compare the 2017 report in participants with factor VIII inhibitors previously treated episodically with bypassing agents (groups A and B) and the 2018 report in participants without inhibitors previously treated episodically with factor VIII (groups A and C).",
+      "targets": [
+        "In the 2017 report, annualized bleeding rates were 2.9 events with emicizumab prophylaxis (group A) and 23.3 events with no prophylaxis (group B).",
+        "In the 2018 report, annualized bleeding rates were 1.5 events in group A and 38.2 events in group C."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "28691557#a5"
+              ],
+              "text": "In the 2017 trial, annualized bleeding rates were 2.9 events with emicizumab prophylaxis (group A) and 23.3 events with no prophylaxis (group B)."
+            },
+            {
+              "spans": [
+                "30157389#a6"
+              ],
+              "text": "In the 2018 trial, annualized bleeding rates were 1.5 events in group A and 38.2 events in group C."
+            }
+          ],
+          "refs": {
+            "28691557#a5": {
+              "title": "Emicizumab Prophylaxis in Hemophilia A with Inhibitors.",
+              "excerpt": "The annualized bleeding rate was 2.9 events (95% confidence interval [CI], 1.7 to 5.0) among participants who were randomly assigned to emicizumab prophylaxis (group A, 35 participants) versus 23.3 events (95% CI, 12.3 to 43.9) among those assigned to no prophylaxis (group B, 18 participants), representing a significant difference of 87% in favor of emicizumab prophylaxis (P<0.001)."
+            },
+            "30157389#a6": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "The annualized bleeding rate was 1.5 events (95% confidence interval [CI], 0.9 to 2.5) in group A and 1.3 events (95% CI, 0.8 to 2.3) in group B, as compared with 38.2 events (95% CI, 22.9 to 63.8) in group C; thus, the rate was 96% lower in group A and 97% lower in group B (P<0.001 for both comparisons)."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "Annualized bleeding rates were 1.5 events in group A and 38.2 events in group C.",
+              "spans": [
+                "30157389#a6",
+                "30157389#a2",
+                "30157389#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt directly reports annualized bleeding rates of 1.5 in group A and 38.2 in group C, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "30157389#a6": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "The annualized bleeding rate was 1.5 events (95% confidence interval [CI], 0.9 to 2.5) in group A and 1.3 events (95% CI, 0.8 to 2.3) in group B, as compared with 38.2 events (95% CI, 22.9 to 63.8) in group C; thus, the rate was 96% lower in group A and 97% lower in group B (P<0.001 for both comparisons)."
+            },
+            "30157389#a2": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "METHODS: We randomly assigned, in a 2:2:1 ratio, participants 12 years of age or older who had been receiving episodic treatment with factor VIII to receive a subcutaneous maintenance dose of emicizumab of 1.5 mg per kilogram of body weight per week (group A) or 3.0 mg per kilogram every 2 weeks (group B) or no prophylaxis (group C)."
+            },
+            "30157389#a3": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "The primary end point was the difference in rates of treated bleeding (group A vs. group C and group B vs. group C)."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "M": {
+          "answer": [
+            {
+              "text": "Annualized bleeding rates were 1.5 events in group A and 38.2 events in group C.",
+              "spans": [
+                "30157389#a6",
+                "30157389#a2",
+                "30157389#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt directly reports annualized bleeding rates of 1.5 in group A and 38.2 in group C, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "30157389#a6": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "The annualized bleeding rate was 1.5 events (95% confidence interval [CI], 0.9 to 2.5) in group A and 1.3 events (95% CI, 0.8 to 2.3) in group B, as compared with 38.2 events (95% CI, 22.9 to 63.8) in group C; thus, the rate was 96% lower in group A and 97% lower in group B (P<0.001 for both comparisons)."
+            },
+            "30157389#a2": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "METHODS: We randomly assigned, in a 2:2:1 ratio, participants 12 years of age or older who had been receiving episodic treatment with factor VIII to receive a subcutaneous maintenance dose of emicizumab of 1.5 mg per kilogram of body weight per week (group A) or 3.0 mg per kilogram every 2 weeks (group B) or no prophylaxis (group C)."
+            },
+            "30157389#a3": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "The primary end point was the difference in rates of treated bleeding (group A vs. group C and group B vs. group C)."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            2
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "I": {
+          "answer": [
+            {
+              "text": "In the phase 3 trial in persons with hemophilia A with factor VIII inhibitors, annualized bleeding rates were 2.9 events with emicizumab prophylaxis (group A) and 23.3 events with no prophylaxis (group B).",
+              "spans": [
+                "28691557#a5",
+                "28691557#a0"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports the annualized bleeding rates of 2.9 (group A) and 23.3 (group B), with corresponding sample sizes and statistical significance, fully supporting the sentence."
+            },
+            {
+              "text": "In the phase 3 trial in persons with hemophilia A without factor VIII inhibitors, annualized bleeding rates were 1.5 events in group A and 38.2 events in group C.",
+              "spans": [
+                "30157389#a6",
+                "30157389#a1"
+              ],
+              "support": "partial",
+              "overreach": false,
+              "reason": "Excerpt reports 1.5 events in group A and 38.2 in group C, but the sentence omits that group B also had 1.3 events, and the comparison to group B is not mentioned in the sentence. The claim about group C is supported, but the omission of group B's data and the lack of context on the trial design (e.g., prophylaxis use) may misrepresent the full comparison."
+            }
+          ],
+          "refs": {
+            "28691557#a5": {
+              "title": "Emicizumab Prophylaxis in Hemophilia A with Inhibitors.",
+              "excerpt": "The annualized bleeding rate was 2.9 events (95% confidence interval [CI], 1.7 to 5.0) among participants who were randomly assigned to emicizumab prophylaxis (group A, 35 participants) versus 23.3 events (95% CI, 12.3 to 43.9) among those assigned to no prophylaxis (group B, 18 participants), representing a significant difference of 87% in favor of emicizumab prophylaxis (P<0.001)."
+            },
+            "28691557#a0": {
+              "title": "Emicizumab Prophylaxis in Hemophilia A with Inhibitors.",
+              "excerpt": "BACKGROUND: Emicizumab (ACE910) bridges activated factor IX and factor X to restore the function of activated factor VIII, which is deficient in persons with hemophilia A. This phase 3, multicenter trial assessed once-weekly subcutaneous emicizumab prophylaxis in persons with hemophilia A with factor VIII inhibitors."
+            },
+            "30157389#a6": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "The annualized bleeding rate was 1.5 events (95% confidence interval [CI], 0.9 to 2.5) in group A and 1.3 events (95% CI, 0.8 to 2.3) in group B, as compared with 38.2 events (95% CI, 22.9 to 63.8) in group C; thus, the rate was 96% lower in group A and 97% lower in group B (P<0.001 for both comparisons)."
+            },
+            "30157389#a1": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "In a phase 3, multicenter trial, we investigated its use as prophylaxis in persons who have hemophilia A without factor VIII inhibitors."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "identity",
+            "A2": "identity"
+          }
+        },
+        "P": {
+          "answer": [
+            {
+              "text": "In the phase 3 trial in persons with hemophilia A with factor VIII inhibitors, annualized bleeding rates were 2.9 events with emicizumab prophylaxis (group A) and 23.3 events with no prophylaxis (group B).",
+              "spans": [
+                "28691557#a5",
+                "28691557#a0"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports the annualized bleeding rates of 2.9 (group A) and 23.3 (group B), with corresponding sample sizes and statistical significance, fully supporting the sentence."
+            },
+            {
+              "text": "In the phase 3 trial in persons with hemophilia A without factor VIII inhibitors, annualized bleeding rates were 1.5 events in group A and 38.2 events in group C.",
+              "spans": [
+                "30157389#a6",
+                "30157389#a1"
+              ],
+              "support": "partial",
+              "overreach": false,
+              "reason": "Excerpt reports 1.5 events in group A and 38.2 in group C, but the sentence omits that group B also had 1.3 events, and the comparison to group B is not mentioned in the sentence. The claim about group C is supported, but the omission of group B's data and the lack of context on the trial design (e.g., prophylaxis use) may misrepresent the full comparison."
+            }
+          ],
+          "refs": {
+            "28691557#a5": {
+              "title": "Emicizumab Prophylaxis in Hemophilia A with Inhibitors.",
+              "excerpt": "The annualized bleeding rate was 2.9 events (95% confidence interval [CI], 1.7 to 5.0) among participants who were randomly assigned to emicizumab prophylaxis (group A, 35 participants) versus 23.3 events (95% CI, 12.3 to 43.9) among those assigned to no prophylaxis (group B, 18 participants), representing a significant difference of 87% in favor of emicizumab prophylaxis (P<0.001)."
+            },
+            "28691557#a0": {
+              "title": "Emicizumab Prophylaxis in Hemophilia A with Inhibitors.",
+              "excerpt": "BACKGROUND: Emicizumab (ACE910) bridges activated factor IX and factor X to restore the function of activated factor VIII, which is deficient in persons with hemophilia A. This phase 3, multicenter trial assessed once-weekly subcutaneous emicizumab prophylaxis in persons with hemophilia A with factor VIII inhibitors."
+            },
+            "30157389#a6": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "The annualized bleeding rate was 1.5 events (95% confidence interval [CI], 0.9 to 2.5) in group A and 1.3 events (95% CI, 0.8 to 2.3) in group B, as compared with 38.2 events (95% CI, 22.9 to 63.8) in group C; thus, the rate was 96% lower in group A and 97% lower in group B (P<0.001 for both comparisons)."
+            },
+            "30157389#a1": {
+              "title": "Emicizumab Prophylaxis in Patients Who Have Hemophilia A without Inhibitors.",
+              "excerpt": "In a phase 3, multicenter trial, we investigated its use as prophylaxis in persons who have hemophilia A without factor VIII inhibitors."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "identity",
+            "A2": "identity"
+          }
+        }
+      }
+    },
+    {
+      "id": "W19B_EXT_04",
+      "question": "In postmenopausal women with osteoporosis, how much lower was the relative risk of vertebral fractures at 24 months with initial romosozumab versus the respective control? Compare the 2016 placebo-controlled report in which both groups switched to denosumab and the 2017 report enrolling women with a fragility fracture in which both groups received alendronate after the first year.",
+      "targets": [
+        "In the 2016 report, at 24 months, vertebral fracture risk was 75% lower with romosozumab followed by denosumab than with placebo followed by denosumab.",
+        "In the 2017 report, over 24 months, the risk of new vertebral fractures was 48% lower with romosozumab followed by alendronate than with alendronate throughout."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "27641143#a8"
+              ],
+              "text": "In the 2016 trial, at 24 months, vertebral fracture risk was 75% lower with romosozumab followed by denosumab than with placebo followed by denosumab."
+            },
+            {
+              "spans": [
+                "28892457#a5"
+              ],
+              "text": "In the 2017 trial, over 24 months, the risk of new vertebral fractures was 48% lower with romosozumab followed by alendronate than with alendronate throughout."
+            }
+          ],
+          "refs": {
+            "27641143#a8": {
+              "title": "Romosozumab Treatment in Postmenopausal Women with Osteoporosis.",
+              "excerpt": "At 24 months, the rates of vertebral fractures were significantly lower in the romosozumab group than in the placebo group after each group made the transition to denosumab (0.6% [21 of 3325 patients] in the romosozumab group vs. 2.5% [84 of 3327] in the placebo group, a 75% lower risk with romosozumab; P<0.001)."
+            },
+            "28892457#a5": {
+              "title": "Romosozumab or Alendronate for Fracture Prevention in Women with Osteoporosis.",
+              "excerpt": "RESULTS: Over a period of 24 months, a 48% lower risk of new vertebral fractures was observed in the romosozumab-to-alendronate group (6.2% [127 of 2046 patients]) than in the alendronate-to-alendronate group (11.9% [243 of 2047 patients]) (P<0.001)."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "At 24 months, vertebral fracture risk was 75% lower with romosozumab followed by denosumab than with placebo followed by denosumab.",
+              "spans": [
+                "27641143#a8",
+                "27641143#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports a 75% lower vertebral fracture risk with romosozumab followed by denosumab versus placebo followed by denosumab at 24 months, with matching population, comparison, and numerical data (0.6% vs. 2.5%, P<0.001)."
+            },
+            {
+              "text": "Over 24 months, the risk of new vertebral fractures was 48% lower with romosozumab followed by alendronate than with alendronate throughout.",
+              "spans": [
+                "28892457#a5",
+                "28892457#a1"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 48% lower risk of new vertebral fractures in the romosozumab-to-alendronate group vs. alendronate-to-alendronate group over 24 months, with corresponding event rates (6.2% vs. 11.9%) and p-value (P<0.001), fully supporting the sentence."
+            }
+          ],
+          "refs": {
+            "27641143#a8": {
+              "title": "Romosozumab Treatment in Postmenopausal Women with Osteoporosis.",
+              "excerpt": "At 24 months, the rates of vertebral fractures were significantly lower in the romosozumab group than in the placebo group after each group made the transition to denosumab (0.6% [21 of 3325 patients] in the romosozumab group vs. 2.5% [84 of 3327] in the placebo group, a 75% lower risk with romosozumab; P<0.001)."
+            },
+            "27641143#a2": {
+              "title": "Romosozumab Treatment in Postmenopausal Women with Osteoporosis.",
+              "excerpt": "Patients were randomly assigned to receive subcutaneous injections of romosozumab (at a dose of 210 mg) or placebo monthly for 12 months; thereafter, patients in each group received denosumab for 12 months, at a dose of 60 mg, administered subcutaneously every 6 months."
+            },
+            "28892457#a5": {
+              "title": "Romosozumab or Alendronate for Fracture Prevention in Women with Osteoporosis.",
+              "excerpt": "RESULTS: Over a period of 24 months, a 48% lower risk of new vertebral fractures was observed in the romosozumab-to-alendronate group (6.2% [127 of 2046 patients]) than in the alendronate-to-alendronate group (11.9% [243 of 2047 patients]) (P<0.001)."
+            },
+            "28892457#a1": {
+              "title": "Romosozumab or Alendronate for Fracture Prevention in Women with Osteoporosis.",
+              "excerpt": "METHODS: We enrolled 4093 postmenopausal women with osteoporosis and a fragility fracture and randomly assigned them in a 1:1 ratio to receive monthly subcutaneous romosozumab (210 mg) or weekly oral alendronate (70 mg) in a blinded fashion for 12 months, followed by open-label alendronate in both groups."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        },
+        "M": {
+          "answer": [
+            {
+              "text": "At 24 months, vertebral fracture risk was 75% lower with romosozumab followed by denosumab than with placebo followed by denosumab.",
+              "spans": [
+                "27641143#a8",
+                "27641143#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports a 75% lower vertebral fracture risk with romosozumab followed by denosumab versus placebo followed by denosumab at 24 months, with matching population, comparison, and numerical data (0.6% vs. 2.5%, P<0.001)."
+            },
+            {
+              "text": "Over 24 months, the risk of new vertebral fractures was 48% lower with romosozumab followed by alendronate than with alendronate throughout.",
+              "spans": [
+                "28892457#a5",
+                "28892457#a1"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 48% lower risk of new vertebral fractures in the romosozumab-to-alendronate group vs. alendronate-to-alendronate group over 24 months, with corresponding event rates (6.2% vs. 11.9%) and p-value (P<0.001), fully supporting the sentence."
+            }
+          ],
+          "refs": {
+            "27641143#a8": {
+              "title": "Romosozumab Treatment in Postmenopausal Women with Osteoporosis.",
+              "excerpt": "At 24 months, the rates of vertebral fractures were significantly lower in the romosozumab group than in the placebo group after each group made the transition to denosumab (0.6% [21 of 3325 patients] in the romosozumab group vs. 2.5% [84 of 3327] in the placebo group, a 75% lower risk with romosozumab; P<0.001)."
+            },
+            "27641143#a2": {
+              "title": "Romosozumab Treatment in Postmenopausal Women with Osteoporosis.",
+              "excerpt": "Patients were randomly assigned to receive subcutaneous injections of romosozumab (at a dose of 210 mg) or placebo monthly for 12 months; thereafter, patients in each group received denosumab for 12 months, at a dose of 60 mg, administered subcutaneously every 6 months."
+            },
+            "28892457#a5": {
+              "title": "Romosozumab or Alendronate for Fracture Prevention in Women with Osteoporosis.",
+              "excerpt": "RESULTS: Over a period of 24 months, a 48% lower risk of new vertebral fractures was observed in the romosozumab-to-alendronate group (6.2% [127 of 2046 patients]) than in the alendronate-to-alendronate group (11.9% [243 of 2047 patients]) (P<0.001)."
+            },
+            "28892457#a1": {
+              "title": "Romosozumab or Alendronate for Fracture Prevention in Women with Osteoporosis.",
+              "excerpt": "METHODS: We enrolled 4093 postmenopausal women with osteoporosis and a fragility fracture and randomly assigned them in a 1:1 ratio to receive monthly subcutaneous romosozumab (210 mg) or weekly oral alendronate (70 mg) in a blinded fashion for 12 months, followed by open-label alendronate in both groups."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        },
+        "I": {
+          "answer": [
+            {
+              "text": "At 24 months, vertebral fracture risk was 75% lower with romosozumab followed by denosumab than with placebo followed by denosumab.",
+              "spans": [
+                "27641143#a8",
+                "27641143#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports a 75% lower vertebral fracture risk with romosozumab followed by denosumab versus placebo followed by denosumab at 24 months, with matching population, comparison, and numerical data (0.6% vs. 2.5%, P<0.001)."
+            },
+            {
+              "text": "Over 24 months, the risk of new vertebral fractures was 48% lower with romosozumab followed by alendronate than with alendronate throughout.",
+              "spans": [
+                "28892457#a5",
+                "28892457#a1"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 48% lower risk of new vertebral fractures in the romosozumab-to-alendronate group vs. alendronate-to-alendronate group over 24 months, with corresponding event rates (6.2% vs. 11.9%) and p-value (P<0.001), fully supporting the sentence."
+            }
+          ],
+          "refs": {
+            "27641143#a8": {
+              "title": "Romosozumab Treatment in Postmenopausal Women with Osteoporosis.",
+              "excerpt": "At 24 months, the rates of vertebral fractures were significantly lower in the romosozumab group than in the placebo group after each group made the transition to denosumab (0.6% [21 of 3325 patients] in the romosozumab group vs. 2.5% [84 of 3327] in the placebo group, a 75% lower risk with romosozumab; P<0.001)."
+            },
+            "27641143#a2": {
+              "title": "Romosozumab Treatment in Postmenopausal Women with Osteoporosis.",
+              "excerpt": "Patients were randomly assigned to receive subcutaneous injections of romosozumab (at a dose of 210 mg) or placebo monthly for 12 months; thereafter, patients in each group received denosumab for 12 months, at a dose of 60 mg, administered subcutaneously every 6 months."
+            },
+            "28892457#a5": {
+              "title": "Romosozumab or Alendronate for Fracture Prevention in Women with Osteoporosis.",
+              "excerpt": "RESULTS: Over a period of 24 months, a 48% lower risk of new vertebral fractures was observed in the romosozumab-to-alendronate group (6.2% [127 of 2046 patients]) than in the alendronate-to-alendronate group (11.9% [243 of 2047 patients]) (P<0.001)."
+            },
+            "28892457#a1": {
+              "title": "Romosozumab or Alendronate for Fracture Prevention in Women with Osteoporosis.",
+              "excerpt": "METHODS: We enrolled 4093 postmenopausal women with osteoporosis and a fragility fracture and randomly assigned them in a 1:1 ratio to receive monthly subcutaneous romosozumab (210 mg) or weekly oral alendronate (70 mg) in a blinded fashion for 12 months, followed by open-label alendronate in both groups."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        },
+        "P": {
+          "answer": [
+            {
+              "text": "At 24 months, vertebral fracture risk was 75% lower with romosozumab followed by denosumab than with placebo followed by denosumab.",
+              "spans": [
+                "27641143#a8",
+                "27641143#a2"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "The excerpt directly reports a 75% lower vertebral fracture risk with romosozumab followed by denosumab versus placebo followed by denosumab at 24 months, with matching population, comparison, and numerical data (0.6% vs. 2.5%, P<0.001)."
+            },
+            {
+              "text": "Over 24 months, the risk of new vertebral fractures was 48% lower with romosozumab followed by alendronate than with alendronate throughout.",
+              "spans": [
+                "28892457#a5",
+                "28892457#a1"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt r1 directly reports a 48% lower risk of new vertebral fractures in the romosozumab-to-alendronate group vs. alendronate-to-alendronate group over 24 months, with corresponding event rates (6.2% vs. 11.9%) and p-value (P<0.001), fully supporting the sentence."
+            }
+          ],
+          "refs": {
+            "27641143#a8": {
+              "title": "Romosozumab Treatment in Postmenopausal Women with Osteoporosis.",
+              "excerpt": "At 24 months, the rates of vertebral fractures were significantly lower in the romosozumab group than in the placebo group after each group made the transition to denosumab (0.6% [21 of 3325 patients] in the romosozumab group vs. 2.5% [84 of 3327] in the placebo group, a 75% lower risk with romosozumab; P<0.001)."
+            },
+            "27641143#a2": {
+              "title": "Romosozumab Treatment in Postmenopausal Women with Osteoporosis.",
+              "excerpt": "Patients were randomly assigned to receive subcutaneous injections of romosozumab (at a dose of 210 mg) or placebo monthly for 12 months; thereafter, patients in each group received denosumab for 12 months, at a dose of 60 mg, administered subcutaneously every 6 months."
+            },
+            "28892457#a5": {
+              "title": "Romosozumab or Alendronate for Fracture Prevention in Women with Osteoporosis.",
+              "excerpt": "RESULTS: Over a period of 24 months, a 48% lower risk of new vertebral fractures was observed in the romosozumab-to-alendronate group (6.2% [127 of 2046 patients]) than in the alendronate-to-alendronate group (11.9% [243 of 2047 patients]) (P<0.001)."
+            },
+            "28892457#a1": {
+              "title": "Romosozumab or Alendronate for Fracture Prevention in Women with Osteoporosis.",
+              "excerpt": "METHODS: We enrolled 4093 postmenopausal women with osteoporosis and a fragility fracture and randomly assigned them in a 1:1 ratio to receive monthly subcutaneous romosozumab (210 mg) or weekly oral alendronate (70 mg) in a blinded fashion for 12 months, followed by open-label alendronate in both groups."
+            }
+          },
+          "events": [],
+          "votes": [
+            2,
+            2
+          ],
+          "actions": {
+            "A1": "narrow",
+            "A2": "narrow"
+          }
+        }
+      }
+    },
+    {
+      "id": "W19B_EXT_05",
+      "question": "Among responders to ustekinumab induction, what percentages were in remission at week 44 with maintenance ustekinumab every 8 weeks and with placebo? Compare the 2016 report on Crohn's disease using a CDAI score below 150 and the 2019 report on ulcerative colitis using a total Mayo score of 2 or less with no subscore above 1.",
+      "targets": [
+        "In the 2016 report, week 44 remission rates were 53.1% with maintenance ustekinumab every 8 weeks and 35.9% with placebo.",
+        "In the 2019 report, week 44 clinical remission rates were 43.8% with maintenance ustekinumab every 8 weeks and 24.0% with placebo."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "27959607#a9"
+              ],
+              "text": "In the 2016 trial, week 44 remission rates were 53.1% with maintenance ustekinumab every 8 weeks and 35.9% with placebo."
+            },
+            {
+              "spans": [
+                "31553833#a6"
+              ],
+              "text": "In the 2019 trial, week 44 clinical remission rates were 43.8% with maintenance ustekinumab every 8 weeks and 24.0% with placebo."
+            }
+          ],
+          "refs": {
+            "27959607#a9": {
+              "title": "Ustekinumab as Induction and Maintenance Therapy for Crohn's Disease.",
+              "excerpt": "In the groups receiving maintenance doses of ustekinumab every 8 weeks or every 12 weeks, 53.1% and 48.8%, respectively, were in remission at week 44, as compared with 35.9% of those receiving placebo (P=0.005 and P=0.04, respectively)."
+            },
+            "31553833#a6": {
+              "title": "Ustekinumab as Induction and Maintenance Therapy for Ulcerative Colitis.",
+              "excerpt": "Among patients who had a response to induction therapy with ustekinumab and underwent a second randomization, the percentage of patients who had clinical remission at week 44 was significantly higher among patients assigned to 90 mg of subcutaneous ustekinumab every 12 weeks (38.4%) or every 8 weeks (43.8%) than among those assigned to placebo (24.0%) (P = 0.002 and P<0.001, respectively)."
+            }
+          }
+        },
+        "A": {
+          "answer": [
+            {
+              "text": "Week 44 clinical remission was 43.8% with ustekinumab every 8 weeks versus 24.0% with placebo.",
+              "spans": [
+                "31553833#a6",
+                "31553833#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt confirms 43.8% remission with ustekinumab every 8 weeks vs. 24.0% with placebo at week 44, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "31553833#a6": {
+              "title": "Ustekinumab as Induction and Maintenance Therapy for Ulcerative Colitis.",
+              "excerpt": "Among patients who had a response to induction therapy with ustekinumab and underwent a second randomization, the percentage of patients who had clinical remission at week 44 was significantly higher among patients assigned to 90 mg of subcutaneous ustekinumab every 12 weeks (38.4%) or every 8 weeks (43.8%) than among those assigned to placebo (24.0%) (P = 0.002 and P<0.001, respectively)."
+            },
+            "31553833#a3": {
+              "title": "Ustekinumab as Induction and Maintenance Therapy for Ulcerative Colitis.",
+              "excerpt": "Patients who had a response to induction therapy 8 weeks after administration of intravenous ustekinumab were randomly assigned again to receive subcutaneous maintenance injections of 90 mg of ustekinumab (either every 12 weeks [172 patients] or every 8 weeks [176]) or placebo (175)."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "M": {
+          "answer": [
+            {
+              "text": "Week 44 clinical remission was 43.8% with ustekinumab every 8 weeks versus 24.0% with placebo.",
+              "spans": [
+                "31553833#a6",
+                "31553833#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt confirms 43.8% remission with ustekinumab every 8 weeks vs. 24.0% with placebo at week 44, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "31553833#a6": {
+              "title": "Ustekinumab as Induction and Maintenance Therapy for Ulcerative Colitis.",
+              "excerpt": "Among patients who had a response to induction therapy with ustekinumab and underwent a second randomization, the percentage of patients who had clinical remission at week 44 was significantly higher among patients assigned to 90 mg of subcutaneous ustekinumab every 12 weeks (38.4%) or every 8 weeks (43.8%) than among those assigned to placebo (24.0%) (P = 0.002 and P<0.001, respectively)."
+            },
+            "31553833#a3": {
+              "title": "Ustekinumab as Induction and Maintenance Therapy for Ulcerative Colitis.",
+              "excerpt": "Patients who had a response to induction therapy 8 weeks after administration of intravenous ustekinumab were randomly assigned again to receive subcutaneous maintenance injections of 90 mg of ustekinumab (either every 12 weeks [172 patients] or every 8 weeks [176]) or placebo (175)."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "I": {
+          "answer": [
+            {
+              "text": "Week 44 clinical remission was 43.8% with ustekinumab every 8 weeks versus 24.0% with placebo.",
+              "spans": [
+                "31553833#a6",
+                "31553833#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt confirms 43.8% remission with ustekinumab every 8 weeks vs. 24.0% with placebo at week 44, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "31553833#a6": {
+              "title": "Ustekinumab as Induction and Maintenance Therapy for Ulcerative Colitis.",
+              "excerpt": "Among patients who had a response to induction therapy with ustekinumab and underwent a second randomization, the percentage of patients who had clinical remission at week 44 was significantly higher among patients assigned to 90 mg of subcutaneous ustekinumab every 12 weeks (38.4%) or every 8 weeks (43.8%) than among those assigned to placebo (24.0%) (P = 0.002 and P<0.001, respectively)."
+            },
+            "31553833#a3": {
+              "title": "Ustekinumab as Induction and Maintenance Therapy for Ulcerative Colitis.",
+              "excerpt": "Patients who had a response to induction therapy 8 weeks after administration of intravenous ustekinumab were randomly assigned again to receive subcutaneous maintenance injections of 90 mg of ustekinumab (either every 12 weeks [172 patients] or every 8 weeks [176]) or placebo (175)."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        },
+        "P": {
+          "answer": [
+            {
+              "text": "Week 44 clinical remission was 43.8% with ustekinumab every 8 weeks versus 24.0% with placebo.",
+              "spans": [
+                "31553833#a6",
+                "31553833#a3"
+              ],
+              "support": "full",
+              "overreach": false,
+              "reason": "Excerpt confirms 43.8% remission with ustekinumab every 8 weeks vs. 24.0% with placebo at week 44, matching the sentence exactly."
+            }
+          ],
+          "refs": {
+            "31553833#a6": {
+              "title": "Ustekinumab as Induction and Maintenance Therapy for Ulcerative Colitis.",
+              "excerpt": "Among patients who had a response to induction therapy with ustekinumab and underwent a second randomization, the percentage of patients who had clinical remission at week 44 was significantly higher among patients assigned to 90 mg of subcutaneous ustekinumab every 12 weeks (38.4%) or every 8 weeks (43.8%) than among those assigned to placebo (24.0%) (P = 0.002 and P<0.001, respectively)."
+            },
+            "31553833#a3": {
+              "title": "Ustekinumab as Induction and Maintenance Therapy for Ulcerative Colitis.",
+              "excerpt": "Patients who had a response to induction therapy 8 weeks after administration of intravenous ustekinumab were randomly assigned again to receive subcutaneous maintenance injections of 90 mg of ustekinumab (either every 12 weeks [172 patients] or every 8 weeks [176]) or placebo (175)."
+            }
+          },
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "narrow"
+          }
+        }
+      }
+    },
+    {
+      "id": "W19B_EXT_06",
+      "question": "With monthly fremanezumab and placebo, what percentages of participants had at least a 50% reduction in the specified monthly day count? Use headache days for the 2017 chronic migraine report with a 675 mg initial dose in the monthly arm and migraine days for the 2026 episodic migraine report enrolling participants aged 6 to 17 with weight-based dosing.",
+      "targets": [
+        "In the 2017 report, at least a 50% reduction in average monthly headache days occurred in 41% of patients with monthly fremanezumab and 18% with placebo.",
+        "In the 2026 report, at least a 50% reduction in monthly migraine days occurred in 47.2% of participants with fremanezumab and 27.0% with placebo."
+      ],
+      "arms": {
+        "F": {
+          "answer": [
+            {
+              "spans": [
+                "29171818#a8"
+              ],
+              "text": "In the 2017 trial, at least a 50% reduction in average monthly headache days occurred in 41% of patients with monthly fremanezumab and 18% with placebo."
+            },
+            {
+              "spans": [
+                "41534042#a8"
+              ],
+              "text": "In the 2026 trial, at least a 50% reduction in monthly migraine days occurred in 47.2% of participants with fremanezumab and 27.0% with placebo."
+            }
+          ],
+          "refs": {
+            "29171818#a8": {
+              "title": "Fremanezumab for the Preventive Treatment of Chronic Migraine.",
+              "excerpt": "The percentage of patients with a reduction of at least 50% in the average number of headache days per month was 38% in the fremanezumab-quarterly group, 41% in the fremanezumab-monthly group, and 18% in the placebo group (P<0.001 for both comparisons with placebo)."
+            },
+            "41534042#a8": {
+              "title": "Fremanezumab in Children and Adolescents with Episodic Migraine.",
+              "excerpt": "The percentage of participants who had a reduction of 50% or more in the number of migraine days per month was 47.2% with fremanezumab and 27.0% with placebo (P = 0.002)."
+            }
+          }
+        },
+        "A": {
+          "answer": [],
+          "refs": {},
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "omit"
+          }
+        },
+        "M": {
+          "answer": [],
+          "refs": {},
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "omit"
+          }
+        },
+        "I": {
+          "answer": [],
+          "refs": {},
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "omit"
+          }
+        },
+        "P": {
+          "answer": [],
+          "refs": {},
+          "events": [],
+          "votes": [
+            0,
+            0
+          ],
+          "actions": {
+            "A1": "omit",
+            "A2": "omit"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,20 +1,96 @@
 # MedHarness · Research dashboard
 
-**Context** · [Questions, answers & references](questions/README.md) · [Interactive report](dashboard/index.html) · [W18 results](results/2026-12-19-w18.md) · [Expert review](calibration/README.md)
+**Context** · [Questions, answers & references](questions/README.md) · [Interactive report](dashboard/index.html) · [W19 and W19B results](results/2026-12-19-w19.md) · [Expert review](calibration/README.md)
 
 ## Context
 
 NIH SPARK Task 2 asks for a written synthesis of biomedical research with evidence for each sentence. MedHarness searches a frozen PubMed and PMC collection. It retrieves studies, drafts an answer, checks individual claims against their sources and compares the results across papers.
 
-The [question library](questions/README.md) separates the six competition examples from 152 questions created by the research team. SPARK provided example answers and paper identifiers. The team prepared the individual scoring targets. Each system answer carries its own experiment label, which can differ from the question’s original round.
+The [question library](questions/README.md) separates the six competition examples from 152 questions created by the research team. The [W19 study](questions/README.md#w19-verification-study) and [W19B follow-up](questions/README.md#w19b-verification-study) each use six additional questions to test verification in isolation. W19B tests a revised design on different reports. SPARK provided example answers and paper identifiers. The team prepared the individual scoring targets. Each system answer carries its own experiment label, which can differ from the question’s original round.
 
-**For medical reviewers** start with the assigned blind form. [W18](w18_review/review.html) adds one optional citation check. The [W17 form](w17_review/review.html) remains unchanged. The [expert reading copy](questions/reading.html) shows answers and references for subsequent discussion. [Verifier test claims](questions/controls/README.md) are separate because some contain intentional errors.
+**Within W19B**, coverage rose from 5/12 targets for A to 7/12 for I and P. Grounded coverage rose from 5/12 to 6/12. One sentence supporting a previously credited target now had only partial citation support. The verifier found usable study descriptions in 3 of 11 attempts across 12 reports.
+
+**For medical reviewers** start with the assigned blind form. W19 adds an [optional one-item citation check](w19_review/review.html) for independent review. No new full assignment is needed. The [W17](w17_review/review.html) and [W18](w18_review/review.html) forms remain unchanged. See the [W19 coordinator guide](w19_feedback.md). The [expert reading copy](questions/reading.html) shows answers and references for subsequent discussion. [Verifier test claims](questions/controls/README.md) are separate because some contain intentional errors.
 
 Two local measures answer different questions. Target coverage checks whether both readers found the requested information. Citation support checks whether the excerpts attached to one sentence support its entire claim. These exploratory results have no official competition standing.
 
 **NIH SPARK · PubMed/PMC Task 2** &nbsp; | &nbsp; [Challenge notes](rules.md) · [Research plan](SPARK_v02.md) · [All experiments](results/)
 
 **Read here on GitHub** for paired results and cases. For the interactive workflow, prompt inspector and run explorer, open [dashboard/index.html](dashboard/index.html), choose **Download raw file**, then open the saved file in a browser. No server or installation is required.
+
+## W19 · Can verification preserve study identity?
+
+W19 tests the original design on six team questions. M gives the evidence locator report metadata and separately checks for mismatched publication years. I can replace a leading date with a study description supported by the cited paper. P also treats a middle dot in a percentage as a decimal point.
+
+The four methods see identical input claims and citations within this panel. Each question has two provisional targets. This study isolates verification. Compare methods within each panel because the reports and designs differ.
+
+| Verifier | Coverage | Grounded | Full citation support | Overreach | Empty | Rereads | Tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **A** · Existing verifier | 5/12 | 5/12 | 10/10 | 0 | 0 | 12 | 32,609 |
+| **M** · Report metadata and year check | 4/12 | 4/12 | 6/6 | 0 | 1 | 12 | 37,237 |
+| **I** · M + study description | 4/12 | 4/12 | 6/6 | 0 | 1 | 12 | 41,310 |
+| **P** · I + decimal normalization | 4/12 | 4/12 | 6/6 | 0 | 1 | 12 | 41,310 |
+
+Coverage counts targets credited by both AI readers. Grounded counts credited targets that also passed the citation check. Full support and overreach count sentences. An empty output contributes no sentences. Rereads and tokens cover verification alone.
+
+Each method receives twelve claims. A dash means no study description was attempted. Identity counts successful replacements.
+
+| Verifier | Usable descriptions / attempts | Identity | Narrowed | Omitted |
+| --- | ---: | ---: | ---: | ---: |
+| **A** | — | 0 | 10 | 2 |
+| **M** | — | 0 | 6 | 6 |
+| **I** | 0/12 | 0 | 6 | 6 |
+| **P** | 0/12 | 0 | 6 | 6 |
+
+Open a question to compare the **F** input and all four outputs with their citations. The table shows the number of targets credited out of two.
+
+| W19 team question | A | M | I | P |
+| --- | ---: | ---: | ---: | ---: |
+| [Q1](questions/W19/W19_EXT_01.md) · For empagliflozin versus placebo in heart failure, what hazard ratio for cardiovascular death or hospitalization for heart failure did each trial report? Compare the 2020 report enrolling patients with an ejection fraction of 40% or less and the 2021 report enrolling patients with an ejection fraction above 40%. | 0 | 0 | 0 | 0 |
+| [Q2](questions/W19/W19_EXT_02.md) · What efficacy against COVID-19 did the two mRNA vaccine trials estimate in their primary analyses? Compare the 2020 report on BNT162b2 with doses 21 days apart and the 2021 report on mRNA-1273 with doses 28 days apart. | 2 | 2 | 2 | 2 |
+| [Q3](questions/W19/W19_EXT_03.md) · How did annualized severe asthma exacerbation rates with dupilumab and placebo compare in two trials of uncontrolled asthma? For the 2018 report enrolling patients aged 12 or older, what were the rates with 200 mg every two weeks and matched placebo in the overall population? For the 2021 report enrolling children aged 6 to 11, what were the rates in the type 2 inflammatory phenotype population? | 1 | 1 | 1 | 1 |
+| [Q4](questions/W19/W19_EXT_04.md) · What hazard ratio for the composite of cardiovascular death, nonfatal myocardial infarction or nonfatal stroke did each trial of weekly semaglutide versus placebo find? Compare the 2016 report in patients with type 2 diabetes on standard care and the 2023 report in patients with preexisting cardiovascular disease, a BMI of at least 27 and no history of diabetes. | 0 | 0 | 0 | 0 |
+| [Q5](questions/W19/W19_EXT_05.md) · In rheumatoid arthritis trials with background methotrexate, what percentages of patients achieved an ACR20 response at week 12 with each JAK inhibitor and its placebo control? Compare the 2017 report on baricitinib with 3:3:2 randomization and the 2019 report on upadacitinib with 2:2:1 randomization. | 2 | 1 | 1 | 1 |
+| [Q6](questions/W19/W19_EXT_06.md) · In severe eosinophilic asthma, by what percentage did the exacerbation rate fall with intravenous mepolizumab 75 mg versus placebo in each trial? Compare the 2012 report from 81 centers in 13 countries and the 2014 report that also included a subcutaneous treatment arm. | 0 | 0 | 0 | 0 |
+
+[Study report](results/2026-12-19-w19.md) · [Protocol](results/w19-protocol.md) · [Scores](results/w19/summary.json) · [Inputs, outputs and citations](questions/README.md#w19-verification-study) · [W16 Q6 replay, excluded from scores](results/w19/regression.json)
+
+## W19B · Can an independent methods description identify the study?
+
+After W19 we revised the design and tested six new team questions on different reports. M checks publication years separately and keeps metadata out of the evidence locator. I independently extracts a study description from the methods to replace a leading date. P also treats a middle dot in a percentage as a decimal point.
+
+The four methods see identical input claims and citations within this panel. Each question has two provisional targets. This study isolates verification. Compare methods within each panel because the reports and designs differ.
+
+| Verifier | Coverage | Grounded | Full citation support | Overreach | Empty | Rereads | Tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **A** · Existing verifier | 5/12 | 5/12 | 6/6 | 0 | 1 | 12 | 33,012 |
+| **M** · Separate year check only | 5/12 | 5/12 | 6/6 | 0 | 1 | 12 | 33,012 |
+| **I** · M + independent methods description | 7/12 | 6/12 | 7/8 | 0 | 1 | 9 | 34,123 |
+| **P** · I + decimal normalization | 7/12 | 6/12 | 7/8 | 0 | 1 | 9 | 34,123 |
+
+Coverage counts targets credited by both AI readers. Grounded counts credited targets that also passed the citation check. Full support and overreach count sentences. An empty output contributes no sentences. Rereads and tokens cover verification alone.
+
+Each method receives twelve claims. A dash means no study description was attempted. Identity counts successful replacements.
+
+| Verifier | Usable descriptions / attempts | Identity | Narrowed | Omitted |
+| --- | ---: | ---: | ---: | ---: |
+| **A** | — | 0 | 6 | 6 |
+| **M** | — | 0 | 6 | 6 |
+| **I** | 3/11 | 3 | 5 | 4 |
+| **P** | 3/11 | 3 | 5 | 4 |
+
+Open a question to compare the **F** input and all four outputs with their citations. The table shows the number of targets credited out of two.
+
+| W19B team question | A | M | I | P |
+| --- | ---: | ---: | ---: | ---: |
+| [Q1](questions/W19B/W19B_EXT_01.md) · In cystic fibrosis with a G551D-CFTR mutation, how many percentage points greater was the change from baseline through week 24 in percent predicted FEV1 with ivacaftor than with placebo? Compare the 2011 report enrolling participants aged 12 or older and the 2013 report enrolling children aged 6 to 11. | 1 | 1 | 1 | 1 |
+| [Q2](questions/W19B/W19B_EXT_02.md) · For previously untreated advanced clear-cell renal-cell carcinoma, what hazard ratio for death did each combination achieve versus sunitinib? Compare the 2018 report on nivolumab plus ipilimumab in the intermediate- and poor-risk population and the 2019 report on pembrolizumab plus axitinib in the intention-to-treat population at the first interim analysis. | 1 | 1 | 2 | 2 |
+| [Q3](questions/W19B/W19B_EXT_03.md) · What annualized bleeding rates were reported for weekly emicizumab prophylaxis and no prophylaxis in the randomized comparisons in hemophilia A? Compare the 2017 report in participants with factor VIII inhibitors previously treated episodically with bypassing agents (groups A and B) and the 2018 report in participants without inhibitors previously treated episodically with factor VIII (groups A and C). | 1 | 1 | 2 | 2 |
+| [Q4](questions/W19B/W19B_EXT_04.md) · In postmenopausal women with osteoporosis, how much lower was the relative risk of vertebral fractures at 24 months with initial romosozumab versus the respective control? Compare the 2016 placebo-controlled report in which both groups switched to denosumab and the 2017 report enrolling women with a fragility fracture in which both groups received alendronate after the first year. | 2 | 2 | 2 | 2 |
+| [Q5](questions/W19B/W19B_EXT_05.md) · Among responders to ustekinumab induction, what percentages were in remission at week 44 with maintenance ustekinumab every 8 weeks and with placebo? Compare the 2016 report on Crohn&#x27;s disease using a CDAI score below 150 and the 2019 report on ulcerative colitis using a total Mayo score of 2 or less with no subscore above 1. | 0 | 0 | 0 | 0 |
+| [Q6](questions/W19B/W19B_EXT_06.md) · With monthly fremanezumab and placebo, what percentages of participants had at least a 50% reduction in the specified monthly day count? Use headache days for the 2017 chronic migraine report with a 675 mg initial dose in the monthly arm and migraine days for the 2026 episodic migraine report enrolling participants aged 6 to 17 with weight-based dosing. | 0 | 0 | 0 | 0 |
+
+[Study report](results/2026-12-19-w19.md) · [Protocol](results/w19b-protocol.md) · [Scores](results/w19b/summary.json) · [Inputs, outputs and citations](questions/README.md#w19b-verification-study) · [W16 Q6 replay, excluded from scores](results/w19b/regression.json)
 
 ## W18 · Does the first draft suffice?
 
@@ -35,7 +111,7 @@ Compare A3 → A1 for the baseline and R3 → R1 for the early graph. Each path 
 
 **Keep the current competition configuration.** In 12 new questions, the early graph gained five targets and lost two. It also left one answer empty, used 14.3% more generation tokens and reduced full citation support by 6.1 percentage points. A separate cross-paper check was inconclusive on all six sentences it examined.
 
-Open the English HTML at **W12–18** for any pair of methods or **Notebooks** for the original prompts, recorded answers, checks and sources. The expert coordinator should distribute only the [eight-item blind form](w17_review/review.html). [Review instructions and previous packets](calibration/README.md).
+Open the English HTML at **W12–19B** for any pair of methods or **Notebooks** for the original prompts, recorded answers, checks and sources. For the W17 assignment, distribute only its [eight-item blind form](w17_review/review.html). [Review instructions and previous packets](calibration/README.md).
 
 | W17 method | Two-reader coverage | Full citation support | Cross-paper full | Empty | Tokens |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -57,6 +133,8 @@ Compare methods within their cohort. W15 tested additions to frozen W14 answers.
 
 | Round | Question | Comparison | Result |
 | --- | --- | --- | --- |
+| [W19](results/2026-12-19-w19.md) | Can verification preserve study identity? | A 5/12 · M 4/12 · I 4/12 · P 4/12 | Component study on fixed claims with 12 targets |
+| [W19B](results/2026-12-19-w19.md) | Can an independent methods description identify the study? | A 5/12 · M 5/12 · I 7/12 · P 7/12 | Revised verifier on six different questions |
 | [W18](results/2026-12-19-w18.md) | What changes when we keep the first draft? | A3 37/48 · A1 37/48 · R3 36/48 · R1 37/48 | Both pairs replay the W17 cohort |
 | [W17](results/2026-12-19-w17.md) | What changes when context arrives before writing? | A 26/48 · B 29/48 | Audit made no edits |
 | [W16](results/2026-12-18-w16.md) | Can a graph restore missing conditions? | A 34/48 · D 34/48 · C 38/48 | All four extra targets in C came from Q6 |

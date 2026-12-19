@@ -408,7 +408,7 @@ without losing the subject or a second related endpoint. Do not introduce this i
         prompt += hints(h, s) if suffix is None else suffix
         start = time.time()
     instruction = _WRITE
-    if h.cfg.get("report_identity"):
+    if getattr(h, "cfg", {}).get("report_identity"):
         from .report_identity import GUIDE
         instruction += GUIDE
     out, usage, error = _ask(h.llm, instruction, prompt, schema, 2048)

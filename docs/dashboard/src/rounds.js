@@ -1,4 +1,4 @@
-// Archive view. The W15 replay has a different unit of analysis.
+// Archive view. W15 reports additions and W19 measures verification alone.
 function rounds(id, arg) {
   const chronology = {
     12: {
@@ -53,20 +53,30 @@ function rounds(id, arg) {
         return `<b>${k==='A'?'Baseline':'Early graph'}</b> · Three drafts → one draft. Coverage ${a.both}/48 → ${b.both}/48. Full support ${a.supported}/${a.sentences} → ${b.supported}/${b.sentences} sentences.`;
       }).join('<br>'),
       next:'Both comparisons reuse the same 12 W17 questions. After rerunning the later steps, 23 of 24 three-draft answers differed from W17 in wording, sentence order or cited excerpt IDs. Compare draft counts within this replay. Logical tokens include shared work, so elapsed time here cannot predict production speed.'
-    }
+    },
+    ...Object.fromEntries(Object.entries(D.rounds).filter(([,v])=>v.kind==='component').map(([k,v])=>[k,{
+      label:v.label, title:v.title,
+      design:v.design+' P also reads a middle dot in a percentage as a decimal point. All four methods start from identical claims and citations within this panel.',
+      verdict:Object.keys(v.arms).map(a=>{
+        const t=v.totals[a];
+        return `<b>${a}</b> · ${t.both}/${v.facts} targets credited · ${t.grounded}/${v.facts} also grounded`;
+      }).join('<br>'),
+      next:'W19B tests the revised verifier on different papers. Compare methods within one panel. These checks isolate verification and leave retrieval, writing and synthesis untested. The competition configuration stays unchanged. W19 adds one optional independent citation check. The W17 and W18 forms remain unchanged.'
+    }]))
   };
-  const w = Object.hasOwn(chronology, id) ? Number(id) : 18;
+  const w = Object.hasOwn(chronology,id) ? (D.rounds[id].kind==='component' ? id : Number(id)) : '19';
+  const source = 'docs/results/w'+String(w).toLowerCase();
   const spec = chronology[w], data = D.rounds[w];
   const delta = n => n > 0 ? '+' + n : String(n);
   const ratio = (n, d) => d ? n + '/' + d : '—';
   const caseButton = (q, arm, text) => typeof window.openRoundCase === 'function'
     ? `<button type="button" class="chip" data-round-case="${w}/${q}/${arm}">${E(text)} ↗</button>` : '';
   const nav = map(Object.entries(chronology), ([key, t]) =>
-    `<a href="#rounds/${key}" ${+key===w?'aria-current="page"':''}><span>W${key}</span>${t.label}</a>`);
-  const context = w===15 ? '18 reused questions · additions only' : data.n+(w===18?' reused W17 questions · ':' new questions · ')+data.facts+' targets';
+    `<a href="#rounds/${key}" ${key===String(w)?'aria-current="page"':''}><span>W${key}</span>${t.label}</a>`);
+  const context = data.kind==='component' ? 'Verification only · 6 questions · 12 targets' : w===15 ? '18 reused questions · additions only' : data.n+(w===18?' reused W17 questions · ':' new questions · ')+data.facts+' targets';
   const shortcuts = (spec.cases||[]).map(c=>caseButton(...c)).join('');
   return `<div class="rounds">
-    <div class="kicker eyeline">Experiment archive · W12–W18</div>
+    <div class="kicker eyeline">Experiment archive · W12–W19B</div>
     <div class="rounds-nav" role="navigation" aria-label="Experiment cohorts">${nav}</div>
     <div class="rounds-title">
       <div class="topline">${tag('W'+w,'on')}${tag(context)}${tag('Default unchanged','warn')} ${go('notebook/'+w,'Open W'+w+' notebook →')}</div>
@@ -77,13 +87,57 @@ function rounds(id, arg) {
       ${note('Decision and limits',spec.next,'cool')}
     </div>
     ${shortcuts ? `<div class="chips mt">${shortcuts}</div>` : ''}
-    ${w===15 ? replay() : fresh()}
+    ${data.kind==='component' ? verification() : w===15 ? replay() : fresh()}
     <section class="card">
       <h3>Reading the archive</h3>
-      <p>Each new cohort has four provisional targets per question. Compare methods within the same cohort. W15 reused W14 and W18 reused W17 for development replays. Two masked AI readers from the same model family must agree to credit a target. A separate Qwen3 screen checks each sentence against its own excerpts. Clinical review is pending. These pilot results cannot establish an official competition score.</p>
-      <p class="hint">Archived inputs · ${file('docs/results/w'+w+'/summary.json')} · ${file(w===15?'docs/results/w15/paired.csv':'eval/w'+(w===18?17:w)+'_extension_gold.jsonl')} · ${file('docs/results/w'+w+'-protocol.md')}</p>
+      <p>End-to-end cohorts have four provisional targets per question. W19 and W19B each use two. Compare methods within the same cohort. W15 reused W14 and W18 reused W17 for development replays. Two masked AI readers from the same model family must agree to credit a target. A separate Qwen3 screen checks each sentence against its own excerpts. Clinical review is pending. These pilot results cannot establish an official competition score.</p>
+      <p class="hint">Archived inputs · ${file(source+'/summary.json')} · ${file(data.kind==='component'?source+'/notebook.json':w===15?'docs/results/w15/paired.csv':'eval/w'+(w===18?17:w)+'_extension_gold.jsonl')} · ${file(source+'-protocol.md')}</p>
     </section>
   </div>`;
+
+  function verification() {
+    const names=Object.keys(data.arms);
+    const headers=['Verifier','Coverage','Grounded','Full support','Overreach','Empty','Rereads','Tokens'];
+    const scores=names.map(k=>{
+      const t=data.totals[k];
+      const values=[`<span class="rounds-name">${tag(k)} ${E(data.arms[k])}</span>`,
+        ratio(t.both,data.facts), ratio(t.grounded,data.facts), ratio(t.supported,t.sentences),
+        t.overreach,t.empty,t.readbacks,N(t.tokens)];
+      return '<tr>'+map(values,(value,i)=>`<td data-label="${headers[i]}">${value}</td>`)+'</tr>';
+    });
+    const actions=names.map(k=>{
+      const t=data.totals[k];
+      return [k,ratio(t.usable_descriptors,t.study_descriptors),t.identity,t.narrow,t.omit];
+    });
+    const questions=map(data.rows,(q,i)=>{
+      const title=`<span class="id">Q${i+1}</span><span>${E(q.question)}</span>
+        <span class="rounds-trace">${map(names,k=>tag(k+' '+q[k].both+'/2'))}</span>`;
+      const targets=map(q.targets,(t,j)=>{
+        const marks=map(names,k=>{
+          const hit=q[k].credited.includes((i+1)+'.'+(j+1));
+          return tag(k+(hit?' · credited':' · missed'),hit?'on':'');
+        });
+        return `<div class="rounds-target"><div class="topline">${marks}</div><p><strong>T${j+1}</strong> ${E(t)}</p></div>`;
+      });
+      const links=map(names,k=>`<div class="rounds-line">
+        ${caseButton(i+1,k,'Review '+k)} ${go('library/'+q.qid+'/'+data.panel+'-F-'+k,'Input → '+k+' with citations')}
+        ${tag(q[k].sentences?ratio(q[k].supported,q[k].sentences)+' full':'Empty output')}
+        ${tag(N(q[k].readbacks)+' rereads')} ${tag(N(q[k].tokens)+' tokens')}</div>`);
+      return detail(title,links+targets);
+    });
+    return `<section class="pane">
+      ${heading('Four verifiers on the same input','Read down the table to see what changed at each step. Each method retains the preceding changes.')}
+      <div class="scroll tableline"><table class="rounds-table">
+        <thead><tr>${map(headers,h=>`<th scope="col">${h}</th>`)}</tr></thead><tbody>${scores.join('')}</tbody></table></div>
+      <p class="hint">Coverage counts targets credited by both AI readers. Grounded adds a check for full citation support. Full support counts sentences, so empty outputs contribute no sentences. Overreach counts flagged sentences. Token and reread counts cover verification alone.</p>
+      ${heading('What happened to the input claims?','Each method starts from twelve claims. The descriptor check counts usable study descriptions out of attempts. A dash means no attempts. Identity counts successful replacements.')}
+      ${table(['Verifier','Usable descriptions','Identity','Narrowed','Omitted'],actions)}
+      <p class="hint">Open the final entry in this panel’s notebook to replay W16 Q6. This historical check is excluded from the scores.</p>
+    </section>
+    <section>${heading('Trace a claim through verification','Choose a question. Review opens the scored notebook. The citation links compare the fixed input with one output in the unscored library.')}
+      <div class="rounds-questions">${questions}</div>
+    </section>`;
+  }
 
   function fresh() {
     const arms = Object.keys(spec.arms);
@@ -248,5 +302,5 @@ document.addEventListener('click', e=>{
   const button=e.target.closest('[data-round-case]');
   if(!button)return;
   const [w,q,a]=button.dataset.roundCase.split('/');
-  window.openRoundCase(+w,+q,a);
+  window.openRoundCase(w,+q,a);
 });

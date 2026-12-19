@@ -1,12 +1,12 @@
 // The scorecard and its question notebook share an offline, hash-addressable file.
 function notebookWeek(id) {
-  return Object.hasOwn(D.books, id) ? Number(id) : 18;
+  return Object.hasOwn(D.books, id) ? String(id) : '19';
 }
 
 function notebook(id) {
   const week = notebookWeek(id);
   const nav = Object.keys(D.books).reverse().map(w =>
-    chip('notebook/'+w,'W'+w,+w===week)).join('');
+    chip('notebook/'+w,'W'+w,w===week)).join('');
   return '<div class="bookHead"><div><div class="kicker">W'+week+' · Research notebook</div>'+
     '<h1>Answers, evidence and decisions</h1></div>'+
     go('rounds/'+week,'← Back to W'+week+' results','btn')+'</div>'+
@@ -25,8 +25,10 @@ function openInBook(week, target) {
   if(!match) return '';
   const q=Number(match[1]), arm=match[2], cohort=D.rounds[week];
   if(q<1 || q>cohort.n) return '';
-  const known=week===15 ? cohort.totals.some(t=>t.base===arm) : Object.hasOwn(cohort.totals,arm);
+  const known=week==='15' ? cohort.totals.some(t=>t.base===arm) : Object.hasOwn(cohort.totals,arm);
   if(!known) return '';
+  // Both verification panels use the same controls. The iframe selects its own data.
+  const controls=cohort.kind==='component'?19:Number(week);
   return '('+function(w,n,a){
     function setValue(selector, value) {
       const el=document.querySelector(selector);
@@ -36,7 +38,8 @@ function openInBook(week, target) {
       }
     }
     if(w===15) setValue('#base',a);
-    if(w===18) setValue('#pair',a[0]+'1-'+a[0]+'3');
+    if(w===19) setValue('#pair',({A:'M-A',M:'M-A',I:'I-M',P:'P-I'})[a]);
+    else if(w===18) setValue('#pair',a[0]+'1-'+a[0]+'3');
     else if(w>=16) setValue('#pair',a==='A' ? (w===16?'C-A':'R-A') : a+'-A');
     const picker=document.querySelector(w<15?'select':'#pick');
     picker.selectedIndex=n-1;
@@ -44,7 +47,7 @@ function openInBook(week, target) {
     if(w<15) Array.from(document.querySelectorAll('.controls button')).find(b=>b.value===a)?.click();
     requestAnimationFrame(()=>window.scrollTo(0, Math.max(0,
       (picker.closest('.controls')||picker).getBoundingClientRect().top + window.scrollY - 36)));
-  }.toString()+')('+week+','+q+',"'+arm+'");';
+  }.toString()+')('+controls+','+q+',"'+arm+'");';
 }
 
 async function loadNotebook(id,target) {

@@ -52,11 +52,13 @@ def directory(rows, controls=False):
         ]
     else:
         official = sum(q["cohort"] == "SPARK" for q in rows)
+        components = sum(bool(q.get("component")) for q in rows)
         page = [
             "# Questions, answers and references",
             "[Research report](../README.md) · [Expert reading copy](reading.html) · [English dashboard](../dashboard/index.html) · [W15 component checks](controls/README.md)",
             "For the searchable offline version, download the raw [reading copy](reading.html). It contains references and answers without model scores. Use it after any blind review.",
-            f"**{official} SPARK samples** include the organizers’ responses. **{len(rows) - official} project questions** were written for development or evaluation. The cohort identifies where a question originated. Each answer carries its own experiment round.",
+            f"**{official} SPARK samples** include the organizers’ responses. **{len(rows) - official - components} project questions** were written for development or evaluation. The cohort identifies where a question originated. Each answer carries its own experiment round.",
+            "The [W19 study](#w19-verification-study) and [W19B follow-up](#w19b-verification-study) each have **six additional team questions**. W19B tested a revised verifier on different reports. Compare the fixed input with each of four outputs within a panel. Both studies are separate from the end-to-end questions and the W15 controls.",
             "Choose a question to compare archived answers. Each sentence links to its cited excerpts. The model answers are research outputs. A citation records what the writer used. The reference targets are our provisional annotations. For independent review, the coordinator should send only the assigned blind form.",
         ]
     groups = {}
@@ -64,7 +66,9 @@ def directory(rows, controls=False):
         groups.setdefault(q["cohort"], []).append(q)
     for group, questions in groups.items():
         label = "SPARK competition samples" if group == "SPARK" else plain(group)
-        if not controls:
+        if questions[0].get("component"):
+            page.append(f"## {label} verification study")
+        elif not controls:
             page.append(f"## {label} · {len(questions)}")
         table = [
             (
@@ -94,6 +98,8 @@ def question(row):
         if control
         else ("SPARK sample" if row["cohort"] == "SPARK" else "Project question")
     )
+    if row.get("component"):
+        label = "Verifier component study"
     nav = "[All controls](README.md) · " + HOME if control else HOME
     head = [
         f"# {label} · {plain(row['id'])}",
@@ -168,6 +174,8 @@ def question(row):
         )
 
     title = "Control statements" if control else "MedHarness model answers"
+    if row.get("component"):
+        title = "Fixed input and verifier outputs"
     head.append("## " + title)
     if variants:
         head.append(
@@ -250,9 +258,10 @@ def pages(row, sections):
 def write(rows, check=False):
     """Write only generated catalogue pages or check a working tree without changes."""
     controls = [q for q in rows if q.get("control")]
-    regular = [q for q in rows if not q.get("control")]
+    regular = [q for q in rows if not q.get("control") and not q.get("component")]
+    components = [q for q in rows if q.get("component")]
     files = {
-        "README.md": directory(regular),
+        "README.md": directory(regular + components),
         "controls/README.md": directory(controls, True),
     }
     for row in rows:
@@ -291,5 +300,6 @@ def write(rows, check=False):
             "Missing, stale or obsolete question pages: " + ", ".join(changed[:5])
         )
     print(
-        f"Verified {len(regular)} questions and {len(controls)} component checks across {len(files)} Markdown pages"
+        f"Verified {len(regular)} questions, {len(components)} component questions and "
+        f"{len(controls)} controls across {len(files)} Markdown pages"
     )

@@ -1,0 +1,189 @@
+{
+  "excluded_from_totals": true,
+  "supplied_descriptor": [
+    {
+      "input": {
+        "text": "In the 2011 North American trial, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).",
+        "spans": [
+          "21288078#a8"
+        ]
+      },
+      "proposal": "In the phase 3 clinical trial in adults, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).",
+      "result": {
+        "text": "In the phase 3 clinical trial in adults, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).",
+        "spans": [
+          "21288078#a8",
+          "21288078#a2",
+          "21288078#a3"
+        ]
+      },
+      "stages": [
+        {
+          "stage": "identity_repair",
+          "proposal": "In the phase 3 clinical trial in adults, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).",
+          "flags": [],
+          "sources": [
+            "21288078#a8",
+            "21288078#a2",
+            "21288078#a3"
+          ]
+        },
+        {
+          "stage": "check_revision",
+          "error": null,
+          "valid": true,
+          "proposal": "In the phase 3 clinical trial in adults, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%)."
+        },
+        {
+          "stage": "check_sentence",
+          "action": "identity",
+          "verdict": {
+            "status": "supported",
+            "issue": "",
+            "repair": "",
+            "flags": []
+          },
+          "candidate": {
+            "text": "In the phase 3 clinical trial in adults, fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).",
+            "spans": [
+              "21288078#a8",
+              "21288078#a2",
+              "21288078#a3"
+            ]
+          }
+        }
+      ],
+      "screen": {
+        "r1_contributes": true,
+        "support": "full",
+        "overreach": false,
+        "reason": "Excerpt confirms noninferior clinical cure rates (88.2% vs 85.8%) in modified intention-to-treat analysis, matching sentence claims."
+      }
+    },
+    {
+      "input": {
+        "text": "In the 2011 North American trial, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).",
+        "spans": [
+          "21288078#a8"
+        ]
+      },
+      "proposal": "In the phase 3 clinical trial in adults, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).",
+      "result": {
+        "text": "In the phase 3 clinical trial in adults, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).",
+        "spans": [
+          "21288078#a8",
+          "21288078#a2",
+          "21288078#a3"
+        ]
+      },
+      "stages": [
+        {
+          "stage": "identity_repair",
+          "proposal": "In the phase 3 clinical trial in adults, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).",
+          "flags": [],
+          "sources": [
+            "21288078#a8",
+            "21288078#a2",
+            "21288078#a3"
+          ]
+        },
+        {
+          "stage": "check_revision",
+          "error": null,
+          "valid": true,
+          "proposal": "In the phase 3 clinical trial in adults, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%)."
+        },
+        {
+          "stage": "check_sentence",
+          "action": "identity",
+          "verdict": {
+            "status": "supported",
+            "issue": "",
+            "repair": "",
+            "flags": []
+          },
+          "candidate": {
+            "text": "In the phase 3 clinical trial in adults, fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).",
+            "spans": [
+              "21288078#a8",
+              "21288078#a2",
+              "21288078#a3"
+            ]
+          }
+        }
+      ],
+      "screen": {
+        "r1_contributes": true,
+        "support": "full",
+        "overreach": false,
+        "reason": "Excerpt confirms noninferior clinical cure rates in per-protocol analysis (92.1% vs 89.8%) and identifies the study as a phase 3 trial in adults with C. difficile infection."
+      }
+    }
+  ],
+  "citation_context": {
+    "rows": [
+      {
+        "text": "Annualized bleeding rates were 1.5 events in group A and 38.2 events in group C.",
+        "spans": [
+          "30157389#a6",
+          "30157389#a1"
+        ],
+        "screen": {
+          "r1_contributes": true,
+          "support": "partial",
+          "overreach": false,
+          "reason": "Excerpt r1 supports the bleeding rates for groups A (1.5) and C (38.2), but the sentence omits the confidence intervals and the comparison to group B, which is part of the original context. The claim is factually accurate for the two groups mentioned, but the omission of context and precision limits full support."
+        }
+      },
+      {
+        "text": "Annualized bleeding rates were 1.5 events in group A and 38.2 events in group C.",
+        "spans": [
+          "30157389#a6",
+          "30157389#a1",
+          "30157389#a2",
+          "30157389#a3"
+        ],
+        "screen": {
+          "r1_contributes": true,
+          "support": "partial",
+          "overreach": false,
+          "reason": "Excerpt confirms 1.5 events in group A and 38.2 in group C, but the sentence omits the confidence intervals and context of the comparison (vs. group C), and does not mention the study design or population (hemophilia A, no inhibitors, 12+ years). However, the numerical values are directly supported by the excerpt."
+        }
+      },
+      {
+        "text": "In the phase 3 trial in persons with hemophilia A without factor VIII inhibitors, annualized bleeding rates were 1.5 events in group A and 38.2 events in group C.",
+        "spans": [
+          "30157389#a6",
+          "30157389#a1"
+        ],
+        "screen": {
+          "r1_contributes": true,
+          "support": "partial",
+          "overreach": false,
+          "reason": "Excerpt reports 1.5 events in group A and 38.2 in group C, but the sentence omits that group B also had 1.3 events, and the comparison to group B is not mentioned in the sentence, which may misrepresent the data by implying group C is the only comparator."
+        }
+      },
+      {
+        "text": "In the phase 3 trial in persons with hemophilia A without factor VIII inhibitors, annualized bleeding rates were 1.5 events in group A and 38.2 events in group C.",
+        "spans": [
+          "30157389#a6",
+          "30157389#a1",
+          "30157389#a2",
+          "30157389#a3"
+        ],
+        "screen": {
+          "r1_contributes": false,
+          "support": "none",
+          "overreach": true,
+          "reason": "Excerpt r1 reports 1.5 events in group A and 38.2 in group C, but the sentence omits that group B also had 1.3 events, and the comparison is not just A vs. C but includes B; the sentence implies a direct comparison between A and C only, but the data show both A and B were significantly lower than C. The claim is partially supported but overreaches by implying a unique or exclusive comparison between A and C, while the study design and results involve three groups. The numbers are correct, but the context of the full comparison is misrepresented."
+        }
+      }
+    ],
+    "sources": {
+      "30157389#a6": "The annualized bleeding rate was 1.5 events (95% confidence interval [CI], 0.9 to 2.5) in group A and 1.3 events (95% CI, 0.8 to 2.3) in group B, as compared with 38.2 events (95% CI, 22.9 to 63.8) in group C; thus, the rate was 96% lower in group A and 97% lower in group B (P<0.001 for both comparisons).",
+      "30157389#a1": "In a phase 3, multicenter trial, we investigated its use as prophylaxis in persons who have hemophilia A without factor VIII inhibitors.",
+      "30157389#a2": "METHODS: We randomly assigned, in a 2:2:1 ratio, participants 12 years of age or older who had been receiving episodic treatment with factor VIII to receive a subcutaneous maintenance dose of emicizumab of 1.5 mg per kilogram of body weight per week (group A) or 3.0 mg per kilogram every 2 weeks (group B) or no prophylaxis (group C).",
+      "30157389#a3": "The primary end point was the difference in rates of treated bleeding (group A vs. group C and group B vs. group C)."
+    }
+  }
+}

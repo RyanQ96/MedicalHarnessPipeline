@@ -433,3 +433,41 @@ def checks():
             )
         result.extend(questions.values())
     return result
+
+
+def components():
+    """Strip support and coverage labels from the W19 reading copy."""
+    if __package__:
+        from . import verification
+    else:
+        import verification
+
+    for panel, spec in verification.PANELS.items():
+        questions, _ = verification.load(panel)
+        yield from _component_rows(panel, spec, questions)
+
+
+def _component_rows(panel, spec, questions):
+    for q in questions:
+        record = dict(
+            id=q["id"],
+            cohort=f"W{panel}",
+            component=True,
+            origin=f"MedHarness team question for the W{panel} verification study.",
+            note=spec["design"] + " F contains the fixed input. A, M, I and P show what each verifier returned. "
+            "Inputs may include unsupported details. The two local targets are unscored here. "
+            "Open the citations under each claim to inspect its source.",
+            question=q["question"],
+            targets=[dict(text=target, refs=[]) for target in q["targets"]],
+            answers=[],
+        )
+        for key, label in {"F": "Fixed input", **spec["arms"]}.items():
+            state = q["arms"][key]
+            _answer(
+                record,
+                panel,
+                f"{key} · {label}",
+                _sentences(state["answer"], state["refs"]),
+                "Input shared by all four methods." if key == "F" else "Verifier output.",
+            )
+        yield record

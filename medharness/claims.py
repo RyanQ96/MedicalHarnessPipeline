@@ -146,10 +146,10 @@ def _check_one(h, verifier, memory, sentence, direct, articles, context=None):
 
     def guard(candidate, chosen):
         flags = _guard(candidate, chosen, percent_decimal=True) if decimal else _guard(candidate, chosen)
-        if context:
+        if context or h.cfg.get("report_identity"):
             from .scope_synthesis import report_years
             years = report_years(candidate)
-            if years and (context["status"] != "match" or list(years) != context["years"]):
+            if years and (context.get("status") != "match" or list(years) != context.get("years")):
                 flags.append("unresolved_report_year")
         return flags
 
@@ -162,8 +162,12 @@ def _check_one(h, verifier, memory, sentence, direct, articles, context=None):
             return events[-1]["candidate"]
 
     def locate(candidate, lines, action, repair=False):
+        # W19B checks identity in parallel. A matching year must not lead the
+        # locator to certify an assertion missing from the supplied excerpts.
+        mode = h.cfg.get("report_identity", {}).get("mode")
+        publication = context.get("publication") if mode in ("metadata", "preserve") else None
         out, chosen, usage, error = _locate(h.llm, candidate, lines, memory, repair=repair,
-                                            publication=context.get("publication"))
+                                            publication=publication)
         flags = guard(candidate, chosen) if chosen else ["no_single_source"]
         if chosen:
             definitions = _defined_names([v for v in lines if v["key"] == chosen[0]["key"]])
@@ -325,7 +329,8 @@ def check(h, s, items, verifier):
         action = "omit"
         if result:
             if result["text"] != items[k]["text"]:
-                action = "narrow"
+                action = ("identity" if result["text"] == contexts.get(k, {}).get("replacement")
+                          else "narrow")
             else:
                 action = "accept" if result["spans"] == items[k]["spans"] else "recite"
             for sid in result["spans"]:

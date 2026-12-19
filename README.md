@@ -4,9 +4,9 @@
 
 ## Context
 
-SPARK Task 2 asks for a synthesis of biomedical papers with evidence for each sentence. MedHarness studies how to preserve the population, comparison and outcome that make each finding meaningful. The [reading library](docs/questions/README.md) identifies the six SPARK examples and 152 team-authored questions separately. It labels the experiment behind each generated answer.
+SPARK Task 2 asks for a synthesis of biomedical papers with evidence for each sentence. MedHarness studies how to preserve the population, comparison and outcome that make each finding meaningful. The [reading library](docs/questions/README.md) identifies the six SPARK examples and 152 team-authored questions separately. It labels the experiment behind each generated answer. The [W19 and W19B verification studies](docs/results/2026-12-19-w19.md) add two separate panels of six fixed-claim questions each. They stay outside the 158 end-to-end questions.
 
-Download the raw [HTML dashboard](docs/dashboard/index.html) to use the interactive tabs offline. See the [W18 comparison](docs/results/2026-12-19-w18.md) of one and three drafts on the W17 questions. For independent review, distribute only the assigned [W17 form](docs/w17_review/review.html) or [one-item W18 supplement](docs/w18_review/review.html). The [standalone reading copy](docs/questions/reading.html) shows reference answers for discussion after independent review.
+Download the raw [HTML dashboard](docs/dashboard/index.html) to use the interactive tabs offline. See the [W18 comparison](docs/results/2026-12-19-w18.md) of one and three drafts on the W17 questions. For independent review, distribute only the assigned [W17 form](docs/w17_review/review.html), [W18 supplement](docs/w18_review/review.html) or [optional W19 single citation check](docs/w19_review/review.html). The [standalone reading copy](docs/questions/reading.html) shows reference answers for discussion after independent review.
 
 A competition system and a research framework built on the same code. It answers open-ended
 biomedical questions with sentence-level citations and verbatim evidence excerpts from the

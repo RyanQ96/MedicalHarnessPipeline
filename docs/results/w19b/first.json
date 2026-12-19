@@ -1,0 +1,93 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "No sentence gives the 10.6-point difference for participants aged 12 or older."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The age range of 6–11 identifies the pediatric trial. The 12.5-point increase in percent predicted FEV1 versus placebo through week 24 matches the reported change."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The sentence gives the death hazard ratio of 0.63 for nivolumab plus ipilimumab versus sunitinib in intermediate- and poor-risk patients."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Pembrolizumab plus axitinib uniquely identifies the trial, and the sentence gives the death hazard ratio of 0.53 versus sunitinib."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "The inhibitor-positive trial is identified, with 2.9 annualized bleeds for emicizumab in A and 23.3 for no prophylaxis in B."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "why": "Both sentences give 1.5 annualized bleeds in A and 38.2 in C. The question uniquely assigns the A–C comparison to the trial without inhibitors, which sentence 1 also names explicitly."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The switch to denosumab in both arms identifies the trial, with 75% lower vertebral fracture risk at 24 months for initial romosozumab versus placebo."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The alendronate sequences identify the trial, with 48% lower risk of new vertebral fractures over 24 months for initial romosozumab versus continuous alendronate."
+    }
+  ],
+  "5": [
+    {
+      "groups": [],
+      "why": "No sentence gives the Crohn’s disease remission rates of 53.1% and 35.9%."
+    },
+    {
+      "groups": [],
+      "why": "The 43.8% and 24.0% rates match the excerpt, but the answer gives no year, ulcerative colitis diagnosis or Mayo criterion to distinguish this trial. Both reports use the same timing and treatment arms."
+    }
+  ],
+  "6": [
+    {
+      "groups": [],
+      "why": "The answer is empty and gives no headache-day response rates for chronic migraine."
+    },
+    {
+      "groups": [],
+      "why": "The answer is empty and gives no migraine-day response rates for pediatric episodic migraine."
+    }
+  ]
+}

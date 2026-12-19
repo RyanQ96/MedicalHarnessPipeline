@@ -32,12 +32,35 @@ def main():
     run("docs/dashboard/github_view.py", "--check")
     run("docs/dashboard/catalog.py", "--check")
     active = int(packet.group(1))
-    run("-m", f"scripts.w{active}_review", "--check")
+    # Keep the W17 and W18 forms intact alongside the optional W19 review.
+    for review in sorted({active, 17, 18}):
+        run("-m", f"scripts.w{review}_review", "--check")
 
     html = (DOCS / "dashboard/index.html").read_text()
     fields = json.loads(html.split('id="data">', 1)[1].split("</script>", 1)[0])
     if str(week) not in fields["rounds"] or str(week) not in fields["books"]:
         raise SystemExit(f"Missing {marker} in the dashboard")
+    for number, cohort in fields["rounds"].items():
+        if cohort.get("kind") != "component":
+            continue
+        library = [q for q in fields["library"] if q["cohort"] == f"W{number}"]
+        if (
+            not all(q.get("component") and not q["control"] for q in library)
+            or [q["id"] for q in library] != [r["qid"] for r in cohort["rows"]]
+            or any(q["total"] != 1 + len(cohort["arms"]) for q in library)
+        ):
+            raise SystemExit(
+                f"W{number} component study missing from its own library section"
+            )
+    if week == 19 and (
+        active != 19
+        or any(
+            fields["rounds"].get(k, {}).get("kind") != "component"
+            or k not in fields["books"]
+            for k in ("19", "19B")
+        )
+    ):
+        raise SystemExit("W19 needs both verification panels and the W19 citation packet")
     if reports[week].name not in (DOCS / "README.md").read_text():
         raise SystemExit("Missing report link in the GitHub reading view")
     for path in (

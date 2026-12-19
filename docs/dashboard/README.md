@@ -1,15 +1,16 @@
 # MedHarness research dashboard
 
-Open [the GitHub reading view](../README.md) to see current results without running scripts. For the **English interactive dashboard**, choose **Download raw file** on [index.html](index.html) and open the saved file locally. The default view opens Context. The second tab, Q&A & References, contains all registered research questions. The W12–18 tab opens the newest experiment. Use a recent browser with gzip decompression support for the embedded notebooks. The seven study notebooks work offline.
+Open [the GitHub reading view](../README.md) to see current results without running scripts. For the **English interactive dashboard**, choose **Download raw file** on [index.html](index.html) and open the saved file locally. The default view opens Context. The second tab, Q&A & References, contains all registered research questions. The W12–19B tab opens the primary W19 study. Select W19B for the revised design. Use a recent browser with gzip decompression support for the embedded notebooks. The nine study notebooks work offline.
 
-- **W12–18** compares methods on the same questions, with W15 reusing W14 and W18 reusing W17. The W18 scorecard compares one and three archived drafts for the baseline and early graph. The later steps ran again. Use `#rounds/18/R1-R3` for the early graph pair. Expand a question and select an answer to open the matching notebook. For example, `#rounds/17/R` compares early graph generation with A, `#rounds/17/B-R` isolates the cross-paper audit and `#notebook/16/6-D` opens W16 Q6.
+- **W19 and W19B** each test the verifier alone with six team questions, twelve fixed claims and twelve targets. [W19](index.html#rounds/19) opens the primary panel. [W19B](index.html#rounds/19B) tests a revised design on fresh reports. Compare methods within a panel. Select a question to inspect the two targets, compare an input and output with citations, or open the scored notebook. The final entry in each notebook replays W16 Q6 separately from the panel totals.
+- **W12–18** compares methods within each cohort, with W15 reusing W14 and W18 reusing W17. The W18 scorecard compares one and three archived drafts for the baseline and early graph. The later steps ran again. Use `#rounds/18/R1-R3` for the early graph pair. Expand a question and select an answer to open the matching notebook. For example, `#rounds/17/R` compares early graph generation with A, `#rounds/17/B-R` isolates the cross-paper audit and `#notebook/16/6-D` opens W16 Q6.
 - **Notebooks** contains each round's English study report, prompts, checks, answers and source excerpts where recorded. Results shown here include system judgments. Keep this file away from blind reviewers.
-- **[Expert review hub](../calibration/README.md)** distinguishes the latest eight-item packet, ongoing W15 assignments and the archived W11 pilot. Give reviewers only the appropriate standalone HTML. Keep keys and returns out of Git.
+- **[Expert review hub](../calibration/README.md)** offers an [optional one-item W19 citation check](../w19_review/review.html) for independent review. No new full assignment is needed. Use the [W19 coordinator guide](../w19_feedback.md). The W17 and W18 forms remain unchanged. Give reviewers only the appropriate standalone HTML. Keep keys and returns out of Git.
 - **Workflow → Full run · Q6** preserves the original W6 sample trace. Use `#workflow/run/6-claim_decision` for candidate decisions or `#workflow/run/5-focus_core` for the ASPREE cutoff.
 
 ## Question library and review
 
-The [native directory](../questions/README.md) and the **Q&A & References** tab share the same records. The question source and answer round are separate filters. SPARK sample prose is kept verbatim, including the bibliography. Local provisional targets and the passages identified by the team are a separate layer. An empty answer has no sentences. Versions can reuse identical text and citations. Component tests with intentionally flawed claims have their own filter outside the research set. The library covers the registered research questions, their archived response variants and selected W15 checks. Intermediate drafts and synthetic judge calibration fixtures are outside that set.
+The [native directory](../questions/README.md) and the **Q&A & References** tab share the same records. The question source and answer round are separate filters. SPARK sample prose is kept verbatim, including the bibliography. Local provisional targets and the passages identified by the team are a separate layer. An empty answer has no sentences. Versions can reuse identical text and citations. Component tests with intentionally flawed claims have their own filter outside the research set. The library covers the registered research questions, their archived response variants and selected W15 checks. The verification filter separates W19 and W19B from the end-to-end questions. Choose the panel under Question source. F identifies the shared input. Each subsequent variant identifies one verifier output. Intermediate drafts and synthetic judge calibration fixtures are outside that set.
 
 Keep **Context** first and the library second when adding studies. The [reading copy](../questions/reading.html) omits model scores and reader votes. It shows reference answers and must be kept separate from the blind packet until independent judgments are complete.
 
@@ -30,12 +31,11 @@ Run the following commands from the repository root with the project virtual env
 .venv/bin/python docs/dashboard/build.py --refresh-books
 .venv/bin/python docs/dashboard/catalog.py --refresh
 .venv/bin/python docs/dashboard/github_view.py
-.venv/bin/python -m scripts.w17_review --check
 .venv/bin/python docs/dashboard/check_release.py
 node docs/dashboard/tests/archive.cjs
 ```
 
-The browser checks use puppeteer-core and @sparticuz/chromium. The release check compares the latest dated report to both dashboard views, rebuilds all six notebook snapshots, checks the blind form and checks relative links. It does not publish. Verify that the remote commit contains the refreshed files after pushing. Report local and remote status separately if connectivity fails.
+The browser checks use puppeteer-core and @sparticuz/chromium. The release check compares the latest dated report to both dashboard views, rebuilds all nine notebook snapshots, checks the W17, W18 and W19 blind forms and checks relative links. It does not publish. Verify that the remote commit contains the refreshed files after pushing. Report local and remote status separately if connectivity fails.
 
 ## Update the page
 

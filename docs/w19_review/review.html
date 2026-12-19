@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Biomedical evidence review</title>
+<style>:root {
+  --ink: #152f39;
+  --text: #233e49;
+  --muted: #4e6770;
+  --teal: #006554;
+  --line: #d3dfdd;
+  --tint: #e4f3ed;
+  font: 16px/1.55 system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: #f4f7f6;
+  accent-color: var(--teal);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, fieldset { margin: 0 }
+.wrap { width: min(1170px, 94%); margin-inline: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.top, h1, .tools, .intro, nav, .actions, .flag, .option {
+  display: flex; align-items: center; gap: 10px;
+}
+.top, .intro, nav, .actions { justify-content: space-between }
+.top { padding-block: 16px }
+h1 { color: var(--ink); font: bold 1.48rem/1.24 Georgia, serif }
+svg { color: var(--teal); width: 32px; flex-shrink: 0 }
+button, input, textarea { font: inherit; color: inherit }
+button, .option, textarea {
+  background: white; border-radius: 8px; border: 1px solid #b4c8c5;
+}
+button, summary, .option, .flag, input { cursor: pointer }
+button, .option {
+  min-height: 42px; padding: 8px 15px; font-size: .91rem; font-weight: 620;
+}
+button.primary, #steps button[aria-current] {
+  color: white; background: var(--teal); border-color: var(--teal);
+}
+button:not(:disabled):hover, .option:hover { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal) }
+button:disabled, input:disabled, textarea:disabled { opacity: .6; cursor: default }
+:focus-visible { outline: 3px solid #c27814; outline-offset: 3px }
+h2:focus { outline: none }
+.intro, nav, footer { font-size: .88rem; color: var(--muted) }
+.intro { align-items: baseline; padding-block: 13px; flex-wrap: wrap }
+#guide[open] { flex-basis: 100%; max-width: 76ch }
+summary { color: var(--teal); font-weight: 650 }
+details p { margin-top: 8px }
+nav { align-items: center; padding-bottom: 20px }
+#progress { font-weight: 600; text-align: right }
+#steps { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px }
+#steps button { padding: 0; width: 43px; font-variant-numeric: tabular-nums }
+.marked { background: var(--tint); border-color: #91c1ae; color: var(--teal) }
+#steps .marked::after { content: '✓'; font-size: .75em; margin-left: 2px }
+#case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 34%); gap: 26px; align-items: start }
+#reading { min-width: 0; overflow-wrap: anywhere }
+h2 { font: bold clamp(1.68rem, 3vw, 2.13rem)/1.2 Georgia, serif; color: var(--ink); margin: 3px 0 16px }
+.eyebrow, h3 {
+  text-transform: uppercase; font-size: .76rem; letter-spacing: .1em; font-weight: 740; color: var(--teal);
+}
+.block, aside {
+  border: 1px solid var(--line); border-radius: 13px; padding: 19px 22px; background: white;
+}
+.block + .block { margin-top: 14px }
+.block h3 { margin-bottom: 8px }
+.block.claim { background: #e6f3ee; border-color: #bbdacf }
+.block.claim p { font: 1.21rem/1.48 Georgia, serif; color: #103e35 }
+.paper { padding-top: 8px }
+.paper + .paper, .sentence + .sentence { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px }
+.paper strong { display: block; font-size: .86rem; color: var(--muted); font-variant-numeric: tabular-nums }
+.paper p { margin-top: 7px }
+.paper .article { font-size: .92rem; font-weight: 600; color: var(--ink) }
+.quote { padding-left: 12px; border-left: 3px solid #bfd6ce }
+.sentence summary { font-size: .86rem; margin-top: 5px }
+.sentence details[open] { background: #f3f7f6; padding: 10px 12px; border-radius: 7px; font-size: .93rem }
+aside { box-shadow: 0 5px 20px #21463c0a }
+@media (min-height: 735px) and (min-width: 871px) { aside { position: sticky; top: 10px } }
+fieldset { padding: 0; border: 0; min-width: 0 }
+legend { color: var(--ink); font-size: 1.13rem; line-height: 1.35; font-weight: 700; padding: 0 }
+#rule { font-size: .91rem; margin-block: 9px 16px; color: var(--muted) }
+#choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+input { flex-shrink: 0; margin: 0; width: 17px; height: 17px }
+.option { font-size: .88rem; gap: 7px; padding-inline: 10px; line-height: 1.22 }
+.option:last-child, .option:nth-last-child(2) { background: #f4f7f6; font-weight: 500 }
+.option:has(:checked) { color: #094536; border-color: var(--teal); background: var(--tint); box-shadow: 0 0 0 1px var(--teal) }
+.flag, #notes, textarea { font-size: .86rem }
+.flag { margin-block: 17px; align-items: flex-start; line-height: 1.4 }
+.flag input { margin-top: 2px }
+#notes { display: flex; justify-content: space-between; font-weight: 600; gap: 5px }
+#notes span { color: var(--muted); font-size: .8rem; font-weight: normal }
+textarea { display: block; width: 100%; resize: vertical; padding: 7px 10px; margin: 5px 0 16px }
+.actions button { min-height: 44px }
+.actions .primary { min-width: 46% }
+footer { text-align: center; margin: 26px auto }
+@media (max-width: 980px) {
+  .block, aside { padding: 16px }
+  #case { gap: 16px }
+}
+@media (max-width: 870px) {
+  #case { grid-template-columns: 100% }
+  .wrap { width: min(92%, 705px) }
+  .top, nav { flex-wrap: wrap }
+  #steps { width: 100% }
+  #steps button { width: auto; min-width: 0 }
+  .intro { gap: 5px }
+  nav { padding-bottom: 14px }
+}
+@media (max-width: 610px) {
+  h1 { font-size: 1.23rem }
+  svg { width: 25px }
+  .tools { width: 100% }
+  .tools button { flex: 1; padding: 7px 4px }
+  #steps { grid-template-columns: repeat(6, 1fr) }
+  .top { padding-block: 10px }
+  .block.claim p { font-size: 1.13rem }
+  #status { font-size: .83rem }
+}
+@media (max-width: 390px) {
+  .option { font-size: .83rem; padding: 6px; gap: 4px; overflow-wrap: anywhere }
+  .block, aside { padding: 13px }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <h1>
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M16 8Q10 4 2 5v20q8-1 14 3 6-4 14-3V5Q22 4 16 8v20M6 11l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/>
+      </svg>
+      Biomedical evidence review
+    </h1>
+    <div class="tools">
+      <button id="resume">Import JSONL</button><input type="file" id="file" accept=".jsonl,.txt" hidden>
+      <button class="primary" id="save" disabled>Export JSONL</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Open this file locally in a browser with JavaScript enabled to complete the review.</noscript>
+  <div class="intro">
+    <details id="guide">
+      <summary>Reviewer guide</summary>
+      <p>Make one independent judgment per item using only the supplied material. Start with the citation checks before reading the research questions. Each task has its own decision rule. You can revisit items using the numbers below.</p>
+      <p>Choose <strong>Unsure</strong> if the evidence cannot resolve a judgment. Choose <strong>Skip</strong> to pass. After a choice, you can flag a problem with the material or suggest the smallest correction. Leave out names, patient information and other identifiers.</p>
+      <p>This file works offline and keeps your work in this tab. Export a JSONL file before closing. Import that file here to resume with the same random reviewer code. Each export contains every marked item, including skips, flags and comments. Return only your latest file privately to the coordinator.</p>
+    </details>
+    <span id="status" role="status">Offline · Export anytime to save your work before closing.</span>
+  </div>
+  <nav aria-label="Review items">
+    <div id="steps"></div>
+    <span id="progress"></span>
+  </nav>
+  <section id="case" aria-labelledby="title">
+    <div id="reading">
+      <div id="counter" class="eyebrow"></div>
+      <h2 id="title" tabindex="-1"></h2>
+      <div id="materials"></div>
+    </div>
+    <aside>
+      <fieldset>
+        <legend id="ask"></legend>
+        <p id="rule"></p>
+        <div id="choices"></div>
+      </fieldset>
+      <label class="flag"><input type="checkbox" id="flag" disabled><span id="flagText"></span></label>
+      <label for="comment" id="notes">Issue or smallest correction <span>Optional</span></label>
+      <textarea id="comment" maxlength="500" rows="2" disabled placeholder="Leave out identifying details"></textarea>
+      <div class="actions">
+        <button id="back">Back</button>
+        <button id="next" class="primary">Next</button>
+      </div>
+    </aside>
+  </section>
+  <footer>Use only the material shown. Return your exported file privately. Nothing is sent automatically.</footer>
+</main>
+<script id="packet" type="application/json">{"schema":"w15-pilot-v1","packet_id":"b62f61a1bbbc8c9c2772f6d521aefdbf1f95dac82e0fa7223ef3c53e91e9a27e","cases":[{"case_id":"R30","task":"support","choices":["full","partial","none","contradiction","unsure","skip"],"prompt":{"name":"Citation support","ask":"How much of the sentence follows from its cited excerpts?","rule":"Use only the quoted lines. Check each study, population, comparison, number and qualifier. Full means every assertion follows. Partial means some do. None means no finding follows. Choose Contradiction for a materially incompatible finding.","claim":"In the phase 3 trial in persons with hemophilia A without factor VIII inhibitors, annualized bleeding rates were 1.5 events in group A and 38.2 events in group C.","evidence":[{"pmid":"30157389","excerpt":"The annualized bleeding rate was 1.5 events (95% confidence interval [CI], 0.9 to 2.5) in group A and 1.3 events (95% CI, 0.8 to 2.3) in group B, as compared with 38.2 events (95% CI, 22.9 to 63.8) in group C; thus, the rate was 96% lower in group A and 97% lower in group B (P\u003c0.001 for both comparisons)."},{"pmid":"30157389","excerpt":"In a phase 3, multicenter trial, we investigated its use as prophylaxis in persons who have hemophilia A without factor VIII inhibitors."}]},"case_hash":"578e5f4c71308328e51bf7f73f4e34274523b8cf9bca7a49721f49569d9ae479"}]}</script>
+<script>"use strict";
+const byId = id => document.getElementById(id);
+const {schema, packet_id, cases} = JSON.parse(byId("packet").textContent);
+const names = {
+  full: "Full", partial: "Partial", none: "None", contradiction: "Contradiction",
+  in_scope: "In scope", out_of_scope: "Out of scope", covered: "Covered", not_covered: "Not covered",
+  consistent: "Consistent", mixed: "Mixed", conflict: "Conflict", not_comparable: "Not comparable",
+  A: "Prefer A", B: "Prefer B", tie: "Tie", both_poor: "Both poor", unsure: "Unsure", skip: "Skip"
+};
+let position = 0;
+let decisions = new Map();
+let reviewer = "r" + Array.from(crypto.getRandomValues(new Uint8Array(8)),
+  byte => byte.toString(16).padStart(2, "0")).join("");
+let dirty = false;
+
+function append(container, tag, text, style) {
+  const child = document.createElement(tag);
+  if (text) child.textContent = text;
+  if (style) child.className = style;
+  container.append(child);
+  return child;
+}
+
+function block(label, text, style = "") {
+  const box = append(byId("materials"), "section", "", "block " + style);
+  append(box, "h3", label);
+  if (text) append(box, "p", text);
+  return box;
+}
+
+function sources(box, items) {
+  const papers = new Map();
+  for (const item of items) {
+    if (!papers.has(item.pmid)) {
+      const paper = append(box, "div", "", "paper");
+      append(paper, "strong", "PMID " + item.pmid + (item.year ? " · Published " + item.year : ""));
+      if (item.title) append(paper, "p", item.title, "article");
+      papers.set(item.pmid, paper);
+    }
+    if (item.excerpt !== item.title) append(papers.get(item.pmid), "p", item.excerpt, "quote");
+  }
+}
+
+function materials(prompt) {
+  byId("materials").replaceChildren();
+  if (prompt.question) block("Research question", prompt.question);
+  if (prompt.claim) block(prompt.question ? "Finding" : "Sentence to check", prompt.claim, "claim");
+  if (prompt.focus) block("Focus", prompt.focus, "claim");
+  if (prompt.target) block("Target to check", prompt.target, "claim");
+  if (!prompt.answers) {
+    sources(block("Source excerpts"), prompt.evidence);
+    return;
+  }
+  for (const answer of prompt.answers) {
+    const box = block(answer.side ? "Answer " + answer.side : "Answer");
+    for (const line of answer.lines) {
+      const row = append(box, "div", "", "sentence");
+      append(row, "p", line.text);
+      const detail = append(row, "details");
+      const items = line.citations.map(index => prompt.evidence[index - 1]);
+      const pmids = [...new Set(items.map(item => item.pmid))];
+      append(detail, "summary", "Cited excerpts · PMID " + pmids.join(", "));
+      sources(detail, items);
+    }
+  }
+}
+
+function progress() {
+  const count = decisions.size;
+  byId("progress").textContent = count + " of " + cases.length + " marked";
+  byId("save").disabled = count === 0;
+  byId("back").disabled = position === 0;
+  byId("next").textContent = position < cases.length - 1 ? "Next" :
+    count < cases.length ? "First unmarked" : "Export JSONL";
+  const marked = decisions.has(cases[position].case_id);
+  byId("flag").disabled = byId("comment").disabled = !marked;
+  for (const [i, button] of Array.from(byId("steps").children).entries()) {
+    const done = decisions.has(cases[i].case_id);
+    button.classList.toggle("marked", done);
+    button.setAttribute("aria-label", "Item " + (i + 1) + (done ? ", marked" : ", unmarked"));
+    if (i === position) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  }
+}
+
+function edit() {
+  const item = cases[position];
+  decisions.set(item.case_id, {
+    schema, packet_id, case_id: item.case_id, task: item.task, case_hash: item.case_hash,
+    reviewer_id: reviewer, label: document.querySelector("input[name=choice]:checked").value,
+    flagged: byId("flag").checked, comment: byId("comment").value
+  });
+  dirty = true;
+  byId("status").textContent = "Changes in this tab · Export JSONL before closing.";
+  progress();
+}
+
+function show(i, move = true) {
+  position = i;
+  const {task, case_id, prompt, choices} = cases[i];
+  const saved = decisions.get(case_id);
+  byId("counter").textContent = "Item " + (i + 1) + " of " + cases.length;
+  byId("title").textContent = prompt.name;
+  byId("ask").textContent = prompt.ask;
+  byId("rule").textContent = prompt.rule;
+  materials(prompt);
+  byId("choices").replaceChildren();
+  for (const choice of choices) {
+    const label = append(byId("choices"), "label", "", "option");
+    const input = append(label, "input");
+    Object.assign(input, {type: "radio", name: "choice", value: choice, checked: saved?.label === choice});
+    input.addEventListener("change", edit);
+    append(label, "span", names[choice]);
+  }
+  byId("flagText").textContent = task === "coverage" ?
+    "Flag a questionable target" : "Flag a problem with this review item";
+  byId("flag").checked = saved?.flagged ?? false;
+  byId("comment").value = saved?.comment ?? "";
+  progress();
+  if (move) {
+    byId("title").focus({preventScroll: true});
+    window.scrollTo(0, 0);
+  }
+}
+
+function download() {
+  const lines = cases.filter(c => decisions.has(c.case_id)).map(c => JSON.stringify(decisions.get(c.case_id)));
+  if (!lines.length) return;
+  const file = new Blob([lines.join("\n") + "\n"], {type: "application/x-ndjson"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "evidence-review-" + reviewer + ".jsonl";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  dirty = false;
+  byId("status").textContent = "Export requested · Check your downloads for " + lines.length +
+    (lines.length === 1 ? " response." : " responses.");
+}
+
+function parseReturn(content) {
+  const loaded = new Map();
+  let id;
+  for (const line of content.trim().split(/\r?\n/)) {
+    const row = JSON.parse(line);
+    const item = cases.find(c => c.case_id === row?.case_id);
+    if (!item || row.schema !== schema || row.packet_id !== packet_id || row.task !== item.task ||
+        row.case_hash !== item.case_hash || loaded.has(row.case_id) || !item.choices.includes(row.label) ||
+        typeof row.reviewer_id !== "string" || !/^r[0-9a-f]{16}$/.test(row.reviewer_id) ||
+        (id && id !== row.reviewer_id) || typeof row.flagged !== "boolean" ||
+        typeof row.comment !== "string" || row.comment.length > 500 || Object.keys(row).length !== 9) {
+      throw new Error("Invalid return");
+    }
+    id = row.reviewer_id;
+    loaded.set(item.case_id, row);
+  }
+  return loaded;
+}
+
+function firstUnmarked() {
+  return Math.max(0, cases.findIndex(c => !decisions.has(c.case_id)));
+}
+
+byId("file").onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  try {
+    if (file.size > 100000) throw new Error("Too large");
+    const loaded = parseReturn(await file.text());
+    if (decisions.size && !window.confirm("Replace this tab’s work with the selected file?")) return;
+    decisions = loaded;
+    reviewer = loaded.values().next().value.reviewer_id;
+    dirty = false;
+    show(firstUnmarked());
+    byId("status").textContent = "Imported " + loaded.size + " of " + cases.length + " items.";
+  } catch {
+    byId("status").textContent = "Could not import. Choose one JSONL export from this review. Your work is unchanged.";
+  }
+};
+
+cases.forEach((item, i) => {
+  const button = append(byId("steps"), "button", String(i + 1));
+  button.onclick = () => show(i);
+});
+byId("comment").oninput = byId("flag").onchange = edit;
+byId("save").onclick = download;
+byId("resume").onclick = () => byId("file").click();
+byId("back").onclick = () => show(position - 1);
+byId("next").onclick = () => {
+  if (position < cases.length - 1) show(position + 1);
+  else if (decisions.size === cases.length) download();
+  else show(firstUnmarked());
+};
+window.addEventListener("beforeunload", event => {
+  if (dirty) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+});
+show(0, false);
+</script>
+</body>
+</html>

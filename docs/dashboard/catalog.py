@@ -99,6 +99,7 @@ def collect(d):
         else:
             rows.append(item)
     rows.extend(catalog_late.build())
+    rows.extend(catalog_late.components())
     for item in catalog_late.checks():
         rows.append(dict(item, control=True))
     return rows
@@ -134,6 +135,7 @@ def compact(row):
         question=row["question"],
         origin=row["origin"],
         control=bool(row.get("control")),
+        **({"component": True} if row.get("component") else {}),
         total=len(row["answers"]),
         rounds=list(dict.fromkeys(a["round"] for a in row["answers"])),
         digest=sha256(raw).hexdigest(),
@@ -150,7 +152,8 @@ def expand(item):
         check(row[field] == item[field], field)
     check(
         item["total"] == len(row["answers"])
-        and item["control"] == bool(row.get("control")),
+        and item["control"] == bool(row.get("control"))
+        and bool(item.get("component")) == bool(row.get("component")),
         row["id"],
     )
     check(
@@ -165,7 +168,7 @@ def expand(item):
 def verify(data):
     rows = [expand(item) for item in data["library"]]
     check(len(rows) == len({q["id"] for q in rows}), "Duplicate question")
-    real = {q["id"]: q for q in rows if not q.get("control")}
+    real = {q["id"]: q for q in rows if not q.get("control") and not q.get("component")}
     expected = registered()
     check(
         real.keys() == expected.keys(),
@@ -180,10 +183,14 @@ def verify(data):
             key + " attribution",
         )
     if __package__:
-        from .catalog_late import draft_answers
+        from .catalog_late import components, draft_answers
     else:
-        from catalog_late import draft_answers
+        from catalog_late import components, draft_answers
 
+    check(
+        [r for r in rows if r.get("component")] == list(components()),
+        "Stale W19 inputs, outputs or citations",
+    )
     for qid, answers in draft_answers():
         q = real[qid]
         check(
@@ -270,10 +277,12 @@ def main():
     print(
         "Registered",
         len(registered()),
+        "component questions",
+        sum(bool(q.get("component")) for q in rows),
         "controls",
         sum(bool(q.get("control")) for q in rows),
         "answers",
-        sum(len(q["answers"]) for q in rows if not q.get("control")),
+        sum(len(q["answers"]) for q in rows if not q.get("control") and not q.get("component")),
     )
     print(Counter(q["cohort"] for q in rows))
 

@@ -26,8 +26,9 @@ def panel(folder):
     fixed = read_jsonl(folder / "fixed.jsonl")
     if len(gold) != 6:
         raise ValueError("Expected six W19 questions")
+    prefix = "W19B" if gold[0]["qid"].startswith("W19B_") else "W19"
     for i, (g, q, f) in enumerate(zip(gold, questions, fixed, strict=True), 1):
-        if (not (g["qid"] == f["qid"] == q["info_need_id"] == f"W19_EXT_{i:02d}")
+        if (not (g["qid"] == f["qid"] == q["info_need_id"] == f"{prefix}_EXT_{i:02d}")
                 or g["question"] != q["info_need"] or len(f["items"]) != 2
                 or [n["id"] for n in g["nuggets"]] != ["n1", "n2"]):
             raise ValueError(f"Unexpected W19 question or targets at {i}")

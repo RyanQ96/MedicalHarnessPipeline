@@ -25,6 +25,56 @@ def metrics(data, arm):
     )
 
 
+def verification_study(data):
+    """Render only component measurements. Link all inputs and verified claims."""
+    panel = data["panel"]
+    stem = panel.lower()
+    lines = [
+        f"## {panel} · {data['title']}",
+        data["design"] + " P also treats a middle dot in a percentage as a decimal point.",
+        "The four methods see identical input claims and citations within this panel. "
+        "Each question has two provisional targets. This study isolates verification. "
+        "Compare methods within each panel because the reports and designs differ.",
+        "| Verifier | Coverage | Grounded | Full citation support | Overreach | Empty | Rereads | Tokens |\n"
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for arm, label in data["arms"].items():
+        t = data["totals"][arm]
+        full = f"{t['supported']}/{t['sentences']}" if t["sentences"] else "—"
+        lines[-1] += (
+            f"\n| **{arm}** · {label} | {t['both']}/{data['facts']} | {t['grounded']}/{data['facts']} "
+            f"| {full} | {t['overreach']} | {t['empty']} | {t['readbacks']} | {t['tokens']:,} |"
+        )
+    lines.extend([
+        "Coverage counts targets credited by both AI readers. Grounded counts credited targets "
+        "that also passed the citation check. Full support and overreach count sentences. "
+        "An empty output contributes no sentences. Rereads and tokens cover verification alone.",
+        "Each method receives twelve claims. A dash means no study description was attempted. "
+        "Identity counts successful replacements.",
+        "| Verifier | Usable descriptions / attempts | Identity | Narrowed | Omitted |\n"
+        "| --- | ---: | ---: | ---: | ---: |",
+    ])
+    for arm in data["arms"]:
+        t = data["totals"][arm]
+        usable = f"{t['usable_descriptors']}/{t['study_descriptors']}" if t["study_descriptors"] else "—"
+        lines[-1] += f"\n| **{arm}** | {usable} | {t['identity']} | {t['narrow']} | {t['omit']} |"
+    lines.extend([
+        "Open a question to compare the **F** input and all four outputs with their citations. "
+        "The table shows the number of targets credited out of two.",
+        f"| {panel} team question | A | M | I | P |\n| --- | ---: | ---: | ---: | ---: |",
+    ])
+    for n, row in enumerate(data["rows"], 1):
+        question = escape(row["question"]).replace("|", "&#124;").replace("\n", " ")
+        values = " | ".join(str(row[k]["both"]) for k in data["arms"])
+        lines[-1] += f"\n| [Q{n}](questions/{panel}/{row['qid']}.md) · {question} | {values} |"
+    lines.append(
+        f"[Study report](results/2026-12-19-w19.md) · [Protocol](results/{stem}-protocol.md) · "
+        f"[Scores](results/{stem}/summary.json) · [Inputs, outputs and citations](questions/README.md#{stem}-verification-study) · "
+        f"[W16 Q6 replay, excluded from scores](results/{stem}/regression.json)"
+    )
+    return lines
+
+
 def recent():
     from drafts import ARMS
     from rounds import aggregate
@@ -33,6 +83,8 @@ def recent():
 
     current = archive["18"]
     text = [
+        *verification_study(archive["19"]),
+        *verification_study(archive["19B"]),
         "## W18 · Does the first draft suffice?",
         "On the same 12 W17 development questions, compare three early drafts against one. "
         "The three-draft path uses the last valid attempt. The one-draft path uses the first attempt from that sequence. "
@@ -57,7 +109,7 @@ def recent():
     text.extend([
         "## W17 · Early study context",
         "**Keep the current competition configuration.** In 12 new questions, the early graph gained five targets and lost two. It also left one answer empty, used 14.3% more generation tokens and reduced full citation support by 6.1 percentage points. A separate cross-paper check was inconclusive on all six sentences it examined.",
-        "Open the English HTML at **W12–18** for any pair of methods or **Notebooks** for the original prompts, recorded answers, checks and sources. The expert coordinator should distribute only the [eight-item blind form](w17_review/review.html). [Review instructions and previous packets](calibration/README.md).",
+        "Open the English HTML at **W12–19B** for any pair of methods or **Notebooks** for the original prompts, recorded answers, checks and sources. For the W17 assignment, distribute only its [eight-item blind form](w17_review/review.html). [Review instructions and previous packets](calibration/README.md).",
         "| W17 method | Two-reader coverage | Full citation support | Cross-paper full | Empty | Tokens |\n| --- | ---: | ---: | ---: | ---: | ---: |",
     ])
     for arm, name in zip(
@@ -86,6 +138,18 @@ def recent():
         ]
     )
     for w, label, arms, lesson in (
+        (
+            19,
+            "Can verification preserve study identity?",
+            "M I P",
+            "Component study on fixed claims with 12 targets",
+        ),
+        (
+            "19B",
+            "Can an independent methods description identify the study?",
+            "M I P",
+            "Revised verifier on six different questions",
+        ),
         (
             18,
             "What changes when we keep the first draft?",
@@ -129,7 +193,8 @@ def recent():
             "G found five of nine reference disagreements",
         ),
     ):
-        link = f"results/2026-12-{19 if w>=17 else 18}-w{w}.md"
+        week = 19 if w == "19B" else w
+        link = f"results/2026-12-{19 if week>=17 else 18}-w{week}.md"
         data = archive[str(w)]
         t = data["totals"]
         if w == 15:
@@ -140,7 +205,7 @@ def recent():
             )
             comparison = f"A · recheck only, +{z['gain']} targets"
         else:
-            key = "hits" if w < 15 else "both"
+            key = "hits" if week < 15 else "both"
             names = list(arms) if w == 16 else arms.split()
             if w != 18:
                 names.insert(0, "A")
@@ -211,11 +276,12 @@ def recent():
 def summary(data):
     lines = [
         "# MedHarness · Research dashboard",
-        "**Context** · [Questions, answers & references](questions/README.md) · [Interactive report](dashboard/index.html) · [W18 results](results/2026-12-19-w18.md) · [Expert review](calibration/README.md)",
+        "**Context** · [Questions, answers & references](questions/README.md) · [Interactive report](dashboard/index.html) · [W19 and W19B results](results/2026-12-19-w19.md) · [Expert review](calibration/README.md)",
         "## Context",
         "NIH SPARK Task 2 asks for a written synthesis of biomedical research with evidence for each sentence. MedHarness searches a frozen PubMed and PMC collection. It retrieves studies, drafts an answer, checks individual claims against their sources and compares the results across papers.",
-        "The [question library](questions/README.md) separates the six competition examples from 152 questions created by the research team. SPARK provided example answers and paper identifiers. The team prepared the individual scoring targets. Each system answer carries its own experiment label, which can differ from the question’s original round.",
-        "**For medical reviewers** start with the assigned blind form. [W18](w18_review/review.html) adds one optional citation check. The [W17 form](w17_review/review.html) remains unchanged. The [expert reading copy](questions/reading.html) shows answers and references for subsequent discussion. [Verifier test claims](questions/controls/README.md) are separate because some contain intentional errors.",
+        "The [question library](questions/README.md) separates the six competition examples from 152 questions created by the research team. The [W19 study](questions/README.md#w19-verification-study) and [W19B follow-up](questions/README.md#w19b-verification-study) each use six additional questions to test verification in isolation. W19B tests a revised design on different reports. SPARK provided example answers and paper identifiers. The team prepared the individual scoring targets. Each system answer carries its own experiment label, which can differ from the question’s original round.",
+        "**Within W19B**, coverage rose from 5/12 targets for A to 7/12 for I and P. Grounded coverage rose from 5/12 to 6/12. One sentence supporting a previously credited target now had only partial citation support. The verifier found usable study descriptions in 3 of 11 attempts across 12 reports.",
+        "**For medical reviewers** start with the assigned blind form. W19 adds an [optional one-item citation check](w19_review/review.html) for independent review. No new full assignment is needed. The [W17](w17_review/review.html) and [W18](w18_review/review.html) forms remain unchanged. See the [W19 coordinator guide](w19_feedback.md). The [expert reading copy](questions/reading.html) shows answers and references for subsequent discussion. [Verifier test claims](questions/controls/README.md) are separate because some contain intentional errors.",
         "Two local measures answer different questions. Target coverage checks whether both readers found the requested information. Citation support checks whether the excerpts attached to one sentence support its entire claim. These exploratory results have no official competition standing.",
         "**NIH SPARK · PubMed/PMC Task 2** &nbsp; | &nbsp; [Challenge notes](rules.md) · [Research plan](SPARK_v02.md) · [All experiments](results/)",
         "**Read here on GitHub** for paired results and cases. For the interactive workflow, prompt inspector and run explorer, open [dashboard/index.html](dashboard/index.html), choose **Download raw file**, then open the saved file in a browser. No server or installation is required.",

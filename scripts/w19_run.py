@@ -18,14 +18,14 @@ from scripts.w19_history import traces
 ARMS = "AMIP"
 
 
-def config(arm):
+def config(arm, independent=False):
     cfg = load_config("configs/w15_recheck.toml")
     if arm == "A":
         return cfg
     if arm not in ("M", "I", "P"):
         raise ValueError("Unknown verification arm")
-    return dict(cfg, report_identity=dict(mode="metadata" if arm == "M" else "preserve",
-                                          percent_decimal=arm == "P"))
+    modes = ("attribution", "methods") if independent else ("metadata", "preserve")
+    return dict(cfg, report_identity=dict(mode=modes[0] if arm == "M" else modes[1], percent_decimal=arm == "P"))
 
 
 def fixed_inputs(folder, h):
@@ -70,7 +70,7 @@ def regression():
                  answer=writer["answer"][:4])
 
 
-def run(out, base, panel):
+def run(out, base, panel, independent=False):
     for arm in "F" + ARMS:
         (out/arm/"traces").mkdir(parents=True, exist_ok=False)
 
@@ -80,7 +80,7 @@ def run(out, base, panel):
         for a in ARMS[n % 4:] + ARMS[:n % 4]:
             s = deepcopy(state)
             h = copy(base)
-            h.cfg = config(a)
+            h.cfg = config(a, independent)
             items = {f"A{i}": row for i, row in enumerate(s.answer, 1)}
             results = claims.check(h, s, items, LLM(**h.cfg["verifier"]))
             s.answer = [r for r in results.values() if r]
@@ -100,6 +100,7 @@ def main():
     p = ArgumentParser()
     p.add_argument("--inputs", type=Path, default=Path("data/w19/heldout"))
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--independent", action="store_true", help="W19B independent attribution check")
     args = p.parse_args()
     h = Harness.__new__(Harness)
     h.cfg = config("A")
@@ -107,8 +108,12 @@ def main():
     h.llm = LLM(**h.cfg["llm"])
     h.pubmed = index.pubmed(h.cfg["paths"]["pubmed_index"])
     h.pmc = index.pmc(h.cfg["paths"]["pmc_index"])
-    run(args.out/"regression", h, [regression()])
-    run(args.out/"run", h, fixed_inputs(args.inputs, h))
+    panel = fixed_inputs(args.inputs, h)
+    prefix = "W19B" if args.independent else "W19"
+    if [s.qid for s in panel] != [f"{prefix}_EXT_{i:02}" for i in range(1, 7)]:
+        raise ValueError("Panel does not match requested experiment")
+    run(args.out/"regression", h, [regression()], args.independent)
+    run(args.out/"run", h, panel, args.independent)
 
 
 if __name__ == "__main__":

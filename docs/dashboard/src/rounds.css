@@ -1,6 +1,6 @@
 .rounds-nav {
   display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
+  grid-template-columns:repeat(9,minmax(0,1fr));
   gap:8px;
   margin:12px 0 24px;
 }
@@ -83,7 +83,7 @@
 .rounds-target p {margin:8px 0 10px;line-height:1.55}
 .rounds-target details summary {font-size:13px;padding:9px 12px}
 .rounds-target blockquote {margin:0 0 10px}
-@media (max-width:960px){
+@media (max-width:1120px){
   .rounds-nav {grid-template-columns:repeat(3,minmax(0,1fr))}
   .rounds section .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
   .rounds-table td,.rounds-table th {font-size:12px;padding:8px}

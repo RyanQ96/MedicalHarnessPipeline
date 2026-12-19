@@ -1,0 +1,634 @@
+{
+  "A": {
+    "1.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "1.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "2.1": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    "2.2": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "3.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "3.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    "4.1": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "4.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    "5.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "5.2": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "6.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "6.2": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    }
+  },
+  "M": {
+    "1.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "1.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "2.1": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    "2.2": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "3.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "3.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    "4.1": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "4.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    "5.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "5.2": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "6.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "6.2": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    }
+  },
+  "I": {
+    "1.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "1.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "2.1": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    "2.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "3.1": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            3
+          ]
+        ],
+        [
+          [
+            3
+          ]
+        ]
+      ]
+    },
+    "3.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "4.1": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "4.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    "5.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "5.2": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "6.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "6.2": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    }
+  },
+  "P": {
+    "1.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "1.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "2.1": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    "2.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "3.1": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            3
+          ]
+        ],
+        [
+          [
+            3
+          ]
+        ]
+      ]
+    },
+    "3.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "4.1": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            1
+          ]
+        ],
+        [
+          [
+            1
+          ]
+        ]
+      ]
+    },
+    "4.2": {
+      "first": true,
+      "second": true,
+      "both": true,
+      "groups": [
+        [
+          [
+            2
+          ]
+        ],
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    "5.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "5.2": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "6.1": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    },
+    "6.2": {
+      "first": false,
+      "second": false,
+      "both": false,
+      "groups": [
+        [],
+        []
+      ]
+    }
+  }
+}
