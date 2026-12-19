@@ -1,8 +1,8 @@
 # MedHarness research dashboard
 
-Open [the GitHub reading view](../README.md) to see current results without running scripts. For the **English interactive dashboard**, choose **Download raw file** on [index.html](index.html) and open the saved file locally. The default view opens Context. The second tab, Q&A & References, contains all registered research questions. The W12–17 tab opens the newest experiment. Use a recent browser with gzip decompression support for the embedded notebooks. The six study notebooks work offline.
+Open [the GitHub reading view](../README.md) to see current results without running scripts. For the **English interactive dashboard**, choose **Download raw file** on [index.html](index.html) and open the saved file locally. The default view opens Context. The second tab, Q&A & References, contains all registered research questions. The W12–18 tab opens the newest experiment. Use a recent browser with gzip decompression support for the embedded notebooks. The seven study notebooks work offline.
 
-- **W12–17** compares methods on the same questions, with a separate W15 replay of W14. Expand a question and select an answer to open the matching notebook. For example, `#rounds/17/R` compares early graph generation with A, `#rounds/17/B-R` isolates the cross-paper audit and `#notebook/16/6-D` opens W16 Q6.
+- **W12–18** compares methods on the same questions, with W15 reusing W14 and W18 reusing W17. The W18 scorecard compares one and three archived drafts for the baseline and early graph. The later steps ran again. Use `#rounds/18/R1-R3` for the early graph pair. Expand a question and select an answer to open the matching notebook. For example, `#rounds/17/R` compares early graph generation with A, `#rounds/17/B-R` isolates the cross-paper audit and `#notebook/16/6-D` opens W16 Q6.
 - **Notebooks** contains each round's English study report, prompts, checks, answers and source excerpts where recorded. Results shown here include system judgments. Keep this file away from blind reviewers.
 - **[Expert review hub](../calibration/README.md)** distinguishes the latest eight-item packet, ongoing W15 assignments and the archived W11 pilot. Give reviewers only the appropriate standalone HTML. Keep keys and returns out of Git.
 - **Workflow → Full run · Q6** preserves the original W6 sample trace. Use `#workflow/run/6-claim_decision` for candidate decisions or `#workflow/run/5-focus_core` for the ASPREE cutoff.
@@ -14,7 +14,7 @@ The [native directory](../questions/README.md) and the **Q&A & References** tab 
 Keep **Context** first and the library second when adding studies. The [reading copy](../questions/reading.html) omits model scores and reader votes. It shows reference answers and must be kept separate from the blind packet until independent judgments are complete.
 
 ```bash
-python3 docs/dashboard/catalog.py --check --expert-copy data/report17/MedHarness-Reading.html
+python3 docs/dashboard/catalog.py --check
 node docs/dashboard/tests/library.cjs
 ```
 
@@ -28,6 +28,7 @@ Run the following commands from the repository root with the project virtual env
 
 ```bash
 .venv/bin/python docs/dashboard/build.py --refresh-books
+.venv/bin/python docs/dashboard/catalog.py --refresh
 .venv/bin/python docs/dashboard/github_view.py
 .venv/bin/python -m scripts.w17_review --check
 .venv/bin/python docs/dashboard/check_release.py

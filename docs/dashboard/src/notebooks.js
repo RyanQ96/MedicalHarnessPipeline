@@ -1,6 +1,6 @@
 // The scorecard and its question notebook share an offline, hash-addressable file.
 function notebookWeek(id) {
-  return Object.hasOwn(D.books, id) ? Number(id) : 17;
+  return Object.hasOwn(D.books, id) ? Number(id) : 18;
 }
 
 function notebook(id) {
@@ -36,7 +36,8 @@ function openInBook(week, target) {
       }
     }
     if(w===15) setValue('#base',a);
-    if(w>=16) setValue('#pair',a==='A' ? (w===16?'C-A':'R-A') : a+'-A');
+    if(w===18) setValue('#pair',a[0]+'1-'+a[0]+'3');
+    else if(w>=16) setValue('#pair',a==='A' ? (w===16?'C-A':'R-A') : a+'-A');
     const picker=document.querySelector(w<15?'select':'#pick');
     picker.selectedIndex=n-1;
     picker.dispatchEvent(new Event('change'));

@@ -21,8 +21,8 @@ ARMS = ("A", "B1", "B2", "C1", "C2", "D1", "D2", "E1", "E2")
 
 
 @contextmanager
-def share_checks():
-    """Reuse exact deterministic requests. Always run the Writer, including repeated B prompts.
+def share_checks(*, include_compose=False):
+    """Reuse exact deterministic requests. By default run the Writer, including repeated B prompts.
 
     Preserve the original dictionary order because it can affect constrained decoding.
     Charge each logical path the same token usage it would pay without the shared result.
@@ -33,8 +33,8 @@ def share_checks():
     @wraps(original)
     def chat(client, messages, schema=None, max_tokens=None, temperature=None, retries=4):
         temp = client.temperature if temperature is None else temperature
-        if temp != 0 or any(m.get("role") == "system" and
-                            m["content"].startswith(prompts.COMPOSE_SYSTEM) for m in messages):
+        if temp != 0 or (not include_compose and any(m.get("role") == "system" and
+                            m["content"].startswith(prompts.COMPOSE_SYSTEM) for m in messages)):
             return original(client, messages, schema, max_tokens, temperature, retries)
         material = (client.url, client.model, client.seed, client.thinking, client.reasoning_effort,
                     temp, max_tokens or client.max_tokens, messages, schema)

@@ -1,12 +1,13 @@
 // Verify the full dashboard and the unscored reading copy with the same interactions.
 const assert = require('node:assert/strict');
 const path = require('node:path');
+require('node:fs').mkdirSync('data/report18',{recursive:true});
 const { pathToFileURL } = require('node:url');
 const chromium = require('@sparticuz/chromium');
 const puppeteer = require('puppeteer-core');
 
 async function libraryTest(page,standalone) {
-  const filename=standalone?'data/report17/MedHarness-Reading.html':'docs/dashboard/index.html';
+  const filename=standalone?'docs/questions/reading.html':'docs/dashboard/index.html';
   const url=pathToFileURL(path.resolve(filename)).href;
   const errors=[];
   page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
@@ -16,13 +17,13 @@ async function libraryTest(page,standalone) {
   if(!standalone){
     assert.deepEqual(await page.$$eval('nav a',as=>as.slice(0,2).map(a=>a.dataset.tab)),['context','library']);
     assert.equal(await page.$eval('[aria-current=page]',a=>a.dataset.tab),'context');
-    await page.screenshot({path:'data/report17/context.png'});
+    await page.screenshot({path:'data/report18/context.png'});
     await page.click('nav a[data-tab=library]');
   }else{
     assert.deepEqual(await page.evaluate(()=>Object.keys(D)),['library']);
   }
   await page.waitForSelector('.qaExample',{timeout:5000});
-  if(!standalone)await page.screenshot({path:'data/report17/library.png'});
+  if(!standalone)await page.screenshot({path:'data/report18/library.png'});
   const results=await page.evaluate(async()=>{
     const bad=[],byId=new Set();
     let variants=0,controls=0,questions=0;
@@ -34,6 +35,10 @@ async function libraryTest(page,standalone) {
       byId.add(x.id);
       if(x.control)controls++;else {questions++;variants+=x.answers.length;}
       if(!!x.official!==(x.cohort==='SPARK'))bad.push([x.id,'official']);
+      const drafts=x.answers.filter(a=>a.round==='W18');
+      if(x.cohort==='W17'){
+        if(drafts.map(a=>a.name.split(' ')[0]).sort().join('/')!=='A1/A3/R1/R3')bad.push([x.id,'W18 variants']);
+      }else if(drafts.length)bad.push([x.id,'W18 question attribution']);
       const fields=Object.keys(x);
       if(fields.some(z=>/score|vote|verdict|judge|gold|verifier/i.test(z)))bad.push([r.id,'judgment']);
       for(const a of x.answers){
@@ -46,7 +51,7 @@ async function libraryTest(page,standalone) {
     return {questions,controls,variants,bad:bad.slice(0,3)};
   });
   console.log(filename,results);
-  assert.deepEqual(results,{questions:158,controls:28,variants:3043,bad:[]});
+  assert.deepEqual(results,{questions:158,controls:28,variants:3091,bad:[]});
   for(const width of [1380,390,320]){
     await page.setViewport({width,height:900});
     for(const [key,size] of [['official',6],['project',152],['test',28],['all',158]]){
@@ -66,8 +71,13 @@ async function libraryTest(page,standalone) {
     await page.evaluate(()=>document.querySelector('#qaLeft .qaRefs').open=true);
     assert(await page.$eval('#qaLeft .qaRefs .qaSource',n=>n.innerText.length>60));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-    if(!standalone && width!==320)await page.screenshot({path:'data/report17/compare'+width+'.png'});
+    if(!standalone && width!==320)await page.screenshot({path:'data/report18/compare'+width+'.png'});
   }
+  await page.goto(url+'#library/W17_EXT_08/W18-R3-R1');
+  await page.waitForFunction(()=>document.querySelector('#qaRight h4')?.innerText.startsWith('W18 · R1'),{timeout:5500});
+  assert.match(await page.$eval('#qaLeft h4',el=>el.innerText),/^W18 · R3/);
+  assert.match(await page.$eval('.qaOrigin',el=>el.innerText),/W17/);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   // A deep link must resolve even when the previous source or search would hide it.
   await page.goto(url+'#library/W16_EXT_06');
   await page.waitForFunction(()=>document.querySelector('#qaView .qaOrigin code')?.textContent==='W16_EXT_06',{timeout:5500});

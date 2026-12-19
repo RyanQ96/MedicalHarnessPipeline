@@ -128,7 +128,7 @@ function comparePane(){
 function nodeTextFor(node,id){
  if(node.code==='final')return '检查 '+get(id).final.length+' 句';
  if(node.code==='coverage')return '覆盖 '+count(get(id))+'/4';
- return nodeText(node);
+ return nodeText(node,id);
 }
 function windowComparison(){
  const cells=['A','R'].map(arm=>{

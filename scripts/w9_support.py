@@ -28,13 +28,15 @@ def main():
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--workers", type=int, default=10)
-    p.add_argument("--arms", choices=[ARMS, "AWBD", "ABGD", "ARFTG", "ABVCDE", "H", "W14"], default=ARMS)
+    p.add_argument("--arms", choices=[ARMS, "AWBD", "ABGD", "ARFTG", "ABVCDE", "H", "W14", "W18"], default=ARMS)
     args = p.parse_args()
     cfg = load_config("configs/judge_v2.toml")["llm"]
     llm = LLM(**cfg)
     requests, inputs = {}, {}
     if args.arms == "W14":
         from scripts.w14_run import ARMS as arms
+    elif args.arms == "W18":
+        from scripts.w18_run import ARMS as arms
     else:
         arms = args.arms
     for key in arms:

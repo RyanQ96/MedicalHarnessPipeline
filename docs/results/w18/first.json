@@ -1,0 +1,596 @@
+{
+  "1": [
+    {
+      "groups": [],
+      "why": "Both bleeding estimates use a 6–12 month treatment interval. No answer states the fixed 12-month observation period or initial heparin."
+    },
+    {
+      "groups": [
+        [
+          2,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "why": "Sentence 7 gives both rates, HR, CI and P value. Each comparison adds the six-month Caravaggio period and lack of excess bleeding."
+    },
+    {
+      "groups": [],
+      "why": "Sentences 1 and 9 give the correct recurrence figures but only specify variable treatment duration, leaving out 12-month observation."
+    },
+    {
+      "groups": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "why": "Sentence 4 gives the recurrence rates, HR and CI. Each summary establishes six months for the same Caravaggio comparison."
+    }
+  ],
+  "2": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "why": "Sentence 3 is complete. Sentence 8 orders transplantation against RVD alone and gives the adjusted HR and medians. Each paired sentence establishes one year of IFM lenalidomide."
+    },
+    {
+      "groups": [
+        [
+          10,
+          11
+        ]
+      ],
+      "why": "Sentence 11 specifies the reference by direction, HR and medians. Only 10 includes both progression and toxicity as stopping conditions."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          6
+        ]
+      ],
+      "why": "Both statements report the four-year IFM rates by arm and nonsignificant difference, with the same IFM source."
+    },
+    {
+      "groups": [
+        [
+          9
+        ]
+      ],
+      "why": "The five-year rates follow the stated RVD and transplant order. The death HR confidence interval includes 1, showing no demonstrated survival advantage."
+    }
+  ],
+  "3": [
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          8
+        ],
+        [
+          13
+        ]
+      ],
+      "why": "Each gives the KEYNOTE CPS threshold and pembrolizumab mortality HR with CI. The interval wholly below 1 establishes the benefit."
+    },
+    {
+      "groups": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          10
+        ]
+      ],
+      "why": "Sentence 4 reports the stratified IC2/3 estimate and nonsignificance. Sentences 2 and 10 each spell out the requested immune-cell cutoff."
+    },
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "Only 1 gives the original grade 3–5 KEYNOTE treatment-related rates. Sentence 3 uses different follow-up figures."
+    },
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          9
+        ],
+        [
+          12
+        ]
+      ],
+      "why": "All three give the IMvigor211 arm-specific grade 3–4 treatment-related event rates from the same report."
+    }
+  ],
+  "4": [
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "why": "Sentence 2 describes the BRCA-mutated SOLO1 population and full PFS result. Sentence 5 gives that result, with 6, 8 or 10 identifying maintenance in the BRCA-mutated cohort."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 7 gives the PRIMA design without the overall efficacy HR or confidence interval."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Sentence 3 gives both PAOLA-1 regimens and the overall progression or death HR and interval."
+    },
+    {
+      "groups": [
+        [
+          3,
+          4
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Sentence 9 gives the complete subgroup comparison. Sentence 4 reports the subgroup result with the arm definitions supplied by 3."
+    }
+  ],
+  "5": [
+    {
+      "groups": [
+        [
+          8
+        ]
+      ],
+      "why": "The named SYMPLICITY HTN-3 trial, office endpoint, six-month difference, CI and nonsignificant test are all identified."
+    },
+    {
+      "groups": [],
+      "why": "The SPYRAL statements cover later ambulatory follow-up and omit the six-month office comparison."
+    },
+    {
+      "groups": [
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "why": "Sentences 5–7 report the 24-hour difference, CI and failed superiority test, with 7 rounded to one decimal. Sentences 1, 2, 8 or 9 establish the six-month SYMPLICITY comparison."
+    },
+    {
+      "groups": [],
+      "why": "The SPYRAL estimate is at 36 months. No answer supplies its six-month ambulatory difference and CI."
+    }
+  ],
+  "6": [
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Both give hydrocortisone versus placebo mortality at 90 days and the null-crossing odds ratio interval. The ADRENAL context identifies the ventilated cohort."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both APROCCHSS statements give the two mortality rates and relative risk with an interval wholly below 1."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Each reports the ADRENAL comparison of median shock duration by arm with P<0.001. The cited cohort received ventilation."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          6
+        ],
+        [
+          11
+        ]
+      ],
+      "why": "All report 17 versus 15 days by day 28 with P<0.001 for the combination comparison. The source supports these values but does not identify them as medians in 11."
+    }
+  ],
+  "7": [
+    {
+      "groups": [
+        [
+          7
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "why": "Sentence 7 identifies the 545-patient trial, nine-month follow-up, RR and interval. Sentence 5 gives the mixed-HIV trial result with its follow-up supplied by 9."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Both report the HIV trial's 12-month hazard ratio, interval and nonsignificant P value."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Each identifies the earlier trial's exact serious-event counts, denominators and significance. The trial context and cited source distinguish this cohort."
+    },
+    {
+      "groups": [
+        [
+          2
+        ]
+      ],
+      "why": "The HIV trial citation identifies participants with at least one serious event. Sentence 2 reports both counts and denominators with P=0.52."
+    }
+  ],
+  "8": [
+    {
+      "groups": [
+        [
+          1
+        ]
+      ],
+      "why": "The named BASICS trial is the six-hour study in its citation. Both rates, the 90-day cutoff and the risk ratio interval spanning 1 are given."
+    },
+    {
+      "groups": [],
+      "why": "Sentence 4 has the numerical findings but neither its text nor the cited excerpts identify the 12-hour randomization window or define the control as medical care."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both give the 6–24 hour BAOCHE comparison, cutoff and time, arm rates and adjusted ratio with a CI above 1. The cited methods define the control."
+    },
+    {
+      "groups": [],
+      "why": "The original cutoff is mentioned in 2. No answer gives its arm rates, adjusted ratio and CI or loss of statistical significance."
+    }
+  ],
+  "9": [
+    {
+      "groups": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "why": "Sentence 2 specifies the significant male comparison against wild type. Sentences 3 and 5 add the female result in 2012."
+    },
+    {
+      "groups": [
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both comparisons explicitly identify the 2021 C57BL/6 mice and extension in males and females."
+    },
+    {
+      "groups": [
+        [
+          7
+        ]
+      ],
+      "why": "The direction of serum IGF1 change and comparison of transgenic with wild-type males are explicit."
+    },
+    {
+      "groups": [
+        [
+          4
+        ]
+      ],
+      "why": "The answer links maintained hepatic glucose output in aged transgenic mice to better use of both substrates. The citation identifies them as gluconeogenic precursors."
+    }
+  ],
+  "10": [
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          7
+        ]
+      ],
+      "why": "Each describes the 120° step as approximately 90° then 30°, matching the high-speed imaging report."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "why": "Each attributes the initial 90° movement to ATP binding in the imaging study."
+    },
+    {
+      "groups": [
+        [
+          3
+        ]
+      ],
+      "why": "Both the catalytic mutant and wild type with ATPγS are linked to longer interim dwells. The cited methods distinguish the two hydrolysis conditions."
+    },
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          5
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "All three give the interim dwell and 1 ms timescale supported by the cited result. Sentence 7 only says millisecond timescale and lacks the timing citation."
+    }
+  ],
+  "11": [
+    {
+      "groups": [
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "why": "Both identify seven Nanog clones producing adult chimeras and one transmitting through the germ line."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "why": "Both give the approximately 20% offspring incidence and attribute it to reactivation of the c-Myc transgene."
+    },
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          8
+        ],
+        [
+          10
+        ]
+      ],
+      "why": "Each gives a significant decrease in non-iPS background cells. The modified protocol is identified in the question and surrounding answer as omitting the Myc retrovirus."
+    },
+    {
+      "groups": [
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "All three specify the mice derived from Myc-free iPS cells and absence of tumors during the study period."
+    }
+  ],
+  "12": [
+    {
+      "groups": [
+        [
+          4
+        ],
+        [
+          6,
+          11
+        ]
+      ],
+      "why": "Sentence 4 reports the 2020 conversion claim. Sentence 6 gives the chemical model and cell types, while 11 establishes PTB depletion as the intervention."
+    },
+    {
+      "groups": [
+        [
+          7
+        ]
+      ],
+      "why": "Only 7 explicitly couples efficient in vivo knockdown with failure of genetically traced resident astrocytes to become neurons."
+    },
+    {
+      "groups": [
+        [
+          1,
+          16
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          12,
+          16
+        ]
+      ],
+      "why": "Sentence 16 reports and cites the negative result in both regions. Each partner identifies the 6-OHDA experiment, whose traced population is specified in the cited methods."
+    },
+    {
+      "groups": [
+        [
+          2
+        ],
+        [
+          9
+        ]
+      ],
+      "why": "Both explicitly describe observed AAV leakage to nearby neurons and cite the observation. Sentence 1 lacks that citation. Leakage specifically into dopaminergic neurons was raised as a possibility."
+    }
+  ]
+}

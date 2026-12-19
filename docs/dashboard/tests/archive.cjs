@@ -5,7 +5,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const chromium = require('@sparticuz/chromium');
 const puppeteer = require('puppeteer-core');
-const output = 'data/report17';
+const output = 'data/report18';
 
 async function test(browser) {
   mkdirSync(output,{recursive:true});
@@ -21,14 +21,23 @@ async function test(browser) {
   await page.screenshot({path:output+'/home.png'});
   for(const width of [1360,390,320]){
     await page.setViewport({width,height:910});
-    for(const w of [17,16,15,14,13,12]){
+    for(const w of [18,17,16,15,14,13,12]){
       await page.evaluate(w=>jump('#rounds/'+w),w);
+      if(w===18){
+        assert.match(await page.$eval('main',n=>n.innerText),/reused W17 questions/i);
+        assert.equal(await page.$eval('[data-reference]',el=>el.value),'A3');
+        assert.equal(await page.$eval('[data-comparison]',el=>el.value),'A1');
+        await page.click('a[href="#rounds/18/R1-R3"]');
+        assert.equal(await page.$eval('[data-reference]',el=>el.value),'R3');
+        assert.equal(await page.$eval('[data-comparison]',el=>el.value),'R1');
+        assert.equal((await page.$$('.rounds-questions a[href^="#library/W17_EXT_"][href$="/W18-R3-R1"]')).length,12);
+      }
       const cases=await page.$$eval('[data-round-case]',buttons=>buttons.map(b=>b.dataset.roundCase));
       assert(cases.length, 'Missing case buttons in W'+w);
       const choice=cases[width===1360?0:cases.length-1];
       const [week,q,arm]=choice.split('/');
       assert.equal(+week,w);
-      if(width===390&&w===17)await page.screenshot({path:output+'/phone.png'});
+      if(width===390&&w===18)await page.screenshot({path:output+'/phone.png'});
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+choice);
       const selector='[data-round-case="'+choice+'"]';
       await page.$eval(selector,b=>{
@@ -47,7 +56,12 @@ async function test(browser) {
       },w);
       assert.equal(s.q,+q,choice);
       assert(s.arm.split('-').includes(arm),choice+' opened '+s.arm);
-      if(w===17&&width===1360)await page.screenshot({path:output+'/selected.png'});
+      if(w===18){
+        assert.equal(s.arm,'R1-R3');
+        assert.equal(await child.$$eval('article:not([hidden]) .columns [data-arm]:not([hidden])',els=>els.length),2);
+        assert(await child.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'W18 notebook overflow');
+      }
+      if(w===18&&width===1360)await page.screenshot({path:output+'/selected.png'});
       console.log('Verified', width, choice, s.arm);
     }
   }

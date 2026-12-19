@@ -50,7 +50,7 @@ const lib = (() => {
       return `<div class="qaSentence"><span>${mark}${n+1}</span><div>${esc(entry.text)}${refs}</div></div>`;
     }).join('');
   }
-  function render(q) {
+  function render(q,choice) {
     const sp=isOfficial(q);
     const tone=q.control?'check':sp?'spark':'internal';
     const badge=q.control?'Synthetic verifier check':sp?'Competition question':'MedHarness question · '+q.cohort;
@@ -94,7 +94,10 @@ const lib = (() => {
       round.onchange=()=>choices(-1);
       variant.onchange=body;
     }
-    column('#qaLeft',0);
+    const [round,...labels]=(choice||'').split('-');
+    const slots=labels.map(label=>q.answers.findIndex(a=>a.round===round&&a.name.startsWith(label+' · ')));
+    const pair=slots.length===2&&slots[0]!==slots[1]&&slots.every(i=>i>=0);
+    column('#qaLeft',pair?slots[0]:0);
     const compare=get('#qaCompare');
     if(compare)compare.onchange=()=>{
       const right=get('#qaRight');
@@ -102,9 +105,10 @@ const lib = (() => {
       get('#qaAnswers').classList.toggle('pair',compare.checked);
       if(compare.checked&&!right.children.length){
         const i=+get('#qaLeft .qaVariant').value;
-        column('#qaRight',(i+1)%q.answers.length);
+        column('#qaRight',pair?slots[1]:(i+1)%q.answers.length);
       }
     };
+    if(pair)compare.click();
   }
   function rail(){
     const filtered=records.filter(allowed);
@@ -113,7 +117,7 @@ const lib = (() => {
       <span>${esc(r.cohort)} · ${esc(r.id)}</span>${esc(r.question)}</button>`).join('')||'<p>Try another term or source.</p>';
     return filtered;
   }
-  async function load(item,scroll=false) {
+  async function load(item,scroll=false,choice) {
     const ticket=++state.seq;
     state.active=item?.id||'';
     get('#qaRail').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.qid===state.active)));
@@ -124,7 +128,7 @@ const lib = (() => {
       const raw=Uint8Array.from(atob(item.data),ch=>ch.charCodeAt(0));
       const text=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
       if(ticket!==state.seq||!view.isConnected)return;
-      render(JSON.parse(text));
+      render(JSON.parse(text),choice);
       if(scroll)view.scrollIntoView({block:'start',behavior:'instant'});
     }catch(e){if(ticket===state.seq&&view.isConnected)view.textContent='Could not open this record. Use a current browser. '+e.message;}
   }
@@ -138,19 +142,19 @@ const lib = (() => {
     state.cohort=values.includes(keep)?keep:'';
     get('#qaCohort').innerHTML=opt('', 'All available sources',!state.cohort)+values.map(k=>opt(k,k,state.cohort===k)).join('');
   }
-  function start(id){
+  function start(id,choice){
     const item=records.find(r=>r.id===id);
     if(item&&!allowed(item)){state.filter=item.control?'test':'all';state.cohort='';state.query='';get('#qaSearch').value='';}
     const sync=()=>document.querySelectorAll('.qa [data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===state.filter)));
-    function update(active) {
+    function update(active,initial) {
       const choices=rail();
       const selected=choices.find(x=>x.id===active)||choices[0];
-      load(selected);
+      load(selected,false,initial);
       const b=get('#qaRail [aria-pressed=true]');
       if(b)get('#qaRail').scrollTop=b.offsetTop-12;
-      try{history.replaceState(null,'',selected?'#library/'+selected.id:'#library')}catch{}
+      try{history.replaceState(null,'',selected?'#library/'+selected.id+(initial?'/'+initial:''):'#library')}catch{}
     }
-    setSource();sync();update(item?.id||state.active);
+    setSource();sync();update(item?.id||state.active,item&&choice);
     get('#qaCohort').onchange=e=>{state.cohort=e.target.value;update(state.active)};
     get('#qaSearch').oninput=e=>{state.query=e.target.value;update(state.active)};
     get('#qaRail').onclick=e=>{

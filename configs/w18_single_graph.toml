@@ -1,0 +1,6 @@
+extends = "w17_candidate.toml"
+name = "w18-early-graph-single-draft-research"
+
+[question_graph]
+early_recompositions = 0
+audit = false

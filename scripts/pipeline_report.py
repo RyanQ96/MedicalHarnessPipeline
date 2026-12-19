@@ -12,6 +12,7 @@ import subprocess
 from scripts.w7_blind import packet
 from scripts.w8_blind import score
 from scripts.w9_support import material
+from scripts.trace_windows import expansion_spans
 from scripts.w16_page import build as w16_page
 from scripts.w17_page import build as w17_page
 
@@ -87,7 +88,7 @@ def evidence_stats(t, g):
     exp = next(
         (e for e in events if e["stage"] == "retrieve" and e.get("round") == 1), {}
     )
-    selected = [e for e in events if e["stage"] == "select"]
+    expanded = expansion_spans(events)
     read = {i for e in events if e["stage"] == "report_read" for i in e["sources"]}
     cited = {i for r in t["answer"] for i in r["spans"]}
 
@@ -97,7 +98,8 @@ def evidence_stats(t, g):
     return dict(
         start=len(initial),
         first=flags(first["spans"]),
-        expanded=flags(selected[1]["spans"]) if len(selected) > 1 else None,
+        expanded=flags(expanded),
+        expanded_size=len(expanded),
         reader=flags(read),
         cited=flags(cited),
         in_first=[n["source_pmid"] in initial for n in g["nuggets"]],

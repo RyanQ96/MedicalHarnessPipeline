@@ -26,15 +26,40 @@ def metrics(data, arm):
 
 
 def recent():
+    from drafts import ARMS
     from rounds import aggregate
 
     archive = aggregate()
+
+    current = archive["18"]
     text = [
+        "## W18 · Does the first draft suffice?",
+        "On the same 12 W17 development questions, compare three early drafts against one. "
+        "The three-draft path uses the last valid attempt. The one-draft path uses the first attempt from that sequence. "
+        "Both paths reran the later steps, including retrieval and verification.",
+        "| W18 method | Two-reader coverage | Full citation support | Cross-paper full | Empty | Logical tokens |\n| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for arm, label in ARMS.items():
+        row = current["totals"][arm]
+        text[-1] += (
+            f"\n| **{arm}** · {label} | {row['both']}/48 | {row['supported']}/{row['sentences']} | "
+            f"{row['multi_supported']}/{row['multi_sentences']} | {row['empty']} | {row['tokens']:,} |"
+        )
+    text.append(
+        "Compare A3 → A1 for the baseline and R3 → R1 for the early graph. Each path counts shared work in full. "
+        "Matching deterministic requests shared model responses, so replay time cannot predict production latency. "
+        "Both pairs address the same questions. Generalization needs a fresh cohort."
+    )
+    text.append(
+        "[W18 study](results/2026-12-19-w18.md) · [Protocol](results/w18-protocol.md) · "
+        "[Paired results](results/w18/summary.json) · [All answers and sources](questions/README.md#w17--12)"
+    )
+    text.extend([
         "## W17 · Early study context",
         "**Keep the current competition configuration.** In 12 new questions, the early graph gained five targets and lost two. It also left one answer empty, used 14.3% more generation tokens and reduced full citation support by 6.1 percentage points. A separate cross-paper check was inconclusive on all six sentences it examined.",
-        "Open the English HTML at **W12–17** for any pair of methods or **Notebooks** for the original prompts, recorded answers, checks and sources. The expert coordinator should distribute only the [eight-item blind form](w17_review/review.html). [Review instructions and previous packets](calibration/README.md).",
+        "Open the English HTML at **W12–18** for any pair of methods or **Notebooks** for the original prompts, recorded answers, checks and sources. The expert coordinator should distribute only the [eight-item blind form](w17_review/review.html). [Review instructions and previous packets](calibration/README.md).",
         "| W17 method | Two-reader coverage | Full citation support | Cross-paper full | Empty | Tokens |\n| --- | ---: | ---: | ---: | ---: | ---: |",
-    ]
+    ])
     for arm, name in zip(
         "ACDRB",
         (
@@ -61,6 +86,12 @@ def recent():
         ]
     )
     for w, label, arms, lesson in (
+        (
+            18,
+            "What changes when we keep the first draft?",
+            "A3 A1 R3 R1",
+            "Both pairs replay the W17 cohort",
+        ),
         (
             17,
             "What changes when context arrives before writing?",
@@ -98,7 +129,7 @@ def recent():
             "G found five of nine reference disagreements",
         ),
     ):
-        link = f"results/2026-12-{19 if w==17 else 18}-w{w}.md"
+        link = f"results/2026-12-{19 if w>=17 else 18}-w{w}.md"
         data = archive[str(w)]
         t = data["totals"]
         if w == 15:
@@ -111,8 +142,10 @@ def recent():
         else:
             key = "hits" if w < 15 else "both"
             names = list(arms) if w == 16 else arms.split()
+            if w != 18:
+                names.insert(0, "A")
             comparison = " · ".join(
-                f"{arm} {t[arm][key]}/{data['facts']}" for arm in ["A", *names]
+                f"{arm} {t[arm][key]}/{data['facts']}" for arm in names
             )
         text[-1] += f"\n| [W{w}]({link}) | {label} | {comparison} | {lesson} |"
     for w, arms in ((17, "ARB"), (16, "ACD")):
@@ -178,11 +211,11 @@ def recent():
 def summary(data):
     lines = [
         "# MedHarness · Research dashboard",
-        "**Context** · [Questions, answers & references](questions/README.md) · [Interactive report](dashboard/index.html) · [W17 results](results/2026-12-19-w17.md) · [Expert review](calibration/README.md)",
+        "**Context** · [Questions, answers & references](questions/README.md) · [Interactive report](dashboard/index.html) · [W18 results](results/2026-12-19-w18.md) · [Expert review](calibration/README.md)",
         "## Context",
         "NIH SPARK Task 2 asks for a written synthesis of biomedical research with evidence for each sentence. MedHarness searches a frozen PubMed and PMC collection. It retrieves studies, drafts an answer, checks individual claims against their sources and compares the results across papers.",
         "The [question library](questions/README.md) separates the six competition examples from 152 questions created by the research team. SPARK provided example answers and paper identifiers. The team prepared the individual scoring targets. Each system answer carries its own experiment label, which can differ from the question’s original round.",
-        "**For medical reviewers** use the [blind form](w17_review/review.html) for independent judgments first. The [expert reading copy](questions/reading.html) shows answers and references for subsequent discussion. [Verifier test claims](questions/controls/README.md) are separate because some contain intentional errors.",
+        "**For medical reviewers** start with the assigned blind form. [W18](w18_review/review.html) adds one optional citation check. The [W17 form](w17_review/review.html) remains unchanged. The [expert reading copy](questions/reading.html) shows answers and references for subsequent discussion. [Verifier test claims](questions/controls/README.md) are separate because some contain intentional errors.",
         "Two local measures answer different questions. Target coverage checks whether both readers found the requested information. Citation support checks whether the excerpts attached to one sentence support its entire claim. These exploratory results have no official competition standing.",
         "**NIH SPARK · PubMed/PMC Task 2** &nbsp; | &nbsp; [Challenge notes](rules.md) · [Research plan](SPARK_v02.md) · [All experiments](results/)",
         "**Read here on GitHub** for paired results and cases. For the interactive workflow, prompt inspector and run explorer, open [dashboard/index.html](dashboard/index.html), choose **Download raw file**, then open the saved file in a browser. No server or installation is required.",

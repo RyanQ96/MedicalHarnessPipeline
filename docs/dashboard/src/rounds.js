@@ -43,9 +43,19 @@ function rounds(id, arg) {
       verdict:'R gained five targets and lost two. Three gains already had one positive reader vote in A. The support screen accepted every sentence used to award those gains. Three additional partial ratings came from Q7, Q10 and Q11, where coverage stayed flat.',
       next:'Keep the default. R returned one blank answer. The audit in primary arm B was inconclusive on all six cross-paper sentences and left R unchanged. The contribution of early links remains unresolved.',
       cases:[[8,'R','Q8 · 12-hour window'],[3,'R','Q3 · lost threshold'],[5,'R','Q5 · empty answer'],[11,'R','Q11 · missing citation']]
+    },
+    18: {
+      label:'Draft count', title:'How much does the first draft matter?', pick:'A1',
+      arms:{A3:'Baseline · three drafts', A1:'Baseline · one draft', R3:'Early graph · three drafts', R1:'Early graph · one draft'},
+      design:'In each pair, the same writer saw the same evidence three times. The one-draft path starts with the first recorded answer. The three-draft path keeps the last valid answer without ranking the drafts. We reran the later stages for both paths, sharing results for identical deterministic requests.',
+      verdict:['A','R'].map(k=>{
+        const totals=D.rounds[18].totals, a=totals[k+'3'], b=totals[k+'1'];
+        return `<b>${k==='A'?'Baseline':'Early graph'}</b> · Three drafts → one draft. Coverage ${a.both}/48 → ${b.both}/48. Full support ${a.supported}/${a.sentences} → ${b.supported}/${b.sentences} sentences.`;
+      }).join('<br>'),
+      next:'Both comparisons reuse the same 12 W17 questions. After rerunning the later steps, 23 of 24 three-draft answers differed from W17 in wording, sentence order or cited excerpt IDs. Compare draft counts within this replay. Logical tokens include shared work, so elapsed time here cannot predict production speed.'
     }
   };
-  const w = Object.hasOwn(chronology, id) ? Number(id) : 17;
+  const w = Object.hasOwn(chronology, id) ? Number(id) : 18;
   const spec = chronology[w], data = D.rounds[w];
   const delta = n => n > 0 ? '+' + n : String(n);
   const ratio = (n, d) => d ? n + '/' + d : '—';
@@ -53,10 +63,10 @@ function rounds(id, arg) {
     ? `<button type="button" class="chip" data-round-case="${w}/${q}/${arm}">${E(text)} ↗</button>` : '';
   const nav = map(Object.entries(chronology), ([key, t]) =>
     `<a href="#rounds/${key}" ${+key===w?'aria-current="page"':''}><span>W${key}</span>${t.label}</a>`);
-  const context = w===15 ? '18 reused questions · additions only' : data.n+' new questions · '+data.facts+' targets';
+  const context = w===15 ? '18 reused questions · additions only' : data.n+(w===18?' reused W17 questions · ':' new questions · ')+data.facts+' targets';
   const shortcuts = (spec.cases||[]).map(c=>caseButton(...c)).join('');
   return `<div class="rounds">
-    <div class="kicker eyeline">Experiment archive · W12–W17</div>
+    <div class="kicker eyeline">Experiment archive · W12–W18</div>
     <div class="rounds-nav" role="navigation" aria-label="Experiment cohorts">${nav}</div>
     <div class="rounds-title">
       <div class="topline">${tag('W'+w,'on')}${tag(context)}${tag('Default unchanged','warn')} ${go('notebook/'+w,'Open W'+w+' notebook →')}</div>
@@ -70,8 +80,8 @@ function rounds(id, arg) {
     ${w===15 ? replay() : fresh()}
     <section class="card">
       <h3>Reading the archive</h3>
-      <p>Each new cohort has four provisional targets per question. Compare methods within the same cohort. W15 reused W14 for a development replay. Two masked AI readers from the same model family must agree to credit a target. A separate Qwen3 screen checks each sentence against its own excerpts. Clinical review is pending. These pilot results cannot establish an official competition score.</p>
-      <p class="hint">Archived inputs · ${file('docs/results/w'+w+'/summary.json')} · ${file(w===15?'docs/results/w15/paired.csv':'eval/w'+w+'_extension_gold.jsonl')} · ${file('docs/results/w'+w+'-protocol.md')}</p>
+      <p>Each new cohort has four provisional targets per question. Compare methods within the same cohort. W15 reused W14 and W18 reused W17 for development replays. Two masked AI readers from the same model family must agree to credit a target. A separate Qwen3 screen checks each sentence against its own excerpts. Clinical review is pending. These pilot results cannot establish an official competition score.</p>
+      <p class="hint">Archived inputs · ${file('docs/results/w'+w+'/summary.json')} · ${file(w===15?'docs/results/w15/paired.csv':'eval/w'+(w===18?17:w)+'_extension_gold.jsonl')} · ${file('docs/results/w'+w+'-protocol.md')}</p>
     </section>
   </div>`;
 
@@ -79,7 +89,8 @@ function rounds(id, arg) {
     const arms = Object.keys(spec.arms);
     const [first, second] = (arg||'').split('-');
     const arm = arms.includes(first) ? first : spec.pick;
-    const base = arms.includes(second) && second!==arm ? second : arm==='A' ? spec.pick : 'A';
+    const paired = w===18 ? arm[0]+(arm[1]==='1'?'3':'1') : arm==='A' ? spec.pick : 'A';
+    const base = arms.includes(second) && second!==arm ? second : paired;
     const counts = t => w<15 ? t.hits : t.both;
     const conflict = w<15;
     const headers = ['Method','Coverage','Full support',...(w>=14?['Cross-paper full']:[]),
@@ -118,12 +129,30 @@ function rounds(id, arg) {
       <span aria-hidden="true">→</span>
       <label>Comparison<select data-comparison>${options(arm)}</select></label>
     </div>`;
+    const draftPairs = w===18 ? `<div class="chips mb">${chip('rounds/18/A1-A3','Baseline · three → one',base==='A3'&&arm==='A1')}${chip('rounds/18/R1-R3','Early graph · three → one',base==='R3'&&arm==='R1')}</div>
+      ${base[0]!==arm[0]?note('Across families','The graph and its instructions also differ. Choose a within-family pair to isolate draft count.','cool'):''}` : '';
     const deltas = [
       [delta(counts(right)-counts(left))+' targets',sum(questions,t=>t.gained.length)+' gained · '+sum(questions,t=>t.lost.length)+' lost'],
       [change(support(right)-support(left))+' pp','Full support · percentage points'],
-      [change((right.tokens/left.tokens-1)*100)+'%','Generation tokens'],
+      [change((right.tokens/left.tokens-1)*100)+'%',w===18?'Logical tokens':'Generation tokens'],
       [outcomes.join(' / '),'Question wins / ties / losses']
     ];
+    function paths() {
+      if(w!==18 || !pair?.deep || !pair?.narrow)return '';
+      const routes = [pair.deep,pair.narrow];
+      const counts = (r,k) => ratio(r[k]||0,r.n);
+      const steps = [
+        ['Active draft','draft'],['Protected citations','citation_set'],['Expanded queries','leads'],
+        ['Evidence window','window'],['Writer excerpts','writer_spans'],['Writer proposal','proposal'],
+        ['Verified draft claims','draft_verified'],['Verified proposal claims','proposal_verified'],
+        ['Report selection','papers'],['Merge candidates','options'],['Merged answer','merged'],['Final answer','final']
+      ];
+      const extra = sum(routes,r=>r.extra_tokens||0);
+      return detail('Which parts of the answer process changed?',
+        `<p>Each row counts questions where the two paths differed at that step. The deep route reads selected papers again. The narrow route writes directly from the updated evidence window. The same question can change at several steps.</p>
+        ${table(['Step','Deep route','Narrow route'],steps.map(([name,k])=>[name,...routes.map(r=>counts(r,k+'_changed'))]))}
+        <p>The two extra early drafts used ${N(extra)} tokens. Later steps can cost more or less depending on the draft. The scorecard includes both early and later costs.</p>`,true);
+    }
     const bars = map([base,arm],k=>{
       const t=data.totals[k];
       const bar = (n,d)=>`<span class="rounds-bar"><span><i style="width:${pct(n,d)}"></i></span>${n}/${d}</span>`;
@@ -131,12 +160,14 @@ function rounds(id, arg) {
     });
     return `<section class="pane">
       <div class="headrow"><h2>Compare two methods</h2>${choose}</div>
+      ${draftPairs}
       <div class="rounds-bars"><div><b></b><span>Target coverage</span><span>Full sentence support</span></div>${bars}</div>
       ${stats(deltas)}
       <p class="hint">${p!=null?'Two-sided paired sign test for coverage, p = '+dec(p)+'. ':''}Every question counts toward coverage. Empty answers contribute no sentences to the support rate. Shared computation is charged to each method.</p>
       <div class="scroll tableline"><table class="rounds-table">
         <thead><tr>${map(headers,x=>`<th scope="col">${x}</th>`)}</tr></thead><tbody>${scoreRows.join('')}</tbody></table></div>
       <p class="hint">${caption}</p>
+      ${paths()}
       ${w===17 ? detail('How much of the W17 gain survives an extra support check?',`<p>Require each reader to identify at least one sufficient sentence group whose sentences all received full support. Across these 48 targets, the stricter count is ${left.grounded} for ${base} and ${right.grounded} for ${arm}.</p><p>Across initial and repeated writing, question maps retained 23 of 77 proposed links. The report stage kept 42 of 102. The logs recorded the number of rejections without individual reasons. In the four questions that gained credit for R over A, none of the first retained links identified a newly credited target.</p>`) : ''}
     </section>
     <section>${heading('Where the answers changed','Select any question to see which targets earned both votes. Each reference passage is a starting point. An equivalent source can also support an answer.')}
@@ -156,7 +187,9 @@ function rounds(id, arg) {
         return `<div class="rounds-target"><div class="topline">${mark(a,base)}${mark(b,arm)}</div><p><strong>T${j+1}</strong> ${E(t.text)}</p>
           ${detail('Reference excerpt · PMID '+E(t.pmid),`<blockquote>${E(t.quote)}</blockquote>${pub(t.pmid)}`)}</div>`;
       });
-      return detail(summary,trace+(conflict?note(q.positive?'Reference disagreement':'Reference control',E(q.reason),'cool'):'')+targets);
+      const answers = w===18 ? go('library/W17_EXT_'+String(i+1).padStart(2,'0')+'/W18-'+base+'-'+arm,
+        'Compare '+base+' and '+arm+' in Q&amp;A →') : '';
+      return detail(summary,trace+answers+(conflict?note(q.positive?'Reference disagreement':'Reference control',E(q.reason),'cool'):'')+targets);
     }
   }
 

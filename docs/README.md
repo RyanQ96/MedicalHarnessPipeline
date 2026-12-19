@@ -1,6 +1,6 @@
 # MedHarness · Research dashboard
 
-**Context** · [Questions, answers & references](questions/README.md) · [Interactive report](dashboard/index.html) · [W17 results](results/2026-12-19-w17.md) · [Expert review](calibration/README.md)
+**Context** · [Questions, answers & references](questions/README.md) · [Interactive report](dashboard/index.html) · [W18 results](results/2026-12-19-w18.md) · [Expert review](calibration/README.md)
 
 ## Context
 
@@ -8,7 +8,7 @@ NIH SPARK Task 2 asks for a written synthesis of biomedical research with eviden
 
 The [question library](questions/README.md) separates the six competition examples from 152 questions created by the research team. SPARK provided example answers and paper identifiers. The team prepared the individual scoring targets. Each system answer carries its own experiment label, which can differ from the question’s original round.
 
-**For medical reviewers** use the [blind form](w17_review/review.html) for independent judgments first. The [expert reading copy](questions/reading.html) shows answers and references for subsequent discussion. [Verifier test claims](questions/controls/README.md) are separate because some contain intentional errors.
+**For medical reviewers** start with the assigned blind form. [W18](w18_review/review.html) adds one optional citation check. The [W17 form](w17_review/review.html) remains unchanged. The [expert reading copy](questions/reading.html) shows answers and references for subsequent discussion. [Verifier test claims](questions/controls/README.md) are separate because some contain intentional errors.
 
 Two local measures answer different questions. Target coverage checks whether both readers found the requested information. Citation support checks whether the excerpts attached to one sentence support its entire claim. These exploratory results have no official competition standing.
 
@@ -16,11 +16,26 @@ Two local measures answer different questions. Target coverage checks whether bo
 
 **Read here on GitHub** for paired results and cases. For the interactive workflow, prompt inspector and run explorer, open [dashboard/index.html](dashboard/index.html), choose **Download raw file**, then open the saved file in a browser. No server or installation is required.
 
+## W18 · Does the first draft suffice?
+
+On the same 12 W17 development questions, compare three early drafts against one. The three-draft path uses the last valid attempt. The one-draft path uses the first attempt from that sequence. Both paths reran the later steps, including retrieval and verification.
+
+| W18 method | Two-reader coverage | Full citation support | Cross-paper full | Empty | Logical tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **A3** · Baseline · three drafts | 37/48 | 71/77 | 6/9 | 0 | 1,647,887 |
+| **A1** · Baseline · one draft | 37/48 | 69/75 | 6/9 | 0 | 1,569,397 |
+| **R3** · Early graph · three drafts | 36/48 | 58/62 | 6/8 | 0 | 1,787,124 |
+| **R1** · Early graph · one draft | 37/48 | 62/66 | 6/7 | 0 | 1,721,812 |
+
+Compare A3 → A1 for the baseline and R3 → R1 for the early graph. Each path counts shared work in full. Matching deterministic requests shared model responses, so replay time cannot predict production latency. Both pairs address the same questions. Generalization needs a fresh cohort.
+
+[W18 study](results/2026-12-19-w18.md) · [Protocol](results/w18-protocol.md) · [Paired results](results/w18/summary.json) · [All answers and sources](questions/README.md#w17--12)
+
 ## W17 · Early study context
 
 **Keep the current competition configuration.** In 12 new questions, the early graph gained five targets and lost two. It also left one answer empty, used 14.3% more generation tokens and reduced full citation support by 6.1 percentage points. A separate cross-paper check was inconclusive on all six sentences it examined.
 
-Open the English HTML at **W12–17** for any pair of methods or **Notebooks** for the original prompts, recorded answers, checks and sources. The expert coordinator should distribute only the [eight-item blind form](w17_review/review.html). [Review instructions and previous packets](calibration/README.md).
+Open the English HTML at **W12–18** for any pair of methods or **Notebooks** for the original prompts, recorded answers, checks and sources. The expert coordinator should distribute only the [eight-item blind form](w17_review/review.html). [Review instructions and previous packets](calibration/README.md).
 
 | W17 method | Two-reader coverage | Full citation support | Cross-paper full | Empty | Tokens |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -42,6 +57,7 @@ Compare methods within their cohort. W15 tested additions to frozen W14 answers.
 
 | Round | Question | Comparison | Result |
 | --- | --- | --- | --- |
+| [W18](results/2026-12-19-w18.md) | What changes when we keep the first draft? | A3 37/48 · A1 37/48 · R3 36/48 · R1 37/48 | Both pairs replay the W17 cohort |
 | [W17](results/2026-12-19-w17.md) | What changes when context arrives before writing? | A 26/48 · B 29/48 | Audit made no edits |
 | [W16](results/2026-12-18-w16.md) | Can a graph restore missing conditions? | A 34/48 · D 34/48 · C 38/48 | All four extra targets in C came from Q6 |
 | [W15](results/2026-12-18-w15.md) | Can one recheck restore a useful claim? | A · recheck only, +4 targets | Three of four additions judged useful |

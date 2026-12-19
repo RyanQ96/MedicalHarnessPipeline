@@ -36,6 +36,12 @@ let all=await p.evaluate(async()=>{
    if(path.length!==new Set(path.map(n=>n.code)).size)bad.push([ver,j,arm,'duplicate node',path.map(n=>n.code)]);
    if(get().events.length!==path.reduce((k,n)=>k+n.ev.length,0))bad.push([j,'events']);
    if(document.querySelectorAll('#detail [data-sentence]').length!==get().final.length)bad.push([j,'final']);
+   const expansion=path.find(n=>n.code==='expand');
+   if(!nodeText(expansion).includes('36 个片段')||!resultList(expansion).includes('扩检时选中的片段 · 36 行'))bad.push([ver,j,arm,'expansion size']);
+   if(ver===17&&j===10){
+    if(JSON.stringify(get().stats.expanded)!=='[true,true,false,false]'||!resultList(expansion).includes('核验时才追加的引文'))bad.push([arm,'historical append']);
+   }
+   if(!resultList(path.find(n=>n.code==='draft')).includes('3 次生成 · 2 条重写日志 · 1 次统计区间检查'))bad.push([ver,j,arm,'draft count']);
    if(ver===17&&j===8&&arm==='R'){
     const baseline=get('A').final.at(-1),early=get('R').final.at(-1);
     if(baseline.support!=='partial'||early.support!=='full'||JSON.stringify(baseline.spans)!==JSON.stringify(early.spans))bad.push(['window comparison']);

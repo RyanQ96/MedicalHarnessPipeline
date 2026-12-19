@@ -29,8 +29,8 @@ const modules={
  early:[1,'Question Graph','在下笔前尝试把问题中的短语指向具体结果，再连到同一篇论文里的研究对象、处理、定义和时间。空图也会带着额外写作指令进入下一步。'],
  latermap:[1,'Updated Question Graph','扩检后的证据集合发生改变。重新为题目条件选择结果行，供再次写作使用。'],
  refresh:[2,'Evidence Refresh','在重写之后为逐句检查补充原文记录。这些行不一定进入过 Writer 的输入。'],
- draft:[1,'Draft Writer','用首批片段生成初稿，在同一批证据上再写两遍。不同草稿不代表检索了新论文。展开每次写作可看当时的句子与引文。'],
- expand:[1,'Query Expansion','根据已有答案提出缺口并再次检索。后续查询可能随初稿变化。这和末轮的 Gap Planner 是两次不同的决策。'],
+ draft:[1,'Draft Writer','模型用同一份输入独立写三次，每次都看相同的首批证据，读不到前一稿。系统沿用最后一份非空稿，随后检查统计区间。这里没有优选三稿的步骤。'],
+ expand:[1,'Query Expansion','固定执行一轮扩检。模型只看原题和原检索词来补充查询。检索完成后，系统先保留草稿引文，再填充新片段。D 组另有一个会读取现有答案的 Gap Planner。'],
  focus:[1,'Paper Selection','围绕问题类型缩小候选论文范围，保留供复核的已有片段。这里能看到论文进入写作窗口前的选择。'],
  memory:[1,'Evidence Memory','把研究结果与必要的上下文放在一起，记录交给 Writer 的证据。此时的窗口和后面逐篇重读的范围可能不同。'],
  write:[1,'Focused Writer','用新证据写出候选答案。核验时 D 表示原有草稿，A 表示新答案。这里的 D、A 是句子编号前缀，与实验组无关。'],
@@ -88,16 +88,16 @@ function group(events,arm){
  return nodes;
 }
 function label(k){return k==='graph'&&w===16&&a==='B'?'Study Table':k==='graph'&&a==='R'?'Raw Evidence':k==='edit'&&w===16&&['B','R'].includes(a)?'Evidence Writer':title(k)}
-function nodeText(node){
- const k=node.code,ev=node.ev,v=get(),of=k=>ev.filter(e=>e.stage===k),one=k=>of(k).at(-1),len=x=>(x||[]).length;
+function nodeText(node,id=a){
+ const k=node.code,ev=node.ev,v=get(id),of=k=>ev.filter(e=>e.stage===k),one=k=>of(k).at(-1),len=x=>(x||[]).length;
  const checked=ev.filter(e=>['study_check','report_check','binding_decision'].includes(e.stage));
  const checkedText=`${checked.filter(e=>e.accepted).length}/${checked.length} 候选通过`;
  switch(k){
  case 'plan':return `${len(ev[0].plan.queries)} 个查询 · ${len(ev[0].plan.facets)} 个子目标`;
  case 'search':return `${one('retrieve')?.total_docs} 篇 → ${len(one('select')?.spans)} 个片段`;
  case 'latermap':case 'early':return `保留 ${len(ev[0].links)} 条 · 丢弃 ${ev[0].rejected} 条关联`;
- case 'draft':return of('compose').map(e=>len(e.answer)).join(' → ')+' 句';
- case 'expand':return `新增 ${one('retrieve')?.new_docs||0} 篇 · ${len(one('select')?.spans)} 个片段`;
+ case 'draft':return of('compose').length+' 次生成 · '+of('compose').map(e=>len(e.answer)).join(' → ')+' 句';
+ case 'expand':return `新增 ${one('retrieve')?.new_docs||0} 篇 · ${v.stats.expanded_size} 个片段`;
  case 'focus':if(!one('focus_papers'))return '沿用扩检窗口 · '+(one('route')?.kind||'');return `${len(one('focus_papers')?.pool)} 篇候选 · 选中 ${len(one('focus_papers')?.keys)} 篇`;
  case 'refresh':return of('result_memory').length+' 份补充记录';
  case 'memory':if(!one('writer_input'))return of('result_memory').length+' 份结果记录';return `${of('result_memory').length} 份记录 · ${len(one('writer_input')?.spans)} 行输入`;

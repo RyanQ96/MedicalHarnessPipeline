@@ -9,7 +9,7 @@
 <script>'use strict';
 const D=JSON.parse(document.querySelector('#data').textContent);
 /*LIBRARY*/
-function openLibrary(){document.querySelector('#main').innerHTML=lib.shell();lib.start(location.hash.split('/')[1]);}
+function openLibrary(){document.querySelector('#main').innerHTML=lib.shell();lib.start(...location.hash.split('/').slice(1,3));}
 window.addEventListener('hashchange',openLibrary);
 openLibrary();
 </script></body></html>

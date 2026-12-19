@@ -7,6 +7,7 @@ from medharness import expansion, study
 from medharness.pipeline import Harness, State
 from medharness.selection import complementary_order, trial_order
 from scripts.replay_edits import replay
+from scripts.trace_windows import expansion_spans
 
 
 class ExpansionTests(unittest.TestCase):
@@ -64,6 +65,32 @@ class ExpansionTests(unittest.TestCase):
         self.assertEqual(len(s.evidence), 3)
         self.assertEqual({s.spans[i]["key"] for i in details["acquired"]}, {"b", "c"})
         self.assertEqual(s.answer[0]["spans"], ["a#a0"])
+        selected = list(s.evidence)
+        s.evidence.append("later_verifier_citation")
+        self.assertEqual(details["spans"], selected)
+
+    def test_old_window_preserves_order_and_separates_later_checks(self):
+        event = dict(stage="select", retained=["a"], acquired=["c"], revisited=["b"],
+                     spans=["b", "a", "c"])
+        decisions = [dict(stage="claim_decision", result=row) for row in
+                     (None, dict(spans=["b", "x"]), dict(spans=["x", "y"]))]
+        expected = list(event["spans"])
+        self.assertEqual(expansion_spans([event, *decisions]), expected)
+        event["spans"].extend(["x", "y"])
+        before = copy.deepcopy(event)
+        self.assertEqual(expansion_spans([event, *decisions]), expected)
+        self.assertEqual(event, before)
+
+    def test_window_rejects_missing_or_unexplained_evidence(self):
+        event = dict(stage="select", retained=["a"], acquired=["b"], revisited=[],
+                     spans=["a", "b", "x"])
+        claim = dict(stage="claim_decision", result=dict(spans=["x"]))
+        for events in ([], [event, event], [dict(event, acquired=None)],
+                       [dict(event, retained=["b"])], [dict(event, spans=["a", "x", "b"])],
+                       [event], [claim, event], [event, dict(stage="select"), claim],
+                       [event, dict(stage="claim_decision", result=dict(spans=["x", "y"]))]):
+            with self.subTest(events=events), self.assertRaises(ValueError):
+                expansion_spans(events)
 
     def test_complementary_slots_reserve_semantic_and_fusion_leaders(self):
         docs = [self.article(k) for k in "abc"]

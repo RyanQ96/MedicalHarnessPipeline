@@ -82,7 +82,8 @@ def update_window(harness, state, cfg, studies=None):
     extra = chosen[len(previous):]
     state.evidence = sorted(chosen, key=lambda sid: (keys.index(state.spans[sid]["key"]), order[sid]))
     return dict(candidates=len(candidates), pool=list(dict.fromkeys(keys + [d["key"] for d in articles])),
-                spans=state.evidence, retained=previous,
+                # A later verifier can append citations to the live evidence list.
+                spans=list(state.evidence), retained=previous,
                 acquired=[sid for sid in extra if sid not in old],
                 revisited=[sid for sid in extra if sid in old])
 

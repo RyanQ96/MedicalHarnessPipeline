@@ -1,4 +1,4 @@
-"""Check the archived per-question rows and prepare the W12–W17 dashboard."""
+"""Check the archived per-question rows and prepare the W12–W18 dashboard."""
 
 import csv
 import json
@@ -13,8 +13,9 @@ def _check(ok, message):
         raise ValueError(message)
 
 
-def _fresh(w, source):
-    gold = ROOT / f"eval/w{w}_extension_gold.jsonl"
+def _paired(w, source):
+    cohort = 17 if w == 18 else w
+    gold = ROOT / f"eval/w{cohort}_extension_gold.jsonl"
     questions = [
         json.loads(line) for line in gold.read_text(encoding="utf8").splitlines()
     ]
@@ -25,6 +26,9 @@ def _fresh(w, source):
     fields = [score, "supported", "sentences", "tokens", "split", "overreach"]
     if w < 15:
         fields.extend(("tp", "fp", "fn"))
+    if w == 18:
+        _check(set(totals) == {"A1", "A3", "R1", "R3"}, "W18 comparison arms")
+        fields.append("empty")
     if w >= 14:
         fields.extend(("multi_supported", "multi_sentences"))
     for arm, total in totals.items():
@@ -35,7 +39,7 @@ def _fresh(w, source):
             )
     snapshot = []
     for i, (q, row) in enumerate(zip(questions, rows), 1):
-        qid = f"W{w}_EXT_{i:02}"
+        qid = f"W{cohort}_EXT_{i:02}"
         _check(q["qid"] == row["qid"] == qid and len(q["nuggets"]) == 4, qid)
         item = {
             "question": q["question"],
@@ -106,7 +110,7 @@ def _replay(totals):
 def aggregate():
     """Return the internal scorecards. The blinded clinician page is built separately."""
     result = {}
-    for w in range(12, 18):
+    for w in range(12, 19):
         source = json.loads((RESULTS / f"w{w}/summary.json").read_text(encoding="utf8"))
-        result[str(w)] = _replay(source) if w == 15 else _fresh(w, source)
+        result[str(w)] = _replay(source) if w == 15 else _paired(w, source)
     return result

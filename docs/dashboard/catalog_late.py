@@ -1,8 +1,8 @@
-"""Recover complete study answers and quotations for W8–W17, without scores.
+"""Recover complete study answers and quotations for W8–W18, without scores.
 
 Use build() for the study catalogue and checks() for W15 test assertions.
 The W8 gold file is versioned. Its generated answers live in the private run
-archive. W9–W17 use only the repository's frozen notebooks and replay logs.
+archive. W9–W18 use only the repository's frozen notebooks and replay logs.
 """
 
 import csv
@@ -344,6 +344,27 @@ def _extra_w16(records, notebook):
         )
 
 
+def draft_answers():
+    """Keep W17 authorship separate from the W18 answer generation round."""
+    if __package__:
+        from . import drafts
+    else:
+        import drafts
+
+    for question, _ in drafts.questions():
+        row = dict(answers=[])
+        for arm, label in drafts.ARMS.items():
+            state = question["arms"][arm]
+            _answer(
+                row,
+                18,
+                f"{arm} · {label}",
+                _sentences(state["answer"], state["refs"]),
+                "W18 resumed from archived W17 drafts and reran the later steps.",
+            )
+        yield question["id"], row["answers"]
+
+
 def build():
     records = {}
     for w in ARMS:
@@ -377,6 +398,8 @@ def build():
             _replay(cohort)
         if w == 16:
             _extra_w16(records, notebook)
+    for qid, answers in draft_answers():
+        records[qid]["answers"].extend(answers)
     return list(records.values())
 
 

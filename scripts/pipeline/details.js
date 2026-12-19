@@ -58,14 +58,27 @@ function promptPane(n){
  return note('以下为冻结代码里的英文提示词模板。可选片段由条件触发。运行日志保留了结果和部分输入，没有保存每次请求的完整拼接文本。')+
  (keys.length?keys.map(k=>fold(esc(k)+' · '+(prompts[k]?.length||0)+' 个片段',(prompts[k]||[]).map(([name,s])=>'<h4>'+esc(name)+'</h4>'+pre(s)).join(''),keys.length<3)).join(''):note(cur==='coverage'?'两位评审只看匿名答案、目标与引用原文。每条都保留了评审的打分理由和句子组合。':'该步没有记录模型调用。程序决策见执行记录。'))
 }
+function selection(e){
+ const papers=paperList(e.pool,'候选窗口');
+ if(!e.acquired)return papers+evidence(e.spans,'选中片段')+evidence(e.retained_for_verification,'留给核验的旧片段');
+ const size=get().stats.expanded_size;
+ const tail=e.spans.slice(size);
+ return papers+evidence(e.spans.slice(0,size),'扩检时选中的片段')+evidence(e.retained,'其中沿用的草稿引文')+
+   (tail.length?note('历史日志还包含后来核验时追加的 '+tail.length+' 行。这里已将它们从扩检窗口中分离，执行记录仍保留原始日志。')+
+     evidence(tail,'核验时才追加的引文'):'');
+}
 function resultList(node){
  let html='';
+ if(node.code==='draft'){
+  const count=k=>node.ev.filter(e=>e.stage===k).length;
+  html=note(count('compose')+' 次生成 · '+count('w14_step')+' 条重写日志 · '+count('intervals')+' 次统计区间检查');
+ }
  for(const e of node.ev){
   let body='';
   switch(e.stage){
   case 'plan':body=tbl(['待回答部分'],e.plan.facets.map(x=>[esc(x)]))+fold('检索词',pre(e.plan.queries),true)+note('年份下限　'+(e.plan.min_year||'未设置'));break;
   case 'retrieve':body=`<b>${esc(e.tag)}</b>　新增 ${e.new_docs} 篇，累计 ${e.total_docs} 篇。`+fold('本轮查询',pre(e.queries))+paperList((e.top||[]).map(r=>r[0]),'靠前的候选文献');break;
-  case 'select':body=paperList(e.pool,'候选窗口')+evidence(e.spans,'选中片段')+evidence(e.retained_for_verification,'留给核验的旧片段');break;
+  case 'select':body=selection(e);break;
   case 'expand':body=tbl(['缺口','扩展检索词'],e.leads.map(r=>[esc(r.gap),esc(r.query)]));break;
   case 'route':body=tag(e.kind)+fold('查询',pre(e.queries));break;
   case 'focus_papers':body=paperList(e.keys,'选中的论文')+paperList(e.pool,'供选择的论文');break;
@@ -73,7 +86,7 @@ function resultList(node){
   case 'writer_input':body=tag(e.findings+' 条结果')+tag(e.chars+' 字符')+evidence(e.spans,'写作输入')+evidence(e.pinned,'固定保留的片段')+fold('结构化关系',pre(e.memory));break;
   case 'result_memory':body=fold(esc(e.key)+' · '+e.results.length+' 条结果',pre(e.results)+evidence(e.sources));break;
   case 'compose':case 'focus_write':body=fold('这一版输出 · '+e.answer.length+' 句',rowsView(e.answer),node.ev.filter(x=>x.answer).at(-1)===e);break;
-  case 'w14_step':body=tag('第 '+e.round+' 次重写')+tag(e.changed?'回答发生变化':'回答未变')+tag(e.new_docs+' 篇新增论文');break;
+  case 'w14_step':body=tag('第 '+e.round+' 次重写日志')+tag(e.changed?'回答发生变化':'回答未变')+tag(e.new_docs+' 篇新增论文')+note('这条日志汇总上一次生成，没有再调用模型。');break;
   case 'intervals':body=fold('数值检查 · '+e.alerts.length+' 个标记',pre(e.alerts));break;
   default:body=pre(cleanEvent(e));
   }

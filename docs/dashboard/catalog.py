@@ -179,6 +179,18 @@ def verify(data):
             == (q["cohort"] == "SPARK"),
             key + " attribution",
         )
+    if __package__:
+        from .catalog_late import draft_answers
+    else:
+        from catalog_late import draft_answers
+
+    for qid, answers in draft_answers():
+        q = real[qid]
+        check(
+            q["cohort"] == "W17"
+            and [a for a in q["answers"] if a["round"] == "W18"] == answers,
+            qid + " W18 replay",
+        )
     for q in official_rows(data):
         found = real[q["id"]]
         for k in ("official", "officialRefs", "targets"):
