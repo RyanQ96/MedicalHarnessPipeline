@@ -56,7 +56,7 @@ def recent():
             "All five gains used fully supported sentence groups. Three already had one reader vote in A. Three extra partial ratings came from Q7, Q10 and Q11, where target coverage did not change. Both paths began with the same 432 excerpts. Instructions, report context and links changed together, so this experiment cannot isolate the effect of the links.",
             "[W17 protocol](results/w17-protocol.md) · [Paired results](results/w17/paired.csv) · [Citation and evidence analysis](results/2026-12-19-pipeline.md)",
             "## Experiments since W11",
-            "Each comparison uses its own question set. W15 tested additions to frozen W14 answers. Its counts are incremental. Each linked report includes the study design and limits.",
+            "Compare methods within their cohort. W15 tested additions to frozen W14 answers. Its counts are incremental. Each linked report includes the study design and limits.",
             "| Round | Question | Comparison | Result |\n| --- | --- | --- | --- |",
         ]
     )
@@ -178,7 +178,13 @@ def recent():
 def summary(data):
     lines = [
         "# MedHarness · Research dashboard",
-        "**NIH SPARK · PubMed/PMC Task 2** &nbsp; | &nbsp; [Challenge notes](rules.md) · [Research plan](SPARK_v02.md) · [All experiments](results/) · [Expert calibration](calibration/README.md)",
+        "**Context** · [Questions, answers & references](questions/README.md) · [Interactive report](dashboard/index.html) · [W17 results](results/2026-12-19-w17.md) · [Expert review](calibration/README.md)",
+        "## Context",
+        "NIH SPARK Task 2 asks for a written synthesis of biomedical research with evidence for each sentence. MedHarness searches a frozen PubMed and PMC collection. It retrieves studies, drafts an answer, checks individual claims against their sources and compares the results across papers.",
+        "The [question library](questions/README.md) separates the six competition examples from 152 questions created by the research team. SPARK provided example answers and paper identifiers. The team prepared the individual scoring targets. Each system answer carries its own experiment label, which can differ from the question’s original round.",
+        "**For medical reviewers** use the [blind form](w17_review/review.html) for independent judgments first. The [expert reading copy](questions/reading.html) shows answers and references for subsequent discussion. [Verifier test claims](questions/controls/README.md) are separate because some contain intentional errors.",
+        "Two local measures answer different questions. Target coverage checks whether both readers found the requested information. Citation support checks whether the excerpts attached to one sentence support its entire claim. These exploratory results have no official competition standing.",
+        "**NIH SPARK · PubMed/PMC Task 2** &nbsp; | &nbsp; [Challenge notes](rules.md) · [Research plan](SPARK_v02.md) · [All experiments](results/)",
         "**Read here on GitHub** for paired results and cases. For the interactive workflow, prompt inspector and run explorer, open [dashboard/index.html](dashboard/index.html), choose **Download raw file**, then open the saved file in a browser. No server or installation is required.",
         *recent(),
         "## Earlier paired experiments · W9–W11",

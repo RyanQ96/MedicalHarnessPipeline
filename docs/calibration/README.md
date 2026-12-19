@@ -20,6 +20,10 @@ An expert who already started W15 can finish that assignment with the original f
 >
 > Choose **Export JSONL** before closing the tab and confirm the download. To resume, open the same HTML and choose **Import JSONL**. Return only your latest JSONL file privately to the coordinator. The form sends nothing automatically.
 
+## Reading after independent review
+
+Use the [question and reference library](../questions/README.md) or download the raw [expert reading copy](../questions/reading.html) to discuss the source material once independent judgments are complete. It contains the six organizers’ examples and 152 project questions. Answer variants and provisional reference targets are visible. Keep the reading copy separate from the blind form.
+
 ## Coordinator workflow
 
 For W17, assign by the numbers visible on screen. Items 1–2 check citation support, 3 checks scope, 4–6 check target coverage, 7 compares studies and 8 asks for an answer preference. An expert can review just one of these groups.

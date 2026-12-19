@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MedHarness · Questions, answers and references</title>
+<style>/*STYLE*/</style></head><body>
+<header><div class="wrap top"><b class="brand">MedHarness</b><span class="division"></span><span>Expert reading copy</span></div></header>
+<main class="wrap" id="main"><noscript>Open this offline file with JavaScript enabled.</noscript></main>
+<footer><div class="wrap foot">Research materials only. No clinical advice. Reference answers are visible. Keep separate from blinded review.</div></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>'use strict';
+const D=JSON.parse(document.querySelector('#data').textContent);
+/*LIBRARY*/
+function openLibrary(){document.querySelector('#main').innerHTML=lib.shell();lib.start(location.hash.split('/')[1]);}
+window.addEventListener('hashchange',openLibrary);
+openLibrary();
+</script></body></html>

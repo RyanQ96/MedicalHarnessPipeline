@@ -30,6 +30,7 @@ def main():
         )
     run("docs/dashboard/build.py", "--refresh-books", "--check")
     run("docs/dashboard/github_view.py", "--check")
+    run("docs/dashboard/catalog.py", "--check")
     active = int(packet.group(1))
     run("-m", f"scripts.w{active}_review", "--check")
 

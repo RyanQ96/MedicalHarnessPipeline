@@ -15,6 +15,8 @@ async function test(browser) {
   page.on('request',r=>{if(/^https?:/.test(r.url())) errors.push(r.url())});
   await page.setViewport({width:1360,height:1030});
   await page.goto(pathToFileURL(path.resolve('docs/dashboard/index.html')).href);
+  assert.equal(await page.$eval('nav a[aria-current]',n=>n.dataset.tab),'context');
+  await page.click('a[data-tab="rounds"]');
   assert.match(await page.$eval('main h1',n=>n.textContent),/first draft/);
   await page.screenshot({path:output+'/home.png'});
   for(const width of [1360,390,320]){

@@ -1,11 +1,24 @@
 # MedHarness research dashboard
 
-Open [the GitHub reading view](../README.md) to see current results without running scripts. For the **English interactive dashboard**, choose **Download raw file** on [index.html](index.html) and open the saved file locally. The default view opens W17. Use a recent browser with gzip decompression support for the embedded notebooks. The six study notebooks work offline.
+Open [the GitHub reading view](../README.md) to see current results without running scripts. For the **English interactive dashboard**, choose **Download raw file** on [index.html](index.html) and open the saved file locally. The default view opens Context. The second tab, Q&A & References, contains all registered research questions. The W12–17 tab opens the newest experiment. Use a recent browser with gzip decompression support for the embedded notebooks. The six study notebooks work offline.
 
 - **W12–17** compares methods on the same questions, with a separate W15 replay of W14. Expand a question and select an answer to open the matching notebook. For example, `#rounds/17/R` compares early graph generation with A, `#rounds/17/B-R` isolates the cross-paper audit and `#notebook/16/6-D` opens W16 Q6.
 - **Notebooks** contains each round's English study report, prompts, checks, answers and source excerpts where recorded. Results shown here include system judgments. Keep this file away from blind reviewers.
 - **[Expert review hub](../calibration/README.md)** distinguishes the latest eight-item packet, ongoing W15 assignments and the archived W11 pilot. Give reviewers only the appropriate standalone HTML. Keep keys and returns out of Git.
 - **Workflow → Full run · Q6** preserves the original W6 sample trace. Use `#workflow/run/6-claim_decision` for candidate decisions or `#workflow/run/5-focus_core` for the ASPREE cutoff.
+
+## Question library and review
+
+The [native directory](../questions/README.md) and the **Q&A & References** tab share the same records. The question source and answer round are separate filters. SPARK sample prose is kept verbatim, including the bibliography. Local provisional targets and the passages identified by the team are a separate layer. An empty answer has no sentences. Versions can reuse identical text and citations. Component tests with intentionally flawed claims have their own filter outside the research set. The library covers the registered research questions, their archived response variants and selected W15 checks. Intermediate drafts and synthetic judge calibration fixtures are outside that set.
+
+Keep **Context** first and the library second when adding studies. The [reading copy](../questions/reading.html) omits model scores and reader votes. It shows reference answers and must be kept separate from the blind packet until independent judgments are complete.
+
+```bash
+python3 docs/dashboard/catalog.py --check --expert-copy data/report17/MedHarness-Reading.html
+node docs/dashboard/tests/library.cjs
+```
+
+The versioned HTML embeds the library. To regenerate it from the original exported records use `.venv/bin/python docs/dashboard/catalog.py --refresh` on the development server with the W0–W8 archives. The two cohort loaders preserve the original identifiers and citations. Include any new cohorts and the question registry when preparing the next release. Regular verification and Markdown generation use the frozen copy without access to the run archives. Run `python3 docs/dashboard/catalog.py` after editing the library UI to regenerate the reading copy and Markdown pages.
 
 ## Close each experiment
 

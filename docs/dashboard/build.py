@@ -35,6 +35,7 @@ JS = (
     *STUDIES,
     "rounds",
     "notebooks",
+    "library",
     "routes",
 )
 
@@ -410,7 +411,9 @@ def render(data):
             "/*STUDIES*/",
             (SRC / "rounds.css").read_text()
             + "\n"
-            + (SRC / "notebooks.css").read_text(),
+            + (SRC / "notebooks.css").read_text()
+            + "\n"
+            + (SRC / "library.css").read_text(),
         ),
         ("/*APP*/", app),
         ("@@DATA@@", payload),

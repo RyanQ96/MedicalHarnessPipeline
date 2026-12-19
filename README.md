@@ -1,8 +1,12 @@
 # MedHarness: evidence-synthesis harness for NIH SPARK PubMed/PMC Task 2
 
-**[Research dashboard · read on GitHub](docs/README.md)** · [Interactive HTML](docs/dashboard/index.html) · [Expert calibration](docs/calibration/README.md)
+**[Context](docs/README.md)** · **[Questions, answers & references](docs/questions/README.md)** · [English interactive dashboard](docs/dashboard/index.html) · [Expert review](docs/calibration/README.md)
 
-**W17** · Open [the English dashboard](docs/dashboard/index.html) with **Download raw file** and view it locally. W12–W17 include question-level comparisons and the six original notebooks. For a new expert assignment, send only the [eight-item blind review form](docs/w17_review/review.html). [Instructions for coordinators](docs/calibration/README.md) cover current and earlier packets.
+## Context
+
+SPARK Task 2 asks for a synthesis of biomedical papers with evidence for each sentence. MedHarness studies how to preserve the population, comparison and outcome that make each finding meaningful. The [reading library](docs/questions/README.md) identifies the six SPARK examples and 152 team-authored questions separately. It labels the experiment behind each generated answer.
+
+Download the raw [HTML dashboard](docs/dashboard/index.html) to use the interactive tabs offline. For independent medical review, distribute only the [blind form](docs/w17_review/review.html). The [standalone reading copy](docs/questions/reading.html) shows reference answers for discussion after independent review.
 
 A competition system and a research framework built on the same code. It answers open-ended
 biomedical questions with sentence-level citations and verbatim evidence excerpts from the
