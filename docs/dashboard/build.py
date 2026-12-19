@@ -12,6 +12,12 @@ import json
 from pathlib import Path
 import re
 
+if __package__:
+    from . import notebooks, rounds
+else:
+    import notebooks
+    import rounds
+
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "src"
 PAGE = HERE / "index.html"
@@ -27,6 +33,8 @@ JS = (
     "execution",
     "paired",
     *STUDIES,
+    "rounds",
+    "notebooks",
     "routes",
 )
 
@@ -370,6 +378,8 @@ def validate(data):
 
 def render(data):
     validate(data)
+    data["rounds"] = rounds.aggregate()
+    notebooks.verify(data.get("books", {}), data["rounds"])
 
     # Separate lines make Git diffs local to a question when future data changes.
     def dump(d):
@@ -395,6 +405,12 @@ def render(data):
         (
             "/*DIAGRAM*/",
             (SRC / "diagram.css").read_text() + "\n" + (SRC / "run.css").read_text(),
+        ),
+        (
+            "/*STUDIES*/",
+            (SRC / "rounds.css").read_text()
+            + "\n"
+            + (SRC / "notebooks.css").read_text(),
         ),
         ("/*APP*/", app),
         ("@@DATA@@", payload),
@@ -429,12 +445,19 @@ def main():
     parser.add_argument(
         "--check", action="store_true", help="Check for stale HTML without writing"
     )
+    parser.add_argument(
+        "--refresh-books",
+        action="store_true",
+        help="Rebuild notebooks using the project virtualenv",
+    )
     args = parser.parse_args()
     data = embedded(args.snapshot or PAGE)
     for version in STUDIES:
         path = getattr(args, version)
         if path or (SRC / f"{version}.json").is_file():
             data[version] = load(path or SRC / f"{version}.json")
+    if args.refresh_books:
+        data["books"] = notebooks.rebuild()
     if args.run:
         read_run(data, args.run)
     result = render(data)

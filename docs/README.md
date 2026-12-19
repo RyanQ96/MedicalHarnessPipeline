@@ -4,7 +4,642 @@
 
 **Read here on GitHub** for paired results and cases. For the interactive workflow, prompt inspector and run explorer, open [dashboard/index.html](dashboard/index.html), choose **Download raw file**, then open the saved file in a browser. No server or installation is required.
 
-## Paired experiments
+## W17 · Early study context
+
+**Keep the current competition configuration.** In 12 new questions, the early graph gained five targets and lost two. It also left one answer empty, used 14.3% more generation tokens and reduced full citation support by 6.1 percentage points. A separate cross-paper check was inconclusive on all six sentences it examined.
+
+Open the English HTML at **W12–17** for any pair of methods or **Notebooks** for the original prompts, recorded answers, checks and sources. The expert coordinator should distribute only the [eight-item blind form](w17_review/review.html). [Review instructions and previous packets](calibration/README.md).
+
+| W17 method | Two-reader coverage | Full citation support | Cross-paper full | Empty | Tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **A** · Frozen baseline | 26/48 | 59/62 | 3/5 | 0 | 1,514,285 |
+| **C** · Late graph | 26/48 | 59/62 | 3/5 | 0 | 1,552,741 |
+| **D** · Late graph with planning | 26/48 | 59/62 | 3/5 | 0 | 1,565,968 |
+| **R** · Early graph | 29/48 | 49/55 | 3/6 | 1 | 1,730,544 |
+| **B** · Early graph with audit | 29/48 | 49/55 | 3/6 | 1 | 1,747,365 |
+
+B vs A was the prespecified comparison. R and B produced identical answers. R beat A on four questions, tied on seven and lost on one (two-sided sign test p = 0.375). The two masked AI readers came from the same model family. These local scores await clinical review.
+
+All five gains used fully supported sentence groups. Three already had one reader vote in A. Three extra partial ratings came from Q7, Q10 and Q11, where target coverage did not change. Both paths began with the same 432 excerpts. Instructions, report context and links changed together, so this experiment cannot isolate the effect of the links.
+
+[W17 protocol](results/w17-protocol.md) · [Paired results](results/w17/paired.csv) · [Citation and evidence analysis](results/2026-12-19-pipeline.md)
+
+## Experiments since W11
+
+Each comparison uses its own question set. W15 tested additions to frozen W14 answers. Its counts are incremental. Each linked report includes the study design and limits.
+
+| Round | Question | Comparison | Result |
+| --- | --- | --- | --- |
+| [W17](results/2026-12-19-w17.md) | What changes when context arrives before writing? | A 26/48 · B 29/48 | Audit made no edits |
+| [W16](results/2026-12-18-w16.md) | Can a graph restore missing conditions? | A 34/48 · D 34/48 · C 38/48 | All four extra targets in C came from Q6 |
+| [W15](results/2026-12-18-w15.md) | Can one recheck restore a useful claim? | A · recheck only, +4 targets | Three of four additions judged useful |
+| [W14](results/2026-12-18-w14.md) | Does repeating the writing step help? | A 52/72 · E2 53/72 · B2 56/72 | B2 kept the input evidence fixed |
+| [W13](results/2026-12-18-w13.md) | When should a policy act? | A 51/72 · B 57/72 · D 51/72 | S1 and the late policy used different actions |
+| [W12](results/2026-12-18-w12.md) | Can a graph surface mixed evidence? | A 47/72 · G 50/72 | G found five of nine reference disagreements |
+
+### W17 · All 12 questions
+
+Expand any question for target votes and the recorded R answer. Yes requires two votes. Split means one vote and earns no credit. Each support label comes from an independent sentence-level screen.
+
+<details>
+<summary><b>Q1 · A 2/4 → R 2/4</b> · For cancer-associated venous thromboembolism, did Hokusai VTE Cancer and Caravaggio both find an incre…</summary>
+
+For cancer-associated venous thromboembolism, did Hokusai VTE Cancer and Caravaggio both find an increase in major bleeding with an oral anticoagulant versus dalteparin? Identify the oral drug and observation period in each trial. For major bleeding and recurrent venous thromboembolism separately, give both arm percentages and the reported effect estimate with its 95% confidence interval, using risk differences for Hokusai VTE Cancer and hazard ratios for Caravaggio.
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| In Hokusai VTE Cancer, major bleeding over 12 months was more frequent with edoxaban after initial heparin than with dalteparin (6.9% vs 4.0%, risk difference +2.9 percentage points, 95% CI +0.1 to +5.6). | No | No | No |
+| In Caravaggio, major bleeding over 6 months showed no significant increase with apixaban versus dalteparin (3.8% vs 4.0%, HR 0.82, 95% CI 0.40 to 1.69). | Yes | Yes | Yes |
+| In Hokusai VTE Cancer, recurrent venous thromboembolism over 12 months occurred in 7.9% with edoxaban and 11.3% with dalteparin (risk difference -3.4 percentage points, 95% CI -7.0 to +0.2). | No | No | No |
+| In Caravaggio, recurrent venous thromboembolism over 6 months occurred in 5.6% with apixaban and 7.9% with dalteparin (HR 0.63, 95% CI 0.37 to 1.07). | Yes | Yes | Yes |
+
+**R · S1 · full** In the Hokusai VTE Cancer trial, major bleeding occurred in 6.9% of patients receiving oral edoxaban versus 4.0% of those receiving dalteparin over a treatment period of at least 6 to 12 months, with a risk difference of 2.9 percentage points (95% CI, 0.1 to 5.6). [29231094](https://pubmed.ncbi.nlm.nih.gov/29231094/)
+
+**R · S2 · full** In the Hokusai VTE Cancer trial, recurrent venous thromboembolism occurred in 7.9% of patients receiving oral edoxaban versus 11.3% of those receiving dalteparin over a treatment period of at least 6 to 12 months, with a risk difference of -3.4 percentage points (95% CI, -7.0 to 0.2). [29231094](https://pubmed.ncbi.nlm.nih.gov/29231094/)
+
+**R · S3 · full** In the Caravaggio trial, major bleeding occurred in 22 patients (3.8%) in the apixaban group and in 23 patients (4.0%) in the dalteparin group, with a hazard ratio of 0.82 (95% CI, 0.40 to 1.69; P = 0.60). [32223112](https://pubmed.ncbi.nlm.nih.gov/32223112/)
+
+**R · S4 · full** In the Caravaggio trial, recurrent venous thromboembolism occurred in 32 of 576 patients (5.6%) in the apixaban group and in 46 of 579 patients (7.9%) in the dalteparin group, with a hazard ratio of 0.63 (95% CI, 0.37 to 1.07; P&lt;0.001 for noninferiority). [32223112](https://pubmed.ncbi.nlm.nih.gov/32223112/)
+
+**R · S5 · full** In the Hokusai VTE Cancer trial, edoxaban was associated with a higher rate of major bleeding compared to dalteparin over 6 to 12 months, whereas in the Caravaggio trial, apixaban showed a similar rate of major bleeding to dalteparin over 6 months. [29231094](https://pubmed.ncbi.nlm.nih.gov/29231094/) · [32223112](https://pubmed.ncbi.nlm.nih.gov/32223112/)
+
+</details>
+
+<details>
+<summary><b>Q2 · A 3/4 → R 3/4</b> · In newly diagnosed multiple myeloma, what did IFM 2009 and DETERMINATION find about adding upfront aut…</summary>
+
+In newly diagnosed multiple myeloma, what did IFM 2009 and DETERMINATION find about adding upfront autologous transplantation to lenalidomide, bortezomib and dexamethasone (RVD)? For each trial, give the planned duration of lenalidomide maintenance, the median progression-free survival by arm and the reported hazard ratio for progression or death, specifying the reference arm. Was there an overall survival benefit at four years in IFM 2009 or five years in DETERMINATION? Give the survival percentages for both arms.
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| In IFM 2009, with one year of lenalidomide maintenance, median progression-free survival was 50 months with transplantation versus 36 months with RVD alone (adjusted HR for progression or death 0.65, RVD alone as reference). | Yes | Yes | Yes |
+| In DETERMINATION, with lenalidomide maintenance until progression or unacceptable toxicity, median progression-free survival was 46.2 months with RVD alone versus 67.5 months with transplantation (HR for progression or death 1.53, transplantation as reference). | No | No | No |
+| In IFM 2009, four-year overall survival was 81% with transplantation and 82% with RVD alone, with no significant difference. | Yes | Yes | Yes |
+| In DETERMINATION, five-year overall survival was 79.2% with RVD alone and 80.7% with transplantation, with no demonstrated overall survival benefit. | Yes | Yes | Yes |
+
+**R · S1 · full** In the IFM 2009 trial, patients in both arms received lenalidomide maintenance for 1 year after induction and consolidation. [PMC5056965](https://pmc.ncbi.nlm.nih.gov/articles/PMC5056965/)
+
+**R · S2 · full** Median progression-free survival was significantly longer in the group that underwent transplantation than in the group that received RVD alone (50 months vs. 36 months; adjusted hazard ratio for disease progression or death, 0.65; P&lt;0.001) in the IFM 2009 Study. [28379796](https://pubmed.ncbi.nlm.nih.gov/28379796/)
+
+**R · S3 · full** Overall survival at 4 years did not differ significantly between the transplantation group and the RVD-alone group (81% and 82%, respectively) in the IFM 2009 Study. [28379796](https://pubmed.ncbi.nlm.nih.gov/28379796/)
+
+**R · S4 · full** In the DETERMINATION trial, among 357 patients in the RVD-alone group and 365 in the transplantation group at a median follow-up of 76.0 months, the risk of disease progression or death was 53% higher in the RVD-alone group than in the transplantation group (hazard ratio, 1.53; 95% confidence interval, 1.23 to 1.91; P&lt;0.001), with median progression-free survival of 46.2 months and 67.5 months respectively. [35660812](https://pubmed.ncbi.nlm.nih.gov/35660812/)
+
+**R · S5 · full** In the DETERMINATION trial, treatment-related adverse events of grade 3 or higher occurred in 78.2% of the RVD-alone group and 94.2% of the transplantation group, and 5-year survival was 79.2% and 80.7% respectively (hazard ratio for death, 1.10; 95% confidence interval, 0.73 to 1.65). [35660812](https://pubmed.ncbi.nlm.nih.gov/35660812/)
+
+**R · S6 · partial** Both the IFM 2009 trial, which utilized a fixed one-year lenalidomide maintenance duration, and the DETERMINATION trial, which administered lenalidomide until disease progression, demonstrated that adding upfront autologous transplantation to RVD significantly improved progression-free survival compared to RVD alone, although neither study reported a statistically significant overall survival benefit at their respective four-year and five-year follow-up intervals. [28379796](https://pubmed.ncbi.nlm.nih.gov/28379796/) · [35660812](https://pubmed.ncbi.nlm.nih.gov/35660812/)
+
+</details>
+
+<details>
+<summary><b>Q3 · A 4/4 → R 3/4</b> · After platinum therapy for advanced urothelial cancer, did KEYNOTE-045 and IMvigor211 both show longer…</summary>
+
+After platinum therapy for advanced urothelial cancer, did KEYNOTE-045 and IMvigor211 both show longer overall survival with checkpoint inhibition than with chemotherapy in their respective high PD-L1 groups? Identify each drug and PD-L1 cutoff, then give the subgroup hazard ratio for death with its 95% confidence interval. For the broader safety comparison in each report, what percentages in each arm had severe treatment-related adverse events, and which grades did the report count?
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| In KEYNOTE-045, patients with a PD-L1 combined positive score of at least 10% had significantly longer overall survival on pembrolizumab than on chemotherapy (HR for death 0.57, 95% CI 0.37 to 0.88). | Yes | Yes | Yes |
+| In IMvigor211, among patients with PD-L1 expression on at least 5% of tumor-infiltrating immune cells (IC2/3), atezolizumab did not significantly prolong overall survival versus chemotherapy (stratified HR for death 0.87, 95% CI 0.63 to 1.21). | Yes | No | No |
+| KEYNOTE-045 reported grade 3 to 5 treatment-related adverse events in 15.0% of patients receiving pembrolizumab versus 49.4% receiving chemotherapy. | Yes | Yes | Yes |
+| IMvigor211 reported grade 3 to 4 treatment-related adverse events in 20% of patients receiving atezolizumab versus 43% receiving chemotherapy. | Yes | Yes | Yes |
+
+**R · S1 · full** In the KEYNOTE-045 trial, pembrolizumab showed a hazard ratio for death of 0.57 (95% CI, 0.37 to 0.88) compared with chemotherapy in the subgroup of patients with a tumor PD-L1 combined positive score of 10% or more. [28212060](https://pubmed.ncbi.nlm.nih.gov/28212060/)
+
+**R · S2 · full** Treatment-related adverse events of any grade occurred in 60.9% of patients in the pembrolizumab group compared with 90.2% in the chemotherapy group, while grade 3, 4, or 5 events occurred in 15.0% versus 49.4% respectively in the KEYNOTE-045 trial. [28212060](https://pubmed.ncbi.nlm.nih.gov/28212060/)
+
+**R · S3 · full** In the IC2/3 population (n=234), overall survival did not differ significantly between patients in the atezolizumab group and those in the chemotherapy group (median 11·1 months [95% CI 8·6-15·5; n=116] vs 10·6 months [8·4-12·2; n=118]; stratified hazard ratio [HR] 0·87, 95% CI 0·63-1·21; p=0·41), thus precluding further formal statistical analysis. [29268948](https://pubmed.ncbi.nlm.nih.gov/29268948/)
+
+**R · S4 · full** In the broader safety comparison of the IMvigor211 trial, 20% of patients in the atezolizumab arm and 43% of patients in the chemotherapy arm experienced grade 3-4 treatment-related adverse events. [29268948](https://pubmed.ncbi.nlm.nih.gov/29268948/)
+
+</details>
+
+<details>
+<summary><b>Q4 · A 1/4 → R 2/4</b> · What did the initial SOLO1, PRIMA and PAOLA-1 reports show about PARP inhibitor maintenance after a re…</summary>
+
+What did the initial SOLO1, PRIMA and PAOLA-1 reports show about PARP inhibitor maintenance after a response to first-line platinum therapy for advanced ovarian cancer? For each trial&#x27;s full study population, identify the treatment and control regimens and give the hazard ratio for progression or death with its 95% confidence interval. Specify the BRCA eligibility restriction in SOLO1. In PAOLA-1, did patients with homologous recombination deficiency but no tumor BRCA mutation also benefit? Give that subgroup&#x27;s hazard ratio and 95% confidence interval.
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| In SOLO1, which required a BRCA1 or BRCA2 mutation, maintenance olaparib reduced the hazard of progression or death versus placebo (HR 0.30, 95% CI 0.23 to 0.41). | Split | Yes | Yes |
+| In the overall PRIMA population, maintenance niraparib reduced the hazard of progression or death versus placebo (HR 0.62, 95% CI 0.50 to 0.76). | No | No | No |
+| In the overall PAOLA-1 population, maintenance olaparib plus bevacizumab reduced the hazard of progression or death versus placebo plus bevacizumab (HR 0.59, 95% CI 0.49 to 0.72). | Split | No | No |
+| In the PAOLA-1 subgroup with homologous recombination deficiency and no tumor BRCA mutation, adding olaparib to bevacizumab also reduced the hazard of progression or death versus placebo plus bevacizumab (HR 0.43, 95% CI 0.28 to 0.66). | Yes | Yes | Yes |
+
+**R · S1 · full** In the SOLO1/GOG 3004 trial, the eligibility restriction required patients to have a newly diagnosed advanced ovarian cancer with a BRCA1 and/or BRCA2 mutation. [36082969](https://pubmed.ncbi.nlm.nih.gov/36082969/)
+
+**R · S2 · full** The study was an international, randomized, double-blind, phase 3 trial evaluating olaparib (300 mg twice daily) versus placebo in patients with a complete or partial clinical response after platinum-based chemotherapy. [30345884](https://pubmed.ncbi.nlm.nih.gov/30345884/)
+
+**R · S3 · full** In the 391 randomized patients with newly diagnosed advanced ovarian cancer and a BRCA1/2 mutation, the risk of disease progression or death was 70% lower with olaparib than with placebo (hazard ratio, 0.30; 95% confidence interval, 0.23 to 0.41; P&lt;0.001) after a median follow-up of 41 months, with a 3-year Kaplan-Meier estimate of freedom from disease progression and death of 60% for the olaparib arm versus 27% for the placebo arm. [30345884](https://pubmed.ncbi.nlm.nih.gov/30345884/)
+
+**R · S4 · full** In the SOLO1/GOG 3004 Trial, the median duration of treatment was 24.6 months with olaparib and 13.9 months with placebo, with a median follow-up of 88.9 and 87.4 months respectively, yielding a hazard ratio for overall survival of 0.55 (95% CI, 0.40 to 0.76; P = .0004). [36082969](https://pubmed.ncbi.nlm.nih.gov/36082969/)
+
+**R · S5 · full** The PRIMA trial evaluated niraparib versus placebo as maintenance therapy in patients with stage III or IV ovarian cancer who responded to frontline platinum therapy regardless of their homologous recombination deficiency status. [PMC8681040](https://pmc.ncbi.nlm.nih.gov/articles/PMC8681040/)
+
+**R · S6 · full** In the overall population with a median follow-up of 73.9 months, the overall survival hazard ratio was 1.01 (95% CI 0.84-1.23; P = 0.8834) for niraparib (n = 487) versus placebo (n = 246). [39284381](https://pubmed.ncbi.nlm.nih.gov/39284381/)
+
+**R · S7 · full** In the PAOLA-1 trial subgroup of patients with homologous recombination deficiency (HRD)-positive tumors that did not have BRCA mutations, the hazard ratio for disease progression or death with olaparib plus bevacizumab versus placebo plus bevacizumab was 0.43 (95% CI, 0.28 to 0.66). [31851799](https://pubmed.ncbi.nlm.nih.gov/31851799/)
+
+</details>
+
+<details>
+<summary><b>Q5 · A 0/4 → R 0/4</b> · In people taking antihypertensive medication, did renal denervation lower systolic blood pressure more…</summary>
+
+In people taking antihypertensive medication, did renal denervation lower systolic blood pressure more than a sham procedure at six months? Compare the 2014 trial in severe resistant hypertension with the 2018 proof-of-concept trial in uncontrolled hypertension on one to three drugs. For both office and 24-hour ambulatory readings in each trial, give the between-group difference in change from baseline in mm Hg (denervation minus sham), its 95% confidence interval and whether the difference was significant.
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| In the 2014 severe resistant hypertension trial, the six-month difference in office systolic blood pressure change with renal denervation versus sham was -2.39 mm Hg (95% CI -6.89 to 2.12). Superiority was not established. | No | No | No |
+| In the 2018 trial on one to three drugs, office systolic blood pressure fell significantly more with renal denervation than with sham at six months (difference -6.8 mm Hg, 95% CI -12.5 to -1.1). | No | No | No |
+| In the 2014 severe resistant hypertension trial, the six-month difference in 24-hour ambulatory systolic blood pressure change with renal denervation versus sham was -1.96 mm Hg (95% CI -4.97 to 1.06). Superiority was not established. | No | No | No |
+| In the 2018 trial on one to three drugs, 24-hour ambulatory systolic blood pressure fell significantly more with renal denervation than with sham at six months (difference -7.4 mm Hg, 95% CI -12.5 to -2.3). | No | No | No |
+
+No sentence survived the final scope review. Citation support has no denominator.
+
+</details>
+
+<details>
+<summary><b>Q6 · A 4/4 → R 4/4</b> · Did the two large 2018 placebo-controlled trials of hydrocortisone for septic shock agree on survival …</summary>
+
+Did the two large 2018 placebo-controlled trials of hydrocortisone for septic shock agree on survival and circulatory recovery? Compare hydrocortisone alone in mechanically ventilated patients with hydrocortisone plus fludrocortisone in adults. For each trial give 90-day mortality by arm, the reported relative effect measure and its 95% confidence interval. Also compare median shock duration by arm in the first trial and vasopressor-free days through day 28 by arm in the second, with the P value for each recovery outcome.
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| In mechanically ventilated patients with septic shock, 90-day mortality was 27.9% with hydrocortisone alone and 28.8% with placebo (odds ratio 0.95, 95% CI 0.82 to 1.10), a nonsignificant difference. | Yes | Yes | Yes |
+| In the combination trial in adults with septic shock, 90-day mortality was significantly lower with hydrocortisone plus fludrocortisone than with placebo (43.0% versus 49.1%, relative risk 0.88, 95% CI 0.78 to 0.99). | Yes | Yes | Yes |
+| In the mechanically ventilated cohort, shock resolved faster with hydrocortisone alone than with placebo (median duration 3 versus 4 days, P&lt;0.001). | Yes | Yes | Yes |
+| Adults with septic shock given hydrocortisone plus fludrocortisone had more vasopressor-free days through day 28 than those given placebo (17 versus 15 days, P&lt;0.001). | Yes | Yes | Yes |
+
+**R · S1 · full** In the ADRENAL trial, 3658 patients with septic shock undergoing mechanical ventilation were analyzed, with 1832 assigned to hydrocortisone and 1826 to placebo, showing no significant difference in 90-day mortality (27.9% vs. 28.8%; odds ratio, 0.95; 95% CI, 0.82 to 1.10; P=0.50). [29347874](https://pubmed.ncbi.nlm.nih.gov/29347874/)
+
+**R · S2 · full** Patients in the ADRENAL trial receiving hydrocortisone experienced faster resolution of shock compared to placebo (median 3 days vs. 4 days; hazard ratio, 1.32; 95% CI, 1.23 to 1.41; P&lt;0.001). [29347874](https://pubmed.ncbi.nlm.nih.gov/29347874/)
+
+**R · S3 · full** In this multicenter, double-blind, randomized trial (APROCCHSS; NCT00625209) evaluating hydrocortisone plus fludrocortisone versus placebo in patients with septic shock, the 90-day all-cause mortality was 43.0% (264 of 614 patients) in the hydrocortisone-plus-fludrocortisone group and 49.1% (308 of 627 patients) in the placebo group, with a relative risk of 0.88 (95% confidence interval, 0.78 to 0.99). [29490185](https://pubmed.ncbi.nlm.nih.gov/29490185/)
+
+**R · S4 · full** The number of vasopressor-free days to day 28 was significantly higher in the hydrocortisone-plus-fludrocortisone group than in the placebo group (17 vs. 15 days, P&lt;0.001), as was the number of organ-failure-free days (14 vs. 12 days, P=0.003). [29490185](https://pubmed.ncbi.nlm.nih.gov/29490185/)
+
+</details>
+
+<details>
+<summary><b>Q7 · A 2/4 → R 2/4</b> · How consistent were the survival and safety findings for adjunctive dexamethasone versus placebo in tu…</summary>
+
+How consistent were the survival and safety findings for adjunctive dexamethasone versus placebo in tuberculous meningitis? Compare the 2004 Vietnamese trial of adolescents and adults with or without HIV with the 2023 trial of adults with HIV in Vietnam and Indonesia. For each overall trial population, give the mortality follow-up period, the reported relative effect on death with its 95% confidence interval, and the serious adverse event counts with arm denominators and P value. Indicate which differences were statistically significant.
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| In the 2004 Vietnamese trial including patients with and without HIV, adjunctive dexamethasone significantly reduced nine-month mortality versus placebo (relative risk 0.69, 95% CI 0.52 to 0.92). | No | No | No |
+| In the 2023 trial in adults with HIV, the hazard ratio for death over 12 months with dexamethasone versus placebo was 0.85 (95% CI 0.66 to 1.10), without a statistically significant survival benefit. | Yes | Yes | Yes |
+| The 2004 trial including patients with and without HIV reported significantly fewer serious adverse events with dexamethasone than with placebo (26 of 274 versus 45 of 271, P=0.02). | No | No | No |
+| In the 2023 trial in adults with HIV, the numbers of participants with at least one serious adverse event were similar with dexamethasone and placebo (192 of 263 versus 194 of 257, P=0.52). | Yes | Yes | Yes |
+
+**R · S1 · full** During the 12 months of follow-up in the ACT HIV trial, death occurred in 116 of 263 participants (44.1%) in the dexamethasone group and in 126 of 257 participants (49.0%) in the placebo group, with a hazard ratio of 0.85 (95% confidence interval, 0.66 to 1.10; P = 0.22). [37819954](https://pubmed.ncbi.nlm.nih.gov/37819954/)
+
+**R · S2 · full** The numbers of participants with at least one serious adverse event were similar in the dexamethasone group (192 of 263 participants [73.0%]) and the placebo group (194 of 257 participants [75.5%]) (P = 0.52) in the ACT HIV trial. [37819954](https://pubmed.ncbi.nlm.nih.gov/37819954/)
+
+**R · S3 · partial** In HIV-positive adults with tuberculous meningitis, dexamethasone did not improve survival compared with placebo. [37819954](https://pubmed.ncbi.nlm.nih.gov/37819954/)
+
+**R · S4 · full** In the trial, the incidence of serious adverse events was similar between the dexamethasone group (192 of 263 participants) and the placebo group (194 of 257 participants; P = 0.52). [37819954](https://pubmed.ncbi.nlm.nih.gov/37819954/)
+
+**R · S5 · full** The numbers of participants with at least one serious adverse event were similar in the dexamethasone group (192 of 263 participants [73.0%]) and the placebo group (194 of 257 participants [75.5%]) (P = 0.52). [37819954](https://pubmed.ncbi.nlm.nih.gov/37819954/)
+
+</details>
+
+<details>
+<summary><b>Q8 · A 1/4 → R 2/4</b> · For stroke due to basilar artery occlusion, how consistent was the benefit of endovascular treatment o…</summary>
+
+For stroke due to basilar artery occlusion, how consistent was the benefit of endovascular treatment over medical care for reaching a modified Rankin score of 0 to 3 at 90 days? Compare the 2021 trial randomizing within 6 hours and the two 2022 Chinese trials with windows of up to 12 hours and 6 to 24 hours. Give the percentages by arm, the reported ratio and its 95% confidence interval for each. In the 6-to-24-hour trial, how did the same results and the conclusion about benefit change using the original cutoff of 0 to 4?
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| In the 2021 trial randomizing within 6 hours, 44.2% with endovascular therapy and 37.7% with medical care reached a modified Rankin score of 0 to 3 at 90 days (risk ratio 1.18, 95% CI 0.92 to 1.50). The benefit was uncertain. | Yes | Yes | Yes |
+| In the 2022 Chinese trial randomizing within 12 hours, 46% with thrombectomy versus 23% with medical care reached a modified Rankin score of 0 to 3 at 90 days (adjusted rate ratio 2.06, 95% CI 1.46 to 2.91), a significant benefit. | No | Yes | Yes |
+| In the 2022 Chinese trial enrolling patients presenting 6 to 24 hours after symptom onset, 46% with thrombectomy versus 24% with medical therapy alone reached a modified Rankin score of 0 to 3 at 90 days (adjusted rate ratio 1.81, 95% CI 1.26 to 2.60), a significant benefit. | No | No | No |
+| Using the original 90-day modified Rankin cutoff of 0 to 4 in the 6-to-24-hour trial, 55% with thrombectomy versus 43% with medical therapy alone met the endpoint (adjusted rate ratio 1.21, 95% CI 0.95 to 1.54). The benefit was no longer statistically significant. | No | No | No |
+
+**R · S1 · full** In the BASICS trial, a favorable functional outcome at 90 days occurred in 44.2% of patients (68 of 154) receiving endovascular therapy compared to 37.7% (55 of 146) receiving standard medical care, with a risk ratio of 1.18 (95% CI, 0.92 to 1.50). [34010530](https://pubmed.ncbi.nlm.nih.gov/34010530/)
+
+**R · S2 · full** At 90 days, good functional status (modified Rankin scale score 0 to 3) occurred in 46% (104 patients) of the thrombectomy group compared to 23% (26 patients) of the control group, with an adjusted rate ratio of 2.06 (95% CI, 1.46 to 2.91; P&lt;0.001) in the Trial of Endovascular Treatment of Acute Basilar-Artery Occlusion. [36239644](https://pubmed.ncbi.nlm.nih.gov/36239644/)
+
+**R · S3 · full** In patients within 12 hours, 46% of the thrombectomy group achieved mRS 0-3 versus 23% in the control group (adjusted RR 2.06; 95% CI 1.46-2.91). [36239644](https://pubmed.ncbi.nlm.nih.gov/36239644/)
+
+**R · S4 · full** The 2021 BASICS trial, which randomized patients within 6 hours, found no significant benefit of endovascular therapy over medical care for a modified Rankin score of 0 to 3 at 90 days, whereas the 2022 Chinese trial, which included patients up to 12 hours, reported a significant benefit with a higher rate of favorable outcomes in the thrombectomy group. [34010530](https://pubmed.ncbi.nlm.nih.gov/34010530/) · [36239644](https://pubmed.ncbi.nlm.nih.gov/36239644/)
+
+</details>
+
+<details>
+<summary><b>Q9 · A 2/4 → R 3/4</b> · Did SIRT6 overexpression extend lifespan in the same sexes in the 2012 transgenic mouse study and the …</summary>
+
+Did SIRT6 overexpression extend lifespan in the same sexes in the 2012 transgenic mouse study and the 2021 study in B6 mice? Describe the lifespan findings for males and females in each study. What difference in serum IGF1 did the 2012 investigators find in transgenic males compared with wild-type males? Which two substrates did the 2021 investigators link to the maintenance of hepatic glucose output in aged transgenic mice?
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| In 2012, male Sirt6 transgenic mice lived significantly longer than wild-type mice, while females showed no significant lifespan extension. | Yes | No | No |
+| The 2021 study found that SIRT6 overexpression extended lifespan in both male and female B6 mice. | Yes | Yes | Yes |
+| The 2012 study found lower serum IGF1 in male Sirt6 transgenic mice than in wild-type males. | Split | Yes | Yes |
+| The 2021 study linked preserved hepatic glucose output in aged SIRT6 transgenic mice to improved use of lactate and glycerol for gluconeogenesis. | Split | Yes | Yes |
+
+**R · S1 · full** SIRT6 overexpression extended median lifespan by 27% in males and 15% in females of C57BL/6JOlaHsd mice. [PMC8163764](https://pmc.ncbi.nlm.nih.gov/articles/PMC8163764/)
+
+**R · S2 · full** Transgenic males had lower serum IGF1 levels than wild-type males. [22367546](https://pubmed.ncbi.nlm.nih.gov/22367546/)
+
+**R · S3 · full** Aged SIRT6-transgenic mice preserved hepatic glucose output and glucose homeostasis by improving the utilization of lactate and glycerol. [34050173](https://pubmed.ncbi.nlm.nih.gov/34050173/)
+
+**R · S4 · full** The 2021 study reported that SIRT6 overexpression extended median lifespan in both male and female C57BL/6 mice, whereas the 2012 study demonstrated a lifespan extension specifically in transgenic males while noting that the effect was not observed in females; additionally, the 2012 investigators found that transgenic males had lower serum IGF1 levels compared with wild-type males, and the 2021 investigators linked the maintenance of hepatic glucose output in aged transgenic mice to improved utilization of lactate and glycerol. [PMC8163764](https://pmc.ncbi.nlm.nih.gov/articles/PMC8163764/) · [22367546](https://pubmed.ncbi.nlm.nih.gov/22367546/)
+
+</details>
+
+<details>
+<summary><b>Q10 · A 3/4 → R 3/4</b> · How did two single-motor studies place ATP binding and cleavage within a rotary step of F1-ATPase? In …</summary>
+
+How did two single-motor studies place ATP binding and cleavage within a rotary step of F1-ATPase? In the 2001 high-speed imaging experiments, what approximate angular displacements made up a 120° step, and which movement did the authors attribute to ATP binding? In the 2003 experiments on F1 from thermophilic Bacillus PS3, how did slowing hydrolysis with a catalytic-site mutation or with ATPγS affect the pause between movements? When in the cycle did the authors place ATP cleavage, and on what timescale?
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| The 2001 high-speed imaging study resolved each 120° step into movements of roughly 90° and 30°, in that order. | Yes | Yes | Yes |
+| The 2001 investigators attributed the first, roughly 90° movement of F1-ATPase to ATP binding. | Yes | Yes | Yes |
+| In the 2003 Bacillus PS3 experiments, the interim dwell lengthened both in the catalytic-site mutant hydrolyzing ATP and in wild-type F1 hydrolyzing ATPγS. | No | No | No |
+| The 2003 study placed ATP cleavage in an approximately 1 ms event during the pause between the rotational substeps. | Yes | Yes | Yes |
+
+**R · S1 · full** Here we show by high-speed imaging that the 120 degrees step consists of roughly 90 degrees and 30 degrees substeps, each taking only a fraction of a millisecond. [11309608](https://pubmed.ncbi.nlm.nih.gov/11309608/)
+
+**R · S2 · full** The authors attributed the 90° substep to ATP binding, while the 30° substep was probably driven by the release of a hydrolysis product. [11309608](https://pubmed.ncbi.nlm.nih.gov/11309608/)
+
+**R · S3 · full** Interim dwells were extended in both the catalytic-site mutant F1 and wild-type F1 hydrolyzing ATP gamma S, confirming that ATP cleavage occurs during the interim dwell. [14657340](https://pubmed.ncbi.nlm.nih.gov/14657340/)
+
+**R · S4 · full** ATP cleavage on F1 occurs within 1 ms during the interim dwell, which is designated as the catalytic dwell. [14657340](https://pubmed.ncbi.nlm.nih.gov/14657340/)
+
+**R · S5 · partial** The 2001 study defined the 120° step as a rapid 90° substep driven by ATP binding followed by a 30° substep, whereas the 2003 study on thermophilic Bacillus PS3 identified an extended interim dwell where ATP cleavage occurs on a millisecond timescale, with the 2001 report not explicitly characterizing this catalytic dwell or the specific timing of the cleavage event relative to the substeps. [11309608](https://pubmed.ncbi.nlm.nih.gov/11309608/) · [14657340](https://pubmed.ncbi.nlm.nih.gov/14657340/)
+
+</details>
+
+<details>
+<summary><b>Q11 · A 4/4 → R 4/4</b> · How did tumor findings compare between the 2007 mouse fibroblast reprogramming study that selected ind…</summary>
+
+How did tumor findings compare between the 2007 mouse fibroblast reprogramming study that selected induced pluripotent stem cells for Nanog expression and the 2008 study that omitted the Myc retrovirus? For the Nanog-selected cells, how many clones produced adult chimeras and how many contributed to the next generation through the germ line? What fraction of the offspring developed tumors attributed to c-Myc reactivation? In the modified protocol, what happened to the yield of non-iPS background cells, and did any mice derived from the resulting iPS cells develop tumors during the study period?
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| In the 2007 study, seven Nanog-selected iPS cell clones produced adult chimeras and one clone showed germline transmission to the next generation. | Yes | Yes | Yes |
+| The 2007 investigators attributed tumors in approximately 20% of the offspring to reactivation of the c-Myc transgene. | Yes | Yes | Yes |
+| In the 2008 study, reprogramming without the Myc retrovirus yielded significantly fewer non-iPS background cells. | Yes | Yes | Yes |
+| The 2008 investigators observed no tumors during the study period in mice derived from iPS cells generated without the Myc retrovirus. | Yes | Yes | Yes |
+
+**R · S1 · full** Adult chimaeras were obtained from seven Nanog iPS cell clones, with one clone being transmitted through the germ line to the next generation. [17554338](https://pubmed.ncbi.nlm.nih.gov/17554338/)
+
+**R · S2 · partial** One Nanog-selected iPS cell clone contributed to the next generation through the germ line. [17554338](https://pubmed.ncbi.nlm.nih.gov/17554338/)
+
+**R · S3 · full** Approximately 20% of offspring developed tumours attributable to reactivation of the c-myc transgene. [17554338](https://pubmed.ncbi.nlm.nih.gov/17554338/)
+
+**R · S4 · full** The modified protocol yielded significantly fewer non-iPS background cells. [18059259](https://pubmed.ncbi.nlm.nih.gov/18059259/)
+
+**R · S5 · full** Mice derived from Myc(-) iPS cells did not develop tumors during the study period. [18059259](https://pubmed.ncbi.nlm.nih.gov/18059259/)
+
+**R · S6 · full** The modified protocol that excludes the Myc retrovirus yielded significantly fewer non-iPS background cells and consistently produced high-quality iPS cells. [18059259](https://pubmed.ncbi.nlm.nih.gov/18059259/)
+
+</details>
+
+<details>
+<summary><b>Q12 · A 0/4 → R 1/4</b> · Does suppressing PTBP1 convert resident mouse astrocytes into neurons in vivo? Compare the fate of mid…</summary>
+
+Does suppressing PTBP1 convert resident mouse astrocytes into neurons in vivo? Compare the fate of midbrain astrocytes reported in the 2020 chemically induced Parkinson’s model with the fate of genetically traced resident astrocytes after PTBP1 knockdown in the 2021 study. In the 2022 study using Aldh1l1-CreERT2 lineage tracing after a 6-hydroxydopamine lesion, did reactive astrocytes give rise to dopaminergic neurons in the substantia nigra or striatum? What did the investigators observe about the viral vector that could complicate interpretation of a reporter signal?
+
+| Reference target | A | R | B |
+| --- | --- | --- | --- |
+| The 2020 study reported that depleting PTB (PTBP1) converted midbrain astrocytes into dopaminergic neurons in a chemically induced mouse model of Parkinson’s disease. | No | Yes | Yes |
+| The 2021 lineage-tracing study found no conversion of genetically traced resident mouse astrocytes into neurons despite efficient PTBP1 knockdown in vivo. | No | Split | Split |
+| In the 2022 6-OHDA mouse model, lineage tracing found no dopaminergic neurons derived from reactive astrocytes in either the substantia nigra or the striatum after PTBP1 knockdown. | No | No | No |
+| In the 2022 lineage-tracing experiment, the researchers observed leakage of the AAV vector into nearby neurons. | Split | No | No |
+
+**R · S1 · full** Depleting the RNA-binding protein PTBP1 converts isolated mouse astrocytes into functional neurons in vivo, with midbrain astrocytes converting to dopaminergic neurons that innervate and repopulate endogenous neural circuits in a chemically induced Parkinson&#x27;s disease model. [32581380](https://pubmed.ncbi.nlm.nih.gov/32581380/)
+
+**R · S2 · full** Despite efficient knockdown of PTBP1 in vivo, genetically traced resident astrocytes were not converted into neurons. [34582787](https://pubmed.ncbi.nlm.nih.gov/34582787/)
+
+**R · S3 · full** No astrocyte-originated dopaminergic neurons were generated after effective and persistent knockdown of astroglial PTBP1 in the substantia nigra or striatum. [35535997](https://pubmed.ncbi.nlm.nih.gov/35535997/)
+
+**R · S4 · partial** The investigators observed that the adeno-associated virus (AAV) used to deliver the reporter and PTBP1 repression tools could leak into endogenous dopaminergic neurons, complicating the interpretation of reporter-positive signals. [35535997](https://pubmed.ncbi.nlm.nih.gov/35535997/)
+
+**R · S5 · partial** The 2020 study reported that depleting PTBP1 in a chemically induced Parkinson&#x27;s model converted midbrain astrocytes into functional dopaminergic neurons, whereas the 2021 study using genetically traced resident astrocytes found that despite efficient PTBP1 knockdown, no conversion into neurons occurred. [32581380](https://pubmed.ncbi.nlm.nih.gov/32581380/) · [34582787](https://pubmed.ncbi.nlm.nih.gov/34582787/)
+
+</details>
+
+### W16 · All 12 questions
+
+Expand any question for target votes and the recorded C answer. Yes requires two votes. Split means one vote and earns no credit. Each support label comes from an independent sentence-level screen.
+
+<details>
+<summary><b>Q1 · A 2/4 → C 2/4</b> · In type 2 diabetes, did LEADER and EXSCEL agree on whether a GLP-1 receptor agonist was superior to pl…</summary>
+
+In type 2 diabetes, did LEADER and EXSCEL agree on whether a GLP-1 receptor agonist was superior to placebo for preventing cardiovascular death, nonfatal myocardial infarction or nonfatal stroke as a composite? Identify the drug in each trial and give the hazard ratio, 95% confidence interval and P value for superiority. Did either drug significantly change the rate of hospitalization for heart failure?
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| In LEADER, liraglutide was superior to placebo for the primary cardiovascular composite in high-risk patients with type 2 diabetes (HR 0.87, 95% CI 0.78 to 0.97, P=0.01 for superiority). | No | No | No |
+| In EXSCEL, once-weekly exenatide met the noninferiority criterion but did not establish superiority over placebo for the primary cardiovascular composite (HR 0.91, 95% CI 0.83 to 1.00, P=0.06 for superiority). | Yes | Yes | Yes |
+| In LEADER, the rate of hospitalization for heart failure was numerically lower with liraglutide than with placebo, with no statistically significant difference. | Yes | Yes | Yes |
+| In EXSCEL, hospitalization for heart failure did not differ significantly between once-weekly exenatide and placebo. | No | No | No |
+
+**C · S1 · full** In the LEADER trial, the primary composite outcome of death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke occurred in significantly fewer patients in the liraglutide group (608 of 4668 patients [13.0%]) than in the placebo group (694 of 4672 [14.9%]) with a hazard ratio of 0.87 (95% CI, 0.78 to 0.97; P&lt;0.001 for noninferiority; P=0.01 for superiority). [27295427](https://pubmed.ncbi.nlm.nih.gov/27295427/)
+
+**C · S2 · full** In this trial, liraglutide significantly reduced the composite of cardiovascular death, nonfatal myocardial infarction, or nonfatal stroke with a hazard ratio of 0.87 (95% CI, 0.78 to 0.97; P=0.01 for superiority). [27295427](https://pubmed.ncbi.nlm.nih.gov/27295427/)
+
+**C · S3 · full** In this double-blind trial, the primary composite outcome of death from cardiovascular causes, nonfatal myocardial infarction, or nonfatal stroke occurred in significantly fewer patients in the liraglutide group (608 of 4668 patients [13.0%]) than in the placebo group (694 of 4672 [14.9%]) (hazard ratio, 0.87; 95% confidence interval [CI], 0.78 to 0.97; P&lt;0.001 for noninferiority; P=0.01 for superiority). [27295427](https://pubmed.ncbi.nlm.nih.gov/27295427/)
+
+**C · S4 · full** The EXSCEL trial demonstrated that once-weekly exenatide was noninferior to placebo regarding safety (P&lt;0.001) but did not demonstrate superiority regarding efficacy (P=0.06) for the primary composite cardiovascular outcome. [28910237](https://pubmed.ncbi.nlm.nih.gov/28910237/)
+
+**C · S5 · full** A primary composite outcome event occurred in 839 of 7356 patients (11.4%; 3.7 events per 100 person-years) in the exenatide group and in 905 of 7396 patients (12.2%; 4.0 events per 100 person-years) in the placebo group (hazard ratio, 0.91; 95% confidence interval [CI], 0.83 to 1.00), with the intention-to-treat analysis indicating that exenatide, administered once weekly, was noninferior to placebo with respect to safety (P&lt;0.001 for noninferiority) but was not superior to placebo with respect to efficacy (P=0.06 for superiority). [28910237](https://pubmed.ncbi.nlm.nih.gov/28910237/)
+
+**C · S6 · full** The rates of nonfatal myocardial infarction, nonfatal stroke, and hospitalization for heart failure were nonsignificantly lower in the liraglutide group than in the placebo group. [27295427](https://pubmed.ncbi.nlm.nih.gov/27295427/)
+
+**C · S7 · full** In the EXSCEL trial, the rate of hospitalization for heart failure was not significantly different between the exenatide and placebo groups overall. [PMC12374271](https://pmc.ncbi.nlm.nih.gov/articles/PMC12374271/)
+
+**C · S8 · full** In the EXSCEL trial, the effect of exenatide on hospitalization for heart failure varied by left ventricular ejection fraction, with a hazard ratio of 1.52 (95% CI 0.95-2.43) in participants with LVEF &lt;40% and a hazard ratio of 0.74 (95% CI 0.55-1.01) in those with LVEF ≥40%. [39381950](https://pubmed.ncbi.nlm.nih.gov/39381950/)
+
+**C · S9 · full** In the EXSCEL trial, the rate of hospitalization for heart failure was modified by baseline NYHA class, with a hazard ratio of 0.91 (95% CI 0.65-1.27) for NYHA class I/II and a hazard ratio of 1.84 (95% CI 0.95-3.59) for NYHA class III/IV. [39381950](https://pubmed.ncbi.nlm.nih.gov/39381950/)
+
+**C · S10 · full** In the LEADER trial, liraglutide demonstrated a statistically significant superiority over placebo for the primary composite cardiovascular outcome with a hazard ratio of 0.87 (95% CI, 0.78 to 0.97; P=0.01), whereas in the EXSCEL trial, exenatide showed no statistically significant superiority for the same composite endpoint with a hazard ratio of 0.91 (95% CI, 0.83 to 1.00; P=0.06). [27295427](https://pubmed.ncbi.nlm.nih.gov/27295427/) · [28910237](https://pubmed.ncbi.nlm.nih.gov/28910237/)
+
+</details>
+
+<details>
+<summary><b>Q2 · A 3/4 → C 3/4</b> · For initial rhythm control in paroxysmal atrial fibrillation, did EARLY-AF and STOP AF First favor the…</summary>
+
+For initial rhythm control in paroxysmal atrial fibrillation, did EARLY-AF and STOP AF First favor the same treatment at one year? Compare cryoballoon ablation with antiarrhythmic drugs using the percentage in each arm with documented atrial tachyarrhythmia recurrence in EARLY-AF and the estimated percentage with treatment success in STOP AF First. For safety, give the serious adverse event percentages in both EARLY-AF arms and the estimated incidence of the primary safety endpoint in the STOP AF First ablation arm.
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| In EARLY-AF, documented atrial tachyarrhythmia recurred by one year in 42.9% with cryoballoon ablation versus 67.8% with antiarrhythmic drugs. | Yes | Yes | Yes |
+| In STOP AF First, Kaplan-Meier estimates of treatment success at 12 months were 74.6% with cryoballoon ablation versus 45.0% with antiarrhythmic drugs. | Yes | Yes | Yes |
+| In EARLY-AF, serious adverse events occurred in 3.2% of patients receiving cryoballoon ablation and 4.0% of patients receiving antiarrhythmic drugs. | Yes | Yes | Yes |
+| In STOP AF First, the estimated 12-month incidence of the primary safety endpoint was 1.9% in the cryoballoon ablation arm, the only arm assessed for that endpoint. | No | No | No |
+
+**C · S1 · full** At 1 year, a recurrence of atrial tachyarrhythmia occurred in 66 of 154 patients (42.9%) assigned to undergo ablation and in 101 of 149 patients (67.8%) assigned to receive antiarrhythmic drugs (hazard ratio, 0.48; 95% confidence interval [CI], 0.35 to 0.66; P&lt;0.001) in the EARLY-AF study. [33197159](https://pubmed.ncbi.nlm.nih.gov/33197159/)
+
+**C · S2 · full** At 1 year, 67.8% of patients assigned to antiarrhythmic drugs had recurrence of atrial tachyarrhythmia. [33197159](https://pubmed.ncbi.nlm.nih.gov/33197159/)
+
+**C · S3 · full** Serious adverse events occurred in 5 patients (3.2%) who underwent ablation and in 6 patients (4.0%) who received antiarrhythmic drugs in the EARLY-AF study. [33197159](https://pubmed.ncbi.nlm.nih.gov/33197159/)
+
+**C · S4 · partial** Serious adverse events occurred in 4.0% of patients who received antiarrhythmic drugs. [33197159](https://pubmed.ncbi.nlm.nih.gov/33197159/)
+
+**C · S5 · full** In the STOP AF First trial, among 203 randomized patients with paroxysmal atrial fibrillation who had not previously received rhythm-control therapy, the Kaplan-Meier estimate of treatment success at 12 months was 74.6% (95% CI, 65.0 to 82.0) in the cryoballoon ablation group compared to 45.0% (95% CI, 34.6 to 54.7) in the antiarrhythmic drug therapy group (P&lt;0.001). [33197158](https://pubmed.ncbi.nlm.nih.gov/33197158/)
+
+**C · S6 · full** In the trial, 45.0% of patients in the drug-therapy group had treatment success at 12 months. [33197158](https://pubmed.ncbi.nlm.nih.gov/33197158/)
+
+**C · S7 · full** In the STOP AF First trial, the primary safety end point of serious procedure-related or cryoballoon system-related adverse events occurred in 1.9% (95% CI, 0.5 to 7.5) of patients in the ablation group within 12 months. [33197158](https://pubmed.ncbi.nlm.nih.gov/33197158/)
+
+**C · S8 · full** In the EARLY-AF study, cryoballoon ablation resulted in a lower rate of atrial tachyarrhythmia recurrence compared with antiarrhythmic drugs at one year, while the STOP AF First trial similarly demonstrated superior treatment success for cryoballoon ablation over drug therapy at 12 months, with both studies supporting ablation as the more effective initial rhythm control strategy for paroxysmal atrial fibrillation. [33197159](https://pubmed.ncbi.nlm.nih.gov/33197159/) · [33197158](https://pubmed.ncbi.nlm.nih.gov/33197158/)
+
+</details>
+
+<details>
+<summary><b>Q3 · A 2/4 → C 2/4</b> · How consistent were the effects of dapagliflozin versus placebo across the ejection fraction ranges st…</summary>
+
+How consistent were the effects of dapagliflozin versus placebo across the ejection fraction ranges studied in DAPA-HF and DELIVER? For each trial, specify the ejection fraction criterion and give the hazard ratios with 95% confidence intervals for the primary composite of worsening heart failure or cardiovascular death and for the worsening heart failure component separately.
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| In DAPA-HF, among patients with an ejection fraction of 40% or less, dapagliflozin reduced the hazard of worsening heart failure or cardiovascular death versus placebo (HR 0.74, 95% CI 0.65 to 0.85). | No | No | No |
+| In DELIVER, among patients with an ejection fraction above 40%, dapagliflozin reduced the hazard of worsening heart failure or cardiovascular death versus placebo (HR 0.82, 95% CI 0.73 to 0.92). | No | No | No |
+| In DAPA-HF, the hazard of a first worsening heart failure event was lower with dapagliflozin than with placebo (HR 0.70, 95% CI 0.59 to 0.83). | Yes | Yes | Yes |
+| In DELIVER, the hazard of worsening heart failure was lower with dapagliflozin than with placebo (HR 0.79, 95% CI 0.69 to 0.91). | Yes | Yes | Yes |
+
+**C · S1 · full** In the pooled analysis of DAPA-HF and DELIVER, there was no evidence that the effect of dapagliflozin differed by ejection fraction. [36030328](https://pubmed.ncbi.nlm.nih.gov/36030328/)
+
+**C · S2 · full** Over a median of 18.2 months, the primary outcome of worsening heart failure or cardiovascular death occurred in 16.3% of patients in the dapagliflozin group compared to 21.2% in the placebo group (hazard ratio, 0.74; 95% CI, 0.65 to 0.85; P&lt;0.001) in the DAPA-HF trial. [31535829](https://pubmed.ncbi.nlm.nih.gov/31535829/)
+
+**C · S3 · full** A first worsening heart failure event occurred in 10.0% of patients in the dapagliflozin group versus 13.7% in the placebo group (hazard ratio, 0.70; 95% CI, 0.59 to 0.83) in the DAPA-HF trial. [31535829](https://pubmed.ncbi.nlm.nih.gov/31535829/)
+
+**C · S4 · full** Over a median of 2.3 years, the primary outcome of worsening heart failure or cardiovascular death occurred in 16.4% of patients in the dapagliflozin group compared to 19.5% in the placebo group (hazard ratio, 0.82; 95% CI, 0.73 to 0.92; P&lt;0.001) in the DELIVER study. [36027570](https://pubmed.ncbi.nlm.nih.gov/36027570/)
+
+**C · S5 · full** Worsening heart failure occurred in 11.8% of patients in the dapagliflozin group versus 14.5% in the placebo group (hazard ratio, 0.79; 95% CI, 0.69 to 0.91), while cardiovascular death occurred in 7.4% versus 8.3% respectively (hazard ratio, 0.88; 95% CI, 0.74 to 1.05) in the DELIVER study. [36027570](https://pubmed.ncbi.nlm.nih.gov/36027570/)
+
+</details>
+
+<details>
+<summary><b>Q4 · A 4/4 → C 4/4</b> · Did SWITCH 1 and SWITCH 2 agree on the effect of insulin degludec versus insulin glargine U100 on hypo…</summary>
+
+Did SWITCH 1 and SWITCH 2 agree on the effect of insulin degludec versus insulin glargine U100 on hypoglycemia in adults with at least one risk factor for hypoglycemia? Match each trial to the type of diabetes studied. For the maintenance periods, give the percentage of patients with severe hypoglycemia on each insulin and the P value for that comparison, then report the rate ratio and 95% confidence interval for overall symptomatic hypoglycemia in each trial.
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| In SWITCH 1 in type 1 diabetes, fewer patients experienced severe hypoglycemia during maintenance with degludec than with glargine U100 (10.3% versus 17.1%, P=0.002). | Yes | Yes | Yes |
+| In SWITCH 2 in type 2 diabetes, severe hypoglycemia during maintenance occurred in 1.6% with degludec and 2.4% with glargine U100, a nonsignificant difference (P=0.35). | Yes | Yes | Yes |
+| In SWITCH 1, degludec reduced the rate of overall symptomatic hypoglycemia during maintenance versus glargine U100 (rate ratio 0.89, 95% CI 0.85 to 0.94). | Yes | Yes | Yes |
+| In SWITCH 2, degludec reduced the rate of overall symptomatic hypoglycemia during maintenance versus glargine U100 (rate ratio 0.70, 95% CI 0.61 to 0.80). | Yes | Yes | Yes |
+
+**C · S1 · full** In the SWITCH 1 trial involving adults with type 1 diabetes and at least one hypoglycemia risk factor, 10.3% of patients in the insulin degludec group experienced severe hypoglycemia during the maintenance period compared with 17.1% in the insulin glargine U100 group (McNemar P = .002). [28672316](https://pubmed.ncbi.nlm.nih.gov/28672316/)
+
+**C · S2 · full** A lower proportion of patients in the insulin degludec than in the insulin glargine U100 group experienced severe hypoglycemia during the maintenance period (10.3%, 95% CI, 7.3%-13.3% vs 17.1%, 95% CI, 13.4%-20.8%, respectively; McNemar P = .002; risk difference, -6.8%; 95% CI, -10.8% to -2.7%). [28672316](https://pubmed.ncbi.nlm.nih.gov/28672316/)
+
+**C · S3 · full** During the maintenance period in the SWITCH 1 trial, the rate ratio for overall symptomatic hypoglycemia was 0.89 (95% CI, 0.85-0.94) for insulin degludec versus insulin glargine U100. [28672316](https://pubmed.ncbi.nlm.nih.gov/28672316/)
+
+**C · S4 · full** The trial enrolled adults with type 2 diabetes and at least one hypoglycemia risk factor in a randomized crossover trial. [28672317](https://pubmed.ncbi.nlm.nih.gov/28672317/)
+
+**C · S5 · full** In the SWITCH 2 trial involving adults with type 2 diabetes and at least one hypoglycemia risk factor, the proportion of patients with severe hypoglycemia during the maintenance period was 1.6% for insulin degludec versus 2.4% for insulin glargine U100 (P = .35). [28672317](https://pubmed.ncbi.nlm.nih.gov/28672317/)
+
+**C · S6 · full** The proportions of patients experiencing severe hypoglycemia during the maintenance period were 1.6% (95% CI, 0.6%-2.7%) for insulin degludec vs 2.4% (95% CI, 1.1%-3.7%) for insulin glargine U100 (McNemar P = .35; risk difference, -0.8% [95% CI, -2.2% to 0.5%]). [28672317](https://pubmed.ncbi.nlm.nih.gov/28672317/)
+
+**C · S7 · full** In the SWITCH 2 trial, the rate ratio for overall symptomatic hypoglycemia during the maintenance period was 0.70 (95% CI, 0.61-0.80) for insulin degludec versus insulin glargine U100. [28672317](https://pubmed.ncbi.nlm.nih.gov/28672317/)
+
+</details>
+
+<details>
+<summary><b>Q5 · A 2/4 → C 2/4</b> · In children with vesicoureteral reflux, how consistent were the effects of antibiotic prophylaxis on u…</summary>
+
+In children with vesicoureteral reflux, how consistent were the effects of antibiotic prophylaxis on urinary tract infection and kidney scarring over two years? Compare the 2014 placebo-controlled trial after a first or second infection with the 2023 trial comparing prophylaxis with no treatment in infants with grade III to V reflux and no prior infection. Give the overall hazard ratio and 95% confidence interval for recurrent or first infection, respectively, and describe the scarring result in each trial. Include the scarring percentages by arm for 2014.
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| In the 2014 trial after a urinary tract infection, trimethoprim-sulfamethoxazole prophylaxis reduced the hazard of recurrence versus placebo (HR 0.50, 95% CI 0.34 to 0.74). | No | No | No |
+| In the 2023 trial in infants with grade III to V reflux, continuous antibiotic prophylaxis reduced the hazard of a first urinary tract infection versus no treatment (HR 0.55, 95% CI 0.35 to 0.86). | No | No | No |
+| In the 2014 trial, renal scarring occurred in 11.9% of children on prophylaxis and 10.2% on placebo, with no significant difference. | Yes | Yes | Yes |
+| In the 2023 infant trial, the incidence of new kidney scars did not differ substantially between the antibiotic prophylaxis and untreated groups. | Yes | Yes | Yes |
+
+**C · S1 · full** In this 2-year, multisite, randomized, placebo-controlled trial involving 607 children with vesicoureteral reflux that was diagnosed after a first or second febrile or symptomatic urinary tract infection, prophylaxis reduced the risk of recurrent urinary tract infection by 50% (hazard ratio, 0.50; 95% CI, 0.34 to 0.74) compared with placebo. [24795142](https://pubmed.ncbi.nlm.nih.gov/24795142/)
+
+**C · S2 · full** The occurrence of renal scarring did not differ significantly between the prophylaxis and placebo groups in the RIVUR trial, with rates of 11.9% and 10.2%, respectively. [24795142](https://pubmed.ncbi.nlm.nih.gov/24795142/)
+
+**C · S3 · full** In infants 1-5 months with high-grade reflux, prophylaxis reduced first UTI risk (HR 0.55; 95% CI, 0.35 to 0.86). [37702442](https://pubmed.ncbi.nlm.nih.gov/37702442/)
+
+**C · S4 · full** In the PREDICT trial (NCT02021006), the incidence of new kidney scars at 24 months did not differ substantially between the prophylaxis and untreated groups. [37702442](https://pubmed.ncbi.nlm.nih.gov/37702442/)
+
+**C · S5 · full** In the trial, 31 of 146 infants on prophylaxis had a first UTI compared to 52 of 146 in the untreated group. [37702442](https://pubmed.ncbi.nlm.nih.gov/37702442/)
+
+**C · S6 · full** Infants 1 to 5 months with grade III to V vesicoureteral reflux and no prior UTIs were enrolled. [37702442](https://pubmed.ncbi.nlm.nih.gov/37702442/)
+
+**C · S7 · full** There were no differences in scar severity at final dimercaptosuccinic acid scan (p=0.88) or change from baseline (p=0.53) between antibiotic prophylaxis and placebo. [31026216](https://pubmed.ncbi.nlm.nih.gov/31026216/)
+
+**C · S8 · full** Among infants in the PREDICT trial, the incidence of new kidney scars and the estimated glomerular filtration rate at 24 months did not differ substantially between the prophylaxis and untreated groups. [37702442](https://pubmed.ncbi.nlm.nih.gov/37702442/)
+
+</details>
+
+<details>
+<summary><b>Q6 · A 0/4 → C 4/4</b> · For acute Clostridium difficile infection, did two randomized trials agree on whether ten days of oral…</summary>
+
+For acute Clostridium difficile infection, did two randomized trials agree on whether ten days of oral fidaxomicin was noninferior to oral vancomycin for clinical cure? Compare the 2011 phase 3 report in adults with the 2012 report from Europe, Canada and the United States. Give the cure percentage for each drug and the noninferiority finding in both the modified intention-to-treat and per-protocol analyses of each trial.
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| In the 2011 modified intention-to-treat analysis, clinical cure occurred in 88.2% with fidaxomicin and 85.8% with vancomycin, meeting the criterion for noninferiority. | No | Yes | No |
+| In the 2012 modified intention-to-treat analysis, clinical cure occurred in 87.7% with fidaxomicin and 86.8% with vancomycin, meeting the criterion for noninferiority. | No | Yes | No |
+| In the 2011 per-protocol analysis, fidaxomicin was noninferior to vancomycin for clinical cure, with rates of 92.1% and 89.8%, respectively. | No | Yes | No |
+| In the 2012 per-protocol analysis, fidaxomicin was noninferior to vancomycin for clinical cure, with rates of 91.7% and 90.6%, respectively. | No | Yes | No |
+
+**C · S1 · full** In the trial (a phase 3 trial in adults with acute C. difficile infection), fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%). [21288078](https://pubmed.ncbi.nlm.nih.gov/21288078/)
+
+**C · S2 · full** In the trial (a phase 3 trial in adults with acute C. difficile infection), fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%). [21288078](https://pubmed.ncbi.nlm.nih.gov/21288078/)
+
+**C · S3 · full** In the modified intention-to-treat population (a multicentre, double-blind, randomised, non-inferiority trial in Europe, Canada, and the USA), 87.7% (221 of 252) of patients treated with fidaxomicin achieved clinical cure compared to 86.8% (223 of 257) of patients treated with vancomycin, demonstrating non-inferiority with a one-sided 97.5% confidence interval of -4.9%. [22321770](https://pubmed.ncbi.nlm.nih.gov/22321770/)
+
+**C · S4 · full** In the per-protocol population, 91.7% (198 of 216) of patients treated with fidaxomicin achieved clinical cure compared to 90.6% (213 of 235) of patients treated with vancomycin, meeting the non-inferiority criterion with a one-sided 97.5% confidence interval of -4.3%. [22321770](https://pubmed.ncbi.nlm.nih.gov/22321770/)
+
+**C · S5 · full** The 2011 phase 3 trial in adults and the 2012 multinational trial both concluded that ten days of oral fidaxomicin was noninferior to oral vancomycin for clinical cure in both modified intention-to-treat and per-protocol analyses, with cure rates of approximately 88% versus 86% in the former and 92% versus 90% in the latter. [21288078](https://pubmed.ncbi.nlm.nih.gov/21288078/) · [22321770](https://pubmed.ncbi.nlm.nih.gov/22321770/)
+
+</details>
+
+<details>
+<summary><b>Q7 · A 4/4 → C 4/4</b> · How consistent was the evidence that a single dose of nirsevimab prevented hospitalization for RSV-ass…</summary>
+
+How consistent was the evidence that a single dose of nirsevimab prevented hospitalization for RSV-associated lower respiratory tract infection in infants? Compare the 150-day results versus placebo in the 2020 preterm and 2022 late-preterm and term infant trials with the overall result versus standard care in the 2023 pragmatic European trial. Report the efficacy estimate and 95% confidence interval in each trial and indicate whether each interval excludes no effect. Also give the efficacy and 95% confidence interval against very severe disease in the pragmatic trial.
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| In the 2020 preterm infant trial, nirsevimab reduced hospitalization for RSV-associated lower respiratory tract infection through 150 days by 78.4% versus placebo (95% CI 51.9% to 90.3%), excluding no effect. | Yes | Yes | Yes |
+| In the 2022 late-preterm and term infant trial, estimated nirsevimab efficacy against hospitalization for RSV-associated lower respiratory tract infection through 150 days was 62.1% versus placebo (95% CI -8.6% to 86.8%), compatible with no effect. | Yes | Yes | Yes |
+| In the 2023 pragmatic trial, overall nirsevimab efficacy against hospitalization for RSV-associated lower respiratory tract infection was 83.2% versus standard care (95% CI 67.8% to 92.0%), excluding no effect. | Yes | Yes | Yes |
+| In the 2023 pragmatic trial, nirsevimab efficacy against very severe RSV-associated lower respiratory tract infection was 75.7% versus standard care (95% CI 32.8% to 92.9%). | Yes | Yes | Yes |
+
+**C · S1 · full** Hospitalization for RSV-associated lower respiratory tract infection occurred in 0.8% (8 infants) of the nirsevimab group compared to 4.1% (20 infants) of the placebo group, a 78.4% reduction (95% CI, 51.9 to 90.3; P&lt;0.001) observed through 150 days after administration in the Single-Dose Nirsevimab for Prevention of RSV in Preterm Infants study. [32726528](https://pubmed.ncbi.nlm.nih.gov/32726528/)
+
+**C · S2 · full** In the MELODY trial, hospitalization for RSV-associated lower respiratory tract infection occurred in 6 infants (0.6%) in the nirsevimab group and in 8 infants (1.6%) in the placebo group, with an efficacy of 62.1% (95% CI, -8.6 to 86.8; P = 0.07). [35235726](https://pubmed.ncbi.nlm.nih.gov/35235726/)
+
+**C · S3 · full** In this trial, nirsevimab reduced hospitalization for RSV-associated lower respiratory tract infection by 83.2% (95% CI, 67.8 to 92.0) versus standard care. [38157500](https://pubmed.ncbi.nlm.nih.gov/38157500/)
+
+**C · S4 · full** In the HARMONIE trial (NCT05437510), very severe RSV-associated lower respiratory tract infection occurred in 5 infants (0.1%) in the nirsevimab group and in 19 (0.5%) in the standard-care group, which represented a nirsevimab efficacy of 75.7% (95% CI, 32.8 to 92.9; P = 0.004). [38157500](https://pubmed.ncbi.nlm.nih.gov/38157500/)
+
+**C · S5 · full** The 2020 trial in preterm infants reported a statistically significant 78.4% reduction in hospitalization for RSV-associated lower respiratory tract infection through 150 days with a confidence interval excluding no effect, whereas the 2022 trial in late-preterm and term infants found a 62.1% reduction through the same time window that was not statistically significant because the confidence interval included no effect. [32726528](https://pubmed.ncbi.nlm.nih.gov/32726528/) · [35235726](https://pubmed.ncbi.nlm.nih.gov/35235726/)
+
+</details>
+
+<details>
+<summary><b>Q8 · A 3/4 → C 3/4</b> · How consistent was the effect of monthly erenumab 70 mg versus placebo on the frequency of episodic mi…</summary>
+
+How consistent was the effect of monthly erenumab 70 mg versus placebo on the frequency of episodic migraine across three phase 3 trials? Give the change from baseline in monthly migraine days for each arm over months 4 to 6 in the 2017 report and at month 3 in both the 2018 trial testing only the 70 mg dose and the 2021 trial in Asia, the Middle East and Latin America. In the 2018 trial, how did monthly days of acute migraine-specific medication use change in each arm at month 3?
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| In the 2017 trial, monthly migraine days fell from baseline by 3.2 days with erenumab 70 mg and 1.8 days with placebo over months 4 to 6. | Yes | Yes | Yes |
+| In the 2018 trial at month 3, monthly migraine days fell from baseline by 2.9 days with erenumab 70 mg and 1.8 days with placebo. | Yes | Yes | Yes |
+| In the 2021 trial in Asia, the Middle East and Latin America, monthly migraine days fell from baseline by 4.2 days with erenumab 70 mg and 3.1 days with placebo at month 3. | Yes | Yes | Yes |
+| In the 2018 trial at month 3, monthly days of acute migraine-specific medication use fell from baseline by 1.2 days with erenumab 70 mg and 0.6 days with placebo. | No | No | No |
+
+**C · S1 · full** The mean number of migraine days per month at baseline was 8.3 in the overall population; by months 4 through 6, the number of days was reduced by 3.2 in the 70-mg erenumab group and by 3.7 in the 140-mg erenumab group, as compared with 1.8 days in the placebo group (P&lt;0.001 for each dose vs. placebo). [29171821](https://pubmed.ncbi.nlm.nih.gov/29171821/)
+
+**C · S2 · full** In this phase 3 study, the change from baseline in monthly migraine days at month 3 was -2.9 days for erenumab 70 mg versus -1.8 days for placebo. [29471679](https://pubmed.ncbi.nlm.nih.gov/29471679/)
+
+**C · S3 · full** At Month 3, change from baseline in monthly migraine days (primary endpoint) was -3.1, -4.2, and -4.8 days for placebo, erenumab 70 mg, and erenumab 140 mg, respectively, with a statistically significant difference for erenumab versus placebo (P = 0.002 [70 mg], P &lt; 0.001 [140 mg]). [34171973](https://pubmed.ncbi.nlm.nih.gov/34171973/)
+
+**C · S4 · full** In the 2018 trial of adults with episodic migraine, erenumab 70 mg demonstrated a greater reduction in monthly migraine days compared with placebo at month 3, and the 2021 EMPOwER study in Asia, the Middle East, and Latin America confirmed this benefit with a statistically significant reduction in the same endpoint at month 3. [29471679](https://pubmed.ncbi.nlm.nih.gov/29471679/) · [34171973](https://pubmed.ncbi.nlm.nih.gov/34171973/)
+
+</details>
+
+<details>
+<summary><b>Q9 · A 4/4 → C 4/4</b> · How did expression of the human telomerase catalytic subunit affect replicative lifespan in two cell c…</summary>
+
+How did expression of the human telomerase catalytic subunit affect replicative lifespan in two cell culture studies? In the 1998 experiments with retinal pigment epithelial cells and foreskin fibroblasts, how did telomere length change in telomerase-expressing clones, and by how many population doublings had they exceeded their normal lifespan at the time of reporting? In the 2000 study of transient hTERT expression in BJ fibroblasts, how did telomere length change after Cre-mediated excision and over how many additional doublings? What percentage change in lifespan did the 2000 study report?
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| In the 1998 study of human retinal pigment epithelial cells and foreskin fibroblasts, telomeres lengthened in the telomerase-expressing clones. | Yes | Yes | Yes |
+| By the time of the 1998 report, the telomerase-expressing clones had exceeded their normal lifespan by at least 20 population doublings. | Yes | Yes | Yes |
+| After Cre-mediated excision of hTERT in the 2000 BJ fibroblast study, telomeres shortened over the next 50 population doublings. | Yes | Yes | Yes |
+| The 2000 study reported a 50% increase in human fibroblast lifespan after transient hTERT expression. | Yes | Yes | Yes |
+
+**C · S1 · full** In contrast to telomerase-negative control clones, which exhibited telomere shortening and senescence, telomerase-expressing clones had elongated telomeres, divided vigorously, and showed reduced straining for beta-galactosidase, a biomarker for senescence; notably, the telomerase-expressing clones have a normal karyotype and have already exceeded their normal life-span by at least 20 doublings. [9454332](https://pubmed.ncbi.nlm.nih.gov/9454332/)
+
+**C · S2 · full** Following Cre-mediated excision of the hTERT gene at population doubling 92, all clones lost telomerase activity and exhibited telomere shortening over an additional 50 population doublings. [10891377](https://pubmed.ncbi.nlm.nih.gov/10891377/)
+
+**C · S3 · full** Transient telomerase expression in human fibroblasts increased lifespan by 50%. [10891377](https://pubmed.ncbi.nlm.nih.gov/10891377/)
+
+</details>
+
+<details>
+<summary><b>Q10 · A 3/4 → C 3/4</b> · Do the two 2020 mouse studies of osteocalcin deficiency agree on the effects of losing Bglap and Bglap…</summary>
+
+Do the two 2020 mouse studies of osteocalcin deficiency agree on the effects of losing Bglap and Bglap2 on bone mass and mechanical strength? Give the findings for each outcome separately for the study that examined the alignment of apatite crystallites and for the CRISPR/Cas9 double-knockout study that used micro-CT and three-point bending.
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| The study of apatite alignment found reduced bone strength in mice lacking osteocalcin after deletion of Bglap and Bglap2. | Yes | Yes | Yes |
+| In the CRISPR/Cas9 double-knockout study, three-point bending detected no difference in bone strength between homozygous knockout mice and wild-type littermates. | Yes | Yes | Yes |
+| The investigators who studied apatite alignment concluded that osteocalcin did not regulate bone quantity in their knockout mice. | No | No | No |
+| In the CRISPR/Cas9 double-knockout study, micro-CT detected no difference in bone mass between homozygous knockout mice and wild-type littermates. | Yes | Yes | Yes |
+
+**C · S1 · full** In the study that examined the alignment of apatite crystallites using Ocn-deficient mice generated by deleting Bglap and Bglap2, the size of biological apatite crystallites was normal but the crystallographic orientation of the BAp c-axis was severely disrupted, resulting in reduced bone strength. [32463816](https://pubmed.ncbi.nlm.nih.gov/32463816/)
+
+**C · S2 · partial** The crystallographic orientation of the biological apatite c-axis was severely disrupted in the Ocn-deficient bone, resulting in reduced bone strength. [32463816](https://pubmed.ncbi.nlm.nih.gov/32463816/)
+
+**C · S3 · partial** In the CRISPR/Cas9 double-knockout study (Bglap/2p.Pro25fs17Ter) using μCT and three-point bending, bone mass and mechanical strength showed no differences compared with wild-type littermates. [32463812](https://pubmed.ncbi.nlm.nih.gov/32463812/)
+
+**C · S4 · partial** μCT and 3-point bending tests found no differences from wild-type littermates regarding bone mass and strength in homozygous knockout mice. [32463812](https://pubmed.ncbi.nlm.nih.gov/32463812/)
+
+**C · S5 · partial** The study examining apatite crystallite alignment in Ocn-deficient mice generated by deleting Bglap and Bglap2 concluded that disrupted crystallographic orientation leads to reduced bone strength, whereas the CRISPR/Cas9 double-knockout study using micro-CT and three-point bending found no differences in bone mass or mechanical strength compared with wild-type littermates. [32463816](https://pubmed.ncbi.nlm.nih.gov/32463816/) · [32463812](https://pubmed.ncbi.nlm.nih.gov/32463812/)
+
+</details>
+
+<details>
+<summary><b>Q11 · A 3/4 → C 3/4</b> · How do the zebrafish experiments on Ascl1a and Sox2 fit together in explaining Müller glial proliferat…</summary>
+
+How do the zebrafish experiments on Ascl1a and Sox2 fit together in explaining Müller glial proliferation during retinal regeneration? In the 2008 study, how soon after injury was ascl1a induced in Müller glia, and what effect did ascl1a knockdown have on their proliferation? In the 2017 study of light damage in adult zebrafish, what happened to the number of proliferating Müller glia after Sox2 knockdown, and was Sox2 required for ascl1a expression after damage?
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| The 2008 study detected ascl1a induction in Müller glia within four hours of retinal injury. | No | No | No |
+| In the 2008 retinal injury study, ascl1a knockdown blocked Müller glial proliferation. | Yes | Yes | Yes |
+| In the 2017 light damage study, Sox2 knockdown reduced the number of proliferating Müller glia. | Yes | Yes | Yes |
+| The 2017 study found that ascl1a expression after retinal damage required Sox2 expression. | Yes | Yes | Yes |
+
+**C · S1 · full** Following 31 h of light damage, Sox2 expression significantly increased in proliferating Müller glia, and morpholino-mediated knockdown of Sox2 expression resulted in decreased numbers of proliferating Müller glia. [28577895](https://pubmed.ncbi.nlm.nih.gov/28577895/)
+
+**C · S2 · partial** Sox2 expression was also necessary for ascl1a (neurogenic) and lin28a (reprogramming) expression, but not stat3 expression following retinal damage. [28577895](https://pubmed.ncbi.nlm.nih.gov/28577895/)
+
+**C · S3 · full** Knockdown of ascl1a blocks the induction of alpha1T and pax6 as well as Müller glial proliferation, consequently preventing the generation of retinal progenitors and their differentiated progeny. [18234889](https://pubmed.ncbi.nlm.nih.gov/18234889/)
+
+</details>
+
+<details>
+<summary><b>Q12 · A 4/4 → C 4/4</b> · How consistent are the 2011 and 2017 findings on alternatively activated macrophages in adaptive therm…</summary>
+
+How consistent are the 2011 and 2017 findings on alternatively activated macrophages in adaptive thermogenesis? How did IL-4 administration affect energy expenditure in the 2011 mouse study, and what role did macrophages play in that response? Compare this with the effect of chronic IL-4 treatment in wild-type mice in 2017. What did the 2011 investigators report about catecholamine secretion by adipose tissue macrophages during cold exposure, and what did the 2017 investigators observe for norepinephrine release by IL-4-stimulated bone marrow-derived macrophages?
+
+| Reference target | A | C | D |
+| --- | --- | --- | --- |
+| In the 2011 mouse study, IL-4 administration increased energy expenditure in a macrophage-dependent manner. | Yes | Yes | Yes |
+| In the 2017 study, chronic IL-4 treatment failed to increase energy expenditure in wild-type mice. | Yes | Yes | Yes |
+| The 2011 study reported catecholamine secretion by adipose tissue macrophages activated by cold exposure in mice. | Yes | Yes | Yes |
+| In the 2017 study, bone marrow-derived macrophages did not release norepinephrine in response to IL-4 stimulation. | Yes | Yes | Yes |
+
+**C · S1 · full** IL-4 administration increased energy expenditure in mice in a macrophage-dependent manner. [22101429](https://pubmed.ncbi.nlm.nih.gov/22101429/)
+
+**C · S2 · full** Absence of alternatively activated macrophages impaired metabolic adaptations to cold, whereas administration of IL-4 increased thermogenic gene expression, fatty acid mobilization and energy expenditure, all in a macrophage-dependent manner. [22101429](https://pubmed.ncbi.nlm.nih.gov/22101429/)
+
+**C · S3 · full** Chronic IL-4 treatment failed to increase energy expenditure in wild-type mice. [28414329](https://pubmed.ncbi.nlm.nih.gov/28414329/)
+
+**C · S4 · partial** Here we report that the deletion of Th in hematopoietic cells of adult mice neither alters energy expenditure upon cold exposure nor reduces browning in inguinal adipose tissue, and chronic treatment with IL-4 failed to increase energy expenditure in wild-type, Ucp1-/- and interleukin-4 receptor-α double-negative (Il4ra-/-) mice. [28414329](https://pubmed.ncbi.nlm.nih.gov/28414329/)
+
+**C · S5 · full** Exposure to cold temperature rapidly promoted alternative activation of adipose tissue macrophages, which secrete catecholamines to induce thermogenic gene expression in brown adipose tissue and lipolysis in white adipose tissue. [22101429](https://pubmed.ncbi.nlm.nih.gov/22101429/)
+
+**C · S6 · full** IL-4-stimulated bone marrow-derived macrophages did not release norepinephrine. [28414329](https://pubmed.ncbi.nlm.nih.gov/28414329/)
+
+**C · S7 · partial** Bone marrow-derived macrophages did not release norepinephrine in response to stimulation with IL-4. [28414329](https://pubmed.ncbi.nlm.nih.gov/28414329/)
+
+**C · S8 · full** Bone marrow-derived macrophages did not release norepinephrine in response to interleukin-4 stimulation, and conditioned media from interleukin-4-stimulated macrophages failed to induce expression of thermogenic genes such as uncoupling protein 1 (Ucp1) in adipocytes. [28414329](https://pubmed.ncbi.nlm.nih.gov/28414329/)
+
+**C · S9 · full** The 2017 study by Fischer et al. found that IL-4 does not increase adipose thermogenesis and that activated macrophages do not synthesize catecholamines, which contrasts with the previously proposed pivotal role of IL-4-activated macrophages in cold-induced thermogenesis. [28683281](https://pubmed.ncbi.nlm.nih.gov/28683281/)
+
+**C · S10 · full** The 2017 study observed that activated macrophages do not synthesize catecholamines. [28683281](https://pubmed.ncbi.nlm.nih.gov/28683281/)
+
+</details>
+
+## Earlier paired experiments · W9–W11
 
 Each row uses different synthetic questions. Compare A and D **within** a row, not percentages across rows. Both AI readers had to credit a supported target. These are not official scores or clinician judgments.
 
@@ -14,7 +649,7 @@ Each row uses different synthetic questions. Compare A and D **within** a row, n
 | [W10](results/2026-12-17-w10.md) | Paper-by-paper reading and merging | 12 | W8 S55 · 30/48 | 35/48 | +5 | 4 / 8 / 0 |
 | [W9](results/2026-12-17-w9.md) | Selection and compression | 12 | W8 S55 · 13/48 | 16/48 | +3 | 4 / 6 / 2 |
 
-## W11 · What changed?
+## W11 · Historical study
 
 The graph step added ten net targets. A correction pass added one more at higher cost, but also caused the only question-level regression. The next comparison needs equal generation budgets.
 
@@ -592,6 +1227,6 @@ During pauses in motion, the two myosin V heads were separated by 36 nm. [Source
 
 ## Expert calibration
 
-The [offline pilot](calibration/README.md) separates candidate verification, citation support, target coverage and study scope. Send only the blind review form to reviewers. Do not post completed reviews in this repository.
+The [expert review hub](calibration/README.md) separates candidate verification, citation support, target coverage and study scope. Send only the blind review form to reviewers. Do not post completed reviews in this repository.
 
 [Dashboard maintenance](dashboard/README.md) · Generated with `python3 docs/dashboard/github_view.py`.

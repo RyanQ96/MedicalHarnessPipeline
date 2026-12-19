@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Biomedical evidence review</title>
+<style>:root {
+  --ink: #152f39;
+  --text: #233e49;
+  --muted: #4e6770;
+  --teal: #006554;
+  --line: #d3dfdd;
+  --tint: #e4f3ed;
+  font: 16px/1.55 system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: #f4f7f6;
+  accent-color: var(--teal);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, fieldset { margin: 0 }
+.wrap { width: min(1170px, 94%); margin-inline: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.top, h1, .tools, .intro, nav, .actions, .flag, .option {
+  display: flex; align-items: center; gap: 10px;
+}
+.top, .intro, nav, .actions { justify-content: space-between }
+.top { padding-block: 16px }
+h1 { color: var(--ink); font: bold 1.48rem/1.24 Georgia, serif }
+svg { color: var(--teal); width: 32px; flex-shrink: 0 }
+button, input, textarea { font: inherit; color: inherit }
+button, .option, textarea {
+  background: white; border-radius: 8px; border: 1px solid #b4c8c5;
+}
+button, summary, .option, .flag, input { cursor: pointer }
+button, .option {
+  min-height: 42px; padding: 8px 15px; font-size: .91rem; font-weight: 620;
+}
+button.primary, #steps button[aria-current] {
+  color: white; background: var(--teal); border-color: var(--teal);
+}
+button:not(:disabled):hover, .option:hover { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal) }
+button:disabled, input:disabled, textarea:disabled { opacity: .6; cursor: default }
+:focus-visible { outline: 3px solid #c27814; outline-offset: 3px }
+h2:focus { outline: none }
+.intro, nav, footer { font-size: .88rem; color: var(--muted) }
+.intro { align-items: baseline; padding-block: 13px; flex-wrap: wrap }
+#guide[open] { flex-basis: 100%; max-width: 76ch }
+summary { color: var(--teal); font-weight: 650 }
+details p { margin-top: 8px }
+nav { align-items: center; padding-bottom: 20px }
+#progress { font-weight: 600; text-align: right }
+#steps { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px }
+#steps button { padding: 0; width: 43px; font-variant-numeric: tabular-nums }
+.marked { background: var(--tint); border-color: #91c1ae; color: var(--teal) }
+#steps .marked::after { content: '✓'; font-size: .75em; margin-left: 2px }
+#case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 34%); gap: 26px; align-items: start }
+#reading { min-width: 0; overflow-wrap: anywhere }
+h2 { font: bold clamp(1.68rem, 3vw, 2.13rem)/1.2 Georgia, serif; color: var(--ink); margin: 3px 0 16px }
+.eyebrow, h3 {
+  text-transform: uppercase; font-size: .76rem; letter-spacing: .1em; font-weight: 740; color: var(--teal);
+}
+.block, aside {
+  border: 1px solid var(--line); border-radius: 13px; padding: 19px 22px; background: white;
+}
+.block + .block { margin-top: 14px }
+.block h3 { margin-bottom: 8px }
+.block.claim { background: #e6f3ee; border-color: #bbdacf }
+.block.claim p { font: 1.21rem/1.48 Georgia, serif; color: #103e35 }
+.paper { padding-top: 8px }
+.paper + .paper, .sentence + .sentence { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px }
+.paper strong { display: block; font-size: .86rem; color: var(--muted); font-variant-numeric: tabular-nums }
+.paper p { margin-top: 7px }
+.paper .article { font-size: .92rem; font-weight: 600; color: var(--ink) }
+.quote { padding-left: 12px; border-left: 3px solid #bfd6ce }
+.sentence summary { font-size: .86rem; margin-top: 5px }
+.sentence details[open] { background: #f3f7f6; padding: 10px 12px; border-radius: 7px; font-size: .93rem }
+aside { box-shadow: 0 5px 20px #21463c0a }
+@media (min-height: 735px) and (min-width: 871px) { aside { position: sticky; top: 10px } }
+fieldset { padding: 0; border: 0; min-width: 0 }
+legend { color: var(--ink); font-size: 1.13rem; line-height: 1.35; font-weight: 700; padding: 0 }
+#rule { font-size: .91rem; margin-block: 9px 16px; color: var(--muted) }
+#choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+input { flex-shrink: 0; margin: 0; width: 17px; height: 17px }
+.option { font-size: .88rem; gap: 7px; padding-inline: 10px; line-height: 1.22 }
+.option:last-child, .option:nth-last-child(2) { background: #f4f7f6; font-weight: 500 }
+.option:has(:checked) { color: #094536; border-color: var(--teal); background: var(--tint); box-shadow: 0 0 0 1px var(--teal) }
+.flag, #notes, textarea { font-size: .86rem }
+.flag { margin-block: 17px; align-items: flex-start; line-height: 1.4 }
+.flag input { margin-top: 2px }
+#notes { display: flex; justify-content: space-between; font-weight: 600; gap: 5px }
+#notes span { color: var(--muted); font-size: .8rem; font-weight: normal }
+textarea { display: block; width: 100%; resize: vertical; padding: 7px 10px; margin: 5px 0 16px }
+.actions button { min-height: 44px }
+.actions .primary { min-width: 46% }
+footer { text-align: center; margin: 26px auto }
+@media (max-width: 980px) {
+  .block, aside { padding: 16px }
+  #case { gap: 16px }
+}
+@media (max-width: 870px) {
+  #case { grid-template-columns: 100% }
+  .wrap { width: min(92%, 705px) }
+  .top, nav { flex-wrap: wrap }
+  #steps { width: 100% }
+  #steps button { width: auto; min-width: 0 }
+  .intro { gap: 5px }
+  nav { padding-bottom: 14px }
+}
+@media (max-width: 610px) {
+  h1 { font-size: 1.23rem }
+  svg { width: 25px }
+  .tools { width: 100% }
+  .tools button { flex: 1; padding: 7px 4px }
+  #steps { grid-template-columns: repeat(6, 1fr) }
+  .top { padding-block: 10px }
+  .block.claim p { font-size: 1.13rem }
+  #status { font-size: .83rem }
+}
+@media (max-width: 390px) {
+  .option { font-size: .83rem; padding: 6px; gap: 4px; overflow-wrap: anywhere }
+  .block, aside { padding: 13px }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <h1>
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M16 8Q10 4 2 5v20q8-1 14 3 6-4 14-3V5Q22 4 16 8v20M6 11l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/>
+      </svg>
+      Biomedical evidence review
+    </h1>
+    <div class="tools">
+      <button id="resume">Import JSONL</button><input type="file" id="file" accept=".jsonl,.txt" hidden>
+      <button class="primary" id="save" disabled>Export JSONL</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Open this file locally in a browser with JavaScript enabled to complete the review.</noscript>
+  <div class="intro">
+    <details id="guide">
+      <summary>Reviewer guide</summary>
+      <p>Make one independent judgment per item using only the supplied material. Start with the citation checks before reading the research questions. Each task has its own decision rule. You can revisit items using the numbers below.</p>
+      <p>Choose <strong>Unsure</strong> if the evidence cannot resolve a judgment. Choose <strong>Skip</strong> to pass. After a choice, you can flag a problem with the material or suggest the smallest correction. Leave out names, patient information and other identifiers.</p>
+      <p>This file works offline and keeps your work in this tab. Export a JSONL file before closing. Import that file here to resume with the same random reviewer code. Each export contains every marked item, including skips, flags and comments. Return only your latest file privately to the coordinator.</p>
+    </details>
+    <span id="status" role="status">Offline · Export anytime to save your work before closing.</span>
+  </div>
+  <nav aria-label="Review items">
+    <div id="steps"></div>
+    <span id="progress"></span>
+  </nav>
+  <section id="case" aria-labelledby="title">
+    <div id="reading">
+      <div id="counter" class="eyebrow"></div>
+      <h2 id="title" tabindex="-1"></h2>
+      <div id="materials"></div>
+    </div>
+    <aside>
+      <fieldset>
+        <legend id="ask"></legend>
+        <p id="rule"></p>
+        <div id="choices"></div>
+      </fieldset>
+      <label class="flag"><input type="checkbox" id="flag" disabled><span id="flagText"></span></label>
+      <label for="comment" id="notes">Issue or smallest correction <span>Optional</span></label>
+      <textarea id="comment" maxlength="500" rows="2" disabled placeholder="Leave out identifying details"></textarea>
+      <div class="actions">
+        <button id="back">Back</button>
+        <button id="next" class="primary">Next</button>
+      </div>
+    </aside>
+  </section>
+  <footer>Use only the material shown. Return your exported file privately. Nothing is sent automatically.</footer>
+</main>
+<script id="packet" type="application/json">{"schema":"w15-pilot-v1","packet_id":"3f1a80a6cf2c6eaa24503414ddcdcfd9ae5064321f634d37a4622e5fea0223a2","cases":[{"case_id":"R21","task":"support","choices":["full","partial","none","contradiction","unsure","skip"],"prompt":{"name":"Citation support","ask":"How much of the sentence follows from its cited excerpts?","rule":"Use only the quoted lines. Check each study, population, comparison, number and qualifier. Full means every assertion follows. Partial means some do. None means no finding follows. Choose Contradiction for a materially incompatible finding.","claim":"One Nanog-selected iPS cell clone contributed to the next generation through the germ line.","evidence":[{"pmid":"17554338","excerpt":"We obtained adult chimaeras from seven Nanog iPS cell clones, with one clone being transmitted through the germ line to the next generation."},{"pmid":"17554338","excerpt":"These induced pluripotent stem (iPS) cells (hereafter called Fbx15 iPS cells) are similar to embryonic stem (ES) cells in morphology, proliferation and teratoma formation; however, they are different with regards to gene expression and DNA methylation patterns, and fail to produce adult chimaeras."}]},"case_hash":"0de38c3306959e75a051e3ee4eb3f7a521017d236e1182631b73c4352e2fcaa4"},{"case_id":"R22","task":"support","choices":["full","partial","none","contradiction","unsure","skip"],"prompt":{"name":"Citation support","ask":"How much of the sentence follows from its cited excerpts?","rule":"Use only the quoted lines. Check each study, population, comparison, number and qualifier. Full means every assertion follows. Partial means some do. None means no finding follows. Choose Contradiction for a materially incompatible finding.","claim":"The 2021 BASICS trial, which randomized patients within 6 hours, found no significant benefit of endovascular therapy over medical care for a modified Rankin score of 0 to 3 at 90 days, whereas the 2022 Chinese trial, which included patients up to 12 hours, reported a significant benefit with a higher rate of favorable outcomes in the thrombectomy group.","evidence":[{"pmid":"34010530","excerpt":"RESULTS: A total of 300 patients were enrolled (154 in the endovascular therapy group and 146 in the medical care group)."},{"pmid":"34010530","excerpt":"A favorable functional outcome occurred in 68 of 154 patients (44.2%) in the endovascular group and 55 of 146 patients (37.7%) in the medical care group (risk ratio, 1.18; 95% confidence interval [CI], 0.92 to 1.50)."},{"pmid":"34010530","excerpt":"METHODS: We randomly assigned patients within 6 hours after the estimated time of onset of a stroke due to basilar-artery occlusion, in a 1:1 ratio, to receive endovascular therapy or standard medical care."},{"pmid":"34010530","excerpt":"The primary outcome was a favorable functional outcome, defined as a score of 0 to 3 on the modified Rankin scale (range, 0 to 6, with 0 indicating no disability, 3 indicating moderate disability, and 6 indicating death) at 90 days."},{"pmid":"34010530","excerpt":"(Funded by the Dutch Heart Foundation and others; BASICS ClinicalTrials.gov number, NCT01717755; Netherlands Trial Register number, NL2500.)."},{"pmid":"36239644","excerpt":"Good functional status at 90 days occurred in 104 patients (46%) in the thrombectomy group and in 26 (23%) in the control group (adjusted rate ratio, 2.06; 95% confidence interval [CI], 1.46 to 2.91, P\u003c0.001)."},{"pmid":"36239644","excerpt":"The primary outcome was good functional status, defined as a score of 0 to 3 on the modified Rankin scale (range, 0 [no symptoms] to 6 [death]), at 90 days."},{"pmid":"36239644","excerpt":"RESULTS: Of the 507 patients who underwent screening, 340 were in the intention-to-treat population, with 226 assigned to the thrombectomy group and 114 to the control group."},{"pmid":"36239644","excerpt":"Intravenous thrombolysis was used in 31% of the patients in the thrombectomy group and in 34% of those in the control group."},{"pmid":"36239644","excerpt":"Trial of Endovascular Treatment of Acute Basilar-Artery Occlusion."}]},"case_hash":"6a0bec2c0fb44d918c91ef2c9ef7f64f5f14bd5f94b109fc0dca0a1e5967225f"},{"case_id":"R23","task":"scope","choices":["in_scope","out_of_scope","unsure","skip"],"prompt":{"name":"Question scope","ask":"Does this finding answer any requested part of the question?","rule":"Check the study, population, timing and endpoint. Apply only the time limits in the question. Distinguish publication year from enrollment and follow-up. A single finding can address one part of a larger question.","claim":"In patients with severe resistant hypertension, the between-group difference in change from baseline in office systolic blood pressure at six months was -2.39 mm Hg (95% CI, -6.89 to 2.12; P=0.26).","evidence":[{"pmid":"24678939","excerpt":"The mean (±SD) change in systolic blood pressure at 6 months was -14.13±23.93 mm Hg in the denervation group as compared with -11.74±25.94 mm Hg in the sham-procedure group (P\u003c0.001 for both comparisons of the change from baseline), for a difference of -2.39 mm Hg (95% confidence interval [CI], -6.89 to 2.12; P=0.26 for superiority with a margin of 5 mm Hg).","year":2014},{"pmid":"24678939","excerpt":"Patients with severe resistant hypertension were randomly assigned in a 2:1 ratio to undergo renal denervation or a sham procedure.","year":2014},{"pmid":"24678939","excerpt":"The primary efficacy end point was the change in office systolic blood pressure at 6 months; a secondary efficacy end point was the change in mean 24-hour ambulatory systolic blood pressure.","year":2014}],"question":"In people taking antihypertensive medication, did renal denervation lower systolic blood pressure more than a sham procedure at six months? Compare the 2014 trial in severe resistant hypertension with the 2018 proof-of-concept trial in uncontrolled hypertension on one to three drugs. For both office and 24-hour ambulatory readings in each trial, give the between-group difference in change from baseline in mm Hg (denervation minus sham), its 95% confidence interval and whether the difference was significant."},"case_hash":"4e97a6443eb3ef5ae5a941b75f4036b736359e46eda1036ed6dd1a864599a69d"},{"case_id":"R24","task":"coverage","choices":["covered","not_covered","unsure","skip"],"prompt":{"name":"Target coverage","ask":"Does the answer cover the target with supporting evidence?","rule":"Open the citations to check support. Allow paraphrase, equivalent units, implied question context and multiple sentences. Require every essential relation and quantity. If the target itself seems flawed, flag it separately and judge it as written.","target":"In the 2012 per-protocol analysis, fidaxomicin was noninferior to vancomycin for clinical cure, with rates of 91.7% and 90.6%, respectively.","answers":[{"side":"","lines":[{"text":"In the trial (a phase 3 trial in adults with acute C. difficile infection), fidaxomicin clinical cure was noninferior to vancomycin in the modified intention-to-treat analysis (88.2% vs 85.8%).","citations":[1,2,3,4]},{"text":"In the trial (a phase 3 trial in adults with acute C. difficile infection), fidaxomicin clinical cure was noninferior to vancomycin in the per-protocol analysis (92.1% vs 89.8%).","citations":[1,2,5,3,4]},{"text":"In the modified intention-to-treat population (a multicentre, double-blind, randomised, non-inferiority trial in Europe, Canada, and the USA), 87.7% (221 of 252) of patients treated with fidaxomicin achieved clinical cure compared to 86.8% (223 of 257) of patients treated with vancomycin, demonstrating non-inferiority with a one-sided 97.5% confidence interval of -4.9%.","citations":[6,7,8,9,10]},{"text":"In the per-protocol population, 91.7% (198 of 216) of patients treated with fidaxomicin achieved clinical cure compared to 90.6% (213 of 235) of patients treated with vancomycin, meeting the non-inferiority criterion with a one-sided 97.5% confidence interval of -4.3%.","citations":[11,7,8]},{"text":"The 2011 phase 3 trial in adults and the 2012 multinational trial both concluded that ten days of oral fidaxomicin was noninferior to oral vancomycin for clinical cure in both modified intention-to-treat and per-protocol analyses, with cure rates of approximately 88% versus 86% in the former and 92% versus 90% in the latter.","citations":[1,2,3,6,7,8]}]}],"evidence":[{"pmid":"21288078","excerpt":"The rates of clinical cure with fidaxomicin were noninferior to those with vancomycin in both the modified intention-to-treat analysis (88.2% with fidaxomicin and 85.8% with vancomycin) and the per-protocol analysis (92.1% and 89.8%, respectively)."},{"pmid":"21288078","excerpt":"This phase 3 clinical trial compared the efficacy and safety of fidaxomicin with those of vancomycin in treating C. difficile infection."},{"pmid":"21288078","excerpt":"METHODS: Adults with acute symptoms of C. difficile infection and a positive result on a stool toxin test were eligible for study entry."},{"pmid":"21288078","excerpt":"Fidaxomicin versus vancomycin for Clostridium difficile infection."},{"pmid":"21288078","excerpt":"RESULTS: A total of 629 patients were enrolled, of whom 548 (87.1%) could be evaluated for the per-protocol analysis."},{"pmid":"22321770","excerpt":"Non-inferiority was also shown for clinical cure in the mITT population, with 221 (87·7%) of 252 patients given fidaxomicin and 223 (86·8%) of 257 given vancomycin cured (one-sided 97·5% CI -4·9%)."},{"pmid":"22321770","excerpt":"Modified intention-to-treat and per-protocol populations were analysed."},{"pmid":"22321770","excerpt":"FINDINGS: Of 535 patients enrolled, 270 were assigned fidaxomicin and 265 vancomycin."},{"pmid":"22321770","excerpt":"METHODS: In this multicentre, double-blind, randomised, non-inferiority trial, we enrolled patients from 45 sites in Europe and 41 sites in the USA and Canada between April 19, 2007, and Dec 11, 2009."},{"pmid":"22321770","excerpt":"Fidaxomicin versus vancomycin for infection with Clostridium difficile in Europe, Canada, and the USA: a double-blind, non-inferiority, randomised controlled trial."},{"pmid":"22321770","excerpt":"198 (91·7%) of 216 patients in the per-protocol population given fidaxomicin achieved clinical cure, compared with 213 (90·6%) of 235 given vancomycin, meeting the criterion for non-inferiority (one-sided 97·5% CI -4·3%)."}],"question":"For acute Clostridium difficile infection, did two randomized trials agree on whether ten days of oral fidaxomicin was noninferior to oral vancomycin for clinical cure? Compare the 2011 phase 3 report in adults with the 2012 report from Europe, Canada and the United States. Give the cure percentage for each drug and the noninferiority finding in both the modified intention-to-treat and per-protocol analyses of each trial."},"case_hash":"9dbbb2a9f7f51299511e8cafb03a0769aa2fc2c6bce775c97dc047fc2eaacf77"},{"case_id":"R25","task":"coverage","choices":["covered","not_covered","unsure","skip"],"prompt":{"name":"Target coverage","ask":"Does the answer cover the target with supporting evidence?","rule":"Open the citations to check support. Allow paraphrase, equivalent units, implied question context and multiple sentences. Require every essential relation and quantity. If the target itself seems flawed, flag it separately and judge it as written.","target":"In IMvigor211, among patients with PD-L1 expression on at least 5% of tumor-infiltrating immune cells (IC2/3), atezolizumab did not significantly prolong overall survival versus chemotherapy (stratified HR for death 0.87, 95% CI 0.63 to 1.21).","answers":[{"side":"","lines":[{"text":"In the KEYNOTE-045 trial, pembrolizumab showed a hazard ratio for death of 0.57 (95% CI, 0.37 to 0.88) compared with chemotherapy in the subgroup of patients with a tumor PD-L1 combined positive score of 10% or more.","citations":[1,2,3,4,5,6]},{"text":"Treatment-related adverse events of any grade occurred in 60.9% of patients in the pembrolizumab group compared with 90.2% in the chemotherapy group, while grade 3, 4, or 5 events occurred in 15.0% versus 49.4% respectively in the KEYNOTE-045 trial.","citations":[7,4,6]},{"text":"In the IC2/3 population (n=234), overall survival did not differ significantly between patients in the atezolizumab group and those in the chemotherapy group (median 11·1 months [95% CI 8·6-15·5; n=116] vs 10·6 months [8·4-12·2; n=118]; stratified hazard ratio [HR] 0·87, 95% CI 0·63-1·21; p=0·41), thus precluding further formal statistical analysis.","citations":[8,9,10,11,12]},{"text":"In the broader safety comparison of the IMvigor211 trial, 20% of patients in the atezolizumab arm and 43% of patients in the chemotherapy arm experienced grade 3-4 treatment-related adverse events.","citations":[13,9,11,14]}]}],"evidence":[{"pmid":"28212060","excerpt":"RESULTS: The median overall survival in the total population was 10.3 months (95% confidence interval [CI], 8.0 to 11.8) in the pembrolizumab group, as compared with 7.4 months (95% CI, 6.1 to 8.3) in the chemotherapy group (hazard ratio for death, 0.73; 95% CI, 0.59 to 0.91; P=0.002)."},{"pmid":"28212060","excerpt":"The median overall survival among patients who had a tumor PD-L1 combined positive score of 10% or more was 8.0 months (95% CI, 5.0 to 12.3) in the pembrolizumab group, as compared with 5.2 months (95% CI, 4.0 to 7.4) in the chemotherapy group (hazard ratio, 0.57; 95% CI, 0.37 to 0.88; P=0.005)."},{"pmid":"28212060","excerpt":"Pembrolizumab as Second-Line Therapy for Advanced Urothelial Carcinoma."},{"pmid":"28212060","excerpt":"METHODS: In this open-label, international, phase 3 trial, we randomly assigned 542 patients with advanced urothelial cancer that recurred or progressed after platinum-based chemotherapy to receive pembrolizumab (a highly selective, humanized monoclonal IgG4κ isotype antibody against programmed death 1 [PD-1]) at a dose of 200 mg every 3 weeks or the investigator's choice of chemotherapy with paclitaxel, docetaxel, or vinflunine."},{"pmid":"28212060","excerpt":"The coprimary end points were overall survival and progression-free survival, which were assessed among all patients and among patients who had a tumor PD-1 ligand (PD-L1) combined positive score (the percentage of PD-L1-expressing tumor and infiltrating immune cells relative to the total number of tumor cells) of 10% or more."},{"pmid":"28212060","excerpt":"(Funded by Merck; KEYNOTE-045 ClinicalTrials.gov number, NCT02256436 .)."},{"pmid":"28212060","excerpt":"Fewer treatment-related adverse events of any grade were reported in the pembrolizumab group than in the chemotherapy group (60.9% vs. 90.2%); there were also fewer events of grade 3, 4, or 5 severity reported in the pembrolizumab group than in the chemotherapy group (15.0% vs. 49.4%)."},{"pmid":"29268948","excerpt":"In the IC2/3 population (n=234), overall survival did not differ significantly between patients in the atezolizumab group and those in the chemotherapy group (median 11·1 months [95% CI 8·6-15·5; n=116] vs 10·6 months [8·4-12·2; n=118]; stratified hazard ratio [HR] 0·87, 95% CI 0·63-1·21; p=0·41), thus precluding further formal statistical analysis."},{"pmid":"29268948","excerpt":"Atezolizumab versus chemotherapy in patients with platinum-treated locally advanced or metastatic urothelial carcinoma (IMvigor211): a multicentre, open-label, phase 3 randomised controlled trial."},{"pmid":"29268948","excerpt":"METHODS: We conducted this multicentre, open-label, phase 3 randomised controlled trial (IMvigor211) at 217 academic medical centres and community oncology practices mainly in Europe, North America, and the Asia-Pacific region."},{"pmid":"29268948","excerpt":"Patients (aged ≥18 years) with metastatic urothelial carcinoma who had progressed after platinum-based chemotherapy were randomly assigned (1:1), via an interactive voice and web response system with a permuted block design (block size of four), to receive atezolizumab 1200 mg or chemotherapy (physician's choice: vinflunine 320 mg/m2, paclitaxel 175 mg/m2, or 75 mg/m2 docetaxel) intravenously every 3 weeks."},{"pmid":"29268948","excerpt":"Randomisation was stratified by PD-L1 expression (expression on \u003c1% [IC0] or 1% to \u003c5% [IC1] of tumour-infiltrating immune cells vs ≥5% of tumour-infiltrating immune cells [IC2/3]), chemotherapy type (vinflunine vs taxanes), liver metastases (yes vs no), and number of prognostic factors (none vs one, two, or three)."},{"pmid":"29268948","excerpt":"In the intention-to-treat population, patients receiving atezolizumab had fewer grade 3-4 treatment-related adverse events than did those receiving chemotherapy (91 [20%] of 459 vs 189 [43%] of 443 patients), and fewer adverse events leading to treatment discontinuation (34 [7%] vs 78 [18%] patients)."},{"pmid":"29268948","excerpt":"FINDINGS: Between Jan 13, 2015, and Feb 15, 2016, we randomly assigned 931 patients from 198 sites to receive atezolizumab (n=467) or chemotherapy (n=464)."}],"question":"After platinum therapy for advanced urothelial cancer, did KEYNOTE-045 and IMvigor211 both show longer overall survival with checkpoint inhibition than with chemotherapy in their respective high PD-L1 groups? Identify each drug and PD-L1 cutoff, then give the subgroup hazard ratio for death with its 95% confidence interval. For the broader safety comparison in each report, what percentages in each arm had severe treatment-related adverse events, and which grades did the report count?"},"case_hash":"97c3cf896753d296e8a8d0ae72fde136c3ac6b6893c2254c877282001436aa8c"},{"case_id":"R26","task":"coverage","choices":["covered","not_covered","unsure","skip"],"prompt":{"name":"Target coverage","ask":"Does the answer cover the target with supporting evidence?","rule":"Open the citations to check support. Allow paraphrase, equivalent units, implied question context and multiple sentences. Require every essential relation and quantity. If the target itself seems flawed, flag it separately and judge it as written.","target":"The 2012 study found lower serum IGF1 in male Sirt6 transgenic mice than in wild-type males.","answers":[{"side":"","lines":[{"text":"Here we show that male, but not female, transgenic mice overexpressing Sirt6 have a significantly longer lifespan than wild-type mice.","citations":[1,2,3,4,5]},{"text":"SIRT6 overexpression extended median lifespan by 27% in males and 15% in females.","citations":[6,7,8]},{"text":"Transgenic males had lower serum IGF1 levels than wild-type males.","citations":[9,1]},{"text":"Aged SIRT6-transgenic mice preserve hepatic glucose output through improved utilization of lactate and glycerol.","citations":[10,11]},{"text":"The 2012 study reported that SIRT6 overexpression extended lifespan in male mice but not in females, whereas the 2021 study found that SIRT6 overexpression extended median lifespan in both male and female C57BL/6 mice.","citations":[1,2,3,4,5,6,7,8]}]}],"evidence":[{"pmid":"22367546","excerpt":"Here we show that male, but not female, transgenic mice overexpressing Sirt6 (ref."},{"pmid":"22367546","excerpt":"4) have a significantly longer lifespan than wild-type mice."},{"pmid":"22367546","excerpt":"The sirtuin SIRT6 regulates lifespan in male mice."},{"pmid":"22367546","excerpt":"Sirtuins are highly conserved deacetylases that have been shown to regulate lifespan in yeast, nematodes and fruitflies."},{"pmid":"22367546","excerpt":"Moreover, the role of the seven mammalian sirtuins, SIRT1 to SIRT7 (homologues of the yeast sirtuin Sir2), in regulating lifespan is unclear."},{"pmid":"34050173","excerpt":"As depicted in Fig. 1a, SIRT6 overexpression in C57BL mice led to a 27% and 15% extension in median lifespan, in males and females, respectively (p = 7.1 × 10−6 and 1.1 × 10−6)."},{"pmid":"34050173","excerpt":"To explore the role of SIRT6 and its interaction with SIRT1 in aging, the lifespan of SIRT1-, SIRT6-, and SIRT1 + SIRT6-overexpressing C57BL/6JOlaHsd transgenic (tg) male and female mice were compared to their wild-type (WT) littermates."},{"pmid":"34050173","excerpt":"Here, we show that overexpression of SIRT6, but not SIRT1, extends lifespan in C57BL/6JOlaHsd mice in both sexes."},{"pmid":"22367546","excerpt":"Gene expression analysis revealed significant differences between male Sirt6-transgenic mice and male wild-type mice: transgenic males displayed lower serum levels of insulin-like growth factor 1 (IGF1), higher levels of IGF-binding protein 1 and altered phosphorylation levels of major components of IGF1 signalling, a key pathway in the regulation of lifespan."},{"pmid":"34050173","excerpt":"In contrast, aged SIRT6-transgenic mice preserve hepatic glucose output and glucose homeostasis through an improvement in the utilization of two major gluconeogenic precursors, lactate and glycerol."},{"pmid":"34050173","excerpt":"Altogether, these results show that SIRT6 overexpression leads to maintenance of young-like GNG in old age due to improved glycerol and lactate utilization under fasting."}],"question":"Did SIRT6 overexpression extend lifespan in the same sexes in the 2012 transgenic mouse study and the 2021 study in B6 mice? Describe the lifespan findings for males and females in each study. What difference in serum IGF1 did the 2012 investigators find in transgenic males compared with wild-type males? Which two substrates did the 2021 investigators link to the maintenance of hepatic glucose output in aged transgenic mice?"},"case_hash":"37f7e0307791663973c031978154cf900a83db5ee6e6a6942d969f59d7ff0db0"},{"case_id":"R27","task":"conflict","choices":["consistent","mixed","conflict","not_comparable","unsure","skip"],"prompt":{"name":"Evidence across studies","ask":"How do the reports compare on the focused issue?","rule":"Consistent means the findings agree. Mixed means conclusions differ but can coexist. Conflict means the studies make incompatible claims about a comparable issue. Choose Not comparable if they address different issues. Check populations, outcomes and uncertainty.","focus":"Effect of IL-4 administration on energy expenditure in mice","evidence":[{"pmid":"22101429","excerpt":"Here we report in mice an unexpected requirement for the interleukin-4 (IL-4)-stimulated program of alternative macrophage activation in adaptive thermogenesis."},{"pmid":"22101429","excerpt":"Absence of alternatively activated macrophages impaired metabolic adaptations to cold, whereas administration of IL-4 increased thermogenic gene expression, fatty acid mobilization and energy expenditure, all in a macrophage-dependent manner."},{"pmid":"28414329","excerpt":"Here we report that the deletion of Th in hematopoietic cells of adult mice neither alters energy expenditure upon cold exposure nor reduces browning in inguinal adipose tissue."},{"pmid":"28414329","excerpt":"Furthermore, chronic treatment with IL-4 failed to increase energy expenditure in wild-type, Ucp1-/- and interleukin-4 receptor-α double-negative (Il4ra-/-) mice."}],"question":"How consistent are the 2011 and 2017 findings on alternatively activated macrophages in adaptive thermogenesis? How did IL-4 administration affect energy expenditure in the 2011 mouse study, and what role did macrophages play in that response? Compare this with the effect of chronic IL-4 treatment in wild-type mice in 2017. What did the 2011 investigators report about catecholamine secretion by adipose tissue macrophages during cold exposure, and what did the 2017 investigators observe for norepinephrine release by IL-4-stimulated bone marrow-derived macrophages?"},"case_hash":"a9956cc5defb3d45014249d51634d42b840a66991a5b9d8b173e672589cd6992"},{"case_id":"R28","task":"preference","choices":["A","B","tie","both_poor","unsure","skip"],"prompt":{"name":"Answer preference","ask":"Which complete answer would you give an expert reader?","rule":"Weigh accurate attribution, citation support, coverage, handling of uncertainty and clarity. Open citations to compare the sources. Choose Tie for equally useful answers or Both poor if neither is usable.","answers":[{"side":"A","lines":[{"text":"In the SOLO1/GOG 3004 trial, the eligibility restriction required patients to have a newly diagnosed advanced ovarian cancer with a BRCA1 and/or BRCA2 mutation.","citations":[1,2]},{"text":"The study was an international, randomized, double-blind, phase 3 trial evaluating olaparib (300 mg twice daily) versus placebo in patients with a complete or partial clinical response after platinum-based chemotherapy.","citations":[3,4,5,6]},{"text":"In the 391 randomized patients with newly diagnosed advanced ovarian cancer and a BRCA1/2 mutation, the risk of disease progression or death was 70% lower with olaparib than with placebo (hazard ratio, 0.30; 95% confidence interval, 0.23 to 0.41; P\u003c0.001) after a median follow-up of 41 months, with a 3-year Kaplan-Meier estimate of freedom from disease progression and death of 60% for the olaparib arm versus 27% for the placebo arm.","citations":[3,4,5,6]},{"text":"In the SOLO1/GOG 3004 Trial, the median duration of treatment was 24.6 months with olaparib and 13.9 months with placebo, with a median follow-up of 88.9 and 87.4 months respectively, yielding a hazard ratio for overall survival of 0.55 (95% CI, 0.40 to 0.76; P = .0004).","citations":[7,8,9,2,10,11]},{"text":"The PRIMA trial evaluated niraparib versus placebo as maintenance therapy in patients with stage III or IV ovarian cancer who responded to frontline platinum therapy regardless of their homologous recombination deficiency status.","citations":[12]},{"text":"In the overall population with a median follow-up of 73.9 months, the overall survival hazard ratio was 1.01 (95% CI 0.84-1.23; P = 0.8834) for niraparib (n = 487) versus placebo (n = 246).","citations":[13,14,15,16]},{"text":"In the PAOLA-1 trial subgroup of patients with homologous recombination deficiency (HRD)-positive tumors that did not have BRCA mutations, the hazard ratio for disease progression or death with olaparib plus bevacizumab versus placebo plus bevacizumab was 0.43 (95% CI, 0.28 to 0.66).","citations":[17,18,19,20,21,22]}]},{"side":"B","lines":[{"text":"After a median follow-up of 41 months, the risk of disease progression or death was 70% lower with olaparib (300 mg twice daily) than with placebo (hazard ratio, 0.30; 95% confidence interval, 0.23 to 0.41) in patients with newly diagnosed advanced ovarian cancer and a BRCA1/2 mutation enrolled in the SOLO1 trial (NCT01844986).","citations":[3,4,5,23]},{"text":"In the randomized phase 3 PAOLA-1 trial, the median progression-free survival was 22.1 months with olaparib plus bevacizumab compared to 16.6 months with placebo plus bevacizumab, yielding a hazard ratio of 0.59 (95% CI, 0.49 to 0.72; P\u003c0.001) for disease progression or death.","citations":[24,19,20,25,26,22]},{"text":"In the PAOLA-1 trial subgroup of patients with homologous recombination deficiency (HRD)-positive tumors that did not have BRCA mutations, the hazard ratio for disease progression or death with olaparib plus bevacizumab versus placebo plus bevacizumab was 0.43 (95% CI, 0.28 to 0.66).","citations":[17,18,19,20,21,22]}]}],"evidence":[{"pmid":"36082969","excerpt":"PURPOSE: In SOLO1/GOG 3004 (ClinicalTrials.gov identifier: NCT01844986), maintenance therapy with the poly(ADP-ribose) polymerase inhibitor olaparib provided a sustained progression-free survival benefit in patients with newly diagnosed advanced ovarian cancer and a BRCA1 and/or BRCA2 (BRCA) mutation."},{"pmid":"36082969","excerpt":"METHODS: This double-blind phase III trial randomly assigned patients with newly diagnosed advanced ovarian cancer and a BRCA mutation in clinical response to platinum-based chemotherapy to maintenance olaparib (n = 260) or placebo (n = 131) for up to 2 years."},{"pmid":"30345884","excerpt":"After a median follow-up of 41 months, the risk of disease progression or death was 70% lower with olaparib than with placebo (Kaplan-Meier estimate of the rate of freedom from disease progression and from death at 3 years, 60% vs. 27%; hazard ratio for disease progression or death, 0.30; 95% confidence interval, 0.23 to 0.41; P\u003c0.001)."},{"pmid":"30345884","excerpt":"METHODS: We conducted an international, randomized, double-blind, phase 3 trial to evaluate the efficacy of olaparib as maintenance therapy in patients with newly diagnosed advanced (International Federation of Gynecology and Obstetrics stage III or IV) high-grade serous or endometrioid ovarian cancer, primary peritoneal cancer, or fallopian-tube cancer (or a combination thereof) with a mutation in BRCA1, BRCA2, or both ( BRCA1/2) who had a complete or partial clinical response after platinum-based chemotherapy."},{"pmid":"30345884","excerpt":"The patients were randomly assigned, in a 2:1 ratio, to receive olaparib tablets (300 mg twice daily) or placebo."},{"pmid":"30345884","excerpt":"RESULTS: Of the 391 patients who underwent randomization, 260 were assigned to receive olaparib and 131 to receive placebo."},{"pmid":"36082969","excerpt":"RESULTS: The median duration of treatment was 24.6 months with olaparib and 13.9 months with placebo, and the median follow-up was 88.9 and 87.4 months, respectively."},{"pmid":"36082969","excerpt":"The hazard ratio for OS was 0.55 (95% CI, 0.40 to 0.76; P = .0004 [P \u003c .0001 required to declare statistical significance])."},{"pmid":"36082969","excerpt":"At 7 years, 67.0% of olaparib patients versus 46.5% of placebo patients were alive, and 45.3% versus 20.6%, respectively, were alive and had not received a first subsequent treatment (Kaplan-Meier estimates)."},{"pmid":"36082969","excerpt":"A prespecified descriptive analysis of OS, a secondary end point, was conducted after a 7-year follow-up."},{"pmid":"36082969","excerpt":"Overall Survival With Maintenance Olaparib at a 7-Year Follow-Up in Patients With Newly Diagnosed Advanced Ovarian Cancer and a BRCA Mutation: The SOLO1/GOG 3004 Trial."},{"pmid":"34925958","excerpt":"PRIMA was a randomized phase III trial evaluating the efficacy of niraparib vs placebo as maintenance therapy in patients with stage III or IV ovarian cancer with a response after frontline platinum therapy regardless of their Homologous Recombination Deficiency (HRD) status [3]."},{"pmid":"39284381","excerpt":"In the overall population, the OS hazard ratio was 1.01 [95% confidence interval (CI) 0.84-1.23; P = 0.8834] for niraparib (n = 487) versus placebo (n = 246)."},{"pmid":"39284381","excerpt":"Niraparib first-line maintenance therapy in patients with newly diagnosed advanced ovarian cancer: final overall survival results from the PRIMA/ENGOT-OV26/GOG-3012 trial."},{"pmid":"39284381","excerpt":"PATIENTS AND METHODS: Patients were randomized 2:1 to niraparib or placebo, stratified by response to first-line treatment, receipt of neoadjuvant chemotherapy, and tumor HRD status."},{"pmid":"39284381","excerpt":"RESULTS: The median follow-up was 73.9 months."},{"pmid":"31851799","excerpt":"The hazard ratio (olaparib group vs. placebo group) for disease progression or death was 0.33 (95% CI, 0.25 to 0.45) in patients with tumors positive for homologous-recombination deficiency (HRD), including tumors that had BRCA mutations (median progression-free survival, 37.2 vs. 17.7 months), and 0.43 (95% CI, 0.28 to 0.66) in patients with HRD-positive tumors that did not have BRCA mutations (median progression-free survival, 28.1 vs. 16.6 months)."},{"pmid":"31851799","excerpt":"Olaparib plus Bevacizumab as First-Line Maintenance in Ovarian Cancer."},{"pmid":"31851799","excerpt":"METHODS: We conducted a randomized, double-blind, international phase 3 trial."},{"pmid":"31851799","excerpt":"Eligible patients had newly diagnosed, advanced, high-grade ovarian cancer and were having a response after first-line platinum-taxane chemotherapy plus bevacizumab."},{"pmid":"31851799","excerpt":"Patients were eligible regardless of surgical outcome or BRCA mutation status."},{"pmid":"31851799","excerpt":"(Funded by ARCAGY Research and others; PAOLA-1 ClinicalTrials.gov number, NCT02477644.)."},{"pmid":"30345884","excerpt":"(Funded by AstraZeneca and Merck; SOLO1 ClinicalTrials.gov number, NCT01844986 .)."},{"pmid":"31851799","excerpt":"After a median follow-up of 22.9 months, the median progression-free survival was 22.1 months with olaparib plus bevacizumab and 16.6 months with placebo plus bevacizumab (hazard ratio for disease progression or death, 0.59; 95% confidence interval [CI], 0.49 to 0.72; P\u003c0.001)."},{"pmid":"31851799","excerpt":"Patients were randomly assigned in a 2:1 ratio to receive olaparib tablets (300 mg twice daily) or placebo for up to 24 months; all the patients received bevacizumab at a dose of 15 mg per kilogram of body weight every 3 weeks for up to 15 months in total."},{"pmid":"31851799","excerpt":"The primary end point was the time from randomization until investigator-assessed disease progression or death."}],"question":"What did the initial SOLO1, PRIMA and PAOLA-1 reports show about PARP inhibitor maintenance after a response to first-line platinum therapy for advanced ovarian cancer? For each trial's full study population, identify the treatment and control regimens and give the hazard ratio for progression or death with its 95% confidence interval. Specify the BRCA eligibility restriction in SOLO1. In PAOLA-1, did patients with homologous recombination deficiency but no tumor BRCA mutation also benefit? Give that subgroup's hazard ratio and 95% confidence interval."},"case_hash":"8f3e20edb51af1fcd930d16f20bc05733f06a0573acbbe96afa6dbfc6431d954"}]}</script>
+<script>"use strict";
+const byId = id => document.getElementById(id);
+const {schema, packet_id, cases} = JSON.parse(byId("packet").textContent);
+const names = {
+  full: "Full", partial: "Partial", none: "None", contradiction: "Contradiction",
+  in_scope: "In scope", out_of_scope: "Out of scope", covered: "Covered", not_covered: "Not covered",
+  consistent: "Consistent", mixed: "Mixed", conflict: "Conflict", not_comparable: "Not comparable",
+  A: "Prefer A", B: "Prefer B", tie: "Tie", both_poor: "Both poor", unsure: "Unsure", skip: "Skip"
+};
+let position = 0;
+let decisions = new Map();
+let reviewer = "r" + Array.from(crypto.getRandomValues(new Uint8Array(8)),
+  byte => byte.toString(16).padStart(2, "0")).join("");
+let dirty = false;
+
+function append(container, tag, text, style) {
+  const child = document.createElement(tag);
+  if (text) child.textContent = text;
+  if (style) child.className = style;
+  container.append(child);
+  return child;
+}
+
+function block(label, text, style = "") {
+  const box = append(byId("materials"), "section", "", "block " + style);
+  append(box, "h3", label);
+  if (text) append(box, "p", text);
+  return box;
+}
+
+function sources(box, items) {
+  const papers = new Map();
+  for (const item of items) {
+    if (!papers.has(item.pmid)) {
+      const paper = append(box, "div", "", "paper");
+      append(paper, "strong", "PMID " + item.pmid + (item.year ? " · Published " + item.year : ""));
+      if (item.title) append(paper, "p", item.title, "article");
+      papers.set(item.pmid, paper);
+    }
+    if (item.excerpt !== item.title) append(papers.get(item.pmid), "p", item.excerpt, "quote");
+  }
+}
+
+function materials(prompt) {
+  byId("materials").replaceChildren();
+  if (prompt.question) block("Research question", prompt.question);
+  if (prompt.claim) block(prompt.question ? "Finding" : "Sentence to check", prompt.claim, "claim");
+  if (prompt.focus) block("Focus", prompt.focus, "claim");
+  if (prompt.target) block("Target to check", prompt.target, "claim");
+  if (!prompt.answers) {
+    sources(block("Source excerpts"), prompt.evidence);
+    return;
+  }
+  for (const answer of prompt.answers) {
+    const box = block(answer.side ? "Answer " + answer.side : "Answer");
+    for (const line of answer.lines) {
+      const row = append(box, "div", "", "sentence");
+      append(row, "p", line.text);
+      const detail = append(row, "details");
+      const items = line.citations.map(index => prompt.evidence[index - 1]);
+      const pmids = [...new Set(items.map(item => item.pmid))];
+      append(detail, "summary", "Cited excerpts · PMID " + pmids.join(", "));
+      sources(detail, items);
+    }
+  }
+}
+
+function progress() {
+  const count = decisions.size;
+  byId("progress").textContent = count + " of " + cases.length + " marked";
+  byId("save").disabled = count === 0;
+  byId("back").disabled = position === 0;
+  byId("next").textContent = position < cases.length - 1 ? "Next" :
+    count < cases.length ? "First unmarked" : "Export JSONL";
+  const marked = decisions.has(cases[position].case_id);
+  byId("flag").disabled = byId("comment").disabled = !marked;
+  for (const [i, button] of Array.from(byId("steps").children).entries()) {
+    const done = decisions.has(cases[i].case_id);
+    button.classList.toggle("marked", done);
+    button.setAttribute("aria-label", "Item " + (i + 1) + (done ? ", marked" : ", unmarked"));
+    if (i === position) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  }
+}
+
+function edit() {
+  const item = cases[position];
+  decisions.set(item.case_id, {
+    schema, packet_id, case_id: item.case_id, task: item.task, case_hash: item.case_hash,
+    reviewer_id: reviewer, label: document.querySelector("input[name=choice]:checked").value,
+    flagged: byId("flag").checked, comment: byId("comment").value
+  });
+  dirty = true;
+  byId("status").textContent = "Changes in this tab · Export JSONL before closing.";
+  progress();
+}
+
+function show(i, move = true) {
+  position = i;
+  const {task, case_id, prompt, choices} = cases[i];
+  const saved = decisions.get(case_id);
+  byId("counter").textContent = "Item " + (i + 1) + " of " + cases.length;
+  byId("title").textContent = prompt.name;
+  byId("ask").textContent = prompt.ask;
+  byId("rule").textContent = prompt.rule;
+  materials(prompt);
+  byId("choices").replaceChildren();
+  for (const choice of choices) {
+    const label = append(byId("choices"), "label", "", "option");
+    const input = append(label, "input");
+    Object.assign(input, {type: "radio", name: "choice", value: choice, checked: saved?.label === choice});
+    input.addEventListener("change", edit);
+    append(label, "span", names[choice]);
+  }
+  byId("flagText").textContent = task === "coverage" ?
+    "Flag a questionable target" : "Flag a problem with this review item";
+  byId("flag").checked = saved?.flagged ?? false;
+  byId("comment").value = saved?.comment ?? "";
+  progress();
+  if (move) {
+    byId("title").focus({preventScroll: true});
+    window.scrollTo(0, 0);
+  }
+}
+
+function download() {
+  const lines = cases.filter(c => decisions.has(c.case_id)).map(c => JSON.stringify(decisions.get(c.case_id)));
+  if (!lines.length) return;
+  const file = new Blob([lines.join("\n") + "\n"], {type: "application/x-ndjson"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "evidence-review-" + reviewer + ".jsonl";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  dirty = false;
+  byId("status").textContent = "Export requested · Check your downloads for " + lines.length +
+    (lines.length === 1 ? " response." : " responses.");
+}
+
+function parseReturn(content) {
+  const loaded = new Map();
+  let id;
+  for (const line of content.trim().split(/\r?\n/)) {
+    const row = JSON.parse(line);
+    const item = cases.find(c => c.case_id === row?.case_id);
+    if (!item || row.schema !== schema || row.packet_id !== packet_id || row.task !== item.task ||
+        row.case_hash !== item.case_hash || loaded.has(row.case_id) || !item.choices.includes(row.label) ||
+        typeof row.reviewer_id !== "string" || !/^r[0-9a-f]{16}$/.test(row.reviewer_id) ||
+        (id && id !== row.reviewer_id) || typeof row.flagged !== "boolean" ||
+        typeof row.comment !== "string" || row.comment.length > 500 || Object.keys(row).length !== 9) {
+      throw new Error("Invalid return");
+    }
+    id = row.reviewer_id;
+    loaded.set(item.case_id, row);
+  }
+  return loaded;
+}
+
+function firstUnmarked() {
+  return Math.max(0, cases.findIndex(c => !decisions.has(c.case_id)));
+}
+
+byId("file").onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  try {
+    if (file.size > 100000) throw new Error("Too large");
+    const loaded = parseReturn(await file.text());
+    if (decisions.size && !window.confirm("Replace this tab’s work with the selected file?")) return;
+    decisions = loaded;
+    reviewer = loaded.values().next().value.reviewer_id;
+    dirty = false;
+    show(firstUnmarked());
+    byId("status").textContent = "Imported " + loaded.size + " of " + cases.length + " items.";
+  } catch {
+    byId("status").textContent = "Could not import. Choose one JSONL export from this review. Your work is unchanged.";
+  }
+};
+
+cases.forEach((item, i) => {
+  const button = append(byId("steps"), "button", String(i + 1));
+  button.onclick = () => show(i);
+});
+byId("comment").oninput = byId("flag").onchange = edit;
+byId("save").onclick = download;
+byId("resume").onclick = () => byId("file").click();
+byId("back").onclick = () => show(position - 1);
+byId("next").onclick = () => {
+  if (position < cases.length - 1) show(position + 1);
+  else if (decisions.size === cases.length) download();
+  else show(firstUnmarked());
+};
+window.addEventListener("beforeunload", event => {
+  if (dirty) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+});
+show(0, false);
+</script>
+</body>
+</html>

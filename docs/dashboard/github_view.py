@@ -25,12 +25,163 @@ def metrics(data, arm):
     )
 
 
+def recent():
+    from rounds import aggregate
+
+    archive = aggregate()
+    text = [
+        "## W17 · Early study context",
+        "**Keep the current competition configuration.** In 12 new questions, the early graph gained five targets and lost two. It also left one answer empty, used 14.3% more generation tokens and reduced full citation support by 6.1 percentage points. A separate cross-paper check was inconclusive on all six sentences it examined.",
+        "Open the English HTML at **W12–17** for any pair of methods or **Notebooks** for the original prompts, recorded answers, checks and sources. The expert coordinator should distribute only the [eight-item blind form](w17_review/review.html). [Review instructions and previous packets](calibration/README.md).",
+        "| W17 method | Two-reader coverage | Full citation support | Cross-paper full | Empty | Tokens |\n| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for arm, name in zip(
+        "ACDRB",
+        (
+            "Frozen baseline",
+            "Late graph",
+            "Late graph with planning",
+            "Early graph",
+            "Early graph with audit",
+        ),
+    ):
+        row = archive["17"]["totals"][arm]
+        text[-1] += (
+            f"\n| **{arm}** · {name} | {row['both']}/48 | {row['supported']}/{row['sentences']} | "
+            f"{row['multi_supported']}/{row['multi_sentences']} | {row['empty']} | {row['tokens']:,} |"
+        )
+    text.extend(
+        [
+            "B vs A was the prespecified comparison. R and B produced identical answers. R beat A on four questions, tied on seven and lost on one (two-sided sign test p = 0.375). The two masked AI readers came from the same model family. These local scores await clinical review.",
+            "All five gains used fully supported sentence groups. Three already had one reader vote in A. Three extra partial ratings came from Q7, Q10 and Q11, where target coverage did not change. Both paths began with the same 432 excerpts. Instructions, report context and links changed together, so this experiment cannot isolate the effect of the links.",
+            "[W17 protocol](results/w17-protocol.md) · [Paired results](results/w17/paired.csv) · [Citation and evidence analysis](results/2026-12-19-pipeline.md)",
+            "## Experiments since W11",
+            "Each comparison uses its own question set. W15 tested additions to frozen W14 answers. Its counts are incremental. Each linked report includes the study design and limits.",
+            "| Round | Question | Comparison | Result |\n| --- | --- | --- | --- |",
+        ]
+    )
+    for w, label, arms, lesson in (
+        (
+            17,
+            "What changes when context arrives before writing?",
+            "B",
+            "Audit made no edits",
+        ),
+        (
+            16,
+            "Can a graph restore missing conditions?",
+            "DC",
+            "All four extra targets in C came from Q6",
+        ),
+        (
+            15,
+            "Can one recheck restore a useful claim?",
+            "",
+            "Three of four additions judged useful",
+        ),
+        (
+            14,
+            "Does repeating the writing step help?",
+            "E2 B2",
+            "B2 kept the input evidence fixed",
+        ),
+        (
+            13,
+            "When should a policy act?",
+            "B D",
+            "S1 and the late policy used different actions",
+        ),
+        (
+            12,
+            "Can a graph surface mixed evidence?",
+            "G",
+            "G found five of nine reference disagreements",
+        ),
+    ):
+        link = f"results/2026-12-{19 if w==17 else 18}-w{w}.md"
+        data = archive[str(w)]
+        t = data["totals"]
+        if w == 15:
+            z = next(
+                r
+                for r in t
+                if (r["base"], r["stage"], r["selector"]) == ("A", "confirmed", "check")
+            )
+            comparison = f"A · recheck only, +{z['gain']} targets"
+        else:
+            key = "hits" if w < 15 else "both"
+            names = list(arms) if w == 16 else arms.split()
+            comparison = " · ".join(
+                f"{arm} {t[arm][key]}/{data['facts']}" for arm in ["A", *names]
+            )
+        text[-1] += f"\n| [W{w}]({link}) | {label} | {comparison} | {lesson} |"
+    for w, arms in ((17, "ARB"), (16, "ACD")):
+        text.append(f"### W{w} · All 12 questions")
+        text.append(
+            "Expand any question for target votes and the recorded "
+            + arms[1]
+            + " answer. Yes requires two votes. Split means one vote and earns no credit. Each support label comes from an independent sentence-level screen."
+        )
+        qs = json.loads((DOCS / f"results/w{w}/notebook.json").read_text())["questions"]
+        for n, q in enumerate(qs, 1):
+            selected = q["arms"][arms[1]]
+            short = escape(q["question"][:102]) + (
+                "…" if len(q["question"]) > 102 else ""
+            )
+            scores = " → ".join(
+                f'{a} {q["arms"][a]["votes"].count(2)}/4' for a in arms[:2]
+            )
+            block = [
+                f"<details>\n<summary><b>Q{n} · {scores}</b> · {short}</summary>",
+                escape(q["question"]),
+                "| Reference target | "
+                + " | ".join(arms)
+                + " |\n| --- | --- | --- | --- |",
+            ]
+            for j, target in enumerate(q["targets"]):
+                cells = " | ".join(
+                    ["No", "Split", "Yes"][q["arms"][k]["votes"][j]] for k in arms
+                )
+                block[-1] += (
+                    "\n| "
+                    + escape(target).replace("|", "&#124;")
+                    + " | "
+                    + cells
+                    + " |"
+                )
+            if not selected["answer"]:
+                block.append(
+                    "No sentence survived the final scope review. Citation support has no denominator."
+                )
+            for i, s in enumerate(selected["answer"], 1):
+                links = {}
+                for span in s["spans"]:
+                    source = span.split("#")[0].split(":")[0]
+                    if source.isdigit():
+                        url = f"https://pubmed.ncbi.nlm.nih.gov/{source}/"
+                    elif source.startswith("PMC") and source[3:].isdigit():
+                        url = f"https://pmc.ncbi.nlm.nih.gov/articles/{source}/"
+                    else:
+                        raise ValueError(source)
+                    links[source] = f"[{source}]({url})"
+                block.append(
+                    f"**{arms[1]} · S{i} · {s['support']}** "
+                    + escape(s["text"])
+                    + " "
+                    + " · ".join(links.values())
+                )
+            block.append("</details>")
+            text.append("\n\n".join(block))
+    return text
+
+
 def summary(data):
     lines = [
         "# MedHarness · Research dashboard",
         "**NIH SPARK · PubMed/PMC Task 2** &nbsp; | &nbsp; [Challenge notes](rules.md) · [Research plan](SPARK_v02.md) · [All experiments](results/) · [Expert calibration](calibration/README.md)",
         "**Read here on GitHub** for paired results and cases. For the interactive workflow, prompt inspector and run explorer, open [dashboard/index.html](dashboard/index.html), choose **Download raw file**, then open the saved file in a browser. No server or installation is required.",
-        "## Paired experiments",
+        *recent(),
+        "## Earlier paired experiments · W9–W11",
         "Each row uses different synthetic questions. Compare A and D **within** a row, not percentages across rows. Both AI readers had to credit a supported target. These are not official scores or clinician judgments.",
         "| Study | Change | Questions | A (baseline) | D | Net targets | Wins / ties / losses |\n| --- | --- | ---: | --- | ---: | ---: | ---: |",
     ]
@@ -48,7 +199,7 @@ def summary(data):
     d = data["w11"]
     p = d["primary"]
     lines += [
-        "## W11 · What changed?",
+        "## W11 · Historical study",
         "The graph step added ten net targets. A correction pass added one more at higher cost, but also caused the only question-level regression. The next comparison needs equal generation budgets.",
         "| Stage | Credited targets | Fully supported sentences | Generation tokens |\n| --- | ---: | ---: | ---: |",
     ]
@@ -108,7 +259,7 @@ def summary(data):
         lines.append("\n\n".join(card))
     lines += [
         "## Expert calibration",
-        "The [offline pilot](calibration/README.md) separates candidate verification, citation support, target coverage and study scope. Send only the blind review form to reviewers. Do not post completed reviews in this repository.",
+        "The [expert review hub](calibration/README.md) separates candidate verification, citation support, target coverage and study scope. Send only the blind review form to reviewers. Do not post completed reviews in this repository.",
         "[Dashboard maintenance](dashboard/README.md) · Generated with `python3 docs/dashboard/github_view.py`.",
     ]
     return "\n\n".join(lines) + "\n"

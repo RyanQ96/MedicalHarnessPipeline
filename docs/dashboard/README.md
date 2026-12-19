@@ -1,8 +1,27 @@
 # MedHarness research dashboard
 
-For the GitHub-native view, open [the progress report](../README.md). The repository file viewer does not execute JavaScript. Keep `index.html` here as the single interactive copy. After refreshing the study snapshots, run `python3 docs/dashboard/github_view.py` from the root and commit `docs/README.md` with them. `--check` detects stale output. Register new cohorts and update the interpretation in `github_view.py` when the study changes. The [offline expert pilot](../calibration/README.md) has a separate, blinded export.
+Open [the GitHub reading view](../README.md) to see current results without running scripts. For the **English interactive dashboard**, choose **Download raw file** on [index.html](index.html) and open the saved file locally. The default view opens W17. Use a recent browser with gzip decompression support for the embedded notebooks. The six study notebooks work offline.
 
-Open [`index.html`](index.html) directly in a browser. This is the self-contained **English offline report**; no server, model, package install or API key is needed. Use **Workflow → Full run · Q6** or open `index.html#workflow/run/6-plan`. The question selector keeps the same step when switching samples. `#workflow/run/6-claim_decision` opens the candidate decisions, and `#workflow/run/5-focus_core` shows the ASPREE cutoff.
+- **W12–17** compares methods on the same questions, with a separate W15 replay of W14. Expand a question and select an answer to open the matching notebook. For example, `#rounds/17/R` compares early graph generation with A, `#rounds/17/B-R` isolates the cross-paper audit and `#notebook/16/6-D` opens W16 Q6.
+- **Notebooks** contains each round's English study report, prompts, checks, answers and source excerpts where recorded. Results shown here include system judgments. Keep this file away from blind reviewers.
+- **[Expert review hub](../calibration/README.md)** distinguishes the latest eight-item packet, ongoing W15 assignments and the archived W11 pilot. Give reviewers only the appropriate standalone HTML. Keep keys and returns out of Git.
+- **Workflow → Full run · Q6** preserves the original W6 sample trace. Use `#workflow/run/6-claim_decision` for candidate decisions or `#workflow/run/5-focus_core` for the ASPREE cutoff.
+
+## Close each experiment
+
+Update the existing GitHub page, English dashboard and expert review hub in the same release. Add the frozen cohort to `rounds.py`, the interpretation to `src/rounds.js` and `github_view.py`, and the original experiment renderer to `notebooks.py`. Update the default study and date in the UI. Check whether additional expert judgments are needed. Preserve issued packets and outstanding assignments. Document the current intake decision even if the active packet stays unchanged.
+
+Run the following commands from the repository root with the project virtual environment. The calibration hub identifies the latest reviewed round and links the active packet first.
+
+```bash
+.venv/bin/python docs/dashboard/build.py --refresh-books
+.venv/bin/python docs/dashboard/github_view.py
+.venv/bin/python -m scripts.w17_review --check
+.venv/bin/python docs/dashboard/check_release.py
+node docs/dashboard/tests/archive.cjs
+```
+
+The browser checks use puppeteer-core and @sparticuz/chromium. The release check compares the latest dated report to both dashboard views, rebuilds all six notebook snapshots, checks the blind form and checks relative links. It does not publish. Verify that the remote commit contains the refreshed files after pushing. Report local and remote status separately if connectivity fails.
 
 ## Update the page
 

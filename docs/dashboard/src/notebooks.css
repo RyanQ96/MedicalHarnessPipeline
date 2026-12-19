@@ -1,0 +1,4 @@
+.bookHead {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:21px 0 12px}
+.bookHead h1 {font-size:clamp(1.25rem,2.2vw,1.85rem);margin:5px 0}
+#studyBook {display:block;width:100%;height:max(64vh,520px);border:1px solid var(--line);border-radius:12px;background:white}
+@media(max-width:620px){.bookHead {margin-top:12px}.bookHead .btn {min-height:32px;padding:5px 9px}#studyBook {height:74dvh}}

@@ -2,7 +2,7 @@
 
 **[Research dashboard · read on GitHub](docs/README.md)** · [Interactive HTML](docs/dashboard/index.html) · [Expert calibration](docs/calibration/README.md)
 
-For the interactive version, choose **Download raw file** on the HTML file page and open the saved file in your browser. No server is required.
+**W17** · Open [the English dashboard](docs/dashboard/index.html) with **Download raw file** and view it locally. W12–W17 include question-level comparisons and the six original notebooks. For a new expert assignment, send only the [eight-item blind review form](docs/w17_review/review.html). [Instructions for coordinators](docs/calibration/README.md) cover current and earlier packets.
 
 A competition system and a research framework built on the same code. It answers open-ended
 biomedical questions with sentence-level citations and verbatim evidence excerpts from the
