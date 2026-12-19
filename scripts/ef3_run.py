@@ -33,6 +33,18 @@ def checkpoint(qid):
     docs = {k: {field: trace["docs"][k].get(field) for field in
                 ("key", "pmid", "pmcid", "title", "year", "abstract", "authors", "journal")}
             for k in keys}
+    # Validate selected full-text lines against their exact archived passages.
+    # Keep only the selected text for the standard verbatim export check.
+    for sid in ids:
+        sp = trace["spans"][sid]
+        if sp["view"] != "fulltext":
+            continue
+        key = sp["key"]
+        passage_id = sid.rsplit(".s", 1)[0]
+        original = trace["docs"][key]["passages"][passage_id]["text"]
+        if not sp["text"] or sp["text"] not in original:
+            raise ValueError(f"Missing original passage for {sid}")
+        docs[key].setdefault("passages", {})[sid] = {"text": sp["text"]}
     return State(qid, trace["question"], events=events, docs=docs, plan=events[0]["plan"],
                  spans={i: trace["spans"][i] for i in ids}, evidence=list(ids))
 
@@ -40,10 +52,14 @@ def checkpoint(qid):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    out = parser.parse_args().out
+    parser.add_argument("--separate-reports", action="store_true")
+    args = parser.parse_args()
+    out = args.out
     for arm in "XL":
         (out / arm / "traces").mkdir(parents=True, exist_ok=False)
     cfg = load_config("configs/w15_recheck.toml")
+    if args.separate_reports:
+        cfg["separate_reports"] = True
     preflight(cfg)
     h = SimpleNamespace(llm=LLM(**cfg["llm"]), cfg=cfg)
 

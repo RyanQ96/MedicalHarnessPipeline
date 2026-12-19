@@ -1,0 +1,6 @@
+{
+  "W17_EXT_01": "The reader returned 11 empty lists. Even the follow-up read of PMID 32223112 contained the six-month duration (a4), recurrence (a7) and major bleeding (a8). No proposed record reached verification. Expand the input lines for this paper to inspect the missed evidence.",
+  "W17_EXT_11": "Three rewrites passed the online checks. Two carry a stray opening brace, preserved here for inspection. The independent sentence screen rated the tumour finding partial in both versions. The attribution of offspring to the selected cell group merits review.",
+  "EF2_EXT_03": "Check V2 and V3. PMID 37018468 studied bivalent RSVpreF. PMID 38091530 studied mRNA-1345. The scope check accepted the opposite vaccine for each of those links. The planner also assumed a 95% interval, even though the question asks for the reported confidence level. A secondary review appears among the results despite the request for original 2023 reports.",
+  "EF2_EXT_06": "The reader skipped pooled PMID 40044127. V2 from PMID 39557487 reports sleep at week 24. It was also linked to SKYLIGHT 2 at week 12. All six requests then had a link, so the planner skipped the follow-up read. The two supported sentences still omit the requested week 12 results."
+}

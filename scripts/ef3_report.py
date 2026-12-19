@@ -116,21 +116,36 @@ def finding(t, name, f, x, late):
             + "".join(sources) + "</details>" + slots + "</article>")
 
 
-def acquisition(t):
+def acquisition(t, audit=False):
     """Keep raw proposals separate from the subset that passed validation."""
     rounds = []
+    phase = "Initial"
     for e in t["events"]:
         if e["stage"] == "resolve_gap":
+            phase = "Follow-up"
             count = sum(not g["ids"] for g in e["initial"])
             rounds.append(f'<p>{count} requests still lacked a link. The system reread {len(e["reread"])} '
                           f'reports and checked {len(e["reranked"])} more from the pool.</p>')
+        if audit and e["stage"] == "pool_abstention":
+            rounds.append(f'<p><b class="caution">{phase} · Report {escape(e["key"])} skipped</b> '
+                          f'{escape(e["reason"])}</p>')
         if e["stage"] != "evidence_ids":
             continue
         lines = dict(enumerate(e["sources"], 1))
         rows = (e.get("response") or {}).get("rows", [])
-        label = "Follow-up" if rounds else "Initial"
+        label = phase
+        if audit:
+            keys = {t["spans"][i]["key"] for i in lines.values()}
+            if len(keys) != 1:
+                raise ValueError("Expected a single report per read")
+            label += " · Report " + escape(keys.pop())
         rounds.append(f'<details><summary>{label} selection · {len(lines)} input lines · '
                       f'{len(rows)} proposals</summary>')
+        if audit:
+            rounds.append("<details><summary>All input lines</summary>")
+            for sid in lines.values():
+                rounds.append(f'<small>{escape(sid)}</small><p>{escape(t["spans"][sid]["text"])}</p>')
+            rounds.append("</details>")
         for row in rows:
             if (not isinstance(row, dict) or type(row.get("result")) is not int
                     or not isinstance(row.get("context"), list)
@@ -157,7 +172,25 @@ def acquisition(t):
     return "".join(rounds)
 
 
-def case(t, s, events):
+def assessment(t):
+    items = []
+    for event in t["events"]:
+        step = event["stage"]
+        if step not in ("bind_finding", "finding_scope"):
+            continue
+        response = event["response"] or {}
+        source = escape(event["sources"][0])
+        if step == "bind_finding":
+            verdict = "bound" if response.get("bound") else "unbound"
+            items.append(f'<p><b>{source}</b> Blind check · {verdict}</p>')
+        else:
+            req = ", ".join(map(str, response.get("relevant", []))) or "none"
+            verdict = "mismatch" if response.get("mismatch") else "no mismatch flagged"
+            items.append(f'<p>Question scope · {verdict} · Linked requests {escape(req)}</p>')
+    return ('<h3>Checks before writing</h3>' + ("".join(items) or "<p>No proposed finding reached verification.</p>"))
+
+
+def case(t, s, events, note=""):
     requests, findings = [], []
     for g in t["gaps"]:
         state = "ok" if g["ids"] else "caution"
@@ -168,14 +201,18 @@ def case(t, s, events):
         findings.append(finding(t, name, f, x, l))
     skip = ('<p><b class="caution">Empty answer in X and L</b> No finding passed. '
             'Late writing and both sentence screens were skipped.</p>') if s["empty"] else ""
+    warning = (f'<article><b class="caution">Post-run review</b><p>{escape(note)}</p></article>' if note else "")
     return (f'<section hidden><h2>{escape(t["qid"])}</h2><p>{escape(t["question"])}</p>'
-            + skip + summary_cards(s) + '<h3>Scientific requirements</h3><ol>' + "".join(requests)
+            + warning + skip + summary_cards(s) + '<h3>Scientific requirements</h3><ol>' + "".join(requests)
             + '</ol><h3>Evidence selection</h3><p class="note">These are raw proposals. Request numbers refer to the list above. '
-            'Only the verified findings below reach the writers.</p>' + acquisition(t) + '<h3>Verified findings</h3>'
+            'Only the verified findings below reach the writers.</p>' + acquisition(t, bool(note))
+            + (assessment(t) if note else '') + '<h3>Verified findings</h3>'
             + ("".join(findings) or "<p>No verified findings were available to either writer.</p>") + "</section>")
 
 
-def build(root, ids=IDS):
+def build(root, ids=IDS, notes=None):
+    if notes is not None and set(notes) != set(ids):
+        raise ValueError("Expected one post-run note per question")
     cfg = load_config("configs/judge_v2.toml")["llm"]
     support = load(root / "support.json")
     if (not ids or len(set(ids)) != len(ids) or any(Path(i).name != i for i in ids)
@@ -187,13 +224,18 @@ def build(root, ids=IDS):
         if traces["X"]["qid"] != qid:
             raise ValueError("Trace name does not match question")
         rows[qid], events = panel(traces, support, cfg)
-        pages.append(case(traces["X"], rows[qid], events))
+        pages.append(case(traces["X"], rows[qid], events, (notes or {}).get(qid, "")))
     totals = {k: sum(r[k] for r in rows.values()) for k in rows[qid] if k not in ARMS}
     for a in ARMS:
         totals[a] = {k: sum(r[a][k] for r in rows.values()) for k in rows[qid][a]}
     options = "".join(f'<option value="{i}">{escape(q)}</option>' for i, q in enumerate(ids))
     intro = (f'{len(rows)} development probes · {totals["empty"]} empty in both versions · '
              f'Sentence screen by {escape(support["model"])}')
+    if notes:
+        intro += ('</p><p>Each request to the reader contains one paper. An explicit pooling cue in the title '
+                  'or abstract excludes the report unless the question requests pooling. Each accepted link '
+                  'can stop a follow-up read. The review notes below were added after the run and do not '
+                  'enter generation or scoring.')
     html = PAGE.replace("@RUN@", escape(root.name.upper())).replace("@INTRO@", intro)
     html = html.replace("@TOTALS@", summary_cards(totals))
     html = html.replace("@OPTIONS@", options).replace("@CASES@", "".join(pages))
@@ -273,9 +315,10 @@ def main():
     p.add_argument("--root", type=Path, default=Path("data/ef3"))
     p.add_argument("--summary", type=Path, default=Path("docs/results/ef3/summary.json"))
     p.add_argument("--out", type=Path, default=Path("data/ef3/study.html"))
+    p.add_argument("--review", type=Path, help="Post-run notes for the separate-report study")
     p.add_argument("--check", action="store_true")
     args = p.parse_args()
-    report, html = build(args.root, args.ids)
+    report, html = build(args.root, args.ids, load(args.review) if args.review else None)
     for path, text in ((args.out, html), (args.summary, json.dumps(report, indent=2) + "\n")):
         if args.check:
             if path.read_text() != text:

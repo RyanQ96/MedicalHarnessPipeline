@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
 import time
+import re
 
 from . import evidence_map, report_identity
 from .llm import LLM
@@ -97,18 +98,50 @@ def verify(verifier, s, requested, candidate):
     return finding, "linked", events
 
 
-def inspect(h, s, ids, requested, verifier, accepted, reasons):
+_POOLED = re.compile(r"\b(?:pool(?:ed|ing)|meta-analys(?:is|es)|combined (?:analys(?:is|es)|data))\b", re.I)
+
+
+def _collect(h, s, ids, requested, separate):
     source = {i: sid for i, sid in enumerate(ids, 1)}
     payload = dict(question=s.question, requirements=requested,
                    lines={i: dict(report=s.spans[sid]["key"], text=s.spans[sid]["text"])
                           for i, sid in source.items()})
-    out, event = _ask_json(h.llm, "evidence_ids", _READ, payload, _PICK, 1400)
-    s.events.append(dict(event, sources=ids, requested=list(requested)))
+    schema, prompt = _PICK, _READ
+    if separate:
+        paper = s.docs[s.spans[ids[0]]["key"]]
+        abstract = (paper.get("title") or "") + " " + (paper.get("abstract") or "")
+        if _POOLED.search(abstract) and not _POOLED.search(s.question):
+            return [], dict(stage="pool_abstention", sources=ids, key=paper["key"],
+                            reason="possible aggregate without explicit pooling request", seconds=0, usage=None)
+        req = dict(type="integer", enum=list(requested))
+        cite = dict(type="integer", enum=list(source))
+        schema = _record(rows=dict(type="array", maxItems=4, items=_record(
+            requirements=dict(type="array", items=req, minItems=1, maxItems=len(requested)),
+            result=cite, context=dict(type="array", items=cite, maxItems=4))))
+        prompt += """
+All lines are from one report. Return an empty rows list if there is no relevant result.
+Use only applicable requirements. Match each result to its own analysis and timing."""
+    out, event = _ask_json(h.llm, "evidence_ids", prompt, payload, schema, 1400)
     rows = []
     for row in out.get("rows", []):
         pair = parse(s, source, row, requested)
         if pair and pair not in rows:
             rows.append(pair)
+    return rows, dict(event, sources=ids, requested=list(requested))
+
+
+def inspect(h, s, ids, requested, verifier, accepted, reasons):
+    separate = h.cfg.get("separate_reports", False)
+    groups = {}
+    for sid in ids:
+        key = s.spans[sid]["key"] if separate else "all"
+        groups.setdefault(key, []).append(sid)
+    rows = []
+    with ThreadPoolExecutor(3) as readers:
+        batches = readers.map(lambda lines: _collect(h, s, lines, requested, separate), groups.values())
+        for pairs, event in batches:
+            rows.extend(pairs)
+            s.events.append(event)
     with ThreadPoolExecutor(4) as pool:
         decisions = pool.map(lambda candidate: verify(verifier, s, requested, candidate), rows)
         for (lines, req), (entry, reason, events) in zip(rows, decisions, strict=True):
