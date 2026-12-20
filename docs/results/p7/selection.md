@@ -1,0 +1,5 @@
+# P7.v1 | Question selection before generating any answers
+
+Read only the pinned retired P1, P2 and P3 question checkpoints in order. Remove the nine P5.S hashes (including M) and six P6 hashes. Keep every remaining question in an audit ledger. Preserve the historical order of selected candidates with at least one original span bound to exactly one publication. Record excluded positions, including a previously selected cross-report candidate. Questions with no such candidates stay in the exclusion ledger. Selection never depends on a target, review, score, text length, citation width or model output.
+
+Within each checkpoint order the eligible questions by ascending SHA-256 of the UTF-8 bytes of the literal prefix `P7.v1|` followed immediately by the unmodified question. Take the first two from each in that order. No substitutions. A then B on the first question of each stratum, B then A on its second. Both use the same visible input. Replay R from the same cards. Balance the location of R during admission by cycling R first, middle, last across the three strata.
