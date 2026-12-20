@@ -1,0 +1,278 @@
+{
+  "baseline_tokens": 2139183,
+  "stability": {
+    "N": {
+      "exact": 16,
+      "touched": [
+        "W12_EXT_02",
+        "W12_EXT_05",
+        "W12_EXT_07",
+        "W12_EXT_18"
+      ],
+      "same_edits": [
+        "W12_EXT_02",
+        "W12_EXT_18"
+      ]
+    },
+    "E": {
+      "exact": 15,
+      "touched": [
+        "W12_EXT_02",
+        "W12_EXT_05",
+        "W12_EXT_07",
+        "W12_EXT_18"
+      ],
+      "same_edits": [
+        "W12_EXT_18"
+      ]
+    }
+  },
+  "first": {
+    "physical": {
+      "calls": 22,
+      "tokens": 25381,
+      "model_seconds": 11.982
+    },
+    "different": [
+      "W12_EXT_02",
+      "W12_EXT_07"
+    ],
+    "same_export_different_evidence": [],
+    "truncated": 0,
+    "N": {
+      "logical": {
+        "calls": 13,
+        "tokens": 14389,
+        "model_seconds": 6.179
+      },
+      "stages": {
+        "abstain": 3,
+        "rewrite": 4,
+        "no_comparison": 9,
+        "unresolved_report_date": 2
+      },
+      "edits": [
+        "W12_EXT_02",
+        "W12_EXT_05",
+        "W12_EXT_07",
+        "W12_EXT_18"
+      ]
+    },
+    "E": {
+      "logical": {
+        "calls": 14,
+        "tokens": 16501,
+        "model_seconds": 8.754
+      },
+      "stages": {
+        "rejected": 1,
+        "rewrite": 4,
+        "no_comparison": 9,
+        "invalid_form": 1,
+        "abstain": 1,
+        "unresolved_report_date": 2
+      },
+      "edits": [
+        "W12_EXT_02",
+        "W12_EXT_05",
+        "W12_EXT_07",
+        "W12_EXT_18"
+      ]
+    }
+  },
+  "repeat": {
+    "physical": {
+      "calls": 22,
+      "tokens": 25082,
+      "model_seconds": 11.195
+    },
+    "different": [
+      "W12_EXT_07",
+      "W12_EXT_02"
+    ],
+    "same_export_different_evidence": [],
+    "truncated": 0,
+    "N": {
+      "logical": {
+        "calls": 13,
+        "tokens": 14484,
+        "model_seconds": 6.551
+      },
+      "stages": {
+        "rewrite": 4,
+        "no_comparison": 9,
+        "unresolved_report_date": 2,
+        "abstain": 2,
+        "invalid_form": 1
+      },
+      "edits": [
+        "W12_EXT_18",
+        "W12_EXT_07",
+        "W12_EXT_05",
+        "W12_EXT_02"
+      ]
+    },
+    "E": {
+      "logical": {
+        "calls": 14,
+        "tokens": 16063,
+        "model_seconds": 7.438
+      },
+      "stages": {
+        "rewrite": 4,
+        "no_comparison": 9,
+        "unresolved_report_date": 2,
+        "abstain": 1,
+        "invalid_form": 1,
+        "rejected": 1
+      },
+      "edits": [
+        "W12_EXT_18",
+        "W12_EXT_07",
+        "W12_EXT_05",
+        "W12_EXT_02"
+      ]
+    }
+  },
+  "dependency": {
+    "W12_EXT_01": {
+      "E-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "N-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "E-N": {
+        "gains": {},
+        "losses": {}
+      },
+      "fixed_group_dependency": []
+    },
+    "W12_EXT_02": {
+      "E-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "N-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "E-N": {
+        "gains": {},
+        "losses": {}
+      },
+      "fixed_group_dependency": []
+    },
+    "W12_EXT_05": {
+      "E-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "N-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "E-N": {
+        "gains": {},
+        "losses": {}
+      },
+      "fixed_group_dependency": [
+        "W12_EXT_05.n1"
+      ]
+    },
+    "W12_EXT_06": {
+      "E-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "N-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "E-N": {
+        "gains": {},
+        "losses": {}
+      },
+      "fixed_group_dependency": [
+        "W12_EXT_06.n3"
+      ]
+    },
+    "W12_EXT_07": {
+      "E-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "N-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "E-N": {
+        "gains": {},
+        "losses": {}
+      },
+      "fixed_group_dependency": []
+    },
+    "W12_EXT_10": {
+      "E-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "N-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "E-N": {
+        "gains": {},
+        "losses": {}
+      },
+      "fixed_group_dependency": []
+    },
+    "W12_EXT_14": {
+      "E-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "N-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "E-N": {
+        "gains": {},
+        "losses": {}
+      },
+      "fixed_group_dependency": []
+    },
+    "W12_EXT_15": {
+      "E-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "N-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "E-N": {
+        "gains": {},
+        "losses": {}
+      },
+      "fixed_group_dependency": []
+    },
+    "W12_EXT_18": {
+      "E-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "N-STOP": {
+        "gains": {},
+        "losses": {}
+      },
+      "E-N": {
+        "gains": {},
+        "losses": {}
+      },
+      "fixed_group_dependency": []
+    }
+  }
+}

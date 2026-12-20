@@ -1,0 +1,9 @@
+{
+  "decision": "Keep the archived comparisons. All three arms earned 34 of 72 grounded targets.",
+  "notes": [
+    "The expanded view rewrote four final sentences. Support rose on Q7 and fell on Q18. Both rewrite policies and STOP received credit for the same 34 targets after screening. No earlier sentence or exported reference changed.",
+    "Q7 illustrates a local evidence gap. The expanded view supplied the lines reporting complete resection in 75.5% and 67% of operated patients. The new comparison passed the excerpt screen. Existing sentences already covered much of this information. The rewrite left the survival interpretation less explicit and no new target passed.",
+    "Q18 illustrates a scientific risk. Genetic disruption in zebrafish and localization in rodents answer different questions. Both rewrites described a genuine difference in outcomes. The independent screen flagged that conclusion as overreach.",
+    "Six of nine comparisons had additional evidence. Only Q2 and Q7 produced different exported answers between the two rewrite policies. E repeated one of its four edits exactly. No output hit its token cap."
+  ]
+}
