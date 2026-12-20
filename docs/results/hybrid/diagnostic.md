@@ -8,7 +8,7 @@ Keep the existing control. The policy changed three of 36 answers. It earned no 
 
 A retains one draft. C omits the draft. Within each pair, the upstream path, ordered candidate pool, original scope review, ID selection, comparison and any reconsideration were fixed. A1 and C1 can append one earlier checked observation after that complete path. Neither variant can change earlier wording, order, citations or decisions. This is a test of a single terminal addition. Stratification by admission status does not isolate separate interventions at the two earlier stages.
 
-Reconstructing the earlier state from the last report or study merge, with original calls replaced by their recorded responses, reproduced 408 downstream events excluding time and the exact answers on 36 paths. Using the final answer as the earlier draft would have changed candidate membership in 31 paths. All 198 raw review facets were retained, including 19 with no IDs. Earlier prompts had no stored request hashes. The request hashes are reconstructions from frozen code. The two reads are separate same-family AI judgments. Each used independently masked order and IDs and received no run metadata. Shared answers were collapsed only within a question. Grounded credit requires each reader to identify a sufficient sentence group for a target and at least one such group per reader to pass the fresh excerpt screen in full.
+Reconstructing the earlier state from the last report or study merge, with original calls replaced by their recorded responses, reproduced 408 downstream events excluding time and the exact answers on 36 paths. Using the final answer as the earlier draft would have changed the earlier-answer flag for at least one candidate in 31 of 36 paths. Among originally eligible candidates the flag would change in 29 paths. Candidate order or IDs would change in 27 paths. The unordered sets of candidate text and ordered citations stay identical in all 36 paths. All 198 raw review facets were retained, including 19 with no IDs. Earlier prompts had no stored request hashes. The request hashes are reconstructions from frozen code. The two reads are separate same-family AI judgments. Each used independently masked order and IDs and received no run metadata. Shared answers were collapsed only within a question. Grounded credit requires each reader to identify a sufficient sentence group for a target and at least one such group per reader to pass the fresh excerpt screen in full.
 
 | Arm | EF1 grounded | EF2 grounded | Grounded | Both readers | Full sentences | At least one reader flagged attribution | Both flagged |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -41,6 +41,12 @@ Three paths had no option, two stopped, two had truncated choices, and eight fai
 
 Only path execution order was reversed. The model received unchanged candidate order, with no application-level cache. Wall times measure the intervention under concurrent load and can include server prefix reuse. Across both arms 31/36 nominated the same ID or both nominated none. Only 1/3 changed paths repeated the same answer. All three additions had identical reconstructed check requests on repeat. Two were then rejected by the final restrictions gate. This is a reason to examine the scope of that decision before spending more on candidate search.
 
+## Separate correction after unmasking
+
+In a [recorded replay](attachment.json), we applied one additional veto to the proposed last sentence. When the sentence starts with an unqualified subject such as “The investigators”, the immediately preceding sentence must cite the same single report. A missing predecessor or ambiguous source blocks the addition. A shared report still cannot prove that the same investigators or experiment are meant.
+
+The rule suppressed only EF1 C Q12 candidate C6 in both passes. It retained the Q9 and Q8 additions on the first pass. No other answer changed in the 72 records and no replacement was attempted. This replay made no model calls and received no new rating. All performance numbers above describe the original policy. The veto is isolated from the competition configuration.
+
 ## Reproduction
 
 The original worktree archives, masked packets and votes are local research data. Keep them separate from subsequent question panels. Verify frozen files and recompute the offline results using the isolated environment.
@@ -52,4 +58,7 @@ python -m scripts.hybrid_blind prepare --check
 python -m scripts.hybrid_blind support --check
 python -m scripts.hybrid_blind score --first data/hybrid/votes/first.json --second data/hybrid/votes/second.json --check
 python -m scripts.hybrid_audit
+python -m scripts.hybrid_attachment
+python -m scripts.hybrid_report
+sha256sum --quiet -c docs/results/hybrid/posthoc.sha256
 ```

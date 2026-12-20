@@ -1,0 +1,35 @@
+{
+  "first": {
+    "unchanged_controls": 33,
+    "kept": [
+      {
+        "arm": "A",
+        "qid": "W17_EXT_09",
+        "cid": "C5"
+      },
+      {
+        "arm": "C",
+        "qid": "W17_EXT_08",
+        "cid": "C4"
+      }
+    ],
+    "vetoed": [
+      {
+        "arm": "C",
+        "qid": "W17_EXT_12",
+        "cid": "C6"
+      }
+    ]
+  },
+  "repeat": {
+    "unchanged_controls": 35,
+    "kept": [],
+    "vetoed": [
+      {
+        "arm": "C",
+        "qid": "W17_EXT_12",
+        "cid": "C6"
+      }
+    ]
+  }
+}
