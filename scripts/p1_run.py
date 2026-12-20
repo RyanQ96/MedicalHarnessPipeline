@@ -140,7 +140,7 @@ def main():
 
         def record(*a, **kwargs):
             out, cost = original(*a, **kwargs)
-            calls.append(dict(usage=cost))
+            calls.append(dict(usage=cost, seconds=cost["seconds"]))
             return out, cost
 
         with patch.object(LLM, "chat", record):

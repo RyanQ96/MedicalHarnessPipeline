@@ -1,0 +1,3 @@
+# Preflight accounting erratum
+
+The original freeze is in commit f309445. The two synthetic service checks passed. When summing the checks the script omitted the event-level seconds field expected by State.cost and stopped with a KeyError. There were no panel calls, recordings, decisions or blind packets. The empty run directory was removed. The fix copies elapsed time from each synthetic check into its cost record. This is the only executable change. Retain two additional setup calls in the ledger. Their token counts are unavailable. The protocol, thresholds, checkpoint and prompts remain identical.
