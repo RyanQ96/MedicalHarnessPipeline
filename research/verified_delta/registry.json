@@ -1,0 +1,17 @@
+{
+  "requirements": ["E", "W", "T"],
+  "slots": {
+    "E": "Lab L, east plot, day 4, measured sprouting rate (%)",
+    "W": "Lab L, west plot, day 4, measured sprouting rate (%)",
+    "T": "Lab L, west plot, day 0, eligibility cut-off for prior sprouting (%)",
+    "N": "Lab L, east plot, day 4, observed sample size (seeds)",
+    "F": "Lab F, west plot, day 4, measured sprouting rate (%)"
+  },
+  "reference": {"E":"=18", "W":"=12", "T":"<12", "N":"=64", "F":"=22"},
+  "lines": {
+    "e":["E","=18"], "t":["T","<12"], "n":["N","=64"], "f":["F","=22"],
+    "x":["W","=12"], "y":["T","<12"]
+  },
+  "base": ["e", "t", "n", "f"],
+  "actions": {"d7":"x", "b2":"y", "f9":"x"}
+}
