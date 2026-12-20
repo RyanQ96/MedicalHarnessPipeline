@@ -70,7 +70,7 @@ def _launch_args(model, base, uuid):
         NCCL_SOCKET_IFNAME='lo', TORCHINDUCTOR_COMPILE_THREADS='2', NO_PROXY='127.0.0.1,localhost',
         TMPDIR=str(temp), SGLANG_CACHE_DIR=str(base / 'sg-cache'), TRITON_CACHE_DIR=str(base / 'triton'),
         TORCHINDUCTOR_CACHE_DIR=str(base / 'inductor'), CUDA_CACHE_PATH=str(base / 'cuda-cache'),
-        LIBRARY_PATH=str(STUBS),
+        LIBRARY_PATH=os.pathsep.join(map(str, (STUBS.parent, STUBS, STUBS.parents[3] / "lib"))),
     )
     port = PORTS[model]
     cmd = [sys.executable, '-B', '-m', 'sglang.launch_server', '--model-path', str(snapshot),

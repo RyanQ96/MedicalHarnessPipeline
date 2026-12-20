@@ -1,0 +1,3 @@
+# P5.M service preflight
+
+The first Qwen launch stopped at CUDA graph compilation before readiness. No probe, generation or admission request was issued. The child compiler could find the GPU driver stub but failed to resolve -lcudart. A local link test confirmed both libraries in the installed environment. Add the CUDA runtime library directory and the environment library directory to the child-only LIBRARY_PATH. Keep all model, parser, budget, prompt, schedule and admission choices unchanged. The original freeze is preserved in freeze.initial.sha256. The documented infrastructure retest is Qwen launch 2. The same environment applies to GPT launch 1.
