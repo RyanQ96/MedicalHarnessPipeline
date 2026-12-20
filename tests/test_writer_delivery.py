@@ -99,6 +99,31 @@ class WriterDelivery(unittest.TestCase):
             self.assertNotIn('Existing cross-study', str(actual.calls))
             self.assertEqual(current.evidence, ['101#a1', 'PMC900:2.s1', '101#a0'])
 
+    def test_revision_changes_only_writer_instruction(self):
+        replies = [Reply(), Reply()]
+        for rev, reply in zip(('original', 'claim_boundary'), replies, strict=True):
+            self.cfg['full_writer'].update(order='uses_first', revision=rev)
+            current = deepcopy(self.state)
+            writer.deliver(self.harness, current, backend=reply)
+            self.assertEqual(current.events[-1]['reason'], 'delivered')
+            self.assertEqual(current.events[-1]['revision'], rev)
+            self.assertEqual([tag for tag, _ in reply.calls], ['write', 'local', 'whole'])
+        before, after = (reply.calls for reply in replies)
+        self.assertEqual(before[1:], after[1:])
+        old = json.loads(before[0][1])
+        old['messages'][0]['content'] += writer.CLAIM_BOUNDARY
+        self.assertEqual(json.dumps(old, ensure_ascii=False, separators=(',', ':')).encode(), after[0][1])
+        self.assertNotEqual(before[0][1], after[0][1])
+
+    def test_invalid_revision_no_request(self):
+        for order, revision in [('uses_first', 'other'), ('text_first', 'claim_boundary')]:
+            self.cfg['full_writer'].update(order=order, revision=revision)
+            state = deepcopy(self.state)
+            writer.deliver(self.harness, state)
+            self.assertEqual(state.answer, self.state.answer)
+            self.assertTrue(state.events[-1]['fallback'])
+            self.assertEqual(state.events[-1]['attempts'], 0)
+
     def test_failure_returns_entire_original(self):
         for changes, attempts in [({'write': {'finish': 'length'}}, 1),
                                   ({'write': {'value': {'sentences': [{'text': 'Bad.', 'uses': ['U2','U2']}]}}}, 1),

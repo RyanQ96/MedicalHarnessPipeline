@@ -9,6 +9,27 @@ from . import _writer_contract as protocol, export
 from ._writer_contract import require
 
 
+CLAIM_BOUNDARY = """
+
+Organize the answer around the comparisons the question asks for. Preserve each important result as
+an independently supported statement. Before tying observations together, check that the cards for
+that sentence establish the identity, population, comparison and timing on BOTH sides. Do not borrow
+those details from the question, a different sentence, or a card you did not cite. If a result's
+subject or endpoint is defined elsewhere in its report, pair that result card with the defining card.
+If this leaves no room for another study, give that study its own sentence in a parallel form instead
+of joining the claims. Use a descriptive attribution when the study name is not established. State
+only the relationship supported by the sources: sequence is not causation, and co-reported statistics
+need not follow from one another. Keep the supported observation even if a stronger link is uncertain."""
+
+
+def instruction(option):
+    revision = option.get('revision', 'original')
+    if revision == 'original':
+        return protocol.WRITE
+    require(revision == 'claim_boundary' and option['order'] == 'uses_first', 'unknown treatment')
+    return protocol.WRITE + CLAIM_BOUNDARY
+
+
 def project(state):
     """Read exactly the single-report claims in the final state, not an earlier scope event."""
     singles, excluded, sources = [], [], {}
@@ -141,7 +162,8 @@ def deliver(harness, state, *, backend=None):
         if not payload['cards']:
             summary['reason'] = 'no_single_report'
             return
-        draft = ask('write', protocol.WRITE, payload, protocol.schema(payload, arm))
+        summary['revision'] = option.get('revision', 'original')
+        draft = ask('write', instruction(option), payload, protocol.schema(payload, arm))
         summary['field_order'] = [list(s) for s in draft['sentences']]
         summary['uses'] = [s['uses'] for s in draft['sentences']]
         phase = 'binding'
