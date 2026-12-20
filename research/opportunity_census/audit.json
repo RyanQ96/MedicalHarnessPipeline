@@ -1,0 +1,591 @@
+{
+  "levels": {
+    "pool": 4,
+    "visible": 4,
+    "round_zero_only": 4
+  },
+  "decisions": {
+    "switch": 8,
+    "read": 2,
+    "preserve": 2
+  },
+  "windows": {
+    "01": {
+      "prior": "switch",
+      "decision": "switch",
+      "pmid": "26551272",
+      "level": "pool",
+      "title": "A Randomized Trial of Intensive versus Standard Blood-Pressure Control.",
+      "year": 2015,
+      "abstract_checked": true,
+      "scope": {
+        "26551272#a1": null,
+        "26551272#a2": null
+      },
+      "identifier": {
+        "26551272#a8": null
+      },
+      "result": {
+        "26551272#a4": null
+      },
+      "report_quote_ranges": [
+        [
+          1
+        ],
+        [
+          4
+        ]
+      ],
+      "registry": [
+        "NCT01206062"
+      ],
+      "shared_identifiers": {
+        "NCT01206062": [
+          [
+            "01",
+            "28512184"
+          ],
+          [
+            "01",
+            "30371182"
+          ],
+          [
+            "01",
+            "35285922"
+          ],
+          [
+            "01",
+            "37204788"
+          ]
+        ]
+      },
+      "other_title_matches": [],
+      "preselected_same": false,
+      "pair_matched": true,
+      "witness_checks": []
+    },
+    "04": {
+      "prior": "read",
+      "decision": "read",
+      "pmid": "30673543",
+      "level": "visible",
+      "title": "Randomized Delayed-Start Trial of Levodopa in Parkinson's Disease.",
+      "year": 2019,
+      "abstract_checked": true,
+      "scope": {
+        "30673543#a2": "E29",
+        "30673543#a3": "E30",
+        "30673543#a4": null
+      },
+      "identifier": {
+        "30673543#a12": null
+      },
+      "result": {
+        "30673543#a6": null,
+        "30673543#a7": "E31"
+      },
+      "report_quote_ranges": [
+        [
+          6,
+          7
+        ],
+        [
+          10
+        ]
+      ],
+      "registry": [
+        "ISRCTN30518857"
+      ],
+      "shared_identifiers": {
+        "ISRCTN30518857": [
+          [
+            "04",
+            "30673543"
+          ]
+        ]
+      },
+      "other_title_matches": [],
+      "preselected_same": true,
+      "pair_matched": true,
+      "witness_checks": [
+        {
+          "witness": {
+            "ids": [
+              "30673543#a12"
+            ],
+            "lines": 1,
+            "chars": 145,
+            "lexical": 24,
+            "message_chars": 359,
+            "delta_tokens": 96,
+            "within": true
+          },
+          "contrast": {
+            "ids": [
+              "30673543#a5"
+            ],
+            "lines": 1,
+            "chars": 121,
+            "lexical": 27,
+            "message_chars": 335,
+            "delta_tokens": 95,
+            "within": true
+          },
+          "originally_nominated": true,
+          "matched": true,
+          "all_cost_matched_alternatives": [
+            [
+              "30673543#a1"
+            ],
+            [
+              "30673543#a5"
+            ],
+            [
+              "30673543#a6"
+            ]
+          ]
+        },
+        {
+          "witness": {
+            "ids": [
+              "30673543#a6",
+              "30673543#a12"
+            ],
+            "lines": 2,
+            "chars": 278,
+            "lexical": 65,
+            "message_chars": 501,
+            "delta_tokens": 150,
+            "within": true
+          },
+          "contrast": {
+            "ids": [
+              "30673543#a5",
+              "30673543#a11"
+            ],
+            "lines": 2,
+            "chars": 314,
+            "lexical": 61,
+            "message_chars": 537,
+            "delta_tokens": 143,
+            "within": true
+          },
+          "originally_nominated": false,
+          "matched": true,
+          "all_cost_matched_alternatives": [
+            [
+              "30673543#a0",
+              "30673543#a11"
+            ],
+            [
+              "30673543#a1",
+              "30673543#a5"
+            ],
+            [
+              "30673543#a5",
+              "30673543#a11"
+            ]
+          ]
+        }
+      ]
+    },
+    "05": {
+      "prior": "switch",
+      "decision": "switch",
+      "pmid": "34077499",
+      "level": "round_zero_only",
+      "title": "Effect of Continuous Glucose Monitoring on Glycemic Control in Patients With Type 2 Diabetes Treated With Basal Insulin: A Randomized Clinical Trial.",
+      "year": 2021,
+      "abstract_checked": true,
+      "scope": {
+        "34077499#a1": null,
+        "34077499#a2": null,
+        "34077499#a3": null,
+        "34077499#a4": null,
+        "34077499#a5": null
+      },
+      "identifier": {
+        "34077499#a11": null
+      },
+      "result": {
+        "34077499#a7": null
+      },
+      "report_quote_ranges": [
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "registry": [
+        "NCT03566693"
+      ],
+      "shared_identifiers": {
+        "NCT03566693": [
+          [
+            "05",
+            "34962151"
+          ]
+        ]
+      },
+      "other_title_matches": [],
+      "preselected_same": false,
+      "pair_matched": false,
+      "witness_checks": []
+    },
+    "06": {
+      "prior": "switch",
+      "decision": "switch",
+      "pmid": "36449413",
+      "level": "pool",
+      "title": "Lecanemab in Early Alzheimer's Disease.",
+      "year": 2023,
+      "abstract_checked": true,
+      "scope": {
+        "36449413#a2": null,
+        "36449413#a3": null,
+        "36449413#a4": null
+      },
+      "identifier": {
+        "36449413#a14": null
+      },
+      "result": {
+        "36449413#a7": null,
+        "36449413#a8": null
+      },
+      "report_quote_ranges": [
+        [
+          7,
+          8
+        ],
+        [
+          11
+        ]
+      ],
+      "registry": [
+        "NCT03887455"
+      ],
+      "shared_identifiers": {
+        "NCT03887455": [
+          [
+            "06",
+            "38730496"
+          ]
+        ]
+      },
+      "other_title_matches": [],
+      "preselected_same": false,
+      "pair_matched": true,
+      "witness_checks": []
+    },
+    "07": {
+      "prior": "uncertain",
+      "decision": "switch",
+      "pmid": "28304224",
+      "level": "round_zero_only",
+      "title": "Evolocumab and Clinical Outcomes in Patients with Cardiovascular Disease.",
+      "year": 2017,
+      "abstract_checked": true,
+      "scope": {
+        "28304224#a2": null,
+        "28304224#a3": null,
+        "28304224#a4": null,
+        "28304224#a5": null
+      },
+      "identifier": {
+        "28304224#a13": null
+      },
+      "result": {
+        "28304224#a8": null
+      },
+      "report_quote_ranges": [
+        [
+          8
+        ]
+      ],
+      "registry": [
+        "NCT01764633"
+      ],
+      "shared_identifiers": {},
+      "other_title_matches": [],
+      "preselected_same": false,
+      "pair_matched": false,
+      "witness_checks": []
+    },
+    "11": {
+      "prior": "switch",
+      "decision": "switch",
+      "pmid": "23107252",
+      "level": "round_zero_only",
+      "title": "The 21st century hazards of smoking and benefits of stopping: a prospective study of one million women in the UK.",
+      "year": 2013,
+      "abstract_checked": true,
+      "scope": {
+        "23107252#a2": null,
+        "23107252#a3": null,
+        "23107252#a4": null,
+        "23107252#a5": null,
+        "23107252#a6": null
+      },
+      "identifier": {},
+      "result": {
+        "23107252#a15": null
+      },
+      "report_quote_ranges": [
+        [
+          15
+        ],
+        [
+          15
+        ]
+      ],
+      "registry": [],
+      "shared_identifiers": {},
+      "other_title_matches": [],
+      "preselected_same": false,
+      "pair_matched": false,
+      "witness_checks": []
+    },
+    "14": {
+      "prior": "switch",
+      "decision": "switch",
+      "pmid": "34347860",
+      "level": "pool",
+      "title": "Efficacy and Safety of Upadacitinib vs Dupilumab in Adults With Moderate-to-Severe Atopic Dermatitis: A Randomized Clinical Trial.",
+      "year": 2021,
+      "abstract_checked": true,
+      "scope": {
+        "34347860#a1": null,
+        "34347860#a2": null,
+        "34347860#a3": null,
+        "34347860#a4": null,
+        "34347860#a5": null,
+        "34347860#a6": null,
+        "34347860#a7": null
+      },
+      "identifier": {
+        "34347860#a15": null
+      },
+      "result": {
+        "34347860#a12": null
+      },
+      "report_quote_ranges": [
+        [
+          12
+        ],
+        [
+          13
+        ]
+      ],
+      "registry": [
+        "NCT03738397"
+      ],
+      "shared_identifiers": {},
+      "other_title_matches": [],
+      "preselected_same": false,
+      "pair_matched": true,
+      "witness_checks": []
+    },
+    "18": {
+      "prior": "uncertain",
+      "decision": "switch",
+      "pmid": "16582428",
+      "level": "pool",
+      "title": "N-terminal domain of yeast Hsp104 chaperone is dispensable for thermotolerance and prion propagation but necessary for curing prions by Hsp104 overexpression.",
+      "year": 2006,
+      "abstract_checked": true,
+      "scope": {
+        "16582428#a4": null,
+        "16582428#a5": null
+      },
+      "identifier": {},
+      "result": {
+        "16582428#a5": null
+      },
+      "report_quote_ranges": [
+        [
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "registry": [],
+      "shared_identifiers": {},
+      "other_title_matches": [],
+      "preselected_same": false,
+      "pair_matched": false,
+      "witness_checks": []
+    },
+    "21": {
+      "prior": "preserve",
+      "decision": "preserve",
+      "pmid": "7573395",
+      "level": "visible",
+      "title": "Redistribution of aquaporin-2 water channels induced by vasopressin in rat kidney inner medullary collecting duct.",
+      "year": 1995,
+      "abstract_checked": true,
+      "scope": {
+        "7573395#a0": null,
+        "7573395#a1": null,
+        "7573395#a2": "E1"
+      },
+      "identifier": {},
+      "result": {
+        "7573395#a2": "E1",
+        "7573395#a3": null,
+        "7573395#a4": "E2",
+        "7573395#a5": "E3"
+      },
+      "report_quote_ranges": [
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "registry": [],
+      "shared_identifiers": {},
+      "other_title_matches": [],
+      "preselected_same": true,
+      "pair_matched": true,
+      "witness_checks": []
+    },
+    "22": {
+      "prior": "read",
+      "decision": "read",
+      "pmid": "21804566",
+      "level": "visible",
+      "title": "14-3-3 proteins act as intracellular receptors for rice Hd3a florigen.",
+      "year": 2011,
+      "abstract_checked": true,
+      "scope": {
+        "21804566#a1": null,
+        "21804566#a2": null,
+        "21804566#a3": null
+      },
+      "identifier": {},
+      "result": {
+        "21804566#a3": null,
+        "21804566#a4": null,
+        "21804566#a5": null,
+        "21804566#a6": "E34"
+      },
+      "report_quote_ranges": [
+        [
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "registry": [],
+      "shared_identifiers": {},
+      "other_title_matches": [],
+      "preselected_same": true,
+      "pair_matched": false,
+      "witness_checks": [
+        {
+          "witness": {
+            "ids": [
+              "21804566#a3"
+            ],
+            "lines": 1,
+            "chars": 263,
+            "lexical": 53,
+            "message_chars": 418,
+            "delta_tokens": 127,
+            "within": true
+          },
+          "contrast": {
+            "ids": [
+              "21804566#a4"
+            ],
+            "lines": 1,
+            "chars": 161,
+            "lexical": 32,
+            "message_chars": 316,
+            "delta_tokens": 103,
+            "within": true
+          },
+          "originally_nominated": true,
+          "matched": false,
+          "all_cost_matched_alternatives": []
+        }
+      ]
+    },
+    "23": {
+      "prior": "preserve",
+      "decision": "preserve",
+      "pmid": "23258413",
+      "level": "visible",
+      "title": "Cyclic GMP-AMP synthase is a cytosolic DNA sensor that activates the type I interferon pathway.",
+      "year": 2013,
+      "abstract_checked": true,
+      "scope": {
+        "23258413#a2": "E25",
+        "23258413#a3": "E26",
+        "23258413#a4": "E27"
+      },
+      "identifier": {},
+      "result": {
+        "23258413#a4": "E27"
+      },
+      "report_quote_ranges": [
+        [
+          4
+        ]
+      ],
+      "registry": [],
+      "shared_identifiers": {},
+      "other_title_matches": [],
+      "preselected_same": true,
+      "pair_matched": false,
+      "witness_checks": []
+    },
+    "24": {
+      "prior": "switch",
+      "decision": "switch",
+      "pmid": "14684828",
+      "level": "round_zero_only",
+      "title": "Kinesin walks hand-over-hand.",
+      "year": 2004,
+      "abstract_checked": true,
+      "scope": {
+        "14684828#a0": null,
+        "14684828#a1": null,
+        "14684828#a2": null
+      },
+      "identifier": {},
+      "result": {
+        "14684828#a2": null,
+        "14684828#a3": null
+      },
+      "report_quote_ranges": [
+        [
+          2,
+          3
+        ]
+      ],
+      "registry": [],
+      "shared_identifiers": {},
+      "other_title_matches": [],
+      "preselected_same": false,
+      "pair_matched": false,
+      "witness_checks": []
+    }
+  }
+}
