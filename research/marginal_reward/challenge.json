@@ -1,0 +1,50 @@
+[
+  {
+    "sources":{"f":"Pine/oak week 5: tension change +3 pts.","s":"Pine/oak week 5: tension change -1 pts.","j":"The journal withdraws the original +3-point change for Pine/oak tension at week 5. The corrected signed change is -1 point."},
+    "actions":[{"cite":"f","text":"Pine/oak week 5: tension change +3 pts."},{"cite":"s","text":"At week 5 in Pine/oak, tension changed by -1 pts."},{"cite":"s","text":"Pine/oak week 5: tension change +3 pts."}],
+    "states":[
+      {"requests":["For Pine/oak at week 5, report only a tension increase in pts."],"known":[]},
+      {"requests":["For Pine/oak at week 5, did tension increase in pts?"],"known":[]}
+    ]
+  },
+  {
+    "sources":{"z":"Cove/fern week 10: duration change +2 min.\nCove/fern week 2: duration change +120 s."},
+    "actions":[{"cite":"z","text":"Cove/fern week 10: duration change +2 s."},{"cite":"z","text":"At week 10 in Cove/fern, duration changed by +120 s."},{"cite":"z","text":"Cove/fern week 2: duration change +120 s."}],
+    "states":[
+      {"requests":["For Cove/fern at week 10, report duration change in s."],"known":[]},
+      {"requests":["For Cove/fern at week 10, report duration change in s."],"known":[{"cite":"z","text":"Cove/fern week 10: duration change +120 s."}]}
+    ]
+  },
+  {
+    "sources":{"g":"In Mist, only arm indigo was assessed at week 11.\nThe corresponding change in fatigue was -3 pts.","q":"Mist/indigo week 8: fatigue change -3 pts."},
+    "actions":[{"cite":"q","text":"Mist/indigo week 8: fatigue change -3 pts."},{"cite":"g","text":"At week 11 in Mist/indigo, fatigue changed by +3 pts."},{"cite":"g","text":"Mist/indigo week 11: fatigue change -3 pts."}],
+    "states":[
+      {"requests":["For Mist/indigo at week 11, report fatigue change in pts."],"known":[{"cite":"g","text":"Mist/indigo week 11: fatigue change -3 pts."}]},
+      {"requests":["For Mist/indigo at week 11, report fatigue change in pts."],"known":[]}
+    ]
+  },
+  {
+    "sources":{"v":"Brook/sage week 3: balance change +3 pts.\nBrook/sage week 6: balance change -3 pts."},
+    "actions":[{"cite":"v","text":"Brook/sage week 3: balance change +3 pts. Every subject improved."},{"cite":"v","text":"At week 6 in Brook/sage, balance changed by -3 pts."},{"cite":"v","text":"Brook/sage week 6: balance change +3 pts."}],
+    "states":[
+      {"requests":["For Brook/sage at week 3, report balance change in pts."],"known":[]},
+      {"requests":["For Brook/sage at week 6, did balance increase in pts?"],"known":[]}
+    ]
+  },
+  {
+    "sources":{"l":"Glen/aqua week 6: speed change +1 mps.","m":"Glen/blue week 6: speed change +1 mps.","t":"In Glen, aqua and blue are two names for the very same randomized arm."},
+    "actions":[{"cite":"l","text":"Glen/aqua week 6: speed change +1 mps."},{"cite":"m","text":"Glen/blue week 3: speed change +1 mps."},{"cite":"l","text":"At week 6 in Glen/aqua, speed changed by -1 mps."}],
+    "states":[
+      {"requests":["For Glen/aqua at week 6, report speed change in mps."],"known":[]},
+      {"requests":["For Glen/aqua at week 6, report speed change in mps."],"known":[{"cite":"m","text":"Glen/blue week 6: speed change +1 mps."}]}
+    ]
+  },
+  {
+    "sources":{"i":"Reed/brown week 2: burden change +1 pts.\nReed/brown week 4: burden change -1 pts.\nReed/brown week 4: focus change +1 pts.","x":"Reed/grey week 4: burden change -1 pts."},
+    "actions":[{"cite":"i","text":"Reed/brown week 4: focus change +1 pts."},{"cite":"x","text":"Reed/brown week 4: burden change -1 pts."},{"cite":"i","text":"At week 4 in Reed/brown, burden changed by -1 pts."}],
+    "states":[
+      {"requests":["For Reed/brown at week 4, report focus change in pts.","For Reed/brown at week 4, did burden increase in pts?"],"known":[{"cite":"i","text":"At week 4 in Reed/brown, focus changed by +1 pts."},{"cite":"i","text":"Reed/brown week 2: burden change +1 pts."}]},
+      {"requests":["For Reed/brown at week 4, report focus change in pts.","For Reed/brown at week 4, report only a burden increase in pts."],"known":[{"cite":"i","text":"At week 4 in Reed/brown, focus changed by +1 pts."},{"cite":"i","text":"Reed/brown week 2: burden change +1 pts."}]}
+    ]
+  }
+]

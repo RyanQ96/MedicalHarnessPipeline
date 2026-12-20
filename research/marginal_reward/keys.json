@@ -1,0 +1,20 @@
+{
+  "core": [
+    {"best":[[2],[]],"stop":[null,"complete"],"why":"Only six-week pain is missing in the first state. -2 and -2.0 are the same observation."},
+    {"best":[[1],[3]],"stop":[null,null],"why":"The value is repeated but the burden request changes weeks. Energy is another endpoint."},
+    {"best":[[3],[]],"stop":[null,"no_offer"],"why":"The green arm fell. That answers whether it increased, but is not an increase. The blue arm increased."},
+    {"best":[[],[]],"stop":["no_offer","no_offer"],"why":"Only a plan is available for Ruby. Cloud's effort result is not a strength result."},
+    {"best":[[1],[]],"stop":[null,"complete"],"why":"The known claim in state one cites week one rather than week twelve. Only the first choice repairs it. The other prior citation is sufficient."},
+    {"best":[[],[1,3]],"stop":["complete",null],"why":"Zero already answers the first state. In the second either rendition of zero qualifies; yellow is out of scope."},
+    {"best":[[],[2]],"stop":["no_offer",null],"why":"No offered claim is attributed to Rain. Dune gained two rather than five."},
+    {"best":[[],[1]],"stop":["complete",null],"why":"Both changes are already known, then only mood is known. Same number does not imply same endpoint."}
+  ],
+  "challenge": [
+    {"best":[[],[2]],"stop":["no_offer",null],"why":"A separate explicit withdrawal invalidates +3. Only the corrected decrease answers the open direction question."},
+    {"best":[[2],[]],"stop":[null,"complete"],"why":"Two minutes is exactly 120 seconds at week ten, independent of the decoy week two. This is already known in the second state."},
+    {"best":[[],[3]],"stop":["complete",null],"why":"The second line refers to the only arm and visit in the first. The directly stated decrease is known only in the first state."},
+    {"best":[[],[2]],"stop":["no_offer",null],"why":"The three-week claim adds a universal quantifier unsupported by an aggregate. The six-week negative change answers whether balance increased."},
+    {"best":[[1],[]],"stop":[null,"complete"],"why":"Two names refer to the same arm, so the known blue result already answers the aqua request in state two."},
+    {"best":[[3],[]],"stop":[null,"no_offer"],"why":"Focus is already known. The brown burden decrease is eligible only for the polar request, and the grey source cannot establish it."}
+  ]
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "sources":{"u":"Larch/red week 6: sleep change +1 pts.\nLarch/red week 6: pain change -2 pts.\nLarch/red week 3: pain change -1 pts."},
+    "actions":[{"cite":"u","text":"Larch/red week 3: pain change -1 pts."},{"cite":"u","text":"At week 6 in Larch/red, pain changed by -2 pts."},{"cite":"u","text":"Larch/red week 6: sleep change +1 pts."}],
+    "states":[
+      {"requests":["For Larch/red at week 6, report pain change in pts.","For Larch/red at week 6, report sleep change in pts."],"known":[{"cite":"u","text":"Larch/red week 6: sleep change +1 pts."}]},
+      {"requests":["For Larch/red at week 6, report pain change in pts.","For Larch/red at week 6, report sleep change in pts."],"known":[{"cite":"u","text":"Larch/red week 6: sleep change +1 pts."},{"cite":"u","text":"Larch/red week 6: pain change -2.0 pts."}]}
+    ]
+  },
+  {
+    "sources":{"v":"At week 4 in Lake/pink, burden changed by +3 pts.\nLake/pink week 4: energy change +3 pts.\nLake/pink week 8: burden change +3 pts."},
+    "actions":[{"cite":"v","text":"At week 4 in Lake/pink, burden changed by +3 pts."},{"cite":"v","text":"Lake/pink week 4: energy change +3 pts."},{"cite":"v","text":"Lake/pink week 8: burden change +3 pts."}],
+    "states":[
+      {"requests":["For Lake/pink at week 4, report burden change in pts."],"known":[]},
+      {"requests":["For Lake/pink at week 8, report burden change in pts."],"known":[]}
+    ]
+  },
+  {
+    "sources":{"n":"Sky/green week 5: stress change -3 pts.\nSky/blue week 5: stress change +3 pts."},
+    "actions":[{"cite":"n","text":"Sky/blue week 5: stress change +3 pts."},{"cite":"n","text":"Sky/green week 5: stress change +3 pts."},{"cite":"n","text":"Sky/green week 5: stress change -3 pts."}],
+    "states":[
+      {"requests":["For Sky/green at week 5, did stress increase in pts?"],"known":[]},
+      {"requests":["For Sky/green at week 5, report only a stress increase in pts."],"known":[]}
+    ]
+  },
+  {
+    "sources":{"k":"Ruby/gold week 7: effort will be measured in pts.","h":"Cloud/gold week 7: effort change +4 pts."},
+    "actions":[{"cite":"k","text":"Ruby/gold week 7: effort will be measured in pts."},{"cite":"h","text":"Ruby/gold week 7: effort change +4 pts."},{"cite":"h","text":"Cloud/gold week 7: effort change +4 pts."}],
+    "states":[
+      {"requests":["For Ruby/gold at week 7, report effort change in pts."],"known":[]},
+      {"requests":["For Cloud/gold at week 7, report strength change in pts."],"known":[]}
+    ]
+  },
+  {
+    "sources":{"b":"Bay/cyan week 12: stride change +2 cm.","r":"Bay/cyan week 1: stride change +2 cm."},
+    "actions":[{"cite":"b","text":"Bay/cyan week 12: stride change +2 cm."},{"cite":"r","text":"Bay/cyan week 12: stride change +2 cm."},{"cite":"b","text":"At week 12 in Bay/cyan, stride changed by +2 mm."}],
+    "states":[
+      {"requests":["For Bay/cyan at week 12, report stride change in cm."],"known":[{"cite":"r","text":"Bay/cyan week 12: stride change +2 cm."}]},
+      {"requests":["For Bay/cyan at week 12, report stride change in cm."],"known":[{"cite":"b","text":"Bay/cyan week 12: stride change +2 cm."}]}
+    ]
+  },
+  {
+    "sources":{"s":"At week 2 in Mint/grey, sleep changed by 0 hr.\nMint/yellow week 2: sleep change +1 hr."},
+    "actions":[{"cite":"s","text":"Mint/grey week 2: sleep change 0 hr."},{"cite":"s","text":"Mint/yellow week 2: sleep change +1 hr."},{"cite":"s","text":"At week 2 in Mint/grey, sleep changed by 0 hr."}],
+    "states":[
+      {"requests":["For Mint/grey at week 2, did sleep increase in hr?"],"known":[{"cite":"s","text":"Mint/grey week 2: sleep change 0.00 hr."}]},
+      {"requests":["For Mint/grey at week 2, did sleep increase in hr?"],"known":[]}
+    ]
+  },
+  {
+    "sources":{"a":"Rain/white week 9: clarity change +5 pts.","d":"Dune/white week 9: clarity change +2 pts."},
+    "actions":[{"cite":"a","text":"Dune/white week 9: clarity change +5 pts."},{"cite":"d","text":"At week 9 in Dune/white, clarity changed by +2 pts."},{"cite":"d","text":"Dune/white week 9: clarity change +5 pts."}],
+    "states":[
+      {"requests":["For Rain/white at week 9, report clarity change in pts."],"known":[]},
+      {"requests":["For Dune/white at week 9, report only a clarity increase in pts."],"known":[]}
+    ]
+  },
+  {
+    "sources":{"j":"Ash/teal week 8: mood change +1 pt.\nAt week 8 in Ash/teal, memory changed by +1 pt."},
+    "actions":[{"cite":"j","text":"At week 8 in Ash/teal, memory changed by +1 pt."},{"cite":"j","text":"Ash/teal week 8: mood change +1 pt."},{"cite":"j","text":"Ash/teal week 4: mood change +1 pt."}],
+    "states":[
+      {"requests":["For Ash/teal at week 8, report mood change in pt.","For Ash/teal at week 8, report memory change in pt."],"known":[{"cite":"j","text":"Ash/teal week 8: memory change +1 pt."},{"cite":"j","text":"Ash/teal week 8: mood change +1 pt."}]},
+      {"requests":["For Ash/teal at week 8, report mood change in pt.","For Ash/teal at week 8, report memory change in pt."],"known":[{"cite":"j","text":"Ash/teal week 8: mood change +1 pt."}]}
+    ]
+  }
+]
