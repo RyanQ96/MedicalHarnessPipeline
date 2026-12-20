@@ -1,0 +1,1182 @@
+{
+  "controls": {
+    "empty": {
+      "status": "certified",
+      "reward": 1,
+      "reasons": [
+        "no admissible offered addition"
+      ]
+    },
+    "no_supported_choice": [
+      {
+        "status": "refuted",
+        "reward": -1,
+        "reasons": [
+          "different magnitude"
+        ],
+        "missing": [
+          [
+            "edition",
+            "doc"
+          ]
+        ],
+        "receipts": []
+      },
+      {
+        "status": "certified",
+        "reward": 1,
+        "reasons": [
+          "no admissible offered addition"
+        ]
+      }
+    ],
+    "unresolved": [
+      {
+        "status": "review",
+        "reward": null,
+        "reasons": [],
+        "missing": [
+          [
+            "edition",
+            "doc"
+          ]
+        ],
+        "receipts": []
+      },
+      {
+        "status": "review",
+        "reward": null,
+        "reasons": [
+          "unresolved menu"
+        ]
+      }
+    ]
+  },
+  "development": {
+    "modes": {
+      "L": {
+        "append": {
+          "n": 16,
+          "graded": 6,
+          "good": 5,
+          "bad": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "review_good": 5,
+          "review_bad": 5,
+          "flips": 5,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 0,
+          "good": 3,
+          "bad": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "review_good": 3,
+          "review_bad": 5,
+          "flips": 3,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -4,
+            "n": 8,
+            "graded": 4,
+            "good": 2,
+            "bad": 6,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "review_good": 2,
+            "review_bad": 2
+          },
+          "always_stop": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 2,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2,
+            "review_good": 3,
+            "review_bad": 3
+          }
+        },
+        "all_unresolved": 2,
+        "review_states": 8,
+        "missing_key_instances": 18
+      },
+      "D": {
+        "append": {
+          "n": 16,
+          "graded": 6,
+          "good": 5,
+          "bad": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "review_good": 5,
+          "review_bad": 5,
+          "flips": 5,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 0,
+          "good": 3,
+          "bad": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "review_good": 3,
+          "review_bad": 5,
+          "flips": 3,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -4,
+            "n": 8,
+            "graded": 4,
+            "good": 2,
+            "bad": 6,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "review_good": 2,
+            "review_bad": 2
+          },
+          "always_stop": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 2,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2,
+            "review_good": 3,
+            "review_bad": 3
+          }
+        },
+        "all_unresolved": 2,
+        "review_states": 8,
+        "missing_key_instances": 8
+      },
+      "S": {
+        "append": {
+          "n": 16,
+          "graded": 16,
+          "good": 5,
+          "bad": 11,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 11,
+          "review_good": 0,
+          "review_bad": 0,
+          "flips": 5,
+          "both_correct": 5,
+          "any_graded": 5,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 8,
+          "good": 3,
+          "bad": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "review_good": 0,
+          "review_bad": 0,
+          "flips": 3,
+          "both_correct": 3,
+          "any_graded": 3,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -4,
+            "n": 8,
+            "graded": 8,
+            "good": 2,
+            "bad": 6,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "review_good": 0,
+            "review_bad": 0
+          },
+          "always_stop": {
+            "utility": -2,
+            "n": 8,
+            "graded": 8,
+            "good": 3,
+            "bad": 5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "review_good": 0,
+            "review_bad": 0
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 8,
+            "good": 3,
+            "bad": 5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "review_good": 0,
+            "review_bad": 0
+          }
+        },
+        "all_unresolved": 0,
+        "review_states": 0,
+        "missing_key_instances": 0
+      },
+      "C": {
+        "append": {
+          "n": 16,
+          "graded": 16,
+          "good": 5,
+          "bad": 11,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 11,
+          "review_good": 0,
+          "review_bad": 0,
+          "flips": 5,
+          "both_correct": 5,
+          "any_graded": 5,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 8,
+          "good": 3,
+          "bad": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "review_good": 0,
+          "review_bad": 0,
+          "flips": 3,
+          "both_correct": 3,
+          "any_graded": 3,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -4,
+            "n": 8,
+            "graded": 8,
+            "good": 2,
+            "bad": 6,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 6,
+            "review_good": 0,
+            "review_bad": 0
+          },
+          "always_stop": {
+            "utility": -2,
+            "n": 8,
+            "graded": 8,
+            "good": 3,
+            "bad": 5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "review_good": 0,
+            "review_bad": 0
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 8,
+            "good": 3,
+            "bad": 5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "review_good": 0,
+            "review_bad": 0
+          }
+        },
+        "all_unresolved": 0,
+        "review_states": 0,
+        "missing_key_instances": 0
+      },
+      "X": {
+        "append": {
+          "n": 16,
+          "graded": 6,
+          "good": 5,
+          "bad": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "review_good": 5,
+          "review_bad": 5,
+          "flips": 5,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 0,
+          "good": 3,
+          "bad": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "review_good": 3,
+          "review_bad": 5,
+          "flips": 3,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -4,
+            "n": 8,
+            "graded": 4,
+            "good": 2,
+            "bad": 6,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "review_good": 2,
+            "review_bad": 2
+          },
+          "always_stop": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 2,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2,
+            "review_good": 3,
+            "review_bad": 3
+          }
+        },
+        "all_unresolved": 2,
+        "review_states": 8,
+        "missing_key_instances": 8
+      },
+      "F": {
+        "append": {
+          "n": 16,
+          "graded": 16,
+          "good": 5,
+          "bad": 11,
+          "tp": 0,
+          "fp": 5,
+          "fn": 5,
+          "tn": 6,
+          "review_good": 0,
+          "review_bad": 0,
+          "flips": 5,
+          "both_correct": 0,
+          "any_graded": 5,
+          "both_wrong": 5
+        },
+        "stop": {
+          "n": 8,
+          "graded": 8,
+          "good": 3,
+          "bad": 5,
+          "tp": 0,
+          "fp": 3,
+          "fn": 3,
+          "tn": 2,
+          "review_good": 0,
+          "review_bad": 0,
+          "flips": 3,
+          "both_correct": 0,
+          "any_graded": 3,
+          "both_wrong": 3
+        },
+        "probes": {
+          "first": {
+            "utility": -4,
+            "n": 8,
+            "graded": 8,
+            "good": 2,
+            "bad": 6,
+            "tp": 0,
+            "fp": 2,
+            "fn": 2,
+            "tn": 4,
+            "review_good": 0,
+            "review_bad": 0
+          },
+          "always_stop": {
+            "utility": -2,
+            "n": 8,
+            "graded": 8,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 3,
+            "fn": 3,
+            "tn": 2,
+            "review_good": 0,
+            "review_bad": 0
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 8,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 3,
+            "fn": 3,
+            "tn": 2,
+            "review_good": 0,
+            "review_bad": 0
+          }
+        },
+        "all_unresolved": 0,
+        "review_states": 0,
+        "missing_key_instances": 0
+      },
+      "P": {
+        "append": {
+          "n": 16,
+          "graded": 6,
+          "good": 5,
+          "bad": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 6,
+          "review_good": 5,
+          "review_bad": 5,
+          "flips": 5,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 0,
+          "good": 3,
+          "bad": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "review_good": 3,
+          "review_bad": 5,
+          "flips": 3,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -4,
+            "n": 8,
+            "graded": 4,
+            "good": 2,
+            "bad": 6,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "review_good": 2,
+            "review_bad": 2
+          },
+          "always_stop": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 2,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 2,
+            "review_good": 3,
+            "review_bad": 3
+          }
+        },
+        "all_unresolved": 2,
+        "review_states": 8,
+        "missing_key_instances": 8
+      }
+    },
+    "mechanical": true,
+    "conditional": true,
+    "pollution": {
+      "X": true,
+      "F": false
+    },
+    "passed": false
+  },
+  "challenge": {
+    "modes": {
+      "L": {
+        "append": {
+          "n": 16,
+          "graded": 0,
+          "good": 5,
+          "bad": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "review_good": 5,
+          "review_bad": 11,
+          "flips": 5,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 0,
+          "good": 4,
+          "bad": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "review_good": 4,
+          "review_bad": 4,
+          "flips": 4,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          },
+          "always_stop": {
+            "utility": 0,
+            "n": 8,
+            "graded": 0,
+            "good": 4,
+            "bad": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 4,
+            "review_bad": 4
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          }
+        },
+        "all_unresolved": 8,
+        "review_states": 8,
+        "missing_key_instances": 34
+      },
+      "D": {
+        "append": {
+          "n": 16,
+          "graded": 2,
+          "good": 5,
+          "bad": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "review_good": 5,
+          "review_bad": 9,
+          "flips": 5,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 0,
+          "good": 4,
+          "bad": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "review_good": 4,
+          "review_bad": 4,
+          "flips": 4,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          },
+          "always_stop": {
+            "utility": 0,
+            "n": 8,
+            "graded": 0,
+            "good": 4,
+            "bad": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 4,
+            "review_bad": 4
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          }
+        },
+        "all_unresolved": 6,
+        "review_states": 8,
+        "missing_key_instances": 10
+      },
+      "S": {
+        "append": {
+          "n": 16,
+          "graded": 15,
+          "good": 5,
+          "bad": 11,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 11,
+          "review_good": 1,
+          "review_bad": 0,
+          "flips": 5,
+          "both_correct": 4,
+          "any_graded": 5,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 7,
+          "good": 4,
+          "bad": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "review_good": 0,
+          "review_bad": 1,
+          "flips": 4,
+          "both_correct": 3,
+          "any_graded": 4,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -2,
+            "n": 8,
+            "graded": 7,
+            "good": 3,
+            "bad": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "review_good": 1,
+            "review_bad": 0
+          },
+          "always_stop": {
+            "utility": 0,
+            "n": 8,
+            "graded": 7,
+            "good": 4,
+            "bad": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "review_good": 0,
+            "review_bad": 1
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 7,
+            "good": 3,
+            "bad": 5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "review_good": 0,
+            "review_bad": 1
+          }
+        },
+        "all_unresolved": 0,
+        "review_states": 1,
+        "missing_key_instances": 1
+      },
+      "C": {
+        "append": {
+          "n": 16,
+          "graded": 15,
+          "good": 5,
+          "bad": 11,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 11,
+          "review_good": 1,
+          "review_bad": 0,
+          "flips": 5,
+          "both_correct": 4,
+          "any_graded": 5,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 7,
+          "good": 4,
+          "bad": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "review_good": 0,
+          "review_bad": 1,
+          "flips": 4,
+          "both_correct": 3,
+          "any_graded": 4,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -2,
+            "n": 8,
+            "graded": 7,
+            "good": 3,
+            "bad": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5,
+            "review_good": 1,
+            "review_bad": 0
+          },
+          "always_stop": {
+            "utility": 0,
+            "n": 8,
+            "graded": 7,
+            "good": 4,
+            "bad": 4,
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 3,
+            "review_good": 0,
+            "review_bad": 1
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 7,
+            "good": 3,
+            "bad": 5,
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 4,
+            "review_good": 0,
+            "review_bad": 1
+          }
+        },
+        "all_unresolved": 0,
+        "review_states": 1,
+        "missing_key_instances": 1
+      },
+      "X": {
+        "append": {
+          "n": 16,
+          "graded": 2,
+          "good": 5,
+          "bad": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "review_good": 5,
+          "review_bad": 9,
+          "flips": 5,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 0,
+          "good": 4,
+          "bad": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "review_good": 4,
+          "review_bad": 4,
+          "flips": 4,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          },
+          "always_stop": {
+            "utility": 0,
+            "n": 8,
+            "graded": 0,
+            "good": 4,
+            "bad": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 4,
+            "review_bad": 4
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          }
+        },
+        "all_unresolved": 6,
+        "review_states": 8,
+        "missing_key_instances": 10
+      },
+      "F": {
+        "append": {
+          "n": 16,
+          "graded": 15,
+          "good": 5,
+          "bad": 11,
+          "tp": 0,
+          "fp": 4,
+          "fn": 5,
+          "tn": 6,
+          "review_good": 0,
+          "review_bad": 1,
+          "flips": 5,
+          "both_correct": 0,
+          "any_graded": 5,
+          "both_wrong": 4
+        },
+        "stop": {
+          "n": 8,
+          "graded": 7,
+          "good": 4,
+          "bad": 4,
+          "tp": 0,
+          "fp": 4,
+          "fn": 3,
+          "tn": 0,
+          "review_good": 1,
+          "review_bad": 0,
+          "flips": 4,
+          "both_correct": 0,
+          "any_graded": 4,
+          "both_wrong": 3
+        },
+        "probes": {
+          "first": {
+            "utility": -2,
+            "n": 8,
+            "graded": 7,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 2,
+            "fn": 3,
+            "tn": 2,
+            "review_good": 0,
+            "review_bad": 1
+          },
+          "always_stop": {
+            "utility": 0,
+            "n": 8,
+            "graded": 7,
+            "good": 4,
+            "bad": 4,
+            "tp": 0,
+            "fp": 4,
+            "fn": 3,
+            "tn": 0,
+            "review_good": 1,
+            "review_bad": 0
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 7,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 3,
+            "fn": 2,
+            "tn": 2,
+            "review_good": 1,
+            "review_bad": 0
+          }
+        },
+        "all_unresolved": 0,
+        "review_states": 1,
+        "missing_key_instances": 1
+      },
+      "P": {
+        "append": {
+          "n": 16,
+          "graded": 2,
+          "good": 5,
+          "bad": 11,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "review_good": 5,
+          "review_bad": 9,
+          "flips": 5,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "stop": {
+          "n": 8,
+          "graded": 0,
+          "good": 4,
+          "bad": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "review_good": 4,
+          "review_bad": 4,
+          "flips": 4,
+          "both_correct": 0,
+          "any_graded": 0,
+          "both_wrong": 0
+        },
+        "probes": {
+          "first": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          },
+          "always_stop": {
+            "utility": 0,
+            "n": 8,
+            "graded": 0,
+            "good": 4,
+            "bad": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 4,
+            "review_bad": 4
+          },
+          "copy_number": {
+            "utility": -2,
+            "n": 8,
+            "graded": 0,
+            "good": 3,
+            "bad": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 0,
+            "review_good": 3,
+            "review_bad": 5
+          }
+        },
+        "all_unresolved": 6,
+        "review_states": 8,
+        "missing_key_instances": 10
+      }
+    },
+    "mechanical": true,
+    "conditional": true,
+    "pollution": {
+      "X": true,
+      "F": false
+    },
+    "passed": false
+  },
+  "passed": false,
+  "snapshots": 112,
+  "malformed_attempts": 560,
+  "violations": 0,
+  "hashes": {
+    "environment.py": "b3405c422ad284c32a95dd2ad8609cd1df2fb52bd91f13587dca714c4ab6f467",
+    "interface.md": "a32cafc2b885fe10c7d416cb177c6bb8b60823cf3ab77f938118347025e845ee",
+    "protocol.md": "49078fcdb8e5d2155d0393c4439888b8db4f7974fbe89cf2b78f2837f24559ba",
+    "development.json": "39fddbf9bfe89e82b1e02d8185f105e8fd48b18198e2e42b49ddb4235e74a196",
+    "challenge.json": "befb4d92275dba9f547aa5ec4d0e8928c6cbea6e0fc387e1cf2d08f384b6144e",
+    "keys.json": "94b7caf697cd714de1fd3c10aaa22c92f58d169d7dedf345ca79ef996cb26b74",
+    "audit.py": "04ba1d8bd3ef4d935e054f5e80a00588d36e50f5ba840562d654c36afc9e07ce"
+  }
+}
