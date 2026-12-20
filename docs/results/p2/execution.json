@@ -1,0 +1,310 @@
+{
+  "accepted_events_per_anchor": {
+    "1": 57,
+    "2": 2,
+    "3": 1
+  },
+  "baseline_tokens": 2362061,
+  "first": {
+    "physical": {
+      "calls": 44,
+      "tokens": 82018,
+      "model_seconds": 30.335
+    },
+    "changed": [
+      "W14_EXT_02",
+      "W14_EXT_03",
+      "W14_EXT_06",
+      "W14_EXT_09",
+      "W14_EXT_14"
+    ],
+    "strata": {
+      "lines_only": 9,
+      "both": 6,
+      "no_extra_option": 3
+    },
+    "logical": {
+      "calls": 60,
+      "tokens": 115196,
+      "model_seconds": 34.325
+    },
+    "reused_calls": 16,
+    "lengths": 11,
+    "CAND": {
+      "logical": {
+        "calls": 25,
+        "tokens": 49749,
+        "model_seconds": 14.422
+      },
+      "edits": {
+        "W14_EXT_03": {
+          "kind": "candidate",
+          "position": 2,
+          "group": "both"
+        },
+        "W14_EXT_06": {
+          "kind": "candidate",
+          "position": 2,
+          "group": "both"
+        },
+        "W14_EXT_12": {
+          "kind": "candidate",
+          "position": 4,
+          "group": "both"
+        }
+      },
+      "funnel": {
+        "no_option": 9,
+        "insert": 3,
+        "incomplete_choice": 2,
+        "incomplete_check": 1,
+        "no_anchor": 3
+      }
+    },
+    "SOURCE": {
+      "logical": {
+        "calls": 35,
+        "tokens": 65447,
+        "model_seconds": 19.903
+      },
+      "edits": {
+        "W14_EXT_02": {
+          "kind": "source",
+          "position": 5,
+          "group": "lines_only"
+        },
+        "W14_EXT_09": {
+          "kind": "source",
+          "position": 4,
+          "group": "lines_only"
+        },
+        "W14_EXT_12": {
+          "kind": "candidate",
+          "position": 4,
+          "group": "both"
+        },
+        "W14_EXT_14": {
+          "kind": "source",
+          "position": 6,
+          "group": "lines_only"
+        }
+      },
+      "funnel": {
+        "incomplete_choice": 8,
+        "insert": 4,
+        "stop": 2,
+        "no_anchor": 3,
+        "rejected": 1
+      }
+    }
+  },
+  "repeat": {
+    "physical": {
+      "calls": 46,
+      "tokens": 84665,
+      "model_seconds": 25.596
+    },
+    "changed": [
+      "W14_EXT_16",
+      "W14_EXT_14",
+      "W14_EXT_09",
+      "W14_EXT_08",
+      "W14_EXT_06",
+      "W14_EXT_03",
+      "W14_EXT_02"
+    ],
+    "strata": {
+      "no_extra_option": 3,
+      "lines_only": 10,
+      "both": 5
+    },
+    "logical": {
+      "calls": 62,
+      "tokens": 117877,
+      "model_seconds": 29.495
+    },
+    "reused_calls": 16,
+    "lengths": 5,
+    "CAND": {
+      "logical": {
+        "calls": 24,
+        "tokens": 48370,
+        "model_seconds": 13.397
+      },
+      "edits": {
+        "W14_EXT_12": {
+          "kind": "candidate",
+          "position": 4,
+          "group": "both"
+        },
+        "W14_EXT_06": {
+          "kind": "candidate",
+          "position": 2,
+          "group": "both"
+        }
+      },
+      "funnel": {
+        "no_anchor": 3,
+        "no_option": 10,
+        "insert": 2,
+        "incomplete_check": 1,
+        "rejected": 1,
+        "incomplete_choice": 1
+      }
+    },
+    "SOURCE": {
+      "logical": {
+        "calls": 38,
+        "tokens": 69507,
+        "model_seconds": 16.098
+      },
+      "edits": {
+        "W14_EXT_16": {
+          "kind": "source",
+          "position": 2,
+          "group": "lines_only"
+        },
+        "W14_EXT_14": {
+          "kind": "source",
+          "position": 6,
+          "group": "lines_only"
+        },
+        "W14_EXT_12": {
+          "kind": "candidate",
+          "position": 4,
+          "group": "both"
+        },
+        "W14_EXT_09": {
+          "kind": "source",
+          "position": 4,
+          "group": "lines_only"
+        },
+        "W14_EXT_08": {
+          "kind": "source",
+          "position": 4,
+          "group": "lines_only"
+        },
+        "W14_EXT_06": {
+          "kind": "source",
+          "position": 2,
+          "group": "both"
+        },
+        "W14_EXT_03": {
+          "kind": "source",
+          "position": 3,
+          "group": "lines_only"
+        },
+        "W14_EXT_02": {
+          "kind": "source",
+          "position": 5,
+          "group": "lines_only"
+        }
+      },
+      "funnel": {
+        "no_anchor": 3,
+        "incomplete_choice": 3,
+        "insert": 8,
+        "stop": 4
+      }
+    }
+  },
+  "stability": {
+    "CAND": {
+      "exact": 17,
+      "touched": [
+        "W14_EXT_03",
+        "W14_EXT_06",
+        "W14_EXT_12"
+      ],
+      "repeated": [
+        "W14_EXT_06",
+        "W14_EXT_12"
+      ]
+    },
+    "SOURCE": {
+      "exact": 14,
+      "touched": [
+        "W14_EXT_02",
+        "W14_EXT_03",
+        "W14_EXT_06",
+        "W14_EXT_08",
+        "W14_EXT_09",
+        "W14_EXT_12",
+        "W14_EXT_14",
+        "W14_EXT_16"
+      ],
+      "repeated": [
+        "W14_EXT_02",
+        "W14_EXT_09",
+        "W14_EXT_12",
+        "W14_EXT_14"
+      ]
+    }
+  },
+  "identical_gaps": 13,
+  "dependency": [
+    {
+      "qid": "W14_EXT_02",
+      "policy": "SOURCE",
+      "kind": "source",
+      "position": 5,
+      "group": "lines_only",
+      "insertion_full": true,
+      "gains": {}
+    },
+    {
+      "qid": "W14_EXT_03",
+      "policy": "CAND",
+      "kind": "candidate",
+      "position": 2,
+      "group": "both",
+      "insertion_full": true,
+      "gains": {}
+    },
+    {
+      "qid": "W14_EXT_06",
+      "policy": "CAND",
+      "kind": "candidate",
+      "position": 2,
+      "group": "both",
+      "insertion_full": true,
+      "gains": {}
+    },
+    {
+      "qid": "W14_EXT_09",
+      "policy": "SOURCE",
+      "kind": "source",
+      "position": 4,
+      "group": "lines_only",
+      "insertion_full": true,
+      "gains": {}
+    },
+    {
+      "qid": "W14_EXT_12",
+      "policy": "CAND",
+      "kind": "candidate",
+      "position": 4,
+      "group": "both",
+      "insertion_full": false,
+      "gains": {}
+    },
+    {
+      "qid": "W14_EXT_12",
+      "policy": "SOURCE",
+      "kind": "candidate",
+      "position": 4,
+      "group": "both",
+      "insertion_full": false,
+      "gains": {}
+    },
+    {
+      "qid": "W14_EXT_14",
+      "policy": "SOURCE",
+      "kind": "source",
+      "position": 6,
+      "group": "lines_only",
+      "insertion_full": true,
+      "gains": {}
+    }
+  ]
+}

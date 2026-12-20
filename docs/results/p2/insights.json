@@ -1,0 +1,9 @@
+{
+  "decision": "No new grounded targets. Keep the archived answer.",
+  "notes": [
+    "All three paths earned 36 of 72 grounded targets. SOURCE inserted four sentences. Three were direct quotations at sites without a candidate alternative. They passed the citation screen. The fourth was the same partially supported candidate that CAND selected on Q12.",
+    "Q9 shows the one-sentence limit. The anchor already gave the day 21 risk ratio and confidence interval. SOURCE restored the 50% reduction definition, while the qualifying feeding population remained in a different cited line. Both readers still withheld credit.",
+    "Q2 shows a different failure. The permitted methods line specified metastatic disease. The system added follow-up and survival detail instead. Both readers identified the missing population condition. This observation cannot tell us how they would score a different answer.",
+    "Eight of fifteen SOURCE choices hit the output limit. They were left unchanged. Only 14 of 18 answers repeated exactly. The result cannot settle how well a reliable selector would use these citations."
+  ]
+}
