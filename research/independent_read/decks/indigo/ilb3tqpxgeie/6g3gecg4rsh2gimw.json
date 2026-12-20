@@ -1,0 +1,46 @@
+{
+  "card": "6g3gecg4rsh2gimw",
+  "question": "How is the flowering signal transmitted in Arabidopsis and read out at the rice shoot apex? In Arabidopsis ft-10 mutants, what effect did grafting one wild-type cotyledon have on late flowering, and how many days after grafting was a tagged FT protein seen crossing the graft junction? In rice shoot apical cells, which proteins act as intracellular receptors for Hd3a, and which gene does the resulting florigen activation complex induce?",
+  "articles": [
+    {
+      "report": "poaq67c4g",
+      "header": "Article: Tamaki S et al. 2007. Science (New York, N.Y.). \"Hd3a protein is a mobile flowering signal in rice.\" [Research Support, Non-U.S. Gov't]",
+      "material": "[o5o5vtr4] Florigen, the mobile signal that moves from an induced leaf to the shoot apex and causes flowering, has eluded identification since it was first proposed 70 years ago.\n[o76ici5v] Understanding the nature of the mobile flowering signal would provide a key insight into the molecular mechanism of floral induction.\n[iupkbqxn] Recent studies suggest that the Arabidopsis FLOWERING LOCUS T (FT) gene is a candidate for encoding florigen.\n[c24oehku] We show that the protein encoded by Hd3a, a rice ortholog of FT, moves from the leaf to the shoot apical meristem and induces flowering in rice.\n[oj2yix6f] These results suggest that the Hd3a protein may be the rice florigen."
+    },
+    {
+      "report": "uzgcnen4z",
+      "header": "Article: Notaguchi M et al. 2008. Plant & cell physiology. \"Long-distance, graft-transmissible action of Arabidopsis FLOWERING LOCUS T protein to promote flowering.\" [Research Support, Non-U.S. Gov't]",
+      "material": "[3uujneuo] It has been believed that a mobile, long-distance signal called florigen is produced in the leaf under inductive day length conditions, and is transported to the shoot apex where it triggers floral morphogenesis.\n[yn6e2yqj] Grafting experiments have shown that florigen is transmissible from a donor plant that has been subjected to inductive day length to an uninduced recipient plant.\n[zogow3fa] However, the nature of florigen has long remained elusive.\n[htidnjzb] Arabidopsis FLOWERING LOCUS T (FT) is expressed in cotyledons and leaves in response to inductive long days (LDs).\n[kicoihpm] FT protein, with a basic region/leucine zipper (bZIP) transcription factor FD, acts in the shoot apex to induce target meristem identity genes such as APETALA1 (AP1) and initiates floral morphogenesis.\n[3kt2ulli] Recent studies have provided evidence that the FT protein in Arabidopsis and corresponding proteins in other species are an important part of florigen.\n[iv6s4jmw] Our work shows that the FT activity, either from overexpressing or inducible transgenes or from the endogenous gene, to promote flowering is transmissible through a graft junction, and that an FT protein with a T7 tag is transported from a donor scion to the apical region of recipient stock plants and becomes detectable within a day or two.\n[2ghagmjx] The sequence and structure of mRNA are not of critical importance for the long-distance action of the FT gene.\n[rrt4bd7l] These observations led to the conclusion that the FT protein, but not mRNA, is the essential component of florigen."
+    },
+    {
+      "report": "xbsc24bvl",
+      "header": "Article: Takagi H et al. 2025. eLife. \"Companion cells with high florigen production express other small proteins and reveal a nitrogen-sensitive FT repressor.\"",
+      "material": "[hen53gab] In longer days, the florigen gene FLOWERING LOCUS T (FT) is induced in specific leaf phloem companion cells in Arabidopsis.\n[fkzrvahk] However, the molecular nature of these cells remains elusive.\n[nmyfibts] Here, we utilized bulk nuclei RNA-seq and single nuclei RNA (snRNA)-seq to investigate transcription in FT-expressing cells and other companion cells.\n[koprjsbj] Our bulk nuclei RNA-seq demonstrated that FT-expressing cells in cotyledons and true leaves showed differences in FT repressor gene expression.\n[5tkyazlm] Within true leaves, our snRNA-seq analysis revealed that companion cells with high FT expression form a unique cluster.\n[2vvzpecm] The cluster expresses other genes encoding small proteins, including the flowering and stem growth inducer FPF1-LIKE PROTEIN 1 (FLP1) and the anti-florigen BROTHER OF FT AND TFL1 (BFT).\n[hhjrbwl2] We also found that the promoters of FT and the genes co-expressed with FT in the cluster were enriched for the binding motif of NITRATE-INDUCIBLE GARP-TYPE TRANSCRIPTIONAL REPRESSOR 1 (NIGT1).\n[fsq2p2j5] Overexpression of NIGT1.2 and NIGT1.4 repressed FT and delayed flowering under nitrogen-rich conditions, implying the roles of NIGT1s as nitrogen-dependent FT repressors.\n[dt2nyhhw] Taken together, our results indicate that unique FT-expressing phloem cells may produce multiple systemic signals to regulate plant growth and development."
+    },
+    {
+      "report": "472nsfzdy",
+      "header": "Article: Gendron JM et al. 2023. Annual review of plant biology. \"New Horizons in Plant Photoperiodism.\" [Review, Research Support, U.S. Gov't, Non-P.H.S., Research S]",
+      "material": "[56vnvvll] Photoperiod-measuring mechanisms allow organisms to anticipate seasonal changes to align reproduction and growth with appropriate times of the year.\n[r4zlryoi] This review provides historical and modern context to studies of plant photoperiodism.\n[ebxunvnz] We describe how studies of photoperiodic flowering in plants led to the first theoretical models of photoperiod-measuring mechanisms in any organism.\n[6b3tdhx2] We discuss how more recent molecular genetic studies in Arabidopsis and rice have revisited these concepts.\n[6mqaz2ct] We then discuss how photoperiod transcriptomics provides new lessons about photoperiodic gene regulatory networks and the discovery of noncanonical photoperiod-measuring systems housed in metabolic networks of plants.\n[bhqzkj3q] This leads to an examination of nonflowering developmental processes controlled by photoperiod, including metabolism and growth.\n[equuav34] Finally, we highlight the importance of understanding photoperiodism in the context of climate change, delving into the rapid latitudinal migration of plant species and the potential role of photoperiod-measuring systems in generating photic barriers during migration."
+    },
+    {
+      "report": "e26ewuw4o",
+      "header": "Article: Nakamura Y et al. 2014. Nature communications. \"Arabidopsis florigen FT binds to diurnally oscillating phospholipids that accelerate flowering.\" [Research Support, Non-U.S. Gov't]",
+      "material": "[flzd5try] Arabidopsis FT protein is a component of florigen, which transmits photoperiodic flowering signals from leaf companion cells to the shoot apex."
+    },
+    {
+      "report": "xjhbfbbox",
+      "header": "Article: Taoka K et al. 2011. Nature. \"14-3-3 proteins act as intracellular receptors for rice Hd3a florigen.\" [Research Support, Non-U.S. Gov't]",
+      "material": "[fxnrkoft] The resultant ternary 'florigen activation complex' (FAC) induces transcription of OsMADS15, a homologue of A. thaliana APETALA1 (AP1), which leads to flowering.\n[p32bckxe] Our results indicate that 14-3-3 proteins act as intracellular receptors for florigen in shoot apical cells, and offer new approaches to manipulate flowering in various crops and trees."
+    },
+    {
+      "report": "du3ep62ht",
+      "header": "Article: Yoo SJ et al. 2013. Plant & cell physiology. \"The cotyledons produce sufficient FT protein to induce flowering: evidence from cotyledon micrografting in Arabidopsis.\" [Research Support, Non-U.S. Gov't]",
+      "material": "[6o6vx6cu] By using Cot-grafting, we found that grafting a single wild-type cotyledon onto an ft-10 mutant strongly suppressed the ft-10 late flowering phenotype.\n[6fu7s4af] Neither Y-grafting wild-type shoots nor butt-grafting wild-type roots to ft-10 plants resulted in comparably accelerated flowering in the ft-10 recipient plants. ft-10 mutants grafted with a 35S::FT cotyledon flowered as early as wild-type plants.\n[4z37xeho] These results suggest that Cot-grafting, which allows protein movement in a manner consistent with the natural flow of FT protein from the leaf to the shoot apex, can efficiently suppress the late flowering of ft-10 mutants."
+    },
+    {
+      "report": "k3jjvh54r",
+      "header": "Article: Tamaki S et al. 2015. Proceedings of the National Academy of Sciences of the United States of America. \"FT-like proteins induce transposon silencing in the shoot apex during floral induction in rice.\" [Research Support, Non-U.S. Gov't]",
+      "material": "[tltxcf3i] Here, we confirm that Hd3a coexists, in the same regions of the rice shoot apex, with the other components of the florigen activation complex and its transcriptional targets."
+    }
+  ]
+}

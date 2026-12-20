@@ -1,0 +1,56 @@
+{
+  "card": "r2sjdl42hafrjhk7",
+  "question": "How did cGAS knockdown affect IRF3 activation after DNA transfection? In a cell-free assay with mammalian cytosolic extracts, which two nucleotide substrates were used to make cGAMP, and how did DNA and RNA compare as triggers for its synthesis? During Mycobacterium tuberculosis infection, what effect did cGAS have on autophagic targeting of the bacteria?",
+  "articles": [
+    {
+      "report": "cv2cjxk6q",
+      "header": "Article: Uhlorn BL et al. 2020. Life science alliance. \"Attenuation of cGAS/STING activity during mitosis.\" [Research Support, N.I.H., Extramural, Research Support, Non-]",
+      "material": "[vhghjx2f] The innate immune system recognizes cytosolic DNA associated with microbial infections and cellular stress via the cGAS/STING pathway, leading to activation of phospho-IRF3 and downstream IFN-I and senescence responses.\n[daoht6yd] To prevent hyperactivation, cGAS/STING is presumed to be nonresponsive to chromosomal self-DNA during open mitosis, although specific regulatory mechanisms are lacking.\n[zoiw4cat] Given a role for the Golgi in STING activation, we investigated the state of the cGAS/STING pathway in interphase cells with artificially vesiculated Golgi and in cells arrested in mitosis.\n[v42wkgww] We find that whereas cGAS activity is impaired through interaction with mitotic chromosomes, Golgi integrity has little effect on the enzyme's production of cGAMP.\n[a66gjqc3] In contrast, STING activation in response to either foreign DNA (cGAS-dependent) or exogenous cGAMP is impaired by a vesiculated Golgi.\n[an4xs6wd] Overall, our data suggest a secondary means for cells to limit potentially harmful cGAS/STING responses during open mitosis via natural Golgi vesiculation.\n[hrdvixbc] (Results and Discussion > Human keratinocytes respond to foreign DNA via cGAS/STING) IRF3 phosphorylation was impaired when pGL3 was transfected after siRNA knockdown of cGAS, STING, or IRF3, confirming that HaCaT cells use the cGAS/STING pathway as the primary mechanism of activating a pIRF3 response to foreign DNA.\n[cc3onh42] (Results and Discussion > cGAS/STING activity is attenuated during mitosis) STING had a cytosolic but granular distribution in arrested cells, which did not change upon pGL3 transfection."
+    },
+    {
+      "report": "hd4jnwe5u",
+      "header": "Article: Banerjee D et al. 2021. Nature communications. \"A non-canonical, interferon-independent signaling activity of cGAMP triggers DNA damage response signaling.\" [Research Support, N.I.H., Extramural, Research Support, Non-]",
+      "material": "[4djesmnm] (Results > cGAMP activates DDR signaling) Cytosolic DNA triggers cGAS-catalyzed synthesis of the second messenger cGAMP, which subsequently activates IFN signaling."
+    },
+    {
+      "report": "o44hghtbh",
+      "header": "Article: Kemp MG et al. 2017. Journal of cell death. \"Crosstalk Between Apoptosis and Autophagy: Environmental Genotoxins, Infection, and Innate Immunity.\" [Review]",
+      "material": "[265xsfuu] (Autophagy and STING-Dependent Innate Immunity) The canonical cytosolic DNA-cGAS-cGAMP-STING-IRF3 pathway is subject to regulation by autophagic and apoptotic signaling proteins."
+    },
+    {
+      "report": "6zifzghni",
+      "header": "Article: Yu L et al. 2021. Signal transduction and targeted therapy. \"Cytosolic DNA sensing by cGAS: regulation, function, and human diseases.\" [Research Support, N.I.H., Extramural, Research Support, Non-]",
+      "material": "[aibb2zte] Sensing invasive cytosolic DNA is an integral component of innate immunity. cGAS was identified in 2013 as the major cytosolic DNA sensor that binds dsDNA to catalyze the synthesis of a special asymmetric cyclic-dinucleotide, 2'3'-cGAMP, as the secondary messenger to bind and activate STING for subsequent production of type I interferons and other immune-modulatory genes.\n[h26wbrcb] Hyperactivation of cGAS signaling contributes to autoimmune diseases but serves as an adjuvant for anticancer immune therapy.\n[ftgrdst3] On the other hand, inactivation of cGAS signaling causes deficiency to sense and clear the viral and bacterial infection and creates a tumor-prone immune microenvironment to facilitate tumor evasion of immune surveillance.\n[damymwum] Thus, cGAS activation is tightly controlled.\n[7otf3qwr] In this review, we summarize up-to-date multilayers of regulatory mechanisms governing cGAS activation, including cGAS pre- and post-translational regulations, cGAS-binding proteins, and additional cGAS regulators such as ions and small molecules.\n[lnacs4d7] We will also reveal the pathophysiological function of cGAS and its product cGAMP in human diseases.\n[u6vjyp5p] We hope to provide an up-to-date review for recent research advances of cGAS biology and cGAS-targeted therapies for human diseases.\n[gigqoiti] (Regulatory mechanisms for cGAS activity control > Regulation of cGAS activation by cGAS-binding proteins > Viral/bacterial proteins binding to cGAS in modulating cGAS activation) Given to the essential function of cGAS in sensing infection by DNA viruses, RNA viruses (such as HIV-1, dengue, Zika, CHIKV, and others, detailed below), and bacteria, these human pathogens evolve mechanisms to disable cGAS cytosolic DNA sensor function."
+    },
+    {
+      "report": "jih3mv7ln",
+      "header": "Article: Li X et al. 2025. International journal of biological sciences. \"Unlocking the Puzzle of Mammalian Transfection: The Role of the RNA-sensing-Mediated Interferon Response in the Cellular Defense Against Foreign DNA Intrusion.\" [Research Support, Non-U.S. Gov't]",
+      "material": "[js2yt2x2] By depleting IRF3/7, cGAS-STING, or RNA-sensing genes, we observed a significant increase in the transfection efficiency of the treated cells, with the most pronounced effects observed in the STING and MDA5 double-knockdown group."
+    },
+    {
+      "report": "vzzi7lt3u",
+      "header": "Article: Wu J et al. 2013. Science (New York, N.Y.). \"Cyclic GMP-AMP is an endogenous second messenger in innate immune signaling by cytosolic DNA.\" [Research Support, N.I.H., Extramural, Research Support, Non-]",
+      "material": "[fiumaihg] We found that mammalian cytosolic extracts synthesized cyclic guanosine monophosphate-adenosine monophosphate (cyclic GMP-AMP, or cGAMP) in vitro from adenosine triphosphate and guanosine triphosphate in the presence of DNA but not RNA.\n[kdv6ywud] DNA transfection or DNA virus infection of mammalian cells also triggered cGAMP production. cGAMP bound to STING, leading to the activation of IRF3 and induction of interferon-β."
+    },
+    {
+      "report": "fo6vcsjgs",
+      "header": "Article: Watson RO et al. 2015. Cell host & microbe. \"The Cytosolic Sensor cGAS Detects Mycobacterium tuberculosis DNA to Induce Type I Interferons and Activate Autophagy.\" [Research Support, N.I.H., Extramural, Research Support, Non-]",
+      "material": "[pdxoizep] Cytosolic M. tuberculosis DNA has been implicated as a trigger for IFN production, but the mechanisms remain obscure.\n[o4sw24te] Upon sensing cytosolic DNA, cGAS also activates cell-intrinsic antibacterial defenses, promoting autophagic targeting of M. tuberculosis."
+    },
+    {
+      "report": "um5pounoz",
+      "header": "Article: Sun L et al. 2013. Science (New York, N.Y.). \"Cyclic GMP-AMP synthase is a cytosolic DNA sensor that activates the type I interferon pathway.\" [Research Support, N.I.H., Extramural, Research Support, Non-]",
+      "material": "[dy7xm4m4] The presence of DNA in the cytoplasm of mammalian cells is a danger signal that triggers host immune responses such as the production of type I interferons.\n[vgpucah4] Cytosolic DNA induces interferons through the production of cyclic guanosine monophosphate-adenosine monophosphate (cyclic GMP-AMP, or cGAMP), which binds to and activates the adaptor protein STING.\n[p6wdy6dk] Through biochemical fractionation and quantitative mass spectrometry, we identified a cGAMP synthase (cGAS), which belongs to the nucleotidyltransferase family.\n[t7ldlgwp] Overexpression of cGAS activated the transcription factor IRF3 and induced interferon-β in a STING-dependent manner.\n[u3cwugw2] Knockdown of cGAS inhibited IRF3 activation and interferon-β induction by DNA transfection or DNA virus infection. cGAS bound to DNA in the cytoplasm and catalyzed cGAMP synthesis.\n[rrt5tn3y] These results indicate that cGAS is a cytosolic DNA sensor that induces interferons by producing the second messenger cGAMP."
+    },
+    {
+      "report": "iedt2rizr",
+      "header": "Article: Sun X et al. 2020. Nature communications. \"DNA-PK deficiency potentiates cGAS-mediated antiviral innate immunity.\" [Research Support, N.I.H., Extramural, Research Support, Non-]",
+      "material": "[vipn5q35] (Results > DNA-PK deficiency promotes antiviral innate immunity) Moreover, knockdown of DNA-PKcs in THP-1 cells triggers a more robust activation of the IFN signaling, as evidenced by the increased phosphorylation of TBK1 and IRF3 after VSV and HSV-1 infection compared to the control THP-1 cells (Supplementary Fig. 2d)."
+    },
+    {
+      "report": "dva5nh5wd",
+      "header": "Article: Chauvin SD et al. 2023. The Journal of biological chemistry. \"Regulation of cGAS and STING signaling during inflammation and infection.\" [Review, Research Support, N.I.H., Extramural]",
+      "material": "[bdf5yoxu] Stimulator of interferon genes (STING) is a sensor of cyclic dinucleotides including cyclic GMP-AMP, which is produced by cyclic GMP-AMP synthase (cGAS) in response to cytosolic DNA.\n[4zcvifnj] The cGAS-STING signaling pathway regulates both innate and adaptive immune responses, as well as fundamental cellular functions such as autophagy, senescence, and apoptosis.\n[peo5uoxw] Mutations leading to constitutive activation of STING cause devastating human diseases.\n[ytztpveb] Thus, the cGAS-STING pathway is of great interest because of its role in diverse cellular processes and because of the potential therapeutic implications of targeting cGAS and STING.\n[yr6677ul] Here, we review molecular and cellular mechanisms of STING signaling, and we propose a framework for understanding the immunological and other cellular functions of STING in the context of disease.\n[spxcpp7h] (Regulation of autophagy by STING) Indeed, STING-dependent autophagy degrades Mycobacterium tuberculosis (17), micronuclei or damaged DNA (63, 64), and ruptured mitochondria (65), thereby counter-regulating activation of STING by cGAS."
+    }
+  ]
+}
