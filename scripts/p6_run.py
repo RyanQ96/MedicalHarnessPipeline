@@ -7,7 +7,7 @@ import time
 from unittest.mock import patch
 from tokenizers import Tokenizer
 
-from scripts import p6_writer as w, p6_service as service, p5m_run as transport
+from scripts import p6_writer as w, p6_service as service, p6_transport as transport
 from scripts.p5_blind import load, seal, line, signature, require
 from scripts.p5m_settings import probe, REVISIONS
 from scripts.p5m_serve import CACHE
@@ -155,10 +155,11 @@ def main(check):
     rows = panel()
     if not check:
         start = time.time()
-        seal(BASE / "start.lock", dict(start=start))
+        seal(BASE / "dispatch.lock", dict(start=start))
         destinations = []
-        for stage, model in enumerate(service.STAGES, 1):
-            run_stage(stage, model, rows, destinations)
+        with patch.object(service, "BASE", service.BASE.parent / "dispatch_service"):
+            for stage, model in enumerate(service.STAGES, 1):
+                run_stage(stage, model, rows, destinations)
         seal(BASE / "timing.json", dict(start=start, wall_seconds=time.time() - start, stages=destinations))
     finalize(rows, check)
     print("Six complete output records verified", flush=True)
