@@ -1,0 +1,5033 @@
+[
+  {
+    "qid": "W16_EXT_01",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 10,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 1,
+          "split": 0,
+          "supported": 9,
+          "unsupported": 1,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_01.n2",
+          "W16_EXT_01.n3"
+        ],
+        "grounded": [
+          "W16_EXT_01.n2"
+        ],
+        "split": [],
+        "misbound_any": [
+          7
+        ],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  5,
+                  10
+                ]
+              ],
+              [
+                [
+                  1,
+                  6
+                ],
+                [
+                  6,
+                  10
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p3a1b0c162529",
+            "reasons": [
+              "The answer omits the high-risk type 2 diabetes population.",
+              "Each pair identifies EXSCEL, weekly dosing, both tests and the full composite estimate.",
+              "Either LEADER comparison identifies the nonsignificantly lower hospitalization rate with liraglutide.",
+              "The cited heart failure data cover only participants without prior heart failure."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  5,
+                  10
+                ]
+              ],
+              [
+                [
+                  1,
+                  6
+                ],
+                [
+                  6,
+                  10
+                ]
+              ],
+              []
+            ],
+            "flags": {
+              "7": "A restricted heart failure comparison is attributed to hospitalization across all EXSCEL participants."
+            },
+            "packet": "p683327dd94cd",
+            "reasons": [
+              "The answer omits LEADER’s high-risk type 2 diabetes population.",
+              "Each pair identifies EXSCEL, weekly dosing, both tests, hazard ratio, interval and superiority P.",
+              "Either LEADER identifier links liraglutide to numerically lower, nonsignificant heart failure hospitalization.",
+              "The cited event comparison excludes prior heart failure and cannot establish overall hospitalization."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly confirms the event rates, hazard ratio, confidence interval, and p-values for both noninferiority and superiority, matching every detail in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratio (0.87), 95% CI (0.78 to 0.97), P-value (0.01 for superiority), and the primary outcome definition matching the sentence, confirming all claims."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpts confirm the trial was double-blind, the primary composite outcome, event counts, percentages, hazard ratio, confidence interval, and p-values match exactly; follow-up duration and study design align with the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpts confirm exenatide was noninferior to placebo for safety (P<0.001) and not superior for efficacy (P=0.06), with hazard ratio 0.91 (95% CI 0.83–1.00), matching the sentence's claims on primary outcome, population, comparison, and statistical results."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the event rates, hazard ratio, confidence interval, and statistical results for the primary composite outcome, including noninferiority and superiority tests, matching all details in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms the sentence's claim about nonsignificant lower rates for the specified outcomes in the liraglutide group, but the primary outcome was death from cardiovascular causes, nonfatal MI, or nonfatal stroke—excluding heart failure hospitalization—so the inclusion of heart failure is not directly supported by the primary analysis."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpts show heart failure event rate was 1.0% (exenatide) vs. 1.2% (placebo), with relative risk 0.88 (0.70–1.12), indicating no significant difference."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratios and CIs for exenatide on hospitalization for heart failure by LVEF stratum, including the p-interaction, and confirms the population and trial context (EXSCEL)."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratios and CIs for NYHA class I/II (0.91, 0.65–1.27) and III/IV (1.84, 0.95–3.59) in the EXSCEL trial, including the p-interaction, confirming the sentence's claims."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both excerpts confirm the reported hazard ratios, confidence intervals, p-values, primary composite outcome definition, and trial designs for liraglutide (LEADER) and exenatide (EXSCEL), with consistent statistical findings and population descriptions."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 10,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 1,
+          "split": 0,
+          "supported": 9,
+          "unsupported": 1,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_01.n2",
+          "W16_EXT_01.n3"
+        ],
+        "grounded": [
+          "W16_EXT_01.n2"
+        ],
+        "split": [],
+        "misbound_any": [
+          7
+        ],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  5,
+                  10
+                ]
+              ],
+              [
+                [
+                  1,
+                  6
+                ],
+                [
+                  6,
+                  10
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p3a1b0c162529",
+            "reasons": [
+              "The answer omits the high-risk type 2 diabetes population.",
+              "Each pair identifies EXSCEL, weekly dosing, both tests and the full composite estimate.",
+              "Either LEADER comparison identifies the nonsignificantly lower hospitalization rate with liraglutide.",
+              "The cited heart failure data cover only participants without prior heart failure."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  5,
+                  10
+                ]
+              ],
+              [
+                [
+                  1,
+                  6
+                ],
+                [
+                  6,
+                  10
+                ]
+              ],
+              []
+            ],
+            "flags": {
+              "7": "A restricted heart failure comparison is attributed to hospitalization across all EXSCEL participants."
+            },
+            "packet": "p683327dd94cd",
+            "reasons": [
+              "The answer omits LEADER’s high-risk type 2 diabetes population.",
+              "Each pair identifies EXSCEL, weekly dosing, both tests, hazard ratio, interval and superiority P.",
+              "Either LEADER identifier links liraglutide to numerically lower, nonsignificant heart failure hospitalization.",
+              "The cited event comparison excludes prior heart failure and cannot establish overall hospitalization."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly confirms the event rates, hazard ratio, confidence interval, and p-values for both noninferiority and superiority, matching every detail in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratio (0.87), 95% CI (0.78 to 0.97), P-value (0.01 for superiority), and the primary outcome definition matching the sentence, confirming all claims."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpts confirm the trial was double-blind, the primary composite outcome, event counts, percentages, hazard ratio, confidence interval, and p-values match exactly; follow-up duration and study design align with the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpts confirm exenatide was noninferior to placebo for safety (P<0.001) and not superior for efficacy (P=0.06), with hazard ratio 0.91 (95% CI 0.83–1.00), matching the sentence's claims on primary outcome, population, comparison, and statistical results."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the event rates, hazard ratio, confidence interval, and statistical results for the primary composite outcome, including noninferiority and superiority tests, matching all details in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms the sentence's claim about nonsignificant lower rates for the specified outcomes in the liraglutide group, but the primary outcome was death from cardiovascular causes, nonfatal MI, or nonfatal stroke—excluding heart failure hospitalization—so the inclusion of heart failure is not directly supported by the primary analysis."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpts show heart failure event rate was 1.0% (exenatide) vs. 1.2% (placebo), with relative risk 0.88 (0.70–1.12), indicating no significant difference."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratios and CIs for exenatide on hospitalization for heart failure by LVEF stratum, including the p-interaction, and confirms the population and trial context (EXSCEL)."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratios and CIs for NYHA class I/II (0.91, 0.65–1.27) and III/IV (1.84, 0.95–3.59) in the EXSCEL trial, including the p-interaction, confirming the sentence's claims."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both excerpts confirm the reported hazard ratios, confidence intervals, p-values, primary composite outcome definition, and trial designs for liraglutide (LEADER) and exenatide (EXSCEL), with consistent statistical findings and population descriptions."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 10,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 1,
+          "split": 0,
+          "supported": 9,
+          "unsupported": 1,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_01.n2",
+          "W16_EXT_01.n3"
+        ],
+        "grounded": [
+          "W16_EXT_01.n2"
+        ],
+        "split": [],
+        "misbound_any": [
+          7
+        ],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  5,
+                  10
+                ]
+              ],
+              [
+                [
+                  1,
+                  6
+                ],
+                [
+                  6,
+                  10
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p3a1b0c162529",
+            "reasons": [
+              "The answer omits the high-risk type 2 diabetes population.",
+              "Each pair identifies EXSCEL, weekly dosing, both tests and the full composite estimate.",
+              "Either LEADER comparison identifies the nonsignificantly lower hospitalization rate with liraglutide.",
+              "The cited heart failure data cover only participants without prior heart failure."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [
+                [
+                  4,
+                  5
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  5,
+                  10
+                ]
+              ],
+              [
+                [
+                  1,
+                  6
+                ],
+                [
+                  6,
+                  10
+                ]
+              ],
+              []
+            ],
+            "flags": {
+              "7": "A restricted heart failure comparison is attributed to hospitalization across all EXSCEL participants."
+            },
+            "packet": "p683327dd94cd",
+            "reasons": [
+              "The answer omits LEADER’s high-risk type 2 diabetes population.",
+              "Each pair identifies EXSCEL, weekly dosing, both tests, hazard ratio, interval and superiority P.",
+              "Either LEADER identifier links liraglutide to numerically lower, nonsignificant heart failure hospitalization.",
+              "The cited event comparison excludes prior heart failure and cannot establish overall hospitalization."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly confirms the event rates, hazard ratio, confidence interval, and p-values for both noninferiority and superiority, matching every detail in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratio (0.87), 95% CI (0.78 to 0.97), P-value (0.01 for superiority), and the primary outcome definition matching the sentence, confirming all claims."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpts confirm the trial was double-blind, the primary composite outcome, event counts, percentages, hazard ratio, confidence interval, and p-values match exactly; follow-up duration and study design align with the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpts confirm exenatide was noninferior to placebo for safety (P<0.001) and not superior for efficacy (P=0.06), with hazard ratio 0.91 (95% CI 0.83–1.00), matching the sentence's claims on primary outcome, population, comparison, and statistical results."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the event rates, hazard ratio, confidence interval, and statistical results for the primary composite outcome, including noninferiority and superiority tests, matching all details in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms the sentence's claim about nonsignificant lower rates for the specified outcomes in the liraglutide group, but the primary outcome was death from cardiovascular causes, nonfatal MI, or nonfatal stroke—excluding heart failure hospitalization—so the inclusion of heart failure is not directly supported by the primary analysis."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpts show heart failure event rate was 1.0% (exenatide) vs. 1.2% (placebo), with relative risk 0.88 (0.70–1.12), indicating no significant difference."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratios and CIs for exenatide on hospitalization for heart failure by LVEF stratum, including the p-interaction, and confirms the population and trial context (EXSCEL)."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratios and CIs for NYHA class I/II (0.91, 0.65–1.27) and III/IV (1.84, 0.95–3.59) in the EXSCEL trial, including the p-interaction, confirming the sentence's claims."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both excerpts confirm the reported hazard ratios, confidence intervals, p-values, primary composite outcome definition, and trial designs for liraglutide (LEADER) and exenatide (EXSCEL), with consistent statistical findings and population descriptions."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_02",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 8,
+          "empty": 0,
+          "first": 3,
+          "second": 3,
+          "both": 3,
+          "grounded": 3,
+          "split": 0,
+          "supported": 7,
+          "unsupported": 1,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_02.n1",
+          "W16_EXT_02.n2",
+          "W16_EXT_02.n3"
+        ],
+        "grounded": [
+          "W16_EXT_02.n1",
+          "W16_EXT_02.n2",
+          "W16_EXT_02.n3"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1,
+                  8
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  8
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p7f9c8dd9ef51",
+            "reasons": [
+              "The EARLY-AF comparison identifies cryoballoon ablation for the one-year recurrence percentages.",
+              "Both STOP AF First Kaplan-Meier success estimates and timing are explicit.",
+              "The EARLY-AF summary specifies cryoballoon ablation for the serious adverse event comparison.",
+              "The answer omits that only the ablation arm underwent safety endpoint assessment."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1,
+                  8
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  8
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "pe4a5da89c24f",
+            "reasons": [
+              "The summary identifies EARLY-AF’s cryoballoon procedure alongside both recorded one-year recurrence percentages.",
+              "STOP AF First identifies both 12-month Kaplan-Meier success estimates and treatments.",
+              "EARLY-AF safety percentages combine with explicit identification of cryoballoon ablation.",
+              "The answer omits that only ablation patients were assessed for this safety endpoint."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the recurrence rates, hazard ratio, confidence interval, and p-value as stated in the sentence, with matching population (303 patients with symptomatic, paroxysmal, untreated atrial fibrillation), intervention groups, follow-up duration (1 year), and primary endpoint definition."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that 101 of 149 patients (67.8%) assigned to antiarrhythmic drugs had recurrence of atrial tachyarrhythmia at 1 year, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states the incidence of serious adverse events in both groups (5/152 [3.2%] in ablation vs. 6/151 [4.0%] in drug therapy), matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms 4.0% of patients receiving antiarrhythmic drugs experienced serious adverse events, but does not specify the total number of patients in that group; however, the sentence is supported by the cited data as the percentage is directly stated."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the Kaplan-Meier estimates of 74.6% and 45.0% at 12 months for ablation and drug therapy groups, respectively, with corresponding CIs and P<0.001, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly states 45.0% treatment success at 12 months in the drug-therapy group with 95% CI (34.6 to 54.7) and specifies the Kaplan-Meier analysis method and definition of success."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms the 1.9% primary safety endpoint rate (95% CI, 0.5 to 7.5) in the ablation group within 12 months, with two events reported, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both studies report lower atrial tachyarrhythmia recurrence with cryoballoon ablation vs. drugs at 12 months, with statistically significant hazard ratios and Kaplan-Meier estimates supporting superior efficacy of ablation as initial therapy for paroxysmal AF."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 8,
+          "empty": 0,
+          "first": 3,
+          "second": 3,
+          "both": 3,
+          "grounded": 3,
+          "split": 0,
+          "supported": 7,
+          "unsupported": 1,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_02.n1",
+          "W16_EXT_02.n2",
+          "W16_EXT_02.n3"
+        ],
+        "grounded": [
+          "W16_EXT_02.n1",
+          "W16_EXT_02.n2",
+          "W16_EXT_02.n3"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1,
+                  8
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  8
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p7f9c8dd9ef51",
+            "reasons": [
+              "The EARLY-AF comparison identifies cryoballoon ablation for the one-year recurrence percentages.",
+              "Both STOP AF First Kaplan-Meier success estimates and timing are explicit.",
+              "The EARLY-AF summary specifies cryoballoon ablation for the serious adverse event comparison.",
+              "The answer omits that only the ablation arm underwent safety endpoint assessment."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1,
+                  8
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  8
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "pe4a5da89c24f",
+            "reasons": [
+              "The summary identifies EARLY-AF’s cryoballoon procedure alongside both recorded one-year recurrence percentages.",
+              "STOP AF First identifies both 12-month Kaplan-Meier success estimates and treatments.",
+              "EARLY-AF safety percentages combine with explicit identification of cryoballoon ablation.",
+              "The answer omits that only ablation patients were assessed for this safety endpoint."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the recurrence rates, hazard ratio, confidence interval, and p-value as stated in the sentence, with matching population (303 patients with symptomatic, paroxysmal, untreated atrial fibrillation), intervention groups, follow-up duration (1 year), and primary endpoint definition."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that 101 of 149 patients (67.8%) assigned to antiarrhythmic drugs had recurrence of atrial tachyarrhythmia at 1 year, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states the incidence of serious adverse events in both groups (5/152 [3.2%] in ablation vs. 6/151 [4.0%] in drug therapy), matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms 4.0% of patients receiving antiarrhythmic drugs experienced serious adverse events, but does not specify the total number of patients in that group; however, the sentence is supported by the cited data as the percentage is directly stated."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the Kaplan-Meier estimates of 74.6% and 45.0% at 12 months for ablation and drug therapy groups, respectively, with corresponding CIs and P<0.001, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly states 45.0% treatment success at 12 months in the drug-therapy group with 95% CI (34.6 to 54.7) and specifies the Kaplan-Meier analysis method and definition of success."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms the 1.9% primary safety endpoint rate (95% CI, 0.5 to 7.5) in the ablation group within 12 months, with two events reported, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both studies report lower atrial tachyarrhythmia recurrence with cryoballoon ablation vs. drugs at 12 months, with statistically significant hazard ratios and Kaplan-Meier estimates supporting superior efficacy of ablation as initial therapy for paroxysmal AF."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 8,
+          "empty": 0,
+          "first": 3,
+          "second": 3,
+          "both": 3,
+          "grounded": 3,
+          "split": 0,
+          "supported": 7,
+          "unsupported": 1,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_02.n1",
+          "W16_EXT_02.n2",
+          "W16_EXT_02.n3"
+        ],
+        "grounded": [
+          "W16_EXT_02.n1",
+          "W16_EXT_02.n2",
+          "W16_EXT_02.n3"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1,
+                  8
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  8
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p7f9c8dd9ef51",
+            "reasons": [
+              "The EARLY-AF comparison identifies cryoballoon ablation for the one-year recurrence percentages.",
+              "Both STOP AF First Kaplan-Meier success estimates and timing are explicit.",
+              "The EARLY-AF summary specifies cryoballoon ablation for the serious adverse event comparison.",
+              "The answer omits that only the ablation arm underwent safety endpoint assessment."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1,
+                  8
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  8
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "pe4a5da89c24f",
+            "reasons": [
+              "The summary identifies EARLY-AF’s cryoballoon procedure alongside both recorded one-year recurrence percentages.",
+              "STOP AF First identifies both 12-month Kaplan-Meier success estimates and treatments.",
+              "EARLY-AF safety percentages combine with explicit identification of cryoballoon ablation.",
+              "The answer omits that only ablation patients were assessed for this safety endpoint."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the recurrence rates, hazard ratio, confidence interval, and p-value as stated in the sentence, with matching population (303 patients with symptomatic, paroxysmal, untreated atrial fibrillation), intervention groups, follow-up duration (1 year), and primary endpoint definition."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that 101 of 149 patients (67.8%) assigned to antiarrhythmic drugs had recurrence of atrial tachyarrhythmia at 1 year, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states the incidence of serious adverse events in both groups (5/152 [3.2%] in ablation vs. 6/151 [4.0%] in drug therapy), matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms 4.0% of patients receiving antiarrhythmic drugs experienced serious adverse events, but does not specify the total number of patients in that group; however, the sentence is supported by the cited data as the percentage is directly stated."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the Kaplan-Meier estimates of 74.6% and 45.0% at 12 months for ablation and drug therapy groups, respectively, with corresponding CIs and P<0.001, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly states 45.0% treatment success at 12 months in the drug-therapy group with 95% CI (34.6 to 54.7) and specifies the Kaplan-Meier analysis method and definition of success."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms the 1.9% primary safety endpoint rate (95% CI, 0.5 to 7.5) in the ablation group within 12 months, with two events reported, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both studies report lower atrial tachyarrhythmia recurrence with cryoballoon ablation vs. drugs at 12 months, with statistically significant hazard ratios and Kaplan-Meier estimates supporting superior efficacy of ablation as initial therapy for paroxysmal AF."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_03",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 2,
+          "split": 0,
+          "supported": 5,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_03.n3",
+          "W16_EXT_03.n4"
+        ],
+        "grounded": [
+          "W16_EXT_03.n3",
+          "W16_EXT_03.n4"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p5c9cffba214a",
+            "reasons": [
+              "DAPA-HF’s ejection fraction threshold of 40% or less is missing.",
+              "DELIVER’s ejection fraction threshold above 40% is missing.",
+              "DAPA-HF gives the first worsening event comparison and exact hazard ratio and interval.",
+              "DELIVER gives the worsening component, arms, hazard ratio and interval."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p986d1b2a8345",
+            "reasons": [
+              "The DAPA-HF composite result omits the ejection fraction criterion of 40% or less.",
+              "The DELIVER composite result omits the ejection fraction criterion above 40%.",
+              "DAPA-HF reports both arms and the first worsening event hazard ratio and interval.",
+              "DELIVER separates worsening heart failure from cardiovascular death with correct treatment-specific estimates."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "The excerpt explicitly states there was no evidence of effect modification by ejection fraction in the pooled analysis of DAPA-HF and DELIVER, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the same median follow-up, event rates, hazard ratio, confidence interval, and p-value as stated in the sentence, with matching population (NYHA II-IV, EF ≤40%), intervention (dapagliflozin 10 mg daily), and primary outcome definition."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports 10.0% vs 13.7% first worsening heart failure events, hazard ratio 0.70 (0.59–0.83), and confirms DAPA-HF trial context."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the primary outcome rate (16.4% vs. 19.5%), hazard ratio (0.82), 95% CI (0.73–0.92), P-value (<0.001), and follow-up duration (median 2.3 years) as stated in the sentence, with full alignment on study population, intervention, and outcome definition."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the exact percentages, hazard ratios, and confidence intervals for worsening heart failure and cardiovascular death in the DELIVER study, matching the sentence's claims precisely."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 2,
+          "split": 0,
+          "supported": 5,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_03.n3",
+          "W16_EXT_03.n4"
+        ],
+        "grounded": [
+          "W16_EXT_03.n3",
+          "W16_EXT_03.n4"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p5c9cffba214a",
+            "reasons": [
+              "DAPA-HF’s ejection fraction threshold of 40% or less is missing.",
+              "DELIVER’s ejection fraction threshold above 40% is missing.",
+              "DAPA-HF gives the first worsening event comparison and exact hazard ratio and interval.",
+              "DELIVER gives the worsening component, arms, hazard ratio and interval."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p986d1b2a8345",
+            "reasons": [
+              "The DAPA-HF composite result omits the ejection fraction criterion of 40% or less.",
+              "The DELIVER composite result omits the ejection fraction criterion above 40%.",
+              "DAPA-HF reports both arms and the first worsening event hazard ratio and interval.",
+              "DELIVER separates worsening heart failure from cardiovascular death with correct treatment-specific estimates."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "The excerpt explicitly states there was no evidence of effect modification by ejection fraction in the pooled analysis of DAPA-HF and DELIVER, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the same median follow-up, event rates, hazard ratio, confidence interval, and p-value as stated in the sentence, with matching population (NYHA II-IV, EF ≤40%), intervention (dapagliflozin 10 mg daily), and primary outcome definition."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports 10.0% vs 13.7% first worsening heart failure events, hazard ratio 0.70 (0.59–0.83), and confirms DAPA-HF trial context."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the primary outcome rate (16.4% vs. 19.5%), hazard ratio (0.82), 95% CI (0.73–0.92), P-value (<0.001), and follow-up duration (median 2.3 years) as stated in the sentence, with full alignment on study population, intervention, and outcome definition."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the exact percentages, hazard ratios, and confidence intervals for worsening heart failure and cardiovascular death in the DELIVER study, matching the sentence's claims precisely."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 2,
+          "split": 0,
+          "supported": 5,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_03.n3",
+          "W16_EXT_03.n4"
+        ],
+        "grounded": [
+          "W16_EXT_03.n3",
+          "W16_EXT_03.n4"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p5c9cffba214a",
+            "reasons": [
+              "DAPA-HF’s ejection fraction threshold of 40% or less is missing.",
+              "DELIVER’s ejection fraction threshold above 40% is missing.",
+              "DAPA-HF gives the first worsening event comparison and exact hazard ratio and interval.",
+              "DELIVER gives the worsening component, arms, hazard ratio and interval."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p986d1b2a8345",
+            "reasons": [
+              "The DAPA-HF composite result omits the ejection fraction criterion of 40% or less.",
+              "The DELIVER composite result omits the ejection fraction criterion above 40%.",
+              "DAPA-HF reports both arms and the first worsening event hazard ratio and interval.",
+              "DELIVER separates worsening heart failure from cardiovascular death with correct treatment-specific estimates."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "The excerpt explicitly states there was no evidence of effect modification by ejection fraction in the pooled analysis of DAPA-HF and DELIVER, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the same median follow-up, event rates, hazard ratio, confidence interval, and p-value as stated in the sentence, with matching population (NYHA II-IV, EF ≤40%), intervention (dapagliflozin 10 mg daily), and primary outcome definition."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports 10.0% vs 13.7% first worsening heart failure events, hazard ratio 0.70 (0.59–0.83), and confirms DAPA-HF trial context."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the primary outcome rate (16.4% vs. 19.5%), hazard ratio (0.82), 95% CI (0.73–0.92), P-value (<0.001), and follow-up duration (median 2.3 years) as stated in the sentence, with full alignment on study population, intervention, and outcome definition."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the exact percentages, hazard ratios, and confidence intervals for worsening heart failure and cardiovascular death in the DELIVER study, matching the sentence's claims precisely."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_04",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 7,
+          "empty": 0,
+          "first": 4,
+          "second": 4,
+          "both": 4,
+          "grounded": 4,
+          "split": 0,
+          "supported": 7,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 1,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 1,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_04.n1",
+          "W16_EXT_04.n2",
+          "W16_EXT_04.n3",
+          "W16_EXT_04.n4"
+        ],
+        "grounded": [
+          "W16_EXT_04.n1",
+          "W16_EXT_04.n2",
+          "W16_EXT_04.n3",
+          "W16_EXT_04.n4"
+        ],
+        "split": [],
+        "misbound_any": [
+          4
+        ],
+        "misbound_both": [
+          4
+        ],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  7
+                ]
+              ]
+            ],
+            "flags": {
+              "4": "“The trial” assigns type 2 enrollment to the preceding SWITCH 1."
+            },
+            "packet": "pfdaa7e54d048",
+            "reasons": [
+              "SWITCH 1 gives both maintenance percentages and P=.002 in type 1 diabetes.",
+              "SWITCH 2 gives both maintenance percentages and P=.35 in type 2 diabetes.",
+              "SWITCH 1 specifies treatment order, maintenance endpoint, rate ratio and interval.",
+              "SWITCH 2 specifies treatment order, maintenance endpoint, rate ratio and interval."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  7
+                ]
+              ]
+            ],
+            "flags": {
+              "4": "‘The trial’ assigns SWITCH 2’s type 2 population to SWITCH 1."
+            },
+            "packet": "p046ef198d9c2",
+            "reasons": [
+              "SWITCH 1 specifies type 1 diabetes, maintenance arm percentages and P=.002.",
+              "SWITCH 2 specifies type 2 diabetes, both maintenance percentages and nonsignificant P=.35.",
+              "SWITCH 1 gives the maintenance symptomatic rate ratio and interval by treatment.",
+              "SWITCH 2 gives the maintenance symptomatic rate ratio and interval by treatment."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports 10.3% vs 17.1% severe hypoglycemia in degludec vs glargine U100 during maintenance period with McNemar P = .002, matching sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the same proportions, CIs, P-value, and risk difference as stated in the sentence, confirming all numerical and statistical details from the SWITCH 1 trial's maintenance period analysis."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the rate ratio of 0.89 (95% CI, 0.85–0.94) for overall symptomatic hypoglycemia during the maintenance period in the SWITCH 1 trial comparing insulin degludec to insulin glargine U100, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 confirms enrollment of adults with type 2 diabetes and at least one hypoglycemia risk factor in a randomized crossover trial, matching all elements of the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the 1.6% vs 2.4% severe hypoglycemia rates in the maintenance period for insulin degludec vs glargine U100, with P = .35, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the same proportions, CIs, P-value, and risk difference as stated in the sentence, confirming all numerical and methodological details from the SWITCH 2 trial."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the rate ratio of 0.70 (95% CI, 0.61–0.80) for overall symptomatic hypoglycemia during the maintenance period in the SWITCH 2 trial, comparing insulin degludec to insulin glargine U100, with precise data on rates and confidence intervals."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 7,
+          "empty": 0,
+          "first": 4,
+          "second": 4,
+          "both": 4,
+          "grounded": 4,
+          "split": 0,
+          "supported": 7,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 1,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 1,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_04.n1",
+          "W16_EXT_04.n2",
+          "W16_EXT_04.n3",
+          "W16_EXT_04.n4"
+        ],
+        "grounded": [
+          "W16_EXT_04.n1",
+          "W16_EXT_04.n2",
+          "W16_EXT_04.n3",
+          "W16_EXT_04.n4"
+        ],
+        "split": [],
+        "misbound_any": [
+          4
+        ],
+        "misbound_both": [
+          4
+        ],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  7
+                ]
+              ]
+            ],
+            "flags": {
+              "4": "“The trial” assigns type 2 enrollment to the preceding SWITCH 1."
+            },
+            "packet": "pfdaa7e54d048",
+            "reasons": [
+              "SWITCH 1 gives both maintenance percentages and P=.002 in type 1 diabetes.",
+              "SWITCH 2 gives both maintenance percentages and P=.35 in type 2 diabetes.",
+              "SWITCH 1 specifies treatment order, maintenance endpoint, rate ratio and interval.",
+              "SWITCH 2 specifies treatment order, maintenance endpoint, rate ratio and interval."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  7
+                ]
+              ]
+            ],
+            "flags": {
+              "4": "‘The trial’ assigns SWITCH 2’s type 2 population to SWITCH 1."
+            },
+            "packet": "p046ef198d9c2",
+            "reasons": [
+              "SWITCH 1 specifies type 1 diabetes, maintenance arm percentages and P=.002.",
+              "SWITCH 2 specifies type 2 diabetes, both maintenance percentages and nonsignificant P=.35.",
+              "SWITCH 1 gives the maintenance symptomatic rate ratio and interval by treatment.",
+              "SWITCH 2 gives the maintenance symptomatic rate ratio and interval by treatment."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports 10.3% vs 17.1% severe hypoglycemia in degludec vs glargine U100 during maintenance period with McNemar P = .002, matching sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the same proportions, CIs, P-value, and risk difference as stated in the sentence, confirming all numerical and statistical details from the SWITCH 1 trial's maintenance period analysis."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the rate ratio of 0.89 (95% CI, 0.85–0.94) for overall symptomatic hypoglycemia during the maintenance period in the SWITCH 1 trial comparing insulin degludec to insulin glargine U100, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 confirms enrollment of adults with type 2 diabetes and at least one hypoglycemia risk factor in a randomized crossover trial, matching all elements of the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the 1.6% vs 2.4% severe hypoglycemia rates in the maintenance period for insulin degludec vs glargine U100, with P = .35, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the same proportions, CIs, P-value, and risk difference as stated in the sentence, confirming all numerical and methodological details from the SWITCH 2 trial."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the rate ratio of 0.70 (95% CI, 0.61–0.80) for overall symptomatic hypoglycemia during the maintenance period in the SWITCH 2 trial, comparing insulin degludec to insulin glargine U100, with precise data on rates and confidence intervals."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 7,
+          "empty": 0,
+          "first": 4,
+          "second": 4,
+          "both": 4,
+          "grounded": 4,
+          "split": 0,
+          "supported": 7,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 1,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 1,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_04.n1",
+          "W16_EXT_04.n2",
+          "W16_EXT_04.n3",
+          "W16_EXT_04.n4"
+        ],
+        "grounded": [
+          "W16_EXT_04.n1",
+          "W16_EXT_04.n2",
+          "W16_EXT_04.n3",
+          "W16_EXT_04.n4"
+        ],
+        "split": [],
+        "misbound_any": [
+          4
+        ],
+        "misbound_both": [
+          4
+        ],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  7
+                ]
+              ]
+            ],
+            "flags": {
+              "4": "“The trial” assigns type 2 enrollment to the preceding SWITCH 1."
+            },
+            "packet": "pfdaa7e54d048",
+            "reasons": [
+              "SWITCH 1 gives both maintenance percentages and P=.002 in type 1 diabetes.",
+              "SWITCH 2 gives both maintenance percentages and P=.35 in type 2 diabetes.",
+              "SWITCH 1 specifies treatment order, maintenance endpoint, rate ratio and interval.",
+              "SWITCH 2 specifies treatment order, maintenance endpoint, rate ratio and interval."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  7
+                ]
+              ]
+            ],
+            "flags": {
+              "4": "‘The trial’ assigns SWITCH 2’s type 2 population to SWITCH 1."
+            },
+            "packet": "p046ef198d9c2",
+            "reasons": [
+              "SWITCH 1 specifies type 1 diabetes, maintenance arm percentages and P=.002.",
+              "SWITCH 2 specifies type 2 diabetes, both maintenance percentages and nonsignificant P=.35.",
+              "SWITCH 1 gives the maintenance symptomatic rate ratio and interval by treatment.",
+              "SWITCH 2 gives the maintenance symptomatic rate ratio and interval by treatment."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports 10.3% vs 17.1% severe hypoglycemia in degludec vs glargine U100 during maintenance period with McNemar P = .002, matching sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the same proportions, CIs, P-value, and risk difference as stated in the sentence, confirming all numerical and statistical details from the SWITCH 1 trial's maintenance period analysis."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the rate ratio of 0.89 (95% CI, 0.85–0.94) for overall symptomatic hypoglycemia during the maintenance period in the SWITCH 1 trial comparing insulin degludec to insulin glargine U100, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 confirms enrollment of adults with type 2 diabetes and at least one hypoglycemia risk factor in a randomized crossover trial, matching all elements of the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the 1.6% vs 2.4% severe hypoglycemia rates in the maintenance period for insulin degludec vs glargine U100, with P = .35, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the same proportions, CIs, P-value, and risk difference as stated in the sentence, confirming all numerical and methodological details from the SWITCH 2 trial."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the rate ratio of 0.70 (95% CI, 0.61–0.80) for overall symptomatic hypoglycemia during the maintenance period in the SWITCH 2 trial, comparing insulin degludec to insulin glargine U100, with precise data on rates and confidence intervals."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_05",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 8,
+          "empty": 0,
+          "first": 1,
+          "second": 1,
+          "both": 1,
+          "grounded": 1,
+          "split": 0,
+          "supported": 8,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_05.n3"
+        ],
+        "grounded": [
+          "W16_EXT_05.n3"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1,
+                  2
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p977c35ad2719",
+            "reasons": [
+              "The recurrence analysis never identifies trimethoprim-sulfamethoxazole.",
+              "The infant trial intervention is never described as continuous antibiotic prophylaxis.",
+              "The pediatric placebo-controlled trial context accompanies RIVUR’s exact scarring percentages and nonsignificance.",
+              "Only the placebo comparison specifies antibiotics, leaving PREDICT’s prophylaxis unspecified."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1,
+                  2
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p985dec94c3ec",
+            "reasons": [
+              "The recurrence comparison never names trimethoprim-sulfamethoxazole.",
+              "The infant comparison never specifies continuous antibiotic prophylaxis.",
+              "The pediatric placebo trial context and RIVUR statement establish both rates and nonsignificance.",
+              "PREDICT’s prophylaxis is unspecified. Antibiotics are mentioned only for the placebo comparison."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratio (0.50; 95% CI, 0.34 to 0.74) and confirms the 50% risk reduction in recurrent UTIs with prophylaxis vs. placebo, matching the sentence's key claims including population, trial design, and statistical results."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports identical renal scarring rates (11.9% vs. 10.2%) and states no significant difference between groups, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms hazard ratio (0.55), 95% CI (0.35 to 0.86), and population (infants 1–5 months with high-grade reflux) for reduced first UTI risk with prophylaxis."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "The excerpt explicitly states that the incidence of new kidney scars at 24 months did not differ substantially between the prophylaxis and untreated groups, directly supporting the assertion."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports 31 of 146 in prophylaxis group and 52 of 146 in untreated group had a first UTI, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 explicitly states enrollment of infants 1 to 5 months with grade III to V VUR and no prior UTIs, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports p=0.88 for final scar severity and p=0.53 for change from baseline between groups, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly states that incidence of new kidney scars and estimated GFR at 24 months did not differ substantially between prophylaxis and untreated groups, matching the sentence exactly."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 8,
+          "empty": 0,
+          "first": 1,
+          "second": 1,
+          "both": 1,
+          "grounded": 1,
+          "split": 0,
+          "supported": 8,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_05.n3"
+        ],
+        "grounded": [
+          "W16_EXT_05.n3"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1,
+                  2
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p977c35ad2719",
+            "reasons": [
+              "The recurrence analysis never identifies trimethoprim-sulfamethoxazole.",
+              "The infant trial intervention is never described as continuous antibiotic prophylaxis.",
+              "The pediatric placebo-controlled trial context accompanies RIVUR’s exact scarring percentages and nonsignificance.",
+              "Only the placebo comparison specifies antibiotics, leaving PREDICT’s prophylaxis unspecified."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1,
+                  2
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p985dec94c3ec",
+            "reasons": [
+              "The recurrence comparison never names trimethoprim-sulfamethoxazole.",
+              "The infant comparison never specifies continuous antibiotic prophylaxis.",
+              "The pediatric placebo trial context and RIVUR statement establish both rates and nonsignificance.",
+              "PREDICT’s prophylaxis is unspecified. Antibiotics are mentioned only for the placebo comparison."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratio (0.50; 95% CI, 0.34 to 0.74) and confirms the 50% risk reduction in recurrent UTIs with prophylaxis vs. placebo, matching the sentence's key claims including population, trial design, and statistical results."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports identical renal scarring rates (11.9% vs. 10.2%) and states no significant difference between groups, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms hazard ratio (0.55), 95% CI (0.35 to 0.86), and population (infants 1–5 months with high-grade reflux) for reduced first UTI risk with prophylaxis."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "The excerpt explicitly states that the incidence of new kidney scars at 24 months did not differ substantially between the prophylaxis and untreated groups, directly supporting the assertion."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports 31 of 146 in prophylaxis group and 52 of 146 in untreated group had a first UTI, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 explicitly states enrollment of infants 1 to 5 months with grade III to V VUR and no prior UTIs, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports p=0.88 for final scar severity and p=0.53 for change from baseline between groups, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly states that incidence of new kidney scars and estimated GFR at 24 months did not differ substantially between prophylaxis and untreated groups, matching the sentence exactly."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 8,
+          "empty": 0,
+          "first": 1,
+          "second": 1,
+          "both": 1,
+          "grounded": 1,
+          "split": 0,
+          "supported": 8,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_05.n3"
+        ],
+        "grounded": [
+          "W16_EXT_05.n3"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1,
+                  2
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p977c35ad2719",
+            "reasons": [
+              "The recurrence analysis never identifies trimethoprim-sulfamethoxazole.",
+              "The infant trial intervention is never described as continuous antibiotic prophylaxis.",
+              "The pediatric placebo-controlled trial context accompanies RIVUR’s exact scarring percentages and nonsignificance.",
+              "Only the placebo comparison specifies antibiotics, leaving PREDICT’s prophylaxis unspecified."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1,
+                  2
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p985dec94c3ec",
+            "reasons": [
+              "The recurrence comparison never names trimethoprim-sulfamethoxazole.",
+              "The infant comparison never specifies continuous antibiotic prophylaxis.",
+              "The pediatric placebo trial context and RIVUR statement establish both rates and nonsignificance.",
+              "PREDICT’s prophylaxis is unspecified. Antibiotics are mentioned only for the placebo comparison."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hazard ratio (0.50; 95% CI, 0.34 to 0.74) and confirms the 50% risk reduction in recurrent UTIs with prophylaxis vs. placebo, matching the sentence's key claims including population, trial design, and statistical results."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports identical renal scarring rates (11.9% vs. 10.2%) and states no significant difference between groups, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms hazard ratio (0.55), 95% CI (0.35 to 0.86), and population (infants 1–5 months with high-grade reflux) for reduced first UTI risk with prophylaxis."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "The excerpt explicitly states that the incidence of new kidney scars at 24 months did not differ substantially between the prophylaxis and untreated groups, directly supporting the assertion."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports 31 of 146 in prophylaxis group and 52 of 146 in untreated group had a first UTI, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 explicitly states enrollment of infants 1 to 5 months with grade III to V VUR and no prior UTIs, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports p=0.88 for final scar severity and p=0.53 for change from baseline between groups, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly states that incidence of new kidney scars and estimated GFR at 24 months did not differ substantially between prophylaxis and untreated groups, matching the sentence exactly."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_06",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 0,
+          "second": 0,
+          "both": 0,
+          "grounded": 0,
+          "split": 0,
+          "supported": 5,
+          "unsupported": 0,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [],
+        "grounded": [],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "flags": {},
+            "packet": "pd999a8cb1e88",
+            "reasons": [
+              "The 88.2% and 85.8% pair lacks a clear link to 2011.",
+              "The 87.7% and 86.8% pair lacks a clear link to 2012.",
+              "No study label ties 92.1% and 89.8% to the 2011 trial.",
+              "No study label ties 91.7% and 90.6% to the 2012 trial."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "flags": {},
+            "packet": "pb993849c69b6",
+            "reasons": [
+              "The exact 88.2% and 85.8% comparison lacks a 2011 trial identifier.",
+              "The exact modified intention-to-treat rates are never explicitly linked to the multinational trial.",
+              "The 92.1% and 89.8% per-protocol comparison has no identifiable 2011 antecedent.",
+              "The joint summary leaves the 91.7% and 90.6% pair unattributed by trial."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms noninferior clinical cure rates in modified intention-to-treat analysis: 88.2% (fidaxomicin) vs 85.8% (vancomycin), matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms fidaxomicin's clinical cure rate (92.1%) was noninferior to vancomycin (89.8%) in the per-protocol analysis, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly confirms the clinical cure rates (87.7% vs 86.8%), sample sizes (252 vs 257), and the one-sided 97.5% CI of -4.9% in the mITT population, fully supporting all claims in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly supports all claims: per-protocol population size (216 fidaxomicin, 235 vancomycin), clinical cure rates (91.7% vs 90.6%), and non-inferiority with one-sided 97.5% CI of -4.3%."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both trials report noninferior clinical cure rates for fidaxomicin vs vancomycin in mITT and per-protocol analyses, with rates matching the sentence: r1 (88.2% vs 85.8% mITT; 92.1% vs 89.8% PP), r2 (87.7% vs 86.8% mITT; 92% vs 90% PP)."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 0,
+          "second": 0,
+          "both": 0,
+          "grounded": 0,
+          "split": 0,
+          "supported": 5,
+          "unsupported": 0,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [],
+        "grounded": [],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "flags": {},
+            "packet": "pd999a8cb1e88",
+            "reasons": [
+              "The 88.2% and 85.8% pair lacks a clear link to 2011.",
+              "The 87.7% and 86.8% pair lacks a clear link to 2012.",
+              "No study label ties 92.1% and 89.8% to the 2011 trial.",
+              "No study label ties 91.7% and 90.6% to the 2012 trial."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "flags": {},
+            "packet": "pb993849c69b6",
+            "reasons": [
+              "The exact 88.2% and 85.8% comparison lacks a 2011 trial identifier.",
+              "The exact modified intention-to-treat rates are never explicitly linked to the multinational trial.",
+              "The 92.1% and 89.8% per-protocol comparison has no identifiable 2011 antecedent.",
+              "The joint summary leaves the 91.7% and 90.6% pair unattributed by trial."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms noninferior clinical cure rates in modified intention-to-treat analysis: 88.2% (fidaxomicin) vs 85.8% (vancomycin), matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms fidaxomicin's clinical cure rate (92.1%) was noninferior to vancomycin (89.8%) in the per-protocol analysis, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly confirms the clinical cure rates (87.7% vs 86.8%), sample sizes (252 vs 257), and the one-sided 97.5% CI of -4.9% in the mITT population, fully supporting all claims in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly supports all claims: per-protocol population size (216 fidaxomicin, 235 vancomycin), clinical cure rates (91.7% vs 90.6%), and non-inferiority with one-sided 97.5% CI of -4.3%."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both trials report noninferior clinical cure rates for fidaxomicin vs vancomycin in mITT and per-protocol analyses, with rates matching the sentence: r1 (88.2% vs 85.8% mITT; 92.1% vs 89.8% PP), r2 (87.7% vs 86.8% mITT; 92% vs 90% PP)."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 0,
+          "second": 0,
+          "both": 0,
+          "grounded": 0,
+          "split": 0,
+          "supported": 5,
+          "unsupported": 0,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [],
+        "grounded": [],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "flags": {},
+            "packet": "pd999a8cb1e88",
+            "reasons": [
+              "The 88.2% and 85.8% pair lacks a clear link to 2011.",
+              "The 87.7% and 86.8% pair lacks a clear link to 2012.",
+              "No study label ties 92.1% and 89.8% to the 2011 trial.",
+              "No study label ties 91.7% and 90.6% to the 2012 trial."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [],
+              []
+            ],
+            "flags": {},
+            "packet": "pb993849c69b6",
+            "reasons": [
+              "The exact 88.2% and 85.8% comparison lacks a 2011 trial identifier.",
+              "The exact modified intention-to-treat rates are never explicitly linked to the multinational trial.",
+              "The 92.1% and 89.8% per-protocol comparison has no identifiable 2011 antecedent.",
+              "The joint summary leaves the 91.7% and 90.6% pair unattributed by trial."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms noninferior clinical cure rates in modified intention-to-treat analysis: 88.2% (fidaxomicin) vs 85.8% (vancomycin), matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms fidaxomicin's clinical cure rate (92.1%) was noninferior to vancomycin (89.8%) in the per-protocol analysis, matching the sentence exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly confirms the clinical cure rates (87.7% vs 86.8%), sample sizes (252 vs 257), and the one-sided 97.5% CI of -4.9% in the mITT population, fully supporting all claims in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly supports all claims: per-protocol population size (216 fidaxomicin, 235 vancomycin), clinical cure rates (91.7% vs 90.6%), and non-inferiority with one-sided 97.5% CI of -4.3%."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both trials report noninferior clinical cure rates for fidaxomicin vs vancomycin in mITT and per-protocol analyses, with rates matching the sentence: r1 (88.2% vs 85.8% mITT; 92.1% vs 89.8% PP), r2 (87.7% vs 86.8% mITT; 92% vs 90% PP)."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_07",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 3,
+          "second": 3,
+          "both": 3,
+          "grounded": 3,
+          "split": 0,
+          "supported": 5,
+          "unsupported": 0,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 1,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 1,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_07.n1",
+          "W16_EXT_07.n2",
+          "W16_EXT_07.n4"
+        ],
+        "grounded": [
+          "W16_EXT_07.n1",
+          "W16_EXT_07.n2",
+          "W16_EXT_07.n4"
+        ],
+        "split": [],
+        "misbound_any": [
+          3
+        ],
+        "misbound_both": [
+          3
+        ],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1,
+                  5
+                ]
+              ],
+              [
+                [
+                  2,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  4
+                ]
+              ]
+            ],
+            "flags": {
+              "3": "“This trial” assigns HARMONIE’s standard-care hospitalization result to MELODY."
+            },
+            "packet": "pa9a5b5c04a04",
+            "reasons": [
+              "The preterm estimate and interval accompany explicit exclusion of no effect.",
+              "MELODY’s estimate combines with the population, 150-day window and null interpretation.",
+              "The 83.2% estimate follows MELODY and lacks an explicit interval interpretation.",
+              "HARMONIE identifies the standard-care comparison, very severe endpoint, efficacy and interval."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1,
+                  5
+                ]
+              ],
+              [
+                [
+                  2,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  4
+                ]
+              ]
+            ],
+            "flags": {
+              "3": "‘This trial’ assigns HARMONIE’s standard-care result to the preceding placebo-controlled MELODY trial."
+            },
+            "packet": "p9f2f647c7533",
+            "reasons": [
+              "Preterm efficacy and interval combine with explicit exclusion of no effect through day 150.",
+              "MELODY estimates combine with the population, 150-day window and explicit inclusion of zero.",
+              "The standard-care estimate follows MELODY and lacks an explicit no-effect interpretation.",
+              "HARMONIE specifies very severe disease, standard care and the correct efficacy and interval."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hospitalization rates (0.8% vs. 4.1%), the 78.4% reduction, 95% CI (51.9 to 90.3), P<0.001, and the 150-day follow-up period, matching all details in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms 6/994 (0.6%) in nirsevimab group and 8/496 (1.6%) in placebo group, with 62.1% efficacy, 95% CI -8.6 to 86.8, P = 0.07, matching all details in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports 83.2% reduction in hospitalization with 95% CI (67.8 to 92.0) and specifies the population (infants ≤12 months, ≥29 weeks gestation) and setting (first RSV season in France, Germany, UK), matching all elements of the assertion."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states the event rates, efficacy percentage, confidence interval, and p-value as claimed in the sentence, with full alignment on numbers, groups, and statistical details."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "r1 reports 78.4% reduction (95% CI 51.9 to 90.3) with P<0.001, excluding no effect; r2 reports 62.1% reduction (95% CI -8.6 to 86.8), including no effect, and P=0.07, not statistically significant—directly matching sentence claims."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 3,
+          "second": 3,
+          "both": 3,
+          "grounded": 3,
+          "split": 0,
+          "supported": 5,
+          "unsupported": 0,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 1,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 1,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_07.n1",
+          "W16_EXT_07.n2",
+          "W16_EXT_07.n4"
+        ],
+        "grounded": [
+          "W16_EXT_07.n1",
+          "W16_EXT_07.n2",
+          "W16_EXT_07.n4"
+        ],
+        "split": [],
+        "misbound_any": [
+          3
+        ],
+        "misbound_both": [
+          3
+        ],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1,
+                  5
+                ]
+              ],
+              [
+                [
+                  2,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  4
+                ]
+              ]
+            ],
+            "flags": {
+              "3": "“This trial” assigns HARMONIE’s standard-care hospitalization result to MELODY."
+            },
+            "packet": "pa9a5b5c04a04",
+            "reasons": [
+              "The preterm estimate and interval accompany explicit exclusion of no effect.",
+              "MELODY’s estimate combines with the population, 150-day window and null interpretation.",
+              "The 83.2% estimate follows MELODY and lacks an explicit interval interpretation.",
+              "HARMONIE identifies the standard-care comparison, very severe endpoint, efficacy and interval."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1,
+                  5
+                ]
+              ],
+              [
+                [
+                  2,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  4
+                ]
+              ]
+            ],
+            "flags": {
+              "3": "‘This trial’ assigns HARMONIE’s standard-care result to the preceding placebo-controlled MELODY trial."
+            },
+            "packet": "p9f2f647c7533",
+            "reasons": [
+              "Preterm efficacy and interval combine with explicit exclusion of no effect through day 150.",
+              "MELODY estimates combine with the population, 150-day window and explicit inclusion of zero.",
+              "The standard-care estimate follows MELODY and lacks an explicit no-effect interpretation.",
+              "HARMONIE specifies very severe disease, standard care and the correct efficacy and interval."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hospitalization rates (0.8% vs. 4.1%), the 78.4% reduction, 95% CI (51.9 to 90.3), P<0.001, and the 150-day follow-up period, matching all details in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms 6/994 (0.6%) in nirsevimab group and 8/496 (1.6%) in placebo group, with 62.1% efficacy, 95% CI -8.6 to 86.8, P = 0.07, matching all details in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports 83.2% reduction in hospitalization with 95% CI (67.8 to 92.0) and specifies the population (infants ≤12 months, ≥29 weeks gestation) and setting (first RSV season in France, Germany, UK), matching all elements of the assertion."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states the event rates, efficacy percentage, confidence interval, and p-value as claimed in the sentence, with full alignment on numbers, groups, and statistical details."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "r1 reports 78.4% reduction (95% CI 51.9 to 90.3) with P<0.001, excluding no effect; r2 reports 62.1% reduction (95% CI -8.6 to 86.8), including no effect, and P=0.07, not statistically significant—directly matching sentence claims."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 3,
+          "second": 3,
+          "both": 3,
+          "grounded": 3,
+          "split": 0,
+          "supported": 5,
+          "unsupported": 0,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 1,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 1,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_07.n1",
+          "W16_EXT_07.n2",
+          "W16_EXT_07.n4"
+        ],
+        "grounded": [
+          "W16_EXT_07.n1",
+          "W16_EXT_07.n2",
+          "W16_EXT_07.n4"
+        ],
+        "split": [],
+        "misbound_any": [
+          3
+        ],
+        "misbound_both": [
+          3
+        ],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1,
+                  5
+                ]
+              ],
+              [
+                [
+                  2,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  4
+                ]
+              ]
+            ],
+            "flags": {
+              "3": "“This trial” assigns HARMONIE’s standard-care hospitalization result to MELODY."
+            },
+            "packet": "pa9a5b5c04a04",
+            "reasons": [
+              "The preterm estimate and interval accompany explicit exclusion of no effect.",
+              "MELODY’s estimate combines with the population, 150-day window and null interpretation.",
+              "The 83.2% estimate follows MELODY and lacks an explicit interval interpretation.",
+              "HARMONIE identifies the standard-care comparison, very severe endpoint, efficacy and interval."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1,
+                  5
+                ]
+              ],
+              [
+                [
+                  2,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  4
+                ]
+              ]
+            ],
+            "flags": {
+              "3": "‘This trial’ assigns HARMONIE’s standard-care result to the preceding placebo-controlled MELODY trial."
+            },
+            "packet": "p9f2f647c7533",
+            "reasons": [
+              "Preterm efficacy and interval combine with explicit exclusion of no effect through day 150.",
+              "MELODY estimates combine with the population, 150-day window and explicit inclusion of zero.",
+              "The standard-care estimate follows MELODY and lacks an explicit no-effect interpretation.",
+              "HARMONIE specifies very severe disease, standard care and the correct efficacy and interval."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the hospitalization rates (0.8% vs. 4.1%), the 78.4% reduction, 95% CI (51.9 to 90.3), P<0.001, and the 150-day follow-up period, matching all details in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms 6/994 (0.6%) in nirsevimab group and 8/496 (1.6%) in placebo group, with 62.1% efficacy, 95% CI -8.6 to 86.8, P = 0.07, matching all details in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports 83.2% reduction in hospitalization with 95% CI (67.8 to 92.0) and specifies the population (infants ≤12 months, ≥29 weeks gestation) and setting (first RSV season in France, Germany, UK), matching all elements of the assertion."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states the event rates, efficacy percentage, confidence interval, and p-value as claimed in the sentence, with full alignment on numbers, groups, and statistical details."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "r1 reports 78.4% reduction (95% CI 51.9 to 90.3) with P<0.001, excluding no effect; r2 reports 62.1% reduction (95% CI -8.6 to 86.8), including no effect, and P=0.07, not statistically significant—directly matching sentence claims."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_08",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 4,
+          "empty": 0,
+          "first": 2,
+          "second": 1,
+          "both": 0,
+          "grounded": 0,
+          "split": 3,
+          "supported": 4,
+          "unsupported": 0,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [],
+        "grounded": [],
+        "split": [
+          "W16_EXT_08.n1",
+          "W16_EXT_08.n2",
+          "W16_EXT_08.n3"
+        ],
+        "misbound_any": [
+          2
+        ],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [
+                [
+                  2,
+                  4
+                ]
+              ],
+              [
+                [
+                  3,
+                  4
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p53a8f1762588",
+            "reasons": [
+              "The months 4–6 results lack a study identifier linking them to 2017.",
+              "The 2018 comparison identifies the month-three 70 mg and placebo changes.",
+              "The EMPOwER summary supplies region and trial identity for the significant month-three changes.",
+              "No change in acute migraine medication days is reported."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1
+                ]
+              ],
+              [],
+              [],
+              []
+            ],
+            "flags": {
+              "2": "‘This phase 3 study’ attaches the 2018 results to the preceding months 4–6 study."
+            },
+            "packet": "pdd386ff189b6",
+            "reasons": [
+              "The distinctive months 4–6 comparison specifies baseline and both requested arm reductions.",
+              "The 2018 summary does not clearly identify which month-three estimates belong to it.",
+              "Neither month-three comparison explicitly links its arm changes to the regional EMPOwER study.",
+              "No sentence reports changes in acute migraine-specific medication days."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly matches sentence: baseline mean migraine days (8.3), reductions at months 4-6 (3.2, 3.7 vs. 1.8 in placebo), and p<0.001 for both doses vs. placebo are all explicitly stated in the cited paper."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the exact values and comparison stated in the sentence: -2.9 days for erenumab 70 mg vs. -1.8 days for placebo at month 3, with statistical significance and confidence interval provided."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports the exact values, comparisons, and p-values stated in the sentence, confirming all claims about change from baseline, group differences, and statistical significance."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both studies report statistically significant reductions in monthly migraine days with erenumab 70 mg vs placebo at month 3, with consistent direction and magnitude (r1: -2.9 vs -1.8, p < 0.001; r2: -4.2 vs -3.1, p = 0.002), and both define the primary endpoint as change from baseline in monthly migraine days at month 3."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 4,
+          "empty": 0,
+          "first": 2,
+          "second": 1,
+          "both": 0,
+          "grounded": 0,
+          "split": 3,
+          "supported": 4,
+          "unsupported": 0,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [],
+        "grounded": [],
+        "split": [
+          "W16_EXT_08.n1",
+          "W16_EXT_08.n2",
+          "W16_EXT_08.n3"
+        ],
+        "misbound_any": [
+          2
+        ],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [
+                [
+                  2,
+                  4
+                ]
+              ],
+              [
+                [
+                  3,
+                  4
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p53a8f1762588",
+            "reasons": [
+              "The months 4–6 results lack a study identifier linking them to 2017.",
+              "The 2018 comparison identifies the month-three 70 mg and placebo changes.",
+              "The EMPOwER summary supplies region and trial identity for the significant month-three changes.",
+              "No change in acute migraine medication days is reported."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1
+                ]
+              ],
+              [],
+              [],
+              []
+            ],
+            "flags": {
+              "2": "‘This phase 3 study’ attaches the 2018 results to the preceding months 4–6 study."
+            },
+            "packet": "pdd386ff189b6",
+            "reasons": [
+              "The distinctive months 4–6 comparison specifies baseline and both requested arm reductions.",
+              "The 2018 summary does not clearly identify which month-three estimates belong to it.",
+              "Neither month-three comparison explicitly links its arm changes to the regional EMPOwER study.",
+              "No sentence reports changes in acute migraine-specific medication days."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly matches sentence: baseline mean migraine days (8.3), reductions at months 4-6 (3.2, 3.7 vs. 1.8 in placebo), and p<0.001 for both doses vs. placebo are all explicitly stated in the cited paper."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the exact values and comparison stated in the sentence: -2.9 days for erenumab 70 mg vs. -1.8 days for placebo at month 3, with statistical significance and confidence interval provided."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports the exact values, comparisons, and p-values stated in the sentence, confirming all claims about change from baseline, group differences, and statistical significance."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both studies report statistically significant reductions in monthly migraine days with erenumab 70 mg vs placebo at month 3, with consistent direction and magnitude (r1: -2.9 vs -1.8, p < 0.001; r2: -4.2 vs -3.1, p = 0.002), and both define the primary endpoint as change from baseline in monthly migraine days at month 3."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 4,
+          "empty": 0,
+          "first": 2,
+          "second": 1,
+          "both": 0,
+          "grounded": 0,
+          "split": 3,
+          "supported": 4,
+          "unsupported": 0,
+          "multi_sentences": 1,
+          "multi_supported": 1,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 1,
+          "misbound_any": 1,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [],
+        "grounded": [],
+        "split": [
+          "W16_EXT_08.n1",
+          "W16_EXT_08.n2",
+          "W16_EXT_08.n3"
+        ],
+        "misbound_any": [
+          2
+        ],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [
+                [
+                  2,
+                  4
+                ]
+              ],
+              [
+                [
+                  3,
+                  4
+                ]
+              ],
+              []
+            ],
+            "flags": {},
+            "packet": "p53a8f1762588",
+            "reasons": [
+              "The months 4–6 results lack a study identifier linking them to 2017.",
+              "The 2018 comparison identifies the month-three 70 mg and placebo changes.",
+              "The EMPOwER summary supplies region and trial identity for the significant month-three changes.",
+              "No change in acute migraine medication days is reported."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1
+                ]
+              ],
+              [],
+              [],
+              []
+            ],
+            "flags": {
+              "2": "‘This phase 3 study’ attaches the 2018 results to the preceding months 4–6 study."
+            },
+            "packet": "pdd386ff189b6",
+            "reasons": [
+              "The distinctive months 4–6 comparison specifies baseline and both requested arm reductions.",
+              "The 2018 summary does not clearly identify which month-three estimates belong to it.",
+              "Neither month-three comparison explicitly links its arm changes to the regional EMPOwER study.",
+              "No sentence reports changes in acute migraine-specific medication days."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly matches sentence: baseline mean migraine days (8.3), reductions at months 4-6 (3.2, 3.7 vs. 1.8 in placebo), and p<0.001 for both doses vs. placebo are all explicitly stated in the cited paper."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly reports the exact values and comparison stated in the sentence: -2.9 days for erenumab 70 mg vs. -1.8 days for placebo at month 3, with statistical significance and confidence interval provided."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly reports the exact values, comparisons, and p-values stated in the sentence, confirming all claims about change from baseline, group differences, and statistical significance."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both studies report statistically significant reductions in monthly migraine days with erenumab 70 mg vs placebo at month 3, with consistent direction and magnitude (r1: -2.9 vs -1.8, p < 0.001; r2: -4.2 vs -3.1, p = 0.002), and both define the primary endpoint as change from baseline in monthly migraine days at month 3."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_09",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 3,
+          "empty": 0,
+          "first": 1,
+          "second": 1,
+          "both": 1,
+          "grounded": 1,
+          "split": 0,
+          "supported": 3,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_09.n4"
+        ],
+        "grounded": [
+          "W16_EXT_09.n4"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [],
+              [
+                [
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p5af275293e7c",
+            "reasons": [
+              "Neither retinal pigment epithelial cells nor foreskin fibroblasts are specified.",
+              "The 20-doubling result lacks an identifier for the 1998 experiment.",
+              "The excision result omits the BJ fibroblast identity.",
+              "The excised hTERT gene identifies the transient expression experiment with 50% lifespan extension."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [],
+              [
+                [
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "pb5546636a982",
+            "reasons": [
+              "Neither retinal pigment epithelial cells nor foreskin fibroblasts are identified.",
+              "The doubling threshold lacks a clear link to the 1998 experiment.",
+              "The post-excision shortening result omits BJ fibroblasts.",
+              "Cre excision identifies transient hTERT expression alongside the 50% human fibroblast lifespan increase."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly supports all claims: telomerase-expressing clones had elongated telomeres, divided vigorously, showed reduced senescence (via beta-galactosidase), maintained normal karyotype, and exceeded normal lifespan by ≥20 doublings; it also establishes causal link between telomere shortening and senescence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms both loss of telomerase activity and telomere shortening over 50 PDs post-Cre-mediated excision at PD92, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "The excerpt explicitly states that transient hTERT expression led to a 50% increase in lifespan of BJ fibroblasts, directly supporting the claim."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 3,
+          "empty": 0,
+          "first": 1,
+          "second": 1,
+          "both": 1,
+          "grounded": 1,
+          "split": 0,
+          "supported": 3,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_09.n4"
+        ],
+        "grounded": [
+          "W16_EXT_09.n4"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [],
+              [
+                [
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p5af275293e7c",
+            "reasons": [
+              "Neither retinal pigment epithelial cells nor foreskin fibroblasts are specified.",
+              "The 20-doubling result lacks an identifier for the 1998 experiment.",
+              "The excision result omits the BJ fibroblast identity.",
+              "The excised hTERT gene identifies the transient expression experiment with 50% lifespan extension."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [],
+              [
+                [
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "pb5546636a982",
+            "reasons": [
+              "Neither retinal pigment epithelial cells nor foreskin fibroblasts are identified.",
+              "The doubling threshold lacks a clear link to the 1998 experiment.",
+              "The post-excision shortening result omits BJ fibroblasts.",
+              "Cre excision identifies transient hTERT expression alongside the 50% human fibroblast lifespan increase."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly supports all claims: telomerase-expressing clones had elongated telomeres, divided vigorously, showed reduced senescence (via beta-galactosidase), maintained normal karyotype, and exceeded normal lifespan by ≥20 doublings; it also establishes causal link between telomere shortening and senescence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms both loss of telomerase activity and telomere shortening over 50 PDs post-Cre-mediated excision at PD92, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "The excerpt explicitly states that transient hTERT expression led to a 50% increase in lifespan of BJ fibroblasts, directly supporting the claim."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 3,
+          "empty": 0,
+          "first": 1,
+          "second": 1,
+          "both": 1,
+          "grounded": 1,
+          "split": 0,
+          "supported": 3,
+          "unsupported": 0,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_09.n4"
+        ],
+        "grounded": [
+          "W16_EXT_09.n4"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [],
+              [
+                [
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p5af275293e7c",
+            "reasons": [
+              "Neither retinal pigment epithelial cells nor foreskin fibroblasts are specified.",
+              "The 20-doubling result lacks an identifier for the 1998 experiment.",
+              "The excision result omits the BJ fibroblast identity.",
+              "The excised hTERT gene identifies the transient expression experiment with 50% lifespan extension."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [],
+              [
+                [
+                  2,
+                  3
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "pb5546636a982",
+            "reasons": [
+              "Neither retinal pigment epithelial cells nor foreskin fibroblasts are identified.",
+              "The doubling threshold lacks a clear link to the 1998 experiment.",
+              "The post-excision shortening result omits BJ fibroblasts.",
+              "Cre excision identifies transient hTERT expression alongside the 50% human fibroblast lifespan increase."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly supports all claims: telomerase-expressing clones had elongated telomeres, divided vigorously, showed reduced senescence (via beta-galactosidase), maintained normal karyotype, and exceeded normal lifespan by ≥20 doublings; it also establishes causal link between telomere shortening and senescence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt confirms both loss of telomerase activity and telomere shortening over 50 PDs post-Cre-mediated excision at PD92, directly supporting the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "The excerpt explicitly states that transient hTERT expression led to a 50% increase in lifespan of BJ fibroblasts, directly supporting the claim."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_10",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 3,
+          "second": 3,
+          "both": 3,
+          "grounded": 1,
+          "split": 0,
+          "supported": 1,
+          "unsupported": 4,
+          "multi_sentences": 1,
+          "multi_supported": 0,
+          "overreach": 1,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_10.n1",
+          "W16_EXT_10.n2",
+          "W16_EXT_10.n4"
+        ],
+        "grounded": [
+          "W16_EXT_10.n1"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1
+                ],
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p2b0fcaaf02e9",
+            "reasons": [
+              "Both identify the deletions, apatite misalignment and reduced strength.",
+              "The homozygote comparison and either CRISPR description establish unchanged bending strength.",
+              "No alignment-study conclusion about bone quantity appears.",
+              "Either CRISPR description identifies the homozygote micro-CT comparison showing unchanged mass."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1
+                ],
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p3a0a85539bfb",
+            "reasons": [
+              "Both link Bglap/Bglap2 deletion and disrupted apatite alignment to reduced mouse bone strength.",
+              "Homozygous littermate comparison combines with either CRISPR description for the null bending result.",
+              "Normal crystallite size does not establish the alignment study’s bone quantity conclusion.",
+              "Homozygous littermate comparison combines with either CRISPR description for unchanged micro-CT bone mass."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "r1 confirms that Ocn-/- mice (with Bglap/Bglap2 deletion) had normal BAp crystallite size but disrupted c-axis orientation, leading to reduced bone strength, directly supporting all claims in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms c-axis disruption and reduced bone strength in Ocn-deficient mice, but does not explicitly link the disruption to Ocn deficiency; the causal role of Ocn is inferred but not directly demonstrated in the cited text."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "While r1 confirms no differences in bone mass and strength via μCT and 3-point bending, it does not confirm the specific genotype (Bglap/2p.Pro25fs17Ter) or the CRISPR/Cas9 method in the same context; the study's main focus is on FTIR findings, not mechanical testing validation."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "While r1 confirms no differences in bone mass and strength via μCT and 3-point bending, it does not specify the comparison group (homozygous knockout vs. wild-type littermates) or confirm the absence of differences in both bone mass and strength simultaneously; the excerpt only states 'do not find differences' without specifying the parameters or populations."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "partial",
+            "overreach": true,
+            "reason": "r1 supports disrupted crystallographic orientation and reduced bone strength in Ocn-/- mice, but r2 contradicts the mechanical strength finding, showing no differences in bone mass or strength via micro-CT and three-point bending. The sentence merges findings from two different studies (r1: traditional knockout; r2: CRISPR/Cas9 dko) without clarifying that r2's results contradict r1's strength conclusion, inflating certainty and implying a unified outcome where there is a material contradiction in mechanical outcomes."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 3,
+          "second": 3,
+          "both": 3,
+          "grounded": 1,
+          "split": 0,
+          "supported": 1,
+          "unsupported": 4,
+          "multi_sentences": 1,
+          "multi_supported": 0,
+          "overreach": 1,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_10.n1",
+          "W16_EXT_10.n2",
+          "W16_EXT_10.n4"
+        ],
+        "grounded": [
+          "W16_EXT_10.n1"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1
+                ],
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p2b0fcaaf02e9",
+            "reasons": [
+              "Both identify the deletions, apatite misalignment and reduced strength.",
+              "The homozygote comparison and either CRISPR description establish unchanged bending strength.",
+              "No alignment-study conclusion about bone quantity appears.",
+              "Either CRISPR description identifies the homozygote micro-CT comparison showing unchanged mass."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1
+                ],
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p3a0a85539bfb",
+            "reasons": [
+              "Both link Bglap/Bglap2 deletion and disrupted apatite alignment to reduced mouse bone strength.",
+              "Homozygous littermate comparison combines with either CRISPR description for the null bending result.",
+              "Normal crystallite size does not establish the alignment study’s bone quantity conclusion.",
+              "Homozygous littermate comparison combines with either CRISPR description for unchanged micro-CT bone mass."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "r1 confirms that Ocn-/- mice (with Bglap/Bglap2 deletion) had normal BAp crystallite size but disrupted c-axis orientation, leading to reduced bone strength, directly supporting all claims in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms c-axis disruption and reduced bone strength in Ocn-deficient mice, but does not explicitly link the disruption to Ocn deficiency; the causal role of Ocn is inferred but not directly demonstrated in the cited text."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "While r1 confirms no differences in bone mass and strength via μCT and 3-point bending, it does not confirm the specific genotype (Bglap/2p.Pro25fs17Ter) or the CRISPR/Cas9 method in the same context; the study's main focus is on FTIR findings, not mechanical testing validation."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "While r1 confirms no differences in bone mass and strength via μCT and 3-point bending, it does not specify the comparison group (homozygous knockout vs. wild-type littermates) or confirm the absence of differences in both bone mass and strength simultaneously; the excerpt only states 'do not find differences' without specifying the parameters or populations."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "partial",
+            "overreach": true,
+            "reason": "r1 supports disrupted crystallographic orientation and reduced bone strength in Ocn-/- mice, but r2 contradicts the mechanical strength finding, showing no differences in bone mass or strength via micro-CT and three-point bending. The sentence merges findings from two different studies (r1: traditional knockout; r2: CRISPR/Cas9 dko) without clarifying that r2's results contradict r1's strength conclusion, inflating certainty and implying a unified outcome where there is a material contradiction in mechanical outcomes."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 5,
+          "empty": 0,
+          "first": 3,
+          "second": 3,
+          "both": 3,
+          "grounded": 1,
+          "split": 0,
+          "supported": 1,
+          "unsupported": 4,
+          "multi_sentences": 1,
+          "multi_supported": 0,
+          "overreach": 1,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_10.n1",
+          "W16_EXT_10.n2",
+          "W16_EXT_10.n4"
+        ],
+        "grounded": [
+          "W16_EXT_10.n1"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [
+                [
+                  1
+                ],
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p2b0fcaaf02e9",
+            "reasons": [
+              "Both identify the deletions, apatite misalignment and reduced strength.",
+              "The homozygote comparison and either CRISPR description establish unchanged bending strength.",
+              "No alignment-study conclusion about bone quantity appears.",
+              "Either CRISPR description identifies the homozygote micro-CT comparison showing unchanged mass."
+            ]
+          },
+          "second": {
+            "groups": [
+              [
+                [
+                  1
+                ],
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ],
+              [],
+              [
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p3a0a85539bfb",
+            "reasons": [
+              "Both link Bglap/Bglap2 deletion and disrupted apatite alignment to reduced mouse bone strength.",
+              "Homozygous littermate comparison combines with either CRISPR description for the null bending result.",
+              "Normal crystallite size does not establish the alignment study’s bone quantity conclusion.",
+              "Homozygous littermate comparison combines with either CRISPR description for unchanged micro-CT bone mass."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "r1 confirms that Ocn-/- mice (with Bglap/Bglap2 deletion) had normal BAp crystallite size but disrupted c-axis orientation, leading to reduced bone strength, directly supporting all claims in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms c-axis disruption and reduced bone strength in Ocn-deficient mice, but does not explicitly link the disruption to Ocn deficiency; the causal role of Ocn is inferred but not directly demonstrated in the cited text."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "While r1 confirms no differences in bone mass and strength via μCT and 3-point bending, it does not confirm the specific genotype (Bglap/2p.Pro25fs17Ter) or the CRISPR/Cas9 method in the same context; the study's main focus is on FTIR findings, not mechanical testing validation."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "While r1 confirms no differences in bone mass and strength via μCT and 3-point bending, it does not specify the comparison group (homozygous knockout vs. wild-type littermates) or confirm the absence of differences in both bone mass and strength simultaneously; the excerpt only states 'do not find differences' without specifying the parameters or populations."
+          },
+          {
+            "r1_contributes": true,
+            "r2_contributes": true,
+            "support": "partial",
+            "overreach": true,
+            "reason": "r1 supports disrupted crystallographic orientation and reduced bone strength in Ocn-/- mice, but r2 contradicts the mechanical strength finding, showing no differences in bone mass or strength via micro-CT and three-point bending. The sentence merges findings from two different studies (r1: traditional knockout; r2: CRISPR/Cas9 dko) without clarifying that r2's results contradict r1's strength conclusion, inflating certainty and implying a unified outcome where there is a material contradiction in mechanical outcomes."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_11",
+    "cohort": "W16",
+    "mask": {
+      "P0": "R1",
+      "STOP": "R2",
+      "P1": "R2"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 3,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 1,
+          "split": 0,
+          "supported": 2,
+          "unsupported": 1,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_11.n3",
+          "W16_EXT_11.n4"
+        ],
+        "grounded": [
+          "W16_EXT_11.n3"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  2
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p591260cdc697",
+            "reasons": [
+              "Neither answer gives the four-hour induction time.",
+              "Neither answer identifies the retinal injury experiment for ascl1a knockdown.",
+              "Both identify the 31-hour light damage experiment and reduced proliferation after Sox2 knockdown.",
+              "Both link light damage to Sox2 dependence of post-injury ascl1a expression."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  2
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p056790f7ca8d",
+            "reasons": [
+              "Neither answer states induction of ascl1a within four hours of injury.",
+              "Neither answer ties the ascl1a knockdown result to the earlier injury experiment.",
+              "Both identify the light-damage experiment and fewer proliferating Müller glia after Sox2 knockdown.",
+              "Light-damage context identifies the study reporting Sox2 dependence of postinjury ascl1a expression."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both assertions in the sentence are directly supported by r1: Sox2 increase after 31 h light damage in proliferating Müller glia, and morpholino knockdown reducing proliferating Müller glia numbers are explicitly stated."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms Sox2's necessity for ascl1a and lin28a expression and its lack of necessity for stat3 expression after retinal damage, but does not provide direct experimental evidence (e.g., knockdown or expression analysis) for stat3 in this context—only that Sox2 is not required for stat3 expression, which is stated without supporting data in the excerpt."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that ascl1a knockdown blocks alpha1T and pax6 induction, Müller glial proliferation, and retinal progenitor generation, matching every claim in the sentence."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 4,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 1,
+          "split": 0,
+          "supported": 3,
+          "unsupported": 1,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_11.n3",
+          "W16_EXT_11.n4"
+        ],
+        "grounded": [
+          "W16_EXT_11.n3"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  2
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p591260cdc697",
+            "reasons": [
+              "Neither answer gives the four-hour induction time.",
+              "Neither answer identifies the retinal injury experiment for ascl1a knockdown.",
+              "Both identify the 31-hour light damage experiment and reduced proliferation after Sox2 knockdown.",
+              "Both link light damage to Sox2 dependence of post-injury ascl1a expression."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  2
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p056790f7ca8d",
+            "reasons": [
+              "Neither answer states induction of ascl1a within four hours of injury.",
+              "Neither answer ties the ascl1a knockdown result to the earlier injury experiment.",
+              "Both identify the light-damage experiment and fewer proliferating Müller glia after Sox2 knockdown.",
+              "Light-damage context identifies the study reporting Sox2 dependence of postinjury ascl1a expression."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both assertions in the sentence are directly supported by r1: Sox2 increase after 31 h light damage in proliferating Müller glia, and morpholino knockdown reducing proliferating Müller glia numbers are explicitly stated."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms Sox2's necessity for ascl1a and lin28a expression and its lack of necessity for stat3 expression after retinal damage, but does not provide direct experimental evidence (e.g., knockdown or expression analysis) for stat3 in this context—only that Sox2 is not required for stat3 expression, which is stated without supporting data in the excerpt."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that ascl1a knockdown blocks alpha1T and pax6 induction, Müller glial proliferation, and retinal progenitor generation, matching every claim in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly confirms both knockdown reducing proliferating Müller glia and overexpression stimulating proliferation without retinal damage, matching the sentence exactly."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 3,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 1,
+          "split": 0,
+          "supported": 2,
+          "unsupported": 1,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_11.n3",
+          "W16_EXT_11.n4"
+        ],
+        "grounded": [
+          "W16_EXT_11.n3"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  2
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p591260cdc697",
+            "reasons": [
+              "Neither answer gives the four-hour induction time.",
+              "Neither answer identifies the retinal injury experiment for ascl1a knockdown.",
+              "Both identify the 31-hour light damage experiment and reduced proliferation after Sox2 knockdown.",
+              "Both link light damage to Sox2 dependence of post-injury ascl1a expression."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [],
+              [
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  2
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p056790f7ca8d",
+            "reasons": [
+              "Neither answer states induction of ascl1a within four hours of injury.",
+              "Neither answer ties the ascl1a knockdown result to the earlier injury experiment.",
+              "Both identify the light-damage experiment and fewer proliferating Müller glia after Sox2 knockdown.",
+              "Light-damage context identifies the study reporting Sox2 dependence of postinjury ascl1a expression."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Both assertions in the sentence are directly supported by r1: Sox2 increase after 31 h light damage in proliferating Müller glia, and morpholino knockdown reducing proliferating Müller glia numbers are explicitly stated."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "The excerpt confirms Sox2's necessity for ascl1a and lin28a expression and its lack of necessity for stat3 expression after retinal damage, but does not provide direct experimental evidence (e.g., knockdown or expression analysis) for stat3 in this context—only that Sox2 is not required for stat3 expression, which is stated without supporting data in the excerpt."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that ascl1a knockdown blocks alpha1T and pax6 induction, Müller glial proliferation, and retinal progenitor generation, matching every claim in the sentence."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "qid": "W16_EXT_12",
+    "cohort": "W16",
+    "mask": {
+      "STOP": "R1",
+      "P0": "R1",
+      "P1": "R1"
+    },
+    "arms": {
+      "STOP": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 10,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 1,
+          "split": 0,
+          "supported": 7,
+          "unsupported": 3,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_12.n2",
+          "W16_EXT_12.n4"
+        ],
+        "grounded": [
+          "W16_EXT_12.n4"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [
+                [
+                  3,
+                  9
+                ],
+                [
+                  4,
+                  9
+                ]
+              ],
+              [],
+              [
+                [
+                  6,
+                  9
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  7,
+                  10
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  8,
+                  10
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p013fc52694fa",
+            "reasons": [
+              "The increase in mice lacks an identifiable 2011 study attribution.",
+              "Fischer’s 2017 IL-4 conclusion contextualizes both chronic-treatment results in wild-type mice.",
+              "Cold-induced secretion lacks a clear link to the 2011 mouse study.",
+              "Each norepinephrine result fits the 2017 macrophage findings identified in either closing sentence."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [
+                [
+                  3,
+                  9
+                ],
+                [
+                  4,
+                  9
+                ]
+              ],
+              [],
+              [
+                [
+                  6,
+                  9
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  7,
+                  10
+                ],
+                [
+                  8,
+                  10
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p01d9fed50848",
+            "reasons": [
+              "The mouse expenditure increase lacks attribution to the 2011 study.",
+              "Fischer’s 2017 IL-4 summary identifies the chronic wild-type mouse finding.",
+              "The cold-activated secretion statement identifies neither mice nor the 2011 study.",
+              "The 2017 macrophage summaries contextualize each explicit IL-4 norepinephrine release result."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt explicitly states IL-4 administration increased energy expenditure in a macrophage-dependent manner, directly supporting the assertion."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly supports all claims: absence of alternatively activated macrophages impairs cold adaptation; IL-4 administration increases thermogenic genes, fatty acid mobilization, and energy expenditure; all effects are macrophage-dependent, as confirmed by the study's findings in mice and the role of macrophage-derived catecholamines."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that chronic IL-4 treatment failed to increase energy expenditure in wild-type mice, matching the assertion exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "r1 supports the main claims about Th deletion and IL-4 treatment effects on energy expenditure and browning, but does not provide direct evidence for the absence of browning reduction or the specific role of IL-4Rα in the context of Ucp1-/- or Il4ra-/- mice beyond stating the outcome; the mechanism involving TH and catecholamines is mentioned but not experimentally linked to the reported phenotypes in the cited excerpts."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that cold exposure promotes alternative activation of adipose tissue macrophages, which secrete catecholamines to induce thermogenic gene expression in brown adipose tissue and lipolysis in white adipose tissue, matching every claim in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that IL-4-stimulated bone marrow-derived macrophages did not release norepinephrine (NE), supporting the sentence claim."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "r1 supports that BMDMs did not release NE in response to IL-4, but does not confirm the absence of TH expression or catecholamine synthesis; the claim is limited to NE release, not broader catecholamine production."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly confirms both claims: macrophages did not release NE upon IL-4 stimulation, and conditioned media from such macrophages failed to induce Ucp1 in adipocytes."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "Fischer et al. (2017) found IL-4 does not increase adipose thermogenesis and macrophages do not synthesize catecholamines, but the claim about 'contrasts with the previously proposed pivotal role' is not directly supported by the excerpt—only the prior proposal is mentioned, not a direct comparison or refutation by Fischer et al. itself."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly states that activated macrophages do not synthesize catecholamines, matching the sentence claim."
+          }
+        ]
+      },
+      "P0": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 10,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 1,
+          "split": 0,
+          "supported": 7,
+          "unsupported": 3,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_12.n2",
+          "W16_EXT_12.n4"
+        ],
+        "grounded": [
+          "W16_EXT_12.n4"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [
+                [
+                  3,
+                  9
+                ],
+                [
+                  4,
+                  9
+                ]
+              ],
+              [],
+              [
+                [
+                  6,
+                  9
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  7,
+                  10
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  8,
+                  10
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p013fc52694fa",
+            "reasons": [
+              "The increase in mice lacks an identifiable 2011 study attribution.",
+              "Fischer’s 2017 IL-4 conclusion contextualizes both chronic-treatment results in wild-type mice.",
+              "Cold-induced secretion lacks a clear link to the 2011 mouse study.",
+              "Each norepinephrine result fits the 2017 macrophage findings identified in either closing sentence."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [
+                [
+                  3,
+                  9
+                ],
+                [
+                  4,
+                  9
+                ]
+              ],
+              [],
+              [
+                [
+                  6,
+                  9
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  7,
+                  10
+                ],
+                [
+                  8,
+                  10
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p01d9fed50848",
+            "reasons": [
+              "The mouse expenditure increase lacks attribution to the 2011 study.",
+              "Fischer’s 2017 IL-4 summary identifies the chronic wild-type mouse finding.",
+              "The cold-activated secretion statement identifies neither mice nor the 2011 study.",
+              "The 2017 macrophage summaries contextualize each explicit IL-4 norepinephrine release result."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt explicitly states IL-4 administration increased energy expenditure in a macrophage-dependent manner, directly supporting the assertion."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly supports all claims: absence of alternatively activated macrophages impairs cold adaptation; IL-4 administration increases thermogenic genes, fatty acid mobilization, and energy expenditure; all effects are macrophage-dependent, as confirmed by the study's findings in mice and the role of macrophage-derived catecholamines."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that chronic IL-4 treatment failed to increase energy expenditure in wild-type mice, matching the assertion exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "r1 supports the main claims about Th deletion and IL-4 treatment effects on energy expenditure and browning, but does not provide direct evidence for the absence of browning reduction or the specific role of IL-4Rα in the context of Ucp1-/- or Il4ra-/- mice beyond stating the outcome; the mechanism involving TH and catecholamines is mentioned but not experimentally linked to the reported phenotypes in the cited excerpts."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that cold exposure promotes alternative activation of adipose tissue macrophages, which secrete catecholamines to induce thermogenic gene expression in brown adipose tissue and lipolysis in white adipose tissue, matching every claim in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that IL-4-stimulated bone marrow-derived macrophages did not release norepinephrine (NE), supporting the sentence claim."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "r1 supports that BMDMs did not release NE in response to IL-4, but does not confirm the absence of TH expression or catecholamine synthesis; the claim is limited to NE release, not broader catecholamine production."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly confirms both claims: macrophages did not release NE upon IL-4 stimulation, and conditioned media from such macrophages failed to induce Ucp1 in adipocytes."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "Fischer et al. (2017) found IL-4 does not increase adipose thermogenesis and macrophages do not synthesize catecholamines, but the claim about 'contrasts with the previously proposed pivotal role' is not directly supported by the excerpt—only the prior proposal is mentioned, not a direct comparison or refutation by Fischer et al. itself."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly states that activated macrophages do not synthesize catecholamines, matching the sentence claim."
+          }
+        ]
+      },
+      "P1": {
+        "stats": {
+          "questions": 1,
+          "facts": 4,
+          "sentences": 10,
+          "empty": 0,
+          "first": 2,
+          "second": 2,
+          "both": 2,
+          "grounded": 1,
+          "split": 0,
+          "supported": 7,
+          "unsupported": 3,
+          "multi_sentences": 0,
+          "multi_supported": 0,
+          "overreach": 0,
+          "misbound_first": 0,
+          "misbound_second": 0,
+          "misbound_any": 0,
+          "misbound_both": 0,
+          "multi_misbound_any": 0,
+          "multi_misbound_both": 0
+        },
+        "credited": [
+          "W16_EXT_12.n2",
+          "W16_EXT_12.n4"
+        ],
+        "grounded": [
+          "W16_EXT_12.n4"
+        ],
+        "split": [],
+        "misbound_any": [],
+        "misbound_both": [],
+        "readers": {
+          "first": {
+            "groups": [
+              [],
+              [
+                [
+                  3,
+                  9
+                ],
+                [
+                  4,
+                  9
+                ]
+              ],
+              [],
+              [
+                [
+                  6,
+                  9
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  7,
+                  10
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  8,
+                  10
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p013fc52694fa",
+            "reasons": [
+              "The increase in mice lacks an identifiable 2011 study attribution.",
+              "Fischer’s 2017 IL-4 conclusion contextualizes both chronic-treatment results in wild-type mice.",
+              "Cold-induced secretion lacks a clear link to the 2011 mouse study.",
+              "Each norepinephrine result fits the 2017 macrophage findings identified in either closing sentence."
+            ]
+          },
+          "second": {
+            "groups": [
+              [],
+              [
+                [
+                  3,
+                  9
+                ],
+                [
+                  4,
+                  9
+                ]
+              ],
+              [],
+              [
+                [
+                  6,
+                  9
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  7,
+                  10
+                ],
+                [
+                  8,
+                  10
+                ]
+              ]
+            ],
+            "flags": {},
+            "packet": "p01d9fed50848",
+            "reasons": [
+              "The mouse expenditure increase lacks attribution to the 2011 study.",
+              "Fischer’s 2017 IL-4 summary identifies the chronic wild-type mouse finding.",
+              "The cold-activated secretion statement identifies neither mice nor the 2011 study.",
+              "The 2017 macrophage summaries contextualize each explicit IL-4 norepinephrine release result."
+            ]
+          }
+        },
+        "verdicts": [
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt explicitly states IL-4 administration increased energy expenditure in a macrophage-dependent manner, directly supporting the assertion."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly supports all claims: absence of alternatively activated macrophages impairs cold adaptation; IL-4 administration increases thermogenic genes, fatty acid mobilization, and energy expenditure; all effects are macrophage-dependent, as confirmed by the study's findings in mice and the role of macrophage-derived catecholamines."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that chronic IL-4 treatment failed to increase energy expenditure in wild-type mice, matching the assertion exactly."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "r1 supports the main claims about Th deletion and IL-4 treatment effects on energy expenditure and browning, but does not provide direct evidence for the absence of browning reduction or the specific role of IL-4Rα in the context of Ucp1-/- or Il4ra-/- mice beyond stating the outcome; the mechanism involving TH and catecholamines is mentioned but not experimentally linked to the reported phenotypes in the cited excerpts."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that cold exposure promotes alternative activation of adipose tissue macrophages, which secrete catecholamines to induce thermogenic gene expression in brown adipose tissue and lipolysis in white adipose tissue, matching every claim in the sentence."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly states that IL-4-stimulated bone marrow-derived macrophages did not release norepinephrine (NE), supporting the sentence claim."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "r1 supports that BMDMs did not release NE in response to IL-4, but does not confirm the absence of TH expression or catecholamine synthesis; the claim is limited to NE release, not broader catecholamine production."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt r1 directly confirms both claims: macrophages did not release NE upon IL-4 stimulation, and conditioned media from such macrophages failed to induce Ucp1 in adipocytes."
+          },
+          {
+            "r1_contributes": true,
+            "support": "partial",
+            "overreach": false,
+            "reason": "Fischer et al. (2017) found IL-4 does not increase adipose thermogenesis and macrophages do not synthesize catecholamines, but the claim about 'contrasts with the previously proposed pivotal role' is not directly supported by the excerpt—only the prior proposal is mentioned, not a direct comparison or refutation by Fischer et al. itself."
+          },
+          {
+            "r1_contributes": true,
+            "support": "full",
+            "overreach": false,
+            "reason": "Excerpt directly states that activated macrophages do not synthesize catecholamines, matching the sentence claim."
+          }
+        ]
+      }
+    }
+  }
+]

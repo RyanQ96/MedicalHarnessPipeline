@@ -1,0 +1,707 @@
+{
+  "all": {
+    "arms": {
+      "STOP": {
+        "questions": 12,
+        "facts": 48,
+        "sentences": 73,
+        "empty": 0,
+        "first": 25,
+        "second": 24,
+        "both": 23,
+        "grounded": 18,
+        "split": 3,
+        "supported": 63,
+        "unsupported": 10,
+        "multi_sentences": 6,
+        "multi_supported": 5,
+        "overreach": 1,
+        "misbound_first": 2,
+        "misbound_second": 4,
+        "misbound_any": 4,
+        "misbound_both": 2,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      },
+      "P0": {
+        "questions": 12,
+        "facts": 48,
+        "sentences": 74,
+        "empty": 0,
+        "first": 25,
+        "second": 24,
+        "both": 23,
+        "grounded": 18,
+        "split": 3,
+        "supported": 64,
+        "unsupported": 10,
+        "multi_sentences": 6,
+        "multi_supported": 5,
+        "overreach": 1,
+        "misbound_first": 2,
+        "misbound_second": 4,
+        "misbound_any": 4,
+        "misbound_both": 2,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      },
+      "P1": {
+        "questions": 12,
+        "facts": 48,
+        "sentences": 73,
+        "empty": 0,
+        "first": 25,
+        "second": 24,
+        "both": 23,
+        "grounded": 18,
+        "split": 3,
+        "supported": 63,
+        "unsupported": 10,
+        "multi_sentences": 6,
+        "multi_supported": 5,
+        "overreach": 1,
+        "misbound_first": 2,
+        "misbound_second": 4,
+        "misbound_any": 4,
+        "misbound_both": 2,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      }
+    },
+    "pairs": {
+      "P1-STOP": {
+        "credited": {
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 0,
+          "by_question": [
+            {
+              "qid": "W16_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 0,
+          "by_question": [
+            {
+              "qid": "W16_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        }
+      },
+      "P1-P0": {
+        "credited": {
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 1,
+          "by_question": [
+            {
+              "qid": "W16_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W16_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 1,
+          "by_question": [
+            {
+              "qid": "W16_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W16_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        }
+      },
+      "P0-STOP": {
+        "credited": {
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 1,
+          "by_question": [
+            {
+              "qid": "W16_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W16_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 1,
+          "by_question": [
+            {
+              "qid": "W16_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W16_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W16_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        }
+      }
+    },
+    "unique_answers": 13
+  },
+  "stability": {
+    "first": {
+      "facts": 4,
+      "changed": 0,
+      "rows": [
+        {
+          "qid": "W16_EXT_04",
+          "arms": [
+            "STOP",
+            "P0",
+            "P1"
+          ],
+          "facts": 4,
+          "changes": [],
+          "changed_flags": []
+        }
+      ]
+    },
+    "second": {
+      "facts": 4,
+      "changed": 0,
+      "rows": [
+        {
+          "qid": "W16_EXT_04",
+          "arms": [
+            "STOP",
+            "P0",
+            "P1"
+          ],
+          "facts": 4,
+          "changes": [],
+          "changed_flags": []
+        }
+      ]
+    }
+  },
+  "audit": {
+    "seal": "9c0f67b9a5968e15d9e00428f06675c6f869fc80046c4ec23e292238b90fe1a2",
+    "support_hash": "75733a43b8ea65415e151b86ae7fecd371b2e953119894a3965f695af3f56b01",
+    "distinct_reviews": 74,
+    "screen_tokens": 38873,
+    "readers": [
+      [
+        "4a9ede4e44d565ba39e8be59235265c6fdf0c7a3839b4ae6617114b2a1841830"
+      ],
+      [
+        "94f80c83597fc4fc9ed66e9404feba03b8fd378476e20db7d6357f4177cbd5f8"
+      ]
+    ]
+  }
+}

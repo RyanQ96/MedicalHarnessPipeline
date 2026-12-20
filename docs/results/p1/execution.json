@@ -1,0 +1,151 @@
+{
+  "control": {
+    "calls": 1371,
+    "tokens": 1663577,
+    "model_seconds": 1650.09
+  },
+  "setup": {
+    "llm_calls": 2,
+    "prompt_tokens": 478,
+    "completion_tokens": 125,
+    "llm_seconds": 0.42,
+    "seconds": 0.42
+  },
+  "extra_synthetic_setup_calls_without_token_log": 2,
+  "first": {
+    "opportunities": [
+      "W16_EXT_03",
+      "W16_EXT_04",
+      "W16_EXT_05",
+      "W16_EXT_06",
+      "W16_EXT_07",
+      "W16_EXT_09",
+      "W16_EXT_11"
+    ],
+    "changed": [
+      "W16_EXT_11"
+    ],
+    "shared": {
+      "calls": 17,
+      "tokens": 22712,
+      "model_seconds": 7.52
+    },
+    "actual": {
+      "calls": 43,
+      "tokens": 46521,
+      "model_seconds": 21.3
+    },
+    "P0": {
+      "logical": {
+        "calls": 35,
+        "tokens": 37638,
+        "model_seconds": 16.06
+      },
+      "stages": {
+        "no_option": 2,
+        "stop": 3,
+        "restrictions": 3,
+        "novel": 3,
+        "accepted": 1
+      },
+      "edited": [
+        "W16_EXT_11"
+      ],
+      "truncated": 0,
+      "pct": 2.262
+    },
+    "P1": {
+      "logical": {
+        "calls": 25,
+        "tokens": 31595,
+        "model_seconds": 12.75
+      },
+      "stages": {
+        "no_option": 2,
+        "stop": 3,
+        "scope": 6,
+        "novel": 1
+      },
+      "edited": [],
+      "truncated": 1,
+      "pct": 1.899
+    }
+  },
+  "repeat": {
+    "opportunities": [
+      "W16_EXT_11",
+      "W16_EXT_09",
+      "W16_EXT_05",
+      "W16_EXT_04",
+      "W16_EXT_03"
+    ],
+    "changed": [
+      "W16_EXT_11"
+    ],
+    "shared": {
+      "calls": 15,
+      "tokens": 22295,
+      "model_seconds": 9.41
+    },
+    "actual": {
+      "calls": 34,
+      "tokens": 39091,
+      "model_seconds": 18.19
+    },
+    "P0": {
+      "logical": {
+        "calls": 28,
+        "tokens": 32878,
+        "model_seconds": 15.24
+      },
+      "stages": {
+        "no_option": 2,
+        "accepted": 1,
+        "stop": 3,
+        "novel": 2,
+        "invalid_pick": 2,
+        "restrictions": 2
+      },
+      "edited": [
+        "W16_EXT_11"
+      ],
+      "truncated": 2,
+      "pct": 1.976
+    },
+    "P1": {
+      "logical": {
+        "calls": 21,
+        "tokens": 28508,
+        "model_seconds": 12.37
+      },
+      "stages": {
+        "no_option": 2,
+        "scope": 4,
+        "stop": 3,
+        "novel": 1,
+        "invalid_pick": 2
+      },
+      "edited": [],
+      "truncated": 2,
+      "pct": 1.714
+    }
+  },
+  "stability": {
+    "P0": {
+      "same": 12,
+      "touched": [
+        "W16_EXT_11"
+      ],
+      "same_touched": [
+        "W16_EXT_11"
+      ],
+      "same_choice": 10
+    },
+    "P1": {
+      "same": 12,
+      "touched": [],
+      "same_touched": [],
+      "same_choice": 10
+    }
+  }
+}

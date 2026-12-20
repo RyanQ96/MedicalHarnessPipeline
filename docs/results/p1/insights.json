@@ -1,0 +1,8 @@
+{
+  "decision": "Keep the archived answer. All three paths scored 18 of 48.",
+  "notes": [
+    "Only Q11 changed. The answer already cited PMID 18234889, line a5, which reports ascl1a induction within four hours of retinal injury. None of the eight candidates stated that timing. P0 added a supported Sox2 finding from a different report. P1 declined it. Neither recovered the missing time.",
+    "Seven nominations passed the shared checks. P1 stopped six at relevance, including one truncated output, and one at novelty. It made no edits on either pass, so its 12 of 12 repeatability tells us nothing about the reliability of a positive decision.",
+    "Q3 bundled both trials into one request. Q6 contained a finding from one paper, yet the reviewer described it as a pooled result. A request number alone cannot settle study identity. Both cases still need scientific judgment."
+  ]
+}
