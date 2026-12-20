@@ -1,0 +1,2384 @@
+{
+  "rows": {
+    "W17_EXT_01": {
+      "question": "For cancer-associated venous thromboembolism, did Hokusai VTE Cancer and Caravaggio both find an increase in major bleeding with an oral anticoagulant versus dalteparin? Identify the oral drug and observation period in each trial. For major bleeding and recurrent venous thromboembolism separately, give both arm percentages and the reported effect estimate with its 95% confidence interval, using risk differences for Hokusai VTE Cancer and hazard ratios for Caravaggio.",
+      "first": {
+        "direct": [],
+        "bundles": []
+      },
+      "requirements": [
+        "Hokusai VTE Cancer trial oral anticoagulant",
+        "Caravaggio trial oral anticoagulant",
+        "Hokusai VTE Cancer major bleeding risk difference",
+        "Caravaggio major bleeding hazard ratio",
+        "Hokusai VTE Cancer recurrent VTE risk difference",
+        "Caravaggio recurrent VTE hazard ratio"
+      ],
+      "prior": {},
+      "time": [],
+      "targets": {
+        "1.1": [
+          "29231094#a8"
+        ],
+        "1.2": [
+          "32223112#a8"
+        ],
+        "1.3": [
+          "29231094#a7"
+        ],
+        "1.4": [
+          "32223112#a7"
+        ]
+      },
+      "pool_rank": {
+        "29231094": null,
+        "32223112": 16
+      },
+      "scenarios": [
+        {
+          "name": "observed",
+          "reopened": [],
+          "triggered": true,
+          "same": [
+            "38196077",
+            "32223112",
+            "35261295",
+            "30060256"
+          ],
+          "opened": [
+            "31271705",
+            "35235870"
+          ],
+          "baseline": [
+            "37171998",
+            "42620909"
+          ],
+          "ranked": {
+            "29231094": null,
+            "32223112": null
+          },
+          "additional": 44,
+          "additional_after": 44,
+          "incremental_by_paper": {
+            "38196077": 5,
+            "32223112": 10,
+            "35261295": 0,
+            "30060256": 8,
+            "31271705": 11,
+            "35235870": 10
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "1.2",
+              "1.4"
+            ],
+            "bundles": [
+              "1.2",
+              "1.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "1.2",
+              "1.4"
+            ],
+            "bundles": [
+              "1.2",
+              "1.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "1.2",
+              "1.4"
+            ],
+            "bundles": [
+              "1.2",
+              "1.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "1.2",
+              "1.4"
+            ],
+            "bundles": [
+              "1.2",
+              "1.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_all",
+          "reopened": [],
+          "triggered": true,
+          "same": [
+            "38196077",
+            "32223112",
+            "35261295",
+            "30060256"
+          ],
+          "opened": [
+            "31271705",
+            "35235870"
+          ],
+          "baseline": [
+            "37171998",
+            "42620909"
+          ],
+          "ranked": {
+            "29231094": null,
+            "32223112": null
+          },
+          "additional": 44,
+          "additional_after": 44,
+          "incremental_by_paper": {
+            "38196077": 5,
+            "32223112": 10,
+            "35261295": 0,
+            "30060256": 8,
+            "31271705": 11,
+            "35235870": 10
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "1.2",
+              "1.4"
+            ],
+            "bundles": [
+              "1.2",
+              "1.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "1.2",
+              "1.4"
+            ],
+            "bundles": [
+              "1.2",
+              "1.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "1.2",
+              "1.4"
+            ],
+            "bundles": [
+              "1.2",
+              "1.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "1.2",
+              "1.4"
+            ],
+            "bundles": [
+              "1.2",
+              "1.4"
+            ]
+          }
+        }
+      ]
+    },
+    "W17_EXT_11": {
+      "question": "How did tumor findings compare between the 2007 mouse fibroblast reprogramming study that selected induced pluripotent stem cells for Nanog expression and the 2008 study that omitted the Myc retrovirus? For the Nanog-selected cells, how many clones produced adult chimeras and how many contributed to the next generation through the germ line? What fraction of the offspring developed tumors attributed to c-Myc reactivation? In the modified protocol, what happened to the yield of non-iPS background cells, and did any mice derived from the resulting iPS cells develop tumors during the study period?",
+      "first": {
+        "direct": [
+          "11.1",
+          "11.2",
+          "11.3",
+          "11.4"
+        ],
+        "bundles": [
+          "11.1",
+          "11.2",
+          "11.3",
+          "11.4"
+        ]
+      },
+      "requirements": [
+        "2007 Nanog-selected iPS tumor incidence",
+        "2007 Nanog-selected chimera and germline contribution",
+        "2007 c-Myc reactivation tumor fraction",
+        "2008 Myc-omitted iPS background cell yield",
+        "2008 Myc-omitted iPS tumor development"
+      ],
+      "prior": {
+        "V1": "17554338#a5"
+      },
+      "time": [],
+      "targets": {
+        "11.1": [
+          "17554338#a4"
+        ],
+        "11.2": [
+          "17554338#a4",
+          "17554338#a5"
+        ],
+        "11.3": [
+          "18059259#a4",
+          "18059259#a5"
+        ],
+        "11.4": [
+          "18059259#a4",
+          "18059259#a5",
+          "18059259#a6"
+        ]
+      },
+      "pool_rank": {
+        "17554338": 4,
+        "18059259": 2
+      },
+      "scenarios": [
+        {
+          "name": "observed",
+          "reopened": [],
+          "triggered": true,
+          "same": [
+            "19798081",
+            "18059259",
+            "19696409",
+            "22142803"
+          ],
+          "opened": [
+            "20146301",
+            "22345800"
+          ],
+          "baseline": [
+            "20146301",
+            "22689653"
+          ],
+          "ranked": {
+            "17554338": null,
+            "18059259": null
+          },
+          "additional": 17,
+          "additional_after": 17,
+          "incremental_by_paper": {
+            "19798081": 4,
+            "18059259": 0,
+            "19696409": 0,
+            "22142803": 9,
+            "20146301": 4,
+            "22345800": 0
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_1",
+          "reopened": [
+            1
+          ],
+          "triggered": true,
+          "same": [
+            "19798081",
+            "18059259",
+            "19696409",
+            "18845712"
+          ],
+          "opened": [
+            "19066578",
+            "20146301"
+          ],
+          "baseline": [
+            "20146301",
+            "22689653"
+          ],
+          "ranked": {
+            "17554338": null,
+            "18059259": null
+          },
+          "additional": 19,
+          "additional_after": 19,
+          "incremental_by_paper": {
+            "19798081": 4,
+            "18059259": 0,
+            "19696409": 0,
+            "18845712": 5,
+            "19066578": 6,
+            "20146301": 4
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_2",
+          "reopened": [
+            2
+          ],
+          "triggered": true,
+          "same": [
+            "19798081",
+            "18059259",
+            "18845712",
+            "17554338"
+          ],
+          "opened": [
+            "23264997",
+            "19066578"
+          ],
+          "baseline": [
+            "20146301",
+            "22689653"
+          ],
+          "ranked": {
+            "17554338": null,
+            "18059259": null
+          },
+          "additional": 23,
+          "additional_after": 23,
+          "incremental_by_paper": {
+            "19798081": 4,
+            "18059259": 0,
+            "18845712": 5,
+            "17554338": 0,
+            "23264997": 8,
+            "19066578": 6
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_3",
+          "reopened": [
+            3
+          ],
+          "triggered": true,
+          "same": [
+            "18059259",
+            "19798081",
+            "19696409",
+            "17554338"
+          ],
+          "opened": [
+            "20146301",
+            "19066578"
+          ],
+          "baseline": [
+            "20146301",
+            "22689653"
+          ],
+          "ranked": {
+            "17554338": null,
+            "18059259": null
+          },
+          "additional": 14,
+          "additional_after": 14,
+          "incremental_by_paper": {
+            "18059259": 0,
+            "19798081": 4,
+            "19696409": 0,
+            "17554338": 0,
+            "20146301": 4,
+            "19066578": 6
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_all",
+          "reopened": [
+            1,
+            2,
+            3
+          ],
+          "triggered": true,
+          "same": [
+            "18059259",
+            "19798081",
+            "17554338",
+            "18845712"
+          ],
+          "opened": [
+            "27193052",
+            "20146301"
+          ],
+          "baseline": [
+            "20146301",
+            "22689653"
+          ],
+          "ranked": {
+            "17554338": null,
+            "18059259": null
+          },
+          "additional": 22,
+          "additional_after": 22,
+          "incremental_by_paper": {
+            "18059259": 0,
+            "19798081": 4,
+            "17554338": 0,
+            "18845712": 5,
+            "27193052": 9,
+            "20146301": 4
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ],
+            "bundles": [
+              "11.1",
+              "11.2",
+              "11.3",
+              "11.4"
+            ]
+          }
+        }
+      ]
+    },
+    "EF2_EXT_03": {
+      "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+      "first": {
+        "direct": [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4"
+        ],
+        "bundles": [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4"
+        ]
+      },
+      "requirements": [
+        "Bivalent RSVpreF vaccine efficacy",
+        "mRNA-1345 vaccine efficacy",
+        "RSV lower respiratory tract illness efficacy",
+        "RSV acute respiratory illness efficacy",
+        "95% confidence intervals",
+        "2023 clinical trial reports"
+      ],
+      "prior": {
+        "V1": "37018468#a6",
+        "V2": "37018468#a7",
+        "V3": "38091530#a9",
+        "V4": "38091530#a10",
+        "V5": "PMC12116436:30.s1"
+      },
+      "time": [],
+      "targets": {
+        "3.1": [
+          "37018468#a6"
+        ],
+        "3.2": [
+          "38091530#a9"
+        ],
+        "3.3": [
+          "37018468#a7"
+        ],
+        "3.4": [
+          "38091530#a10"
+        ]
+      },
+      "pool_rank": {
+        "37018468": 2,
+        "38091530": 3
+      },
+      "scenarios": [
+        {
+          "name": "observed",
+          "reopened": [],
+          "triggered": false,
+          "same": [],
+          "opened": [],
+          "baseline": [],
+          "ranked": {
+            "37018468": null,
+            "38091530": null
+          },
+          "additional": 0,
+          "additional_after": 0,
+          "incremental_by_paper": {},
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_1",
+          "reopened": [
+            1
+          ],
+          "triggered": true,
+          "same": [
+            "37018468",
+            "37824423",
+            "37749081",
+            "37471262"
+          ],
+          "opened": [
+            "39928572",
+            "39523547"
+          ],
+          "baseline": [
+            "41884825",
+            "39928572"
+          ],
+          "ranked": {
+            "37018468": null,
+            "38091530": null
+          },
+          "additional": 35,
+          "additional_after": 35,
+          "incremental_by_paper": {
+            "37018468": 4,
+            "37824423": 0,
+            "37749081": 5,
+            "37471262": 0,
+            "39928572": 14,
+            "39523547": 12
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_2",
+          "reopened": [
+            2
+          ],
+          "triggered": true,
+          "same": [
+            "38091530",
+            "40438110",
+            "37749081",
+            "37471262"
+          ],
+          "opened": [
+            "40610413",
+            "38889247"
+          ],
+          "baseline": [
+            "41884825",
+            "39928572"
+          ],
+          "ranked": {
+            "37018468": null,
+            "38091530": null
+          },
+          "additional": 35,
+          "additional_after": 35,
+          "incremental_by_paper": {
+            "38091530": 6,
+            "40438110": 8,
+            "37749081": 5,
+            "37471262": 0,
+            "40610413": 6,
+            "38889247": 10
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_3",
+          "reopened": [
+            3
+          ],
+          "triggered": true,
+          "same": [
+            "37471262",
+            "37824423",
+            "37018468",
+            "38091530"
+          ],
+          "opened": [
+            "37778868",
+            "37698366"
+          ],
+          "baseline": [
+            "41884825",
+            "39928572"
+          ],
+          "ranked": {
+            "37018468": null,
+            "38091530": null
+          },
+          "additional": 30,
+          "additional_after": 30,
+          "incremental_by_paper": {
+            "37471262": 0,
+            "37824423": 0,
+            "37018468": 4,
+            "38091530": 6,
+            "37778868": 6,
+            "37698366": 14
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_4",
+          "reopened": [
+            4
+          ],
+          "triggered": true,
+          "same": [
+            "37471262",
+            "37018468",
+            "37749081",
+            "38091530"
+          ],
+          "opened": [
+            "37698366",
+            "37778868"
+          ],
+          "baseline": [
+            "41884825",
+            "39928572"
+          ],
+          "ranked": {
+            "37018468": null,
+            "38091530": null
+          },
+          "additional": 35,
+          "additional_after": 35,
+          "incremental_by_paper": {
+            "37471262": 0,
+            "37018468": 4,
+            "37749081": 5,
+            "38091530": 6,
+            "37698366": 14,
+            "37778868": 6
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_5",
+          "reopened": [
+            5
+          ],
+          "triggered": true,
+          "same": [
+            "37018468",
+            "38091530",
+            "37471262",
+            "37824423"
+          ],
+          "opened": [
+            "39523547",
+            "40464662"
+          ],
+          "baseline": [
+            "41884825",
+            "39928572"
+          ],
+          "ranked": {
+            "37018468": null,
+            "38091530": null
+          },
+          "additional": 34,
+          "additional_after": 34,
+          "incremental_by_paper": {
+            "37018468": 4,
+            "38091530": 6,
+            "37471262": 0,
+            "37824423": 0,
+            "39523547": 12,
+            "40464662": 12
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_6",
+          "reopened": [
+            6
+          ],
+          "triggered": true,
+          "same": [
+            "37471262",
+            "37749081",
+            "37018468",
+            "38091530"
+          ],
+          "opened": [
+            "37778868",
+            "38035791"
+          ],
+          "baseline": [
+            "41884825",
+            "39928572"
+          ],
+          "ranked": {
+            "37018468": null,
+            "38091530": null
+          },
+          "additional": 29,
+          "additional_after": 29,
+          "incremental_by_paper": {
+            "37471262": 0,
+            "37749081": 5,
+            "37018468": 4,
+            "38091530": 6,
+            "37778868": 6,
+            "38035791": 8
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_all",
+          "reopened": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "triggered": true,
+          "same": [
+            "37018468",
+            "37471262",
+            "38091530",
+            "37824423"
+          ],
+          "opened": [
+            "40610413",
+            "40464662"
+          ],
+          "baseline": [
+            "41884825",
+            "39928572"
+          ],
+          "ranked": {
+            "37018468": null,
+            "38091530": null
+          },
+          "additional": 28,
+          "additional_after": 28,
+          "incremental_by_paper": {
+            "37018468": 4,
+            "37471262": 0,
+            "38091530": 6,
+            "37824423": 0,
+            "40610413": 6,
+            "40464662": 12
+          },
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ],
+            "bundles": [
+              "3.1",
+              "3.2",
+              "3.3",
+              "3.4"
+            ]
+          }
+        }
+      ]
+    },
+    "EF2_EXT_06": {
+      "question": "How did fezolinetant 45 mg once daily versus placebo affect moderate to severe menopausal vasomotor symptoms? In SKYLIGHT 2, give the week 12 differences in change from baseline for daily frequency and severity with their standard errors. In the 24-week randomized report in people considered unsuitable for hormone therapy, give the week 24 differences in change for daily frequency and the PROMIS sleep disturbance score with 95% confidence intervals.",
+      "first": {
+        "direct": [
+          "6.2",
+          "6.4"
+        ],
+        "bundles": [
+          "6.2",
+          "6.4"
+        ]
+      },
+      "requirements": [
+        "fezolinetant 45 mg dosage",
+        "SKYLIGHT 2 trial week 12 results",
+        "vasomotor symptom frequency change",
+        "vasomotor symptom severity change",
+        "PROMIS sleep disturbance score",
+        "hormone therapy unsuitable population"
+      ],
+      "prior": {
+        "V1": "39557487#a10",
+        "V2": "39557487#a11"
+      },
+      "time": [
+        {
+          "facet": 2,
+          "unit": "week",
+          "requested": 12,
+          "observed": {
+            "V2": [
+              24
+            ]
+          },
+          "status": "different time printed"
+        }
+      ],
+      "targets": {
+        "6.1": [
+          "36734148#a7"
+        ],
+        "6.2": [
+          "39557487#a10"
+        ],
+        "6.3": [
+          "36734148#a8"
+        ],
+        "6.4": [
+          "39557487#a11"
+        ]
+      },
+      "pool_rank": {
+        "36734148": 6,
+        "39557487": 2
+      },
+      "scenarios": [
+        {
+          "name": "observed",
+          "reopened": [],
+          "triggered": false,
+          "same": [],
+          "opened": [],
+          "baseline": [],
+          "ranked": {
+            "36734148": null,
+            "39557487": null
+          },
+          "additional": 0,
+          "additional_after": 0,
+          "incremental_by_paper": {},
+          "skipped": [],
+          "reread": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_1",
+          "reopened": [
+            1
+          ],
+          "triggered": true,
+          "same": [
+            "40044127",
+            "39557487",
+            "36924778",
+            "38619017"
+          ],
+          "opened": [
+            "38583073",
+            "36734148"
+          ],
+          "baseline": [
+            "38953697",
+            "40253593"
+          ],
+          "ranked": {
+            "36734148": 2,
+            "39557487": null
+          },
+          "additional": 47,
+          "additional_after": 33,
+          "incremental_by_paper": {
+            "40044127": 1,
+            "39557487": 8,
+            "36924778": 13,
+            "38619017": 1,
+            "38583073": 12,
+            "36734148": 12
+          },
+          "skipped": [
+            "38583073",
+            "38619017",
+            "40044127"
+          ],
+          "reread": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ],
+            "bundles": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ],
+            "bundles": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_2",
+          "reopened": [
+            2
+          ],
+          "triggered": true,
+          "same": [
+            "40044127",
+            "38619017",
+            "36924778",
+            "39557487"
+          ],
+          "opened": [
+            "36734148",
+            "41259888"
+          ],
+          "baseline": [
+            "38953697",
+            "40253593"
+          ],
+          "ranked": {
+            "36734148": 1,
+            "39557487": null
+          },
+          "additional": 49,
+          "additional_after": 33,
+          "incremental_by_paper": {
+            "40044127": 1,
+            "38619017": 1,
+            "36924778": 13,
+            "39557487": 8,
+            "36734148": 12,
+            "41259888": 14
+          },
+          "skipped": [
+            "38619017",
+            "40044127",
+            "41259888"
+          ],
+          "reread": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ],
+            "bundles": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ],
+            "bundles": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_3",
+          "reopened": [
+            3
+          ],
+          "triggered": true,
+          "same": [
+            "38619017",
+            "39557487",
+            "36924778",
+            "40044127"
+          ],
+          "opened": [
+            "38818888",
+            "36734148"
+          ],
+          "baseline": [
+            "38953697",
+            "40253593"
+          ],
+          "ranked": {
+            "36734148": 2,
+            "39557487": null
+          },
+          "additional": 42,
+          "additional_after": 40,
+          "incremental_by_paper": {
+            "38619017": 1,
+            "39557487": 8,
+            "36924778": 13,
+            "40044127": 1,
+            "38818888": 7,
+            "36734148": 12
+          },
+          "skipped": [
+            "38619017",
+            "40044127"
+          ],
+          "reread": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ],
+            "bundles": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ],
+            "bundles": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_4",
+          "reopened": [
+            4
+          ],
+          "triggered": true,
+          "same": [
+            "38619017",
+            "39557487",
+            "36924778",
+            "40044127"
+          ],
+          "opened": [
+            "38818888",
+            "36734148"
+          ],
+          "baseline": [
+            "38953697",
+            "40253593"
+          ],
+          "ranked": {
+            "36734148": 2,
+            "39557487": null
+          },
+          "additional": 42,
+          "additional_after": 40,
+          "incremental_by_paper": {
+            "38619017": 1,
+            "39557487": 8,
+            "36924778": 13,
+            "40044127": 1,
+            "38818888": 7,
+            "36734148": 12
+          },
+          "skipped": [
+            "38619017",
+            "40044127"
+          ],
+          "reread": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ],
+            "bundles": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ],
+            "bundles": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_5",
+          "reopened": [
+            5
+          ],
+          "triggered": true,
+          "same": [
+            "40044127",
+            "39557487",
+            "38619017",
+            "36924778"
+          ],
+          "opened": [
+            "38626380",
+            "39809112"
+          ],
+          "baseline": [
+            "38953697",
+            "40253593"
+          ],
+          "ranked": {
+            "36734148": 17,
+            "39557487": null
+          },
+          "additional": 45,
+          "additional_after": 32,
+          "incremental_by_paper": {
+            "40044127": 1,
+            "39557487": 8,
+            "38619017": 1,
+            "36924778": 13,
+            "38626380": 11,
+            "39809112": 11
+          },
+          "skipped": [
+            "38619017",
+            "38626380",
+            "40044127"
+          ],
+          "reread": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_6",
+          "reopened": [
+            6
+          ],
+          "triggered": true,
+          "same": [
+            "40044127",
+            "39557487",
+            "36924778",
+            "38619017"
+          ],
+          "opened": [
+            "40627615",
+            "41418588"
+          ],
+          "baseline": [
+            "38953697",
+            "40253593"
+          ],
+          "ranked": {
+            "36734148": 15,
+            "39557487": null
+          },
+          "additional": 45,
+          "additional_after": 43,
+          "incremental_by_paper": {
+            "40044127": 1,
+            "39557487": 8,
+            "36924778": 13,
+            "38619017": 1,
+            "40627615": 8,
+            "41418588": 14
+          },
+          "skipped": [
+            "38619017",
+            "40044127"
+          ],
+          "reread": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          }
+        },
+        {
+          "name": "reopen_all",
+          "reopened": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "triggered": true,
+          "same": [
+            "40044127",
+            "39557487",
+            "36924778",
+            "38619017"
+          ],
+          "opened": [
+            "39809112",
+            "41418588"
+          ],
+          "baseline": [
+            "38953697",
+            "40253593"
+          ],
+          "ranked": {
+            "36734148": 3,
+            "39557487": null
+          },
+          "additional": 48,
+          "additional_after": 46,
+          "incremental_by_paper": {
+            "40044127": 1,
+            "39557487": 8,
+            "36924778": 13,
+            "38619017": 1,
+            "39809112": 11,
+            "41418588": 14
+          },
+          "skipped": [
+            "38619017",
+            "40044127"
+          ],
+          "reread": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          }
+        },
+        {
+          "name": "time_probe",
+          "reopened": [
+            2
+          ],
+          "triggered": true,
+          "same": [
+            "40044127",
+            "38619017",
+            "36924778",
+            "39557487"
+          ],
+          "opened": [
+            "36734148",
+            "41259888"
+          ],
+          "baseline": [
+            "38953697",
+            "40253593"
+          ],
+          "ranked": {
+            "36734148": 1,
+            "39557487": null
+          },
+          "additional": 49,
+          "additional_after": 33,
+          "incremental_by_paper": {
+            "40044127": 1,
+            "38619017": 1,
+            "36924778": 13,
+            "39557487": 8,
+            "36734148": 12,
+            "41259888": 14
+          },
+          "skipped": [
+            "38619017",
+            "40044127",
+            "41259888"
+          ],
+          "reread": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "old": {
+            "direct": [
+              "6.2",
+              "6.4"
+            ],
+            "bundles": [
+              "6.2",
+              "6.4"
+            ]
+          },
+          "prefilter": {
+            "direct": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ],
+            "bundles": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ]
+          },
+          "final": {
+            "direct": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ],
+            "bundles": [
+              "6.1",
+              "6.2",
+              "6.3",
+              "6.4"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "totals": {
+    "observed": {
+      "reread": {
+        "direct": 12,
+        "bundles": 12
+      },
+      "old": {
+        "direct": 12,
+        "bundles": 12
+      },
+      "final": {
+        "direct": 12,
+        "bundles": 12
+      },
+      "first": {
+        "direct": 10,
+        "bundles": 10
+      },
+      "additional": 61,
+      "additional_after": 61,
+      "triggered": 2
+    },
+    "reopen_all": {
+      "reread": {
+        "direct": 12,
+        "bundles": 12
+      },
+      "old": {
+        "direct": 12,
+        "bundles": 12
+      },
+      "final": {
+        "direct": 12,
+        "bundles": 12
+      },
+      "first": {
+        "direct": 10,
+        "bundles": 10
+      },
+      "additional": 142,
+      "additional_after": 140,
+      "triggered": 4
+    },
+    "time_probe": {
+      "reread": {
+        "direct": 12,
+        "bundles": 12
+      },
+      "old": {
+        "direct": 12,
+        "bundles": 12
+      },
+      "final": {
+        "direct": 14,
+        "bundles": 14
+      },
+      "first": {
+        "direct": 10,
+        "bundles": 10
+      },
+      "additional": 110,
+      "additional_after": 94,
+      "triggered": 3
+    }
+  },
+  "excluded": [
+    {
+      "run": "ef/run/A",
+      "qid": "W17_EXT_01",
+      "candidate": "C5",
+      "approved": [
+        84
+      ],
+      "text": "The treatments were administered for 6 months.",
+      "citations": [
+        "32223112#a4"
+      ]
+    },
+    {
+      "run": "ef2/run/D",
+      "qid": "EF2_EXT_03",
+      "candidate": "C6",
+      "approved": [
+        85
+      ],
+      "text": "In the RENOIR trial (NCT05035212) of adults aged 60 years or older, one dose of the bivalent RSVpreF vaccine (120 \u03bcg) demonstrated 66.7% efficacy (96.66% CI, 28.8 to 85.8) against RSV-associated lower respiratory tract illness with at least two signs or symptoms compared to placebo.",
+      "citations": [
+        "37018468#a6",
+        "37018468#a7",
+        "37018468#t",
+        "37018468#a2",
+        "37018468#a3",
+        "37018468#a5",
+        "37018468#a13"
+      ]
+    },
+    {
+      "run": "ef2/run/D",
+      "qid": "EF2_EXT_03",
+      "candidate": "C8",
+      "approved": [
+        89
+      ],
+      "text": "In the RENOIR trial (NCT05035212) of adults aged 60 years or older, one dose of the bivalent RSVpreF vaccine (120 \u03bcg) demonstrated 62.1% efficacy (95% CI, 37.1 to 77.9) against RSV-associated acute respiratory illness compared to placebo.",
+      "citations": [
+        "37018468#a7",
+        "37018468#a2",
+        "37018468#a3",
+        "37018468#a4",
+        "37018468#a5",
+        "37018468#a13"
+      ]
+    }
+  ]
+}
