@@ -142,7 +142,11 @@ def call_body(tag, raw):
 
 
 def send(owner, tokenizer, label, raw, body):
+    # The new completion operation shares Qwen's existing no-thinking transport.
+    # Its request bytes are separately pinned in the supplemental plan.
     model, tag = body['model'], label.split('.')[-1]
+    if tag == 'complete':
+        tag = 'write'
     pid, port = owner
     require(port == PORTS[model] and any(c.status == 'LISTEN' and c.laddr == ('127.0.0.1', port)
             for c in psutil.Process(pid).net_connections(kind='tcp')), 'Not our model service')
@@ -186,9 +190,9 @@ class Calls:
 
     def apply(self, label, raw, submit=None):
         tag = label.split('.')[-1]
-        body = call_body(tag, raw)
+        body = call_body('write' if tag == 'complete' else tag, raw)
         digest_raw = sha256(raw).hexdigest()
-        if tag == 'write':
+        if tag in ('write', 'complete'):
             require(self.locked['requests'][label] == digest_raw, 'Changed Writer request')
         require(label not in self.seen and len(self.seen) < 36, 'Duplicate or surplus attempt')
         self.cap += body['max_tokens']

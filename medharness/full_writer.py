@@ -26,6 +26,9 @@ def instruction(option):
     revision = option.get('revision', 'original')
     if revision == 'original':
         return protocol.WRITE
+    if revision == 'complete_comparisons':
+        require(option['order'] == 'uses_first', 'invalid first-draft order')
+        return protocol.WRITE
     require(revision == 'claim_boundary' and option['order'] == 'uses_first', 'unknown treatment')
     return protocol.WRITE + CLAIM_BOUNDARY
 
@@ -135,18 +138,19 @@ def deliver(harness, state, *, backend=None):
     def ask(tag, system, data, schema):
         nonlocal phase
         phase = tag
-        raw = protocol.wire(tag, system, data, schema)
+        role = 'write' if tag == 'complete' else tag
+        raw = protocol.wire(role, system, data, schema)
         t0 = time.time()
         summary['attempts'] += 1
         usage, ok = None, False
         try:
-            reply = backend(tag, raw) if backend is not None else _local(cfg, tag, raw)
+            reply = backend(tag, raw) if backend is not None else _local(cfg, role, raw)
             p, c = reply['prompt'], reply['completion']
             require(type(p) is int and p > 0 and type(c) is int and c >= 0, 'usage')
-            usage = dict(model=protocol.QWEN if tag == 'write' else protocol.GPT,
+            usage = dict(model=protocol.QWEN if role == 'write' else protocol.GPT,
                          prompt=p, completion=c, seconds=round(time.time() - t0, 3))
-            require(reply['finish'] == 'stop' and 0 < c <= protocol.CAP[tag]
-                    and p + protocol.CAP[tag] <= 32768, 'unfinished or over budget')
+            require(reply['finish'] == 'stop' and 0 < c <= protocol.CAP[role]
+                    and p + protocol.CAP[role] <= 32768, 'unfinished or over budget')
             value = reply['value']
             require(Draft202012Validator(schema).is_valid(value), 'malformed reply')
             ok = True
@@ -168,6 +172,13 @@ def deliver(harness, state, *, backend=None):
         summary['uses'] = [s['uses'] for s in draft['sentences']]
         phase = 'binding'
         rows = expand(payload, draft)
+        if summary['revision'] == 'complete_comparisons':
+            from . import comparison_completion
+            summary['first_draft'] = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']])
+                                      for s in rows]
+            revised = ask('complete', *comparison_completion.request(
+                payload['question'], payload['sources'], rows))
+            rows = comparison_completion.apply(rows, revised)
         proposed = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']]) for s in rows]
         summary['candidate'] = proposed
         checks = protocol.admit(payload['sources'], rows, payload['question'], ask)
