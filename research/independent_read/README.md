@@ -1,4 +1,17 @@
-# ES10 — coordinator handoff, no verdicts
+# ES10 — paused after independent evidence reading
+
+**2026-12-20 · Coordinator-reported closeout, audit SHA prefix `64d4c150`.** Six isolated batches, 20 first-pass inventories and 20 follow-up assessments, sealed in sequence before decoding. This note records the coordinator's summary only; no ballots were opened or regraded here.
+
+| Fixed question | Information available, not answer utility |
+|---|---|
+| 04 | One near-cost-matched contrast adds study identity (+96 vs +95 prompt tokens). |
+| 22 | A second information contrast is not cost-matched (+127 vs +103). |
+| 21 | The two STOP readers disagreed. Both addition conditions cited only previously visible lines. |
+| 23 | No counterfactual action. |
+
+**Restart gate:** Keep all four questions in the denominator. These observations establish neither terminal benefit nor training pairs. Pause new experiments. Only a separately authorized companion test of actual answers from the same fixed Writer, comparing each addition with STOP from the identical pre-action state, can assess terminal value.
+
+## Original coordinator handoff (preparation only)
 
 Preparation only. The public inventory is `sealed.sha256`, containing the common `reader.md` and the twenty card files below `decks/`. Check it **from this directory** with `sha256sum -c --quiet sealed.sha256`. The precommitted protocol digest is `43145c028740152dc2df882a6b784ac6a9398caea199d280dc857322e93739a3`. Do not distribute this handoff, the checksum list, the private protocol or the parent directory to readers.
 
