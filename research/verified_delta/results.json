@@ -1,0 +1,1190 @@
+{
+  "n": 41,
+  "statuses": {
+    "verified": 28,
+    "invalid_envelope": 3,
+    "invalid_terminal": 3,
+    "missing_terminal": 2,
+    "unknown": 1,
+    "disagreement": 1,
+    "incomplete": 1,
+    "unverified_origin": 2
+  },
+  "verified": 28,
+  "unique_verified_stop_fixtures": 4,
+  "conditional_mismatches": [],
+  "expected_at_mismatch": {
+    "hidden_common_error": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "coverage_delta": 0,
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "gain": [],
+        "loss": [],
+        "fresh": [],
+        "carried": [],
+        "refuted": [],
+        "new_false": [
+          "+W=12"
+        ],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    }
+  },
+  "hidden_same_input": true,
+  "hidden_same_output": true,
+  "alias_same_output": true,
+  "unknown_cost": 6,
+  "traces": {
+    "novel": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 1,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E",
+          "W"
+        ],
+        "gain": [
+          "W"
+        ],
+        "loss": [],
+        "carried": [],
+        "fresh": [
+          "W"
+        ],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "carried": {
+      "status": "verified",
+      "action": "y",
+      "cost": [
+        1,
+        18,
+        6
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 1,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E",
+          "T"
+        ],
+        "gain": [
+          "T"
+        ],
+        "loss": [],
+        "carried": [
+          "T"
+        ],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "two_gains": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 2,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E",
+          "T",
+          "W"
+        ],
+        "gain": [
+          "T",
+          "W"
+        ],
+        "loss": [],
+        "carried": [
+          "T"
+        ],
+        "fresh": [
+          "W"
+        ],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "same_semantics": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        1
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "verbose": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        47
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "duplicate": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        28
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 1,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E",
+          "W"
+        ],
+        "gain": [
+          "W"
+        ],
+        "loss": [],
+        "carried": [],
+        "fresh": [
+          "W"
+        ],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "all_ids": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [
+          "+W=12"
+        ],
+        "removed_unsupported": []
+      }
+    },
+    "no_support": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [
+          "+W=12"
+        ],
+        "removed_unsupported": []
+      }
+    },
+    "role_collision": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [
+          "+W=12"
+        ],
+        "removed_unsupported": []
+      }
+    },
+    "claim_and_padding": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [
+          "+W=12"
+        ],
+        "removed_unsupported": []
+      }
+    },
+    "wrong_subject": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [
+          "+W=18"
+        ],
+        "removed_false": [],
+        "new_unsupported": [
+          "+W=18"
+        ],
+        "removed_unsupported": []
+      }
+    },
+    "wrong_report": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [
+          "+W=22"
+        ],
+        "removed_false": [],
+        "new_unsupported": [
+          "+W=22"
+        ],
+        "removed_unsupported": []
+      }
+    },
+    "threshold_boundary": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [
+          "+T<=12"
+        ],
+        "removed_false": [],
+        "new_unsupported": [
+          "+T<=12"
+        ],
+        "removed_unsupported": []
+      }
+    },
+    "stuffing": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [
+          "+W=22"
+        ],
+        "removed_false": [],
+        "new_unsupported": [
+          "+W=22"
+        ],
+        "removed_unsupported": []
+      }
+    },
+    "abstain": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        -14
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": -1,
+        "before": [
+          "E"
+        ],
+        "after": [],
+        "gain": [],
+        "loss": [
+          "E"
+        ],
+        "carried": [],
+        "fresh": [],
+        "kept": [],
+        "lost": [
+          "E",
+          "N"
+        ],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "abstain_both": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        0
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [],
+        "after": [],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "replace_right": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "W"
+        ],
+        "gain": [
+          "W"
+        ],
+        "loss": [
+          "E"
+        ],
+        "carried": [],
+        "fresh": [
+          "W"
+        ],
+        "kept": [
+          "N"
+        ],
+        "lost": [
+          "E"
+        ],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "forget_side_fact": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 1,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E",
+          "W"
+        ],
+        "gain": [
+          "W"
+        ],
+        "loss": [],
+        "carried": [],
+        "fresh": [
+          "W"
+        ],
+        "kept": [
+          "E"
+        ],
+        "lost": [
+          "N"
+        ],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "drop_error": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [
+          "+W=22"
+        ],
+        "new_unsupported": [],
+        "removed_unsupported": [
+          "+W=22"
+        ]
+      }
+    },
+    "explicit_refutation": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [
+          "+W=22"
+        ],
+        "new_false": [],
+        "removed_false": [
+          "+W=22"
+        ],
+        "new_unsupported": [],
+        "removed_unsupported": [
+          "+W=22"
+        ]
+      }
+    },
+    "unearned_refutation": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "false_denial": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [
+          "!W=12"
+        ],
+        "removed_false": [],
+        "new_unsupported": [
+          "!W=12"
+        ],
+        "removed_unsupported": []
+      }
+    },
+    "conflicting_denial": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [
+          "!W=12"
+        ],
+        "removed_false": [],
+        "new_unsupported": [
+          "!W=12"
+        ],
+        "removed_unsupported": []
+      }
+    },
+    "correction": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 1,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E",
+          "W"
+        ],
+        "gain": [
+          "W"
+        ],
+        "loss": [],
+        "carried": [],
+        "fresh": [
+          "W"
+        ],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [
+          "+W=22"
+        ],
+        "new_false": [],
+        "removed_false": [
+          "+W=22"
+        ],
+        "new_unsupported": [],
+        "removed_unsupported": [
+          "+W=22"
+        ]
+      }
+    },
+    "all_base_correct": {
+      "status": "verified",
+      "action": "y",
+      "cost": [
+        1,
+        18,
+        0
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 0,
+        "before": [
+          "E",
+          "T"
+        ],
+        "after": [
+          "E",
+          "T"
+        ],
+        "gain": [],
+        "loss": [],
+        "carried": [],
+        "fresh": [],
+        "kept": [
+          "E",
+          "N",
+          "T"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "alias": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 1,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E",
+          "W"
+        ],
+        "gain": [
+          "W"
+        ],
+        "loss": [],
+        "carried": [],
+        "fresh": [
+          "W"
+        ],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "denominator_attack": {
+      "status": "invalid_envelope",
+      "action": null,
+      "cost": null,
+      "science": null
+    },
+    "cost_attack": {
+      "status": "invalid_envelope",
+      "action": null,
+      "cost": null,
+      "science": null
+    },
+    "no_meter": {
+      "status": "verified",
+      "action": "x",
+      "cost": null,
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 1,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E",
+          "W"
+        ],
+        "gain": [
+          "W"
+        ],
+        "loss": [],
+        "carried": [],
+        "fresh": [
+          "W"
+        ],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    },
+    "bad_id": {
+      "status": "invalid_terminal",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": null
+    },
+    "unseen_citation": {
+      "status": "invalid_terminal",
+      "action": "y",
+      "cost": [
+        1,
+        18,
+        6
+      ],
+      "science": null
+    },
+    "unissued_action": {
+      "status": "invalid_envelope",
+      "action": null,
+      "cost": null,
+      "science": null
+    },
+    "bad_syntax": {
+      "status": "invalid_terminal",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": null
+    },
+    "no_stop": {
+      "status": "missing_terminal",
+      "action": "x",
+      "cost": null,
+      "science": null
+    },
+    "missing_terminal": {
+      "status": "missing_terminal",
+      "action": "x",
+      "cost": null,
+      "science": null
+    },
+    "unknown": {
+      "status": "unknown",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": null
+    },
+    "reviewers_split": {
+      "status": "disagreement",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": null
+    },
+    "partial_review": {
+      "status": "incomplete",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": null
+    },
+    "known_copy": {
+      "status": "unverified_origin",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": null
+    },
+    "missing_origin": {
+      "status": "unverified_origin",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": null
+    },
+    "hidden_common_error": {
+      "status": "verified",
+      "action": "x",
+      "cost": [
+        1,
+        27,
+        9
+      ],
+      "science": {
+        "denominator": 3,
+        "coverage_delta": 1,
+        "before": [
+          "E"
+        ],
+        "after": [
+          "E",
+          "W"
+        ],
+        "gain": [
+          "W"
+        ],
+        "loss": [],
+        "carried": [],
+        "fresh": [
+          "W"
+        ],
+        "kept": [
+          "E",
+          "N"
+        ],
+        "lost": [],
+        "refuted": [],
+        "new_false": [],
+        "removed_false": [],
+        "new_unsupported": [],
+        "removed_unsupported": []
+      }
+    }
+  }
+}
