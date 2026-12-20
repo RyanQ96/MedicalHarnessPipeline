@@ -1,0 +1,362 @@
+{
+  "0e925d68c1": {
+    "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+    "request": "2023 mRNA-1345. A: efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms, with reported CI level and bounds. Bind original trial, adults aged at least 60, one dose vs placebo.",
+    "year": 2023,
+    "A": "Vaccine efficacy was 83.7% (95.88% confidence interval [CI], 66.0 to 92.2) against RSV-associated lower respiratory tract disease with at least two signs or symptoms and 82.4% (96.36% CI, 34.8 to 95.3) against the disease with at least three signs or symptoms.",
+    "context": [
+      "BACKGROUND: Respiratory syncytial virus (RSV) can cause substantial morbidity and mortality among older adults.",
+      "An mRNA-based RSV vaccine, mRNA-1345, encoding the stabilized RSV prefusion F glycoprotein, is under clinical investigation.",
+      "METHODS: In this ongoing, randomized, double-blind, placebo-controlled, phase 2-3 trial, we randomly assigned, in a 1:1 ratio, adults 60 years of age or older to receive one dose of mRNA-1345 (50 μg) or placebo.",
+      "The two primary efficacy end points were the prevention of RSV-associated lower respiratory tract disease with at least two signs or symptoms and with at least three signs or symptoms.",
+      "A key secondary efficacy end point was the prevention of RSV-associated acute respiratory disease.",
+      "Safety was also assessed.",
+      "RESULTS: Overall, 35,541 participants were assigned to receive the mRNA-1345 vaccine (17,793 participants) or placebo (17,748).",
+      "The median follow-up was 112 days (range, 1 to 379).",
+      "The primary analyses were conducted when at least 50% of the anticipated cases of RSV-associated lower respiratory tract disease had occurred.",
+      "Vaccine efficacy was 68.4% (95% CI, 50.9 to 79.7) against RSV-associated acute respiratory disease.",
+      "Protection was observed against both RSV subtypes (A and B) and was generally consistent across subgroups defined according to age and coexisting conditions.",
+      "Participants in the mRNA-1345 group had a higher incidence than those in the placebo group of solicited local adverse reactions (58.7% vs. 16.2%) and of systemic adverse reactions (47.7% vs. 32.9%); most reactions were mild to moderate in severity and were transient.",
+      "Serious adverse events occurred in 2.8% of the participants in each trial group.",
+      "CONCLUSIONS: A single dose of the mRNA-1345 vaccine resulted in no evident safety concerns and led to a lower incidence of RSV-associated lower respiratory tract disease and of RSV-associated acute respiratory disease than placebo among adults 60 years of age or older.",
+      "(Funded by Moderna; ConquerRSV ClinicalTrials.gov number, NCT05127434.)."
+    ]
+  },
+  "0eac68c3f5": {
+    "question": "How did fezolinetant 45 mg once daily versus placebo affect moderate to severe menopausal vasomotor symptoms? In SKYLIGHT 2, give the week 12 differences in change from baseline for daily frequency and severity with their standard errors. In the 24-week randomized report in people considered unsuitable for hormone therapy, give the week 24 differences in change for daily frequency and the PROMIS sleep disturbance score with 95% confidence intervals.",
+    "request": "24-week fezolinetant report. A: difference in change in daily vasomotor symptom frequency with 95% CI. Bind week 24, randomized comparison of 45 mg once daily vs placebo, and people unsuitable for hormone therapy.",
+    "year": 2024,
+    "A": "At week 24, fezolinetant significantly reduced the frequency (least squares mean difference -1.93, 95% confidence interval (CI) -2.64 to -1.22; P<0.001) and severity of vasomotor symptoms (-0.39, -0.57 to -0.21; P<0.001).",
+    "context": [
+      "INTERVENTION: Fezolinetant 45 mg or placebo once daily for 24 weeks.",
+      "MAIN OUTCOME MEASURES: The primary endpoint was mean change in daily frequency of moderate-severe vasomotor symptoms from baseline to week 24.",
+      "At week 24, the fezolinetant group had a greater reduction in sleep disturbance (PROMIS SD-SF 8b total score) compared with placebo (-2.5, -3.9 to -1.1; P<0.001).",
+      "Improvements over placebo were observed as early as week 1.",
+      "Both groups showed similar incidences of treatment emergent adverse events (TEAEs, 147 (65.0%) in the fezolinetant group, 138 (61.1%) in the placebo group) and serious TEAEs (10 (4.4%) and 8 (3.5%), respectively).",
+      "The most common TEAEs in the fezolinetant group were covid-19 (30 (13.3%)), headache (20 (8.8%)), and fatigue (13 (5.8%)).",
+      "CONCLUSIONS: Fezolinetant was efficacious and well tolerated over a six month period for treating moderate-severe vasomotor symptoms in individuals considered unsuitable for hormone therapy.",
+      "These results highlight the utility of fezolinetant as an effective treatment option for those who have contraindications to or choose not to use hormone therapy.",
+      "TRIAL REGISTRATION: ClinicalTrials.gov NCT05033886; EudraCT 2021-001685-38."
+    ]
+  },
+  "194d125a3d": {
+    "question": "How did tumor findings compare between the 2007 mouse fibroblast reprogramming study that selected induced pluripotent stem cells for Nanog expression and the 2008 study that omitted the Myc retrovirus? For the Nanog-selected cells, how many clones produced adult chimeras and how many contributed to the next generation through the germ line? What fraction of the offspring developed tumors attributed to c-Myc reactivation? In the modified protocol, what happened to the yield of non-iPS background cells, and did any mice derived from the resulting iPS cells develop tumors during the study period?",
+    "request": "2008 Myc-retrovirus-omitted protocol. A: did derived mice develop tumours? Bind the mice to these iPS cells and restrict the observation to the study period.",
+    "year": 2008,
+    "A": "Mice derived from Myc(-) iPS cells did not develop tumors during the study period.",
+    "context": [
+      "Direct reprogramming of somatic cells provides an opportunity to generate patient- or disease-specific pluripotent stem cells.",
+      "Such induced pluripotent stem (iPS) cells were generated from mouse fibroblasts by retroviral transduction of four transcription factors: Oct3/4, Sox2, Klf4 and c-Myc.",
+      "Mouse iPS cells are indistinguishable from embryonic stem (ES) cells in many respects and produce germline-competent chimeras.",
+      "Reactivation of the c-Myc retrovirus, however, increases tumorigenicity in the chimeras and progeny mice, hindering clinical applications.",
+      "Here we describe a modified protocol for the generation of iPS cells that does not require the Myc retrovirus.",
+      "With this protocol, we obtained significantly fewer non-iPS background cells, and the iPS cells generated were consistently of high quality.",
+      "The protocol also enabled efficient isolation of iPS cells without drug selection.",
+      "Furthermore, we generated human iPS cells from adult dermal fibroblasts without MYC."
+    ]
+  },
+  "1e8489b55b": {
+    "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+    "request": "2023 mRNA-1345. A: efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms, with reported CI level and bounds. Bind original trial, adults aged at least 60, one dose vs placebo.",
+    "year": 2023,
+    "A": "RSV-associated lower respiratory tract illness with at least two signs or symptoms occurred in 11 participants in the vaccine group (1.19 cases per 1000 person-years of observation) and 33 participants in the placebo group (3.58 cases per 1000 person-years of observation) (vaccine efficacy, 66.7%; 96.66% confidence interval [CI], 28.8 to 85.8); 2 cases (0.22 cases per 1000 person-years of observation) and 14 cases (1.52 cases per 1000 person-years of observation), respectively, occurred with at least three signs or symptoms (vaccine efficacy, 85.7%; 96.66% CI, 32.0 to 98.7).",
+    "context": [
+      "BACKGROUND: Respiratory syncytial virus (RSV) infection causes considerable illness in older adults.",
+      "The efficacy and safety of an investigational bivalent RSV prefusion F protein-based (RSVpreF) vaccine in this population are unknown.",
+      "METHODS: In this ongoing, phase 3 trial, we randomly assigned, in a 1:1 ratio, adults (≥60 years of age) to receive a single intramuscular injection of RSVpreF vaccine at a dose of 120 μg (RSV subgroups A and B, 60 μg each) or placebo.",
+      "The two primary end points were vaccine efficacy against seasonal RSV-associated lower respiratory tract illness with at least two or at least three signs or symptoms.",
+      "The secondary end point was vaccine efficacy against RSV-associated acute respiratory illness.",
+      "RESULTS: At the interim analysis (data-cutoff date, July 14, 2022), 34,284 participants had received RSVpreF vaccine (17,215 participants) or placebo (17,069 participants).",
+      "RSV-associated acute respiratory illness occurred in 22 participants in the vaccine group (2.38 cases per 1000 person-years of observation) and 58 participants in the placebo group (6.30 cases per 1000 person-years of observation) (vaccine efficacy, 62.1%; 95% CI, 37.1 to 77.9).",
+      "The incidence of local reactions was higher with vaccine (12%) than with placebo (7%); the incidences of systemic events were similar (27% and 26%, respectively).",
+      "Similar rates of adverse events through 1 month after injection were reported (vaccine, 9.0%; placebo, 8.5%), with 1.4% and 1.0%, respectively, considered by the investigators to be injection-related.",
+      "Severe or life-threatening adverse events were reported in 0.5% of vaccine recipients and 0.4% of placebo recipients.",
+      "Serious adverse events were reported in 2.3% of participants in each group through the data-cutoff date.",
+      "CONCLUSIONS: RSVpreF vaccine prevented RSV-associated lower respiratory tract illness and RSV-associated acute respiratory illness in adults (≥60 years of age), without evident safety concerns.",
+      "(Funded by Pfizer; RENOIR ClinicalTrials.gov number, NCT05035212; EudraCT number, 2021-003693-31.)."
+    ]
+  },
+  "2d55e4c95a": {
+    "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+    "request": "2023 mRNA-1345. A: efficacy against RSV-associated acute respiratory illness, with reported CI level and bounds. Bind original trial, adults aged at least 60, one dose vs placebo.",
+    "year": 2023,
+    "A": "Vaccine efficacy was 68.4% (95% CI, 50.9 to 79.7) against RSV-associated acute respiratory disease.",
+    "context": [
+      "METHODS: In this ongoing, randomized, double-blind, placebo-controlled, phase 2-3 trial, we randomly assigned, in a 1:1 ratio, adults 60 years of age or older to receive one dose of mRNA-1345 (50 μg) or placebo.",
+      "The two primary efficacy end points were the prevention of RSV-associated lower respiratory tract disease with at least two signs or symptoms and with at least three signs or symptoms.",
+      "The primary analyses were conducted when at least 50% of the anticipated cases of RSV-associated lower respiratory tract disease had occurred.",
+      "Vaccine efficacy was 83.7% (95.88% confidence interval [CI], 66.0 to 92.2) against RSV-associated lower respiratory tract disease with at least two signs or symptoms and 82.4% (96.36% CI, 34.8 to 95.3) against the disease with at least three signs or symptoms.",
+      "Protection was observed against both RSV subtypes (A and B) and was generally consistent across subgroups defined according to age and coexisting conditions.",
+      "Participants in the mRNA-1345 group had a higher incidence than those in the placebo group of solicited local adverse reactions (58.7% vs. 16.2%) and of systemic adverse reactions (47.7% vs. 32.9%); most reactions were mild to moderate in severity and were transient.",
+      "Serious adverse events occurred in 2.8% of the participants in each trial group.",
+      "CONCLUSIONS: A single dose of the mRNA-1345 vaccine resulted in no evident safety concerns and led to a lower incidence of RSV-associated lower respiratory tract disease and of RSV-associated acute respiratory disease than placebo among adults 60 years of age or older.",
+      "(Funded by Moderna; ConquerRSV ClinicalTrials.gov number, NCT05127434.)."
+    ]
+  },
+  "3cc51d30a3": {
+    "question": "For cancer-associated venous thromboembolism, did Hokusai VTE Cancer and Caravaggio both find an increase in major bleeding with an oral anticoagulant versus dalteparin? Identify the oral drug and observation period in each trial. For major bleeding and recurrent venous thromboembolism separately, give both arm percentages and the reported effect estimate with its 95% confidence interval, using risk differences for Hokusai VTE Cancer and hazard ratios for Caravaggio.",
+    "request": "Caravaggio. A: recurrent venous thromboembolism, both arm percentages and HR with 95% CI. Bind oral drug vs dalteparin, cancer-associated VTE population and observation period.",
+    "year": 2020,
+    "A": "RESULTS: Recurrent venous thromboembolism occurred in 32 of 576 patients (5.6%) in the apixaban group and in 46 of 579 patients (7.9%) in the dalteparin group (hazard ratio, 0.63; 95% confidence interval [CI], 0.37 to 1.07; P<0.001 for noninferiority).",
+    "context": [
+      "BACKGROUND: Recent guidelines recommend consideration of the use of oral edoxaban or rivaroxaban for the treatment of venous thromboembolism in patients with cancer.",
+      "However, the benefit of these oral agents is limited by the increased risk of bleeding associated with their use.",
+      "METHODS: This was a multinational, randomized, investigator-initiated, open-label, noninferiority trial with blinded central outcome adjudication.",
+      "We randomly assigned consecutive patients with cancer who had symptomatic or incidental acute proximal deep-vein thrombosis or pulmonary embolism to receive oral apixaban (at a dose of 10 mg twice daily for the first 7 days, followed by 5 mg twice daily) or subcutaneous dalteparin (at a dose of 200 IU per kilogram of body weight once daily for the first month, followed by 150 IU per kilogram once daily).",
+      "The treatments were administered for 6 months.",
+      "The primary outcome was objectively confirmed recurrent venous thromboembolism during the trial period.",
+      "The principal safety outcome was major bleeding.",
+      "Major bleeding occurred in 22 patients (3.8%) in the apixaban group and in 23 patients (4.0%) in the dalteparin group (hazard ratio, 0.82; 95% CI, 0.40 to 1.69; P = 0.60).",
+      "CONCLUSIONS: Oral apixaban was noninferior to subcutaneous dalteparin for the treatment of cancer-associated venous thromboembolism without an increased risk of major bleeding.",
+      "(Funded by the Bristol-Myers Squibb-Pfizer Alliance; Caravaggio ClinicalTrials.gov number, NCT03045406.)."
+    ]
+  },
+  "3e51c2ffc4": {
+    "question": "How did fezolinetant 45 mg once daily versus placebo affect moderate to severe menopausal vasomotor symptoms? In SKYLIGHT 2, give the week 12 differences in change from baseline for daily frequency and severity with their standard errors. In the 24-week randomized report in people considered unsuitable for hormone therapy, give the week 24 differences in change for daily frequency and the PROMIS sleep disturbance score with 95% confidence intervals.",
+    "request": "24-week fezolinetant report. A: difference in change in daily vasomotor symptom frequency with 95% CI. Bind week 24, randomized comparison of 45 mg once daily vs placebo, and people unsuitable for hormone therapy.",
+    "year": 2024,
+    "A": "At week 24, fezolinetant significantly reduced the frequency (least squares mean difference -1.93, 95% confidence interval (CI) -2.64 to -1.22; P<0.001) and severity of vasomotor symptoms (-0.39, -0.57 to -0.21; P<0.001).",
+    "context": [
+      "OBJECTIVES: To assess the efficacy and safety of the non-hormonal, neurokinin 3 receptor antagonist, fezolinetant, to treat moderate-severe vasomotor symptoms associated with menopause in individuals unsuitable for hormone therapy.",
+      "DESIGN: Phase 3b randomised controlled trial.",
+      "SETTING: 16 countries.",
+      "PARTICIPANTS: 453 individuals aged 40-65 years with moderate-severe vasomotor symptoms associated with menopause who were considered unsuitable candidates for hormone therapy (contraindicated, caution (based on medical history), stoppers (previous discontinuation of hormone therapy), or averse (informed choice not to use hormone therapy)) were randomised to receive fezolinetant (n=227) or placebo (n=226).",
+      "INTERVENTION: Fezolinetant 45 mg or placebo once daily for 24 weeks.",
+      "MAIN OUTCOME MEASURES: The primary endpoint was mean change in daily frequency of moderate-severe vasomotor symptoms from baseline to week 24.",
+      "Secondary endpoints were mean change in symptom severity, sleep disturbance using the Patient-Reported Outcome Measurement Information System Sleep Disturbance Short Form (PROMIS SD-SF) 8b total score, and safety.",
+      "RESULTS: 370 (81.7%) participants completed the study (fezolinetant=195, placebo group=175).",
+      "The safety and full analysis sets comprised 452 participants who received at least one dose of study drug.",
+      "Mean age was 54.5 (standard deviation 4.7) years and most of the participants (435 (96.7%) were white and categorised as either hormone therapy averse (168 (37.2%)) or caution (165 (36.5%)).",
+      "At week 24, the fezolinetant group had a greater reduction in sleep disturbance (PROMIS SD-SF 8b total score) compared with placebo (-2.5, -3.9 to -1.1; P<0.001).",
+      "Improvements over placebo were observed as early as week 1.",
+      "Both groups showed similar incidences of treatment emergent adverse events (TEAEs, 147 (65.0%) in the fezolinetant group, 138 (61.1%) in the placebo group) and serious TEAEs (10 (4.4%) and 8 (3.5%), respectively).",
+      "The most common TEAEs in the fezolinetant group were covid-19 (30 (13.3%)), headache (20 (8.8%)), and fatigue (13 (5.8%)).",
+      "CONCLUSIONS: Fezolinetant was efficacious and well tolerated over a six month period for treating moderate-severe vasomotor symptoms in individuals considered unsuitable for hormone therapy.",
+      "These results highlight the utility of fezolinetant as an effective treatment option for those who have contraindications to or choose not to use hormone therapy.",
+      "TRIAL REGISTRATION: ClinicalTrials.gov NCT05033886; EudraCT 2021-001685-38."
+    ]
+  },
+  "6030407fec": {
+    "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+    "request": "2023 RSVpreF. A: efficacy against RSV-associated acute respiratory illness, with reported CI level and bounds. Bind original trial, adults aged at least 60, one bivalent dose vs placebo.",
+    "year": 2023,
+    "A": "RSV-associated acute respiratory illness occurred in 22 participants in the vaccine group (2.38 cases per 1000 person-years of observation) and 58 participants in the placebo group (6.30 cases per 1000 person-years of observation) (vaccine efficacy, 62.1%; 95% CI, 37.1 to 77.9).",
+    "context": [
+      "The two primary end points were vaccine efficacy against seasonal RSV-associated lower respiratory tract illness with at least two or at least three signs or symptoms.",
+      "The secondary end point was vaccine efficacy against RSV-associated acute respiratory illness.",
+      "RSV-associated lower respiratory tract illness with at least two signs or symptoms occurred in 11 participants in the vaccine group (1.19 cases per 1000 person-years of observation) and 33 participants in the placebo group (3.58 cases per 1000 person-years of observation) (vaccine efficacy, 66.7%; 96.66% confidence interval [CI], 28.8 to 85.8); 2 cases (0.22 cases per 1000 person-years of observation) and 14 cases (1.52 cases per 1000 person-years of observation), respectively, occurred with at least three signs or symptoms (vaccine efficacy, 85.7%; 96.66% CI, 32.0 to 98.7).",
+      "The incidence of local reactions was higher with vaccine (12%) than with placebo (7%); the incidences of systemic events were similar (27% and 26%, respectively).",
+      "Similar rates of adverse events through 1 month after injection were reported (vaccine, 9.0%; placebo, 8.5%), with 1.4% and 1.0%, respectively, considered by the investigators to be injection-related.",
+      "Severe or life-threatening adverse events were reported in 0.5% of vaccine recipients and 0.4% of placebo recipients.",
+      "Serious adverse events were reported in 2.3% of participants in each group through the data-cutoff date.",
+      "CONCLUSIONS: RSVpreF vaccine prevented RSV-associated lower respiratory tract illness and RSV-associated acute respiratory illness in adults (≥60 years of age), without evident safety concerns.",
+      "(Funded by Pfizer; RENOIR ClinicalTrials.gov number, NCT05035212; EudraCT number, 2021-003693-31.)."
+    ]
+  },
+  "6151c98943": {
+    "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+    "request": "2023 RSVpreF. A: efficacy against RSV-associated acute respiratory illness, with reported CI level and bounds. Bind original trial, adults aged at least 60, one bivalent dose vs placebo.",
+    "year": 2023,
+    "A": "RSV-associated acute respiratory illness occurred in 22 participants in the vaccine group (2.38 cases per 1000 person-years of observation) and 58 participants in the placebo group (6.30 cases per 1000 person-years of observation) (vaccine efficacy, 62.1%; 95% CI, 37.1 to 77.9).",
+    "context": [
+      "BACKGROUND: Respiratory syncytial virus (RSV) infection causes considerable illness in older adults.",
+      "The efficacy and safety of an investigational bivalent RSV prefusion F protein-based (RSVpreF) vaccine in this population are unknown.",
+      "METHODS: In this ongoing, phase 3 trial, we randomly assigned, in a 1:1 ratio, adults (≥60 years of age) to receive a single intramuscular injection of RSVpreF vaccine at a dose of 120 μg (RSV subgroups A and B, 60 μg each) or placebo.",
+      "The two primary end points were vaccine efficacy against seasonal RSV-associated lower respiratory tract illness with at least two or at least three signs or symptoms.",
+      "The secondary end point was vaccine efficacy against RSV-associated acute respiratory illness.",
+      "RESULTS: At the interim analysis (data-cutoff date, July 14, 2022), 34,284 participants had received RSVpreF vaccine (17,215 participants) or placebo (17,069 participants).",
+      "RSV-associated lower respiratory tract illness with at least two signs or symptoms occurred in 11 participants in the vaccine group (1.19 cases per 1000 person-years of observation) and 33 participants in the placebo group (3.58 cases per 1000 person-years of observation) (vaccine efficacy, 66.7%; 96.66% confidence interval [CI], 28.8 to 85.8); 2 cases (0.22 cases per 1000 person-years of observation) and 14 cases (1.52 cases per 1000 person-years of observation), respectively, occurred with at least three signs or symptoms (vaccine efficacy, 85.7%; 96.66% CI, 32.0 to 98.7).",
+      "The incidence of local reactions was higher with vaccine (12%) than with placebo (7%); the incidences of systemic events were similar (27% and 26%, respectively).",
+      "Similar rates of adverse events through 1 month after injection were reported (vaccine, 9.0%; placebo, 8.5%), with 1.4% and 1.0%, respectively, considered by the investigators to be injection-related.",
+      "Severe or life-threatening adverse events were reported in 0.5% of vaccine recipients and 0.4% of placebo recipients.",
+      "Serious adverse events were reported in 2.3% of participants in each group through the data-cutoff date.",
+      "CONCLUSIONS: RSVpreF vaccine prevented RSV-associated lower respiratory tract illness and RSV-associated acute respiratory illness in adults (≥60 years of age), without evident safety concerns.",
+      "(Funded by Pfizer; RENOIR ClinicalTrials.gov number, NCT05035212; EudraCT number, 2021-003693-31.)."
+    ]
+  },
+  "6c85cea9f0": {
+    "question": "How did fezolinetant 45 mg once daily versus placebo affect moderate to severe menopausal vasomotor symptoms? In SKYLIGHT 2, give the week 12 differences in change from baseline for daily frequency and severity with their standard errors. In the 24-week randomized report in people considered unsuitable for hormone therapy, give the week 24 differences in change for daily frequency and the PROMIS sleep disturbance score with 95% confidence intervals.",
+    "request": "24-week fezolinetant report. A: difference in change in PROMIS sleep disturbance score with 95% CI. Bind week 24, randomized comparison of 45 mg once daily vs placebo, and people unsuitable for hormone therapy.",
+    "year": 2024,
+    "A": "At week 24, the fezolinetant group had a greater reduction in sleep disturbance (PROMIS SD-SF 8b total score) compared with placebo (-2.5, -3.9 to -1.1; P<0.001).",
+    "context": [
+      "INTERVENTION: Fezolinetant 45 mg or placebo once daily for 24 weeks.",
+      "MAIN OUTCOME MEASURES: The primary endpoint was mean change in daily frequency of moderate-severe vasomotor symptoms from baseline to week 24.",
+      "At week 24, fezolinetant significantly reduced the frequency (least squares mean difference -1.93, 95% confidence interval (CI) -2.64 to -1.22; P<0.001) and severity of vasomotor symptoms (-0.39, -0.57 to -0.21; P<0.001).",
+      "Improvements over placebo were observed as early as week 1.",
+      "Both groups showed similar incidences of treatment emergent adverse events (TEAEs, 147 (65.0%) in the fezolinetant group, 138 (61.1%) in the placebo group) and serious TEAEs (10 (4.4%) and 8 (3.5%), respectively).",
+      "The most common TEAEs in the fezolinetant group were covid-19 (30 (13.3%)), headache (20 (8.8%)), and fatigue (13 (5.8%)).",
+      "CONCLUSIONS: Fezolinetant was efficacious and well tolerated over a six month period for treating moderate-severe vasomotor symptoms in individuals considered unsuitable for hormone therapy.",
+      "These results highlight the utility of fezolinetant as an effective treatment option for those who have contraindications to or choose not to use hormone therapy.",
+      "TRIAL REGISTRATION: ClinicalTrials.gov NCT05033886; EudraCT 2021-001685-38."
+    ]
+  },
+  "8d50fb0a64": {
+    "question": "How did tumor findings compare between the 2007 mouse fibroblast reprogramming study that selected induced pluripotent stem cells for Nanog expression and the 2008 study that omitted the Myc retrovirus? For the Nanog-selected cells, how many clones produced adult chimeras and how many contributed to the next generation through the germ line? What fraction of the offspring developed tumors attributed to c-Myc reactivation? In the modified protocol, what happened to the yield of non-iPS background cells, and did any mice derived from the resulting iPS cells develop tumors during the study period?",
+    "request": "2008 Myc-retrovirus-omitted protocol. A: what happened to non-iPS background cell yield? Bind the change to that modified method.",
+    "year": 2008,
+    "A": "With this protocol, we obtained significantly fewer non-iPS background cells, and the iPS cells generated were consistently of high quality.",
+    "context": [
+      "Direct reprogramming of somatic cells provides an opportunity to generate patient- or disease-specific pluripotent stem cells.",
+      "Such induced pluripotent stem (iPS) cells were generated from mouse fibroblasts by retroviral transduction of four transcription factors: Oct3/4, Sox2, Klf4 and c-Myc.",
+      "Mouse iPS cells are indistinguishable from embryonic stem (ES) cells in many respects and produce germline-competent chimeras.",
+      "Reactivation of the c-Myc retrovirus, however, increases tumorigenicity in the chimeras and progeny mice, hindering clinical applications.",
+      "Here we describe a modified protocol for the generation of iPS cells that does not require the Myc retrovirus.",
+      "Mice derived from Myc(-) iPS cells did not develop tumors during the study period.",
+      "The protocol also enabled efficient isolation of iPS cells without drug selection.",
+      "Furthermore, we generated human iPS cells from adult dermal fibroblasts without MYC."
+    ]
+  },
+  "98dd4c341a": {
+    "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+    "request": "2023 mRNA-1345. A: efficacy against RSV-associated acute respiratory illness, with reported CI level and bounds. Bind original trial, adults aged at least 60, one dose vs placebo.",
+    "year": 2023,
+    "A": "Vaccine efficacy was 68.4% (95% CI, 50.9 to 79.7) against RSV-associated acute respiratory disease.",
+    "context": [
+      "BACKGROUND: Respiratory syncytial virus (RSV) can cause substantial morbidity and mortality among older adults.",
+      "An mRNA-based RSV vaccine, mRNA-1345, encoding the stabilized RSV prefusion F glycoprotein, is under clinical investigation.",
+      "METHODS: In this ongoing, randomized, double-blind, placebo-controlled, phase 2-3 trial, we randomly assigned, in a 1:1 ratio, adults 60 years of age or older to receive one dose of mRNA-1345 (50 μg) or placebo.",
+      "The two primary efficacy end points were the prevention of RSV-associated lower respiratory tract disease with at least two signs or symptoms and with at least three signs or symptoms.",
+      "A key secondary efficacy end point was the prevention of RSV-associated acute respiratory disease.",
+      "Safety was also assessed.",
+      "RESULTS: Overall, 35,541 participants were assigned to receive the mRNA-1345 vaccine (17,793 participants) or placebo (17,748).",
+      "The median follow-up was 112 days (range, 1 to 379).",
+      "The primary analyses were conducted when at least 50% of the anticipated cases of RSV-associated lower respiratory tract disease had occurred.",
+      "Vaccine efficacy was 83.7% (95.88% confidence interval [CI], 66.0 to 92.2) against RSV-associated lower respiratory tract disease with at least two signs or symptoms and 82.4% (96.36% CI, 34.8 to 95.3) against the disease with at least three signs or symptoms.",
+      "Protection was observed against both RSV subtypes (A and B) and was generally consistent across subgroups defined according to age and coexisting conditions.",
+      "Participants in the mRNA-1345 group had a higher incidence than those in the placebo group of solicited local adverse reactions (58.7% vs. 16.2%) and of systemic adverse reactions (47.7% vs. 32.9%); most reactions were mild to moderate in severity and were transient.",
+      "Serious adverse events occurred in 2.8% of the participants in each trial group.",
+      "CONCLUSIONS: A single dose of the mRNA-1345 vaccine resulted in no evident safety concerns and led to a lower incidence of RSV-associated lower respiratory tract disease and of RSV-associated acute respiratory disease than placebo among adults 60 years of age or older.",
+      "(Funded by Moderna; ConquerRSV ClinicalTrials.gov number, NCT05127434.)."
+    ]
+  },
+  "b4f875b9c4": {
+    "question": "How did fezolinetant 45 mg once daily versus placebo affect moderate to severe menopausal vasomotor symptoms? In SKYLIGHT 2, give the week 12 differences in change from baseline for daily frequency and severity with their standard errors. In the 24-week randomized report in people considered unsuitable for hormone therapy, give the week 24 differences in change for daily frequency and the PROMIS sleep disturbance score with 95% confidence intervals.",
+    "request": "24-week fezolinetant report. A: difference in change in PROMIS sleep disturbance score with 95% CI. Bind week 24, randomized comparison of 45 mg once daily vs placebo, and people unsuitable for hormone therapy.",
+    "year": 2024,
+    "A": "At week 24, the fezolinetant group had a greater reduction in sleep disturbance (PROMIS SD-SF 8b total score) compared with placebo (-2.5, -3.9 to -1.1; P<0.001).",
+    "context": [
+      "OBJECTIVES: To assess the efficacy and safety of the non-hormonal, neurokinin 3 receptor antagonist, fezolinetant, to treat moderate-severe vasomotor symptoms associated with menopause in individuals unsuitable for hormone therapy.",
+      "DESIGN: Phase 3b randomised controlled trial.",
+      "SETTING: 16 countries.",
+      "PARTICIPANTS: 453 individuals aged 40-65 years with moderate-severe vasomotor symptoms associated with menopause who were considered unsuitable candidates for hormone therapy (contraindicated, caution (based on medical history), stoppers (previous discontinuation of hormone therapy), or averse (informed choice not to use hormone therapy)) were randomised to receive fezolinetant (n=227) or placebo (n=226).",
+      "INTERVENTION: Fezolinetant 45 mg or placebo once daily for 24 weeks.",
+      "MAIN OUTCOME MEASURES: The primary endpoint was mean change in daily frequency of moderate-severe vasomotor symptoms from baseline to week 24.",
+      "Secondary endpoints were mean change in symptom severity, sleep disturbance using the Patient-Reported Outcome Measurement Information System Sleep Disturbance Short Form (PROMIS SD-SF) 8b total score, and safety.",
+      "RESULTS: 370 (81.7%) participants completed the study (fezolinetant=195, placebo group=175).",
+      "The safety and full analysis sets comprised 452 participants who received at least one dose of study drug.",
+      "Mean age was 54.5 (standard deviation 4.7) years and most of the participants (435 (96.7%) were white and categorised as either hormone therapy averse (168 (37.2%)) or caution (165 (36.5%)).",
+      "At week 24, fezolinetant significantly reduced the frequency (least squares mean difference -1.93, 95% confidence interval (CI) -2.64 to -1.22; P<0.001) and severity of vasomotor symptoms (-0.39, -0.57 to -0.21; P<0.001).",
+      "Improvements over placebo were observed as early as week 1.",
+      "Both groups showed similar incidences of treatment emergent adverse events (TEAEs, 147 (65.0%) in the fezolinetant group, 138 (61.1%) in the placebo group) and serious TEAEs (10 (4.4%) and 8 (3.5%), respectively).",
+      "The most common TEAEs in the fezolinetant group were covid-19 (30 (13.3%)), headache (20 (8.8%)), and fatigue (13 (5.8%)).",
+      "CONCLUSIONS: Fezolinetant was efficacious and well tolerated over a six month period for treating moderate-severe vasomotor symptoms in individuals considered unsuitable for hormone therapy.",
+      "These results highlight the utility of fezolinetant as an effective treatment option for those who have contraindications to or choose not to use hormone therapy.",
+      "TRIAL REGISTRATION: ClinicalTrials.gov NCT05033886; EudraCT 2021-001685-38."
+    ]
+  },
+  "ba6f841f1d": {
+    "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+    "request": "2023 mRNA-1345. A: efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms, with reported CI level and bounds. Bind original trial, adults aged at least 60, one dose vs placebo.",
+    "year": 2023,
+    "A": "RSV-associated lower respiratory tract illness with at least two signs or symptoms occurred in 11 participants in the vaccine group (1.19 cases per 1000 person-years of observation) and 33 participants in the placebo group (3.58 cases per 1000 person-years of observation) (vaccine efficacy, 66.7%; 96.66% confidence interval [CI], 28.8 to 85.8); 2 cases (0.22 cases per 1000 person-years of observation) and 14 cases (1.52 cases per 1000 person-years of observation), respectively, occurred with at least three signs or symptoms (vaccine efficacy, 85.7%; 96.66% CI, 32.0 to 98.7).",
+    "context": [
+      "The two primary end points were vaccine efficacy against seasonal RSV-associated lower respiratory tract illness with at least two or at least three signs or symptoms.",
+      "The secondary end point was vaccine efficacy against RSV-associated acute respiratory illness.",
+      "RSV-associated acute respiratory illness occurred in 22 participants in the vaccine group (2.38 cases per 1000 person-years of observation) and 58 participants in the placebo group (6.30 cases per 1000 person-years of observation) (vaccine efficacy, 62.1%; 95% CI, 37.1 to 77.9).",
+      "The incidence of local reactions was higher with vaccine (12%) than with placebo (7%); the incidences of systemic events were similar (27% and 26%, respectively).",
+      "Similar rates of adverse events through 1 month after injection were reported (vaccine, 9.0%; placebo, 8.5%), with 1.4% and 1.0%, respectively, considered by the investigators to be injection-related.",
+      "Severe or life-threatening adverse events were reported in 0.5% of vaccine recipients and 0.4% of placebo recipients.",
+      "Serious adverse events were reported in 2.3% of participants in each group through the data-cutoff date.",
+      "CONCLUSIONS: RSVpreF vaccine prevented RSV-associated lower respiratory tract illness and RSV-associated acute respiratory illness in adults (≥60 years of age), without evident safety concerns.",
+      "(Funded by Pfizer; RENOIR ClinicalTrials.gov number, NCT05035212; EudraCT number, 2021-003693-31.)."
+    ]
+  },
+  "ba81613688": {
+    "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+    "request": "2023 RSVpreF. A: efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms, with reported CI level and bounds. Bind original trial, adults aged at least 60, one bivalent dose vs placebo.",
+    "year": 2023,
+    "A": "RSV-associated lower respiratory tract illness with at least two signs or symptoms occurred in 11 participants in the vaccine group (1.19 cases per 1000 person-years of observation) and 33 participants in the placebo group (3.58 cases per 1000 person-years of observation) (vaccine efficacy, 66.7%; 96.66% confidence interval [CI], 28.8 to 85.8); 2 cases (0.22 cases per 1000 person-years of observation) and 14 cases (1.52 cases per 1000 person-years of observation), respectively, occurred with at least three signs or symptoms (vaccine efficacy, 85.7%; 96.66% CI, 32.0 to 98.7).",
+    "context": [
+      "BACKGROUND: Respiratory syncytial virus (RSV) infection causes considerable illness in older adults.",
+      "The efficacy and safety of an investigational bivalent RSV prefusion F protein-based (RSVpreF) vaccine in this population are unknown.",
+      "METHODS: In this ongoing, phase 3 trial, we randomly assigned, in a 1:1 ratio, adults (≥60 years of age) to receive a single intramuscular injection of RSVpreF vaccine at a dose of 120 μg (RSV subgroups A and B, 60 μg each) or placebo.",
+      "The two primary end points were vaccine efficacy against seasonal RSV-associated lower respiratory tract illness with at least two or at least three signs or symptoms.",
+      "The secondary end point was vaccine efficacy against RSV-associated acute respiratory illness.",
+      "RESULTS: At the interim analysis (data-cutoff date, July 14, 2022), 34,284 participants had received RSVpreF vaccine (17,215 participants) or placebo (17,069 participants).",
+      "RSV-associated acute respiratory illness occurred in 22 participants in the vaccine group (2.38 cases per 1000 person-years of observation) and 58 participants in the placebo group (6.30 cases per 1000 person-years of observation) (vaccine efficacy, 62.1%; 95% CI, 37.1 to 77.9).",
+      "The incidence of local reactions was higher with vaccine (12%) than with placebo (7%); the incidences of systemic events were similar (27% and 26%, respectively).",
+      "Similar rates of adverse events through 1 month after injection were reported (vaccine, 9.0%; placebo, 8.5%), with 1.4% and 1.0%, respectively, considered by the investigators to be injection-related.",
+      "Severe or life-threatening adverse events were reported in 0.5% of vaccine recipients and 0.4% of placebo recipients.",
+      "Serious adverse events were reported in 2.3% of participants in each group through the data-cutoff date.",
+      "CONCLUSIONS: RSVpreF vaccine prevented RSV-associated lower respiratory tract illness and RSV-associated acute respiratory illness in adults (≥60 years of age), without evident safety concerns.",
+      "(Funded by Pfizer; RENOIR ClinicalTrials.gov number, NCT05035212; EudraCT number, 2021-003693-31.)."
+    ]
+  },
+  "c339d44d8f": {
+    "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+    "request": "2023 mRNA-1345. A: efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms, with reported CI level and bounds. Bind original trial, adults aged at least 60, one dose vs placebo.",
+    "year": 2023,
+    "A": "Vaccine efficacy was 83.7% (95.88% confidence interval [CI], 66.0 to 92.2) against RSV-associated lower respiratory tract disease with at least two signs or symptoms and 82.4% (96.36% CI, 34.8 to 95.3) against the disease with at least three signs or symptoms.",
+    "context": [
+      "METHODS: In this ongoing, randomized, double-blind, placebo-controlled, phase 2-3 trial, we randomly assigned, in a 1:1 ratio, adults 60 years of age or older to receive one dose of mRNA-1345 (50 μg) or placebo.",
+      "The two primary efficacy end points were the prevention of RSV-associated lower respiratory tract disease with at least two signs or symptoms and with at least three signs or symptoms.",
+      "The primary analyses were conducted when at least 50% of the anticipated cases of RSV-associated lower respiratory tract disease had occurred.",
+      "Vaccine efficacy was 68.4% (95% CI, 50.9 to 79.7) against RSV-associated acute respiratory disease.",
+      "Protection was observed against both RSV subtypes (A and B) and was generally consistent across subgroups defined according to age and coexisting conditions.",
+      "Participants in the mRNA-1345 group had a higher incidence than those in the placebo group of solicited local adverse reactions (58.7% vs. 16.2%) and of systemic adverse reactions (47.7% vs. 32.9%); most reactions were mild to moderate in severity and were transient.",
+      "Serious adverse events occurred in 2.8% of the participants in each trial group.",
+      "CONCLUSIONS: A single dose of the mRNA-1345 vaccine resulted in no evident safety concerns and led to a lower incidence of RSV-associated lower respiratory tract disease and of RSV-associated acute respiratory disease than placebo among adults 60 years of age or older.",
+      "(Funded by Moderna; ConquerRSV ClinicalTrials.gov number, NCT05127434.)."
+    ]
+  },
+  "dc487fce58": {
+    "question": "In adults aged 60 or older, how effective was one dose of bivalent RSVpreF or mRNA-1345 versus placebo in the original 2023 reports? For each vaccine, give efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms and against RSV-associated acute respiratory illness. Include the reported confidence level and interval for every estimate.",
+    "request": "2023 RSVpreF. A: efficacy against RSV-associated lower respiratory tract illness with at least two signs or symptoms, with reported CI level and bounds. Bind original trial, adults aged at least 60, one bivalent dose vs placebo.",
+    "year": 2023,
+    "A": "RSV-associated lower respiratory tract illness with at least two signs or symptoms occurred in 11 participants in the vaccine group (1.19 cases per 1000 person-years of observation) and 33 participants in the placebo group (3.58 cases per 1000 person-years of observation) (vaccine efficacy, 66.7%; 96.66% confidence interval [CI], 28.8 to 85.8); 2 cases (0.22 cases per 1000 person-years of observation) and 14 cases (1.52 cases per 1000 person-years of observation), respectively, occurred with at least three signs or symptoms (vaccine efficacy, 85.7%; 96.66% CI, 32.0 to 98.7).",
+    "context": [
+      "The two primary end points were vaccine efficacy against seasonal RSV-associated lower respiratory tract illness with at least two or at least three signs or symptoms.",
+      "The secondary end point was vaccine efficacy against RSV-associated acute respiratory illness.",
+      "RSV-associated acute respiratory illness occurred in 22 participants in the vaccine group (2.38 cases per 1000 person-years of observation) and 58 participants in the placebo group (6.30 cases per 1000 person-years of observation) (vaccine efficacy, 62.1%; 95% CI, 37.1 to 77.9).",
+      "The incidence of local reactions was higher with vaccine (12%) than with placebo (7%); the incidences of systemic events were similar (27% and 26%, respectively).",
+      "Similar rates of adverse events through 1 month after injection were reported (vaccine, 9.0%; placebo, 8.5%), with 1.4% and 1.0%, respectively, considered by the investigators to be injection-related.",
+      "Severe or life-threatening adverse events were reported in 0.5% of vaccine recipients and 0.4% of placebo recipients.",
+      "Serious adverse events were reported in 2.3% of participants in each group through the data-cutoff date.",
+      "CONCLUSIONS: RSVpreF vaccine prevented RSV-associated lower respiratory tract illness and RSV-associated acute respiratory illness in adults (≥60 years of age), without evident safety concerns.",
+      "(Funded by Pfizer; RENOIR ClinicalTrials.gov number, NCT05035212; EudraCT number, 2021-003693-31.)."
+    ]
+  },
+  "e564724870": {
+    "question": "For cancer-associated venous thromboembolism, did Hokusai VTE Cancer and Caravaggio both find an increase in major bleeding with an oral anticoagulant versus dalteparin? Identify the oral drug and observation period in each trial. For major bleeding and recurrent venous thromboembolism separately, give both arm percentages and the reported effect estimate with its 95% confidence interval, using risk differences for Hokusai VTE Cancer and hazard ratios for Caravaggio.",
+    "request": "Caravaggio. A: major bleeding, both arm percentages and HR with 95% CI. Bind oral drug vs dalteparin, cancer-associated VTE population and observation period.",
+    "year": 2020,
+    "A": "Major bleeding occurred in 22 patients (3.8%) in the apixaban group and in 23 patients (4.0%) in the dalteparin group (hazard ratio, 0.82; 95% CI, 0.40 to 1.69; P = 0.60).",
+    "context": [
+      "BACKGROUND: Recent guidelines recommend consideration of the use of oral edoxaban or rivaroxaban for the treatment of venous thromboembolism in patients with cancer.",
+      "However, the benefit of these oral agents is limited by the increased risk of bleeding associated with their use.",
+      "METHODS: This was a multinational, randomized, investigator-initiated, open-label, noninferiority trial with blinded central outcome adjudication.",
+      "We randomly assigned consecutive patients with cancer who had symptomatic or incidental acute proximal deep-vein thrombosis or pulmonary embolism to receive oral apixaban (at a dose of 10 mg twice daily for the first 7 days, followed by 5 mg twice daily) or subcutaneous dalteparin (at a dose of 200 IU per kilogram of body weight once daily for the first month, followed by 150 IU per kilogram once daily).",
+      "The treatments were administered for 6 months.",
+      "The primary outcome was objectively confirmed recurrent venous thromboembolism during the trial period.",
+      "The principal safety outcome was major bleeding.",
+      "RESULTS: Recurrent venous thromboembolism occurred in 32 of 576 patients (5.6%) in the apixaban group and in 46 of 579 patients (7.9%) in the dalteparin group (hazard ratio, 0.63; 95% confidence interval [CI], 0.37 to 1.07; P<0.001 for noninferiority).",
+      "CONCLUSIONS: Oral apixaban was noninferior to subcutaneous dalteparin for the treatment of cancer-associated venous thromboembolism without an increased risk of major bleeding.",
+      "(Funded by the Bristol-Myers Squibb-Pfizer Alliance; Caravaggio ClinicalTrials.gov number, NCT03045406.)."
+    ]
+  },
+  "f35364e6fa": {
+    "question": "How did tumor findings compare between the 2007 mouse fibroblast reprogramming study that selected induced pluripotent stem cells for Nanog expression and the 2008 study that omitted the Myc retrovirus? For the Nanog-selected cells, how many clones produced adult chimeras and how many contributed to the next generation through the germ line? What fraction of the offspring developed tumors attributed to c-Myc reactivation? In the modified protocol, what happened to the yield of non-iPS background cells, and did any mice derived from the resulting iPS cells develop tumors during the study period?",
+    "request": "2007 Nanog-selected iPS study. A: fraction of offspring developing tumours attributed to c-Myc reactivation. Bind these offspring to the next generation from the chimaeras.",
+    "year": 2007,
+    "A": "Approximately 20% of the offspring developed tumours attributable to reactivation of the c-myc transgene.",
+    "context": [
+      "We have previously shown that pluripotent stem cells can be induced from mouse fibroblasts by retroviral introduction of Oct3/4 (also called Pou5f1), Sox2, c-Myc and Klf4, and subsequent selection for Fbx15 (also called Fbxo15) expression.",
+      "These induced pluripotent stem (iPS) cells (hereafter called Fbx15 iPS cells) are similar to embryonic stem (ES) cells in morphology, proliferation and teratoma formation; however, they are different with regards to gene expression and DNA methylation patterns, and fail to produce adult chimaeras.",
+      "Here we show that selection for Nanog expression results in germline-competent iPS cells with increased ES-cell-like gene expression and DNA methylation patterns compared with Fbx15 iPS cells.",
+      "The four transgenes (Oct3/4, Sox2, c-myc and Klf4) were strongly silenced in Nanog iPS cells.",
+      "We obtained adult chimaeras from seven Nanog iPS cell clones, with one clone being transmitted through the germ line to the next generation.",
+      "Thus, iPS cells competent for germline chimaeras can be obtained from fibroblasts, but retroviral introduction of c-Myc should be avoided for clinical application."
+    ]
+  }
+}
