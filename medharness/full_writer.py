@@ -161,7 +161,13 @@ def deliver(harness, state, *, backend=None):
     try:
         from jsonschema import Draft202012Validator
         arm = {'text_first': 'A', 'uses_first': 'B'}[option['order']]
-        payload, aliases, excluded = project(state)
+        if option.get('evidence_menu') is True:
+            from . import evidence_menu
+            require(arm == 'B' and option.get('revision') == 'complete_comparisons',
+                    'evidence menu requires B2')
+            payload, aliases, excluded, summary['evidence_menu'] = evidence_menu.project(state)
+        else:
+            payload, aliases, excluded = project(state)
         summary.update(excluded_positions=excluded, aliases=aliases)
         if not payload['cards']:
             summary['reason'] = 'no_single_report'
