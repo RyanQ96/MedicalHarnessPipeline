@@ -1,0 +1,35 @@
+1011 - extra type 2 diabetes
+1024 - extra in the STOP AF First ablation arm
+1031 85 direct specify the ejection fraction criterion
+1032 87 direct specify the ejection fraction criterion
+1051 109 extra antibiotic prophylaxis
+1052 - mixed antibiotic prophylaxis
+1054 - direct antibiotic prophylaxis
+1061 - direct phase 3 report in adults
+1091 106 direct retinal pigment epithelial cells and foreskin fibroblasts
+1092 106 direct retinal pigment epithelial cells and foreskin fibroblasts
+1112 115 direct after injury
+2022 - direct metastatic non-small-cell lung cancer
+2032 - mixed the closure versus antiplatelet comparison
+2034 - mixed in each CLOSE arm in that comparison
+2051 - direct relative to placebo
+2052 134 mixed direction of change
+2064 112 direct in the CLEAR subgroup
+2092 - direct daily crying or fussing
+2094 90 direct exclusively or predominantly breastfed infants, give the day 21 relative risk and 95% confidence interval for at least a 50% reduction in crying
+2121 100 direct one-year reflex sympathetic dystrophy percentages
+2123 - direct 500 mg versus placebo
+2141 151 direct satellite cell function and genomic integrity
+2151 150 mixed oocyte degeneration and clearance rates
+2164 - direct in vivo
+3021 114 direct adding mitral valve repair to medical therapy
+3022 105 direct adding mitral valve repair to medical therapy
+3033 124 mixed respective primary composite outcomes
+3073 - direct among those who underwent the assigned surgery
+3093 66 direct also enrolled moderate injuries, give the relative benefit on the extended scale
+3112 - direct Ghana, Kenya and Mali through study end
+3123 122 mixed at low risk of death
+3124 123 direct In the low-risk trial
+3152 171 mixed conclusion about ROS in the mechanism of killing
+3181 148 extra In zebrafish carrying weak cdh23 alleles
+3183 - direct after link disruption

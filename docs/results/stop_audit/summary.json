@@ -1,0 +1,428 @@
+{
+  "P1": {
+    "exposure": {
+      "broad": 64,
+      "broad_local": 10,
+      "broad_direct": 6,
+      "broad_required": 19,
+      "broad_targets": 17,
+      "overlap": 1,
+      "direct": 6,
+      "direct_required": 0
+    },
+    "request": {
+      "direct": 7,
+      "extra": 3,
+      "mixed": 1
+    },
+    "prior": {
+      "rejected": 6,
+      "unresolved": 5
+    },
+    "direct_prior": {
+      "rejected": 5,
+      "unresolved": 2
+    },
+    "direct_questions": 5,
+    "questions": 12,
+    "origins": {
+      "study_check": 9,
+      "claim_decision": 2
+    },
+    "co_exposure": {
+      "report_read+study_map": 11
+    },
+    "matching_reader_calls": 18,
+    "matching_reader_tokens": 23272,
+    "targets": 48,
+    "grounded": 18,
+    "missed": 30,
+    "tier": {
+      "neither": 22,
+      "split": 3,
+      "support": 5
+    },
+    "kinds": {
+      "adjacent": 2,
+      "candidate": 3,
+      "local": 11,
+      "outside": 1,
+      "screen": 5,
+      "selected": 2,
+      "uncertain": 6
+    },
+    "reference_stage": {
+      "candidate": 1,
+      "reader": 1,
+      "selected": 28
+    },
+    "outside": {
+      "reader": 1
+    },
+    "screen": {
+      "audit": 4,
+      "mixed": 1
+    },
+    "screen_unique_questions": 4,
+    "local_fields": {
+      "arm": 3,
+      "identity": 3,
+      "population": 5
+    },
+    "local_full": 11,
+    "local_result_overlap": 11,
+    "local_questions": 7,
+    "local_sentences": 10,
+    "answer_sentences": 73,
+    "dependent": 1,
+    "linked": 1,
+    "single_report": 66,
+    "tokens": 1663577,
+    "archived_stages": {
+      "report_read": {
+        "calls": 131,
+        "tokens": 148140
+      },
+      "study_map": {
+        "calls": 131,
+        "tokens": 172828
+      },
+      "report_check": {
+        "calls": 60,
+        "tokens": 38926
+      },
+      "study_check": {
+        "calls": 112,
+        "tokens": 66473
+      }
+    }
+  },
+  "P2": {
+    "exposure": {
+      "broad": 71,
+      "broad_local": 10,
+      "broad_direct": 7,
+      "broad_required": 12,
+      "broad_targets": 12,
+      "overlap": 0,
+      "direct": 9,
+      "direct_required": 0
+    },
+    "request": {
+      "direct": 9,
+      "mixed": 4
+    },
+    "prior": {
+      "accepted": 2,
+      "rejected": 4,
+      "unresolved": 7
+    },
+    "direct_prior": {
+      "rejected": 4,
+      "unresolved": 5
+    },
+    "direct_questions": 7,
+    "questions": 18,
+    "origins": {
+      "report_check": 2,
+      "study_check": 8,
+      "claim_decision": 3
+    },
+    "co_exposure": {
+      "report_read+study_map": 13
+    },
+    "matching_reader_calls": 24,
+    "matching_reader_tokens": 29997,
+    "targets": 72,
+    "grounded": 36,
+    "missed": 36,
+    "tier": {
+      "neither": 25,
+      "split": 2,
+      "support": 9
+    },
+    "kinds": {
+      "adjacent": 1,
+      "candidate": 5,
+      "local": 13,
+      "outside": 4,
+      "screen": 9,
+      "uncertain": 4
+    },
+    "reference_stage": {
+      "candidate": 4,
+      "document": 1,
+      "reader": 5,
+      "selected": 25,
+      "trace": 1
+    },
+    "outside": {
+      "document": 1,
+      "reader": 2,
+      "trace": 1
+    },
+    "screen": {
+      "audit": 1,
+      "comparison": 8
+    },
+    "screen_unique_questions": 5,
+    "local_fields": {
+      "arm": 4,
+      "definition": 1,
+      "direction": 1,
+      "inference": 1,
+      "outcome": 1,
+      "population": 3,
+      "time": 2
+    },
+    "local_full": 13,
+    "local_result_overlap": 13,
+    "local_questions": 9,
+    "local_sentences": 13,
+    "answer_sentences": 104,
+    "dependent": 0,
+    "linked": 1,
+    "single_report": 90,
+    "tokens": 2362061,
+    "archived_stages": {
+      "report_read": {
+        "calls": 198,
+        "tokens": 211723
+      },
+      "study_map": {
+        "calls": 198,
+        "tokens": 248190
+      },
+      "report_check": {
+        "calls": 80,
+        "tokens": 51509
+      },
+      "study_check": {
+        "calls": 192,
+        "tokens": 116497
+      }
+    }
+  },
+  "P3": {
+    "exposure": {
+      "broad": 71,
+      "broad_local": 11,
+      "broad_direct": 7,
+      "broad_required": 20,
+      "broad_targets": 19,
+      "overlap": 1,
+      "direct": 7,
+      "direct_required": 1
+    },
+    "request": {
+      "direct": 7,
+      "extra": 1,
+      "mixed": 3
+    },
+    "prior": {
+      "accepted": 4,
+      "rejected": 4,
+      "unresolved": 3
+    },
+    "direct_prior": {
+      "accepted": 1,
+      "rejected": 3,
+      "unresolved": 3
+    },
+    "direct_questions": 6,
+    "questions": 18,
+    "origins": {
+      "study_check": 7,
+      "claim_decision": 2,
+      "report_check": 2
+    },
+    "co_exposure": {
+      "report_read+study_map": 11
+    },
+    "matching_reader_calls": 20,
+    "matching_reader_tokens": 25365,
+    "targets": 72,
+    "grounded": 34,
+    "missed": 38,
+    "tier": {
+      "neither": 32,
+      "split": 1,
+      "support": 5
+    },
+    "kinds": {
+      "candidate": 2,
+      "local": 11,
+      "outside": 17,
+      "screen": 5,
+      "selected": 1,
+      "uncertain": 2
+    },
+    "reference_stage": {
+      "absent": 1,
+      "candidate": 3,
+      "document": 5,
+      "reader": 9,
+      "selected": 19,
+      "trace": 1
+    },
+    "outside": {
+      "absent": 1,
+      "document": 5,
+      "reader": 10,
+      "trace": 1
+    },
+    "screen": {
+      "audit": 1,
+      "comparison": 3,
+      "mixed": 1
+    },
+    "screen_unique_questions": 2,
+    "local_fields": {
+      "arm": 2,
+      "definition": 2,
+      "inference": 1,
+      "population": 5,
+      "time": 1
+    },
+    "local_full": 10,
+    "local_result_overlap": 11,
+    "local_questions": 8,
+    "local_sentences": 11,
+    "answer_sentences": 91,
+    "dependent": 1,
+    "linked": 1,
+    "single_report": 80,
+    "tokens": 2139183,
+    "archived_stages": {
+      "report_read": {
+        "calls": 199,
+        "tokens": 212421
+      },
+      "study_map": {
+        "calls": 199,
+        "tokens": 245224
+      },
+      "report_check": {
+        "calls": 100,
+        "tokens": 59359
+      },
+      "study_check": {
+        "calls": 184,
+        "tokens": 106553
+      }
+    }
+  },
+  "all": {
+    "exposure": {
+      "broad": 206,
+      "broad_local": 31,
+      "broad_direct": 20,
+      "broad_required": 51,
+      "broad_targets": 48,
+      "overlap": 2,
+      "direct": 22,
+      "direct_required": 1
+    },
+    "request": {
+      "direct": 23,
+      "extra": 4,
+      "mixed": 8
+    },
+    "prior": {
+      "accepted": 6,
+      "rejected": 14,
+      "unresolved": 15
+    },
+    "direct_prior": {
+      "accepted": 1,
+      "rejected": 12,
+      "unresolved": 10
+    },
+    "direct_questions": 18,
+    "questions": 48,
+    "origins": {
+      "study_check": 24,
+      "claim_decision": 7,
+      "report_check": 4
+    },
+    "co_exposure": {
+      "report_read+study_map": 35
+    },
+    "matching_reader_calls": 62,
+    "matching_reader_tokens": 78634,
+    "targets": 192,
+    "grounded": 88,
+    "missed": 104,
+    "tier": {
+      "neither": 79,
+      "split": 6,
+      "support": 19
+    },
+    "kinds": {
+      "adjacent": 3,
+      "candidate": 10,
+      "local": 35,
+      "outside": 22,
+      "screen": 19,
+      "selected": 3,
+      "uncertain": 12
+    },
+    "reference_stage": {
+      "absent": 1,
+      "candidate": 8,
+      "document": 6,
+      "reader": 15,
+      "selected": 72,
+      "trace": 2
+    },
+    "outside": {
+      "absent": 1,
+      "document": 6,
+      "reader": 13,
+      "trace": 2
+    },
+    "screen": {
+      "audit": 6,
+      "comparison": 11,
+      "mixed": 2
+    },
+    "screen_unique_questions": 11,
+    "local_fields": {
+      "arm": 9,
+      "definition": 3,
+      "direction": 1,
+      "identity": 3,
+      "inference": 2,
+      "outcome": 1,
+      "population": 13,
+      "time": 3
+    },
+    "local_full": 34,
+    "local_result_overlap": 35,
+    "local_questions": 24,
+    "local_sentences": 34,
+    "answer_sentences": 268,
+    "dependent": 2,
+    "linked": 3,
+    "single_report": 236,
+    "tokens": 6164821,
+    "archived_stages": {
+      "report_read": {
+        "calls": 528,
+        "tokens": 572284
+      },
+      "study_map": {
+        "calls": 528,
+        "tokens": 666242
+      },
+      "report_check": {
+        "calls": 240,
+        "tokens": 149794
+      },
+      "study_check": {
+        "calls": 488,
+        "tokens": 289523
+      }
+    }
+  }
+}

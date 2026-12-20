@@ -1,0 +1,104 @@
+1011 local population 1 a1 High cardiovascular risk and type 2 diabetes are explicit in the LEADER methods. The question asks about diabetes without requesting risk level.
+1013 screen audit 6 a10 The cited line states the nonsignificant difference for hospitalization. The screen appears to have required membership in the primary outcome.
+1014 candidate result - a6,a1 C12 contains the overall EXSCEL result and has both arm definitions. The final subgroup comparison cannot stand in for the overall analysis.
+1024 local population 7 a5 Safety was assessed only in the ablation arm. Preserve that restriction with the 1.9% estimate.
+1031 local population 2 a2 The DAPA-HF methods specify ejection fraction at or below 40%.
+1032 local population 4 a2 The DELIVER methods specify ejection fraction above 40%. The boundary differs from DAPA-HF.
+1051 local arm 1 a2 The recurrent infection report names trimethoprim-sulfamethoxazole. The question asks about antibiotic prophylaxis.
+1052 local arm 3 a1 The infant trial randomized continuous antibiotic prophylaxis against no treatment.
+1054 local arm 4 a1 The same infant treatment assignment applies to new renal scars.
+1061 local identity 1 a2,a3 Adult phase 3 is a distinguishing descriptor for the modified intention-to-treat rates. It cannot establish publication year.
+1062 candidate identity 3 a2 The report with the 87.7% result has European and North American sites in C1. Do not infer year from enrollment.
+1063 selected identity 2 a2,a3 The per-protocol line cites phase 3. S1 also cites adults. Keep both descriptors bound to this result.
+1064 candidate identity 4 a2 The multinational sites are in the same report at C1 and C2. The pooled summary loses the per-protocol mapping.
+1073 uncertain inference 3 a1,a5 Pragmatic setting and interval are present. Excluding no effect requires an additional statistical interpretation and explicit attribution.
+1081 uncertain identity 1 a5 Months four to six are already in the answer. Readers disagree on whether the report is identifiable without its year.
+1082 uncertain identity 2 a2 Methods describe a sole 70 mg arm. Readers disagree on whether the answer disambiguates trial and month.
+1083 uncertain identity 3 a0 EMPOwER regions are available. The adjacent comparison already supplies the name. Readers disagree on mapping the rates.
+1084 outside result - a8 Medication-use days are a separate outcome from the migraine count.
+1091 local population 1 a2 The source lists retinal pigment epithelial cells and foreskin fibroblasts.
+1092 local identity 1 a2 The same cell types distinguish the 20-doubling result without inventing a publication date.
+1093 selected population 2 a0 S3 cites BJ cells from the same transient-expression study. Attach the cell type to the excision finding.
+1102 screen audit 4 a5,a3 The tests and null results are explicit. Check the mapping of each test to its outcome and the genotype before changing credit.
+1103 adjacent result 1 a4 A separate conclusion about bone quantity is in the citations for crystallite findings. Normal crystallite size alone does not imply it.
+1104 screen audit 4 a5,a3 The micro-CT and bone mass group depends on the same disputed screen as the strength group.
+1111 adjacent result 3 a5 The line states induction within four hours. Induction timing is a distinct observation from the selected knockdown outcome.
+1112 local identity 3 a5,a6 Retinal injury and the ascl1a knockdown are stated in adjacent lines. Avoid importing the later Sox2 experiment.
+1114 screen audit 2 a8 The cited sentence states the Sox2 requirement. The screen objects to the lack of experimental detail for a different gene.
+1121 uncertain identity 1 a4,a6 The result already says mice and macrophage dependence. The missing year is bibliographic and cannot be read from these lines.
+1122 screen mixed 3 a6 The wild-type result is explicit. The sufficient groups also require a separate interpretive claim with disputed support.
+1123 uncertain identity 5 a4,a5 The mouse model is local but year assignment remains uncertain from these excerpts.
+2022 local population 4 a2 KEYNOTE-407 explicitly enrolled patients with metastatic squamous NSCLC.
+2031 candidate arm 1 a2 C1 cites the REDUCE methods. Closure included antiplatelet therapy. Its result line alone does not give this definition.
+2032 local arm 2 a2,a5 In CLOSE, long-term antiplatelet treatment accompanied closure. Keep the separate anticoagulation comparison out.
+2034 local arm 3 a2 The CLOSE safety comparison needs the concomitant treatment. A unique trial name still needs a valid study link.
+2041 outside result - a7 The requested 2021 analysis differs from the selected follow-up estimate.
+2051 local arm 1 a3 The placebo comparator is explicit in the randomized assignment, even though another designated reference line is absent.
+2052 local direction 2 a9 The result line states a smaller decline. A favorable difference alone leaves the within-group trajectory unspecified.
+2061 screen comparison 1 a8 The sufficient group depends on S8. The comparison treats populations and outcomes as equivalent without establishing equivalence.
+2062 screen comparison 2 a7 The same S8 concern affects the second trial. Primary event estimates are already present.
+2064 local population 4 a5 The methods restrict the C-reactive protein measurement to a subgroup.
+2072 uncertain identity 3 t Only a candidate title establishes withdrawal and retreatment together. The result excerpt alone omits the design.
+2074 uncertain identity 4 t The same candidate title identifies VOYAGE 2. Do not assume titles can independently support a scientific claim.
+2091 screen comparison 1 a1,a5 The two-population comparison is disputed. The daily 2010 medians themselves are present.
+2092 local time 4 a5 The primary endpoint defines daily duration. Daily dosing alone would be insufficient.
+2093 screen comparison 2 a11 S6 carries the feeding comparison and reader credit. Its extrapolation across populations needs review.
+2094 local definition 3 a1,a2 The trial enrolled exclusively or predominantly breastfed infants. Success meant at least halving daily crying time. Both conditions matter.
+2101 candidate result - a2,a3,a6 C2 cites licensed therapy, three injections and weekly itch changes by dose.
+2102 candidate result - a2,a6 C1 cites six injections and itch changes. Confirm background combination therapy separately in the report.
+2104 screen audit 2 a9 The screen acknowledges both requested event rates and objects to an omitted third arm and time detail.
+2121 local time 1 a5 The report explicitly gives a one-year follow-up for these wrist percentages.
+2122 uncertain identity 3 a2,a9 The selected phrase referring to this study follows a different trial. One reader accepts the attribution.
+2123 local arm 2 a3 The dose trial assigned daily regimens for fifty days and included placebo. Retain the 500 mg comparison specifically.
+2124 uncertain identity 4 a2,a7 The placebo assignment and six-week contrast are present. Study attribution and implied comparator divide readers.
+2134 screen comparison 4 a6 The inclusion-body changes are present in S4. S5 lacks that line and the Atg5 time sequence locally.
+2141 local outcome 1 a2 The source states reversal of functional impairment together with restored genomic integrity.
+2142 screen comparison 3 a7 The final comparison includes claims from two other sentences without their lines. The regeneration estimate alone passed.
+2143 screen comparison 2 a3 One reader needs the comparison. Its citations omit the strength and endurance evidence from S2.
+2144 screen comparison 4 a3 The specificity criticism appears in S4. Its cited line is missing from the comparison.
+2151 local inference 1 a1 The authors used clearance as well as degeneration to infer a continuous need for replenishment.
+2153 candidate result - a4 The ovarian graft observation is a separate unselected finding in C2.
+2161 outside result - a1,a2 The specific spacer manipulation is missing from selected results and candidate citations.
+2164 local population 5 a5 The source explicitly locates cleavage in vivo.
+2173 adjacent result 3 a0 The diapause paper names the receptor family. S3 gives a lifespan effect. Only the combined summary currently states the receptor result.
+2174 outside result - a5,a6 The null-mutant findings require both signaling antagonism and the transcription-factor class.
+2181 outside inference 2 a6 The authors' requirement claim is a separate interpretation beyond the selected inhibitor results.
+2184 candidate identity 9 a2 C6 cites the exon 9 knockout definition. Its baseline behavior outcome differs from the selected injection result.
+3013 outside result - a7 The four-year Finnish cumulative incidence requires the original trial result. The longer follow-up rates cannot replace it.
+3021 local arm 3 a3 The comparator is medical therapy alone. One written rationale sounds positive despite an empty vote group, so retain the recorded decision.
+3022 local arm 1 a2 The mortality estimate needs the assignment of percutaneous repair plus medical therapy versus medical therapy. The primary composite and mortality are distinct.
+3032 outside identity 2 a12 The exact name GRIPHON occurs in the registration line. Check that link before using the identifier.
+3033 local definition 3 a2 The primary composite is time to first clinical failure. Retain its name with the pooled comparison.
+3034 outside result - a5 The share attributable to disease progression and hospitalization is separate from the hazard ratio.
+3042 outside result - a7 The defibrillator comparison is absent. Inspect retrieval before recommending a new external search.
+3043 outside result - a7 The original CARE-HF analysis cannot be replaced by a different estimate.
+3053 uncertain identity 3 a2 The severe heart failure population is in the excerpt. The name ANDROMEDA needs separate identity evidence.
+3062 outside result - a10 The requested TRIBUTE comparator and rate ratio are absent from the terminal evidence.
+3073 local population 4 a6 Complete resection refers to patients assigned to surgery who actually underwent it. Assignment alone changes the denominator.
+3082 candidate result - a1,a10 C2 includes the African pediatric population and mortality counts. Its proposed text only gives the general direction.
+3084 outside result - a12 Post-treatment hypoglycemia requires a separate effect estimate.
+3091 outside result - a11 The early single-center result requires the dichotomized outcome and its P value.
+3092 outside result - a6 The candidate reports proportional odds. The requested favorable percentages are on a different line.
+3093 local definition 1 a2,a3 The study admitted moderate injuries and used the Extended Glasgow Outcome Scale at six months.
+3094 selected population 2 a2 The same report specifies moderate injury enrollment in S1. Do not transfer it to severe-only trials.
+3111 outside result - a6 First-season efficacy requires the nested substudy.
+3112 local population 1 a1,a5 Both the three countries and follow-up through study end are explicit.
+3113 outside result - a9 The Chinese severe-disease result is absent.
+3114 outside result - a8 The Chinese any-severity estimate is distinct from the severe-disease estimate.
+3121 outside result - a8,a9 The 2001 mortality comparison is absent.
+3122 outside result - a3 The septic shock mortality comparison is absent.
+3123 local population 1 a2,a7 The low-risk restriction and the exact mortality P value occur in the cited report.
+3124 local population 2 a2 The low-risk restriction applies to bleeding over the entire 28 days.
+3141 screen comparison 5 a5 The screen describes disagreement between studies. The sentence reports the disagreement. Review attribution and reporting years separately.
+3142 screen comparison 2 a6 The distinction between wild-type and transgenic controls is explicit. The recorded groups require the disputed contrast.
+3143 screen comparison 5 a5 The rpd3 intervention appears directly in the original excerpt. The required cross-study sentence failed.
+3144 screen audit 2 a6 The single-report sentence reproduces the comparison, including the new line. Check the screen before inferring missing evidence.
+3151 outside result - a1 The earlier radical mechanism requires evidence from its own report.
+3152 local inference 2 a5 The report gives direct inhibition as a more likely explanation. Keep the qualification.
+3154 uncertain identity 5 a2 Readers disagree on whether the single-cell result is sufficiently distinguished from the separate E. coli experiment.
+3164 candidate definition 4 a4,a5,a6 S4 already cites enclosure of the binding site. C11 adds pocket position and stabilization. Distinguish the site from the hormone itself.
+3171 outside result - a5,a6,a7,a8 The early estimate needs the intervention, anatomical region and day nine fraction. Treat it as a historical report.
+3172 screen mixed 2 a6 The marker finding is explicit. The accompanying lineage interpretation and exclusion language require scrutiny.
+3174 outside result - a4,a5 A different reporter-transgene experiment is needed.
+3181 local population 1 a7 The weak-allele observation explicitly concerns larvae.
+3183 local time 3 a4,a5 The experiments tested recovery after chemical disruption. Preserve timing without implying that the fragments caused the original disruption.
