@@ -53,7 +53,7 @@ def launch(mode, gpu, attempt):
     cmd = [sys.executable, '-B', '-m', 'sglang.launch_server', '--model-path', str(snapshot),
            '--served-model-name', model, '--host', '127.0.0.1', '--port', str(port),
            '--dist-init-addr', f'127.0.0.1:{port + 100}', '--mem-fraction-static', '0.68',
-           '--context-length', '32768', '--max-running-requests', '8', '--cuda-graph-max-bs', '8',
+           '--context-length', '32768', '--max-running-requests', '8', '--cuda-graph-max-bs-decode', '8',
            '--disable-flashinfer-autotune', '--disable-prefill-cuda-graph', '--attention-backend', 'triton',
            '--moe-runner-backend', 'triton', '--constrained-json-disable-any-whitespace']
     if mode == 'check':
@@ -70,6 +70,7 @@ def launch(mode, gpu, attempt):
                 log.flush()
                 if 'server is fired up' in line.lower() or 'server is ready to serve' in line.lower():
                     ready.set()
+        proc.wait()
         ready.set()
 
     def abort(*_):
