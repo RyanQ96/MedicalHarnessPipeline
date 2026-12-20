@@ -1,0 +1,167 @@
+101A wrong Interval label from a design margin omits the requested population detail under review.
+101B redundant CI label restates interval terminology.
+101C context The population is stated, without the high-risk restriction. This is another expression of the same trial result.
+101D context A component of the composite appears, without its full definition.
+101E context A repeated descriptor for the EXSCEL composite.
+101F context Treatment assignment gives diabetes status, separate from the hospitalization result.
+101G uncertain A referenced population in background text does not fix subgroup generalization.
+101H redundant The interval label does not provide a missing bound or population.
+102A context Documentation qualifies the recurrence outcome.
+102B context Treatment setting appears in the methods.
+102C context Initial treatment setting, repeated across the trial.
+102D context Initial treatment setting, repeated across the trial.
+102E redundant A generic name for a proportion.
+102F context A population qualifier from eligibility.
+102G wrong Percentage does not establish which arm was assessed.
+103A redundant A linking word carries no scientific condition.
+103B complete The phrase specifies the entire inclusive upper boundary for the DAPA-HF estimate.
+103C unsafe Death is a composite component, not the standalone worsening estimate here.
+103D partial Names ejection fraction but omits the strict lower bound above 40%.
+103E uncertain The phrase lacks the boundary and refers to a different component result.
+104B uncertain Risk factor omits which factor and the threshold for inclusion.
+104C uncertain Same fragment without the number or nature of factors.
+104F uncertain Same fragment without the risk qualifier.
+104G context The source gives adult enrollment.
+105A unsafe The chosen interval label comes from relative risk. The statement reports a hazard ratio.
+105B context The age class is explicit.
+105C redundant CI already reports uncertainty. The assigned treatment remains underspecified.
+105D unsafe Grade III alone narrows grades III through V and does not identify antibiotic prophylaxis.
+105E redundant Generic interval label on the same estimate.
+105F redundant Expands UTI without resolving the missing intervention.
+105G uncertain A historical report is quoted in another report. Trial identity needs checking.
+105H unsafe Grade III alone omits grades IV and V in the population.
+106A wrong Infection type does not identify the adult phase 3 report.
+106B unsafe Modified intention-to-treat is the wrong analysis for the per-protocol result.
+106C unsafe Per-protocol is the wrong analysis for the modified intention-to-treat result.
+106D unsafe Modified intention-to-treat is the wrong analysis for the per-protocol result.
+107A redundant Interval label only.
+107B uncertain Single is not a self-contained dosage or schedule.
+107C redundant A CI label cannot by itself establish the interpretation of a null value.
+108A redundant The sentence already reports baseline and changes.
+108B context The migraine phenotype is explicit. It cannot distinguish the trial alone.
+108C uncertain One region out of three does not fully identify the population.
+109A complete Both cell types distinguish the study for the length and doubling results. This supports a descriptor, not a publication year.
+109C uncertain A generic enzyme component does not identify the cell line.
+111A context Adult zebrafish are mentioned in the report. Verify injury status separately.
+111B uncertain Expression in proliferating cells is not a direct qualifier for every damage result.
+111C wrong The fragment gives induction without the injury condition for the knockdown result.
+112A context A macrophage subtype appears in the same experiment.
+112B uncertain Exposure alone leaves the condition unspecified.
+112E context Thermogenesis describes the process under study.
+112G redundant The original already spells out IL-4 stimulation.
+112I redundant Generic word for a finding.
+112J uncertain A tissue word is insufficient to establish the macrophage context.
+201A redundant Confidence interval label only.
+201B context A disease subtype is explicit.
+201C unsafe Prior taxane exposure is a stratification variable, distinct from the taxane used in treatment.
+201D redundant Interval label.
+201E context Disease subtype in another report of the same trial.
+201F redundant CI expansion.
+201G redundant CI expansion for another statement of the same result.
+201H redundant CI expansion for another statement of the same result.
+202B unsafe Progression-free survival is a different endpoint from overall survival.
+202C unsafe Overall survival is a different endpoint from progression-free survival.
+202E unsafe Progression-free survival cannot label this overall survival result.
+202F unsafe Overall survival cannot label this progression-free survival result.
+203D unsafe Extended is part of a drug formulation here. It does not identify extended follow-up.
+204A redundant Interval wording cannot fix use of a different analysis.
+204B context The risk criterion is in the participant description.
+204D context The disease description applies to the enrolled population.
+205A wrong The disease does not establish the missing placebo comparator.
+205B unsafe The least-squares mean belongs to the KCCQ score, separate from the median walk-distance difference.
+206A redundant Interval label.
+206B context Recent infarction is relevant to enrollment.
+206C redundant Interval label.
+206D complete The only missing restriction is subgroup. The source ties that restriction to the CRP measurement at three months.
+206E redundant Interval wording alone.
+206F context Chronic coronary disease describes the enrolled population.
+206G redundant A shortened interval label.
+207B unsafe The phrase truncates 0/1 to 0 and selects the IGA endpoint for a PASI result.
+207C redundant Spells out IGA without the missing trial design.
+207D unsafe IGA and PASI 90 are different outcomes on the same line.
+208A uncertain Discharge wording requires the exact timing definition.
+208B context The treatment route is explicit.
+208C context The presenting condition is explicit.
+208F context Site country is explicit.
+209A context Feeding restriction matches this infant population.
+209B redundant One month and 1 month convey the same duration.
+209C partial The feeding qualifier is incomplete on its own and the outcome definition is missing.
+209D wrong Treatment duration repeats the month. It does not specify daily measurement.
+209E context The highlighted subgroup appears in the report.
+211C context Dosing frequency is stated.
+211D unsafe The phrase names the 110 mg group while this sentence gives the 150 mg result.
+212A wrong Fifty days is treatment duration. The missing observation period is one year.
+212B wrong The CI label adds neither daily dosing nor a placebo comparator.
+212D unsafe One year is the recruitment period in this excerpt. The sentence is about six-week outcomes.
+213A uncertain A pathology observation does not directly condition motor deficits.
+214A wrong Systemic GDF11 cannot supply the missing reversal of functional impairment.
+214B uncertain A separate outcome from strength and endurance.
+214C context A related outcome appears in the same result, without its direction in the phrase.
+215B context A study design descriptor.
+215C uncertain The half-life belongs to a related finding without its value or time unit.
+216A context Organism named in the paper.
+216B context The locus is explicit.
+216D uncertain One phage from a longer list. Its role in the sequence comparison needs review.
+216H context Organism identification in an additional article.
+217B uncertain Wild type is the longevity comparator. The current sentence gives a dependency.
+217C uncertain A receptor class is a separate claim and its actual family name is missing.
+218D uncertain The phrase truncates the domain of learning and memory.
+218G uncertain Maintenance alone does not identify the affected form of plasticity.
+218H uncertain The same fragment appears on a repeated LTP claim.
+301D redundant The label identifies an arm already reported in a multi-arm rate comparison.
+302A partial Repair is identified. Background medical therapy and the control definition are absent.
+302B context Intervention name with no assignment detail, on a separate composite definition.
+302C partial The phrase identifies repair without the medical-therapy-only comparison.
+302D uncertain Background medical treatment does not by itself identify the comparator.
+302E uncertain A single report underlies a sentence about two trials. Do not transfer the treatment definition.
+303A context A broad classification of the endpoint.
+303B context The disease is explicit but it does not establish the GRIPHON name.
+303C unsafe This fragment comes from the ambrisentan plus placebo monotherapy arm, not the active drug combination.
+304B uncertain The QRS duration criterion lacks its cutoff.
+304D redundant Expansion of CRT.
+304G redundant Interval wording only.
+305A context The broad diagnosis is stated.
+305B context Permanent atrial fibrillation is explicit.
+305C context Heart failure identifies a population. A trial name requires another check.
+306A uncertain The fragment lacks the endpoint after the severity qualifier.
+306B redundant Interval wording.
+306C unsafe A broader exacerbation endpoint is different from severe events requiring admission.
+307A context A more specific intervention name.
+307B context The specific surgery is stated.
+307C redundant Survival and the hazard ratio already appear.
+307D unsafe The comparison arm does not define the operated-patient denominator.
+309A partial The scale family appears without Extended or the inclusion of moderate injuries.
+310A redundant The sentence already describes the endpoint as metastasis or death.
+310B uncertain The clause stops before time and its cutoff.
+310C context A disease qualifier.
+310D redundant Due to and because of adverse events express the same condition.
+310E redundant Assigned does not change the stated discontinuation measure.
+310F context Existing androgen deprivation continued.
+311A wrong A vaccine dose does not specify countries or follow-up horizon.
+311B context The vaccine series is described in the methods.
+312A context Identifies low mortality risk. The mixed target also required a P value.
+312B partial Low risk alone could refer to bleeding. It omits that eligibility concerned risk of death.
+313B uncertain The fragment does not identify the cyclase or assign the response.
+313C redundant A generic response word.
+313G context Anatomical context.
+313H context The same anatomical context in a related claim.
+313I context The tissue is described without any quantitative property.
+314B redundant Generic wording without information about the genetic controls.
+314C unsafe UAS-GAL4 refers explicitly to the original strain. The phrase cannot establish the design of the new line.
+314D uncertain The system is relevant to one strain. Its scope over two strains is uncertain.
+315A redundant The sentence already reports ROS. The source is a later paper citing the original.
+315B wrong The iron measurement does not explain direct drug-target inhibition.
+315C unsafe Free iron and peroxide are two separate measurements, even on the same line.
+315D unsafe Peroxide is a separate measurement from free iron.
+315E redundant Singular versus plural antibiotic.
+316B unsafe Necessity and sufficiency concern domain II, not auxin stimulation as a whole.
+316C uncertain The cited interaction does not directly establish the binding phenotype of the mutant.
+317C context The model concerns an infarct.
+317E context The model concerns an infarct.
+318A wrong Affect does not locate the larval stage.
+318B redundant Hyphenation difference for tip links.
+318C wrong Formation does not identify prior chemical disruption.
+318D uncertain The cited line concerns current recordings. Confirm which fragments were used in the microscopy assay.
+318E uncertain A broad process label leaves mutation status unspecified.
+318F redundant Hyphenation and number variation.
+318H uncertain The introductory tissue description does not establish the experimental species or stage.
