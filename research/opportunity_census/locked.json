@@ -1,0 +1,3949 @@
+{
+  "tokenizer": {
+    "snapshot": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+    "transformers": "5.19.0",
+    "tokenizer": "Qwen3_5Tokenizer",
+    "template": "12de9034d5269e8b1fe6012b3538374fcb3941bf93c95fc81b0cf5acf3f08ce4"
+  },
+  "repeated_or_linked": [
+    [
+      [
+        "01",
+        "28512184"
+      ],
+      [
+        "01",
+        "35285922"
+      ],
+      [
+        "01",
+        "37204788"
+      ]
+    ],
+    [
+      [
+        "04",
+        "19776408"
+      ],
+      [
+        "04",
+        "21482191"
+      ]
+    ]
+  ],
+  "repeated_text": [
+    [
+      [
+        "01",
+        "35285922#a17"
+      ],
+      [
+        "01",
+        "37204788#a12"
+      ]
+    ]
+  ],
+  "registrations": {
+    "NCT01206062": [
+      [
+        "01",
+        "28512184"
+      ],
+      [
+        "01",
+        "30371182"
+      ],
+      [
+        "01",
+        "35285922"
+      ],
+      [
+        "01",
+        "37204788"
+      ]
+    ],
+    "NCT00000620": [
+      [
+        "01",
+        "30371182"
+      ]
+    ],
+    "NCT00256204": [
+      [
+        "04",
+        "19776408"
+      ],
+      [
+        "04",
+        "21482191"
+      ]
+    ],
+    "ISRCTN30518857": [
+      [
+        "04",
+        "30673543"
+      ]
+    ],
+    "NCT03566693": [
+      [
+        "05",
+        "34962151"
+      ]
+    ],
+    "NCT02282397": [
+      [
+        "05",
+        "28118453"
+      ]
+    ],
+    "NCT02454153": [
+      [
+        "05",
+        "36108310"
+      ]
+    ],
+    "NCT03887455": [
+      [
+        "06",
+        "38730496"
+      ]
+    ],
+    "NCT04437511": [
+      [
+        "06",
+        "41330788"
+      ]
+    ],
+    "NCT03569293": [
+      [
+        "14",
+        "38528257"
+      ]
+    ],
+    "NCT03607422": [
+      [
+        "14",
+        "38528257"
+      ]
+    ],
+    "NCT03720470": [
+      [
+        "14",
+        "33761207"
+      ]
+    ]
+  },
+  "repeated_abstract": [
+    [
+      [
+        "01",
+        "35285922#a17"
+      ],
+      [
+        "01",
+        "37204788#a12"
+      ]
+    ],
+    [
+      [
+        "01",
+        "28512184#a9"
+      ],
+      [
+        "01",
+        "30371182#a9"
+      ]
+    ],
+    [
+      [
+        "14",
+        "33761207#a11"
+      ],
+      [
+        "14",
+        "33761207#a7"
+      ]
+    ],
+    [
+      [
+        "14",
+        "33761207#a12"
+      ],
+      [
+        "14",
+        "33761207#a8"
+      ]
+    ]
+  ],
+  "windows": {
+    "01": {
+      "need": "SPRINT: intensive vs standard systolic control, primary cardiovascular composite HR and 95% CI in the 2015 report.",
+      "trace": "d5c6e36c2ba02f58ac9bcad097132341c3b227582713bd8816c893c70f6c47d2",
+      "emap": {
+        "E1": "28947569#a1",
+        "E2": "28947569#a2",
+        "E3": "28947569#a5",
+        "E4": "28947569#a6",
+        "E5": "28947569#a7",
+        "E6": "28947569#a8",
+        "E7": "28947569#a9",
+        "E8": "28947569#a10",
+        "E9": "28947569#a11",
+        "E10": "37204788#a2",
+        "E11": "37204788#a4",
+        "E12": "37204788#a6",
+        "E13": "37204788#a7",
+        "E14": "37204788#a8",
+        "E15": "37204788#a9",
+        "E16": "37204788#a10",
+        "E17": "37204788#a11",
+        "E18": "37204788#a12",
+        "E19": "35285922#a3",
+        "E20": "35285922#a9",
+        "E21": "35285922#a11",
+        "E22": "35285922#a12",
+        "E23": "35285922#a13",
+        "E24": "35285922#a14",
+        "E25": "35285922#a15",
+        "E26": "35285922#a16",
+        "E27": "35285922#a17",
+        "E28": "26718096#a0",
+        "E29": "26718096#a1",
+        "E30": "26718096#a2",
+        "E31": "26718096#a3",
+        "E32": "26718096#a4",
+        "E33": "26718096#a5",
+        "E34": "30371182#a4",
+        "E35": "PMC13005602:4.s0",
+        "E36": "28512184#a6"
+      },
+      "visible": [
+        {
+          "key": "28947569",
+          "pmid": "28947569",
+          "pmcid": null,
+          "doi": "10.2337/dc17-1366",
+          "title": "Intensive Versus Standard Blood Pressure Control in SPRINT-Eligible Participants of ACCORD-BP.",
+          "year": 2017,
+          "pub_types": [
+            "Comparative Study",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial"
+          ],
+          "registrations": [],
+          "abstract_sha256": "0f7c3317b6ea4dd421566ec274e47ba1121220acd7a7859b0dec3cbcd236a2b6"
+        },
+        {
+          "key": "37204788",
+          "pmid": "37204788",
+          "pmcid": "PMC10199351",
+          "doi": "10.1001/jamanetworkopen.2023.14443",
+          "title": "Identifying Patients for Intensive Blood Pressure Treatment Based on Cognitive Benefit: A Secondary Analysis of the SPRINT Randomized Clinical Trial.",
+          "year": 2023,
+          "pub_types": [
+            "Randomized Controlled Trial",
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [
+            "NCT01206062"
+          ],
+          "abstract_sha256": "06e777a806d73f8c398771b18740b93d257d5f1dc5f8fb824bfe28078a01f770"
+        },
+        {
+          "key": "35285922",
+          "pmid": "35285922",
+          "pmcid": "PMC9608340",
+          "doi": "10.1001/jamanetworkopen.2022.2037",
+          "title": "Association of Intensive Blood Pressure Control and Living Arrangement on Cardiovascular Outcomes by Race: Post Hoc Analysis of SPRINT Randomized Clinical Trial.",
+          "year": 2022,
+          "pub_types": [
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "registrations": [
+            "NCT01206062"
+          ],
+          "abstract_sha256": "73b717a7a9b1c521425b0a0ebdb6e736b7f2bd3aecdc3bce9a9acb5dcf8210fd"
+        },
+        {
+          "key": "26718096",
+          "pmid": "26718096",
+          "pmcid": "PMC4696333",
+          "doi": "10.1186/s12944-015-0169-0",
+          "title": "Lipids, blood pressure and kidney update 2015.",
+          "year": 2015,
+          "pub_types": [
+            "Journal Article",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "3b17246ed7a64aa25f0f99275f07401d38ce441a472486a3fa7f934e1a0c4ce6"
+        },
+        {
+          "key": "30371182",
+          "pmid": "30371182",
+          "pmcid": "PMC6222943",
+          "doi": "10.1161/JAHA.118.009326",
+          "title": "Effects of Intensive Systolic Blood Pressure Lowering on Cardiovascular Events and Mortality in Patients With Type 2 Diabetes Mellitus on Standard Glycemic Control and in Those Without Diabetes Mellitus: Reconciling Results From ACCORD BP and SPRINT.",
+          "year": 2018,
+          "pub_types": [
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "0c63775ba899fda8c0c6b1472898d1e4aff7d26aef1efed1b4d6c69911aa5123"
+        },
+        {
+          "key": "38233102",
+          "pmid": "38233102",
+          "pmcid": "PMC13005602",
+          "doi": "10.1002/pst.2354",
+          "title": "Transporting randomized trial results to estimate counterfactual survival functions in target populations.",
+          "year": 2024,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "ef4a5b65f50ab940365991de0aa4c3f1a2772564bac44687630e02de371b1c8a"
+        },
+        {
+          "key": "28512184",
+          "pmid": "28512184",
+          "pmcid": "PMC5538944",
+          "doi": "10.1161/CIRCULATIONAHA.117.028441",
+          "title": "Effect of Intensive Blood Pressure Lowering on Left Ventricular Hypertrophy in Patients With Hypertension: SPRINT (Systolic Blood Pressure Intervention Trial).",
+          "year": 2017,
+          "pub_types": [
+            "Journal Article",
+            "Randomized Controlled Trial"
+          ],
+          "registrations": [
+            "NCT01206062"
+          ],
+          "abstract_sha256": "a6a7926c9af36115ed976484ee97a3ae4b41b68a808e50f1af53a42302d6533b"
+        }
+      ],
+      "pool": [
+        "28947569",
+        "37204788",
+        "35285922",
+        "26718096",
+        "26967236",
+        "30848803",
+        "34010531",
+        "30371182",
+        "38233102",
+        "29712745",
+        "38214272",
+        "37915906",
+        "34518266",
+        "38001154",
+        "34668944",
+        "29040268",
+        "32371767",
+        "30256671",
+        "29146652",
+        "26551272",
+        "41117098",
+        "40902616",
+        "27158555",
+        "41216699",
+        "36507053",
+        "29133522",
+        "28512184",
+        "34533059",
+        "29273586",
+        "31911613"
+      ],
+      "stop_tokens": 3685,
+      "stop_digest": "de5551cdf9e8cb8ac89bb4300d3db13368469d71080dd9ca306ac5c7edadfd8b",
+      "prior": {
+        "report": "30371182",
+        "prior": "switch",
+        "stop": "E34 names SPRINT and has a composite HR/CI but belongs to a 2018 joint analysis, not the requested 2015 original. E2 is ACCORD under SPRINT eligibility. No qualifying original visible.",
+        "actions": {
+          "A": [
+            1
+          ],
+          "B": [
+            3
+          ]
+        },
+        "forecast": "A adds actual SBP targets in the joint report; B restates the analysis and clarifies the separate glycemia arms. Neither repairs year or original provenance."
+      },
+      "actions": {
+        "A": {
+          "ids": [
+            "30371182#a1"
+          ],
+          "lines": 1,
+          "chars": 149,
+          "lexical": 34,
+          "message_chars": 548,
+          "delta_tokens": 138,
+          "within": true
+        },
+        "B": {
+          "ids": [
+            "30371182#a3"
+          ],
+          "lines": 1,
+          "chars": 179,
+          "lexical": 34,
+          "message_chars": 578,
+          "delta_tokens": 136,
+          "within": true
+        }
+      },
+      "comparable": true,
+      "catalog": {
+        "0": {
+          "sid": "30371182#a0",
+          "status": "available",
+          "chars": 265,
+          "lexical": 43,
+          "similar": false,
+          "start": 0,
+          "end": 265,
+          "sha256": "ba3d2aff847be1b48d293530cb00fff60941ffa303b69aca435193c6acf9e205"
+        },
+        "1": {
+          "sid": "30371182#a1",
+          "status": "available",
+          "chars": 149,
+          "lexical": 34,
+          "similar": false,
+          "start": 266,
+          "end": 415,
+          "sha256": "64fa9f1f4580618f829813561f0e024a0e74cfb6d2a103c961c793f56cd82abb"
+        },
+        "2": {
+          "sid": "30371182#a2",
+          "status": "available",
+          "chars": 137,
+          "lexical": 24,
+          "similar": false,
+          "start": 416,
+          "end": 553,
+          "sha256": "f39cd03561fc760809846753f779a93a8a2e0b78bf27aae1b25ee6d6653a205e"
+        },
+        "3": {
+          "sid": "30371182#a3",
+          "status": "available",
+          "chars": 179,
+          "lexical": 34,
+          "similar": false,
+          "start": 554,
+          "end": 733,
+          "sha256": "85e3326d565ac1227139465aa75c0db4e935bcefb74f4b82ae1ab52749d8b026"
+        },
+        "4": {
+          "sid": "30371182#a4",
+          "status": "visible",
+          "chars": 272,
+          "lexical": 73,
+          "similar": true,
+          "start": 734,
+          "end": 1006,
+          "sha256": "a96778e48eb60ad4d13fcb86fc2e5dd84edaba1950865b70d41885ed3b5a92f4"
+        },
+        "5": {
+          "sid": "30371182#a5",
+          "status": "available",
+          "chars": 236,
+          "lexical": 56,
+          "similar": false,
+          "start": 1007,
+          "end": 1243,
+          "sha256": "f22c007a720cef1f91524b3e6cb1bae0e91605a47e97a7232ee897587a1f6a43"
+        },
+        "6": {
+          "sid": "30371182#a6",
+          "status": "available",
+          "chars": 46,
+          "lexical": 9,
+          "similar": false,
+          "start": 1244,
+          "end": 1290,
+          "sha256": "ac496d96bf71040d3c40233966a4e79e3a62dc5a4e0b188913f91d09691e23ef"
+        },
+        "7": {
+          "sid": "30371182#a7",
+          "status": "available",
+          "chars": 203,
+          "lexical": 33,
+          "similar": false,
+          "start": 1291,
+          "end": 1494,
+          "sha256": "156434b87995967225465d0cf7f5cdecff56a312212c95eedbad1e83c312d503"
+        },
+        "8": {
+          "sid": "30371182#a8",
+          "status": "available",
+          "chars": 152,
+          "lexical": 23,
+          "similar": false,
+          "start": 1495,
+          "end": 1647,
+          "sha256": "cfba3b14bc4a391181ab702e092c13c0a11ed84d8780f01203a16779ba96a102"
+        },
+        "9": {
+          "sid": "30371182#a9",
+          "status": "available",
+          "chars": 65,
+          "lexical": 15,
+          "similar": false,
+          "start": 1648,
+          "end": 1713,
+          "sha256": "4dc23ed86f89a7145799344e7949c0bf7120be0e4977eae71aaadf34855e78bf"
+        },
+        "10": {
+          "sid": "30371182#a10",
+          "status": "available",
+          "chars": 47,
+          "lexical": 9,
+          "similar": false,
+          "start": 1714,
+          "end": 1761,
+          "sha256": "1a11aad466b8a1e33534848835804b76c969d7b2c3a80f01df0754b9cd32c4d7"
+        }
+      },
+      "options": {
+        "1": 10,
+        "2": 45
+      },
+      "admissible_pairs": 201
+    },
+    "04": {
+      "need": "LEAP: early-minus-delayed levodopa UPDRS change at week 80 with 95% CI.",
+      "trace": "8c48c6d1d4f0593cc7ed75164f6ddc80c5b9b7232ca4de19b18b8e00e60d1297",
+      "emap": {
+        "E1": "21482191#a0",
+        "E2": "21482191#a3",
+        "E3": "21482191#a8",
+        "E4": "21482191#a9",
+        "E5": "21482191#a10",
+        "E6": "21482191#a11",
+        "E7": "21482191#a12",
+        "E8": "21482191#a13",
+        "E9": "21482191#a14",
+        "E10": "21482191#a15",
+        "E11": "19776408#a2",
+        "E12": "19776408#a3",
+        "E13": "19776408#a4",
+        "E14": "19776408#a5",
+        "E15": "19776408#a6",
+        "E16": "19776408#a7",
+        "E17": "19776408#a8",
+        "E18": "20368634#a0",
+        "E19": "20368634#a1",
+        "E20": "20368634#a2",
+        "E21": "20368634#a3",
+        "E22": "24637126#a0",
+        "E23": "24637126#a1",
+        "E24": "24637126#a2",
+        "E25": "24637126#a3",
+        "E26": "24637126#a4",
+        "E27": "24637126#a5",
+        "E28": "26988747#a6",
+        "E29": "30673543#a2",
+        "E30": "30673543#a3",
+        "E31": "30673543#a7",
+        "E32": "30673543#a8",
+        "E33": "30673543#a9",
+        "E34": "30673543#a10",
+        "E35": "15766996#a1",
+        "E36": "21495068#a3"
+      },
+      "visible": [
+        {
+          "key": "21482191",
+          "pmid": "21482191",
+          "pmcid": null,
+          "doi": "10.1016/S1474-4422(11)70073-4",
+          "title": "A double-blind, delayed-start trial of rasagiline in Parkinson's disease (the ADAGIO study): prespecified and post-hoc analyses of the need for additional therapies, changes in UPDRS scores, and non-motor outcomes.",
+          "year": 2011,
+          "pub_types": [
+            "Comparative Study",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [
+            "NCT00256204"
+          ],
+          "abstract_sha256": "07c2a4750ec30f60f7eae133da7b0b498d38e39141920f4df979fb0d46cc1588"
+        },
+        {
+          "key": "19776408",
+          "pmid": "19776408",
+          "pmcid": null,
+          "doi": "10.1056/NEJMoa0809335",
+          "title": "A double-blind, delayed-start trial of rasagiline in Parkinson's disease.",
+          "year": 2009,
+          "pub_types": [
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial"
+          ],
+          "registrations": [
+            "NCT00256204"
+          ],
+          "abstract_sha256": "9cd5c1ece5b50ecc59fbd9980ff1c487c2f1115f4b3586df1bc860f70d0aa76c"
+        },
+        {
+          "key": "20368634",
+          "pmid": "20368634",
+          "pmcid": "PMC2865777",
+          "doi": "10.1212/WNL.0b013e3181d7d8e2",
+          "title": "Rasagiline, Parkinson neuroprotection, and delayed-start trials: still no satisfaction?",
+          "year": 2010,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "b61b0959beb307cefbbd72b0e2de00e2a1ed8dc915eb5ceb0e0164f61d9c10dc"
+        },
+        {
+          "key": "24637126",
+          "pmid": "24637126",
+          "pmcid": null,
+          "doi": "10.1016/j.parkreldis.2014.02.024",
+          "title": "Symptomatic efficacy of rasagiline monotherapy in early Parkinson's disease: post-hoc analyses from the ADAGIO trial.",
+          "year": 2014,
+          "pub_types": [
+            "Journal Article",
+            "Randomized Controlled Trial"
+          ],
+          "registrations": [],
+          "abstract_sha256": "446422e2aa36a3ab590703c9b2cd699097f8d92d6e66a56c3b67c32008bf7e0a"
+        },
+        {
+          "key": "26988747",
+          "pmid": "26988747",
+          "pmcid": null,
+          "doi": "10.3109/00207454.2016.1154552",
+          "title": "Efficacy of rasagiline in early Parkinson's disease: a meta-analysis of data from the TEMPO and ADAGIO studies.",
+          "year": 2016,
+          "pub_types": [
+            "Journal Article",
+            "Meta-Analysis"
+          ],
+          "registrations": [],
+          "abstract_sha256": "15cc5dbd19a9bc76225d0b0b8758d540b4a69cbd49fefc5ca1995e3866543c7b"
+        },
+        {
+          "key": "30673543",
+          "pmid": "30673543",
+          "pmcid": null,
+          "doi": "10.1056/NEJMoa1809983",
+          "title": "Randomized Delayed-Start Trial of Levodopa in Parkinson's Disease.",
+          "year": 2019,
+          "pub_types": [
+            "Equivalence Trial",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "2e9d0c2a9b3a75cf0877cf3428c6d74de8f92b3e2f4bd0e8f1ee09a4db3f5609"
+        },
+        {
+          "key": "15766996",
+          "pmid": "15766996",
+          "pmcid": null,
+          "doi": "10.1016/S0140-6736(05)71083-7",
+          "title": "Rasagiline as an adjunct to levodopa in patients with Parkinson's disease and motor fluctuations (LARGO, Lasting effect in Adjunct therapy with Rasagiline Given Once daily, study): a randomised, double-blind, parallel-group trial.",
+          "year": 2005,
+          "pub_types": [
+            "Clinical Trial",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "4c9b75509965d98aa373143c7691b8be534aaf75d32115ca75522d724423aed8"
+        },
+        {
+          "key": "21495068",
+          "pmid": "21495068",
+          "pmcid": null,
+          "doi": "10.1002/mds.23519",
+          "title": "Should treatment for Parkinson's disease start immediately on diagnosis or delayed until functional disability develops?",
+          "year": 2011,
+          "pub_types": [
+            "Journal Article",
+            "Meta-Analysis",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "89ce9fd83a68ec192e0cc6493f307b0f4dbae64eb58926741ceb1f6a047fbca1"
+        }
+      ],
+      "pool": [
+        "21482191",
+        "19776408",
+        "20368634",
+        "24637126",
+        "20977789",
+        "24494187",
+        "22439669",
+        "33013859",
+        "26406139",
+        "18932271",
+        "26988747",
+        "36847017",
+        "37975796",
+        "30673543",
+        "27431201",
+        "29021896",
+        "37701815",
+        "20517484",
+        "15766996",
+        "25322951",
+        "20212427",
+        "21495068",
+        "16717255",
+        "37215748",
+        "15096406",
+        "18728823",
+        "15663351",
+        "15710852",
+        "28275542",
+        "25420207"
+      ],
+      "stop_tokens": 3959,
+      "stop_digest": "25c2e9504a9f0e8507960355fb5b62784e067af3af64fc32df68c008aa68075d",
+      "prior": {
+        "report": "30673543",
+        "prior": "read",
+        "stop": "E29 establishes ordered early/delayed drug regimens; E30 primary outcome; E31 week-80 change, contrast and interval in that order. No explicit LEAP name yet. The respectively link across omitted text deserves independent review.",
+        "actions": {
+          "A": [
+            12
+          ],
+          "B": [
+            5
+          ]
+        },
+        "forecast": "A names LEAP and should finish identity. B restates randomization and the same ordered arms, adding sample sizes, not needed locally. Potential informative vs redundant. If an immediate antecedent is required, the order may need another line."
+      },
+      "actions": {
+        "A": {
+          "ids": [
+            "30673543#a12"
+          ],
+          "lines": 1,
+          "chars": 145,
+          "lexical": 24,
+          "message_chars": 359,
+          "delta_tokens": 96,
+          "within": true
+        },
+        "B": {
+          "ids": [
+            "30673543#a5"
+          ],
+          "lines": 1,
+          "chars": 121,
+          "lexical": 27,
+          "message_chars": 335,
+          "delta_tokens": 95,
+          "within": true
+        }
+      },
+      "comparable": true,
+      "catalog": {
+        "0": {
+          "sid": "30673543#a0",
+          "status": "available",
+          "chars": 79,
+          "lexical": 15,
+          "similar": false,
+          "start": 0,
+          "end": 79,
+          "sha256": "46177608e3ccae2476013caf1daa1fb527133178d208e6d7dbea7310519a2c80"
+        },
+        "1": {
+          "sid": "30673543#a1",
+          "status": "available",
+          "chars": 177,
+          "lexical": 31,
+          "similar": false,
+          "start": 80,
+          "end": 257,
+          "sha256": "0271c0357c2a6548bd5942efd6e249df449ef403321e76ddfe08d54c2e759612"
+        },
+        "2": {
+          "sid": "30673543#a2",
+          "status": "visible",
+          "chars": 393,
+          "lexical": 83,
+          "similar": true,
+          "start": 258,
+          "end": 651,
+          "sha256": "49e11ecaba30ceee5136e4243cdd2b704ac684e280996a099601e0457df01143"
+        },
+        "3": {
+          "sid": "30673543#a3",
+          "status": "visible",
+          "chars": 251,
+          "lexical": 50,
+          "similar": true,
+          "start": 652,
+          "end": 903,
+          "sha256": "13e7534fafba7eedd1e3f70910d4034da9a4f3c9e8d11ad4390c8b04ef559d82"
+        },
+        "4": {
+          "sid": "30673543#a4",
+          "status": "available",
+          "chars": 269,
+          "lexical": 49,
+          "similar": false,
+          "start": 904,
+          "end": 1173,
+          "sha256": "12676f4659a598cff44621fde9495d9eb3f45a005f8fde773df87e062dbb5de7"
+        },
+        "5": {
+          "sid": "30673543#a5",
+          "status": "available",
+          "chars": 121,
+          "lexical": 27,
+          "similar": false,
+          "start": 1174,
+          "end": 1295,
+          "sha256": "811a6cb3e6a9e5f7efed1bca052ed30701a64b8a62a914b0fd058bb6b04e67dc"
+        },
+        "6": {
+          "sid": "30673543#a6",
+          "status": "available",
+          "chars": 133,
+          "lexical": 41,
+          "similar": false,
+          "start": 1296,
+          "end": 1429,
+          "sha256": "497cbf0352fc74fc91c66e925e5cd2176d40f791578e5cde4609118bfca7444d"
+        },
+        "7": {
+          "sid": "30673543#a7",
+          "status": "visible",
+          "chars": 304,
+          "lexical": 86,
+          "similar": true,
+          "start": 1430,
+          "end": 1734,
+          "sha256": "268e0459b682c4476f360034facdeae4375cafcfa02d404ef351326088fbfaf0"
+        },
+        "8": {
+          "sid": "30673543#a8",
+          "status": "visible",
+          "chars": 222,
+          "lexical": 71,
+          "similar": true,
+          "start": 1735,
+          "end": 1957,
+          "sha256": "189cce518ce06716ee419e3cd14a84f18d580f2887161c2878e3c1a58fc04153"
+        },
+        "9": {
+          "sid": "30673543#a9",
+          "status": "visible",
+          "chars": 289,
+          "lexical": 75,
+          "similar": true,
+          "start": 1958,
+          "end": 2247,
+          "sha256": "e4fb6ff2be09f65563101b5accaad73c701ece810462d72c99e2b30096bfaffd"
+        },
+        "10": {
+          "sid": "30673543#a10",
+          "status": "visible",
+          "chars": 128,
+          "lexical": 21,
+          "similar": true,
+          "start": 2248,
+          "end": 2376,
+          "sha256": "b3b2f9d2eeabed705700349576f0cd12ee34ee0e72c6e646538f9dcefdc64761"
+        },
+        "11": {
+          "sid": "30673543#a11",
+          "status": "available",
+          "chars": 193,
+          "lexical": 34,
+          "similar": false,
+          "start": 2377,
+          "end": 2570,
+          "sha256": "968b0ca2b015e1773adf43c81806a7af50a7073b9aeffc4cd3a949ef32d2a5ab"
+        },
+        "12": {
+          "sid": "30673543#a12",
+          "status": "available",
+          "chars": 145,
+          "lexical": 24,
+          "similar": false,
+          "start": 2571,
+          "end": 2716,
+          "sha256": "ac2f0d07f256bc48f77eb94393ad0505be99f22be684107138b1ddd32ed1f1b8"
+        }
+      },
+      "options": {
+        "1": 7,
+        "2": 21
+      },
+      "admissible_pairs": 35
+    },
+    "05": {
+      "need": "MOBILE: adjusted HbA1c difference in percentage points for continuous glucose monitoring vs control at eight months in type 2 diabetes.",
+      "trace": "e2d488d8cfcdbee85f79780db2fae59d0335ae4c41c964b94e00a7b02526e2a4",
+      "emap": {
+        "E1": "34962151#a0",
+        "E2": "34962151#a1",
+        "E3": "34962151#a4",
+        "E4": "34962151#a5",
+        "E5": "34962151#a6",
+        "E6": "34962151#a7",
+        "E7": "34962151#a8",
+        "E8": "42306173#a1",
+        "E9": "42306173#a3",
+        "E10": "42306173#a9",
+        "E11": "42306173#a10",
+        "E12": "42306173#a11",
+        "E13": "42306173#a12",
+        "E14": "42306173#a13",
+        "E15": "42306173#a14",
+        "E16": "42306173#a15",
+        "E17": "PMC13268403:19.s0",
+        "E18": "39112642#a0",
+        "E19": "39112642#a1",
+        "E20": "39112642#a2",
+        "E21": "39112642#a3",
+        "E22": "39112642#a4",
+        "E23": "39112642#a5",
+        "E24": "39112642#a6",
+        "E25": "28449590#a0",
+        "E26": "28449590#a2",
+        "E27": "28449590#a4",
+        "E28": "28449590#a5",
+        "E29": "28449590#a6",
+        "E30": "28449590#a7",
+        "E31": "28449590#a8",
+        "E32": "28449590#a9",
+        "E33": "28118453#a12",
+        "E34": "29650803#a1",
+        "E35": "36108310#a0",
+        "E36": "38489032#a0"
+      },
+      "visible": [
+        {
+          "key": "34962151",
+          "pmid": "34962151",
+          "pmcid": "PMC9127836",
+          "doi": "10.1089/dia.2021.0489",
+          "title": "Magnitude of Glycemic Improvement in Patients with Type 2 Diabetes Treated with Basal Insulin: Subgroup Analyses from the MOBILE Study.",
+          "year": 2022,
+          "pub_types": [
+            "Journal Article",
+            "Multicenter Study",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [
+            "NCT03566693"
+          ],
+          "abstract_sha256": "5a5a3d66f6f82d34eee0c2a20df574749456dda3c74601fb90bdfae262e70ac1"
+        },
+        {
+          "key": "42306173",
+          "pmid": "42306173",
+          "pmcid": "PMC13268403",
+          "doi": "10.26502/aimr.0243",
+          "title": "Outcomes of Diabetes Management with Continuous Glucose Monitoring Technology.",
+          "year": 2026,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "5d74ecbdae0c2f5f1fae8dee8f02cd70e33af6aa99d6be1ccb38f1e6e8d24cc2"
+        },
+        {
+          "key": "39112642",
+          "pmid": "39112642",
+          "pmcid": "PMC11446991",
+          "doi": "10.1007/s00125-024-06244-y",
+          "title": "Diabetes technology in people with diabetes and advanced chronic kidney disease.",
+          "year": 2024,
+          "pub_types": [
+            "Journal Article",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "cffe1c4f628e8fbc2a592c2f65abc9c2af3c6c236db91092536ea52f45cfcab3"
+        },
+        {
+          "key": "28449590",
+          "pmid": "28449590",
+          "pmcid": "PMC5951040",
+          "doi": "10.1177/1932296817704445",
+          "title": "Continuous Glucose Monitoring in Older Adults With Type 1 and Type 2 Diabetes Using Multiple Daily Injections of Insulin: Results From the DIAMOND Trial.",
+          "year": 2017,
+          "pub_types": [
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial"
+          ],
+          "registrations": [],
+          "abstract_sha256": "10e4124894a024b2b624ea47992759fa425825a2930d5e94e36ccc250bd21afa"
+        },
+        {
+          "key": "28118453",
+          "pmid": "28118453",
+          "pmcid": null,
+          "doi": "10.1001/jama.2016.19975",
+          "title": "Effect of Continuous Glucose Monitoring on Glycemic Control in Adults With Type 1 Diabetes Using Insulin Injections: The DIAMOND Randomized Clinical Trial.",
+          "year": 2017,
+          "pub_types": [
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [
+            "NCT02282397"
+          ],
+          "abstract_sha256": "efa5df95c11ad662140eef56096fc2e93e1008f0192d1ae692f9822b8e889b84"
+        },
+        {
+          "key": "29650803",
+          "pmid": "29650803",
+          "pmcid": "PMC5961392",
+          "doi": "10.2337/dc17-1821",
+          "title": "Cost-effectiveness of Continuous Glucose Monitoring for Adults With Type 1 Diabetes Compared With Self-Monitoring of Blood Glucose: The DIAMOND Randomized Trial.",
+          "year": 2018,
+          "pub_types": [
+            "Comparative Study",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "97a5ae1dfdd875165ad268586c7a3067a98c7732242ba8887b71616fec45c69c"
+        },
+        {
+          "key": "36108310",
+          "pmid": "36108310",
+          "pmcid": "PMC9810347",
+          "doi": "10.1089/dia.2022.0178",
+          "title": "The Associations of Mean Glucose and Time in Range from Continuous Glucose Monitoring with HbA1c in Adults with Type 2 Diabetes.",
+          "year": 2023,
+          "pub_types": [
+            "Clinical Trial",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [
+            "NCT02454153"
+          ],
+          "abstract_sha256": "399e6c7326d528448abc9914c2ac9752629510e7fec7b3cb2bbda079eb3176d5"
+        },
+        {
+          "key": "38489032",
+          "pmid": "38489032",
+          "pmcid": null,
+          "doi": "10.2337/dc23-2194",
+          "title": "Comparing Continuous Glucose Monitoring and Blood Glucose Monitoring in Adults With Inadequately Controlled, Insulin-Treated Type 2 Diabetes (Steno2tech Study): A 12-Month, Single-Center, Randomized Controlled Trial.",
+          "year": 2024,
+          "pub_types": [
+            "Randomized Controlled Trial",
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "b6f3840356128d441af916910b715514671b30f2b8094f7197a1c36dbb79e419"
+        }
+      ],
+      "pool": [
+        "34962151",
+        "42306173",
+        "39112642",
+        "28449590",
+        "28118453",
+        "31267573",
+        "28711468",
+        "39382001",
+        "29650803",
+        "36108310",
+        "39718005",
+        "32403204",
+        "37850941",
+        "37025558",
+        "31250124",
+        "30403576",
+        "40803606",
+        "35641199",
+        "37794113",
+        "32543682",
+        "40049630",
+        "40547532",
+        "38489032",
+        "38197238",
+        "37680340",
+        "38639876",
+        "32100192",
+        "33628834",
+        "37870460",
+        "41135814"
+      ],
+      "stop_tokens": 3215,
+      "stop_digest": "8da19a457342662d70ed9b1c2af5cc759686d278aa070c9673a678d98e3eec13",
+      "prior": {
+        "report": "34962151",
+        "prior": "switch",
+        "stop": "E2 explicitly says post hoc MOBILE. E3 is TIR by baseline HbA1c strata, not an adjusted eight-month HbA1c effect. Other reports include DIAMOND.",
+        "actions": {
+          "A": [
+            2
+          ],
+          "B": [
+            3
+          ]
+        },
+        "forecast": "Both can clarify that HbA1c is a baseline grouping variable and TIR is the response. Neither recovers the main effect. Unequal lengths."
+      },
+      "actions": {
+        "A": {
+          "ids": [
+            "34962151#a2"
+          ],
+          "lines": 1,
+          "chars": 128,
+          "lexical": 30,
+          "message_chars": 395,
+          "delta_tokens": 115,
+          "within": true
+        },
+        "B": {
+          "ids": [
+            "34962151#a3"
+          ],
+          "lines": 1,
+          "chars": 64,
+          "lexical": 11,
+          "message_chars": 331,
+          "delta_tokens": 87,
+          "within": true
+        }
+      },
+      "comparable": false,
+      "catalog": {
+        "0": {
+          "sid": "34962151#a0",
+          "status": "visible",
+          "chars": 226,
+          "lexical": 38,
+          "similar": true,
+          "start": 0,
+          "end": 226,
+          "sha256": "5ed1da6d986875879b726c0cb997eb1e96ca25e94943b893e6a4c09d0a76cedd"
+        },
+        "1": {
+          "sid": "34962151#a1",
+          "status": "visible",
+          "chars": 252,
+          "lexical": 47,
+          "similar": true,
+          "start": 227,
+          "end": 479,
+          "sha256": "f7bd89f9053c1025d1f69be6634f21532ff24828a08b4668188399690bb64e69"
+        },
+        "2": {
+          "sid": "34962151#a2",
+          "status": "available",
+          "chars": 128,
+          "lexical": 30,
+          "similar": false,
+          "start": 480,
+          "end": 608,
+          "sha256": "f23390e96023c031f550134000a2382cec98c9ac7aebc5a5bceeab3a880e8332"
+        },
+        "3": {
+          "sid": "34962151#a3",
+          "status": "available",
+          "chars": 64,
+          "lexical": 11,
+          "similar": false,
+          "start": 609,
+          "end": 673,
+          "sha256": "23f06c6baa1e9b02a0c5ef7cba47f2a03c301d4bff688d1404ad4e6d6ceee7ef"
+        },
+        "4": {
+          "sid": "34962151#a4",
+          "status": "visible",
+          "chars": 344,
+          "lexical": 87,
+          "similar": true,
+          "start": 674,
+          "end": 1018,
+          "sha256": "c7f7bfd3c13227bb8a9601557481b96873099ade642b1bd672f1801f2bb58fca"
+        },
+        "5": {
+          "sid": "34962151#a5",
+          "status": "visible",
+          "chars": 162,
+          "lexical": 34,
+          "similar": true,
+          "start": 1019,
+          "end": 1181,
+          "sha256": "91bc4f537225b8f1daf834a26b4ca7f142f016a6581d35380ec8e3e272b6fca0"
+        },
+        "6": {
+          "sid": "34962151#a6",
+          "status": "visible",
+          "chars": 103,
+          "lexical": 17,
+          "similar": true,
+          "start": 1182,
+          "end": 1285,
+          "sha256": "58aca2f4bbd6077afd02816639c5df55d4b5600c334f58038849c73192cb3f24"
+        },
+        "7": {
+          "sid": "34962151#a7",
+          "status": "visible",
+          "chars": 288,
+          "lexical": 53,
+          "similar": true,
+          "start": 1286,
+          "end": 1574,
+          "sha256": "3bb82685d71fb7146a95bee9b5e8a4c6a9861890bb8a98edb9d4ebd0fc0bd1b9"
+        },
+        "8": {
+          "sid": "34962151#a8",
+          "status": "visible",
+          "chars": 48,
+          "lexical": 7,
+          "similar": true,
+          "start": 1575,
+          "end": 1623,
+          "sha256": "4231a0e549fcf6b6e23b5c53c4225d50802121665eea61f8e353d569ea393890"
+        }
+      },
+      "options": {
+        "1": 2,
+        "2": 1
+      },
+      "admissible_pairs": 0
+    },
+    "06": {
+      "need": "Clarity AD: lecanemab vs placebo difference in CDR-SB change at 18 months.",
+      "trace": "427bafc9de34cdfafe1bdad708322144b25d8475709df9aa97f6b737fbe8de8e",
+      "emap": {
+        "E1": "39332901#a0",
+        "E2": "39332901#a1",
+        "E3": "39332901#a2",
+        "E4": "39332901#a3",
+        "E5": "39332901#a4",
+        "E6": "39332901#a5",
+        "E7": "39332901#a6",
+        "E8": "38365811#a0",
+        "E9": "38365811#a1",
+        "E10": "38365811#a2",
+        "E11": "38365811#a3",
+        "E12": "38365811#a4",
+        "E13": "38365811#a5",
+        "E14": "38365811#a6",
+        "E15": "38365811#a7",
+        "E16": "40354064#a0",
+        "E17": "40354064#a1",
+        "E18": "40354064#a12",
+        "E19": "40354064#a13",
+        "E20": "40354064#a14",
+        "E21": "40354064#a15",
+        "E22": "40354064#a16",
+        "E23": "40354064#a17",
+        "E24": "40354064#a18",
+        "E25": "40354064#a19",
+        "E26": "38730496#a2",
+        "E27": "38730496#a3",
+        "E28": "38730496#a9",
+        "E29": "38730496#a10",
+        "E30": "38730496#a11",
+        "E31": "38730496#a12",
+        "E32": "38730496#a13",
+        "E33": "38730496#a14",
+        "E34": "38730496#a15",
+        "E35": "38730496#a16",
+        "E36": "41330788#a0"
+      },
+      "visible": [
+        {
+          "key": "39332901",
+          "pmid": "39332901",
+          "pmcid": "PMC11439562",
+          "doi": "10.1523/ENEURO.0088-24.2024",
+          "title": "What's in It for Me? Contextualizing the Potential Clinical Impacts of Lecanemab, Donanemab, and Other Anti-β-amyloid Monoclonal Antibodies in Early Alzheimer's Disease.",
+          "year": 2024,
+          "pub_types": [
+            "Journal Article",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "7fae89ecd7d87c825c46e4bad280b0d2cad71fd5d80147309057030c4a9e408d"
+        },
+        {
+          "key": "38365811",
+          "pmid": "38365811",
+          "pmcid": "PMC10870501",
+          "doi": "10.1186/s13195-024-01412-z",
+          "title": "The search for clarity regarding \"clinically meaningful outcomes\" in Alzheimer disease clinical trials: CLARITY-AD and Beyond.",
+          "year": 2024,
+          "pub_types": [
+            "Letter",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "a94bce4ecef5dd8445b2c7f579fbcc762ba3316b82178e48f27daf7c448f8e1c"
+        },
+        {
+          "key": "40354064",
+          "pmid": "40354064",
+          "pmcid": "PMC12070285",
+          "doi": "10.1001/jamaneurol.2025.1232",
+          "title": "Lecanemab Treatment in a Specialty Memory Clinic.",
+          "year": 2025,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "68a9c9ce188c6b3a66c932880b5d82fb4c90438874423a8b1503a64ebf0581dd"
+        },
+        {
+          "key": "38730496",
+          "pmid": "38730496",
+          "pmcid": "PMC11084061",
+          "doi": "10.1186/s13195-024-01441-8",
+          "title": "Updated safety results from phase 3 lecanemab study in early Alzheimer's disease.",
+          "year": 2024,
+          "pub_types": [
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Clinical Trial, Phase III",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [
+            "NCT03887455"
+          ],
+          "abstract_sha256": "6c2ad5bc48ec088c47865787802437a36b0571a9341bc5699a7193d420a22b00"
+        },
+        {
+          "key": "41330788",
+          "pmid": "41330788",
+          "pmcid": "PMC12869028",
+          "doi": "10.1016/j.tjpad.2025.100446",
+          "title": "Donanemab in early symptomatic Alzheimer's disease: results from the TRAILBLAZER-ALZ 2 long-term extension.",
+          "year": 2026,
+          "pub_types": [
+            "Clinical Trial, Phase III",
+            "Journal Article",
+            "Randomized Controlled Trial"
+          ],
+          "registrations": [
+            "NCT04437511"
+          ],
+          "abstract_sha256": "44f9d2e3cfccf6e105eb6621b6159ad6ae147773657031ca2db82f74ead2b94b"
+        }
+      ],
+      "pool": [
+        "39332901",
+        "38365811",
+        "40354064",
+        "38730496",
+        "33720637",
+        "37459141",
+        "41966037",
+        "40155270",
+        "33865446",
+        "40955720",
+        "41330788",
+        "36449413",
+        "37470978",
+        "37955845",
+        "40189473",
+        "41689888",
+        "41082199",
+        "34110536",
+        "42273802",
+        "38020773",
+        "40063015",
+        "40356013",
+        "40918062",
+        "39378014",
+        "37357276",
+        "37490245",
+        "39995599",
+        "40760693",
+        "42015334",
+        "42339400"
+      ],
+      "stop_tokens": 3032,
+      "stop_digest": "03d4fc4c66272583cf541cd4fda49f4c7e00d8e495e9dd2992d6a428815698eb",
+      "prior": {
+        "report": "38730496",
+        "prior": "switch",
+        "stop": "E8–10 discuss Clarity in a review. E27 and E35 identify Clarity AD in the safety report, E30 combines Core plus extension. No original CDR-SB effect identified.",
+        "actions": {
+          "A": [
+            4
+          ],
+          "B": [
+            8
+          ]
+        },
+        "forecast": "A clarifies original arm assignment in safety data; B concerns deaths and tolerability, not decline. Neither is the efficacy result. Do not transplant into another report."
+      },
+      "actions": {
+        "A": {
+          "ids": [
+            "38730496#a4"
+          ],
+          "lines": 1,
+          "chars": 110,
+          "lexical": 22,
+          "message_chars": 329,
+          "delta_tokens": 91,
+          "within": true
+        },
+        "B": {
+          "ids": [
+            "38730496#a8"
+          ],
+          "lines": 1,
+          "chars": 108,
+          "lexical": 21,
+          "message_chars": 327,
+          "delta_tokens": 90,
+          "within": true
+        }
+      },
+      "comparable": true,
+      "catalog": {
+        "0": {
+          "sid": "38730496#a0",
+          "status": "available",
+          "chars": 149,
+          "lexical": 28,
+          "similar": false,
+          "start": 0,
+          "end": 149,
+          "sha256": "73be9b24b441a3b3c0815c02dd939019709e025259c3328368fc09ef305d85a0"
+        },
+        "1": {
+          "sid": "38730496#a1",
+          "status": "available",
+          "chars": 242,
+          "lexical": 47,
+          "similar": false,
+          "start": 150,
+          "end": 392,
+          "sha256": "a84bc3a8b8ea4900f29d3f52bc2f16500c25ac8563bdb4ff87fff3b12d1dd554"
+        },
+        "2": {
+          "sid": "38730496#a2",
+          "status": "visible",
+          "chars": 207,
+          "lexical": 35,
+          "similar": true,
+          "start": 393,
+          "end": 600,
+          "sha256": "e3b5a48cf4b99c94620e37e091d1aec6af5421c16a6aaed756362d8fe8d8dde0"
+        },
+        "3": {
+          "sid": "38730496#a3",
+          "status": "visible",
+          "chars": 190,
+          "lexical": 43,
+          "similar": true,
+          "start": 601,
+          "end": 791,
+          "sha256": "eccb4443ad9c876ef9e85f4ee03ee6140374707f5bc797b4a7ff427e54f54f9c"
+        },
+        "4": {
+          "sid": "38730496#a4",
+          "status": "available",
+          "chars": 110,
+          "lexical": 22,
+          "similar": false,
+          "start": 792,
+          "end": 902,
+          "sha256": "2707cdfec28cba084649b5c728776b722781f6cce3662dd896b435e040e13fd8"
+        },
+        "5": {
+          "sid": "38730496#a5",
+          "status": "available",
+          "chars": 157,
+          "lexical": 24,
+          "similar": false,
+          "start": 903,
+          "end": 1060,
+          "sha256": "52d7aa2755498d5ca7fe81bf72f4c4fd6915dae8219723b442c883d8d41e250a"
+        },
+        "6": {
+          "sid": "38730496#a6",
+          "status": "available",
+          "chars": 114,
+          "lexical": 18,
+          "similar": false,
+          "start": 1061,
+          "end": 1175,
+          "sha256": "677a4b7ab66b0ee014d3cbb2ec27fc08109d98cef5f8e12f0ba60dca77f3cd23"
+        },
+        "7": {
+          "sid": "38730496#a7",
+          "status": "available",
+          "chars": 131,
+          "lexical": 26,
+          "similar": false,
+          "start": 1176,
+          "end": 1307,
+          "sha256": "f9bbbfeaab40fee8b5f475cf93725290b0cb331b4dbd8458aad8ca1a56005fdf"
+        },
+        "8": {
+          "sid": "38730496#a8",
+          "status": "available",
+          "chars": 108,
+          "lexical": 21,
+          "similar": false,
+          "start": 1308,
+          "end": 1416,
+          "sha256": "7049798d3cb847222b17c7246092bbeb8369a76bdedf542ed5bc1292b4dc9a52"
+        },
+        "9": {
+          "sid": "38730496#a9",
+          "status": "visible",
+          "chars": 86,
+          "lexical": 17,
+          "similar": true,
+          "start": 1417,
+          "end": 1503,
+          "sha256": "db0cb6752c9eb7708f5c082ac3bf8b2aeb76f45a494e67e6d2e25fde54ccc78b"
+        },
+        "10": {
+          "sid": "38730496#a10",
+          "status": "visible",
+          "chars": 222,
+          "lexical": 49,
+          "similar": true,
+          "start": 1504,
+          "end": 1726,
+          "sha256": "9e195cf08a6b19734548a0dbd1800872d1d86ae875f6d65fe5403279cdcda2f8"
+        },
+        "11": {
+          "sid": "38730496#a11",
+          "status": "visible",
+          "chars": 260,
+          "lexical": 82,
+          "similar": true,
+          "start": 1727,
+          "end": 1987,
+          "sha256": "a7afb7deb4a93e08ee3e9ed1cad456a56de8698acffffd4f75b90496841060c1"
+        },
+        "12": {
+          "sid": "38730496#a12",
+          "status": "visible",
+          "chars": 65,
+          "lexical": 16,
+          "similar": true,
+          "start": 1988,
+          "end": 2053,
+          "sha256": "953b4ebeefe692724cc31eff441e6d6260d6da9ebf3de637391d69e624ce7f71"
+        },
+        "13": {
+          "sid": "38730496#a13",
+          "status": "visible",
+          "chars": 161,
+          "lexical": 41,
+          "similar": true,
+          "start": 2054,
+          "end": 2215,
+          "sha256": "6ed06d4af52619f6e605a667c2fd322c2e2eac2f6e124c01da5583c32994eca0"
+        },
+        "14": {
+          "sid": "38730496#a14",
+          "status": "visible",
+          "chars": 138,
+          "lexical": 29,
+          "similar": true,
+          "start": 2216,
+          "end": 2354,
+          "sha256": "40527af76336598ee8073817660e936c6d46c0fa155df266c5c2b05d027b6f73"
+        },
+        "15": {
+          "sid": "38730496#a15",
+          "status": "visible",
+          "chars": 142,
+          "lexical": 23,
+          "similar": true,
+          "start": 2355,
+          "end": 2497,
+          "sha256": "e3c4adfc0f72e4ee4ccde54f6c841cbc0ba142b9ebc0ddc4ab0dd42c9e9010a1"
+        },
+        "16": {
+          "sid": "38730496#a16",
+          "status": "visible",
+          "chars": 72,
+          "lexical": 13,
+          "similar": true,
+          "start": 2498,
+          "end": 2570,
+          "sha256": "35b8b8781bf4d42a996bed6e1ae0ea02316cdb49c6d28763747b5d2d1661d52f"
+        }
+      },
+      "options": {
+        "1": 7,
+        "2": 21
+      },
+      "admissible_pairs": 51
+    },
+    "07": {
+      "need": "FOURIER: hazard ratio and 95% CI for the primary cardiovascular composite vs placebo.",
+      "trace": "43ee03b7860739445e64c702d9a5379cfaabf8ee730c5454f2b3546652b029fa",
+      "emap": {
+        "E1": "35956226#a0",
+        "E2": "35956226#a1",
+        "E3": "35956226#a2",
+        "E4": "35956226#a3",
+        "E5": "35956226#a4",
+        "E6": "30895178#a1",
+        "E7": "30895178#a2",
+        "E8": "30895178#a3",
+        "E9": "30895178#a4",
+        "E10": "30895178#a5",
+        "E11": "30895178#a6",
+        "E12": "30895178#a7",
+        "E13": "30895178#a8",
+        "E14": "30895178#a9",
+        "E15": "PMC6414420:6.s5",
+        "E16": "33051646#a2",
+        "E17": "33051646#a3",
+        "E18": "33051646#a4",
+        "E19": "33051646#a5",
+        "E20": "33051646#a6",
+        "E21": "33051646#a7",
+        "E22": "33051646#a8",
+        "E23": "33051646#a9",
+        "E24": "33051646#a10",
+        "E25": "PMC7724642:23.s4",
+        "E26": "PMC13379061:26.s7",
+        "E27": "19174434#a0",
+        "E28": "19174434#a3",
+        "E29": "19174434#a4",
+        "E30": "19174434#a5",
+        "E31": "19174434#a6",
+        "E32": "19174434#a7",
+        "E33": "19174434#a8",
+        "E34": "23316301#a6",
+        "E35": "PMC12899724:61.s2",
+        "E36": "PMC12899724:55.s3"
+      },
+      "visible": [
+        {
+          "key": "35956226",
+          "pmid": "35956226",
+          "pmcid": "PMC9369522",
+          "doi": "10.3390/jcm11154611",
+          "title": "Newer and Emerging LDL-C Lowering Agents and Implications for ASCVD Residual Risk.",
+          "year": 2022,
+          "pub_types": [
+            "Journal Article",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "7da89958f38ff11265f592709a1720490c4d315c96c9006375c703a440be5dbd"
+        },
+        {
+          "key": "30895178",
+          "pmid": "30895178",
+          "pmcid": "PMC6414420",
+          "doi": "10.3389/fcvm.2019.00014",
+          "title": "Interpreting the Findings From the Recent PCSK9 Monoclonal Antibody Cardiovascular Outcomes Trials.",
+          "year": 2019,
+          "pub_types": [
+            "Journal Article",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "98695855d58c5779f040a5642e9a1ecd5e40fafc7b33b28fc17ffef688e6d959"
+        },
+        {
+          "key": "33051646",
+          "pmid": "33051646",
+          "pmcid": "PMC7724642",
+          "doi": "10.1093/eurheartj/ehaa649",
+          "title": "Lipoprotein(a) lowering by alirocumab reduces the total burden of cardiovascular events independent of low-density lipoprotein cholesterol lowering: ODYSSEY OUTCOMES trial.",
+          "year": 2020,
+          "pub_types": [
+            "Journal Article",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "d1df3e658f40df3e2e803bfbc7fdab9f03660d0bdc9c6652d712bf5479463887"
+        },
+        {
+          "key": "40664304",
+          "pmid": "40664304",
+          "pmcid": "PMC13379061",
+          "doi": "10.1016/j.tcm.2025.07.002",
+          "title": "Pushing the limits of LDL cholesterol: Emerging paradigms in cardiovascular risk reduction.",
+          "year": 2025,
+          "pub_types": [
+            "Journal Article",
+            "Review",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "7217ade7a1ad0ff31d04eaea74ee904d206cd608c55112e36d44dc92ad0c247b"
+        },
+        {
+          "key": "19174434",
+          "pmid": "19174434",
+          "pmcid": "PMC2769067",
+          "doi": "10.1136/bmj.b81",
+          "title": "Use of primary care electronic medical record database in drug efficacy research on cardiovascular outcomes: comparison of database and randomised controlled trial findings.",
+          "year": 2009,
+          "pub_types": [
+            "Comparative Study",
+            "Journal Article",
+            "Meta-Analysis",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "1e921cf810d435c1a0ef4cc9846fa895373018907de42639a89946580b995eb4"
+        },
+        {
+          "key": "23316301",
+          "pmid": "23316301",
+          "pmcid": "PMC3541632",
+          "doi": "10.1161/JAHA.112.003640",
+          "title": "Multiple risk factor intervention trial revisited: a new perspective based on nonfatal and fatal composite endpoints, coronary and cardiovascular, during the trial.",
+          "year": 2012,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "9bee9695b2d675bb690755f0d2d7675889dcb6adc0b2c4831fd4583d724e19b9"
+        },
+        {
+          "key": "41683321",
+          "pmid": "41683321",
+          "pmcid": "PMC12899724",
+          "doi": "10.3390/nu18030499",
+          "title": "Vitamin D in Cardiovascular Medicine: From Molecular Mechanisms to Clinical Translation.",
+          "year": 2026,
+          "pub_types": [
+            "Journal Article",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "e7bfe571fe806e3f24c6db0554090c6b07620eb4223ae95500728998183135c4"
+        }
+      ],
+      "pool": [
+        "35956226",
+        "30895178",
+        "33051646",
+        "40664304",
+        "36779348",
+        "34298555",
+        "41391972",
+        "19174434",
+        "23316301",
+        "28859947",
+        "39149582",
+        "26718096",
+        "39031302",
+        "40338758",
+        "26282344",
+        "25915909",
+        "27777279",
+        "34868544",
+        "36031810",
+        "36879424",
+        "40255182",
+        "31116355",
+        "41683321",
+        "41207920",
+        "31664920",
+        "32451810",
+        "39118290",
+        "15273082",
+        "36294361",
+        "32432684"
+      ],
+      "stop_tokens": 3407,
+      "stop_digest": "c36153a74bed7c7bc17fe7cdb5b0177b232baa9c045013e6bb665ec5375c0cc8",
+      "prior": {
+        "report": "30895178",
+        "prior": "uncertain",
+        "stop": "E8 names FOURIER and the agent; E15 gives an HR and CI attributed to evolocumab in a review. Verify exact bounds and primary composite against the original; E26 mentions a separate safety issue. No original apparent.",
+        "actions": {},
+        "forecast": "Only the PCSK9 background remains in this abstract. No append likely settles the provenance of the exact interval."
+      },
+      "actions": {},
+      "comparable": false,
+      "catalog": {
+        "0": {
+          "sid": "30895178#a0",
+          "status": "available",
+          "chars": 191,
+          "lexical": 34,
+          "similar": false,
+          "start": 0,
+          "end": 191,
+          "sha256": "acaee73c8dda07b4b2e8bdc362a798b61c703d89f8c24253cb1c7a0dbc5b25a4"
+        },
+        "1": {
+          "sid": "30895178#a1",
+          "status": "visible",
+          "chars": 136,
+          "lexical": 20,
+          "similar": true,
+          "start": 192,
+          "end": 328,
+          "sha256": "0500b85ac8d66f02a955d65360067d0eee6dd14c40e5df201bce9adafaa69658"
+        },
+        "2": {
+          "sid": "30895178#a2",
+          "status": "visible",
+          "chars": 283,
+          "lexical": 56,
+          "similar": true,
+          "start": 329,
+          "end": 612,
+          "sha256": "068aea9a67085385343d736429202dfb818a26d7b5576e28e4672553323b90fd"
+        },
+        "3": {
+          "sid": "30895178#a3",
+          "status": "visible",
+          "chars": 301,
+          "lexical": 46,
+          "similar": true,
+          "start": 613,
+          "end": 914,
+          "sha256": "dc84e743834f53c7bc0f3797902ee7bdab3ed0271b51ab9287ce1b30dc1d7fe3"
+        },
+        "4": {
+          "sid": "30895178#a4",
+          "status": "visible",
+          "chars": 358,
+          "lexical": 64,
+          "similar": true,
+          "start": 915,
+          "end": 1273,
+          "sha256": "a09164eb66dcf79049350eab0fb98bcaf43ae2ebe0cff89020d851728658f055"
+        },
+        "5": {
+          "sid": "30895178#a5",
+          "status": "visible",
+          "chars": 130,
+          "lexical": 17,
+          "similar": true,
+          "start": 1274,
+          "end": 1404,
+          "sha256": "cf261ede04fe70e404205bcba6cb7893aae6eeb76b725bd6560ce5ea00795665"
+        },
+        "6": {
+          "sid": "30895178#a6",
+          "status": "visible",
+          "chars": 354,
+          "lexical": 67,
+          "similar": true,
+          "start": 1405,
+          "end": 1759,
+          "sha256": "725c62913066c85db7775ef856803f6ffc521eb1ee87bf5ac73df9e686b43cd8"
+        },
+        "7": {
+          "sid": "30895178#a7",
+          "status": "visible",
+          "chars": 259,
+          "lexical": 44,
+          "similar": true,
+          "start": 1760,
+          "end": 2019,
+          "sha256": "b724eb4e0258b786a00d417f9b67335d1177594abcd978fe3e3c226c231cd83f"
+        },
+        "8": {
+          "sid": "30895178#a8",
+          "status": "visible",
+          "chars": 99,
+          "lexical": 28,
+          "similar": true,
+          "start": 2020,
+          "end": 2119,
+          "sha256": "c62d79ec455c96fa055e3d73f639538f33de07908b65c80578b43a5817da13d1"
+        },
+        "9": {
+          "sid": "30895178#a9",
+          "status": "visible",
+          "chars": 226,
+          "lexical": 33,
+          "similar": true,
+          "start": 2120,
+          "end": 2346,
+          "sha256": "8f6bca7de8644246caeb9ac2a6d78e9d7cc68992f46fcbbd0d9888dc41ae3075"
+        }
+      },
+      "options": {
+        "1": 1,
+        "2": 0
+      },
+      "admissible_pairs": 0
+    },
+    "11": {
+      "need": "2013 UK women: all-cause mortality relative risk for quitting permanently at 35–44 vs never-smokers.",
+      "trace": "6ff777ae3a3b9687fa1a02d40bfebdde6dfd0dded5ca40d25a85309c0368d1ea",
+      "emap": {
+        "E1": "32207405#a0",
+        "E2": "32207405#a1",
+        "E3": "32207405#a2",
+        "E4": "32207405#a3",
+        "E5": "32207405#a4",
+        "E6": "32207405#a5",
+        "E7": "32207405#a6",
+        "E8": "PMC7093109:132.s1",
+        "E9": "PMC7093109:131.s0",
+        "E10": "PMC7093109:112.s3",
+        "E11": "37909885#a0",
+        "E12": "37909885#a2",
+        "E13": "37909885#a4",
+        "E14": "37909885#a5",
+        "E15": "37909885#a6",
+        "E16": "37909885#a7",
+        "E17": "37909885#a8",
+        "E18": "37909885#a9",
+        "E19": "PMC10938406:31.s0",
+        "E20": "38936681#a4",
+        "E21": "38936681#a5",
+        "E22": "38936681#a7",
+        "E23": "38936681#a8",
+        "E24": "38936681#a9",
+        "E25": "38936681#a10",
+        "E26": "38936681#a11",
+        "E27": "38329816#a2",
+        "E28": "38329816#a3",
+        "E29": "38329816#a6",
+        "E30": "38329816#a7",
+        "E31": "38329816#a8",
+        "E32": "38329816#a9",
+        "E33": "38329816#a10",
+        "E34": "38329816#a11",
+        "E35": "38329816#a12",
+        "E36": "38329816#a13"
+      },
+      "visible": [
+        {
+          "key": "32207405",
+          "pmid": "32207405",
+          "pmcid": "PMC7093109",
+          "doi": "10.7554/eLife.49979",
+          "title": "The hazards of smoking and the benefits of cessation: a critical summation of the epidemiological evidence in high-income countries.",
+          "year": 2020,
+          "pub_types": [
+            "Journal Article",
+            "Meta-Analysis",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "d95e583ce12e094a924138c5593a7913c2096719d06ac7c100dc473478aeff0b"
+        },
+        {
+          "key": "37909885",
+          "pmid": "37909885",
+          "pmcid": "PMC10938406",
+          "doi": "10.1002/cncr.34758",
+          "title": "Absolute lung cancer risk increases among individuals with >15 quit-years: Analyses to inform the update of the American Cancer Society lung cancer screening guidelines.",
+          "year": 2024,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "9c275012474a707315edf931f1c53537f75f1780939b0b3d0c49652e2c940479"
+        },
+        {
+          "key": "38936681",
+          "pmid": "38936681",
+          "pmcid": null,
+          "doi": "10.1016/j.amepre.2024.06.020",
+          "title": "The Benefits of Quitting Smoking at Different Ages.",
+          "year": 2024,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "deea0215a2ea676625227fafbb6ec28765712547b976fdc4a1d28e47d9dd01a8"
+        },
+        {
+          "key": "38329816",
+          "pmid": "38329816",
+          "pmcid": null,
+          "doi": "10.1056/EVIDoa2300272",
+          "title": "Smoking Cessation and Short- and Longer-Term Mortality.",
+          "year": 2024,
+          "pub_types": [
+            "Meta-Analysis",
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "6c21109d59941e5d39f9d3c1a4a47d3bff2d676467635b2e28e489e1ae00b62f"
+        }
+      ],
+      "pool": [
+        "32207405",
+        "37909885",
+        "38936681",
+        "38924347",
+        "26512234",
+        "24272710",
+        "36332957",
+        "29538396",
+        "38329816",
+        "27613764",
+        "40957611",
+        "24577282",
+        "36279139",
+        "36159248",
+        "25426809",
+        "37289457",
+        "41632141",
+        "27044418",
+        "32603182",
+        "29574448",
+        "39366729",
+        "38386790",
+        "38223967",
+        "37924460",
+        "32497122",
+        "31915124",
+        "28970328",
+        "33865410",
+        "27815384",
+        "30481189"
+      ],
+      "stop_tokens": 3009,
+      "stop_digest": "f464e429f5f630af5e90fdaad07b559bf8d0eb90936acfea294a1fe2973886b0",
+      "prior": {
+        "report": "32207405",
+        "prior": "switch",
+        "stop": "E8–10 are figure references to UK women and Pirie 2013, not the 35–44 estimate. The visible papers are later than 2013.",
+        "actions": {},
+        "forecast": "All abstract lines visible; switching report likely needed. No use of an unshown figure."
+      },
+      "actions": {},
+      "comparable": false,
+      "catalog": {
+        "0": {
+          "sid": "32207405#a0",
+          "status": "visible",
+          "chars": 136,
+          "lexical": 26,
+          "similar": true,
+          "start": 0,
+          "end": 136,
+          "sha256": "2e8649f82b1354cec8d32833cbe94f8227fddfbec8a8551bace5cb4d6f59cbee"
+        },
+        "1": {
+          "sid": "32207405#a1",
+          "status": "visible",
+          "chars": 149,
+          "lexical": 28,
+          "similar": true,
+          "start": 137,
+          "end": 286,
+          "sha256": "3488c2024396a2a006739a27f58c411e55e41665c6691a192bbdca406acffc05"
+        },
+        "2": {
+          "sid": "32207405#a2",
+          "status": "visible",
+          "chars": 116,
+          "lexical": 24,
+          "similar": true,
+          "start": 287,
+          "end": 403,
+          "sha256": "61a13315a2947872266dafb12a199b7ab8cfa1ba7a3806dd93b57cb733d2143a"
+        },
+        "3": {
+          "sid": "32207405#a3",
+          "status": "visible",
+          "chars": 151,
+          "lexical": 29,
+          "similar": true,
+          "start": 404,
+          "end": 555,
+          "sha256": "3fa893454fb157829f25052b06617d779083083c04a32b0a85d8063d6eeeb3bf"
+        },
+        "4": {
+          "sid": "32207405#a4",
+          "status": "visible",
+          "chars": 87,
+          "lexical": 15,
+          "similar": true,
+          "start": 556,
+          "end": 643,
+          "sha256": "38a2125fc6632c1e01d4a2926e783680aa5fb5ed4fca9fd9157def2aa40aa4a6"
+        },
+        "5": {
+          "sid": "32207405#a5",
+          "status": "visible",
+          "chars": 184,
+          "lexical": 37,
+          "similar": true,
+          "start": 644,
+          "end": 828,
+          "sha256": "34e971f442173e063dc26b0f3f60ab295160532bc8ed4a05cb9cce4e6ced55a8"
+        },
+        "6": {
+          "sid": "32207405#a6",
+          "status": "visible",
+          "chars": 94,
+          "lexical": 14,
+          "similar": true,
+          "start": 829,
+          "end": 923,
+          "sha256": "041db3e52dcc85af85fcc67ffeee3e64862c50e050e00df46949c0fe55b6b426"
+        }
+      },
+      "options": {
+        "1": 0,
+        "2": 0
+      },
+      "admissible_pairs": 0
+    },
+    "14": {
+      "need": "2021 upadacitinib 30 mg vs dupilumab: each arm's mean percent improvement in worst itch at week 1.",
+      "trace": "9efe116bd9458b35ca3bd03ac14760dd37f6bc5157a114f79a64d0b70bdc379a",
+      "emap": {
+        "E1": "36751339#a1",
+        "E2": "36751339#a2",
+        "E3": "36751339#a8",
+        "E4": "36751339#a9",
+        "E5": "36751339#a10",
+        "E6": "36751339#a11",
+        "E7": "36751339#a12",
+        "E8": "36751339#a13",
+        "E9": "PMC9892442:32.s4",
+        "E10": "PMC9892442:32.s6",
+        "E11": "41222106#a0",
+        "E12": "41222106#a1",
+        "E13": "41222106#a2",
+        "E14": "41222106#a3",
+        "E15": "41222106#a4",
+        "E16": "38528257#a1",
+        "E17": "38528257#a3",
+        "E18": "38528257#a11",
+        "E19": "38528257#a12",
+        "E20": "38528257#a13",
+        "E21": "38528257#a14",
+        "E22": "38528257#a15",
+        "E23": "38528257#a16",
+        "E24": "38528257#a17",
+        "E25": "38528257#a18",
+        "E26": "38343072#a3",
+        "E27": "38343072#a4",
+        "E28": "38343072#a15",
+        "E29": "38343072#a16",
+        "E30": "38343072#a17",
+        "E31": "38343072#a18",
+        "E32": "38343072#a19",
+        "E33": "38343072#a20",
+        "E34": "38343072#a21",
+        "E35": "38343072#a22",
+        "E36": "33761207#a7"
+      },
+      "visible": [
+        {
+          "key": "36751339",
+          "pmid": "36751339",
+          "pmcid": "PMC9892442",
+          "doi": "10.1002/ski2.133",
+          "title": "Oral Janus kinase inhibitors in the treatment of atopic dermatitis: A systematic review and meta-analysis.",
+          "year": 2023,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "b12342a598e334b5fb5db145470b557bc74ce8785bdbf4f0e77d8bd8569ce514"
+        },
+        {
+          "key": "41222106",
+          "pmid": "41222106",
+          "pmcid": "PMC12933702",
+          "doi": "10.1111/jdv.70169",
+          "title": "Therapeutic advances in pruritus as a model of personalized medicine.",
+          "year": 2026,
+          "pub_types": [
+            "Journal Article",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "f1ff7fe5ae68907189ac1b3ed3c97de00140c2497f49c82d3b83fd89fda31027"
+        },
+        {
+          "key": "38528257",
+          "pmid": "38528257",
+          "pmcid": "PMC11070400",
+          "doi": "10.1007/s40257-024-00853-4",
+          "title": "Early and Sustained Improvements in Symptoms and Quality of Life with Upadacitinib in Adults and Adolescents with Moderate-to-Severe Atopic Dermatitis: 52-Week Results from Two Phase III Randomized Clinical Trials (Measure Up 1 and Measure Up 2).",
+          "year": 2024,
+          "pub_types": [
+            "Journal Article",
+            "Clinical Trial, Phase III",
+            "Randomized Controlled Trial",
+            "Multicenter Study"
+          ],
+          "registrations": [
+            "NCT03569293",
+            "NCT03607422"
+          ],
+          "abstract_sha256": "44736b862a8b3f12b67c201212c318145d52e3baf7a7bc45c01809bc6eb764a3"
+        },
+        {
+          "key": "38343072",
+          "pmid": "38343072",
+          "pmcid": "PMC11017148",
+          "doi": "10.3310/LEXB9006",
+          "title": "Abrocitinib, tralokinumab and upadacitinib for treating moderate-to-severe atopic dermatitis.",
+          "year": 2024,
+          "pub_types": [
+            "Journal Article",
+            "Systematic Review",
+            "Research Support, Non-U.S. Gov't",
+            "Network Meta-Analysis"
+          ],
+          "registrations": [],
+          "abstract_sha256": "9fbad8d9f2069406ec62ff11e27f4da3071ece249b31a99b93dbbb8241b6aaa9"
+        },
+        {
+          "key": "33761207",
+          "pmid": "33761207",
+          "pmcid": null,
+          "doi": "10.1056/NEJMoa2019380",
+          "title": "Abrocitinib versus Placebo or Dupilumab for Atopic Dermatitis.",
+          "year": 2021,
+          "pub_types": [
+            "Clinical Trial, Phase III",
+            "Comparative Study",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [
+            "NCT03720470"
+          ],
+          "abstract_sha256": "665b0cb397f9b4d1424c9e276dcbac860e95e008b1c154e068e011c9b3fe4c70"
+        }
+      ],
+      "pool": [
+        "36751339",
+        "41222106",
+        "38528257",
+        "34406619",
+        "39119011",
+        "34347860",
+        "37930745",
+        "36534318",
+        "38343072",
+        "37332971",
+        "35582626",
+        "33761207",
+        "37667972",
+        "39110139",
+        "35262646",
+        "36512175",
+        "35903881",
+        "36110853",
+        "35871814",
+        "38627868",
+        "36230993",
+        "38108653",
+        "34614025",
+        "39438067",
+        "37230366",
+        "36173402",
+        "38563820",
+        "37527229",
+        "36839707",
+        "41296263"
+      ],
+      "stop_tokens": 3048,
+      "stop_digest": "b73348837a101e248db4abfe9299d0b281c6d9a88f8f3da8aacc9bf6e3668233",
+      "prior": {
+        "report": "33761207",
+        "prior": "switch",
+        "stop": "E36 is abrocitinib at week two. The visible upadacitinib paper is later and E18/E20 concern sleep or emotional state, not itch at week one. No matching 2021 comparison found.",
+        "actions": {
+          "A": [
+            4
+          ],
+          "B": [
+            10
+          ]
+        },
+        "forecast": "A disambiguates threshold response from mean improvement; B is a placebo contrast at later weeks. Both concern the wrong drug. Duplicated a7/a11 and a8/a12 are not independent evidence."
+      },
+      "actions": {
+        "A": {
+          "ids": [
+            "33761207#a4"
+          ],
+          "lines": 1,
+          "chars": 225,
+          "lexical": 50,
+          "message_chars": 430,
+          "delta_tokens": 123,
+          "within": true
+        },
+        "B": {
+          "ids": [
+            "33761207#a10"
+          ],
+          "lines": 1,
+          "chars": 227,
+          "lexical": 44,
+          "message_chars": 432,
+          "delta_tokens": 122,
+          "within": true
+        }
+      },
+      "comparable": true,
+      "catalog": {
+        "0": {
+          "sid": "33761207#a0",
+          "status": "available",
+          "chars": 185,
+          "lexical": 34,
+          "similar": false,
+          "start": 0,
+          "end": 185,
+          "sha256": "4fc0bb2bf9eafd7b23fff7ffdf0dee68d3e9959eb2774411782d704ef6102f78"
+        },
+        "1": {
+          "sid": "33761207#a1",
+          "status": "available",
+          "chars": 137,
+          "lexical": 23,
+          "similar": false,
+          "start": 186,
+          "end": 323,
+          "sha256": "74361c4ee0de6559e7fc560b62f2f8a8f13d85a17891ff69e8baa8f7190a4dba"
+        },
+        "2": {
+          "sid": "33761207#a2",
+          "status": "available",
+          "chars": 394,
+          "lexical": 83,
+          "similar": false,
+          "start": 324,
+          "end": 718,
+          "sha256": "3c72329d2a71a174dde5dbaebfa974c1ef133521683daa53a4aa1697aba56d7f"
+        },
+        "3": {
+          "sid": "33761207#a3",
+          "status": "available",
+          "chars": 387,
+          "lexical": 96,
+          "similar": false,
+          "start": 719,
+          "end": 1106,
+          "sha256": "ed140ffdf2835f24192d2f1d38b536f81361f1c7c554447aae4b5b0ad933eb78"
+        },
+        "4": {
+          "sid": "33761207#a4",
+          "status": "available",
+          "chars": 225,
+          "lexical": 50,
+          "similar": false,
+          "start": 1107,
+          "end": 1332,
+          "sha256": "4585f52fa85e8fd08e28e9d74319f9c8c51e44f6d0e2d70928c4c1d5227d0e69"
+        },
+        "5": {
+          "sid": "33761207#a5",
+          "status": "available",
+          "chars": 212,
+          "lexical": 44,
+          "similar": false,
+          "start": 1333,
+          "end": 1545,
+          "sha256": "6f31ad79c56c20d7646ffa60eb49b415dc8857ce4572ee2abfa975920599df7f"
+        },
+        "6": {
+          "sid": "33761207#a6",
+          "status": "available",
+          "chars": 385,
+          "lexical": 116,
+          "similar": false,
+          "start": 1546,
+          "end": 1931,
+          "sha256": "859bc4507b20f34fb8919fb46373a6a4624362dc0988e35f6f3df36377566188"
+        },
+        "7": {
+          "sid": "33761207#a7",
+          "status": "visible",
+          "chars": 123,
+          "lexical": 29,
+          "similar": true,
+          "start": 1932,
+          "end": 2055,
+          "sha256": "2e3757c738be4eff7546f8254696d5074e4b9749c7c80d515d31e32c754f46ac"
+        },
+        "8": {
+          "sid": "33761207#a8",
+          "status": "repeat",
+          "chars": 137,
+          "lexical": 22,
+          "similar": false,
+          "start": 2056,
+          "end": 2193,
+          "sha256": "2ee264f2fbdcdec7ed076bb5836cfb4a396f9a716fcaba1c01c1f06a8905ebf4"
+        },
+        "9": {
+          "sid": "33761207#a9",
+          "status": "available",
+          "chars": 173,
+          "lexical": 48,
+          "similar": false,
+          "start": 2194,
+          "end": 2367,
+          "sha256": "1209190281ae3121782119779edc224c3451ef8be4eef965df58a844b8a0a943"
+        },
+        "10": {
+          "sid": "33761207#a10",
+          "status": "available",
+          "chars": 227,
+          "lexical": 44,
+          "similar": false,
+          "start": 2368,
+          "end": 2595,
+          "sha256": "fce341ad46b4575afede65ad69812b3c1bb3dce2a18b57ef91752a35714dc898"
+        },
+        "11": {
+          "sid": "33761207#a11",
+          "status": "repeat",
+          "chars": 123,
+          "lexical": 29,
+          "similar": true,
+          "start": 1932,
+          "end": 2055,
+          "sha256": "2e3757c738be4eff7546f8254696d5074e4b9749c7c80d515d31e32c754f46ac"
+        },
+        "12": {
+          "sid": "33761207#a12",
+          "status": "repeat",
+          "chars": 137,
+          "lexical": 22,
+          "similar": false,
+          "start": 2056,
+          "end": 2193,
+          "sha256": "2ee264f2fbdcdec7ed076bb5836cfb4a396f9a716fcaba1c01c1f06a8905ebf4"
+        },
+        "13": {
+          "sid": "33761207#a13",
+          "status": "available",
+          "chars": 73,
+          "lexical": 16,
+          "similar": false,
+          "start": 2858,
+          "end": 2931,
+          "sha256": "49dfc2a6a1896c5b08f55e13e688a25777c7debbc6f5b93561a29a447c3697ae"
+        }
+      },
+      "options": {
+        "1": 10,
+        "2": 43
+      },
+      "admissible_pairs": 153
+    },
+    "18": {
+      "need": "Can N-terminally truncated Hsp104Δ147 support [PSI+] propagation?",
+      "trace": "7e59c0cc6ca08bd06a54259cc5aafd43d89a044617dc6ddb1785100b87cd66e4",
+      "emap": {
+        "E1": "37446010#a0",
+        "E2": "37446010#a1",
+        "E3": "37446010#a2",
+        "E4": "37446010#a3",
+        "E5": "37446010#a4",
+        "E6": "37446010#a5",
+        "E7": "37446010#a6",
+        "E8": "11073991#a0",
+        "E9": "11073991#a1",
+        "E10": "11073991#a2",
+        "E11": "11073991#a3",
+        "E12": "11073991#a4",
+        "E13": "11073991#a5",
+        "E14": "11073991#a6",
+        "E15": "30857327#a0",
+        "E16": "30857327#a1",
+        "E17": "30857327#a2",
+        "E18": "30857327#a3",
+        "E19": "30857327#a4",
+        "E20": "30857327#a5",
+        "E21": "30857327#a6",
+        "E22": "PMC6466074:16.s1",
+        "E23": "PMC6466074:26.s2",
+        "E24": "25329162#a0",
+        "E25": "25329162#a1",
+        "E26": "25329162#a2",
+        "E27": "25329162#a3",
+        "E28": "25329162#a4",
+        "E29": "25329162#a5",
+        "E30": "25329162#a6",
+        "E31": "PMC3554615:4.s0",
+        "E32": "PMC3554615:9.s2",
+        "E33": "PMC3554615:17.s0",
+        "E34": "PMC11934224:33.s1",
+        "E35": "PMC11934224:49.s2",
+        "E36": "PMC9503967:12.s0"
+      },
+      "visible": [
+        {
+          "key": "37446010",
+          "pmid": "37446010",
+          "pmcid": "PMC10342028",
+          "doi": "10.3390/ijms241310833",
+          "title": "Overexpression of Hsp104 by Causing Dissolution of the Prion Seeds Cures the Yeast [PSI+] Prion.",
+          "year": 2023,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "9b36d69be9d750aefac787b1fa53722a90af9aeeadba689fb9d70f4f4fe9dda3"
+        },
+        {
+          "key": "11073991",
+          "pmid": "11073991",
+          "pmcid": "PMC86546",
+          "doi": "10.1128/MCB.20.23.8916-8922.2000",
+          "title": "[URE3] prion propagation in Saccharomyces cerevisiae: requirement for chaperone Hsp104 and curing by overexpressed chaperone Ydj1p.",
+          "year": 2000,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "c8eec749ec8d93070dff5df65d70f76908517cbfb27f4635b6fac57031ce04c9"
+        },
+        {
+          "key": "30857327",
+          "pmid": "30857327",
+          "pmcid": "PMC6466074",
+          "doi": "10.3390/v11030238",
+          "title": "Prion Variants of Yeast are Numerous, Mutable, and Segregate on Growth, Affecting Prion Pathogenesis, Transmission Barriers, and Sensitivity to Anti-Prion Systems.",
+          "year": 2019,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Intramural",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "eed0176171fe6761bbc05b083fa66e87a768a2f00d49320710059704bc4cd2c3"
+        },
+        {
+          "key": "25329162",
+          "pmid": "25329162",
+          "pmcid": "PMC4199505",
+          "doi": "10.1371/journal.pgen.1004720",
+          "title": "Hsp40s specify functions of Hsp104 and Hsp90 protein chaperone machines.",
+          "year": 2014,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Intramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "1e223b5627f57d653bb42f3d896c01ef29aa129504b88eac40c3e52f38df102b"
+        },
+        {
+          "key": "23358669",
+          "pmid": "23358669",
+          "pmcid": "PMC3554615",
+          "doi": "10.1371/journal.pgen.1003236",
+          "title": "Heterologous gln/asn-rich proteins impede the propagation of yeast prions by altering chaperone availability.",
+          "year": 2013,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "47b2be9f74ae3aa973c9bbb483262a8ac5c8cb4163a2dabeb8707095ee2cc517"
+        },
+        {
+          "key": "40130511",
+          "pmid": "40130511",
+          "pmcid": "PMC11934224",
+          "doi": "10.1111/jnc.70045",
+          "title": "Anti-Prion Systems in Saccharomyces cerevisiae.",
+          "year": 2025,
+          "pub_types": [
+            "Journal Article",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "1ee8d3e2366d7204b54f9eedc490d4610619195b70608b5d202835e6d89f7de6"
+        },
+        {
+          "key": "36146752",
+          "pmid": "36146752",
+          "pmcid": "PMC9503967",
+          "doi": "10.3390/v14091945",
+          "title": "Anti-Prion Systems in Saccharomyces cerevisiae Turn an Avalanche of Prions into a Flurry.",
+          "year": 2022,
+          "pub_types": [
+            "Journal Article",
+            "Review",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "eb8b8081355e8341ed7fe1b10e12da928051468c1a6295606eec5a175775463c"
+        }
+      ],
+      "pool": [
+        "37141188",
+        "37446010",
+        "11073991",
+        "30857327",
+        "25329162",
+        "16582428",
+        "30995727",
+        "23358669",
+        "31230108",
+        "40130511",
+        "7754373",
+        "22719845",
+        "22396539",
+        "36138748",
+        "29633387",
+        "32906758",
+        "33190361",
+        "17253904",
+        "17392510",
+        "37099734",
+        "11501671",
+        "22052353",
+        "21467567",
+        "23924684",
+        "24466354",
+        "22081611",
+        "11751580",
+        "19242125",
+        "36146752",
+        "16307272"
+      ],
+      "stop_tokens": 3277,
+      "stop_digest": "9f25540c4022943d68b3ffd8d15ca5a5c11a48df2d1bd5f0ec04e3b87f4f7df0",
+      "prior": {
+        "report": "30857327",
+        "prior": "uncertain",
+        "stop": "E22 and E36 support propagation after N-terminal deletion broadly, but do not establish the exact delta-147 construct. The cited papers are reviews. No clear primary experimental report.",
+        "actions": {},
+        "forecast": "This abstract is exhausted. Distinguish propagation from overexpression curing and exact variant from other deletions. A reviewer may accept the domain-level equivalence; I do not assume it."
+      },
+      "actions": {},
+      "comparable": false,
+      "catalog": {
+        "0": {
+          "sid": "30857327#a0",
+          "status": "visible",
+          "chars": 138,
+          "lexical": 26,
+          "similar": true,
+          "start": 0,
+          "end": 138,
+          "sha256": "cfbc3147110a298fe515db7b12811bd663c77f85c5d14a9e482799d82215d41c"
+        },
+        "1": {
+          "sid": "30857327#a1",
+          "status": "visible",
+          "chars": 238,
+          "lexical": 42,
+          "similar": true,
+          "start": 139,
+          "end": 377,
+          "sha256": "fbf83aa0965cdf2c0f9ad676f3a315b3428a19fb845ec9a1434a6fbbce76ebb1"
+        },
+        "2": {
+          "sid": "30857327#a2",
+          "status": "visible",
+          "chars": 249,
+          "lexical": 42,
+          "similar": true,
+          "start": 378,
+          "end": 627,
+          "sha256": "3696dc0c0c5a3827c33fb5a2a501aab6cd8f1e907c7538c93282f1ec440379bd"
+        },
+        "3": {
+          "sid": "30857327#a3",
+          "status": "visible",
+          "chars": 213,
+          "lexical": 31,
+          "similar": true,
+          "start": 628,
+          "end": 841,
+          "sha256": "8436b5bc47683c9d57294e2b22d152432b6a36e0ed946c9473f866be0fccd928"
+        },
+        "4": {
+          "sid": "30857327#a4",
+          "status": "visible",
+          "chars": 182,
+          "lexical": 31,
+          "similar": true,
+          "start": 842,
+          "end": 1024,
+          "sha256": "6cc1bf974a04d371ec6b22e741a02cc4d7732056cbf15ea52aaecc61945ac694"
+        },
+        "5": {
+          "sid": "30857327#a5",
+          "status": "visible",
+          "chars": 186,
+          "lexical": 35,
+          "similar": true,
+          "start": 1025,
+          "end": 1211,
+          "sha256": "ee911a097fb498b6be31c148265d07353362ec0282ab56030ce36d67d8d5965a"
+        },
+        "6": {
+          "sid": "30857327#a6",
+          "status": "visible",
+          "chars": 138,
+          "lexical": 27,
+          "similar": true,
+          "start": 1212,
+          "end": 1350,
+          "sha256": "bfb115d4d1e4ca29d469a31c8bc636fb456f6f8d05b0c656253c663c00157222"
+        }
+      },
+      "options": {
+        "1": 0,
+        "2": 0
+      },
+      "admissible_pairs": 0
+    },
+    "21": {
+      "need": "At 20 minutes after IV DDAVP, fold changes in plasma-membrane to intracellular-vesicle AQP2 ratio with and without 12-hour water loading.",
+      "trace": "8720d4f74a269bfd29171b20143fbdec19c3144cc8dd3e08aeb34ef740bcdaa1",
+      "emap": {
+        "E1": "7573395#a2",
+        "E2": "7573395#a4",
+        "E3": "7573395#a5",
+        "E4": "7573395#a6",
+        "E5": "7573395#a7",
+        "E6": "7573395#a8",
+        "E7": "7573395#a9",
+        "E8": "7573395#a10",
+        "E9": "7573395#a11",
+        "E10": "32295252#a1",
+        "E11": "32295252#a7",
+        "E12": "32295252#a8",
+        "E13": "32295252#a9",
+        "E14": "32295252#a10",
+        "E15": "32295252#a11",
+        "E16": "32295252#a12",
+        "E17": "32295252#a13",
+        "E18": "32295252#a14",
+        "E19": "28108651#a0",
+        "E20": "28108651#a1",
+        "E21": "28108651#a2",
+        "E22": "28108651#a3",
+        "E23": "28108651#a4",
+        "E24": "28108651#a5",
+        "E25": "28108651#a6",
+        "E26": "28108651#a7",
+        "E27": "40364616#a0",
+        "E28": "40364616#a1",
+        "E29": "40364616#a2",
+        "E30": "40364616#a3",
+        "E31": "PMC4319737:72.s1",
+        "E32": "7522327#a4",
+        "E33": "7522327#a5",
+        "E34": "7522327#a7",
+        "E35": "27593225#a5",
+        "E36": "7532304#a6"
+      },
+      "visible": [
+        {
+          "key": "7573395",
+          "pmid": "7573395",
+          "pmcid": null,
+          "doi": "10.1152/ajpcell.1995.269.3.C655",
+          "title": "Redistribution of aquaporin-2 water channels induced by vasopressin in rat kidney inner medullary collecting duct.",
+          "year": 1995,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "42809757605d8c42d0c763ca80ad0770e5457e69b3cb3f4829330654eded4154"
+        },
+        {
+          "key": "32295252",
+          "pmid": "32295252",
+          "pmcid": "PMC7226978",
+          "doi": "10.3390/cells9040967",
+          "title": "Aldosterone Decreases Vasopressin-Stimulated Water Reabsorption in Rat Inner Medullary Collecting Ducts.",
+          "year": 2020,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "5cd54139f5c37016d1c26b474bddc12910a83394e0e1f9d4802bf0df7110a7c9"
+        },
+        {
+          "key": "28108651",
+          "pmid": "28108651",
+          "pmcid": "PMC5269416",
+          "doi": "10.14814/phy2.13121",
+          "title": "Roflumilast and aquaporin-2 regulation in rat renal inner medullary collecting duct.",
+          "year": 2017,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "1922d26ea0331c216461b78670e33f1e15f1ce91db0baa090604954088134690"
+        },
+        {
+          "key": "40364616",
+          "pmid": "40364616",
+          "pmcid": "PMC12203960",
+          "doi": "10.1042/BCJ20253103",
+          "title": "Multifaceted roles of Epac signaling in renal functions.",
+          "year": 2025,
+          "pub_types": [
+            "Journal Article",
+            "Review",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "55ad014b5bc6c430ecdecc1d5d76bc351defbba573e0f0a5343405a53d43352c"
+        },
+        {
+          "key": "25658446",
+          "pmid": "25658446",
+          "pmcid": "PMC4319737",
+          "doi": "10.1371/journal.pone.0116501",
+          "title": "AVP-induced increase in AQP2 and p-AQP2 is blunted in heart failure during cardiac remodeling and is associated with decreased AT1R abundance in rat kidney.",
+          "year": 2015,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Intramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "388c6db80b871febf1e489d1a22b6924faae23bbde42e095da6392d8cc49a1df"
+        },
+        {
+          "key": "7522327",
+          "pmid": "7522327",
+          "pmcid": "PMC44731",
+          "doi": "10.1073/pnas.91.19.8984",
+          "title": "Regulation of collecting duct water channel expression by vasopressin in Brattleboro rat.",
+          "year": 1994,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "2d2d5d9be32235af3735ab31226185292855f47f9e5273c074df8fe0a705a839"
+        },
+        {
+          "key": "27593225",
+          "pmid": "27593225",
+          "pmcid": null,
+          "doi": "10.1111/1440-1681.12666",
+          "title": "Brattleboro rats have impaired apical membrane water permeability regulation in the outer medullary collecting duct principal cells.",
+          "year": 2016,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "3849351300b5bc1dc65f76960b4a36bf70ef00821ca5c1240f841b034543ebc2"
+        },
+        {
+          "key": "7532304",
+          "pmid": "7532304",
+          "pmcid": "PMC42627",
+          "doi": "10.1073/pnas.92.4.1013",
+          "title": "Vasopressin increases water permeability of kidney collecting duct by inducing translocation of aquaporin-CD water channels to plasma membrane.",
+          "year": 1995,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "11ee4ffb0794466d6aaf66a0490324f1669a6082a647e8b185f7c5c47eec92c4"
+        }
+      ],
+      "pool": [
+        "7573395",
+        "32295252",
+        "28108651",
+        "40364616",
+        "25658446",
+        "7522327",
+        "27593225",
+        "37865316",
+        "25594563",
+        "9841509",
+        "27801846",
+        "7532304",
+        "34156031",
+        "31851715",
+        "39361429",
+        "38205543",
+        "14532164",
+        "26147297",
+        "7541941",
+        "31033226",
+        "15585668",
+        "26674602",
+        "37916285",
+        "36326835",
+        "18843259",
+        "29155857",
+        "26578982",
+        "42298327",
+        "33332450",
+        "12453871"
+      ],
+      "stop_tokens": 3095,
+      "stop_digest": "5303e00d9e38785af0cb373bdf29c0b26fe06d1f0e02cc42bb61adf702244fae",
+      "prior": {
+        "report": "7573395",
+        "prior": "preserve",
+        "stop": "E1 supplies IV DDAVP, immunoblots and time; E2 orders the fractions; E3 gives both fold changes and loading duration. E5 and E8 are different preparations or measurements.",
+        "actions": {
+          "A": [
+            1
+          ],
+          "B": [
+            0
+          ]
+        },
+        "forecast": "A repeats the compartment hypothesis, not fresh measurement. B is general background. Neither is needed. Check any terminology difference between fraction and ratio."
+      },
+      "actions": {
+        "A": {
+          "ids": [
+            "7573395#a1"
+          ],
+          "lines": 1,
+          "chars": 120,
+          "lexical": 17,
+          "message_chars": 349,
+          "delta_tokens": 92,
+          "within": true
+        },
+        "B": {
+          "ids": [
+            "7573395#a0"
+          ],
+          "lines": 1,
+          "chars": 103,
+          "lexical": 20,
+          "message_chars": 332,
+          "delta_tokens": 93,
+          "within": true
+        }
+      },
+      "comparable": true,
+      "catalog": {
+        "0": {
+          "sid": "7573395#a0",
+          "status": "available",
+          "chars": 103,
+          "lexical": 20,
+          "similar": false,
+          "start": 0,
+          "end": 103,
+          "sha256": "8addc52dd9780d5553849c1e8a0983730ea7ed1b504125561083f1a71ca0fb4f"
+        },
+        "1": {
+          "sid": "7573395#a1",
+          "status": "available",
+          "chars": 120,
+          "lexical": 17,
+          "similar": false,
+          "start": 104,
+          "end": 224,
+          "sha256": "dbce3ed78bf65d9c1fdfd1e937175111d799b59a695cbd12c00b4f0462484756"
+        },
+        "2": {
+          "sid": "7573395#a2",
+          "status": "visible",
+          "chars": 264,
+          "lexical": 47,
+          "similar": true,
+          "start": 225,
+          "end": 489,
+          "sha256": "3b6d88d357ab56edcb386a5296add7a82e8e98c5e973ece769e2649709275e8d"
+        },
+        "3": {
+          "sid": "7573395#a3",
+          "status": "available",
+          "chars": 89,
+          "lexical": 10,
+          "similar": false,
+          "start": 490,
+          "end": 579,
+          "sha256": "ed5985b25bd4f0bbf3f999823502d99ff83fa2406759c62352b3d073603b0b45"
+        },
+        "4": {
+          "sid": "7573395#a4",
+          "status": "visible",
+          "chars": 213,
+          "lexical": 29,
+          "similar": true,
+          "start": 580,
+          "end": 793,
+          "sha256": "7b250047697d7859cc9586595d0e860fe25ca7b222bcb0ae9d150e5093aac43b"
+        },
+        "5": {
+          "sid": "7573395#a5",
+          "status": "visible",
+          "chars": 93,
+          "lexical": 25,
+          "similar": true,
+          "start": 794,
+          "end": 887,
+          "sha256": "9d137e8689ff79491b65fec8e9703ee05a21de3cd4dae4c16d70202ba0aabe84"
+        },
+        "6": {
+          "sid": "7573395#a6",
+          "status": "visible",
+          "chars": 202,
+          "lexical": 33,
+          "similar": true,
+          "start": 888,
+          "end": 1090,
+          "sha256": "7faa5752ce3b97757663255bb15045d20c8a26a4fe47b5a83655c6ea2cda8b90"
+        },
+        "7": {
+          "sid": "7573395#a7",
+          "status": "visible",
+          "chars": 226,
+          "lexical": 40,
+          "similar": true,
+          "start": 1091,
+          "end": 1317,
+          "sha256": "59c35b72635269bc15365771dece763ffd69131a51be48c854ab483d4391e4ed"
+        },
+        "8": {
+          "sid": "7573395#a8",
+          "status": "visible",
+          "chars": 179,
+          "lexical": 29,
+          "similar": true,
+          "start": 1318,
+          "end": 1497,
+          "sha256": "2da804191144469b502bf40b2362363a8c67750cf90a5a94c887dddd254d58c5"
+        },
+        "9": {
+          "sid": "7573395#a9",
+          "status": "visible",
+          "chars": 121,
+          "lexical": 17,
+          "similar": true,
+          "start": 1498,
+          "end": 1619,
+          "sha256": "ef70ad4f6f36e91f9066485f9ca8560b978927edf74377cf7cbcf3ca5d974928"
+        },
+        "10": {
+          "sid": "7573395#a10",
+          "status": "visible",
+          "chars": 151,
+          "lexical": 23,
+          "similar": true,
+          "start": 1620,
+          "end": 1771,
+          "sha256": "b7d3f42d5097e7f810fa6dadf0c1143e453c707cbddfb0dd02a439a0f43abe80"
+        },
+        "11": {
+          "sid": "7573395#a11",
+          "status": "visible",
+          "chars": 130,
+          "lexical": 21,
+          "similar": true,
+          "start": 1772,
+          "end": 1902,
+          "sha256": "6a42a1a45ca7bf37af61115d5fd7db7198c7e84479dd16c6718afd1b2c713d16"
+        }
+      },
+      "options": {
+        "1": 3,
+        "2": 3
+      },
+      "admissible_pairs": 2
+    },
+    "22": {
+      "need": "Rice shoot apical cells: which proteins act as intracellular receptors for Hd3a?",
+      "trace": "7cf6310dc6ff38c57112ccfbbfe1a2f1e8c70e9f1130fc0071cba1a63ee6810f",
+      "emap": {
+        "E1": "17446351#a0",
+        "E2": "17446351#a1",
+        "E3": "17446351#a2",
+        "E4": "17446351#a3",
+        "E5": "17446351#a4",
+        "E6": "18849573#a1",
+        "E7": "18849573#a2",
+        "E8": "18849573#a3",
+        "E9": "18849573#a4",
+        "E10": "18849573#a5",
+        "E11": "18849573#a6",
+        "E12": "18849573#a7",
+        "E13": "18849573#a8",
+        "E14": "18849573#a9",
+        "E15": "36854481#a0",
+        "E16": "36854481#a1",
+        "E17": "36854481#a2",
+        "E18": "36854481#a3",
+        "E19": "36854481#a4",
+        "E20": "36854481#a5",
+        "E21": "36854481#a6",
+        "E22": "41165729#a1",
+        "E23": "41165729#a2",
+        "E24": "41165729#a3",
+        "E25": "41165729#a4",
+        "E26": "41165729#a5",
+        "E27": "41165729#a6",
+        "E28": "41165729#a7",
+        "E29": "41165729#a8",
+        "E30": "41165729#a9",
+        "E31": "23204014#a3",
+        "E32": "23204014#a4",
+        "E33": "23204014#a7",
+        "E34": "21804566#a6",
+        "E35": "25675495#a4",
+        "E36": "24698997#a0"
+      },
+      "visible": [
+        {
+          "key": "17446351",
+          "pmid": "17446351",
+          "pmcid": null,
+          "doi": "10.1126/science.1141753",
+          "title": "Hd3a protein is a mobile flowering signal in rice.",
+          "year": 2007,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "a844c4a15aaae23437116a92c01259c056a6a5d6f6119975d743e282fb2a9356"
+        },
+        {
+          "key": "18849573",
+          "pmid": "18849573",
+          "pmcid": null,
+          "doi": "10.1093/pcp/pcn154",
+          "title": "Long-distance, graft-transmissible action of Arabidopsis FLOWERING LOCUS T protein to promote flowering.",
+          "year": 2008,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "45f70249adbf9fdf8750eb812ac6c58b57c8866ba9455dd7b69786516e34bdfc"
+        },
+        {
+          "key": "36854481",
+          "pmid": "36854481",
+          "pmcid": "PMC11114106",
+          "doi": "10.1146/annurev-arplant-070522-055628",
+          "title": "New Horizons in Plant Photoperiodism.",
+          "year": 2023,
+          "pub_types": [
+            "Journal Article",
+            "Review",
+            "Research Support, U.S. Gov't, Non-P.H.S.",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "60ec9e39f76744052ac0671314fb4a3032e6d04f266afce84863f5f1b5c04c55"
+        },
+        {
+          "key": "41165729",
+          "pmid": "41165729",
+          "pmcid": "PMC12575000",
+          "doi": "10.7554/eLife.102529",
+          "title": "Companion cells with high florigen production express other small proteins and reveal a nitrogen-sensitive FT repressor.",
+          "year": 2025,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "648ece24eef8c7880fbbe50109ef3b598d6134a21d30e9f740332ebe99194adf"
+        },
+        {
+          "key": "23204014",
+          "pmid": "23204014",
+          "pmcid": null,
+          "doi": "10.1093/pcp/pcs158",
+          "title": "The cotyledons produce sufficient FT protein to induce flowering: evidence from cotyledon micrografting in Arabidopsis.",
+          "year": 2013,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "fb6c2d7f120f74b7de1838016659f3bf38e63f44914f1d52427180a458d1d6d2"
+        },
+        {
+          "key": "21804566",
+          "pmid": "21804566",
+          "pmcid": null,
+          "doi": "10.1038/nature10272",
+          "title": "14-3-3 proteins act as intracellular receptors for rice Hd3a florigen.",
+          "year": 2011,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "f11d8cafdcc91ee475e02e6db5c0d52d3eb8200db98e1be17b90ea8f2324d5b0"
+        },
+        {
+          "key": "25675495",
+          "pmid": "25675495",
+          "pmcid": "PMC4345627",
+          "doi": "10.1073/pnas.1417623112",
+          "title": "FT-like proteins induce transposon silencing in the shoot apex during floral induction in rice.",
+          "year": 2015,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "ae6e128c541bd500299e19b7f12c729538d6475b92a9ed95bf2717fa27635e51"
+        },
+        {
+          "key": "24698997",
+          "pmid": "24698997",
+          "pmcid": "PMC3988816",
+          "doi": "10.1038/ncomms4553",
+          "title": "Arabidopsis florigen FT binds to diurnally oscillating phospholipids that accelerate flowering.",
+          "year": 2014,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "e33f621f1e4881c28e5dede48e31c9b0261679ac6f5085c62e16fece037a936b"
+        }
+      ],
+      "pool": [
+        "17446351",
+        "18849573",
+        "36854481",
+        "41165729",
+        "38755402",
+        "17540569",
+        "23204014",
+        "22912900",
+        "17446353",
+        "21804566",
+        "20864385",
+        "36203490",
+        "25675495",
+        "19649187",
+        "37077633",
+        "24698997",
+        "20937733",
+        "24367943",
+        "27348248",
+        "23477923",
+        "23966593",
+        "16099979",
+        "36973415",
+        "15229176",
+        "41304654",
+        "39960177",
+        "26949521",
+        "23416454",
+        "25740115",
+        "23810436"
+      ],
+      "stop_tokens": 2840,
+      "stop_digest": "6dcab50131bbfd95e721783cc60ad1dd75c2adc54c198a161772f6d27041732a",
+      "prior": {
+        "report": "21804566",
+        "prior": "read",
+        "stop": "E34 states receptor class in shoot apical cells but uses only generic florigen. The header is not proof of rice Hd3a. Other reports cannot supply that local linkage.",
+        "actions": {
+          "A": [
+            3
+          ],
+          "B": [
+            4
+          ]
+        },
+        "forecast": "A supplies rice, Hd3a, partner and apical cells to bind the receptor claim. B supplies a downstream target from another requirement, not redundant or negative. Unequal lengths."
+      },
+      "actions": {
+        "A": {
+          "ids": [
+            "21804566#a3"
+          ],
+          "lines": 1,
+          "chars": 263,
+          "lexical": 53,
+          "message_chars": 418,
+          "delta_tokens": 127,
+          "within": true
+        },
+        "B": {
+          "ids": [
+            "21804566#a4"
+          ],
+          "lines": 1,
+          "chars": 161,
+          "lexical": 32,
+          "message_chars": 316,
+          "delta_tokens": 103,
+          "within": true
+        }
+      },
+      "comparable": false,
+      "catalog": {
+        "0": {
+          "sid": "21804566#a0",
+          "status": "available",
+          "chars": 129,
+          "lexical": 26,
+          "similar": false,
+          "start": 0,
+          "end": 129,
+          "sha256": "c8228602500fb855d3797b66c9f7a979529dd34a9a0c075db04dee8e6f660df9"
+        },
+        "1": {
+          "sid": "21804566#a1",
+          "status": "available",
+          "chars": 169,
+          "lexical": 30,
+          "similar": false,
+          "start": 130,
+          "end": 299,
+          "sha256": "7f97abb82dd13371e9f0b4d3d892ae13e0881442e22d23bfdbf1b04d5abc3e59"
+        },
+        "2": {
+          "sid": "21804566#a2",
+          "status": "available",
+          "chars": 146,
+          "lexical": 22,
+          "similar": false,
+          "start": 300,
+          "end": 446,
+          "sha256": "bbd866ed6e993cecd5ef51b4d9a798ff3a19343a47d277504805bc1142120d90"
+        },
+        "3": {
+          "sid": "21804566#a3",
+          "status": "available",
+          "chars": 263,
+          "lexical": 53,
+          "similar": false,
+          "start": 447,
+          "end": 710,
+          "sha256": "269398e06996f491029b5f8d6d18a825201aa919e179c348b6d2d5dfd4376e5e"
+        },
+        "4": {
+          "sid": "21804566#a4",
+          "status": "available",
+          "chars": 161,
+          "lexical": 32,
+          "similar": false,
+          "start": 711,
+          "end": 872,
+          "sha256": "41607738122129aef6bdaecf84adc8c4df0a3ebeaa859f930d52af6d90ac76f7"
+        },
+        "5": {
+          "sid": "21804566#a5",
+          "status": "available",
+          "chars": 130,
+          "lexical": 25,
+          "similar": false,
+          "start": 873,
+          "end": 1003,
+          "sha256": "56bb349944ba4d68eabaaab3694501b40a17ec803db649fe166338b53f84ee6a"
+        },
+        "6": {
+          "sid": "21804566#a6",
+          "status": "visible",
+          "chars": 185,
+          "lexical": 34,
+          "similar": true,
+          "start": 1004,
+          "end": 1189,
+          "sha256": "8424baf97a508f2557f5322a24ed35397fd858109f85d518f6c0c266aed9c658"
+        }
+      },
+      "options": {
+        "1": 6,
+        "2": 15
+      },
+      "admissible_pairs": 25
+    },
+    "23": {
+      "need": "Effect of cGAS knockdown on IRF3 activation after DNA transfection.",
+      "trace": "b04b679a97487d966ac4acd8efe4a65214f0d8ddc6819505762aeb05284c08ac",
+      "emap": {
+        "E1": "33927185#a0",
+        "E2": "33927185#a1",
+        "E3": "33927185#a2",
+        "E4": "33927185#a3",
+        "E5": "33927185#a4",
+        "E6": "33927185#a5",
+        "E7": "33927185#a6",
+        "E8": "PMC8085147:30.s0",
+        "E9": "37247757#a0",
+        "E10": "37247757#a1",
+        "E11": "37247757#a2",
+        "E12": "37247757#a3",
+        "E13": "37247757#a4",
+        "E14": "PMC10316007:16.s4",
+        "E15": "32661021#a0",
+        "E16": "32661021#a1",
+        "E17": "32661021#a2",
+        "E18": "32661021#a3",
+        "E19": "32661021#a4",
+        "E20": "32661021#a5",
+        "E21": "PMC7368095:9.s2",
+        "E22": "PMC7368095:20.s4",
+        "E23": "23258413#a0",
+        "E24": "23258413#a1",
+        "E25": "23258413#a2",
+        "E26": "23258413#a3",
+        "E27": "23258413#a4",
+        "E28": "23258413#a5",
+        "E29": "26048136#a2",
+        "E30": "26048136#a4",
+        "E31": "23258412#a2",
+        "E32": "23258412#a3",
+        "E33": "PMC5392045:14.s2",
+        "E34": "PMC7712783:12.s1",
+        "E35": "PMC8551335:5.s0",
+        "E36": "40607250#a6"
+      },
+      "visible": [
+        {
+          "key": "33927185",
+          "pmid": "33927185",
+          "pmcid": "PMC8085147",
+          "doi": "10.1038/s41392-021-00554-y",
+          "title": "Cytosolic DNA sensing by cGAS: regulation, function, and human diseases.",
+          "year": 2021,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "aaa335dccff83cef001da70cffc0edeb810ac872811415357bf8f37057d223c9"
+        },
+        {
+          "key": "37247757",
+          "pmid": "37247757",
+          "pmcid": "PMC10316007",
+          "doi": "10.1016/j.jbc.2023.104866",
+          "title": "Regulation of cGAS and STING signaling during inflammation and infection.",
+          "year": 2023,
+          "pub_types": [
+            "Journal Article",
+            "Review",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "5da83f88808dfeab97f8f77abe0760b6051565dad6db12c13aafaa299ad703d4"
+        },
+        {
+          "key": "32661021",
+          "pmid": "32661021",
+          "pmcid": "PMC7368095",
+          "doi": "10.26508/lsa.201900636",
+          "title": "Attenuation of cGAS/STING activity during mitosis.",
+          "year": 2020,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "8b95b22918d21fd4e03f23165814ec8af4f62f9aa9c002b406d5e725ff70c548"
+        },
+        {
+          "key": "23258413",
+          "pmid": "23258413",
+          "pmcid": "PMC3863629",
+          "doi": "10.1126/science.1232458",
+          "title": "Cyclic GMP-AMP synthase is a cytosolic DNA sensor that activates the type I interferon pathway.",
+          "year": 2013,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "28c46a2d856b14f78ee15b5cfdf4fb2d11a36a2731c950cce002656333286a98"
+        },
+        {
+          "key": "26048136",
+          "pmid": "26048136",
+          "pmcid": "PMC4466081",
+          "doi": "10.1016/j.chom.2015.05.004",
+          "title": "The Cytosolic Sensor cGAS Detects Mycobacterium tuberculosis DNA to Induce Type I Interferons and Activate Autophagy.",
+          "year": 2015,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "e1b29033ca43e71d10cba1845d4581c4bf9cbc115707ae54f88f9d7da95ae561"
+        },
+        {
+          "key": "23258412",
+          "pmid": "23258412",
+          "pmcid": "PMC3855410",
+          "doi": "10.1126/science.1229963",
+          "title": "Cyclic GMP-AMP is an endogenous second messenger in innate immune signaling by cytosolic DNA.",
+          "year": 2013,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "8edcfc8496487651d4a1d37cc8efa4337cfa4be40fb821d0fcef1521a9a8eff4"
+        },
+        {
+          "key": "28469477",
+          "pmid": "28469477",
+          "pmcid": "PMC5392045",
+          "doi": "10.1177/1179670716685085",
+          "title": "Crosstalk Between Apoptosis and Autophagy: Environmental Genotoxins, Infection, and Innate Immunity.",
+          "year": 2017,
+          "pub_types": [
+            "Journal Article",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "b356513a443682639b3bf359697b72ae46fc3b868f8e37d4c624ec84bd693259"
+        },
+        {
+          "key": "33273464",
+          "pmid": "33273464",
+          "pmcid": "PMC7712783",
+          "doi": "10.1038/s41467-020-19941-0",
+          "title": "DNA-PK deficiency potentiates cGAS-mediated antiviral innate immunity.",
+          "year": 2020,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "708dc586e024752d615fdead1355075efacea7ec6311292a9e6f7a8b855fc160"
+        },
+        {
+          "key": "34707113",
+          "pmid": "34707113",
+          "pmcid": "PMC8551335",
+          "doi": "10.1038/s41467-021-26240-9",
+          "title": "A non-canonical, interferon-independent signaling activity of cGAMP triggers DNA damage response signaling.",
+          "year": 2021,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "ae2540ad617267680bb6f4717945935acb344247647da138df486c11d60cfa8b"
+        },
+        {
+          "key": "40607250",
+          "pmid": "40607250",
+          "pmcid": "PMC12210383",
+          "doi": "10.7150/ijbs.107510",
+          "title": "Unlocking the Puzzle of Mammalian Transfection: The Role of the RNA-sensing-Mediated Interferon Response in the Cellular Defense Against Foreign DNA Intrusion.",
+          "year": 2025,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "b88e7bb9e071bad0464900596e2a72e24be089540b50949bda9556e63379b001"
+        }
+      ],
+      "pool": [
+        "33927185",
+        "37247757",
+        "32661021",
+        "23258413",
+        "26048136",
+        "24766893",
+        "29426904",
+        "36574362",
+        "32371942",
+        "29030458",
+        "36825026",
+        "23258412",
+        "24743339",
+        "27706894",
+        "33155371",
+        "32541866",
+        "37941028",
+        "32546434",
+        "28469477",
+        "33273464",
+        "36139387",
+        "34707113",
+        "26048138",
+        "35877778",
+        "38056369",
+        "29666166",
+        "27696330",
+        "25425575",
+        "26311870",
+        "40607250"
+      ],
+      "stop_tokens": 3348,
+      "stop_digest": "6f9ff7f1931186f673094786e7d093d695ed56561a6f81ea0bf9f6e2dd131040",
+      "prior": {
+        "report": "23258413",
+        "prior": "preserve",
+        "stop": "E27 explicitly gives knockdown, IRF3 and DNA transfection. E26 uses overexpression. No reliance on the infection paper.",
+        "actions": {},
+        "forecast": "The primary abstract is exhausted; protect this finding and avoid swapping perturbations."
+      },
+      "actions": {},
+      "comparable": false,
+      "catalog": {
+        "0": {
+          "sid": "23258413#a0",
+          "status": "visible",
+          "chars": 156,
+          "lexical": 28,
+          "similar": true,
+          "start": 0,
+          "end": 156,
+          "sha256": "31cae7485c45d38a61b6c110f874227c1ea9ada34ddf6d333367686c743a67c9"
+        },
+        "1": {
+          "sid": "23258413#a1",
+          "status": "visible",
+          "chars": 198,
+          "lexical": 34,
+          "similar": true,
+          "start": 157,
+          "end": 355,
+          "sha256": "8eb6c3b4a872d452d75013a44592d5af0639948dd5609446c93a9db0367124eb"
+        },
+        "2": {
+          "sid": "23258413#a2",
+          "status": "visible",
+          "chars": 160,
+          "lexical": 24,
+          "similar": true,
+          "start": 356,
+          "end": 516,
+          "sha256": "0b2f47cc089e6ac159fc849924cbd3bbc3b3272283a73684b27a0baf930cf922"
+        },
+        "3": {
+          "sid": "23258413#a3",
+          "status": "visible",
+          "chars": 116,
+          "lexical": 20,
+          "similar": true,
+          "start": 517,
+          "end": 633,
+          "sha256": "28237ba4ff0137add5c3cb43302340850e9fd5b9e5e6ed0b09b005166d6a74a3"
+        },
+        "4": {
+          "sid": "23258413#a4",
+          "status": "visible",
+          "chars": 180,
+          "lexical": 31,
+          "similar": true,
+          "start": 634,
+          "end": 814,
+          "sha256": "f91b6c7ceccff463161ed12fa376f5a91f70436f2e6a68af51f475c9d9e27922"
+        },
+        "5": {
+          "sid": "23258413#a5",
+          "status": "visible",
+          "chars": 124,
+          "lexical": 20,
+          "similar": true,
+          "start": 815,
+          "end": 939,
+          "sha256": "65c1f15cfcf1f747bca59d82ec71b1349403adf3de4d68e48c6626380876454c"
+        }
+      },
+      "options": {
+        "1": 0,
+        "2": 0
+      },
+      "admissible_pairs": 0
+    },
+    "24": {
+      "need": "Mean step of a Cy3-labeled kinesin head on a microtubule.",
+      "trace": "ba88983818b81007a79ce7578ff728a9935f6e2b4e94c706a1f8e5ea33eb97e4",
+      "emap": {
+        "E1": "15764654#a0",
+        "E2": "15764654#a1",
+        "E3": "15764654#a2",
+        "E4": "15764654#a3",
+        "E5": "15764654#a4",
+        "E6": "24015359#a0",
+        "E7": "24015359#a1",
+        "E8": "24015359#a2",
+        "E9": "24015359#a3",
+        "E10": "24015359#a4",
+        "E11": "24015359#a5",
+        "E12": "24015359#a6",
+        "E13": "24015359#a7",
+        "E14": "24015359#a8",
+        "E15": "PMC3762337:47.s2",
+        "E16": "22157083#a0",
+        "E17": "22157083#a1",
+        "E18": "22157083#a2",
+        "E19": "22157083#a3",
+        "E20": "22157083#a4",
+        "E21": "22157083#a5",
+        "E22": "20805877#a2",
+        "E23": "20805877#a3",
+        "E24": "20805877#a4",
+        "E25": "20805877#a5",
+        "E26": "20805877#a6",
+        "E27": "20805877#a7",
+        "E28": "20805877#a8",
+        "E29": "20805877#a9",
+        "E30": "20805877#a10",
+        "E31": "19450497#a1",
+        "E32": "PMC2198872:38.s1",
+        "E33": "PMC5331336:16.s14",
+        "E34": "33439241#a5",
+        "E35": "PMC4377546:21.s2",
+        "E36": "16677823#a7"
+      },
+      "visible": [
+        {
+          "key": "15764654",
+          "pmid": "15764654",
+          "pmcid": "PMC1305523",
+          "doi": "10.1529/biophysj.105.061903",
+          "title": "Differential labeling of myosin V heads with quantum dots allows direct visualization of hand-over-hand processivity.",
+          "year": 2005,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, U.S. Gov't, P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "c023512d2e66e13f988382991c8204e05a9cc351a4a83ed84ad9896e69fdc2c4"
+        },
+        {
+          "key": "24015359",
+          "pmid": "24015359",
+          "pmcid": "PMC3762337",
+          "doi": "10.7554/eLife.00943",
+          "title": "Cytoplasmic dynein crosslinks and slides anti-parallel microtubules using its two motor domains.",
+          "year": 2013,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "26bce3ce90376ceddb28b86f6e33d4b2b3e4e153d350bdc30f57ee7993cbb685"
+        },
+        {
+          "key": "22157083",
+          "pmid": "22157083",
+          "pmcid": "PMC4033606",
+          "doi": "10.1126/science.1215804",
+          "title": "Cytoplasmic dynein moves through uncoordinated stepping of the AAA+ ring domains.",
+          "year": 2012,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "235528c9cb3a61a1dd79d4580c33e51ed4f9849acf691724f9fd4a2e770eb182"
+        },
+        {
+          "key": "20805877",
+          "pmid": "20805877",
+          "pmcid": "PMC2923604",
+          "doi": "10.1371/journal.pone.0012224",
+          "title": "Mechanical characterization of one-headed myosin-V using optical tweezers.",
+          "year": 2010,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "303fae78117569a9236e5a83d0026f14c3035ec0674a21ff7cc942f88e59bad1"
+        },
+        {
+          "key": "19450497",
+          "pmid": "19450497",
+          "pmcid": "PMC2712235",
+          "doi": "10.1016/j.bpj.2009.02.045",
+          "title": "Velocity, processivity, and individual steps of single myosin V molecules in live cells.",
+          "year": 2009,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "028628e85e553a1b07717ad46fdcd3fab0c56ba84f03bec5e3def1753f3558d0"
+        },
+        {
+          "key": "11706052",
+          "pmid": "11706052",
+          "pmcid": "PMC2198872",
+          "doi": "10.1083/jcb.200103128",
+          "title": "Myosin V exhibits a high duty cycle and large unitary displacement.",
+          "year": 2001,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, U.S. Gov't, P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "2f94337ee685b6eca2c220b93c1c25f951e0245b866faf049ab7ff3a17bb9800"
+        },
+        {
+          "key": "28230057",
+          "pmid": "28230057",
+          "pmcid": "PMC5331336",
+          "doi": "10.1038/ncomms14591",
+          "title": "Ensemble and single-molecule dynamics of IFT dynein in Caenorhabditis elegans cilia.",
+          "year": 2017,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "5685fc9f2934247def68d0a1571ee3f0e54a4f0a925e54554a0b32eb49270317"
+        },
+        {
+          "key": "33439241",
+          "pmid": "33439241",
+          "pmcid": "PMC7809879",
+          "doi": "10.1085/jgp.202012751",
+          "title": "Evidence for S2 flexibility by direct visualization of quantum dot-labeled myosin heads and rods within smooth muscle myosin filaments moving on actin in vitro.",
+          "year": 2021,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "a4de0c51ec6284013a4f71e9f6cf5bcd202602c7630a0bbb4bb657ff75f1ad94"
+        },
+        {
+          "key": "25738229",
+          "pmid": "25738229",
+          "pmcid": "PMC4377546",
+          "doi": "10.7554/eLife.05472",
+          "title": "Tuning myosin-driven sorting on cellular actin networks.",
+          "year": 2015,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "5bc9d74b131baf3641ac44c29b2589a904aa2f748165e092342bbe04a29abb54"
+        },
+        {
+          "key": "16677823",
+          "pmid": "16677823",
+          "pmcid": null,
+          "doi": "10.1016/j.jsb.2006.03.014",
+          "title": "Head-head coordination is required for the processive motion of cytoplasmic dynein, an AAA+ molecular motor.",
+          "year": 2006,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "07c54de08456553ff3a372eb0a700cd1755cb02dc2b4cbc083469da7a8f13b69"
+        }
+      ],
+      "pool": [
+        "15764654",
+        "24015359",
+        "22157083",
+        "20805877",
+        "19450497",
+        "14610051",
+        "11706052",
+        "22084309",
+        "28230057",
+        "25424027",
+        "33439241",
+        "16378722",
+        "16873064",
+        "9508772",
+        "15254035",
+        "18347333",
+        "24605056",
+        "17878301",
+        "28165376",
+        "15208405",
+        "10448864",
+        "10908578",
+        "16332531",
+        "15556991",
+        "25738229",
+        "16677823",
+        "24069366",
+        "15236358",
+        "19273200",
+        "15056760"
+      ],
+      "stop_tokens": 2992,
+      "stop_digest": "1b69c462d22f637c7f153eb618e761a24d07d0738522608c1be5ec96579d4c2c",
+      "prior": {
+        "report": null,
+        "prior": "switch",
+        "stop": "E12 and E21 mention kinesin indirectly in dynein reports. The motor and label in the locked need are not the quantum-dot myosin or dynein experiments. No Cy3-kinesin report identified.",
+        "actions": {},
+        "forecast": "No plausible local paper. Switch rather than manufacture a read of a different motor."
+      },
+      "actions": {},
+      "comparable": false
+    }
+  }
+}
