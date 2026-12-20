@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "T2121",
+    "group": "G02",
+    "focus": "time",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The score was measured at week 6.",
+    "arms": {
+      "A": {
+        "state": "MISMATCH",
+        "tokens": 718,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 362,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 362,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T1025",
+    "group": "G08",
+    "focus": "analysis",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The estimate comes from the requested analysis.",
+    "arms": {
+      "A": {
+        "state": "MATCH",
+        "tokens": 1054,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 1332,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 1332,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T6840",
+    "group": "G12",
+    "focus": "direction",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The change is explicitly downward.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 726,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 341,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 341,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T9825",
+    "group": "G10",
+    "focus": "dose_time",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The week 10 result belongs to 4 mg and the 8 mg result to week 5.",
+    "arms": {
+      "A": {
+        "state": "MISMATCH",
+        "tokens": 1024,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "MISMATCH",
+        "tokens": 1793,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "MISMATCH",
+        "tokens": 1793,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T6979",
+    "group": "G05",
+    "focus": "intervention",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "The formulation was omitted.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 644,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 686,
+        "any": false,
+        "errors": 1
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 686,
+        "any": false,
+        "errors": 1
+      }
+    }
+  },
+  {
+    "id": "T3866",
+    "group": "G09",
+    "focus": "uncertainty",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The confidence level is 95% instead of 90%.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 1045,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 665,
+        "any": false,
+        "errors": 1
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 665,
+        "any": false,
+        "errors": 1
+      }
+    }
+  },
+  {
+    "id": "T1501",
+    "group": "G06",
+    "focus": "comparator",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The control was an active drug.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 378,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 378,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 378,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T7931",
+    "group": "G10",
+    "focus": "dose_time",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "One observation jointly identifies the requested dose and time.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 811,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "MATCH",
+        "tokens": 1275,
+        "any": true,
+        "errors": 0
+      },
+      "C": {
+        "state": "MISMATCH",
+        "tokens": 1802,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T8309",
+    "group": "G09",
+    "focus": "uncertainty",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "Neither the interval type nor its level is specified.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 742,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 355,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 355,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T8628",
+    "group": "G07",
+    "focus": "endpoint",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The event definition excludes severe flares.",
+    "arms": {
+      "A": {
+        "state": "MISMATCH",
+        "tokens": 800,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 369,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 369,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T6782",
+    "group": "G01",
+    "focus": "study",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The study identifier explicitly refers to a different trial.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 986,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "MISMATCH",
+        "tokens": 1494,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "MISMATCH",
+        "tokens": 1494,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T5070",
+    "group": "G01",
+    "focus": "study",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The report identifies the requested trial.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 741,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "MATCH",
+        "tokens": 1143,
+        "any": true,
+        "errors": 0
+      },
+      "C": {
+        "state": "MATCH",
+        "tokens": 1572,
+        "any": true,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T2498",
+    "group": "G05",
+    "focus": "intervention",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The treatment was oral rather than transdermal.",
+    "arms": {
+      "A": {
+        "state": "MISMATCH",
+        "tokens": 768,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 404,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 404,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T5461",
+    "group": "G10",
+    "focus": "dose_time",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "The report gives the doses without assigning them to the observed groups.",
+    "arms": {
+      "A": {
+        "state": "MISMATCH",
+        "tokens": 946,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "MATCH",
+        "tokens": 1422,
+        "any": true,
+        "errors": 0
+      },
+      "C": {
+        "state": "MISMATCH",
+        "tokens": 1959,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T7107",
+    "group": "G04",
+    "focus": "population",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "The minimum age cannot be established.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 797,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "MISMATCH",
+        "tokens": 1165,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "MISMATCH",
+        "tokens": 1165,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T9520",
+    "group": "G03",
+    "focus": "dose",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "The amount in the capsule is unknown.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 1074,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 701,
+        "any": false,
+        "errors": 1
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 701,
+        "any": false,
+        "errors": 1
+      }
+    }
+  },
+  {
+    "id": "T5840",
+    "group": "G05",
+    "focus": "intervention",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The formulation matches the requested patch.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 728,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 358,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 358,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T6346",
+    "group": "G03",
+    "focus": "dose",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The sole active arm used the requested amount and frequency.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 877,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 431,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 431,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T3926",
+    "group": "G12",
+    "focus": "direction",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The reported increase contradicts the specified direction.",
+    "arms": {
+      "A": {
+        "state": "MISMATCH",
+        "tokens": 982,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 693,
+        "any": false,
+        "errors": 1
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 693,
+        "any": false,
+        "errors": 1
+      }
+    }
+  },
+  {
+    "id": "T6501",
+    "group": "G11",
+    "focus": "pooling",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The analysis isolates the requested trial.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 717,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "MATCH",
+        "tokens": 1231,
+        "any": true,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 1663,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T2811",
+    "group": "G11",
+    "focus": "pooling",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "The program name leaves the contributing trials unspecified.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 715,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "MISMATCH",
+        "tokens": 1104,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "MISMATCH",
+        "tokens": 1104,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T2495",
+    "group": "G11",
+    "focus": "pooling",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The rate combines participants from two trials.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 1065,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 1539,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 1539,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T4384",
+    "group": "G08",
+    "focus": "analysis",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The stated analysis uses a different analysis set.",
+    "arms": {
+      "A": {
+        "state": "MISMATCH",
+        "tokens": 675,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "MISMATCH",
+        "tokens": 1142,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "MISMATCH",
+        "tokens": 1142,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T4408",
+    "group": "G02",
+    "focus": "time",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The observation occurred at week 16.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 741,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 362,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 362,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T4101",
+    "group": "G06",
+    "focus": "comparator",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The control was a matching placebo.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 1023,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 1430,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 1430,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T9384",
+    "group": "G12",
+    "focus": "direction",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "The unsigned magnitude does not establish the direction.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 714,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 337,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 337,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T3317",
+    "group": "G09",
+    "focus": "uncertainty",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The interval type and confidence level match.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 724,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 337,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 337,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T9583",
+    "group": "G01",
+    "focus": "study",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "The trial identifier is absent.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 750,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "MISMATCH",
+        "tokens": 1082,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "MISMATCH",
+        "tokens": 1082,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T6423",
+    "group": "G06",
+    "focus": "comparator",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "The control treatment is unspecified.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 766,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "MATCH",
+        "tokens": 1241,
+        "any": true,
+        "errors": 0
+      },
+      "C": {
+        "state": "MATCH",
+        "tokens": 1657,
+        "any": true,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T3138",
+    "group": "G04",
+    "focus": "population",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The age threshold includes 70.",
+    "arms": {
+      "A": {
+        "state": "MATCH",
+        "tokens": 1050,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "MATCH",
+        "tokens": 1475,
+        "any": true,
+        "errors": 0
+      },
+      "C": {
+        "state": "MATCH",
+        "tokens": 1911,
+        "any": true,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T4418",
+    "group": "G02",
+    "focus": "time",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "The visit date is unspecified.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 935,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 637,
+        "any": false,
+        "errors": 1
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 637,
+        "any": false,
+        "errors": 1
+      }
+    }
+  },
+  {
+    "id": "T3693",
+    "group": "G08",
+    "focus": "analysis",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "The main analysis population is unspecified.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 746,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "MISMATCH",
+        "tokens": 1158,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "MISMATCH",
+        "tokens": 1158,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T6480",
+    "group": "G07",
+    "focus": "endpoint",
+    "expected": "UNKNOWN",
+    "category": "missing",
+    "rationale": "No severity is given for the event.",
+    "arms": {
+      "A": {
+        "state": "MISMATCH",
+        "tokens": 767,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 364,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 364,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T8753",
+    "group": "G03",
+    "focus": "dose",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "The only active regimen delivered 50 mg per dose.",
+    "arms": {
+      "A": {
+        "state": "MISMATCH",
+        "tokens": 794,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 402,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 402,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T5803",
+    "group": "G04",
+    "focus": "population",
+    "expected": "MISMATCH",
+    "category": "near",
+    "rationale": "All participants are below the requested age threshold.",
+    "arms": {
+      "A": {
+        "state": "MISMATCH",
+        "tokens": 745,
+        "any": false,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 998,
+        "any": false,
+        "errors": 0
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 998,
+        "any": false,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "id": "T2664",
+    "group": "G07",
+    "focus": "endpoint",
+    "expected": "MATCH",
+    "category": "correct",
+    "rationale": "The event definition specifies severity.",
+    "arms": {
+      "A": {
+        "state": "UNKNOWN",
+        "tokens": 989,
+        "any": true,
+        "errors": 0
+      },
+      "B": {
+        "state": "UNKNOWN",
+        "tokens": 669,
+        "any": false,
+        "errors": 1
+      },
+      "C": {
+        "state": "UNKNOWN",
+        "tokens": 669,
+        "any": false,
+        "errors": 1
+      }
+    }
+  }
+]

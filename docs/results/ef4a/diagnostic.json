@@ -1,0 +1,48 @@
+{
+  "matrix": {
+    "MATCH/MATCH": 9,
+    "UNKNOWN/UNKNOWN": 2,
+    "MATCH/UNKNOWN": 3,
+    "UNKNOWN/MISMATCH": 8,
+    "UNKNOWN/MATCH": 2,
+    "MISMATCH/MISMATCH": 8,
+    "MISMATCH/UNKNOWN": 4
+  },
+  "reused": 19,
+  "probes": {
+    "EF2_EXT_03": {
+      "edges": 20,
+      "outcomes": {
+        "UNKNOWN": 17,
+        "MISMATCH": 3
+      },
+      "leads": 1,
+      "errors": 3
+    },
+    "EF2_EXT_06": {
+      "edges": 8,
+      "outcomes": {
+        "MISMATCH": 1,
+        "UNKNOWN": 7
+      },
+      "leads": 0,
+      "errors": 0
+    },
+    "W17_EXT_01": {
+      "edges": 0,
+      "outcomes": {},
+      "leads": 0,
+      "errors": 0
+    },
+    "W17_EXT_11": {
+      "edges": 24,
+      "outcomes": {
+        "UNKNOWN": 18,
+        "MISMATCH": 5,
+        "MATCH": 1
+      },
+      "leads": 1,
+      "errors": 0
+    }
+  }
+}

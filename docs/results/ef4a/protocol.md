@@ -1,0 +1,17 @@
+# EF4A | Can a finding close a scientific requirement?
+
+Keep the EF3B first-run successful archive immutable. No acquisition, writer, tuning or gold-informed runtime. Four retired cases are mechanism checks only. Use every recorded bind_finding input including rejected ones. For A preserve recorded planner, candidate nominations and decisions. B and C recross all proposed results with all question-only requirements, so a bad nomination can move without suppressing the result. Reuse the recorded blinded coherence screen as a shared eligibility check. The matcher sees only one result with its own ordered context at a time. No title, PMID or metadata can supply clinical support. A bibliographic year, where requested, must independently match the indexed report. Keep the question separate from source text.
+
+## Controlled test
+
+A separate author prepared 12 synthetic one-target triplets in English, SHA-256 783db810d1d5c4af49e0117dcfe5bc7693a7e6afff6f451540f6bbc98a3ab771. Each group has a true match, a near miss contradicting a requirement, and missing evidence. Before generation split into shuffled opaque inputs and sealed labels. Never pass a sibling example, category, rationale, field label or target to the model. Freeze code before unlocking scores. Split by fixed question string for planner reuse. Keep all cases even when parsing fails.
+
+* A runs the existing planner and blind bind plus question-scope prompt. Since each input contains a single fixed candidate, offer all generated facets for that candidate. Close only if every facet has a link. Report any-link as sensitivity. This is the EF3B closure rule on fixed candidates, not a full Reader rerun.
+* B derives atomic requests with extractive question phrases. Match each candidate to each request separately with a direct result, field judgments and joint assignment. Require literal source locations and a valid blind bind. An absent, invalid or ambiguous slot remains open. Do not require unspecified fields. A conjunction cannot be supplied by stitching different arm, endpoint or time assignments. Report any invalid plan as unresolved.
+* C adds a separately prompted conflict audit on B's closing edges only. A conflict must cite the contradictory source. Any abstention keeps the edge open. Only that edge changes. The same candidate can still close a compatible request.
+
+Primary rates are false closure on the 24 negatives, recall on 12 positives, wrong binding on 12 near misses, unknown decisions and logical tokens. Also report explicit mismatch detection, invalid outputs, individual losses and per-case handling. Count a triplet member complete only if a nonempty plan closes all its requirements. A missed or invented requirement is itself a failure risk, inspect plans after scoring. Charge a single plan per unique question per arm plus actual verification. No timing claims from replay.
+
+## Decision
+
+Before a live EF4C trial, require zero false completions, at least 10/12 true completions, at least 9/12 explicit near-miss rejections, no new confirmed wrong binding on retired probes and no material leakage or broken checks. Prefer B when both pass and C fixes no errors. These are conservative development gates for a small constructed control, not evidence of generalization. If failed, keep the better diagnostic matcher frozen for EF4B shadow only, then conduct a bounded offline EF4C failure replay. No fourth round, automatic promotion, expert outreach or submission.

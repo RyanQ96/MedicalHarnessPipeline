@@ -1,0 +1,3161 @@
+{
+  "cases": 36,
+  "groups": 12,
+  "arms": {
+    "A": {
+      "recall": {
+        "count": 2,
+        "total": 12,
+        "rate": 0.16666666666666666
+      },
+      "false_closure": {
+        "count": 0,
+        "total": 24,
+        "rate": 0.0
+      },
+      "wrong_binding": {
+        "count": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "missing_closure": {
+        "count": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "mismatch_detection": {
+        "count": 8,
+        "total": 12,
+        "rate": 0.6666666666666666
+      },
+      "unknown": {
+        "count": 24,
+        "total": 36,
+        "rate": 0.6666666666666666
+      },
+      "unknown_on_missing": {
+        "count": 10,
+        "total": 12,
+        "rate": 0.8333333333333334
+      },
+      "any_link": {
+        "recall": {
+          "count": 12,
+          "total": 12,
+          "rate": 1.0
+        },
+        "false_closure": {
+          "count": 11,
+          "total": 24,
+          "rate": 0.4583333333333333
+        },
+        "wrong_binding": {
+          "count": 2,
+          "total": 12,
+          "rate": 0.16666666666666666
+        },
+        "missing_closure": {
+          "count": 9,
+          "total": 12,
+          "rate": 0.75
+        }
+      },
+      "confusion": {
+        "MATCH": {
+          "MATCH": 2,
+          "MISMATCH": 0,
+          "UNKNOWN": 10
+        },
+        "MISMATCH": {
+          "MATCH": 0,
+          "MISMATCH": 8,
+          "UNKNOWN": 4
+        },
+        "UNKNOWN": {
+          "MATCH": 0,
+          "MISMATCH": 2,
+          "UNKNOWN": 10
+        }
+      },
+      "errors": 0,
+      "invalid_cases": 0,
+      "tokens": 29757,
+      "tokens_per_case": 826.5833333333334,
+      "synthetic_gate_passed": false
+    },
+    "B": {
+      "recall": {
+        "count": 4,
+        "total": 12,
+        "rate": 0.3333333333333333
+      },
+      "false_closure": {
+        "count": 2,
+        "total": 24,
+        "rate": 0.08333333333333333
+      },
+      "wrong_binding": {
+        "count": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "missing_closure": {
+        "count": 2,
+        "total": 12,
+        "rate": 0.16666666666666666
+      },
+      "mismatch_detection": {
+        "count": 3,
+        "total": 12,
+        "rate": 0.25
+      },
+      "unknown": {
+        "count": 23,
+        "total": 36,
+        "rate": 0.6388888888888888
+      },
+      "unknown_on_missing": {
+        "count": 6,
+        "total": 12,
+        "rate": 0.5
+      },
+      "any_link": {
+        "recall": {
+          "count": 4,
+          "total": 12,
+          "rate": 0.3333333333333333
+        },
+        "false_closure": {
+          "count": 2,
+          "total": 24,
+          "rate": 0.08333333333333333
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 12,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 2,
+          "total": 12,
+          "rate": 0.16666666666666666
+        }
+      },
+      "confusion": {
+        "MATCH": {
+          "MATCH": 4,
+          "MISMATCH": 0,
+          "UNKNOWN": 8
+        },
+        "MISMATCH": {
+          "MATCH": 0,
+          "MISMATCH": 3,
+          "UNKNOWN": 9
+        },
+        "UNKNOWN": {
+          "MATCH": 2,
+          "MISMATCH": 4,
+          "UNKNOWN": 6
+        }
+      },
+      "errors": 6,
+      "invalid_cases": 6,
+      "tokens": 30875,
+      "tokens_per_case": 857.6388888888889,
+      "synthetic_gate_passed": false
+    },
+    "C": {
+      "recall": {
+        "count": 2,
+        "total": 12,
+        "rate": 0.16666666666666666
+      },
+      "false_closure": {
+        "count": 1,
+        "total": 24,
+        "rate": 0.041666666666666664
+      },
+      "wrong_binding": {
+        "count": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "missing_closure": {
+        "count": 1,
+        "total": 12,
+        "rate": 0.08333333333333333
+      },
+      "mismatch_detection": {
+        "count": 3,
+        "total": 12,
+        "rate": 0.25
+      },
+      "unknown": {
+        "count": 24,
+        "total": 36,
+        "rate": 0.6666666666666666
+      },
+      "unknown_on_missing": {
+        "count": 6,
+        "total": 12,
+        "rate": 0.5
+      },
+      "any_link": {
+        "recall": {
+          "count": 2,
+          "total": 12,
+          "rate": 0.16666666666666666
+        },
+        "false_closure": {
+          "count": 1,
+          "total": 24,
+          "rate": 0.041666666666666664
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 12,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 1,
+          "total": 12,
+          "rate": 0.08333333333333333
+        }
+      },
+      "confusion": {
+        "MATCH": {
+          "MATCH": 2,
+          "MISMATCH": 1,
+          "UNKNOWN": 9
+        },
+        "MISMATCH": {
+          "MATCH": 0,
+          "MISMATCH": 3,
+          "UNKNOWN": 9
+        },
+        "UNKNOWN": {
+          "MATCH": 1,
+          "MISMATCH": 5,
+          "UNKNOWN": 6
+        }
+      },
+      "errors": 6,
+      "invalid_cases": 6,
+      "tokens": 33652,
+      "tokens_per_case": 934.7777777777778,
+      "synthetic_gate_passed": false
+    }
+  },
+  "by_focus": {
+    "analysis": {
+      "A": {
+        "recall": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2475,
+        "tokens_per_case": 825.0
+      },
+      "B": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 3632,
+        "tokens_per_case": 1210.6666666666667
+      },
+      "C": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 3632,
+        "tokens_per_case": 1210.6666666666667
+      }
+    },
+    "comparator": {
+      "A": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2167,
+        "tokens_per_case": 722.3333333333334
+      },
+      "B": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 2,
+          "total": 3,
+          "rate": 0.6666666666666666
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 3049,
+        "tokens_per_case": 1016.3333333333334
+      },
+      "C": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 2,
+          "total": 3,
+          "rate": 0.6666666666666666
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 3465,
+        "tokens_per_case": 1155.0
+      }
+    },
+    "direction": {
+      "A": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 2,
+          "total": 3,
+          "rate": 0.6666666666666666
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2422,
+        "tokens_per_case": 807.3333333333334
+      },
+      "B": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1371,
+        "tokens_per_case": 457.0
+      },
+      "C": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1371,
+        "tokens_per_case": 457.0
+      }
+    },
+    "dose": {
+      "A": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 2,
+          "total": 3,
+          "rate": 0.6666666666666666
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2745,
+        "tokens_per_case": 915.0
+      },
+      "B": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1534,
+        "tokens_per_case": 511.3333333333333
+      },
+      "C": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1534,
+        "tokens_per_case": 511.3333333333333
+      }
+    },
+    "dose_time": {
+      "A": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2781,
+        "tokens_per_case": 927.0
+      },
+      "B": {
+        "recall": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_closure": {
+          "count": 1,
+          "total": 2,
+          "rate": 0.5
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 4490,
+        "tokens_per_case": 1496.6666666666667
+      },
+      "C": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 5554,
+        "tokens_per_case": 1851.3333333333333
+      }
+    },
+    "endpoint": {
+      "A": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2556,
+        "tokens_per_case": 852.0
+      },
+      "B": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1402,
+        "tokens_per_case": 467.3333333333333
+      },
+      "C": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1402,
+        "tokens_per_case": 467.3333333333333
+      }
+    },
+    "intervention": {
+      "A": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 2,
+          "total": 3,
+          "rate": 0.6666666666666666
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2140,
+        "tokens_per_case": 713.3333333333334
+      },
+      "B": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1448,
+        "tokens_per_case": 482.6666666666667
+      },
+      "C": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1448,
+        "tokens_per_case": 482.6666666666667
+      }
+    },
+    "pooling": {
+      "A": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "wrong_binding": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2497,
+        "tokens_per_case": 832.3333333333334
+      },
+      "B": {
+        "recall": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 3874,
+        "tokens_per_case": 1291.3333333333333
+      },
+      "C": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 2,
+          "total": 3,
+          "rate": 0.6666666666666666
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 4306,
+        "tokens_per_case": 1435.3333333333333
+      }
+    },
+    "population": {
+      "A": {
+        "recall": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2592,
+        "tokens_per_case": 864.0
+      },
+      "B": {
+        "recall": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 3638,
+        "tokens_per_case": 1212.6666666666667
+      },
+      "C": {
+        "recall": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 1,
+          "total": 3,
+          "rate": 0.3333333333333333
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 4074,
+        "tokens_per_case": 1358.0
+      }
+    },
+    "study": {
+      "A": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 2,
+            "total": 2,
+            "rate": 1.0
+          },
+          "wrong_binding": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2477,
+        "tokens_per_case": 825.6666666666666
+      },
+      "B": {
+        "recall": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 3719,
+        "tokens_per_case": 1239.6666666666667
+      },
+      "C": {
+        "recall": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 0,
+          "total": 3,
+          "rate": 0.0
+        },
+        "unknown_on_missing": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 1,
+            "MISMATCH": 0,
+            "UNKNOWN": 0
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 4148,
+        "tokens_per_case": 1382.6666666666667
+      }
+    },
+    "time": {
+      "A": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "unknown": {
+          "count": 2,
+          "total": 3,
+          "rate": 0.6666666666666666
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 1,
+            "UNKNOWN": 0
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2394,
+        "tokens_per_case": 798.0
+      },
+      "B": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1361,
+        "tokens_per_case": 453.6666666666667
+      },
+      "C": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1361,
+        "tokens_per_case": 453.6666666666667
+      }
+    },
+    "uncertainty": {
+      "A": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "false_closure": {
+            "count": 1,
+            "total": 2,
+            "rate": 0.5
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 0,
+        "invalid_cases": 0,
+        "tokens": 2511,
+        "tokens_per_case": 837.0
+      },
+      "B": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1357,
+        "tokens_per_case": 452.3333333333333
+      },
+      "C": {
+        "recall": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "false_closure": {
+          "count": 0,
+          "total": 2,
+          "rate": 0.0
+        },
+        "wrong_binding": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "missing_closure": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "mismatch_detection": {
+          "count": 0,
+          "total": 1,
+          "rate": 0.0
+        },
+        "unknown": {
+          "count": 3,
+          "total": 3,
+          "rate": 1.0
+        },
+        "unknown_on_missing": {
+          "count": 1,
+          "total": 1,
+          "rate": 1.0
+        },
+        "any_link": {
+          "recall": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "false_closure": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          },
+          "wrong_binding": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "missing_closure": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          }
+        },
+        "confusion": {
+          "MATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "MISMATCH": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          },
+          "UNKNOWN": {
+            "MATCH": 0,
+            "MISMATCH": 0,
+            "UNKNOWN": 1
+          }
+        },
+        "errors": 1,
+        "invalid_cases": 1,
+        "tokens": 1357,
+        "tokens_per_case": 452.3333333333333
+      }
+    }
+  },
+  "hashes": {
+    "challenge.jsonl": "783db810d1d5c4af49e0117dcfe5bc7693a7e6afff6f451540f6bbc98a3ab771",
+    "inputs.jsonl": "96917c4d36f9c4aa1545b5993276c9876436392faebc99ccd1967bb105170ae4",
+    "labels.jsonl": "7d301c71bc5cf1212459ddb4a3c1913d0510c835dd291fbca110b8dabf853159",
+    "run/pairs.jsonl": "ad509e4f0dc594ebf7828b8d3cec4df1158c7bc420280785f618a231f73e8303"
+  }
+}
