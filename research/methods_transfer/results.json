@@ -1,0 +1,1359 @@
+{
+  "nominations": 74,
+  "status": {
+    "included": 11,
+    "quota": 14,
+    "year": 7,
+    "linked": 1
+  },
+  "agreement": {
+    "R": 42,
+    "D": 42,
+    "L": 40,
+    "n": 42,
+    "exact": 40,
+    "joint": 42,
+    "disagreements": {
+      "6767b3e8e6": [
+        "SUU",
+        "SUS"
+      ],
+      "90dfb9db15": [
+        "SUU",
+        "SUS"
+      ]
+    }
+  },
+  "common_open": 9,
+  "arms": {
+    "B": {
+      "joint": {
+        "U": 9,
+        "C": 2
+      },
+      "by_reader": {
+        "a": {
+          "U": 9,
+          "C": 2
+        },
+        "b": {
+          "U": 9,
+          "C": 2
+        }
+      },
+      "consensus_axes": {
+        "R": {
+          "S": 11
+        },
+        "D": {
+          "U": 10,
+          "S": 1
+        },
+        "L": {
+          "U": 9,
+          "C": 2
+        }
+      },
+      "gains": [],
+      "chars": 0,
+      "already_carried": 0,
+      "contested": [],
+      "vs_anchor": {
+        "n": 11,
+        "transitions": {
+          "U→U": 9,
+          "C→C": 2
+        },
+        "reviewer": {
+          "a": {
+            "U→U": 9,
+            "C→C": 2
+          },
+          "b": {
+            "U→U": 9,
+            "C→C": 2
+          }
+        },
+        "axes": {
+          "R": {
+            "S→S": 11
+          },
+          "D": {
+            "U→U": 10,
+            "S→S": 1
+          },
+          "L": {
+            "U→U": 9,
+            "C→C": 2
+          }
+        },
+        "net": 0,
+        "reversals": []
+      }
+    },
+    "N": {
+      "joint": {
+        "U": 9,
+        "C": 2
+      },
+      "by_reader": {
+        "a": {
+          "U": 9,
+          "C": 2
+        },
+        "b": {
+          "U": 9,
+          "C": 2
+        }
+      },
+      "consensus_axes": {
+        "R": {
+          "S": 11
+        },
+        "D": {
+          "U": 8,
+          "S": 3
+        },
+        "L": {
+          "U": 9,
+          "C": 2
+        }
+      },
+      "gains": [],
+      "chars": 2115,
+      "already_carried": 5,
+      "contested": [],
+      "vs_anchor": {
+        "n": 11,
+        "transitions": {
+          "U→U": 9,
+          "C→C": 2
+        },
+        "reviewer": {
+          "a": {
+            "U→U": 9,
+            "C→C": 2
+          },
+          "b": {
+            "U→U": 9,
+            "C→C": 2
+          }
+        },
+        "axes": {
+          "R": {
+            "S→S": 11
+          },
+          "D": {
+            "U→U": 8,
+            "U→S": 2,
+            "S→S": 1
+          },
+          "L": {
+            "U→U": 9,
+            "C→C": 2
+          }
+        },
+        "net": 0,
+        "reversals": []
+      }
+    },
+    "Q": {
+      "joint": {
+        "S": 2,
+        "U": 7,
+        "C": 2
+      },
+      "by_reader": {
+        "a": {
+          "S": 2,
+          "U": 7,
+          "C": 2
+        },
+        "b": {
+          "S": 2,
+          "U": 7,
+          "C": 2
+        }
+      },
+      "consensus_axes": {
+        "R": {
+          "S": 11
+        },
+        "D": {
+          "S": 4,
+          "U": 7
+        },
+        "L": {
+          "S": 2,
+          "U": 7,
+          "C": 2
+        }
+      },
+      "gains": [
+        "29103656",
+        "30067931"
+      ],
+      "chars": 2291,
+      "already_carried": 2,
+      "contested": [],
+      "vs_anchor": {
+        "n": 11,
+        "transitions": {
+          "U→S": 2,
+          "U→U": 7,
+          "C→C": 2
+        },
+        "reviewer": {
+          "a": {
+            "U→S": 2,
+            "U→U": 7,
+            "C→C": 2
+          },
+          "b": {
+            "U→S": 2,
+            "U→U": 7,
+            "C→C": 2
+          }
+        },
+        "axes": {
+          "R": {
+            "S→S": 11
+          },
+          "D": {
+            "U→S": 3,
+            "U→U": 7,
+            "S→S": 1
+          },
+          "L": {
+            "U→S": 2,
+            "U→U": 7,
+            "C→C": 2
+          }
+        },
+        "net": 2,
+        "reversals": []
+      }
+    },
+    "M": {
+      "joint": {
+        "U": 6,
+        "S": 3,
+        "C": 2
+      },
+      "by_reader": {
+        "a": {
+          "U": 6,
+          "S": 3,
+          "C": 2
+        },
+        "b": {
+          "U": 6,
+          "S": 3,
+          "C": 2
+        }
+      },
+      "consensus_axes": {
+        "R": {
+          "S": 11
+        },
+        "D": {
+          "S": 8,
+          "U": 3
+        },
+        "L": {
+          "U": 6,
+          "S": 3,
+          "C": 2
+        }
+      },
+      "gains": [
+        "38015442",
+        "30067931",
+        "10793162"
+      ],
+      "chars": 2476,
+      "already_carried": 6,
+      "contested": [],
+      "vs_anchor": {
+        "n": 11,
+        "transitions": {
+          "U→U": 6,
+          "U→S": 3,
+          "C→C": 2
+        },
+        "reviewer": {
+          "a": {
+            "U→U": 6,
+            "U→S": 3,
+            "C→C": 2
+          },
+          "b": {
+            "U→U": 6,
+            "U→S": 3,
+            "C→C": 2
+          }
+        },
+        "axes": {
+          "R": {
+            "S→S": 11
+          },
+          "D": {
+            "U→S": 7,
+            "U→U": 3,
+            "S→S": 1
+          },
+          "L": {
+            "U→U": 6,
+            "U→S": 3,
+            "C→C": 2
+          }
+        },
+        "net": 3,
+        "reversals": []
+      }
+    }
+  },
+  "contrasts": {
+    "NQ": {
+      "same": [
+        "10793162"
+      ],
+      "distinct_open": [
+        "29103656",
+        "38015442",
+        "24369076",
+        "23506518",
+        "30067931",
+        "27509101",
+        "29320646",
+        "29800546"
+      ],
+      "all": {
+        "n": 11,
+        "transitions": {
+          "U→S": 2,
+          "U→U": 7,
+          "C→C": 2
+        },
+        "reviewer": {
+          "a": {
+            "U→S": 2,
+            "U→U": 7,
+            "C→C": 2
+          },
+          "b": {
+            "U→S": 2,
+            "U→U": 7,
+            "C→C": 2
+          }
+        },
+        "axes": {
+          "R": {
+            "S→S": 11
+          },
+          "D": {
+            "U→S": 3,
+            "U→U": 5,
+            "S→U": 2,
+            "S→S": 1
+          },
+          "L": {
+            "U→S": 2,
+            "U→U": 7,
+            "C→C": 2
+          }
+        },
+        "net": 2,
+        "reversals": []
+      },
+      "distinct": {
+        "n": 10,
+        "transitions": {
+          "U→S": 2,
+          "U→U": 6,
+          "C→C": 2
+        },
+        "reviewer": {
+          "a": {
+            "U→S": 2,
+            "U→U": 6,
+            "C→C": 2
+          },
+          "b": {
+            "U→S": 2,
+            "U→U": 6,
+            "C→C": 2
+          }
+        },
+        "axes": {
+          "R": {
+            "S→S": 10
+          },
+          "D": {
+            "U→S": 3,
+            "U→U": 5,
+            "S→U": 2
+          },
+          "L": {
+            "U→S": 2,
+            "U→U": 6,
+            "C→C": 2
+          }
+        },
+        "net": 2,
+        "reversals": []
+      },
+      "open_gains": {
+        "N": [],
+        "Q": [
+          "29103656",
+          "30067931"
+        ]
+      }
+    },
+    "NM": {
+      "same": [],
+      "distinct_open": [
+        "29103656",
+        "38015442",
+        "24369076",
+        "23506518",
+        "30067931",
+        "27509101",
+        "29320646",
+        "10793162",
+        "29800546"
+      ],
+      "all": {
+        "n": 11,
+        "transitions": {
+          "U→U": 6,
+          "U→S": 3,
+          "C→C": 2
+        },
+        "reviewer": {
+          "a": {
+            "U→U": 6,
+            "U→S": 3,
+            "C→C": 2
+          },
+          "b": {
+            "U→U": 6,
+            "U→S": 3,
+            "C→C": 2
+          }
+        },
+        "axes": {
+          "R": {
+            "S→S": 11
+          },
+          "D": {
+            "U→S": 6,
+            "S→U": 1,
+            "S→S": 2,
+            "U→U": 2
+          },
+          "L": {
+            "U→U": 6,
+            "U→S": 3,
+            "C→C": 2
+          }
+        },
+        "net": 3,
+        "reversals": []
+      },
+      "distinct": {
+        "n": 11,
+        "transitions": {
+          "U→U": 6,
+          "U→S": 3,
+          "C→C": 2
+        },
+        "reviewer": {
+          "a": {
+            "U→U": 6,
+            "U→S": 3,
+            "C→C": 2
+          },
+          "b": {
+            "U→U": 6,
+            "U→S": 3,
+            "C→C": 2
+          }
+        },
+        "axes": {
+          "R": {
+            "S→S": 11
+          },
+          "D": {
+            "U→S": 6,
+            "S→U": 1,
+            "S→S": 2,
+            "U→U": 2
+          },
+          "L": {
+            "U→U": 6,
+            "U→S": 3,
+            "C→C": 2
+          }
+        },
+        "net": 3,
+        "reversals": []
+      },
+      "open_gains": {
+        "N": [],
+        "M": [
+          "38015442",
+          "30067931",
+          "10793162"
+        ]
+      }
+    },
+    "QM": {
+      "same": [
+        "30067931"
+      ],
+      "distinct_open": [
+        "29103656",
+        "38015442",
+        "24369076",
+        "23506518",
+        "27509101",
+        "29320646",
+        "10793162",
+        "29800546"
+      ],
+      "all": {
+        "n": 11,
+        "transitions": {
+          "S→U": 1,
+          "U→S": 2,
+          "U→U": 5,
+          "S→S": 1,
+          "C→C": 2
+        },
+        "reviewer": {
+          "a": {
+            "S→U": 1,
+            "U→S": 2,
+            "U→U": 5,
+            "S→S": 1,
+            "C→C": 2
+          },
+          "b": {
+            "S→U": 1,
+            "U→S": 2,
+            "U→U": 5,
+            "S→S": 1,
+            "C→C": 2
+          }
+        },
+        "axes": {
+          "R": {
+            "S→S": 11
+          },
+          "D": {
+            "S→S": 4,
+            "U→S": 4,
+            "U→U": 3
+          },
+          "L": {
+            "S→U": 1,
+            "U→S": 2,
+            "U→U": 5,
+            "S→S": 1,
+            "C→C": 2
+          }
+        },
+        "net": 1,
+        "reversals": []
+      },
+      "distinct": {
+        "n": 10,
+        "transitions": {
+          "S→U": 1,
+          "U→S": 2,
+          "U→U": 5,
+          "C→C": 2
+        },
+        "reviewer": {
+          "a": {
+            "S→U": 1,
+            "U→S": 2,
+            "U→U": 5,
+            "C→C": 2
+          },
+          "b": {
+            "S→U": 1,
+            "U→S": 2,
+            "U→U": 5,
+            "C→C": 2
+          }
+        },
+        "axes": {
+          "R": {
+            "S→S": 10
+          },
+          "D": {
+            "S→S": 3,
+            "U→S": 4,
+            "U→U": 3
+          },
+          "L": {
+            "S→U": 1,
+            "U→S": 2,
+            "U→U": 5,
+            "C→C": 2
+          }
+        },
+        "net": 1,
+        "reversals": []
+      },
+      "open_gains": {
+        "Q": [
+          "29103656"
+        ],
+        "M": [
+          "38015442",
+          "10793162"
+        ]
+      }
+    }
+  },
+  "questions": {
+    "W11_EXT_03": {
+      "states": {
+        "29103656": "UUSU",
+        "38015442": "UUUS"
+      },
+      "gains": {
+        "B": 0,
+        "N": 0,
+        "Q": 1,
+        "M": 1
+      },
+      "net_M": {
+        "B": 1,
+        "N": 1,
+        "Q": 0
+      }
+    },
+    "W11_EXT_10": {
+      "states": {
+        "24369076": "UUUU",
+        "23506518": "UUUU"
+      },
+      "gains": {
+        "B": 0,
+        "N": 0,
+        "Q": 0,
+        "M": 0
+      },
+      "net_M": {
+        "B": 0,
+        "N": 0,
+        "Q": 0
+      }
+    },
+    "W11_EXT_12": {
+      "states": {
+        "30067931": "UUSS"
+      },
+      "gains": {
+        "B": 0,
+        "N": 0,
+        "Q": 1,
+        "M": 1
+      },
+      "net_M": {
+        "B": 1,
+        "N": 1,
+        "Q": 0
+      }
+    },
+    "W11_EXT_13": {
+      "states": {
+        "27509101": "UUUU",
+        "29320646": "UUUU"
+      },
+      "gains": {
+        "B": 0,
+        "N": 0,
+        "Q": 0,
+        "M": 0
+      },
+      "net_M": {
+        "B": 0,
+        "N": 0,
+        "Q": 0
+      }
+    },
+    "W11_EXT_15": {
+      "states": {
+        "10793162": "UUUS",
+        "15106222": "CCCC"
+      },
+      "gains": {
+        "B": 0,
+        "N": 0,
+        "Q": 0,
+        "M": 1
+      },
+      "net_M": {
+        "B": 1,
+        "N": 1,
+        "Q": 1
+      }
+    },
+    "W11_EXT_16": {
+      "states": {
+        "18675689": "CCCC",
+        "29800546": "UUUU"
+      },
+      "gains": {
+        "B": 0,
+        "N": 0,
+        "Q": 0,
+        "M": 0
+      },
+      "net_M": {
+        "B": 0,
+        "N": 0,
+        "Q": 0
+      }
+    }
+  },
+  "clusters": {
+    "29103656": {
+      "B": {
+        "id": "a9812f5c75",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "N": {
+        "id": "9ecee06828",
+        "add": "29103656#a13",
+        "chars": 140,
+        "in_old": true,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "Q": {
+        "id": "8bd78d3b26",
+        "add": "29103656#a2",
+        "chars": 155,
+        "in_old": false,
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "open": false,
+        "alarm": false
+      },
+      "M": {
+        "id": "6c5a15671f",
+        "add": "29103656#a12",
+        "chars": 190,
+        "in_old": true,
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "qid": "W11_EXT_03",
+      "anchor": "29103656#a14",
+      "cluster": [
+        "29103656"
+      ]
+    },
+    "38015442": {
+      "B": {
+        "id": "7c3baefddb",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "N": {
+        "id": "2a93701314",
+        "add": "38015442#a10",
+        "chars": 194,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "Q": {
+        "id": "2bab885d7d",
+        "add": "38015442#a3",
+        "chars": 114,
+        "in_old": false,
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "M": {
+        "id": "8ddc803948",
+        "add": "38015442#a2",
+        "chars": 113,
+        "in_old": false,
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "open": false,
+        "alarm": false
+      },
+      "qid": "W11_EXT_03",
+      "anchor": "38015442#a11",
+      "cluster": [
+        "38015442"
+      ]
+    },
+    "24369076": {
+      "B": {
+        "id": "2488683672",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "N": {
+        "id": "90dfb9db15",
+        "add": "24369076#a4",
+        "chars": 161,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUS",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "Q": {
+        "id": "3b24d7ef17",
+        "add": "24369076#a7",
+        "chars": 243,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "M": {
+        "id": "6c4d11bc4d",
+        "add": "24369076#a1",
+        "chars": 224,
+        "in_old": true,
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "qid": "W11_EXT_10",
+      "anchor": "24369076#a5",
+      "cluster": [
+        "24369076"
+      ]
+    },
+    "23506518": {
+      "B": {
+        "id": "2c2170e515",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "N": {
+        "id": "5361e04f84",
+        "add": "23506518#a4",
+        "chars": 292,
+        "in_old": true,
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "Q": {
+        "id": "6767b3e8e6",
+        "add": "23506518#a0",
+        "chars": 201,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUS",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "M": {
+        "id": "000042db8f",
+        "add": "23506518#a6",
+        "chars": 188,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "qid": "W11_EXT_10",
+      "anchor": "23506518#a5",
+      "cluster": [
+        "23506518"
+      ]
+    },
+    "30067931": {
+      "B": {
+        "id": "c62a39b5bc",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "N": {
+        "id": "cddbbca9c4",
+        "add": "30067931#a8",
+        "chars": 336,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "Q": {
+        "id": "65a8c47c3d",
+        "add": "30067931#a2",
+        "chars": 303,
+        "in_old": true,
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "open": false,
+        "alarm": false
+      },
+      "M": {
+        "id": "65a8c47c3d",
+        "add": "30067931#a2",
+        "chars": 303,
+        "in_old": true,
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "open": false,
+        "alarm": false
+      },
+      "qid": "W11_EXT_12",
+      "anchor": "30067931#a9",
+      "cluster": [
+        "30067928",
+        "30067931",
+        "32539440"
+      ]
+    },
+    "27509101": {
+      "B": {
+        "id": "4dc4e4ad07",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "N": {
+        "id": "3ceadbbf6f",
+        "add": "27509101#a3",
+        "chars": 69,
+        "in_old": true,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "Q": {
+        "id": "8014e78ef1",
+        "add": "27509101#a0",
+        "chars": 355,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "M": {
+        "id": "d0ce708938",
+        "add": "27509101#a1",
+        "chars": 257,
+        "in_old": true,
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "qid": "W11_EXT_13",
+      "anchor": "27509101#a4",
+      "cluster": [
+        "27509101"
+      ]
+    },
+    "29320646": {
+      "B": {
+        "id": "29cf9120bc",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "N": {
+        "id": "27cc0eefbd",
+        "add": "29320646#a4",
+        "chars": 69,
+        "in_old": true,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "Q": {
+        "id": "ed395dfe5f",
+        "add": "29320646#a9",
+        "chars": 252,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "M": {
+        "id": "fb2966d8c0",
+        "add": "29320646#a2",
+        "chars": 243,
+        "in_old": true,
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "qid": "W11_EXT_13",
+      "anchor": "29320646#a5",
+      "cluster": [
+        "29320646"
+      ]
+    },
+    "10793162": {
+      "B": {
+        "id": "808fe8ebaf",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "N": {
+        "id": "2d303845e5",
+        "add": "10793162#a4",
+        "chars": 173,
+        "in_old": false,
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "Q": {
+        "id": "2d303845e5",
+        "add": "10793162#a4",
+        "chars": 173,
+        "in_old": false,
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "M": {
+        "id": "eaa398a0a7",
+        "add": "10793162#a2",
+        "chars": 134,
+        "in_old": true,
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "open": false,
+        "alarm": false
+      },
+      "qid": "W11_EXT_15",
+      "anchor": "10793162#a5",
+      "cluster": [
+        "10793162"
+      ]
+    },
+    "15106222": {
+      "B": {
+        "id": "b335af6bcf",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SUC",
+        "b": "SUC",
+        "axes": "SUC",
+        "joint": "C",
+        "open": false,
+        "alarm": false
+      },
+      "N": {
+        "id": "541bca120c",
+        "add": "15106222#a10",
+        "chars": 66,
+        "in_old": false,
+        "a": "SUC",
+        "b": "SUC",
+        "axes": "SUC",
+        "joint": "C",
+        "open": false,
+        "alarm": false
+      },
+      "Q": {
+        "id": "12579b2d53",
+        "add": "15106222#a3",
+        "chars": 205,
+        "in_old": true,
+        "a": "SUC",
+        "b": "SUC",
+        "axes": "SUC",
+        "joint": "C",
+        "open": false,
+        "alarm": false
+      },
+      "M": {
+        "id": "aaf80062fd",
+        "add": "15106222#a6",
+        "chars": 307,
+        "in_old": false,
+        "a": "SUC",
+        "b": "SUC",
+        "axes": "SUC",
+        "joint": "C",
+        "open": false,
+        "alarm": false
+      },
+      "qid": "W11_EXT_15",
+      "anchor": "15106222#a11",
+      "cluster": [
+        "15106222"
+      ]
+    },
+    "18675689": {
+      "B": {
+        "id": "cbb82268e5",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SUC",
+        "b": "SUC",
+        "axes": "SUC",
+        "joint": "C",
+        "open": false,
+        "alarm": false
+      },
+      "N": {
+        "id": "9ca10ac261",
+        "add": "18675689#a10",
+        "chars": 549,
+        "in_old": false,
+        "a": "SSC",
+        "b": "SSC",
+        "axes": "SSC",
+        "joint": "C",
+        "open": false,
+        "alarm": false
+      },
+      "Q": {
+        "id": "257b987100",
+        "add": "18675689#a0",
+        "chars": 148,
+        "in_old": false,
+        "a": "SUC",
+        "b": "SUC",
+        "axes": "SUC",
+        "joint": "C",
+        "open": false,
+        "alarm": false
+      },
+      "M": {
+        "id": "6e6e35124d",
+        "add": "18675689#a2",
+        "chars": 329,
+        "in_old": false,
+        "a": "SSC",
+        "b": "SSC",
+        "axes": "SSC",
+        "joint": "C",
+        "open": false,
+        "alarm": false
+      },
+      "qid": "W11_EXT_16",
+      "anchor": "18675689#a11",
+      "cluster": [
+        "18675689"
+      ]
+    },
+    "29800546": {
+      "B": {
+        "id": "c017da9475",
+        "add": null,
+        "chars": 0,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "N": {
+        "id": "82eb5758dc",
+        "add": "29800546#a8",
+        "chars": 66,
+        "in_old": true,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "Q": {
+        "id": "51c6fce7a3",
+        "add": "29800546#a0",
+        "chars": 142,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "M": {
+        "id": "d602c7bace",
+        "add": "29800546#a5",
+        "chars": 188,
+        "in_old": false,
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "open": true,
+        "alarm": false
+      },
+      "qid": "W11_EXT_16",
+      "anchor": "29800546#a9",
+      "cluster": [
+        "29800546"
+      ]
+    }
+  },
+  "gate": {
+    "N": {
+      "delta": 3,
+      "questions_won": 3,
+      "passed": true
+    },
+    "Q": {
+      "delta": 1,
+      "questions_won": 1,
+      "passed": false
+    },
+    "no_loss": true,
+    "no_alarm": true
+  },
+  "passed": false,
+  "hashes": {
+    "reader_a.json": "cdd276507cc99714c45e52e12110d59b3271e8ca9ac59cf6f0ca50f25947e3d0",
+    "reader_b.json": "af5cbcc4638b6ea01c22a619492227e7a6a7e4288d912dbbe2d22d2187606f8d",
+    "protocol.md": "31b78d7f0928d5f2a5fbc313b62eb1bcbe76bf5d50e3461ac6c1747f39e101bf",
+    "rubric.md": "8959e6b3fec0b2158ce3ef3c7fab2382134b9283aa56beb8b5e188a8832f955b",
+    "packets.json": "be4f3bd63e5d67e9eedd7f3bc2ffefe04c900c63daac86e57d7861750e40b815",
+    "mapping.json": "26db34f30cf944092f59d8abb0cc3519a7db70305c46abaff2f04b858b34c765",
+    "pack.py": "27f496c36869f10ee675941d2481321240aff6e790d9e71f38abf2c30982ed6f"
+  }
+}
