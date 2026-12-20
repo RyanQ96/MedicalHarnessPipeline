@@ -1,0 +1,2068 @@
+{
+  "salt": "0d466d79d65fe4df38c77c19fab89916",
+  "tokenizer": {
+    "snapshot": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+    "transformers": "5.19.0",
+    "tokenizer": "Qwen3_5Tokenizer",
+    "template": "12de9034d5269e8b1fe6012b3538374fcb3941bf93c95fc81b0cf5acf3f08ce4"
+  },
+  "excluded_prior": [
+    "NCT00170209",
+    "NCT00339768",
+    "NCT00527813",
+    "NCT00549172",
+    "NCT00597012",
+    "NCT00931736",
+    "NCT01002794",
+    "NCT01205893",
+    "NCT01510730",
+    "NCT01841528",
+    "NCT02062593",
+    "NCT02153294",
+    "NCT02471573",
+    "NCT03045406",
+    "NCT03059004",
+    "NCT03742050",
+    "NCT04280575",
+    "NCT04892537",
+    "NCT05033886",
+    "NCT05035212",
+    "NCT05127434",
+    "pmid:10793162",
+    "pmid:15106222",
+    "pmid:17554338",
+    "pmid:18059259",
+    "pmid:18675689",
+    "pmid:22018552",
+    "pmid:23413981",
+    "pmid:23506518",
+    "pmid:23688302",
+    "pmid:24369076",
+    "pmid:26241855",
+    "pmid:26686509",
+    "pmid:27509101",
+    "pmid:28349510",
+    "pmid:29069890",
+    "pmid:29103656",
+    "pmid:29320646",
+    "pmid:29320655",
+    "pmid:29800546",
+    "pmid:30067928",
+    "pmid:30067931",
+    "pmid:30357256",
+    "pmid:30796103",
+    "pmid:30827784",
+    "pmid:30829904",
+    "pmid:31481046",
+    "pmid:31980498",
+    "pmid:32223112",
+    "pmid:32539440",
+    "pmid:32589229",
+    "pmid:32915203",
+    "pmid:37018468",
+    "pmid:38015442",
+    "pmid:38091530",
+    "pmid:38604209",
+    "pmid:39326908",
+    "pmid:39557487",
+    "pmid:41144984",
+    "pmid:41160820"
+  ],
+  "ledger": {
+    "W11_EXT_01": {
+      "valid": true,
+      "reports": {
+        "28947569": "year",
+        "37204788": "year",
+        "35285922": "year",
+        "26718096": "review",
+        "30371182": "year",
+        "38233102": "year",
+        "28512184": "year"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3685,
+      "reconstructed": 3685,
+      "parity": true,
+      "status": "no_eligible_report"
+    },
+    "W11_EXT_02": {
+      "valid": true,
+      "reports": {
+        "28379536": "length_or_pair_overlap",
+        "33376102": "topic",
+        "30026287": "identity",
+        "27190355": "eligible"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3707,
+      "reconstructed": 3707,
+      "parity": true,
+      "status": "selected"
+    },
+    "W11_EXT_03": {
+      "valid": true,
+      "reports": {},
+      "status": "ES6"
+    },
+    "W11_EXT_04": {
+      "valid": true,
+      "reports": {
+        "21482191": "identity",
+        "19776408": "identity",
+        "20368634": "review",
+        "24637126": "identity",
+        "26988747": "review",
+        "30673543": "identity",
+        "15766996": "identity",
+        "21495068": "review"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3959,
+      "reconstructed": 3959,
+      "parity": true,
+      "status": "no_eligible_report"
+    },
+    "W11_EXT_05": {
+      "valid": true,
+      "reports": {
+        "34962151": "length_or_pair_overlap",
+        "42306173": "identity",
+        "39112642": "review",
+        "28449590": "identity",
+        "28118453": "identity",
+        "29650803": "identity",
+        "36108310": "identity",
+        "38489032": "identity"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3215,
+      "reconstructed": 3215,
+      "parity": true,
+      "status": "no_eligible_report"
+    },
+    "W11_EXT_06": {
+      "valid": true,
+      "reports": {
+        "39332901": "review",
+        "38365811": "topic",
+        "40354064": "identity",
+        "38730496": "topic",
+        "41330788": "identity"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3032,
+      "reconstructed": 3032,
+      "parity": true,
+      "status": "no_eligible_report"
+    },
+    "W11_EXT_07": {
+      "valid": true,
+      "reports": {
+        "35956226": "review",
+        "30895178": "review",
+        "33051646": "identity",
+        "40664304": "review",
+        "19174434": "review",
+        "23316301": "identity",
+        "41683321": "review"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3407,
+      "reconstructed": 3407,
+      "parity": true,
+      "status": "no_eligible_report"
+    },
+    "W11_EXT_08": {
+      "valid": true,
+      "reports": {
+        "32294894": "identity",
+        "40426163": "eligible"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3349,
+      "reconstructed": 3349,
+      "parity": true,
+      "status": "selected"
+    },
+    "W11_EXT_09": {
+      "valid": true,
+      "reports": {
+        "38477985": "identity",
+        "39820690": "year",
+        "38477986": "eligible"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3003,
+      "reconstructed": 3003,
+      "parity": true,
+      "status": "selected"
+    },
+    "W11_EXT_10": {
+      "valid": true,
+      "reports": {},
+      "status": "ES6"
+    },
+    "W11_EXT_11": {
+      "valid": true,
+      "reports": {
+        "32207405": "year",
+        "37909885": "year",
+        "38936681": "year",
+        "38329816": "year"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3009,
+      "reconstructed": 3009,
+      "parity": true,
+      "status": "no_eligible_report"
+    },
+    "W11_EXT_12": {
+      "valid": true,
+      "reports": {},
+      "status": "ES6"
+    },
+    "W11_EXT_13": {
+      "valid": true,
+      "reports": {},
+      "status": "ES6"
+    },
+    "W11_EXT_14": {
+      "valid": true,
+      "reports": {
+        "36751339": "year",
+        "41222106": "year",
+        "38528257": "year",
+        "38343072": "year",
+        "33761207": "identity"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3048,
+      "reconstructed": 3048,
+      "parity": true,
+      "status": "no_eligible_report"
+    },
+    "W11_EXT_15": {
+      "valid": true,
+      "reports": {},
+      "status": "ES6"
+    },
+    "W11_EXT_16": {
+      "valid": true,
+      "reports": {},
+      "status": "ES6"
+    },
+    "W11_EXT_17": {
+      "valid": true,
+      "reports": {
+        "10882080": "fewer_than_two_new",
+        "23910663": "identity",
+        "11124901": "identity",
+        "8602224": "identity",
+        "16406070": "eligible"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 2841,
+      "reconstructed": 2841,
+      "parity": true,
+      "status": "selected"
+    },
+    "W11_EXT_18": {
+      "valid": true,
+      "reports": {
+        "37446010": "identity",
+        "11073991": "identity",
+        "30857327": "review",
+        "25329162": "identity",
+        "23358669": "identity",
+        "40130511": "review",
+        "36146752": "review"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3277,
+      "reconstructed": 3277,
+      "parity": true,
+      "status": "no_eligible_report"
+    },
+    "W11_EXT_19": {
+      "valid": true,
+      "reports": {
+        "21418557": "length_or_pair_overlap",
+        "41028711": "topic",
+        "26269578": "identity",
+        "12522249": "fewer_than_two_new",
+        "31387875": "identity",
+        "21765429": "identity",
+        "27992553": "identity",
+        "30050414": "identity",
+        "20557555": "review",
+        "30542318": "eligible"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 3531,
+      "reconstructed": 3531,
+      "parity": true,
+      "status": "selected"
+    },
+    "W11_EXT_20": {
+      "valid": true,
+      "reports": {
+        "26845681": "review",
+        "17074850": "fewer_than_two_new",
+        "37410076": "identity",
+        "31119103": "review",
+        "31658256": "identity",
+        "19276207": "eligible"
+      },
+      "lines": 36,
+      "prior_overlap": [],
+      "history": 2954,
+      "reconstructed": 2954,
+      "parity": true,
+      "status": "selected"
+    },
+    "W11_EXT_21": {
+      "valid": true,
+      "reports": {},
+      "status": "quota_not_screened"
+    },
+    "W11_EXT_22": {
+      "valid": true,
+      "reports": {},
+      "status": "quota_not_screened"
+    },
+    "W11_EXT_23": {
+      "valid": true,
+      "reports": {},
+      "status": "quota_not_screened"
+    },
+    "W11_EXT_24": {
+      "valid": true,
+      "reports": {},
+      "status": "quota_not_screened"
+    }
+  },
+  "cases": {
+    "W11_EXT_02": {
+      "trace_sha256": "0fb2864f954e49b0611c4e7db4cb4b6e09ddbdb4a7f60899d7fd2204be92894f",
+      "pmid": "27190355",
+      "family": [
+        "doi:10.1093/ndt/gfw060",
+        "key:27190355",
+        "pmcid:pmc5837351",
+        "pmid:27190355",
+        "title:tolvaptan suppresses monocyte chemotactic protein 1 excretion in autosomal dominant polycystic kidney disease"
+      ],
+      "visible_documents": [
+        {
+          "key": "28379536",
+          "pmid": "28379536",
+          "pmcid": "PMC6019005",
+          "doi": "10.1093/ndt/gfx043",
+          "title": "Multicenter, open-label, extension trial to evaluate the long-term efficacy and safety of early versus delayed treatment with tolvaptan in autosomal dominant polycystic kidney disease: the TEMPO 4:4 Trial.",
+          "year": 2018,
+          "pub_types": [
+            "Comparative Study",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "52106f8b955f79bd187c0e3726d725c5ec2e589c10f8b4c69edf912812b9ef1a"
+        },
+        {
+          "key": "33376102",
+          "pmid": "33376102",
+          "pmcid": "PMC7792652",
+          "doi": "10.2215/CJN.10250620",
+          "title": "Multicenter Study of Long-Term Safety of Tolvaptan in Later-Stage Autosomal Dominant Polycystic Kidney Disease.",
+          "year": 2020,
+          "pub_types": [
+            "Clinical Trial, Phase III",
+            "Journal Article",
+            "Multicenter Study",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [
+            "NCT02251275"
+          ],
+          "abstract_sha256": "318b8325862d93e9cf0884a20a97d15451b58ac24bf3c64a5a89f2402ca813f5"
+        },
+        {
+          "key": "30026287",
+          "pmid": "30026287",
+          "pmcid": "PMC6086720",
+          "doi": "10.2215/CJN.01520218",
+          "title": "Long-Term Administration of Tolvaptan in Autosomal Dominant Polycystic Kidney Disease.",
+          "year": 2018,
+          "pub_types": [
+            "Clinical Trial",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "677fe78484f84a05eb26b97a4d379413bfb43f90a62e53d451db75779dada2b5"
+        },
+        {
+          "key": "27190355",
+          "pmid": "27190355",
+          "pmcid": "PMC5837351",
+          "doi": "10.1093/ndt/gfw060",
+          "title": "Tolvaptan suppresses monocyte chemotactic protein-1 excretion in autosomal-dominant polycystic kidney disease.",
+          "year": 2017,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "246d2b2528c6adc82d4854ea8723d10d90ac17a8f2eb8b0a5da588b240241eb9"
+        },
+        {
+          "key": "26188764",
+          "pmid": "26188764",
+          "pmcid": "PMC4608984",
+          "doi": "10.1007/s40264-015-0327-3",
+          "title": "Clinical Pattern of Tolvaptan-Associated Liver Injury in Subjects with Autosomal Dominant Polycystic Kidney Disease: Analysis of Clinical Trials Database.",
+          "year": 2015,
+          "pub_types": [
+            "Case Reports",
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "6c59e2c7dda61bcb3618c9a8d8ea187e9a68a6fd3eee1883b1cf7d2977861150"
+        },
+        {
+          "key": "21333426",
+          "pmid": "21333426",
+          "pmcid": null,
+          "doi": "10.1053/j.ajkd.2010.11.029",
+          "title": "Rationale and design of the TEMPO (Tolvaptan Efficacy and Safety in Management of Autosomal Dominant Polycystic Kidney Disease and its Outcomes) 3-4 Study.",
+          "year": 2011,
+          "pub_types": [
+            "Comparative Study",
+            "Controlled Clinical Trial",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "6dbe2a3e864c6b8f2fa76559f1a4c05e4842dc18290e58df12bf493fe01428ef"
+        },
+        {
+          "key": "25663351",
+          "pmid": "25663351",
+          "pmcid": null,
+          "doi": "10.1007/s10157-015-1086-2",
+          "title": "The effect of tolvaptan on autosomal dominant polycystic kidney disease patients: a subgroup analysis of the Japanese patient subset from TEMPO 3:4 trial.",
+          "year": 2015,
+          "pub_types": [
+            "Clinical Trial",
+            "Journal Article"
+          ],
+          "registrations": [
+            "NCT00428948"
+          ],
+          "abstract_sha256": "62732de65dbc697bfc04efa1d41b818d7109b962aa10f1fbad34b0a5ab4e3aab"
+        },
+        {
+          "key": "23121377",
+          "pmid": "23121377",
+          "pmcid": "PMC3760207",
+          "doi": "10.1056/NEJMoa1205511",
+          "title": "Tolvaptan in patients with autosomal dominant polycystic kidney disease.",
+          "year": 2012,
+          "pub_types": [
+            "Clinical Trial, Phase III",
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [
+            "NCT00428948"
+          ],
+          "abstract_sha256": "d8d40644818ba2eb030b00c2f0b0f6cd3dad4f46cc7a520427451fd4b05bc4b9"
+        }
+      ],
+      "other_family_windows": [],
+      "base_emap": {
+        "E1": "28379536#a0",
+        "E2": "28379536#a1",
+        "E3": "28379536#a4",
+        "E4": "28379536#a5",
+        "E5": "28379536#a6",
+        "E6": "28379536#a7",
+        "E7": "28379536#a8",
+        "E8": "28379536#a9",
+        "E9": "28379536#a10",
+        "E10": "28379536#a11",
+        "E11": "33376102#a0",
+        "E12": "33376102#a3",
+        "E13": "33376102#a8",
+        "E14": "33376102#a9",
+        "E15": "33376102#a10",
+        "E16": "33376102#a11",
+        "E17": "33376102#a12",
+        "E18": "33376102#a14",
+        "E19": "33376102#a15",
+        "E20": "33376102#a16",
+        "E21": "30026287#a0",
+        "E22": "30026287#a2",
+        "E23": "30026287#a7",
+        "E24": "30026287#a8",
+        "E25": "30026287#a9",
+        "E26": "27190355#a0",
+        "E27": "27190355#a2",
+        "E28": "27190355#a5",
+        "E29": "27190355#a6",
+        "E30": "27190355#a7",
+        "E31": "27190355#a8",
+        "E32": "27190355#a9",
+        "E33": "PMC4608984:20.s5",
+        "E34": "21333426#a5",
+        "E35": "25663351#a2",
+        "E36": "23121377#a3"
+      },
+      "base_headers": 1,
+      "prior_overlap": [],
+      "repeated_base_lines": [],
+      "trials": false,
+      "registered": false,
+      "anchor": "27190355#a2",
+      "eligible": 3,
+      "pairs": 1,
+      "rejected": {
+        "seen_or_similar": 7
+      },
+      "actions": {
+        "STOP": {
+          "cost": {
+            "prompt_tokens": 3707,
+            "message_chars": 13525,
+            "lexical": 2875,
+            "body_bytes": 14470
+          },
+          "chars": 0,
+          "units": 0,
+          "id": "90ecfa74924a441c1b715085",
+          "body_sha256": "87506b9c82c647002782a7bb6a9330a5913a2b41060848294327335364357e3f",
+          "lines": 0,
+          "header_count": 1,
+          "delta": {
+            "prompt_tokens": 0,
+            "message_chars": 0,
+            "lexical": 0,
+            "body_bytes": 0
+          }
+        },
+        "A": {
+          "paper": "27190355",
+          "sid": "27190355#a4",
+          "index": 4,
+          "start": 678,
+          "end": 827,
+          "text": "METHODS: Treatment group differences of uMCP1 at 0.75, 12, 24 and 36 months were evaluated by ANCOVA with factor of treatment and covariate baseline.",
+          "chars": 149,
+          "units": 30,
+          "cost": {
+            "prompt_tokens": 3831,
+            "message_chars": 13973,
+            "lexical": 2955,
+            "body_bytes": 14928
+          },
+          "eid": "E37",
+          "line_sha256": "d816274ed33a11f85664bc09c2268c58c88648f05c5487532e725a5609ff1a79",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "0487b9347326499dd81409d6",
+          "body_sha256": "96d422cd7f52a6061f36255d1d768bb960591b3bd94098d72eae1eb74ed7023b",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 124,
+            "message_chars": 448,
+            "lexical": 80,
+            "body_bytes": 458
+          }
+        },
+        "B": {
+          "paper": "27190355",
+          "sid": "27190355#a1",
+          "index": 1,
+          "start": 175,
+          "end": 306,
+          "text": "Monocyte chemotactic protein-1 is produced in the kidneys and excreted in the urine (uMCP1) of these patients in increased amounts.",
+          "chars": 131,
+          "units": 25,
+          "cost": {
+            "prompt_tokens": 3820,
+            "message_chars": 13955,
+            "lexical": 2950,
+            "body_bytes": 14910
+          },
+          "eid": "E37",
+          "line_sha256": "aaf242ef87f6cf02ab3ade76e716a90b6c39721be657c01e2f672921e37ad5d8",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "f5138beb049528f41f429636",
+          "body_sha256": "a98d43caaa78ea11e62ba345cc588027cbd4139a390755e2270c35978c9dfb84",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 113,
+            "message_chars": 430,
+            "lexical": 75,
+            "body_bytes": 440
+          }
+        }
+      }
+    },
+    "W11_EXT_08": {
+      "trace_sha256": "950e3bb54b084602e555fa8f24c3daf2d14d1c734222a791af9827c3ff5f77f4",
+      "pmid": "40426163",
+      "family": [
+        "doi:10.1186/s13054-025-05447-y",
+        "key:40426163",
+        "pmcid:pmc12107945",
+        "pmid:40426163",
+        "title:trajectories of fluid management after the initiation of renal replacement therapy in critically ill patients a secondary analysis of the starrt aki trial"
+      ],
+      "visible_documents": [
+        {
+          "key": "32294894",
+          "pmid": "32294894",
+          "pmcid": "PMC7230860",
+          "doi": "10.3390/jcm9041104",
+          "title": "Diagnostics, Risk Factors, Treatment and Outcomes of Acute Kidney Injury in a New Paradigm.",
+          "year": 2020,
+          "pub_types": [
+            "Editorial"
+          ],
+          "registrations": [],
+          "abstract_sha256": "bf723eda053552264faa921f1ea036049dbec7a75758da2e7b1487101b735c92"
+        },
+        {
+          "key": "40426163",
+          "pmid": "40426163",
+          "pmcid": "PMC12107945",
+          "doi": "10.1186/s13054-025-05447-y",
+          "title": "Trajectories of fluid management after the initiation of renal replacement therapy in critically ill patients: a secondary analysis of the STARRT-AKI trial.",
+          "year": 2025,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "7a5998a462e8ac667b87c008c4319a9b33422dbecdb25e9704f0bc84675bcea0"
+        },
+        {
+          "key": "31462203",
+          "pmid": "31462203",
+          "pmcid": null,
+          "doi": null,
+          "title": "Statistical analysis plan for the Standard versus Accelerated Initiation of Renal Replacement Therapy in Acute Kidney Injury (STARRT-AKI) trial.",
+          "year": 2019,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [
+            "NCT02568722"
+          ],
+          "abstract_sha256": "dc1e9dd8d4ebc236ce71b7f9c473f815735cf36016f58ec8cfd3980ed09bb497"
+        },
+        {
+          "key": "29747292",
+          "pmid": "29747292",
+          "pmcid": null,
+          "doi": "10.3760/cma.j.issn.0578-1426.2018.05.010",
+          "title": "[The timing of renal replacement therapy on mortality in patients with acute renal injury: a reanalysis of two recently published randomized control trials].",
+          "year": 2018,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "51119d6de8391af66ec733e48b6d836e998602f139c5a1d7e49bca7a94ee4fb6"
+        },
+        {
+          "key": "26993261",
+          "pmid": "26993261",
+          "pmcid": "PMC4797166",
+          "doi": "10.1186/s13063-016-1249-9",
+          "title": "Early versus late initiation of renal replacement therapy in critically ill patients with acute kidney injury (The ELAIN-Trial): study protocol for a randomized controlled trial.",
+          "year": 2016,
+          "pub_types": [
+            "Comparative Study",
+            "Journal Article",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "88b72a8f1b0a66195255a3735fa0028323b5f60e4f5f740324e209ae5f319e53"
+        },
+        {
+          "key": "27495159",
+          "pmid": "27495159",
+          "pmcid": "PMC4975880",
+          "doi": "10.1186/s13054-016-1424-0",
+          "title": "When to start renal replacement therapy in critically ill patients with acute kidney injury: comment on AKIKI and ELAIN.",
+          "year": 2016,
+          "pub_types": [
+            "Editorial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "368d68626df2d702e4288052facfe0e4f0cfc9f18ce4bb28f58a6d215d8cfd16"
+        },
+        {
+          "key": "32668114",
+          "pmid": "32668114",
+          "pmcid": null,
+          "doi": "10.1056/NEJMoa2000741",
+          "title": "Timing of Initiation of Renal-Replacement Therapy in Acute Kidney Injury.",
+          "year": 2020,
+          "pub_types": [
+            "Journal Article",
+            "Multicenter Study",
+            "Randomized Controlled Trial",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [
+            "NCT02568722"
+          ],
+          "abstract_sha256": "c8fea989b537ed34a7d64a0e4adc32b49f13f415002803d16e5ced4920dc8b8d"
+        },
+        {
+          "key": "36008827",
+          "pmid": "36008827",
+          "pmcid": "PMC9404618",
+          "doi": "10.1186/s13054-022-04120-y",
+          "title": "A Bayesian reanalysis of the Standard versus Accelerated Initiation of Renal-Replacement Therapy in Acute Kidney Injury (STARRT-AKI) trial.",
+          "year": 2022,
+          "pub_types": [
+            "Journal Article",
+            "Randomized Controlled Trial"
+          ],
+          "registrations": [],
+          "abstract_sha256": "2020fe3f2a594ac241244ec1dcbe81ba97efd40473a267df56d879e695daa1cb"
+        },
+        {
+          "key": "34757994",
+          "pmid": "34757994",
+          "pmcid": null,
+          "doi": "10.1097/MCC.0000000000000891",
+          "title": "Timing of renal-replacement therapy in intensive care unit-related acute kidney injury.",
+          "year": 2021,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "4aba56cd0492efaecf630034eda9eeead7172bc6524c8b0c8b9f31dc7614c425"
+        },
+        {
+          "key": "33915551",
+          "pmid": "33915551",
+          "pmcid": null,
+          "doi": "10.1159/000515129",
+          "title": "Early versus Late Initiation of Renal Replacement Therapy: Have We Reached the Consensus? An Updated Meta-Analysis.",
+          "year": 2021,
+          "pub_types": [
+            "Journal Article",
+            "Meta-Analysis",
+            "Systematic Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "5aaa7a3c35801d4e7c8defc94fffbd5886b241e9e266d92893948577aa894d45"
+        }
+      ],
+      "other_family_windows": [],
+      "base_emap": {
+        "E1": "32294894#a0",
+        "E2": "32294894#a1",
+        "E3": "32294894#a2",
+        "E4": "32294894#a3",
+        "E5": "32294894#a4",
+        "E6": "32294894#a5",
+        "E7": "32294894#a6",
+        "E8": "PMC7230860:30.s3",
+        "E9": "40426163#a0",
+        "E10": "40426163#a3",
+        "E11": "40426163#a7",
+        "E12": "40426163#a8",
+        "E13": "40426163#a9",
+        "E14": "40426163#a10",
+        "E15": "40426163#a11",
+        "E16": "PMC12107945:5.s0",
+        "E17": "31462203#a0",
+        "E18": "31462203#a1",
+        "E19": "31462203#a4",
+        "E20": "31462203#a5",
+        "E21": "31462203#a6",
+        "E22": "31462203#a7",
+        "E23": "31462203#a8",
+        "E24": "31462203#a9",
+        "E25": "31462203#a10",
+        "E26": "31462203#a11",
+        "E27": "29747292#a0",
+        "E28": "29747292#a1",
+        "E29": "29747292#a2",
+        "E30": "26993261#a1",
+        "E31": "27495159#a0",
+        "E32": "27495159#a2",
+        "E33": "32668114#a10",
+        "E34": "36008827#a1",
+        "E35": "34757994#a3",
+        "E36": "33915551#a0"
+      },
+      "base_headers": 1,
+      "prior_overlap": [],
+      "repeated_base_lines": [],
+      "trials": false,
+      "registered": false,
+      "anchor": "40426163#a10",
+      "eligible": 5,
+      "pairs": 5,
+      "rejected": {
+        "seen_or_similar": 7
+      },
+      "actions": {
+        "STOP": {
+          "cost": {
+            "prompt_tokens": 3349,
+            "message_chars": 14762,
+            "lexical": 2817,
+            "body_bytes": 15684
+          },
+          "chars": 0,
+          "units": 0,
+          "id": "f152661da1133fcf9b83479b",
+          "body_sha256": "d4e2c30110fe9d9aa0f884a02d1a43d98e66c0e67c7f6b06ac1ca39ed1465e61",
+          "lines": 0,
+          "header_count": 1,
+          "delta": {
+            "prompt_tokens": 0,
+            "message_chars": 0,
+            "lexical": 0,
+            "body_bytes": 0
+          }
+        },
+        "A": {
+          "paper": "40426163",
+          "sid": "40426163#a5",
+          "index": 5,
+          "start": 988,
+          "end": 1188,
+          "text": "We modeled the trajectory of fluid parameters using spline functions and used latent trajectory analysis methods to identify predominant trajectories to compare patients' characteristics and outcomes.",
+          "chars": 200,
+          "units": 28,
+          "cost": {
+            "prompt_tokens": 3440,
+            "message_chars": 15205,
+            "lexical": 2895,
+            "body_bytes": 16137
+          },
+          "eid": "E37",
+          "line_sha256": "2594dd99bdeeafd12580a540e4effbe9350c9cbacd6e7aaabed700b8b9e5abab",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "7208d90043814c4c528e7d3d",
+          "body_sha256": "2a0e32b6f66c26e061c7a2338c45a734bf89772d92690877ad969f96757692d5",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 91,
+            "message_chars": 443,
+            "lexical": 78,
+            "body_bytes": 453
+          }
+        },
+        "B": {
+          "paper": "40426163",
+          "sid": "40426163#a4",
+          "index": 4,
+          "start": 786,
+          "end": 987,
+          "text": "Cumulative fluid balance (CFB) following RRT initiation and daily net ultrafiltration (NUF) adjusted for body weight during the first 7 days after initiation of RRT were the main independent exposures.",
+          "chars": 201,
+          "units": 35,
+          "cost": {
+            "prompt_tokens": 3455,
+            "message_chars": 15206,
+            "lexical": 2902,
+            "body_bytes": 16138
+          },
+          "eid": "E37",
+          "line_sha256": "dbc332f98392e947e2160d134f8a97d32ba45cecf84e0a371bd9d629ab1d633e",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "c2cf1589b4d54a284e2cd4bd",
+          "body_sha256": "8c81c977fe2c79cdea56abf2b3bc2168b588d437ef0236c062095109425d9e19",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 106,
+            "message_chars": 444,
+            "lexical": 85,
+            "body_bytes": 454
+          }
+        }
+      }
+    },
+    "W11_EXT_09": {
+      "trace_sha256": "3c9743f80a0b9d7a8d7ee5b00855aa645966be98859c04bf275994ba6fd30c31",
+      "pmid": "38477986",
+      "family": [
+        "NCT04144738",
+        "doi:10.1056/nejmoa2310336",
+        "key:38477986",
+        "pmid:38477986",
+        "title:next generation multitarget stool dna test for colorectal cancer screening"
+      ],
+      "visible_documents": [
+        {
+          "key": "38477985",
+          "pmid": "38477985",
+          "pmcid": null,
+          "doi": "10.1056/NEJMoa2304714",
+          "title": "A Cell-free DNA Blood-Based Test for Colorectal Cancer Screening.",
+          "year": 2024,
+          "pub_types": [
+            "Journal Article",
+            "Validation Study",
+            "Research Support, N.I.H., Extramural",
+            "Observational Study"
+          ],
+          "registrations": [
+            "NCT04136002"
+          ],
+          "abstract_sha256": "183923328bfab6707489a30304e1bd582cb6d0bb468e9c4988603779b9d7eb36"
+        },
+        {
+          "key": "39820690",
+          "pmid": "39820690",
+          "pmcid": "PMC11739995",
+          "doi": "10.1001/jamanetworkopen.2024.54938",
+          "title": "Cost-Effectiveness of Noninvasive Colorectal Cancer Screening in Community Clinics.",
+          "year": 2025,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "97a49eb4c21919b46bc6e6e1b04d8dbf074e6d76cc6f9133d313e2b56537a102"
+        },
+        {
+          "key": "38477986",
+          "pmid": "38477986",
+          "pmcid": null,
+          "doi": "10.1056/NEJMoa2310336",
+          "title": "Next-Generation Multitarget Stool DNA Test for Colorectal Cancer Screening.",
+          "year": 2024,
+          "pub_types": [
+            "Comparative Study",
+            "Journal Article",
+            "Observational Study"
+          ],
+          "registrations": [
+            "NCT04144738"
+          ],
+          "abstract_sha256": "10f7834cacdedea0b84f8571c31493d415254a3dbd31c54e2e5c92cfe1b48177"
+        },
+        {
+          "key": "40379061",
+          "pmid": "40379061",
+          "pmcid": null,
+          "doi": "10.1016/j.amepre.2025.107654",
+          "title": "Multi-Target Stool DNA and the Fecal Immunochemical Test: A Systematic Review and Meta-Analysis on Test Performances.",
+          "year": 2025,
+          "pub_types": [
+            "Journal Article",
+            "Systematic Review",
+            "Meta-Analysis",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "899afa6c8f50eea2f1eeacb111e9d2b97593166a30f5d329d8e056c65a375bc2"
+        },
+        {
+          "key": "42200475",
+          "pmid": "42200475",
+          "pmcid": null,
+          "doi": "10.1002/cncr.70428",
+          "title": "Blood-based cell-free DNA and multitarget stool RNA screening tests to detect colorectal cancer: A systematic review.",
+          "year": 2026,
+          "pub_types": [
+            "Journal Article",
+            "Systematic Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "3442cd18df57ba67526928b833cb649084917d1eb467ef6283b779bbc9034f09"
+        }
+      ],
+      "other_family_windows": [],
+      "base_emap": {
+        "E1": "38477985#a3",
+        "E2": "38477985#a4",
+        "E3": "38477985#a6",
+        "E4": "38477985#a7",
+        "E5": "38477985#a8",
+        "E6": "38477985#a9",
+        "E7": "38477985#a10",
+        "E8": "38477985#a11",
+        "E9": "38477985#a12",
+        "E10": "39820690#a0",
+        "E11": "39820690#a4",
+        "E12": "39820690#a7",
+        "E13": "39820690#a8",
+        "E14": "39820690#a9",
+        "E15": "39820690#a10",
+        "E16": "39820690#a11",
+        "E17": "38477986#a11",
+        "E18": "40379061#a2",
+        "E19": "40379061#a4",
+        "E20": "40379061#a5",
+        "E21": "40379061#a6",
+        "E22": "40379061#a7",
+        "E23": "40379061#a8",
+        "E24": "40379061#a9",
+        "E25": "40379061#a10",
+        "E26": "40379061#a11",
+        "E27": "40379061#a12",
+        "E28": "42200475#a0",
+        "E29": "42200475#a4",
+        "E30": "42200475#a8",
+        "E31": "42200475#a9",
+        "E32": "42200475#a10",
+        "E33": "42200475#a11",
+        "E34": "42200475#a12",
+        "E35": "42200475#a13",
+        "E36": "42200475#a14"
+      },
+      "base_headers": 1,
+      "prior_overlap": [],
+      "repeated_base_lines": [],
+      "trials": false,
+      "registered": false,
+      "anchor": "38477986#a11",
+      "eligible": 10,
+      "pairs": 8,
+      "rejected": {
+        "seen_or_similar": 2,
+        "line_budget": 1
+      },
+      "actions": {
+        "STOP": {
+          "cost": {
+            "prompt_tokens": 3003,
+            "message_chars": 12193,
+            "lexical": 2437,
+            "body_bytes": 13094
+          },
+          "chars": 0,
+          "units": 0,
+          "id": "74f44db7bf8ee47e6e4b19a1",
+          "body_sha256": "29c91ae08a7723717e27e2936015ce291196567f45c9150db633c42043d00e07",
+          "lines": 0,
+          "header_count": 1,
+          "delta": {
+            "prompt_tokens": 0,
+            "message_chars": 0,
+            "lexical": 0,
+            "body_bytes": 0
+          }
+        },
+        "A": {
+          "paper": "38477986",
+          "sid": "38477986#a9",
+          "index": 9,
+          "start": 2015,
+          "end": 2226,
+          "text": "As compared with FIT, the next-generation test had superior sensitivity for colorectal cancer (P<0.001) and for advanced precancerous lesions (P<0.001) but had lower specificity for advanced neoplasia (P<0.001).",
+          "chars": 211,
+          "units": 50,
+          "cost": {
+            "prompt_tokens": 3118,
+            "message_chars": 12604,
+            "lexical": 2527,
+            "body_bytes": 13515
+          },
+          "eid": "E37",
+          "line_sha256": "08067950efd876a3909cad86995f6069d89a7d2330f5ec8c38a704117e801d7e",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "3e2605ab3b87d612b219ccb5",
+          "body_sha256": "a0a3b3a9c358b76d7989f57578f0c277f991e7c8bac7fb99f838584aec36d318",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 115,
+            "message_chars": 411,
+            "lexical": 90,
+            "body_bytes": 421
+          }
+        },
+        "B": {
+          "paper": "38477986",
+          "sid": "38477986#a7",
+          "index": 7,
+          "start": 1532,
+          "end": 1712,
+          "text": "Sensitivity for advanced precancerous lesions was 43.4% (95% CI, 41.3 to 45.6), and specificity for nonneoplastic findings or negative colonoscopy was 92.7% (95% CI, 92.2 to 93.1).",
+          "chars": 180,
+          "units": 51,
+          "cost": {
+            "prompt_tokens": 3129,
+            "message_chars": 12573,
+            "lexical": 2528,
+            "body_bytes": 13484
+          },
+          "eid": "E37",
+          "line_sha256": "f0710fe7893d3cf2aba50983f61c8905a33a32b99292e67d3278b922e65efbb1",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "3cf5785dc7505200de3a1e4f",
+          "body_sha256": "bb96b9e6c5f54762081a7be481c69faed75baff8434f9a6a146a7d15906356fe",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 126,
+            "message_chars": 380,
+            "lexical": 91,
+            "body_bytes": 390
+          }
+        }
+      }
+    },
+    "W11_EXT_17": {
+      "trace_sha256": "12ec9521ca8e331c39b929183b8f20616527a17befd12dd74bbd3d9a8d51ba6a",
+      "pmid": "16406070",
+      "family": [
+        "doi:10.1016/j.jmb.2005.12.007",
+        "key:16406070",
+        "pmid:16406070",
+        "title:the solution structure of the native k50 bicoid homeodomain bound to the consensus taatcc dna binding site"
+      ],
+      "visible_documents": [
+        {
+          "key": "10882080",
+          "pmid": "10882080",
+          "pmcid": null,
+          "doi": "10.1016/s1097-2765(00)80434-7",
+          "title": "Homeodomain position 54 specifies transcriptional versus translational control by Bicoid.",
+          "year": 2000,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "9485f0d9fbef66e407ee1688c2a5b391e34f9c980bc4b8dce67e48117bbc33b4"
+        },
+        {
+          "key": "23910663",
+          "pmid": "23910663",
+          "pmcid": null,
+          "doi": "10.1016/j.cub.2013.06.041",
+          "title": "MicroRNAs act as cofactors in bicoid-mediated translational repression.",
+          "year": 2013,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "b0a1e0d6c068967802e82b2cd8de84af8077099997006732b426bb0380070796"
+        },
+        {
+          "key": "11124901",
+          "pmid": "11124901",
+          "pmcid": null,
+          "doi": "10.1006/jmbi.2000.4287",
+          "title": "Isolation of mutations that disrupt cooperative DNA binding by the Drosophila bicoid protein.",
+          "year": 2001,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "31d94aaeba44856c39628691fd0b72995f3f0b3f522bf42ab65bd959e3de34d1"
+        },
+        {
+          "key": "8602224",
+          "pmid": "8602224",
+          "pmcid": null,
+          "doi": "10.1038/379746a0",
+          "title": "RNA binding and translational suppression by bicoid.",
+          "year": 1996,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "11ac8ee27dfcbb43b4e7a7755e2b54250c0d92d063d48bf41a1ad9d2df4b1f25"
+        },
+        {
+          "key": "16406070",
+          "pmid": "16406070",
+          "pmcid": null,
+          "doi": "10.1016/j.jmb.2005.12.007",
+          "title": "The solution structure of the native K50 Bicoid homeodomain bound to the consensus TAATCC DNA-binding site.",
+          "year": 2006,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "ab57c456704767c8294bf4cee16d038b789c7465557b495b7749b9152bdeabcc"
+        },
+        {
+          "key": "8805294",
+          "pmid": "8805294",
+          "pmcid": null,
+          "doi": "10.1016/s0960-9822(02)00591-2",
+          "title": "Drosophila development: homeodomains and translational control.",
+          "year": 1996,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "e5efdd8187d463d67265c156aaf02b8ab7661e76a584182b4776dcf5f42ca145"
+        },
+        {
+          "key": "30298815",
+          "pmid": "30298815",
+          "pmcid": "PMC6177261",
+          "doi": "10.7554/eLife.34594",
+          "title": "Ancient mechanisms for the evolution of the bicoid homeodomain's function in fly development.",
+          "year": 2018,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "a19cfa17bfd751d47071d6adf5d70a7c8fad8f25461c572b144dccd3c7e0a829"
+        },
+        {
+          "key": "7909358",
+          "pmid": "7909358",
+          "pmcid": "PMC358702",
+          "doi": "10.1128/mcb.14.5.3364-3375.1994",
+          "title": "Specific DNA recognition and intersite spacing are critical for action of the bicoid morphogen.",
+          "year": 1994,
+          "pub_types": [
+            "Comparative Study",
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "0a1ae04d77255b1543310df484a8ba7e0252b2253a3e84a7698e7447d4dbabb4"
+        },
+        {
+          "key": "8602214",
+          "pmid": "8602214",
+          "pmcid": null,
+          "doi": "10.1038/379694a0",
+          "title": "RNA recognition and translational regulation by a homeodomain protein.",
+          "year": 1996,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "b4b5ac6466dca29a55c53d76c9d02221cb8425f6bdf5050da5ce87acd616cdb3"
+        }
+      ],
+      "other_family_windows": [],
+      "base_emap": {
+        "E1": "10882080#a0",
+        "E2": "10882080#a1",
+        "E3": "10882080#a2",
+        "E4": "10882080#a3",
+        "E5": "10882080#a4",
+        "E6": "10882080#a5",
+        "E7": "23910663#a0",
+        "E8": "23910663#a2",
+        "E9": "23910663#a3",
+        "E10": "23910663#a4",
+        "E11": "23910663#a5",
+        "E12": "23910663#a6",
+        "E13": "23910663#a7",
+        "E14": "23910663#a8",
+        "E15": "23910663#a9",
+        "E16": "11124901#a0",
+        "E17": "11124901#a1",
+        "E18": "11124901#a3",
+        "E19": "11124901#a4",
+        "E20": "11124901#a5",
+        "E21": "11124901#a6",
+        "E22": "11124901#a7",
+        "E23": "11124901#a8",
+        "E24": "11124901#a9",
+        "E25": "8602224#a0",
+        "E26": "8602224#a1",
+        "E27": "8602224#a2",
+        "E28": "8602224#a3",
+        "E29": "8602224#a4",
+        "E30": "8602224#a5",
+        "E31": "16406070#a1",
+        "E32": "16406070#a3",
+        "E33": "8805294#a1",
+        "E34": "PMC6177261:27.s3",
+        "E35": "7909358#a4",
+        "E36": "8602214#a2"
+      },
+      "base_headers": 1,
+      "prior_overlap": [],
+      "repeated_base_lines": [],
+      "trials": false,
+      "registered": false,
+      "anchor": "16406070#a1",
+      "eligible": 5,
+      "pairs": 2,
+      "rejected": {
+        "seen_or_similar": 3
+      },
+      "actions": {
+        "STOP": {
+          "cost": {
+            "prompt_tokens": 2841,
+            "message_chars": 12123,
+            "lexical": 2351,
+            "body_bytes": 13043
+          },
+          "chars": 0,
+          "units": 0,
+          "id": "52169409da8029f2f5d2fe7b",
+          "body_sha256": "9d6158252d48a7cca705a632bc3c276492548ffdcaebef8254f1aa2d488d1ca5",
+          "lines": 0,
+          "header_count": 1,
+          "delta": {
+            "prompt_tokens": 0,
+            "message_chars": 0,
+            "lexical": 0,
+            "body_bytes": 0
+          }
+        },
+        "A": {
+          "paper": "16406070",
+          "sid": "16406070#a7",
+          "index": 7,
+          "start": 1300,
+          "end": 1390,
+          "text": "This finding is supportive of the adaptive-recognition theory of protein-DNA interactions.",
+          "chars": 90,
+          "units": 16,
+          "cost": {
+            "prompt_tokens": 2930,
+            "message_chars": 12462,
+            "lexical": 2428,
+            "body_bytes": 13392
+          },
+          "eid": "E37",
+          "line_sha256": "d5ace4716f3bb8be50a5a0d687ec5fbfba7e088800fe2f37f871b51d6bf4f5a0",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "cd9a4ba386054f6ebc5737b3",
+          "body_sha256": "27311c7b99dc534c9ee90eb607f3ccdb17635068bdfe8bfc15e2cf96240bba0c",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 89,
+            "message_chars": 339,
+            "lexical": 77,
+            "body_bytes": 349
+          }
+        },
+        "B": {
+          "paper": "16406070",
+          "sid": "16406070#a4",
+          "index": 4,
+          "start": 851,
+          "end": 926,
+          "text": "Bcd is the only known homeodomain with the K50/R54 combination of residues.",
+          "chars": 75,
+          "units": 15,
+          "cost": {
+            "prompt_tokens": 2935,
+            "message_chars": 12447,
+            "lexical": 2427,
+            "body_bytes": 13377
+          },
+          "eid": "E37",
+          "line_sha256": "9874a1b3993cdc057520acb346cf5a15652b3a1a61c0d6a8df04bde0a9934c6e",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "6ede7da16797dc34879fc31f",
+          "body_sha256": "26ea45635d492ca6d24eebd120e8d12feb49c6942f1e10b31c27e6c67266d3f2",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 94,
+            "message_chars": 324,
+            "lexical": 76,
+            "body_bytes": 334
+          }
+        }
+      }
+    },
+    "W11_EXT_19": {
+      "trace_sha256": "12a37fdb7acabba5143dca1db0b50bb4a4964e6724bc0422860c2d6a1c07c527",
+      "pmid": "30542318",
+      "family": [
+        "doi:10.3389/fneur.2018.01000",
+        "key:30542318",
+        "pmcid:pmc6277788",
+        "pmid:30542318",
+        "title:immunotoxin induced ablation of the intrinsically photosensitive retinal ganglion cells in rhesus monkeys"
+      ],
+      "visible_documents": [
+        {
+          "key": "21418557",
+          "pmid": "21418557",
+          "pmcid": "PMC3070623",
+          "doi": "10.1186/1749-8104-6-8",
+          "title": "Development of melanopsin-based irradiance detecting circuitry.",
+          "year": 2011,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "d1927922d30cf4e6d0f26d044ca7da05aef5bbd2c1a1cd352050e6228ce54eb9"
+        },
+        {
+          "key": "41028711",
+          "pmid": "41028711",
+          "pmcid": "PMC12484735",
+          "doi": "10.1038/s41467-025-63675-w",
+          "title": "Genetic tuning of retinal ganglion cell subtype identity to drive visual behavior.",
+          "year": 2025,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "18aa6c759b06b0d279a42e6bf906dce821f53caf1a338a31f595e179d729b086"
+        },
+        {
+          "key": "26269578",
+          "pmid": "26269578",
+          "pmcid": "PMC4603936",
+          "doi": "10.1091/mbc.E15-05-0288",
+          "title": "RdgB2 is required for dim-light input into intrinsically photosensitive retinal ganglion cells.",
+          "year": 2015,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "76d23894caced285a6047c5891ab13f9440cff92de7ee138482e36cc1b7e5735"
+        },
+        {
+          "key": "12522249",
+          "pmid": "12522249",
+          "pmcid": null,
+          "doi": "10.1126/science.1077293",
+          "title": "Diminished pupillary light reflex at high irradiances in melanopsin-knockout mice.",
+          "year": 2003,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "1d56e52799532038f4fa7db9cfc33ae2d4e0bf99f5f73da93c9bb7aa803379ec"
+        },
+        {
+          "key": "31387875",
+          "pmid": "31387875",
+          "pmcid": "PMC6712207",
+          "doi": "10.1523/ENEURO.0022-19.2019",
+          "title": "Transcriptomic Signatures of Postnatal and Adult Intrinsically Photosensitive Ganglion Cells.",
+          "year": 2019,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "3a91f3f0b23b5d6b9b31122e58edb1ee083eaedec8e48b51c80e3bd77b1a619e"
+        },
+        {
+          "key": "21765429",
+          "pmid": "21765429",
+          "pmcid": "PMC3150726",
+          "doi": "10.1038/nature10206",
+          "title": "Photoentrainment and pupillary light reflex are mediated by distinct populations of ipRGCs.",
+          "year": 2011,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "c5552bdcb4d85987d6ddd2e206942b25ac52948efdf535027c3a0d3d3f8f7a51"
+        },
+        {
+          "key": "27992553",
+          "pmid": "27992553",
+          "pmcid": "PMC5161485",
+          "doi": "10.1371/journal.pone.0168651",
+          "title": "Intrinsically Photosensitive Retinal Ganglion Cells (ipRGCs) Are Necessary for Light Entrainment of Peripheral Clocks.",
+          "year": 2016,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "44dddf2935feb70c19857aa7c90b5076afea4fabd73fc876d97e259c609bffb1"
+        },
+        {
+          "key": "30050414",
+          "pmid": "30050414",
+          "pmcid": "PMC6052130",
+          "doi": "10.3389/fncel.2018.00203",
+          "title": "The Roles of Rods, Cones, and Melanopsin in Photoresponses of M4 Intrinsically Photosensitive Retinal Ganglion Cells (ipRGCs) and Optokinetic Visual Behavior.",
+          "year": 2018,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "8ac2fbd46f7eb3aab7b86bc488a536d5683deab34c88b0595d9d89a681c2fff6"
+        },
+        {
+          "key": "20557555",
+          "pmid": "20557555",
+          "pmcid": null,
+          "doi": "10.1111/j.1444-0938.2010.00479.x",
+          "title": "Intrinsically photosensitive melanopsin retinal ganglion cell contributions to the pupillary light reflex and circadian rhythm.",
+          "year": 2010,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "aceb4ddbadfe107cf0f59869b9143e024c21e4b273d547614307e85762d5ff78"
+        },
+        {
+          "key": "30542318",
+          "pmid": "30542318",
+          "pmcid": "PMC6277788",
+          "doi": "10.3389/fneur.2018.01000",
+          "title": "Immunotoxin-Induced Ablation of the Intrinsically Photosensitive Retinal Ganglion Cells in Rhesus Monkeys.",
+          "year": 2018,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "b1f495046dfce06380b5d19526cfc6b93dcfa6b9a2ddf1836a699cf81e29f425"
+        },
+        {
+          "key": "33429857",
+          "pmid": "33429857",
+          "pmcid": "PMC7826825",
+          "doi": "10.3390/ijms22020554",
+          "title": "Endogenous Opioid Signaling in the Mouse Retina Modulates Pupillary Light Reflex.",
+          "year": 2021,
+          "pub_types": [
+            "Journal Article"
+          ],
+          "registrations": [],
+          "abstract_sha256": "10138ad70a93a08f340f6632e77c8b85c2abbfb3eda9a3f4b4b02fd662ecfa80"
+        },
+        {
+          "key": "37937828",
+          "pmid": "37937828",
+          "pmcid": "PMC10712949",
+          "doi": "10.7554/eLife.80749",
+          "title": "Melanopsin activates divergent phototransduction pathways in intrinsically photosensitive retinal ganglion cell subtypes.",
+          "year": 2023,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ],
+          "registrations": [],
+          "abstract_sha256": "dcd2e510555a7b2000e2a9090528249468b14176cb935f7495b3f4d6b4630600"
+        },
+        {
+          "key": "32491960",
+          "pmid": "32491960",
+          "pmcid": null,
+          "doi": "10.1146/annurev-vision-030320-041239",
+          "title": "Can We See with Melanopsin?",
+          "year": 2020,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, Non-U.S. Gov't",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "2eb4cf02a6d7360bba35d1eec32d9a8b392aa9ff3fe0473bcda7371cf0e33a62"
+        },
+        {
+          "key": "26035379",
+          "pmid": "26035379",
+          "pmcid": "PMC4527279",
+          "doi": "10.1242/dmm.018176",
+          "title": "Phenotypic and functional characterization of Bst+/- mouse retina.",
+          "year": 2015,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "aa72c92eb55940b3109802d76984479aadb951970d919c14d91d8f04f2864f9b"
+        }
+      ],
+      "other_family_windows": [],
+      "base_emap": {
+        "E1": "21418557#a1",
+        "E2": "21418557#a2",
+        "E3": "21418557#a4",
+        "E4": "21418557#a5",
+        "E5": "21418557#a6",
+        "E6": "21418557#a7",
+        "E7": "41028711#a0",
+        "E8": "41028711#a1",
+        "E9": "41028711#a2",
+        "E10": "41028711#a3",
+        "E11": "41028711#a4",
+        "E12": "41028711#a5",
+        "E13": "PMC12484735:2.s3",
+        "E14": "26269578#a0",
+        "E15": "26269578#a1",
+        "E16": "26269578#a2",
+        "E17": "26269578#a3",
+        "E18": "26269578#a4",
+        "E19": "26269578#a5",
+        "E20": "26269578#a6",
+        "E21": "26269578#a7",
+        "E22": "PMC4603936:2.s2",
+        "E23": "12522249#a0",
+        "E24": "12522249#a1",
+        "E25": "12522249#a2",
+        "E26": "31387875#a0",
+        "E27": "PMC6712207:5.s4",
+        "E28": "21765429#a1",
+        "E29": "27992553#a7",
+        "E30": "PMC6052130:50.s3",
+        "E31": "20557555#a0",
+        "E32": "30542318#a0",
+        "E33": "PMC7826825:2.s5",
+        "E34": "37937828#a0",
+        "E35": "32491960#a1",
+        "E36": "PMC4527279:4.s3"
+      },
+      "base_headers": 1,
+      "prior_overlap": [],
+      "repeated_base_lines": [],
+      "trials": false,
+      "registered": false,
+      "anchor": "30542318#a0",
+      "eligible": 15,
+      "pairs": 15,
+      "rejected": {
+        "seen_or_similar": 1
+      },
+      "actions": {
+        "STOP": {
+          "cost": {
+            "prompt_tokens": 3531,
+            "message_chars": 14619,
+            "lexical": 2694,
+            "body_bytes": 15557
+          },
+          "chars": 0,
+          "units": 0,
+          "id": "8230103ddbb07c2daa901f23",
+          "body_sha256": "08caf59a9028e0fbf460f40361d7d1f91cf50edb1b85b66c942b925fd05280d2",
+          "lines": 0,
+          "header_count": 1,
+          "delta": {
+            "prompt_tokens": 0,
+            "message_chars": 0,
+            "lexical": 0,
+            "body_bytes": 0
+          }
+        },
+        "A": {
+          "paper": "30542318",
+          "sid": "30542318#a14",
+          "index": 14,
+          "start": 2040,
+          "end": 2238,
+          "text": "Conclusion: Findings demonstrated that the OPN4 macaque immunotoxin was specific for ipRGCs, and induced a graded reduction in the PLR, as well as, in ipRGC-driven pupil response with concentration.",
+          "chars": 198,
+          "units": 36,
+          "cost": {
+            "prompt_tokens": 3636,
+            "message_chars": 14991,
+            "lexical": 2763,
+            "body_bytes": 15939
+          },
+          "eid": "E37",
+          "line_sha256": "5894e4bf0de385dcf0ade457d5c5daf42b7d925e8fbcdcfef53899fa6af688ab",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "67d2707e63371fa0fa32e463",
+          "body_sha256": "6ac1b8164697653a670d287e6aea7c0894fea35e7409dcf09ed0ebca456965b3",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 105,
+            "message_chars": 372,
+            "lexical": 69,
+            "body_bytes": 382
+          }
+        },
+        "B": {
+          "paper": "30542318",
+          "sid": "30542318#a4",
+          "index": 4,
+          "start": 709,
+          "end": 872,
+          "text": "The pupillary light reflex (PLR), the ipRGC-driven post illumination pupil response (PIPR), and electroretinograms (ERGs) were recorded before and after injection.",
+          "chars": 163,
+          "units": 32,
+          "cost": {
+            "prompt_tokens": 3627,
+            "message_chars": 14956,
+            "lexical": 2759,
+            "body_bytes": 15904
+          },
+          "eid": "E37",
+          "line_sha256": "37dcf5110a0390d32d8cb5004635ddeca63d8fb27f91306bd3e61e379f7e355a",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "7a82115aaf7343ae00a45495",
+          "body_sha256": "07338382908a530ce6872c08c7e020ddc4a486f1ed200963542f2c1c7d95e99e",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 96,
+            "message_chars": 337,
+            "lexical": 65,
+            "body_bytes": 347
+          }
+        }
+      }
+    },
+    "W11_EXT_20": {
+      "trace_sha256": "d1fd826a584cdffe8d3e366f679aa4f39f4ea05d845f56db9dfb6aea424fd6c3",
+      "pmid": "19276207",
+      "family": [
+        "doi:10.1093/nar/gkp121",
+        "key:19276207",
+        "pmcid:pmc2677876",
+        "pmid:19276207",
+        "title:regulatory targets of quorum sensing in vibrio cholerae evidence for two distinct hapr binding motifs"
+      ],
+      "visible_documents": [
+        {
+          "key": "26845681",
+          "pmid": "26845681",
+          "pmcid": "PMC4741415",
+          "doi": "10.1371/journal.pntd.0004330",
+          "title": "Vibrio cholerae Biofilms and Cholera Pathogenesis.",
+          "year": 2016,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "39ab03b1b384002a95b130bb66bd90ff8bd0ba4501497c3df0a547b18d526400"
+        },
+        {
+          "key": "17074850",
+          "pmid": "17074850",
+          "pmcid": "PMC1828391",
+          "doi": "10.1128/IAI.01190-06",
+          "title": "Temporal quorum-sensing induction regulates Vibrio cholerae biofilm architecture.",
+          "year": 2007,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "9be46a662f7ab8ad0afcea3d624cc0dc0fb687a96ce088a10c0517cab79a197d"
+        },
+        {
+          "key": "37410076",
+          "pmid": "37410076",
+          "pmcid": "PMC10328515",
+          "doi": "10.7554/eLife.86699",
+          "title": "A simple mechanism for integration of quorum sensing and cAMP signalling in Vibrio cholerae.",
+          "year": 2023,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "66da191d34fd7b6a134e7cbbc44deb20b7413d6db4e2f8438c732bb2a52be055"
+        },
+        {
+          "key": "31119103",
+          "pmid": "31119103",
+          "pmcid": "PMC6504787",
+          "doi": "10.3389/fcimb.2019.00131",
+          "title": "Vibrio Flagellar Synthesis.",
+          "year": 2019,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Review"
+          ],
+          "registrations": [],
+          "abstract_sha256": "47aa6294239cc944a4f94de4154e91646a32c49f740d032c788fa8c8f5ee6c54"
+        },
+        {
+          "key": "31658256",
+          "pmid": "31658256",
+          "pmcid": "PMC6855506",
+          "doi": "10.1371/journal.pgen.1008362",
+          "title": "The quorum sensing transcription factor AphA directly regulates natural competence in Vibrio cholerae.",
+          "year": 2019,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "2ce4b77fdb2bec16de5f4aa18c2ef0ba4ef6e2aac5dada8ab4cb0750aa2be6bb"
+        },
+        {
+          "key": "19276207",
+          "pmid": "19276207",
+          "pmcid": "PMC2677876",
+          "doi": "10.1093/nar/gkp121",
+          "title": "Regulatory targets of quorum sensing in Vibrio cholerae: evidence for two distinct HapR-binding motifs.",
+          "year": 2009,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "b367cefd827a4791753afcec6945e45f120fbe1c0e535255dcdf508537788019"
+        },
+        {
+          "key": "18606988",
+          "pmid": "18606988",
+          "pmcid": "PMC2474479",
+          "doi": "10.1073/pnas.0802241105",
+          "title": "Mucosal penetration primes Vibrio cholerae for host colonization by repressing quorum sensing.",
+          "year": 2008,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "22f6d1788176b05603183df8901ba855ec9eb9c27e7486edc5e7f77c735b66bf"
+        },
+        {
+          "key": "32182033",
+          "pmid": "32182033",
+          "pmcid": null,
+          "doi": "10.1021/acsinfecdis.9b00409",
+          "title": "Synthesis and Evaluation of Indole-Based Autoinducers on Quorum Sensing in Vibrio cholerae.",
+          "year": 2020,
+          "pub_types": [
+            "Letter",
+            "Research Support, Non-U.S. Gov't"
+          ],
+          "registrations": [],
+          "abstract_sha256": "9c09858b639c479fee29e75c001311dbb02721acd7ccb93502389c6dc7d78bb7"
+        },
+        {
+          "key": "22295878",
+          "pmid": "22295878",
+          "pmcid": "PMC3310172",
+          "doi": "10.1111/j.1365-2958.2012.07992.x",
+          "title": "Ligand and antagonist driven regulation of the Vibrio cholerae quorum-sensing receptor CqsS.",
+          "year": 2012,
+          "pub_types": [
+            "Journal Article",
+            "Research Support, N.I.H., Extramural",
+            "Research Support, Non-U.S. Gov't",
+            "Research Support, U.S. Gov't, Non-P.H.S."
+          ],
+          "registrations": [],
+          "abstract_sha256": "63bfe0c308fa6b6e6336c2b854c3d311f28fcd35e45d8533a3b7070e7611484c"
+        }
+      ],
+      "other_family_windows": [],
+      "base_emap": {
+        "E1": "26845681#a0",
+        "E2": "26845681#a1",
+        "E3": "26845681#a2",
+        "E4": "26845681#a3",
+        "E5": "26845681#a4",
+        "E6": "PMC4741415:6.s1",
+        "E7": "PMC4741415:6.s5",
+        "E8": "PMC4741415:6.s6",
+        "E9": "17074850#a0",
+        "E10": "17074850#a1",
+        "E11": "17074850#a2",
+        "E12": "17074850#a3",
+        "E13": "17074850#a4",
+        "E14": "17074850#a5",
+        "E15": "37410076#a0",
+        "E16": "37410076#a3",
+        "E17": "37410076#a7",
+        "E18": "37410076#a8",
+        "E19": "37410076#a9",
+        "E20": "37410076#a10",
+        "E21": "37410076#a11",
+        "E22": "37410076#a12",
+        "E23": "37410076#a13",
+        "E24": "31119103#a0",
+        "E25": "31119103#a1",
+        "E26": "31119103#a2",
+        "E27": "31119103#a3",
+        "E28": "31119103#a4",
+        "E29": "PMC6504787:33.s1",
+        "E30": "PMC6504787:13.s1",
+        "E31": "PMC6855506:2.s7",
+        "E32": "19276207#a0",
+        "E33": "18606988#a3",
+        "E34": "18606988#a4",
+        "E35": "32182033#a0",
+        "E36": "PMC3310172:3.s0"
+      },
+      "base_headers": 1,
+      "prior_overlap": [],
+      "repeated_base_lines": [],
+      "trials": false,
+      "registered": false,
+      "anchor": "19276207#a0",
+      "eligible": 8,
+      "pairs": 11,
+      "rejected": {
+        "seen_or_similar": 1
+      },
+      "actions": {
+        "STOP": {
+          "cost": {
+            "prompt_tokens": 2954,
+            "message_chars": 12329,
+            "lexical": 2370,
+            "body_bytes": 13242
+          },
+          "chars": 0,
+          "units": 0,
+          "id": "d898dc80cf0bcfae259a0307",
+          "body_sha256": "291fde01763dee017f39000707b87be5f6c2ecf113beb6b6151ff5f66ac9c4c6",
+          "lines": 0,
+          "header_count": 1,
+          "delta": {
+            "prompt_tokens": 0,
+            "message_chars": 0,
+            "lexical": 0,
+            "body_bytes": 0
+          }
+        },
+        "A": {
+          "paper": "19276207",
+          "sid": "19276207#a6",
+          "index": 6,
+          "start": 808,
+          "end": 937,
+          "text": "The second binding motif shares common elements with the first motif, but is of fixed length and lacks dyad symmetry at the ends.",
+          "chars": 129,
+          "units": 25,
+          "cost": {
+            "prompt_tokens": 3051,
+            "message_chars": 12690,
+            "lexical": 2450,
+            "body_bytes": 13613
+          },
+          "eid": "E37",
+          "line_sha256": "63a04ce181e9cbe09514515fcdfb060d6b67794fe9979d78d5f092ad7e7d12aa",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "c70731c442aad933ecc20b59",
+          "body_sha256": "b608e9814efd8857d40732e1ca050655540310b662bfdffe9faf48c365a21013",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 97,
+            "message_chars": 361,
+            "lexical": 80,
+            "body_bytes": 371
+          }
+        },
+        "B": {
+          "paper": "19276207",
+          "sid": "19276207#a1",
+          "index": 1,
+          "start": 211,
+          "end": 354,
+          "text": "While HapR is known to control several important phenotypes, there are only a few target genes known to be transcriptionally regulated by HapR.",
+          "chars": 143,
+          "units": 25,
+          "cost": {
+            "prompt_tokens": 3056,
+            "message_chars": 12704,
+            "lexical": 2450,
+            "body_bytes": 13627
+          },
+          "eid": "E37",
+          "line_sha256": "006f6ef98a0f6b1d276d3f5a27015f0e57c25c954074c87be67b3caa79b59c07",
+          "other_exposures": [],
+          "repeated_in_previous": false,
+          "id": "7ee55c8b678d4eaf7ea7a5ad",
+          "body_sha256": "14a44042c61eb78d40c916d65053848aeaa391d510e674529d50dd313b1dfc11",
+          "lines": 1,
+          "header_count": 2,
+          "delta": {
+            "prompt_tokens": 102,
+            "message_chars": 375,
+            "lexical": 80,
+            "body_bytes": 385
+          }
+        }
+      }
+    }
+  },
+  "counts": {
+    "no_eligible_report": 8,
+    "selected": 6,
+    "ES6": 6,
+    "quota_not_screened": 4
+  },
+  "report_counts": {
+    "year": 15,
+    "review": 17,
+    "length_or_pair_overlap": 3,
+    "topic": 4,
+    "identity": 33,
+    "eligible": 6,
+    "fewer_than_two_new": 3
+  }
+}
