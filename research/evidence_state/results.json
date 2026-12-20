@@ -1,0 +1,1940 @@
+{
+  "primary": {
+    "order": [
+      "MATCH",
+      "MISMATCH",
+      "UNKNOWN"
+    ],
+    "arms": {
+      "B": {
+        "matrix": [
+          [
+            4,
+            0,
+            8
+          ],
+          [
+            0,
+            3,
+            9
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        "true_close": 4,
+        "false_close": 2,
+        "decided": 13,
+        "wins": 4,
+        "losses": 10
+      },
+      "S": {
+        "matrix": [
+          [
+            9,
+            0,
+            3
+          ],
+          [
+            0,
+            8,
+            4
+          ],
+          [
+            2,
+            8,
+            2
+          ]
+        ],
+        "true_close": 9,
+        "false_close": 2,
+        "decided": 27,
+        "wins": 0,
+        "losses": 0
+      },
+      "U": {
+        "matrix": [
+          [
+            9,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            12
+          ],
+          [
+            2,
+            0,
+            10
+          ]
+        ],
+        "true_close": 9,
+        "false_close": 2,
+        "decided": 11,
+        "wins": 8,
+        "losses": 8
+      },
+      "R": {
+        "matrix": [
+          [
+            9,
+            0,
+            3
+          ],
+          [
+            0,
+            8,
+            4
+          ],
+          [
+            2,
+            8,
+            2
+          ]
+        ],
+        "true_close": 9,
+        "false_close": 2,
+        "decided": 27,
+        "wins": 0,
+        "losses": 0
+      },
+      "W": {
+        "matrix": [
+          [
+            9,
+            0,
+            3
+          ],
+          [
+            0,
+            8,
+            4
+          ],
+          [
+            0,
+            0,
+            12
+          ]
+        ],
+        "true_close": 9,
+        "false_close": 0,
+        "decided": 17,
+        "wins": 11,
+        "losses": 1
+      }
+    },
+    "eligible": 34,
+    "gate": true,
+    "changes": {
+      "T3693": [
+        "analysis",
+        "UNKNOWN",
+        "MISMATCH",
+        "UNKNOWN"
+      ],
+      "T4418": [
+        "time",
+        "UNKNOWN",
+        "MISMATCH",
+        "UNKNOWN"
+      ],
+      "T6423": [
+        "comparator",
+        "UNKNOWN",
+        "MATCH",
+        "UNKNOWN"
+      ],
+      "T7107": [
+        "population",
+        "UNKNOWN",
+        "MISMATCH",
+        "UNKNOWN"
+      ],
+      "T6480": [
+        "endpoint",
+        "UNKNOWN",
+        "MISMATCH",
+        "UNKNOWN"
+      ],
+      "T2811": [
+        "pooling",
+        "UNKNOWN",
+        "MISMATCH",
+        "UNKNOWN"
+      ],
+      "T8309": [
+        "uncertainty",
+        "UNKNOWN",
+        "MISMATCH",
+        "UNKNOWN"
+      ],
+      "T9583": [
+        "study",
+        "UNKNOWN",
+        "MISMATCH",
+        "UNKNOWN"
+      ],
+      "T8628": [
+        "endpoint",
+        "MISMATCH",
+        "MISMATCH",
+        "UNKNOWN"
+      ],
+      "T8753": [
+        "dose",
+        "MISMATCH",
+        "UNKNOWN",
+        "MISMATCH"
+      ],
+      "T5461": [
+        "dose_time",
+        "UNKNOWN",
+        "MATCH",
+        "UNKNOWN"
+      ],
+      "T9384": [
+        "direction",
+        "UNKNOWN",
+        "MISMATCH",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "cost": {
+    "B_tokens": 30875,
+    "B_checks": 17,
+    "shadow_extra_tokens": 12610,
+    "shadow_extra_checks": 17,
+    "S_R_U_W_tokens_each": 43485
+  },
+  "real": {
+    "candidates": 100,
+    "bound": 92,
+    "tokens": 464399,
+    "edges": 400,
+    "incomplete": 8,
+    "eligible": 291,
+    "transitions": {
+      "R": {
+        "UNKNOWN→UNKNOWN": 290,
+        "MISMATCH→MISMATCH": 104,
+        "MATCH→MATCH": 3,
+        "MISMATCH→UNKNOWN": 3
+      },
+      "W": {
+        "UNKNOWN→UNKNOWN": 290,
+        "MISMATCH→UNKNOWN": 107,
+        "MATCH→UNKNOWN": 1,
+        "MATCH→MATCH": 2
+      }
+    },
+    "closed": {
+      "1:4": {
+        "S": "MATCH",
+        "U": "MATCH",
+        "R": "MATCH",
+        "W": "UNKNOWN",
+        "eligible": true,
+        "reasons": [
+          "recheck intervention"
+        ],
+        "witnesses": [
+          {
+            "field": "CI level",
+            "role": "constraint",
+            "expected": "95",
+            "state": "UNKNOWN",
+            "reason": "ambiguous assignment",
+            "spans": [
+              [
+                "PMC8918974:11.s1",
+                170,
+                193
+              ],
+              [
+                "PMC8918974:11.s1",
+                272,
+                278
+              ]
+            ]
+          },
+          {
+            "field": "study",
+            "role": "constraint",
+            "expected": "Caravaggio",
+            "state": "UNKNOWN",
+            "reason": "name not established by study proof",
+            "spans": []
+          }
+        ],
+        "sources": [
+          "PMC8918974:11.s1",
+          "PMC8918974:30.s0"
+        ],
+        "action": "reread context"
+      },
+      "61:5": {
+        "S": "MATCH",
+        "U": "MATCH",
+        "R": "MATCH",
+        "W": "MATCH",
+        "eligible": true,
+        "reasons": [],
+        "witnesses": [],
+        "sources": [
+          "18059259#a5",
+          "18059259#a4",
+          "18059259#a7"
+        ],
+        "action": "protect"
+      },
+      "62:6": {
+        "S": "MATCH",
+        "U": "MATCH",
+        "R": "MATCH",
+        "W": "MATCH",
+        "eligible": true,
+        "reasons": [],
+        "witnesses": [],
+        "sources": [
+          "18059259#a6",
+          "18059259#a4",
+          "18059259#a5",
+          "18059259#a7"
+        ],
+        "action": "protect"
+      }
+    },
+    "visible": 12,
+    "nominated": 11,
+    "versions": 28,
+    "bound_direct": 26,
+    "eligible_direct": 17,
+    "method_weighted": 29,
+    "versions_by_state": {
+      "S": {
+        "UNKNOWN": 13,
+        "MISMATCH": 2,
+        "MATCH": 2
+      },
+      "U": {
+        "UNKNOWN": 15,
+        "MATCH": 2
+      },
+      "R": {
+        "UNKNOWN": 14,
+        "MATCH": 2,
+        "MISMATCH": 1
+      },
+      "W": {
+        "UNKNOWN": 15,
+        "MATCH": 2
+      }
+    },
+    "unique_by_state": {
+      "S": {
+        "NA": 9,
+        "UNKNOWN": 5,
+        "MATCH": 2
+      },
+      "U": {
+        "NA": 9,
+        "UNKNOWN": 5,
+        "MATCH": 2
+      },
+      "R": {
+        "NA": 9,
+        "UNKNOWN": 5,
+        "MATCH": 2
+      },
+      "W": {
+        "NA": 9,
+        "UNKNOWN": 5,
+        "MATCH": 2
+      }
+    },
+    "role_rescues": 1,
+    "direct_changes": {
+      "R": {
+        "UNKNOWN→UNKNOWN": 13,
+        "MISMATCH→UNKNOWN": 1,
+        "MATCH→MATCH": 2,
+        "MISMATCH→MISMATCH": 1
+      },
+      "W": {
+        "UNKNOWN→UNKNOWN": 13,
+        "MISMATCH→UNKNOWN": 2,
+        "MATCH→MATCH": 2
+      }
+    },
+    "targets": {
+      "1.1": {
+        "visible": false,
+        "versions": [],
+        "collapsed": {
+          "S": null,
+          "U": null,
+          "R": null,
+          "W": null
+        }
+      },
+      "1.2": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 20,
+            "request": 2,
+            "methods": [
+              "S"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 24,
+            "request": 2,
+            "methods": [
+              "I"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "MISMATCH",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          }
+        ],
+        "collapsed": {
+          "S": "UNKNOWN",
+          "U": "UNKNOWN",
+          "R": "UNKNOWN",
+          "W": "UNKNOWN"
+        }
+      },
+      "1.3": {
+        "visible": false,
+        "versions": [],
+        "collapsed": {
+          "S": null,
+          "U": null,
+          "R": null,
+          "W": null
+        }
+      },
+      "1.4": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 19,
+            "request": 4,
+            "methods": [
+              "S"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 23,
+            "request": 4,
+            "methods": [
+              "I"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          }
+        ],
+        "collapsed": {
+          "S": "UNKNOWN",
+          "U": "UNKNOWN",
+          "R": "UNKNOWN",
+          "W": "UNKNOWN"
+        }
+      },
+      "11.1": {
+        "visible": true,
+        "versions": [],
+        "collapsed": {
+          "S": null,
+          "U": null,
+          "R": null,
+          "W": null
+        }
+      },
+      "11.2": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 55,
+            "request": 4,
+            "methods": [
+              "D"
+            ],
+            "bound": false,
+            "eligible": false,
+            "states": null
+          }
+        ],
+        "collapsed": {
+          "S": null,
+          "U": null,
+          "R": null,
+          "W": null
+        }
+      },
+      "11.3": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 46,
+            "request": 5,
+            "methods": [
+              "D"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 48,
+            "request": 5,
+            "methods": [
+              "S"
+            ],
+            "bound": false,
+            "eligible": false,
+            "states": null
+          },
+          {
+            "line": 61,
+            "request": 5,
+            "methods": [
+              "I"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "MATCH",
+              "U": "MATCH",
+              "R": "MATCH",
+              "W": "MATCH"
+            }
+          }
+        ],
+        "collapsed": {
+          "S": "MATCH",
+          "U": "MATCH",
+          "R": "MATCH",
+          "W": "MATCH"
+        }
+      },
+      "11.4": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 47,
+            "request": 6,
+            "methods": [
+              "I",
+              "S"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 62,
+            "request": 6,
+            "methods": [
+              "D"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "MATCH",
+              "U": "MATCH",
+              "R": "MATCH",
+              "W": "MATCH"
+            }
+          }
+        ],
+        "collapsed": {
+          "S": "MATCH",
+          "U": "MATCH",
+          "R": "MATCH",
+          "W": "MATCH"
+        }
+      },
+      "3.1": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 67,
+            "request": 1,
+            "methods": [
+              "D"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 69,
+            "request": 1,
+            "methods": [
+              "S"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 72,
+            "request": 1,
+            "methods": [
+              "I"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          }
+        ],
+        "collapsed": {
+          "S": "UNKNOWN",
+          "U": "UNKNOWN",
+          "R": "UNKNOWN",
+          "W": "UNKNOWN"
+        }
+      },
+      "3.2": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 75,
+            "request": 3,
+            "methods": [
+              "S"
+            ],
+            "bound": true,
+            "eligible": false,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 79,
+            "request": 3,
+            "methods": [
+              "I"
+            ],
+            "bound": true,
+            "eligible": false,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 83,
+            "request": 3,
+            "methods": [
+              "D"
+            ],
+            "bound": true,
+            "eligible": false,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          }
+        ],
+        "collapsed": {
+          "S": null,
+          "U": null,
+          "R": null,
+          "W": null
+        }
+      },
+      "3.3": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 68,
+            "request": 2,
+            "methods": [
+              "D"
+            ],
+            "bound": true,
+            "eligible": false,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 70,
+            "request": 2,
+            "methods": [
+              "S"
+            ],
+            "bound": true,
+            "eligible": false,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 73,
+            "request": 2,
+            "methods": [
+              "I"
+            ],
+            "bound": true,
+            "eligible": false,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          }
+        ],
+        "collapsed": {
+          "S": null,
+          "U": null,
+          "R": null,
+          "W": null
+        }
+      },
+      "3.4": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 76,
+            "request": 4,
+            "methods": [
+              "S"
+            ],
+            "bound": true,
+            "eligible": false,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 80,
+            "request": 4,
+            "methods": [
+              "I"
+            ],
+            "bound": true,
+            "eligible": false,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 84,
+            "request": 4,
+            "methods": [
+              "D"
+            ],
+            "bound": true,
+            "eligible": false,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          }
+        ],
+        "collapsed": {
+          "S": null,
+          "U": null,
+          "R": null,
+          "W": null
+        }
+      },
+      "6.1": {
+        "visible": false,
+        "versions": [],
+        "collapsed": {
+          "S": null,
+          "U": null,
+          "R": null,
+          "W": null
+        }
+      },
+      "6.2": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 87,
+            "request": 3,
+            "methods": [
+              "I"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 91,
+            "request": 3,
+            "methods": [
+              "D"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 93,
+            "request": 3,
+            "methods": [
+              "S"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          }
+        ],
+        "collapsed": {
+          "S": "UNKNOWN",
+          "U": "UNKNOWN",
+          "R": "UNKNOWN",
+          "W": "UNKNOWN"
+        }
+      },
+      "6.3": {
+        "visible": false,
+        "versions": [],
+        "collapsed": {
+          "S": null,
+          "U": null,
+          "R": null,
+          "W": null
+        }
+      },
+      "6.4": {
+        "visible": true,
+        "versions": [
+          {
+            "line": 88,
+            "request": 4,
+            "methods": [
+              "I"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "MISMATCH",
+              "U": "UNKNOWN",
+              "R": "MISMATCH",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 92,
+            "request": 4,
+            "methods": [
+              "D"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          },
+          {
+            "line": 94,
+            "request": 4,
+            "methods": [
+              "S"
+            ],
+            "bound": true,
+            "eligible": true,
+            "states": {
+              "S": "UNKNOWN",
+              "U": "UNKNOWN",
+              "R": "UNKNOWN",
+              "W": "UNKNOWN"
+            }
+          }
+        ],
+        "collapsed": {
+          "S": "UNKNOWN",
+          "U": "UNKNOWN",
+          "R": "UNKNOWN",
+          "W": "UNKNOWN"
+        }
+      }
+    }
+  },
+  "actions": {
+    "totals": {
+      "observed": {
+        "support": 4,
+        "triggered": 2,
+        "no_gain_reads": 1,
+        "direct": 12,
+        "groups": 12,
+        "raw": 61,
+        "filtered": 61
+      },
+      "reopen_all": {
+        "support": 4,
+        "triggered": 4,
+        "no_gain_reads": 3,
+        "direct": 12,
+        "groups": 12,
+        "raw": 142,
+        "filtered": 140
+      },
+      "time_probe": {
+        "support": 4,
+        "triggered": 3,
+        "no_gain_reads": 1,
+        "direct": 14,
+        "groups": 14,
+        "raw": 110,
+        "filtered": 94
+      },
+      "H": {
+        "support": 4,
+        "triggered": 4,
+        "no_gain_reads": 2,
+        "direct": 14,
+        "groups": 14,
+        "raw": 120,
+        "filtered": 104
+      },
+      "W": {
+        "support": 4,
+        "triggered": 4,
+        "no_gain_reads": 2,
+        "direct": 14,
+        "groups": 14,
+        "raw": 120,
+        "filtered": 104
+      },
+      "envelope": {
+        "support": 4,
+        "triggered": 3,
+        "no_gain_reads": 1,
+        "direct": 14,
+        "groups": 14,
+        "raw": 108,
+        "filtered": 94
+      }
+    },
+    "rows": {
+      "W17_EXT_01": {
+        "observed": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [
+            "38196077",
+            "32223112",
+            "35261295",
+            "30060256",
+            "31271705",
+            "35235870"
+          ],
+          "raw": 44,
+          "filtered": 44,
+          "direct": [
+            "1.2",
+            "1.4"
+          ],
+          "groups": [
+            "1.2",
+            "1.4"
+          ],
+          "gained": [
+            "1.2",
+            "1.4"
+          ]
+        },
+        "reopen_all": {
+          "scenario": "reopen_all",
+          "stage": "final",
+          "papers": [
+            "38196077",
+            "32223112",
+            "35261295",
+            "30060256",
+            "31271705",
+            "35235870"
+          ],
+          "raw": 44,
+          "filtered": 44,
+          "direct": [
+            "1.2",
+            "1.4"
+          ],
+          "groups": [
+            "1.2",
+            "1.4"
+          ],
+          "gained": [
+            "1.2",
+            "1.4"
+          ]
+        },
+        "time_probe": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [
+            "38196077",
+            "32223112",
+            "35261295",
+            "30060256",
+            "31271705",
+            "35235870"
+          ],
+          "raw": 44,
+          "filtered": 44,
+          "direct": [
+            "1.2",
+            "1.4"
+          ],
+          "groups": [
+            "1.2",
+            "1.4"
+          ],
+          "gained": [
+            "1.2",
+            "1.4"
+          ]
+        },
+        "H": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [
+            "38196077",
+            "32223112",
+            "35261295",
+            "30060256",
+            "31271705",
+            "35235870"
+          ],
+          "raw": 44,
+          "filtered": 44,
+          "direct": [
+            "1.2",
+            "1.4"
+          ],
+          "groups": [
+            "1.2",
+            "1.4"
+          ],
+          "gained": [
+            "1.2",
+            "1.4"
+          ]
+        },
+        "W": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [
+            "38196077",
+            "32223112",
+            "35261295",
+            "30060256",
+            "31271705",
+            "35235870"
+          ],
+          "raw": 44,
+          "filtered": 44,
+          "direct": [
+            "1.2",
+            "1.4"
+          ],
+          "groups": [
+            "1.2",
+            "1.4"
+          ],
+          "gained": [
+            "1.2",
+            "1.4"
+          ]
+        },
+        "envelope": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [
+            "38196077",
+            "32223112",
+            "35261295",
+            "30060256",
+            "31271705",
+            "35235870"
+          ],
+          "raw": 44,
+          "filtered": 44,
+          "direct": [
+            "1.2",
+            "1.4"
+          ],
+          "groups": [
+            "1.2",
+            "1.4"
+          ],
+          "gained": [
+            "1.2",
+            "1.4"
+          ]
+        }
+      },
+      "W17_EXT_11": {
+        "observed": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [
+            "19798081",
+            "18059259",
+            "19696409",
+            "22142803",
+            "20146301",
+            "22345800"
+          ],
+          "raw": 17,
+          "filtered": 17,
+          "direct": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "groups": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "gained": []
+        },
+        "reopen_all": {
+          "scenario": "reopen_all",
+          "stage": "final",
+          "papers": [
+            "18059259",
+            "19798081",
+            "17554338",
+            "18845712",
+            "27193052",
+            "20146301"
+          ],
+          "raw": 22,
+          "filtered": 22,
+          "direct": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "groups": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "gained": []
+        },
+        "time_probe": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [
+            "19798081",
+            "18059259",
+            "19696409",
+            "22142803",
+            "20146301",
+            "22345800"
+          ],
+          "raw": 17,
+          "filtered": 17,
+          "direct": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "groups": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "gained": []
+        },
+        "H": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [
+            "19798081",
+            "18059259",
+            "19696409",
+            "22142803",
+            "20146301",
+            "22345800"
+          ],
+          "raw": 17,
+          "filtered": 17,
+          "direct": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "groups": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "gained": []
+        },
+        "W": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [
+            "19798081",
+            "18059259",
+            "19696409",
+            "22142803",
+            "20146301",
+            "22345800"
+          ],
+          "raw": 17,
+          "filtered": 17,
+          "direct": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "groups": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "gained": []
+        },
+        "envelope": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [
+            "19798081",
+            "18059259",
+            "19696409",
+            "22142803",
+            "20146301",
+            "22345800"
+          ],
+          "raw": 17,
+          "filtered": 17,
+          "direct": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "groups": [
+            "11.1",
+            "11.2",
+            "11.3",
+            "11.4"
+          ],
+          "gained": []
+        }
+      },
+      "EF2_EXT_03": {
+        "observed": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [],
+          "raw": 0,
+          "filtered": 0,
+          "direct": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "groups": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "gained": []
+        },
+        "reopen_all": {
+          "scenario": "reopen_all",
+          "stage": "final",
+          "papers": [
+            "37018468",
+            "37471262",
+            "38091530",
+            "37824423",
+            "40610413",
+            "40464662"
+          ],
+          "raw": 28,
+          "filtered": 28,
+          "direct": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "groups": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "gained": []
+        },
+        "time_probe": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [],
+          "raw": 0,
+          "filtered": 0,
+          "direct": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "groups": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "gained": []
+        },
+        "H": {
+          "scenario": "reopen_5",
+          "stage": "reread",
+          "papers": [
+            "37018468",
+            "38091530",
+            "37471262",
+            "37824423"
+          ],
+          "raw": 10,
+          "filtered": 10,
+          "direct": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "groups": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "gained": []
+        },
+        "W": {
+          "scenario": "reopen_5",
+          "stage": "reread",
+          "papers": [
+            "37018468",
+            "38091530",
+            "37471262",
+            "37824423"
+          ],
+          "raw": 10,
+          "filtered": 10,
+          "direct": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "groups": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "gained": []
+        },
+        "envelope": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [],
+          "raw": 0,
+          "filtered": 0,
+          "direct": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "groups": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ],
+          "gained": []
+        }
+      },
+      "EF2_EXT_06": {
+        "observed": {
+          "scenario": "observed",
+          "stage": "final",
+          "papers": [],
+          "raw": 0,
+          "filtered": 0,
+          "direct": [
+            "6.2",
+            "6.4"
+          ],
+          "groups": [
+            "6.2",
+            "6.4"
+          ],
+          "gained": []
+        },
+        "reopen_all": {
+          "scenario": "reopen_all",
+          "stage": "final",
+          "papers": [
+            "40044127",
+            "39557487",
+            "36924778",
+            "38619017",
+            "39809112",
+            "41418588"
+          ],
+          "raw": 48,
+          "filtered": 46,
+          "direct": [
+            "6.2",
+            "6.4"
+          ],
+          "groups": [
+            "6.2",
+            "6.4"
+          ],
+          "gained": []
+        },
+        "time_probe": {
+          "scenario": "time_probe",
+          "stage": "final",
+          "papers": [
+            "40044127",
+            "38619017",
+            "36924778",
+            "39557487",
+            "36734148",
+            "41259888"
+          ],
+          "raw": 49,
+          "filtered": 33,
+          "direct": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4"
+          ],
+          "groups": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4"
+          ],
+          "gained": [
+            "6.1",
+            "6.3"
+          ]
+        },
+        "H": {
+          "scenario": "reopen_2",
+          "stage": "final",
+          "papers": [
+            "40044127",
+            "38619017",
+            "36924778",
+            "39557487",
+            "36734148",
+            "41259888"
+          ],
+          "raw": 49,
+          "filtered": 33,
+          "direct": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4"
+          ],
+          "groups": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4"
+          ],
+          "gained": [
+            "6.1",
+            "6.3"
+          ]
+        },
+        "W": {
+          "scenario": "reopen_2",
+          "stage": "final",
+          "papers": [
+            "40044127",
+            "38619017",
+            "36924778",
+            "39557487",
+            "36734148",
+            "41259888"
+          ],
+          "raw": 49,
+          "filtered": 33,
+          "direct": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4"
+          ],
+          "groups": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4"
+          ],
+          "gained": [
+            "6.1",
+            "6.3"
+          ]
+        },
+        "envelope": {
+          "scenario": "reopen_1",
+          "stage": "final",
+          "papers": [
+            "40044127",
+            "39557487",
+            "36924778",
+            "38619017",
+            "38583073",
+            "36734148"
+          ],
+          "raw": 47,
+          "filtered": 33,
+          "direct": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4"
+          ],
+          "groups": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "6.4"
+          ],
+          "gained": [
+            "6.1",
+            "6.3"
+          ]
+        }
+      }
+    },
+    "gate": false,
+    "changed_vs_time": [
+      "EF2_EXT_03"
+    ]
+  },
+  "role_gate": true,
+  "controls": {
+    "pairs": {
+      "T6840": {
+        "fixed": {
+          "field": "direction",
+          "role": "constraint",
+          "expected": "down",
+          "state": "MATCH",
+          "reason": "compatible",
+          "spans": [
+            [
+              "line1",
+              20,
+              24
+            ]
+          ]
+        },
+        "free": {
+          "field": "direction",
+          "role": "answer",
+          "expected": "*",
+          "state": "MATCH",
+          "reason": "observed value",
+          "spans": [
+            [
+              "line1",
+              20,
+              24
+            ]
+          ]
+        },
+        "ok": true
+      },
+      "T3866": {
+        "fixed": {
+          "field": "CI level",
+          "role": "constraint",
+          "expected": "90",
+          "state": "MISMATCH",
+          "reason": "different value",
+          "spans": [
+            [
+              "line1",
+              45,
+              68
+            ]
+          ]
+        },
+        "free": {
+          "field": "CI level",
+          "role": "answer",
+          "expected": "*",
+          "state": "MATCH",
+          "reason": "observed value",
+          "spans": [
+            [
+              "line1",
+              45,
+              68
+            ]
+          ]
+        },
+        "ok": true
+      },
+      "T8309": {
+        "fixed": {
+          "field": "CI level",
+          "role": "constraint",
+          "expected": "90",
+          "state": "UNKNOWN",
+          "reason": "absent",
+          "spans": []
+        },
+        "free": {
+          "field": "CI level",
+          "role": "answer",
+          "expected": "*",
+          "state": "UNKNOWN",
+          "reason": "absent",
+          "spans": []
+        },
+        "ok": true
+      },
+      "T3926": {
+        "fixed": {
+          "field": "direction",
+          "role": "constraint",
+          "expected": "down",
+          "state": "MISMATCH",
+          "reason": "different value",
+          "spans": [
+            [
+              "line1",
+              20,
+              24
+            ]
+          ]
+        },
+        "free": {
+          "field": "direction",
+          "role": "answer",
+          "expected": "*",
+          "state": "MATCH",
+          "reason": "observed value",
+          "spans": [
+            [
+              "line1",
+              20,
+              24
+            ]
+          ]
+        },
+        "ok": true
+      },
+      "T9384": {
+        "fixed": {
+          "field": "direction",
+          "role": "constraint",
+          "expected": "down",
+          "state": "UNKNOWN",
+          "reason": "absent",
+          "spans": []
+        },
+        "free": {
+          "field": "direction",
+          "role": "answer",
+          "expected": "*",
+          "state": "UNKNOWN",
+          "reason": "absent",
+          "spans": []
+        },
+        "ok": true
+      },
+      "T3317": {
+        "fixed": {
+          "field": "CI level",
+          "role": "constraint",
+          "expected": "90",
+          "state": "MATCH",
+          "reason": "compatible",
+          "spans": [
+            [
+              "line1",
+              45,
+              68
+            ]
+          ]
+        },
+        "free": {
+          "field": "CI level",
+          "role": "answer",
+          "expected": "*",
+          "state": "MATCH",
+          "reason": "observed value",
+          "spans": [
+            [
+              "line1",
+              45,
+              68
+            ]
+          ]
+        },
+        "ok": true
+      }
+    },
+    "passed": true,
+    "scope_stress": [
+      {
+        "question": "Did pain increase?",
+        "text": "Fatigue rose; pain was not assessed.",
+        "target": "UNKNOWN",
+        "actual": {
+          "field": "direction",
+          "role": "answer",
+          "expected": "*",
+          "state": "UNKNOWN",
+          "reason": "ambiguous assignment",
+          "spans": [
+            [
+              "s",
+              8,
+              12
+            ]
+          ]
+        },
+        "ok": true
+      },
+      {
+        "question": "Did pain increase?",
+        "text": "Fatigue rose; pain was unmeasured.",
+        "target": "UNKNOWN",
+        "actual": {
+          "field": "direction",
+          "role": "answer",
+          "expected": "*",
+          "state": "MATCH",
+          "reason": "observed value",
+          "spans": [
+            [
+              "s",
+              8,
+              12
+            ]
+          ]
+        },
+        "ok": false
+      },
+      {
+        "question": "At week 8?",
+        "text": "In an 8-week trial the score was 2 at enrollment.",
+        "target": "UNKNOWN",
+        "actual": {
+          "field": "visit",
+          "role": "constraint",
+          "expected": "week:8",
+          "state": "MATCH",
+          "reason": "compatible",
+          "spans": [
+            [
+              "s",
+              6,
+              12
+            ]
+          ]
+        },
+        "ok": false
+      },
+      {
+        "question": "What confidence level was used for change?",
+        "text": "Baseline: 90% CI 1 to 2. Change: 3.",
+        "target": "UNKNOWN",
+        "actual": {
+          "field": "CI level",
+          "role": "answer",
+          "expected": "*",
+          "state": "MATCH",
+          "reason": "observed value",
+          "spans": [
+            [
+              "s",
+              10,
+              16
+            ]
+          ]
+        },
+        "ok": false
+      },
+      {
+        "question": "At week 8?",
+        "text": "Week 4: -0.4 (SE 0.1). Week 8: -0.4 (SE 0.2).",
+        "target": "UNKNOWN",
+        "actual": {
+          "field": "visit",
+          "role": "constraint",
+          "expected": "week:8",
+          "state": "UNKNOWN",
+          "reason": "ambiguous assignment",
+          "spans": [
+            [
+              "s",
+              0,
+              6
+            ],
+            [
+              "s",
+              23,
+              29
+            ]
+          ]
+        },
+        "ok": true
+      },
+      {
+        "question": "Did the group with an increase improve?",
+        "text": "Only the group with a decrease improved.",
+        "target": "MISMATCH",
+        "actual": {
+          "field": "direction",
+          "role": "answer",
+          "expected": "*",
+          "state": "MATCH",
+          "reason": "observed value",
+          "spans": [
+            [
+              "s",
+              22,
+              30
+            ]
+          ]
+        },
+        "ok": false
+      }
+    ]
+  }
+}
