@@ -31,7 +31,10 @@ def versions(i, row, aliases):
 def numbers(text):
     # Lexical provenance, not entailment: embedded identifiers and scientific notation
     # are left for the independent adjudicator. Compare digit groups, not quantities.
-    text = unicodedata.normalize('NFKC', text).replace(',', '')
+    from medharness.grounding import percent_point
+    text = percent_point(unicodedata.normalize('NFKC', text))
+    text = re.sub(r'(?<![\w.,])\d{1,3}(?:,\d{3})+(?!\d|,\d)',
+                  lambda m: m.group().replace(',', ''), text)
     return {x.rstrip('0').rstrip('.') if '.' in x else x for x in re.findall(r'(?<![\w.])\d+(?:\.\d+)?', text)}
 
 

@@ -26,6 +26,17 @@ class Admission(unittest.TestCase):
         self.assertIn('no_ids', flags('A.', []))
         self.assertEqual(numbers('HR 1.20 [0.30, 1.40]'), {'1.2', '0.3', '1.4'})
 
+    def test_percentage_and_separator_preflight(self):
+        self.assertEqual(numbers('87·7%'), numbers('87.7%'))
+        self.assertFalse(numbers('87%') <= numbers('87·7%'))
+        self.assertEqual(numbers('1,2'), {'1', '2'})
+        self.assertEqual(numbers('1,234,567.80'), {'1234567.8'})
+        self.assertNotIn('12', numbers('1,2'))
+        src = {'S1': dict(view='abstract', title='Study', text='Risk was 87·7%.', year=2002)}
+        self.assertEqual(issues(dict(text='Risk was 87.7%.', source_ids=['S1']), src), [])
+        self.assertIn('unlocated_number', issues(dict(text='Risk was 87%.', source_ids=['S1']), src))
+        self.assertEqual(src['S1']['text'], 'Risk was 87·7%.')
+
     def test_dependence(self):
         row = inputs()[0]
         flat, aliases = project(row)
