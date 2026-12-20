@@ -1,0 +1,799 @@
+{
+  "agreement": {
+    "packets": 35,
+    "I": 35,
+    "R": 35,
+    "B": 33,
+    "exact": 33,
+    "joint": 33,
+    "disagreements": {
+      "30ab6b4616": [
+        "SSS",
+        "SSU"
+      ],
+      "8e0a9f2db6": [
+        "SSS",
+        "SSU"
+      ]
+    }
+  },
+  "excluded": {
+    "1.1": "unexposed",
+    "1.3": "unexposed",
+    "11.1": "not nominated",
+    "6.1": "unexposed",
+    "6.3": "unexposed"
+  },
+  "baseline_context": {
+    "2": 2,
+    "4": 1,
+    "1": 4,
+    "0": 4
+  },
+  "historical": {
+    "continuous": 6,
+    "unbound": 2,
+    "discontinuous": 3
+  },
+  "by_question": {
+    "W17_EXT_01": {
+      "same": [],
+      "different": [
+        "1.2",
+        "1.4"
+      ]
+    },
+    "W17_EXT_11": {
+      "same": [],
+      "different": [
+        "11.2",
+        "11.3",
+        "11.4"
+      ]
+    },
+    "EF2_EXT_03": {
+      "same": [],
+      "different": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4"
+      ]
+    },
+    "EF2_EXT_06": {
+      "same": [
+        "6.2"
+      ],
+      "different": [
+        "6.4"
+      ]
+    }
+  },
+  "distinct_open": [
+    "1.2",
+    "1.4",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "6.4"
+  ],
+  "arms": {
+    "B": {
+      "joint": {
+        "U": 8,
+        "S": 3
+      },
+      "changes": {
+        "U→U": 8,
+        "S→S": 3
+      },
+      "reviewer_changes": {
+        "a": {
+          "U→U": 8,
+          "S→S": 3
+        },
+        "b": {
+          "U→U": 8,
+          "S→S": 3
+        }
+      },
+      "axes": {
+        "I": {
+          "U→U": 6,
+          "S→S": 5
+        },
+        "R": {
+          "S→S": 10,
+          "U→U": 1
+        },
+        "B": {
+          "U→U": 8,
+          "S→S": 3
+        }
+      },
+      "common_open_to_supported": [],
+      "lines": 0,
+      "unique_lines": 0,
+      "added_characters": 0
+    },
+    "N": {
+      "joint": {
+        "U": 8,
+        "S": 3
+      },
+      "changes": {
+        "U→U": 8,
+        "S→S": 3
+      },
+      "reviewer_changes": {
+        "a": {
+          "U→U": 8,
+          "S→S": 3
+        },
+        "b": {
+          "U→U": 8,
+          "S→S": 3
+        }
+      },
+      "axes": {
+        "I": {
+          "U→U": 6,
+          "S→S": 5
+        },
+        "R": {
+          "S→S": 10,
+          "U→U": 1
+        },
+        "B": {
+          "U→U": 8,
+          "S→S": 3
+        }
+      },
+      "common_open_to_supported": [],
+      "lines": 11,
+      "unique_lines": 11,
+      "added_characters": 2280
+    },
+    "Q": {
+      "joint": {
+        "U": 8,
+        "S": 3
+      },
+      "changes": {
+        "U→U": 8,
+        "S→S": 3
+      },
+      "reviewer_changes": {
+        "a": {
+          "U→U": 6,
+          "S→S": 3,
+          "U→S": 2
+        },
+        "b": {
+          "U→U": 8,
+          "S→S": 3
+        }
+      },
+      "axes": {
+        "I": {
+          "U→S": 6,
+          "S→S": 5
+        },
+        "R": {
+          "S→S": 10,
+          "U→U": 1
+        },
+        "B": {
+          "U→U": 8,
+          "S→S": 3
+        }
+      },
+      "common_open_to_supported": [],
+      "lines": 11,
+      "unique_lines": 7,
+      "added_characters": 2059
+    }
+  },
+  "net_gain": 0,
+  "gate": {
+    "two_net_gains": false,
+    "retains_supported": true,
+    "control_never_positive": true,
+    "multiple_questions": true
+  },
+  "passed": false,
+  "control": {
+    "qid": "EF2_EXT_03",
+    "anchor": "37018468#a6",
+    "historical": "control",
+    "prior_context": 0,
+    "cards": {
+      "B": {
+        "id": "0309781b84",
+        "lines": [],
+        "add": null,
+        "chars": 0,
+        "a": "USU",
+        "b": "USU",
+        "axes": "USU",
+        "joint": "U",
+        "agreed_open": true
+      },
+      "N": {
+        "id": "53ac09e307",
+        "lines": [
+          "37018468#a4"
+        ],
+        "add": "37018468#a4",
+        "chars": 94,
+        "a": "USU",
+        "b": "USU",
+        "axes": "USU",
+        "joint": "U",
+        "agreed_open": true
+      },
+      "Q": {
+        "id": "edda59af1d",
+        "lines": [
+          "37018468#a12"
+        ],
+        "add": "37018468#a12",
+        "chars": 193,
+        "a": "CSU",
+        "b": "CSU",
+        "axes": "CSU",
+        "joint": "C",
+        "agreed_open": false
+      }
+    }
+  },
+  "targets": {
+    "1.2": {
+      "qid": "W17_EXT_01",
+      "anchor": "32223112#a8",
+      "historical": "continuous",
+      "prior_context": 2,
+      "cards": {
+        "B": {
+          "id": "915d97d007",
+          "lines": [
+            "32223112#a3",
+            "32223112#a4"
+          ],
+          "add": null,
+          "chars": 0,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "N": {
+          "id": "0e5e0dd5c1",
+          "lines": [
+            "32223112#a3",
+            "32223112#a4",
+            "32223112#a7"
+          ],
+          "add": "32223112#a7",
+          "chars": 252,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "Q": {
+          "id": "68bf6a3e54",
+          "lines": [
+            "32223112#a3",
+            "32223112#a4",
+            "32223112#a10"
+          ],
+          "add": "32223112#a10",
+          "chars": 105,
+          "a": "SSU",
+          "b": "SSU",
+          "axes": "SSU",
+          "joint": "U",
+          "agreed_open": true
+        }
+      }
+    },
+    "1.4": {
+      "qid": "W17_EXT_01",
+      "anchor": "32223112#a7",
+      "historical": "continuous",
+      "prior_context": 2,
+      "cards": {
+        "B": {
+          "id": "9884a495c8",
+          "lines": [
+            "32223112#a3",
+            "32223112#a4"
+          ],
+          "add": null,
+          "chars": 0,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "N": {
+          "id": "2cfc47d0b0",
+          "lines": [
+            "32223112#a3",
+            "32223112#a4",
+            "32223112#a6"
+          ],
+          "add": "32223112#a6",
+          "chars": 48,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "Q": {
+          "id": "46f60e45db",
+          "lines": [
+            "32223112#a3",
+            "32223112#a4",
+            "32223112#a10"
+          ],
+          "add": "32223112#a10",
+          "chars": 105,
+          "a": "SSU",
+          "b": "SSU",
+          "axes": "SSU",
+          "joint": "U",
+          "agreed_open": true
+        }
+      }
+    },
+    "11.2": {
+      "qid": "W17_EXT_11",
+      "anchor": "17554338#a5",
+      "historical": "unbound",
+      "prior_context": 4,
+      "cards": {
+        "B": {
+          "id": "0f133c1460",
+          "lines": [
+            "17554338#a2",
+            "17554338#a3",
+            "17554338#a4",
+            "17554338#a6"
+          ],
+          "add": null,
+          "chars": 0,
+          "a": "SSS",
+          "b": "SSS",
+          "axes": "SSS",
+          "joint": "S",
+          "agreed_open": false
+        },
+        "N": {
+          "id": "312fdaab76",
+          "lines": [
+            "17554338#a1",
+            "17554338#a2",
+            "17554338#a3",
+            "17554338#a4",
+            "17554338#a6"
+          ],
+          "add": "17554338#a1",
+          "chars": 298,
+          "a": "SSS",
+          "b": "SSS",
+          "axes": "SSS",
+          "joint": "S",
+          "agreed_open": false
+        },
+        "Q": {
+          "id": "144aa6d644",
+          "lines": [
+            "17554338#a0",
+            "17554338#a2",
+            "17554338#a3",
+            "17554338#a4",
+            "17554338#a6"
+          ],
+          "add": "17554338#a0",
+          "chars": 239,
+          "a": "SSS",
+          "b": "SSS",
+          "axes": "SSS",
+          "joint": "S",
+          "agreed_open": false
+        }
+      }
+    },
+    "11.3": {
+      "qid": "W17_EXT_11",
+      "anchor": "18059259#a5",
+      "historical": "unbound",
+      "prior_context": 1,
+      "cards": {
+        "B": {
+          "id": "dfb1e6fa60",
+          "lines": [
+            "18059259#a4"
+          ],
+          "add": null,
+          "chars": 0,
+          "a": "SSS",
+          "b": "SSS",
+          "axes": "SSS",
+          "joint": "S",
+          "agreed_open": false
+        },
+        "N": {
+          "id": "732dbbad50",
+          "lines": [
+            "18059259#a4",
+            "18059259#a6"
+          ],
+          "add": "18059259#a6",
+          "chars": 82,
+          "a": "SSS",
+          "b": "SSS",
+          "axes": "SSS",
+          "joint": "S",
+          "agreed_open": false
+        },
+        "Q": {
+          "id": "a43c479d4c",
+          "lines": [
+            "18059259#a1",
+            "18059259#a4"
+          ],
+          "add": "18059259#a1",
+          "chars": 167,
+          "a": "SSS",
+          "b": "SSS",
+          "axes": "SSS",
+          "joint": "S",
+          "agreed_open": false
+        }
+      }
+    },
+    "11.4": {
+      "qid": "W17_EXT_11",
+      "anchor": "18059259#a6",
+      "historical": "continuous",
+      "prior_context": 1,
+      "cards": {
+        "B": {
+          "id": "614f1aadea",
+          "lines": [
+            "18059259#a4"
+          ],
+          "add": null,
+          "chars": 0,
+          "a": "SSS",
+          "b": "SSS",
+          "axes": "SSS",
+          "joint": "S",
+          "agreed_open": false
+        },
+        "N": {
+          "id": "52730f6cf3",
+          "lines": [
+            "18059259#a4",
+            "18059259#a5"
+          ],
+          "add": "18059259#a5",
+          "chars": 140,
+          "a": "SSS",
+          "b": "SSS",
+          "axes": "SSS",
+          "joint": "S",
+          "agreed_open": false
+        },
+        "Q": {
+          "id": "029650b89e",
+          "lines": [
+            "18059259#a1",
+            "18059259#a4"
+          ],
+          "add": "18059259#a1",
+          "chars": 167,
+          "a": "SSS",
+          "b": "SSS",
+          "axes": "SSS",
+          "joint": "S",
+          "agreed_open": false
+        }
+      }
+    },
+    "3.1": {
+      "qid": "EF2_EXT_03",
+      "anchor": "37018468#a6",
+      "historical": "continuous",
+      "prior_context": 0,
+      "cards": {
+        "B": {
+          "id": "d91b52ca5b",
+          "lines": [],
+          "add": null,
+          "chars": 0,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "N": {
+          "id": "1b3d011429",
+          "lines": [
+            "37018468#a4"
+          ],
+          "add": "37018468#a4",
+          "chars": 94,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "Q": {
+          "id": "9cf1bc6be1",
+          "lines": [
+            "37018468#a12"
+          ],
+          "add": "37018468#a12",
+          "chars": 193,
+          "a": "SSU",
+          "b": "SSU",
+          "axes": "SSU",
+          "joint": "U",
+          "agreed_open": true
+        }
+      }
+    },
+    "3.2": {
+      "qid": "EF2_EXT_03",
+      "anchor": "38091530#a9",
+      "historical": "discontinuous",
+      "prior_context": 0,
+      "cards": {
+        "B": {
+          "id": "bfbaebb1c6",
+          "lines": [],
+          "add": null,
+          "chars": 0,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "N": {
+          "id": "2818c9f40e",
+          "lines": [
+            "38091530#a8"
+          ],
+          "add": "38091530#a8",
+          "chars": 142,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "Q": {
+          "id": "8e0a9f2db6",
+          "lines": [
+            "38091530#a14"
+          ],
+          "add": "38091530#a14",
+          "chars": 269,
+          "a": "SSS",
+          "b": "SSU",
+          "axes": "SSU",
+          "joint": "U",
+          "agreed_open": false
+        }
+      }
+    },
+    "3.3": {
+      "qid": "EF2_EXT_03",
+      "anchor": "37018468#a7",
+      "historical": "discontinuous",
+      "prior_context": 0,
+      "cards": {
+        "B": {
+          "id": "9cafbb6b2d",
+          "lines": [],
+          "add": null,
+          "chars": 0,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "N": {
+          "id": "d924c06fb4",
+          "lines": [
+            "37018468#a6"
+          ],
+          "add": "37018468#a6",
+          "chars": 581,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "Q": {
+          "id": "f702c4ce59",
+          "lines": [
+            "37018468#a12"
+          ],
+          "add": "37018468#a12",
+          "chars": 193,
+          "a": "SSU",
+          "b": "SSU",
+          "axes": "SSU",
+          "joint": "U",
+          "agreed_open": true
+        }
+      }
+    },
+    "3.4": {
+      "qid": "EF2_EXT_03",
+      "anchor": "38091530#a10",
+      "historical": "discontinuous",
+      "prior_context": 0,
+      "cards": {
+        "B": {
+          "id": "737e076a6a",
+          "lines": [],
+          "add": null,
+          "chars": 0,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "N": {
+          "id": "8ec2ea768c",
+          "lines": [
+            "38091530#a9"
+          ],
+          "add": "38091530#a9",
+          "chars": 260,
+          "a": "USU",
+          "b": "USU",
+          "axes": "USU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "Q": {
+          "id": "30ab6b4616",
+          "lines": [
+            "38091530#a14"
+          ],
+          "add": "38091530#a14",
+          "chars": 269,
+          "a": "SSS",
+          "b": "SSU",
+          "axes": "SSU",
+          "joint": "U",
+          "agreed_open": false
+        }
+      }
+    },
+    "6.2": {
+      "qid": "EF2_EXT_06",
+      "anchor": "39557487#a10",
+      "historical": "continuous",
+      "prior_context": 1,
+      "cards": {
+        "B": {
+          "id": "99909fac7b",
+          "lines": [
+            "39557487#a5"
+          ],
+          "add": null,
+          "chars": 0,
+          "a": "SSU",
+          "b": "SSU",
+          "axes": "SSU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "N": {
+          "id": "6952a030e8",
+          "lines": [
+            "39557487#a5",
+            "39557487#a11"
+          ],
+          "add": "39557487#a11",
+          "chars": 162,
+          "a": "SSU",
+          "b": "SSU",
+          "axes": "SSU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "Q": {
+          "id": "6952a030e8",
+          "lines": [
+            "39557487#a5",
+            "39557487#a11"
+          ],
+          "add": "39557487#a11",
+          "chars": 162,
+          "a": "SSU",
+          "b": "SSU",
+          "axes": "SSU",
+          "joint": "U",
+          "agreed_open": true
+        }
+      }
+    },
+    "6.4": {
+      "qid": "EF2_EXT_06",
+      "anchor": "39557487#a11",
+      "historical": "continuous",
+      "prior_context": 1,
+      "cards": {
+        "B": {
+          "id": "fab4c1206b",
+          "lines": [
+            "39557487#a5"
+          ],
+          "add": null,
+          "chars": 0,
+          "a": "SUU",
+          "b": "SUU",
+          "axes": "SUU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "N": {
+          "id": "7896a8aa40",
+          "lines": [
+            "39557487#a5",
+            "39557487#a10"
+          ],
+          "add": "39557487#a10",
+          "chars": 221,
+          "a": "SUU",
+          "b": "SUU",
+          "axes": "SUU",
+          "joint": "U",
+          "agreed_open": true
+        },
+        "Q": {
+          "id": "4492e91f00",
+          "lines": [
+            "39557487#a5",
+            "39557487#a15"
+          ],
+          "add": "39557487#a15",
+          "chars": 190,
+          "a": "SUU",
+          "b": "SUU",
+          "axes": "SUU",
+          "joint": "U",
+          "agreed_open": true
+        }
+      }
+    }
+  },
+  "hashes": {
+    "mapping.json": "d1a8773559cab7aaf9a5295a4cf3554aad1937d56affb933f0b8ef06e58a15cb",
+    "packets.json": "bccb69c0999fe416520732ae69bf24b5d9aa67e8db196e2ca48258af0dd51a13",
+    "reader_a.json": "6c070372aab105289b755bb4bb03f09a4df75d438ff1ad3214cb26a3585d5772",
+    "reader_b.json": "fcae9700c0ab6d8a032668ea0acbd8e2f5d4514175fba1ef2b8d7ecd3d7d25a1",
+    "rubric.md": "c84f82a354cf21fc3f0230e4b51404a28d4dfab0014b636410b5060aa5ecb780",
+    "protocol.md": "261b0c0a26735a57d40e569917867744cd54863b5e9adf686971166ba724ebc0"
+  }
+}
