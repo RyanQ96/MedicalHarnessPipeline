@@ -39,7 +39,9 @@ Rows below give predicted **MATCH / MISMATCH / UNKNOWN** counts for each true cl
 
 At `24:2` (one-based `matches.jsonl` row : request), `32223112#a8` supplies an HR and interval, not a required increase or proof of reduction. R reopened the independent reader's version. The old joint was MISMATCH; population, intervention and comparator were UNKNOWN. Verify trial identity and those fields before a new joint check. Another context (`20:2`) was already open. R also reopened `20:1` for the **wrong trial**, and `21:2` for a qualitative conclusion. More leads need not mean more useful leads.
 
-W demoted the previously reviewed wrong closure `1:4` (study quote lacks the name, ambiguous CI and repeated intervention) and retained `61:5` and `62:6`. But W demoted **all 107** initial conflicts, including 86 eligible ones. The other direct reopening (`88:4`) also occurs under U. Wrong and unjudged edges are mixed; no real specificity estimate is available. The rules cannot reliably route genuine conflicts away from unnecessary rereads.
+**W and indiscriminate abstention U agreed on 399/400 edges.** The only difference was the previously reviewed wrong closure `1:4`: the study quote lacks the trial name, two CIs are present and “edoxaban” occurs twice. No single veto gets credit. Both retained matches (`61:5`, `62:6`) have **empty typed witness lists**: they rest on the old joint and unique quotes, not fresh semantic proof.
+
+W demoted **all 107** initial conflicts. Of these, 21 were ineligible, 14 eligible without a typed witness, and 72 had typed checks but none established incompatibility. The other direct reopening (`88:4`) also occurs under U. Wrong and unjudged edges are mixed; no real specificity estimate is available. The rules cannot reliably route genuine conflicts away from unnecessary rereads.
 
 **EF4C action support.** All five policies matched archived stages on 4/4 questions each. Initial reach was 10/16. The direct-line and full designated group counts coincided; neither implies complete clinical evidence.
 
