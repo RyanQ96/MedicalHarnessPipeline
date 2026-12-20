@@ -135,10 +135,13 @@ def deliver(harness, state, *, backend=None):
     start = time.time()
     phase = 'projection'
 
+    rebind = option.get('evidence_rebind') is True
+    local_vote = None
+
     def ask(tag, system, data, schema):
-        nonlocal phase
+        nonlocal phase, local_vote
         phase = tag
-        role = 'write' if tag == 'complete' else tag
+        role = 'write' if tag == 'complete' else tag.removeprefix('rebind_')
         raw = protocol.wire(role, system, data, schema)
         t0 = time.time()
         summary['attempts'] += 1
@@ -153,6 +156,8 @@ def deliver(harness, state, *, backend=None):
                     and p + protocol.CAP[role] <= 32768, 'unfinished or over budget')
             value = reply['value']
             require(Draft202012Validator(schema).is_valid(value), 'malformed reply')
+            if rebind and tag == 'local':
+                local_vote = value
             ok = True
             return value
         finally:
@@ -161,6 +166,9 @@ def deliver(harness, state, *, backend=None):
     try:
         from jsonschema import Draft202012Validator
         arm = {'text_first': 'A', 'uses_first': 'B'}[option['order']]
+        if rebind:
+            require(arm == 'B' and option.get('revision') == 'complete_comparisons'
+                    and not option.get('evidence_menu'), 'rebind requires unexpanded B2')
         if option.get('evidence_menu') is True:
             from . import evidence_menu
             require(arm == 'B' and option.get('revision') == 'complete_comparisons',
@@ -200,6 +208,13 @@ def deliver(harness, state, *, backend=None):
         updated = list(dict.fromkeys(evidence + [sid for row in kept for sid in row['spans']]))
         state.answer, state.evidence = kept, updated
         summary.update(fallback=False, reason='delivered')
+        if rebind:
+            try:
+                from . import evidence_rebind
+            except ImportError as exc:
+                summary['rebind'] = dict(status='import_error', error=type(exc).__name__, attempts=0)
+            else:
+                evidence_rebind.attempt(state, summary, local_vote, ask)
     except (OSError, HTTPException, ImportError, LookupError, TypeError, ValueError, AttributeError,
             RuntimeError, ArithmeticError) as exc:
         summary.update(reason=phase + '_failure', error=type(exc).__name__)
