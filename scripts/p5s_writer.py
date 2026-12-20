@@ -91,16 +91,18 @@ def request(mode, folder, tag, system, payload, schema):
         response = conn.getresponse()
         rec['status'] = response.status
         raw = response.read().decode()
-        rec['raw'] = raw
+        rec['response_sha256'] = digest(raw.encode())
         out = json.loads(raw)
         rec['usage'] = out.get('usage')
+        rec['model'] = out.get('model')
         choice = out['choices'][0]
+        rec['content'] = choice['message'].get('content')
         rec['finish'] = choice['finish_reason']
         if out['model'] != MODELS[mode] or rec['finish'] != 'stop' or not rec['usage']:
             raise ValueError('model, finish or usage mismatch')
         value = json.loads(choice['message']['content'])
     except Exception as e:
-        rec['error'] = f'{type(e).__name__}: {e}'
+        rec['error'] = type(e).__name__
     finally:
         conn.close()
         rec['elapsed'] = time.monotonic() - start
