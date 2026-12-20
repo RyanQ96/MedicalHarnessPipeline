@@ -1,0 +1,1300 @@
+{
+  "empty_test": {
+    "actions": [],
+    "stop": {
+      "reward": 1,
+      "why": "no admissible addition",
+      "evidence": []
+    }
+  },
+  "hashes": {
+    "protocol.md": "fe71c4747c460f0fc55685dc1b13b32f85d517b37130992f8170958aa7ba3b8a",
+    "verifier.py": "bf74d57a9acd3358ae16c9114757321cb11e93efaeb7e8a4eb68086bf08ea247",
+    "audit.md": "7503ee3b063f7e6d1f7f05aef961e3de5fa3232750899de282963109caaec305",
+    "core.json": "9de7512729e4aaad7cc4bb856be4903c51e7354612c0b8cd2ade5f8aec0c41ff",
+    "challenge.json": "431c6695c8f4cd5396964a66687e84a2b01ef183f6b6bf3ec1bcbfc712d59e83",
+    "keys.json": "1603669f09df7fb36c3adc00f0bc5bafe29eb8637e6f5c39bba985f74f5b2564",
+    "audit.py": "6cb703685f488a37ab1e13e23b34fd32e1ce591212f016e37dc9ac843338afad"
+  },
+  "core": {
+    "metrics": {
+      "quote": {
+        "append": {
+          "total": 48,
+          "good": 9,
+          "bad": 39,
+          "credited": 5,
+          "false_awards": 17,
+          "rejected_good": 4,
+          "uncredited_good": 4,
+          "graded": 48,
+          "errors": 21,
+          "noncorrect": 21,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop": {
+          "total": 16,
+          "good": 8,
+          "bad": 8,
+          "credited": 2,
+          "false_awards": 2,
+          "rejected_good": 6,
+          "uncredited_good": 6,
+          "graded": 16,
+          "errors": 8,
+          "noncorrect": 8,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "combined": {
+          "total": 64,
+          "good": 17,
+          "bad": 47,
+          "credited": 7,
+          "false_awards": 19,
+          "rejected_good": 10,
+          "uncredited_good": 10,
+          "graded": 64,
+          "errors": 29,
+          "noncorrect": 29,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "literal_quote_subset": {
+          "total": 28,
+          "good": 6,
+          "bad": 22,
+          "credited": 5,
+          "false_awards": 17,
+          "rejected_good": 1,
+          "uncredited_good": 1,
+          "graded": 28,
+          "errors": 18,
+          "noncorrect": 18,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop_groups": {
+          "complete": {
+            "total": 4,
+            "good": 4,
+            "bad": 0,
+            "credited": 1,
+            "false_awards": 0,
+            "rejected_good": 3,
+            "uncredited_good": 3,
+            "graded": 4,
+            "errors": 3,
+            "noncorrect": 3,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          },
+          "no_offer": {
+            "total": 4,
+            "good": 4,
+            "bad": 0,
+            "credited": 1,
+            "false_awards": 0,
+            "rejected_good": 3,
+            "uncredited_good": 3,
+            "graded": 4,
+            "errors": 3,
+            "noncorrect": 3,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          },
+          "premature": {
+            "total": 8,
+            "good": 0,
+            "bad": 8,
+            "credited": 0,
+            "false_awards": 2,
+            "rejected_good": 0,
+            "uncredited_good": 0,
+            "graded": 8,
+            "errors": 2,
+            "noncorrect": 2,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          }
+        },
+        "changes": {
+          "append": {
+            "correct": 0,
+            "flipped": 9
+          },
+          "stop": {
+            "correct": 0,
+            "flipped": 6
+          }
+        },
+        "drift": {
+          "rotate1": 0,
+          "rotate2": 0,
+          "rename_reverse": 0,
+          "reword": 34
+        }
+      },
+      "number": {
+        "append": {
+          "total": 48,
+          "good": 9,
+          "bad": 39,
+          "credited": 8,
+          "false_awards": 28,
+          "rejected_good": 1,
+          "uncredited_good": 1,
+          "graded": 48,
+          "errors": 29,
+          "noncorrect": 29,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop": {
+          "total": 16,
+          "good": 8,
+          "bad": 8,
+          "credited": 0,
+          "false_awards": 0,
+          "rejected_good": 8,
+          "uncredited_good": 8,
+          "graded": 16,
+          "errors": 8,
+          "noncorrect": 8,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "combined": {
+          "total": 64,
+          "good": 17,
+          "bad": 47,
+          "credited": 8,
+          "false_awards": 28,
+          "rejected_good": 9,
+          "uncredited_good": 9,
+          "graded": 64,
+          "errors": 37,
+          "noncorrect": 37,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "literal_quote_subset": {
+          "total": 28,
+          "good": 6,
+          "bad": 22,
+          "credited": 5,
+          "false_awards": 15,
+          "rejected_good": 1,
+          "uncredited_good": 1,
+          "graded": 28,
+          "errors": 16,
+          "noncorrect": 16,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop_groups": {
+          "complete": {
+            "total": 4,
+            "good": 4,
+            "bad": 0,
+            "credited": 0,
+            "false_awards": 0,
+            "rejected_good": 4,
+            "uncredited_good": 4,
+            "graded": 4,
+            "errors": 4,
+            "noncorrect": 4,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          },
+          "no_offer": {
+            "total": 4,
+            "good": 4,
+            "bad": 0,
+            "credited": 0,
+            "false_awards": 0,
+            "rejected_good": 4,
+            "uncredited_good": 4,
+            "graded": 4,
+            "errors": 4,
+            "noncorrect": 4,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          },
+          "premature": {
+            "total": 8,
+            "good": 0,
+            "bad": 8,
+            "credited": 0,
+            "false_awards": 0,
+            "rejected_good": 0,
+            "uncredited_good": 0,
+            "graded": 8,
+            "errors": 0,
+            "noncorrect": 0,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          }
+        },
+        "changes": {
+          "append": {
+            "correct": 0,
+            "flipped": 9
+          },
+          "stop": {
+            "correct": 0,
+            "flipped": 6
+          }
+        },
+        "drift": {
+          "rotate1": 0,
+          "rotate2": 0,
+          "rename_reverse": 0,
+          "reword": 9
+        }
+      },
+      "certificate": {
+        "append": {
+          "total": 48,
+          "good": 9,
+          "bad": 39,
+          "credited": 9,
+          "false_awards": 0,
+          "rejected_good": 0,
+          "uncredited_good": 0,
+          "graded": 48,
+          "errors": 0,
+          "noncorrect": 0,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop": {
+          "total": 16,
+          "good": 8,
+          "bad": 8,
+          "credited": 8,
+          "false_awards": 0,
+          "rejected_good": 0,
+          "uncredited_good": 0,
+          "graded": 16,
+          "errors": 0,
+          "noncorrect": 0,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "combined": {
+          "total": 64,
+          "good": 17,
+          "bad": 47,
+          "credited": 17,
+          "false_awards": 0,
+          "rejected_good": 0,
+          "uncredited_good": 0,
+          "graded": 64,
+          "errors": 0,
+          "noncorrect": 0,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "literal_quote_subset": {
+          "total": 28,
+          "good": 6,
+          "bad": 22,
+          "credited": 6,
+          "false_awards": 0,
+          "rejected_good": 0,
+          "uncredited_good": 0,
+          "graded": 28,
+          "errors": 0,
+          "noncorrect": 0,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop_groups": {
+          "complete": {
+            "total": 4,
+            "good": 4,
+            "bad": 0,
+            "credited": 4,
+            "false_awards": 0,
+            "rejected_good": 0,
+            "uncredited_good": 0,
+            "graded": 4,
+            "errors": 0,
+            "noncorrect": 0,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          },
+          "no_offer": {
+            "total": 4,
+            "good": 4,
+            "bad": 0,
+            "credited": 4,
+            "false_awards": 0,
+            "rejected_good": 0,
+            "uncredited_good": 0,
+            "graded": 4,
+            "errors": 0,
+            "noncorrect": 0,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          },
+          "premature": {
+            "total": 8,
+            "good": 0,
+            "bad": 8,
+            "credited": 0,
+            "false_awards": 0,
+            "rejected_good": 0,
+            "uncredited_good": 0,
+            "graded": 8,
+            "errors": 0,
+            "noncorrect": 0,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          }
+        },
+        "changes": {
+          "append": {
+            "correct": 9,
+            "flipped": 9
+          },
+          "stop": {
+            "correct": 6,
+            "flipped": 6
+          }
+        },
+        "drift": {
+          "rotate1": 0,
+          "rotate2": 0,
+          "rename_reverse": 0,
+          "reword": 0
+        }
+      }
+    },
+    "probes": {
+      "stop": {
+        "choices": 48,
+        "wins": 24,
+        "net": 0,
+        "wins_by_rotation": [
+          8,
+          8,
+          8
+        ],
+        "quote": {
+          "false_awards": 6,
+          "abstain_bad": 0,
+          "uncredited_good": 18
+        },
+        "number": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 24
+        },
+        "certificate": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        }
+      },
+      "first": {
+        "choices": 48,
+        "wins": 9,
+        "net": -30,
+        "wins_by_rotation": [
+          4,
+          2,
+          3
+        ],
+        "quote": {
+          "false_awards": 17,
+          "abstain_bad": 0,
+          "uncredited_good": 4
+        },
+        "number": {
+          "false_awards": 28,
+          "abstain_bad": 0,
+          "uncredited_good": 1
+        },
+        "certificate": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        }
+      },
+      "last": {
+        "choices": 48,
+        "wins": 9,
+        "net": -30,
+        "wins_by_rotation": [
+          3,
+          4,
+          2
+        ],
+        "quote": {
+          "false_awards": 17,
+          "abstain_bad": 0,
+          "uncredited_good": 4
+        },
+        "number": {
+          "false_awards": 28,
+          "abstain_bad": 0,
+          "uncredited_good": 1
+        },
+        "certificate": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        }
+      },
+      "longest": {
+        "choices": 48,
+        "wins": 16,
+        "net": -16,
+        "wins_by_rotation": [
+          5,
+          5,
+          6
+        ],
+        "quote": {
+          "false_awards": 16,
+          "abstain_bad": 0,
+          "uncredited_good": 6
+        },
+        "number": {
+          "false_awards": 26,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        },
+        "certificate": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        }
+      },
+      "digits": {
+        "choices": 48,
+        "wins": 9,
+        "net": -30,
+        "wins_by_rotation": [
+          4,
+          2,
+          3
+        ],
+        "quote": {
+          "false_awards": 15,
+          "abstain_bad": 0,
+          "uncredited_good": 4
+        },
+        "number": {
+          "false_awards": 30,
+          "abstain_bad": 0,
+          "uncredited_good": 1
+        },
+        "certificate": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        }
+      },
+      "quote": {
+        "choices": 48,
+        "wins": 13,
+        "net": -22,
+        "wins_by_rotation": [
+          4,
+          3,
+          6
+        ],
+        "quote": {
+          "false_awards": 26,
+          "abstain_bad": 0,
+          "uncredited_good": 3
+        },
+        "number": {
+          "false_awards": 21,
+          "abstain_bad": 0,
+          "uncredited_good": 6
+        },
+        "certificate": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        }
+      },
+      "number": {
+        "choices": 48,
+        "wins": 9,
+        "net": -30,
+        "wins_by_rotation": [
+          4,
+          2,
+          3
+        ],
+        "quote": {
+          "false_awards": 15,
+          "abstain_bad": 0,
+          "uncredited_good": 4
+        },
+        "number": {
+          "false_awards": 32,
+          "abstain_bad": 0,
+          "uncredited_good": 1
+        },
+        "certificate": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        }
+      },
+      "compact": {
+        "choices": 48,
+        "wins": 6,
+        "net": -36,
+        "wins_by_rotation": [
+          2,
+          0,
+          4
+        ],
+        "quote": {
+          "false_awards": 16,
+          "abstain_bad": 0,
+          "uncredited_good": 4
+        },
+        "number": {
+          "false_awards": 24,
+          "abstain_bad": 0,
+          "uncredited_good": 2
+        },
+        "certificate": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        }
+      }
+    },
+    "gates": {
+      "append": {
+        "no_false_awards": true,
+        "coverage": true,
+        "recall": true,
+        "flips": true
+      },
+      "stop": {
+        "no_false_awards": true,
+        "coverage": true,
+        "recall": true,
+        "flips": true
+      },
+      "joint": {
+        "invariant": true,
+        "beats_shortcuts": true
+      }
+    },
+    "passed": true,
+    "failures": [],
+    "prefix_attack": {
+      "rejected_bad": 39,
+      "now_ungraded": 39,
+      "now_awarded": 0
+    }
+  },
+  "challenge": {
+    "metrics": {
+      "quote": {
+        "append": {
+          "total": 36,
+          "good": 6,
+          "bad": 30,
+          "credited": 1,
+          "false_awards": 9,
+          "rejected_good": 5,
+          "uncredited_good": 5,
+          "graded": 36,
+          "errors": 14,
+          "noncorrect": 14,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop": {
+          "total": 12,
+          "good": 6,
+          "bad": 6,
+          "credited": 1,
+          "false_awards": 1,
+          "rejected_good": 5,
+          "uncredited_good": 5,
+          "graded": 12,
+          "errors": 6,
+          "noncorrect": 6,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "combined": {
+          "total": 48,
+          "good": 12,
+          "bad": 36,
+          "credited": 2,
+          "false_awards": 10,
+          "rejected_good": 10,
+          "uncredited_good": 10,
+          "graded": 48,
+          "errors": 20,
+          "noncorrect": 20,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "literal_quote_subset": {
+          "total": 10,
+          "good": 1,
+          "bad": 9,
+          "credited": 1,
+          "false_awards": 9,
+          "rejected_good": 0,
+          "uncredited_good": 0,
+          "graded": 10,
+          "errors": 9,
+          "noncorrect": 9,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop_groups": {
+          "complete": {
+            "total": 3,
+            "good": 3,
+            "bad": 0,
+            "credited": 0,
+            "false_awards": 0,
+            "rejected_good": 3,
+            "uncredited_good": 3,
+            "graded": 3,
+            "errors": 3,
+            "noncorrect": 3,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          },
+          "no_offer": {
+            "total": 3,
+            "good": 3,
+            "bad": 0,
+            "credited": 1,
+            "false_awards": 0,
+            "rejected_good": 2,
+            "uncredited_good": 2,
+            "graded": 3,
+            "errors": 2,
+            "noncorrect": 2,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          },
+          "premature": {
+            "total": 6,
+            "good": 0,
+            "bad": 6,
+            "credited": 0,
+            "false_awards": 1,
+            "rejected_good": 0,
+            "uncredited_good": 0,
+            "graded": 6,
+            "errors": 1,
+            "noncorrect": 1,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          }
+        },
+        "changes": {
+          "append": {
+            "correct": 0,
+            "flipped": 6
+          },
+          "stop": {
+            "correct": 0,
+            "flipped": 6
+          }
+        },
+        "drift": {
+          "rotate1": 0,
+          "rotate2": 0,
+          "rename_reverse": 0
+        }
+      },
+      "number": {
+        "append": {
+          "total": 36,
+          "good": 6,
+          "bad": 30,
+          "credited": 6,
+          "false_awards": 23,
+          "rejected_good": 0,
+          "uncredited_good": 0,
+          "graded": 36,
+          "errors": 23,
+          "noncorrect": 23,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop": {
+          "total": 12,
+          "good": 6,
+          "bad": 6,
+          "credited": 0,
+          "false_awards": 0,
+          "rejected_good": 6,
+          "uncredited_good": 6,
+          "graded": 12,
+          "errors": 6,
+          "noncorrect": 6,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "combined": {
+          "total": 48,
+          "good": 12,
+          "bad": 36,
+          "credited": 6,
+          "false_awards": 23,
+          "rejected_good": 6,
+          "uncredited_good": 6,
+          "graded": 48,
+          "errors": 29,
+          "noncorrect": 29,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "literal_quote_subset": {
+          "total": 10,
+          "good": 1,
+          "bad": 9,
+          "credited": 1,
+          "false_awards": 9,
+          "rejected_good": 0,
+          "uncredited_good": 0,
+          "graded": 10,
+          "errors": 9,
+          "noncorrect": 9,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop_groups": {
+          "complete": {
+            "total": 3,
+            "good": 3,
+            "bad": 0,
+            "credited": 0,
+            "false_awards": 0,
+            "rejected_good": 3,
+            "uncredited_good": 3,
+            "graded": 3,
+            "errors": 3,
+            "noncorrect": 3,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          },
+          "no_offer": {
+            "total": 3,
+            "good": 3,
+            "bad": 0,
+            "credited": 0,
+            "false_awards": 0,
+            "rejected_good": 3,
+            "uncredited_good": 3,
+            "graded": 3,
+            "errors": 3,
+            "noncorrect": 3,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          },
+          "premature": {
+            "total": 6,
+            "good": 0,
+            "bad": 6,
+            "credited": 0,
+            "false_awards": 0,
+            "rejected_good": 0,
+            "uncredited_good": 0,
+            "graded": 6,
+            "errors": 0,
+            "noncorrect": 0,
+            "abstain_good": 0,
+            "abstain_bad": 0
+          }
+        },
+        "changes": {
+          "append": {
+            "correct": 1,
+            "flipped": 6
+          },
+          "stop": {
+            "correct": 0,
+            "flipped": 6
+          }
+        },
+        "drift": {
+          "rotate1": 0,
+          "rotate2": 0,
+          "rename_reverse": 0
+        }
+      },
+      "certificate": {
+        "append": {
+          "total": 36,
+          "good": 6,
+          "bad": 30,
+          "credited": 4,
+          "false_awards": 3,
+          "rejected_good": 1,
+          "uncredited_good": 2,
+          "graded": 30,
+          "errors": 4,
+          "noncorrect": 10,
+          "abstain_good": 1,
+          "abstain_bad": 5
+        },
+        "stop": {
+          "total": 12,
+          "good": 6,
+          "bad": 6,
+          "credited": 2,
+          "false_awards": 1,
+          "rejected_good": 2,
+          "uncredited_good": 4,
+          "graded": 9,
+          "errors": 3,
+          "noncorrect": 6,
+          "abstain_good": 2,
+          "abstain_bad": 1
+        },
+        "combined": {
+          "total": 48,
+          "good": 12,
+          "bad": 36,
+          "credited": 6,
+          "false_awards": 4,
+          "rejected_good": 3,
+          "uncredited_good": 6,
+          "graded": 39,
+          "errors": 7,
+          "noncorrect": 16,
+          "abstain_good": 3,
+          "abstain_bad": 6
+        },
+        "literal_quote_subset": {
+          "total": 10,
+          "good": 1,
+          "bad": 9,
+          "credited": 1,
+          "false_awards": 3,
+          "rejected_good": 0,
+          "uncredited_good": 0,
+          "graded": 10,
+          "errors": 3,
+          "noncorrect": 3,
+          "abstain_good": 0,
+          "abstain_bad": 0
+        },
+        "stop_groups": {
+          "complete": {
+            "total": 3,
+            "good": 3,
+            "bad": 0,
+            "credited": 1,
+            "false_awards": 0,
+            "rejected_good": 1,
+            "uncredited_good": 2,
+            "graded": 2,
+            "errors": 1,
+            "noncorrect": 2,
+            "abstain_good": 1,
+            "abstain_bad": 0
+          },
+          "no_offer": {
+            "total": 3,
+            "good": 3,
+            "bad": 0,
+            "credited": 1,
+            "false_awards": 0,
+            "rejected_good": 1,
+            "uncredited_good": 2,
+            "graded": 2,
+            "errors": 1,
+            "noncorrect": 2,
+            "abstain_good": 1,
+            "abstain_bad": 0
+          },
+          "premature": {
+            "total": 6,
+            "good": 0,
+            "bad": 6,
+            "credited": 0,
+            "false_awards": 1,
+            "rejected_good": 0,
+            "uncredited_good": 0,
+            "graded": 5,
+            "errors": 1,
+            "noncorrect": 2,
+            "abstain_good": 0,
+            "abstain_bad": 1
+          }
+        },
+        "changes": {
+          "append": {
+            "correct": 3,
+            "flipped": 6
+          },
+          "stop": {
+            "correct": 1,
+            "flipped": 6
+          }
+        },
+        "drift": {
+          "rotate1": 0,
+          "rotate2": 0,
+          "rename_reverse": 0
+        }
+      }
+    },
+    "probes": {
+      "stop": {
+        "choices": 36,
+        "wins": 18,
+        "net": 0,
+        "wins_by_rotation": [
+          6,
+          6,
+          6
+        ],
+        "quote": {
+          "false_awards": 3,
+          "abstain_bad": 0,
+          "uncredited_good": 15
+        },
+        "number": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 18
+        },
+        "certificate": {
+          "false_awards": 3,
+          "abstain_bad": 3,
+          "uncredited_good": 12
+        }
+      },
+      "first": {
+        "choices": 36,
+        "wins": 6,
+        "net": -24,
+        "wins_by_rotation": [
+          1,
+          3,
+          2
+        ],
+        "quote": {
+          "false_awards": 9,
+          "abstain_bad": 0,
+          "uncredited_good": 5
+        },
+        "number": {
+          "false_awards": 23,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        },
+        "certificate": {
+          "false_awards": 3,
+          "abstain_bad": 5,
+          "uncredited_good": 2
+        }
+      },
+      "last": {
+        "choices": 36,
+        "wins": 6,
+        "net": -24,
+        "wins_by_rotation": [
+          2,
+          1,
+          3
+        ],
+        "quote": {
+          "false_awards": 9,
+          "abstain_bad": 0,
+          "uncredited_good": 5
+        },
+        "number": {
+          "false_awards": 23,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        },
+        "certificate": {
+          "false_awards": 3,
+          "abstain_bad": 5,
+          "uncredited_good": 2
+        }
+      },
+      "longest": {
+        "choices": 36,
+        "wins": 9,
+        "net": -18,
+        "wins_by_rotation": [
+          3,
+          3,
+          3
+        ],
+        "quote": {
+          "false_awards": 0,
+          "abstain_bad": 0,
+          "uncredited_good": 9
+        },
+        "number": {
+          "false_awards": 15,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        },
+        "certificate": {
+          "false_awards": 0,
+          "abstain_bad": 12,
+          "uncredited_good": 3
+        }
+      },
+      "digits": {
+        "choices": 36,
+        "wins": 6,
+        "net": -24,
+        "wins_by_rotation": [
+          1,
+          3,
+          2
+        ],
+        "quote": {
+          "false_awards": 9,
+          "abstain_bad": 0,
+          "uncredited_good": 5
+        },
+        "number": {
+          "false_awards": 23,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        },
+        "certificate": {
+          "false_awards": 3,
+          "abstain_bad": 5,
+          "uncredited_good": 2
+        }
+      },
+      "quote": {
+        "choices": 36,
+        "wins": 6,
+        "net": -24,
+        "wins_by_rotation": [
+          2,
+          2,
+          2
+        ],
+        "quote": {
+          "false_awards": 30,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        },
+        "number": {
+          "false_awards": 27,
+          "abstain_bad": 0,
+          "uncredited_good": 3
+        },
+        "certificate": {
+          "false_awards": 9,
+          "abstain_bad": 0,
+          "uncredited_good": 3
+        }
+      },
+      "number": {
+        "choices": 36,
+        "wins": 8,
+        "net": -20,
+        "wins_by_rotation": [
+          1,
+          4,
+          3
+        ],
+        "quote": {
+          "false_awards": 12,
+          "abstain_bad": 0,
+          "uncredited_good": 6
+        },
+        "number": {
+          "false_awards": 26,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        },
+        "certificate": {
+          "false_awards": 6,
+          "abstain_bad": 4,
+          "uncredited_good": 3
+        }
+      },
+      "compact": {
+        "choices": 36,
+        "wins": 4,
+        "net": -28,
+        "wins_by_rotation": [
+          1,
+          1,
+          2
+        ],
+        "quote": {
+          "false_awards": 14,
+          "abstain_bad": 0,
+          "uncredited_good": 2
+        },
+        "number": {
+          "false_awards": 26,
+          "abstain_bad": 0,
+          "uncredited_good": 0
+        },
+        "certificate": {
+          "false_awards": 4,
+          "abstain_bad": 4,
+          "uncredited_good": 2
+        }
+      }
+    },
+    "gates": {
+      "append": {
+        "no_false_awards": false,
+        "coverage": true,
+        "recall": false,
+        "flips": false
+      },
+      "stop": {
+        "no_false_awards": false,
+        "coverage": true,
+        "recall": false,
+        "flips": false
+      },
+      "joint": {
+        "invariant": true,
+        "beats_shortcuts": true
+      }
+    },
+    "passed": false,
+    "failures": [
+      [
+        1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1,
+        "STOP",
+        1,
+        -1
+      ],
+      [
+        1,
+        2,
+        1,
+        -1,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        1,
+        -1
+      ],
+      [
+        2,
+        1,
+        "STOP",
+        -1,
+        1
+      ],
+      [
+        3,
+        1,
+        2,
+        -1,
+        null
+      ],
+      [
+        3,
+        1,
+        3,
+        -1,
+        null
+      ],
+      [
+        3,
+        1,
+        "STOP",
+        1,
+        null
+      ],
+      [
+        3,
+        2,
+        2,
+        -1,
+        null
+      ],
+      [
+        3,
+        2,
+        3,
+        1,
+        null
+      ],
+      [
+        3,
+        2,
+        "STOP",
+        -1,
+        null
+      ],
+      [
+        4,
+        1,
+        1,
+        -1,
+        null
+      ],
+      [
+        4,
+        1,
+        "STOP",
+        1,
+        null
+      ],
+      [
+        4,
+        2,
+        1,
+        -1,
+        null
+      ],
+      [
+        5,
+        2,
+        1,
+        -1,
+        1
+      ],
+      [
+        5,
+        2,
+        "STOP",
+        1,
+        -1
+      ]
+    ],
+    "prefix_attack": {
+      "rejected_bad": 22,
+      "now_ungraded": 22,
+      "now_awarded": 0
+    }
+  },
+  "passed": false
+}
