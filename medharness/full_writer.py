@@ -1,0 +1,169 @@
+"""Default-off final Writer. The original answer is unmodified until admission succeeds."""
+from hashlib import sha256
+from http.client import HTTPConnection, HTTPException
+import json
+import time
+from urllib.parse import urlsplit
+
+from . import _writer_contract as protocol, export
+from ._writer_contract import require
+
+
+def project(state):
+    """Read exactly the single-report claims in the final state, not an earlier scope event."""
+    singles, excluded, sources = [], [], {}
+    for n, finding in enumerate(state.answer, 1):
+        path = finding['spans']
+        require(path and len(set(path)) == len(path) and finding['text'].strip(), 'bad binding')
+        reports = set()
+        for sid in path:
+            sp = state.spans[sid]
+            key = sp['key']
+            doc = state.docs[key]
+            if sp['view'] == 'fulltext':
+                address = doc.get('pmcid') and sid.startswith(doc['pmcid'] + ':')
+            else:
+                address = sid.startswith(key + '#')
+            require(address and sp['id'] == sid and sp['text'].strip()
+                    and doc['key'] == key == doc['pmid'], 'broken excerpt address')
+            reports.add(key)
+        if len(reports) != 1:
+            excluded.append(n)
+            continue
+        singles.append(finding)
+    ids = sorted({s for r in singles for s in r['spans']}, key=lambda x: sha256(x.encode()).digest())
+    aliases = {sid: f'S{j}' for j, sid in enumerate(ids, 1)}
+    for sid, label in aliases.items():
+        sp = state.spans[sid]
+        doc = state.docs[sp['key']]
+        sources[label] = dict(record_id=export.record_id(doc), title=doc['title'], year=doc['year'],
+                              view=sp['view'], section=sp['section'], text=sp['text'])
+    cards = [dict(id=f'U{j}', text=r['text'], source_ids=[aliases[s] for s in r['spans']])
+             for j, r in enumerate(singles, 1)]
+    return dict(question=state.question, cards=cards, sources=sources), {v: k for k, v in aliases.items()}, excluded
+
+
+def expand(payload, draft):
+    paths = {c['id']: c['source_ids'] for c in payload['cards']}
+    rows = []
+    for sentence in draft['sentences']:
+        uses = sentence['uses']
+        require(1 <= len(uses) <= 2 and len(set(uses)) == len(uses) and set(uses) <= paths.keys(),
+                'unknown or repeated card')
+        require(sentence['text'].strip(), 'blank sentence')
+        ids = list(dict.fromkeys(s for card in uses for s in paths[card]))
+        rows.append(dict(text=sentence['text'], source_ids=ids))
+    return rows
+
+
+def _unique(pairs):
+    obj = dict(pairs)
+    require(len(obj) == len(pairs), 'duplicate key')
+    return obj
+
+
+def _local(cfg, tag, raw):
+    """Exactly one POST. Never forward elsewhere, retry or persist a raw model response."""
+    role = cfg['llm' if tag == 'write' else 'verifier']
+    url = urlsplit(role['base_url'])
+    require(url.scheme == 'http' and url.hostname == '127.0.0.1' and url.port
+            and url.path in ('', '/') and not (url.query or url.fragment or url.username or url.password),
+            'explicit local endpoint required')
+    require(role['model'] == (protocol.QWEN if tag == 'write' else protocol.GPT), 'model mismatch')
+    conn = HTTPConnection('127.0.0.1', url.port, timeout=role.get('timeout', 300))
+    try:
+        conn.request('POST', '/v1/chat/completions', raw, {'Content-Type': 'application/json'})
+        response = conn.getresponse()
+        require(response.status == 200, 'transport failure')
+        reply = json.loads(response.read(), object_pairs_hook=_unique)
+    finally:
+        conn.close()
+    require(reply['model'] == role['model'] and len(reply['choices']) == 1, 'unexpected model response')
+    choice = reply['choices'][0]
+    usage = reply['usage']
+    result = dict(prompt=usage['prompt_tokens'], completion=usage['completion_tokens'],
+                  finish=choice.get('finish_reason'), value=None)
+    if result['finish'] != 'stop':
+        return result
+    msg = choice['message']
+    if (msg.get('role', 'assistant') != 'assistant' or msg.get('tool_calls') or msg.get('refusal')
+            or (tag == 'write' and (msg.get('reasoning_content') or msg.get('reasoning')))):
+        return result
+    text = msg.get('content')
+    if not isinstance(text, str) or any(t in text.lower() for t in ('<think>', '</think>', '<¦channel¦>')):
+        return result
+    try:
+        result['value'] = json.loads(text, object_pairs_hook=_unique)
+    except ValueError:
+        pass
+    return result
+
+
+def deliver(harness, state, *, backend=None):
+    """One preassigned order, never a tournament. Keep candidate failure and fallback distinct."""
+    cfg = harness.cfg
+    option = cfg.get('full_writer', {})
+    if option.get('enabled') is not True:
+        return
+    original, evidence = state.answer, state.evidence
+    summary = dict(original=original, prior_evidence=evidence, fallback=True, attempts=0,
+                   order=option.get('order'), candidate=[], admitted=[])
+    start = time.time()
+    phase = 'projection'
+
+    def ask(tag, system, data, schema):
+        nonlocal phase
+        phase = tag
+        raw = protocol.wire(tag, system, data, schema)
+        t0 = time.time()
+        summary['attempts'] += 1
+        usage, ok = None, False
+        try:
+            reply = backend(tag, raw) if backend is not None else _local(cfg, tag, raw)
+            p, c = reply['prompt'], reply['completion']
+            require(type(p) is int and p > 0 and type(c) is int and c >= 0, 'usage')
+            usage = dict(model=protocol.QWEN if tag == 'write' else protocol.GPT,
+                         prompt=p, completion=c, seconds=round(time.time() - t0, 3))
+            require(reply['finish'] == 'stop' and 0 < c <= protocol.CAP[tag]
+                    and p + protocol.CAP[tag] <= 32768, 'unfinished or over budget')
+            value = reply['value']
+            require(Draft202012Validator(schema).is_valid(value), 'malformed reply')
+            ok = True
+            return value
+        finally:
+            state.log('full_writer_' + tag, t0, usage, request_sha256=sha256(raw).hexdigest(), valid=ok)
+
+    try:
+        from jsonschema import Draft202012Validator
+        arm = {'text_first': 'A', 'uses_first': 'B'}[option['order']]
+        payload, aliases, excluded = project(state)
+        summary.update(excluded_positions=excluded, aliases=aliases)
+        if not payload['cards']:
+            summary['reason'] = 'no_single_report'
+            return
+        draft = ask('write', protocol.WRITE, payload, protocol.schema(payload, arm))
+        summary['field_order'] = [list(s) for s in draft['sentences']]
+        summary['uses'] = [s['uses'] for s in draft['sentences']]
+        phase = 'binding'
+        rows = expand(payload, draft)
+        proposed = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']]) for s in rows]
+        summary['candidate'] = proposed
+        checks = protocol.admit(payload['sources'], rows, payload['question'], ask)
+        summary.update(checks)
+        kept = [proposed[i - 1] for i in checks['final_indices']]
+        summary['admitted'] = kept
+        if not kept:
+            summary['reason'] = 'empty_after_admission'
+            return
+        phase = 'delivery'
+        # Keep the frozen P7 admission unchanged; U1 can also be a scientific name.
+        # The complete already-bound article paths are the only permissible source of new IDs.
+        updated = list(dict.fromkeys(evidence + [sid for row in kept for sid in row['spans']]))
+        state.answer, state.evidence = kept, updated
+        summary.update(fallback=False, reason='delivered')
+    except (OSError, HTTPException, ImportError, LookupError, TypeError, ValueError, AttributeError,
+            RuntimeError, ArithmeticError) as exc:
+        summary.update(reason=phase + '_failure', error=type(exc).__name__)
+    finally:
+        # Model durations are already counted once in the per-call events.
+        state.log('full_writer', time.time(), elapsed=round(time.time() - start, 3), **summary)

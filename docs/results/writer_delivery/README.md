@@ -22,6 +22,14 @@ The deliverable is a component in the competition harness that produces a cohere
 
 Find the first broken handoff on a concrete same-question loss: was the source absent, was a condition lost in the input mapping, did the Writer omit or misbind it, did admission erase it, or did the final export change it? Freeze the minimal input, required fact and observable assertion; show a failing test or locked counterexample before a single bounded fix. Require both the case and the unchanged regression set to be checked. No prompt sweep or best-of retries. Cap at two fix-and-retest cycles on the same component before an explicit keep, rollback or blocker review. No new mainline unless a reproducible upstream limit or irreducible safety trade-off is documented. Keep first-pass outcomes and repaired versions separate; the same retired set is not independent validation.
 
+## Delivery candidate selection, before P7 unmasking
+
+Keep the six question IDs in `original.json` and all responses, including no-card, malformed, rejected and fallback cases. If exactly one order passes every frozen P7 criterion, carry it forward. Otherwise there is no P7 winner: use the prespecified `uses_first` design as the component under repair for the development regression only, not as a claimed winner. Never route per question or pick among repeated outputs. Record the original attempt, independently observed loss and one corresponding change before each of at most two repair passes. No learned or heuristic selector may view assessment labels during delivery. These six questions measure development progress and cannot establish generalization.
+
+### Integration boundary
+
+`[full_writer] enabled = true` and `order = "uses_first"` or `"text_first"` enable one arm in an isolated development configuration. The `full-writer` optional dependency is required. No tracked config is enabled. The harness applies one sweep after late actions, logs original and attempted bindings, retains the complete baseline if admission fails, and exports through `cli.cmd_run`. Model costs are charged even when the answer falls back, with missing usage indicated separately. Only an approved locally managed service may run live. Offline tests use stubs. Neither contract parity nor an offline CLI path amounts to a new scored run.
+
 ## Reproduce the original control lock
 
 From this worktree with the project interpreter, `ARCHIVE` is the original `data` folder containing the W16/A, W14/B2 and W12/G archives, and `DATA` is the competition branch's `data` with P1–P3 checkpoints and the pre-inference P7 inputs. No model output, key or reader ballot is needed.

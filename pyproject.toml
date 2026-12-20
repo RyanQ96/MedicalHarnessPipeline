@@ -5,6 +5,9 @@ description = "Evidence-synthesis harness and research framework for the NIH SPA
 requires-python = ">=3.11"
 dependencies = ["tantivy>=0.25"]
 
+[project.optional-dependencies]
+full-writer = ["jsonschema>=4.18"]
+
 [project.scripts]
 medharness = "medharness.cli:main"
 

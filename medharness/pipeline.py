@@ -573,6 +573,9 @@ class Harness:
             cap = self.cfg["evidence_policy"]["max_rounds"]
             for _ in evidence_policy.checkpoints(self, state, cap):
                 pass
+        if self.cfg.get('full_writer', {}).get('enabled') is True:
+            from .full_writer import deliver
+            deliver(self, state)
         return state
 
     def finish_initial(self, s, acquired):

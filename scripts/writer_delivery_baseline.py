@@ -81,7 +81,16 @@ def build(archive, data):
             n = questions.index(q)+1
             check(q not in cases and record['arm'] == arm and
                   panel['ledger'][q]['cohort'] == tag, 'wrong source')
-            control = json.loads((data/'p7'/'inputs'/str(n)/'R_export.json').read_bytes())
+            folder = data/'p7'/'inputs'/str(n)
+            from medharness import full_writer
+            payload, aliases, _ = full_writer.project(SimpleNamespace(**record))
+            check(payload == json.loads((folder/'visible.json').read_bytes()), 'visible card drift')
+            check(aliases == json.loads((folder/'render.json').read_bytes())['aliases'], 'alias drift')
+            protocol = full_writer.protocol
+            for order_arm in ('A', 'B'):
+                wire = protocol.wire('write', protocol.WRITE, payload, protocol.schema(payload, order_arm))
+                check(wire == (folder/(order_arm+'.request')).read_bytes(), 'Writer POST drift')
+            control = json.loads((folder/'R_export.json').read_bytes())
             selected = [record['candidates'][k] for k in record['selected']]
             check(control['sentence_support'] == selected, 'unexpected control change')
             cases[q] = dict(qid=qid, panel_index=n, cohort=tag,
