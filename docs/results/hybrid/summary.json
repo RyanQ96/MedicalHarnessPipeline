@@ -1,0 +1,1543 @@
+{
+  "EF1": {
+    "arms": {
+      "A0": {
+        "questions": 12,
+        "facts": 48,
+        "sentences": 63,
+        "empty": 0,
+        "first": 18,
+        "second": 19,
+        "both": 17,
+        "grounded": 16,
+        "split": 3,
+        "supported": 59,
+        "unsupported": 4,
+        "multi_sentences": 2,
+        "multi_supported": 1,
+        "overreach": 1,
+        "misbound_first": 1,
+        "misbound_second": 1,
+        "misbound_any": 1,
+        "misbound_both": 1,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      },
+      "A1": {
+        "questions": 12,
+        "facts": 48,
+        "sentences": 64,
+        "empty": 0,
+        "first": 18,
+        "second": 19,
+        "both": 17,
+        "grounded": 16,
+        "split": 3,
+        "supported": 60,
+        "unsupported": 4,
+        "multi_sentences": 2,
+        "multi_supported": 1,
+        "overreach": 1,
+        "misbound_first": 1,
+        "misbound_second": 1,
+        "misbound_any": 1,
+        "misbound_both": 1,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      },
+      "C0": {
+        "questions": 12,
+        "facts": 48,
+        "sentences": 64,
+        "empty": 0,
+        "first": 19,
+        "second": 21,
+        "both": 18,
+        "grounded": 16,
+        "split": 4,
+        "supported": 59,
+        "unsupported": 5,
+        "multi_sentences": 1,
+        "multi_supported": 0,
+        "overreach": 1,
+        "misbound_first": 1,
+        "misbound_second": 1,
+        "misbound_any": 1,
+        "misbound_both": 1,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      },
+      "C1": {
+        "questions": 12,
+        "facts": 48,
+        "sentences": 66,
+        "empty": 0,
+        "first": 19,
+        "second": 21,
+        "both": 18,
+        "grounded": 16,
+        "split": 4,
+        "supported": 60,
+        "unsupported": 6,
+        "multi_sentences": 1,
+        "multi_supported": 0,
+        "overreach": 1,
+        "misbound_first": 1,
+        "misbound_second": 2,
+        "misbound_any": 2,
+        "misbound_both": 1,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      }
+    },
+    "pairs": {
+      "A1-A0": {
+        "credited": {
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 1,
+          "by_question": [
+            {
+              "qid": "W17_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W17_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 1,
+          "by_question": [
+            {
+              "qid": "W17_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W17_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        }
+      },
+      "C1-C0": {
+        "credited": {
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 2,
+          "by_question": [
+            {
+              "qid": "W17_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W17_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            }
+          ]
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 12,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 2,
+          "by_question": [
+            {
+              "qid": "W17_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W17_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            }
+          ]
+        }
+      }
+    },
+    "unique_answers": 25
+  },
+  "EF2": {
+    "arms": {
+      "A0": {
+        "questions": 6,
+        "facts": 24,
+        "sentences": 18,
+        "empty": 0,
+        "first": 11,
+        "second": 11,
+        "both": 11,
+        "grounded": 11,
+        "split": 0,
+        "supported": 18,
+        "unsupported": 0,
+        "multi_sentences": 1,
+        "multi_supported": 1,
+        "overreach": 0,
+        "misbound_first": 0,
+        "misbound_second": 0,
+        "misbound_any": 0,
+        "misbound_both": 0,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      },
+      "A1": {
+        "questions": 6,
+        "facts": 24,
+        "sentences": 18,
+        "empty": 0,
+        "first": 11,
+        "second": 11,
+        "both": 11,
+        "grounded": 11,
+        "split": 0,
+        "supported": 18,
+        "unsupported": 0,
+        "multi_sentences": 1,
+        "multi_supported": 1,
+        "overreach": 0,
+        "misbound_first": 0,
+        "misbound_second": 0,
+        "misbound_any": 0,
+        "misbound_both": 0,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      },
+      "C0": {
+        "questions": 6,
+        "facts": 24,
+        "sentences": 24,
+        "empty": 0,
+        "first": 7,
+        "second": 7,
+        "both": 7,
+        "grounded": 7,
+        "split": 0,
+        "supported": 23,
+        "unsupported": 1,
+        "multi_sentences": 2,
+        "multi_supported": 2,
+        "overreach": 0,
+        "misbound_first": 1,
+        "misbound_second": 2,
+        "misbound_any": 2,
+        "misbound_both": 1,
+        "multi_misbound_any": 1,
+        "multi_misbound_both": 0
+      },
+      "C1": {
+        "questions": 6,
+        "facts": 24,
+        "sentences": 24,
+        "empty": 0,
+        "first": 7,
+        "second": 7,
+        "both": 7,
+        "grounded": 7,
+        "split": 0,
+        "supported": 23,
+        "unsupported": 1,
+        "multi_sentences": 2,
+        "multi_supported": 2,
+        "overreach": 0,
+        "misbound_first": 1,
+        "misbound_second": 2,
+        "misbound_any": 2,
+        "misbound_both": 1,
+        "multi_misbound_any": 1,
+        "multi_misbound_both": 0
+      }
+    },
+    "pairs": {
+      "A1-A0": {
+        "credited": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 0,
+          "by_question": [
+            {
+              "qid": "EF2_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 0,
+          "by_question": [
+            {
+              "qid": "EF2_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        }
+      },
+      "C1-C0": {
+        "credited": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 0,
+          "by_question": [
+            {
+              "qid": "EF2_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 0,
+          "by_question": [
+            {
+              "qid": "EF2_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        }
+      }
+    },
+    "unique_answers": 11
+  },
+  "all": {
+    "arms": {
+      "A0": {
+        "questions": 18,
+        "facts": 72,
+        "sentences": 81,
+        "empty": 0,
+        "first": 29,
+        "second": 30,
+        "both": 28,
+        "grounded": 27,
+        "split": 3,
+        "supported": 77,
+        "unsupported": 4,
+        "multi_sentences": 3,
+        "multi_supported": 2,
+        "overreach": 1,
+        "misbound_first": 1,
+        "misbound_second": 1,
+        "misbound_any": 1,
+        "misbound_both": 1,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      },
+      "A1": {
+        "questions": 18,
+        "facts": 72,
+        "sentences": 82,
+        "empty": 0,
+        "first": 29,
+        "second": 30,
+        "both": 28,
+        "grounded": 27,
+        "split": 3,
+        "supported": 78,
+        "unsupported": 4,
+        "multi_sentences": 3,
+        "multi_supported": 2,
+        "overreach": 1,
+        "misbound_first": 1,
+        "misbound_second": 1,
+        "misbound_any": 1,
+        "misbound_both": 1,
+        "multi_misbound_any": 0,
+        "multi_misbound_both": 0
+      },
+      "C0": {
+        "questions": 18,
+        "facts": 72,
+        "sentences": 88,
+        "empty": 0,
+        "first": 26,
+        "second": 28,
+        "both": 25,
+        "grounded": 23,
+        "split": 4,
+        "supported": 82,
+        "unsupported": 6,
+        "multi_sentences": 3,
+        "multi_supported": 2,
+        "overreach": 1,
+        "misbound_first": 2,
+        "misbound_second": 3,
+        "misbound_any": 3,
+        "misbound_both": 2,
+        "multi_misbound_any": 1,
+        "multi_misbound_both": 0
+      },
+      "C1": {
+        "questions": 18,
+        "facts": 72,
+        "sentences": 90,
+        "empty": 0,
+        "first": 26,
+        "second": 28,
+        "both": 25,
+        "grounded": 23,
+        "split": 4,
+        "supported": 83,
+        "unsupported": 7,
+        "multi_sentences": 3,
+        "multi_supported": 2,
+        "overreach": 1,
+        "misbound_first": 2,
+        "misbound_second": 4,
+        "misbound_any": 4,
+        "misbound_both": 2,
+        "multi_misbound_any": 1,
+        "multi_misbound_both": 0
+      }
+    },
+    "pairs": {
+      "A1-A0": {
+        "credited": {
+          "wins": 0,
+          "ties": 18,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 1,
+          "by_question": [
+            {
+              "qid": "W17_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W17_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 18,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 1,
+          "by_question": [
+            {
+              "qid": "W17_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W17_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        }
+      },
+      "C1-C0": {
+        "credited": {
+          "wins": 0,
+          "ties": 18,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 2,
+          "by_question": [
+            {
+              "qid": "W17_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W17_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "EF2_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 18,
+          "losses": 0,
+          "sign_p": 1.0,
+          "delta": 0,
+          "gained": 0,
+          "lost": 0,
+          "changed": 2,
+          "by_question": [
+            {
+              "qid": "W17_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_07",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_08",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "W17_EXT_09",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_10",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_11",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "W17_EXT_12",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": true
+            },
+            {
+              "qid": "EF2_EXT_01",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_02",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_03",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_04",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_05",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            },
+            {
+              "qid": "EF2_EXT_06",
+              "gained": [],
+              "lost": [],
+              "delta": 0,
+              "changed": false
+            }
+          ]
+        }
+      }
+    },
+    "unique_answers": 36
+  },
+  "stability": {
+    "first": {
+      "facts": 12,
+      "changed": 0,
+      "rows": [
+        {
+          "qid": "W17_EXT_04",
+          "arms": [
+            "A0",
+            "A1"
+          ],
+          "facts": 4,
+          "changes": [],
+          "changed_flags": []
+        },
+        {
+          "qid": "W17_EXT_04",
+          "arms": [
+            "C0",
+            "C1"
+          ],
+          "facts": 4,
+          "changes": [],
+          "changed_flags": []
+        },
+        {
+          "qid": "EF2_EXT_06",
+          "arms": [
+            "A0",
+            "A1",
+            "C0",
+            "C1"
+          ],
+          "facts": 4,
+          "changes": [],
+          "changed_flags": []
+        }
+      ]
+    },
+    "second": {
+      "facts": 12,
+      "changed": 0,
+      "rows": [
+        {
+          "qid": "W17_EXT_04",
+          "arms": [
+            "A0",
+            "A1"
+          ],
+          "facts": 4,
+          "changes": [],
+          "changed_flags": []
+        },
+        {
+          "qid": "W17_EXT_04",
+          "arms": [
+            "C0",
+            "C1"
+          ],
+          "facts": 4,
+          "changes": [],
+          "changed_flags": []
+        },
+        {
+          "qid": "EF2_EXT_06",
+          "arms": [
+            "A0",
+            "A1",
+            "C0",
+            "C1"
+          ],
+          "facts": 4,
+          "changes": [],
+          "changed_flags": []
+        }
+      ]
+    }
+  },
+  "audit": {
+    "seal": "dc16c0b917b6236570893412f6d084ee22e757b95c03e3d979b4b0ff503baf66",
+    "support_hash": "ed15526436b75ed06c6e64eb1719306ff197bd7fa67a41b074b573fcb75152a3",
+    "distinct_reviews": 116,
+    "screen_tokens": 57281,
+    "readers": [
+      [
+        "e47b83fa2445bdca7ccdc970a0dc8e49a512716f60502985e9d85f5e43c15c5f"
+      ],
+      [
+        "b4b032c3375ee5d84e56a0e7635f122cd7e252050556e98d9bdbe829dd71a0bd"
+      ]
+    ]
+  }
+}
