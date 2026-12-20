@@ -1,0 +1,316 @@
+{
+  "000042db8f": {
+    "question": "When interpreting the 2013 randomized trials of arthroscopic partial meniscectomy for symptomatic meniscal tears, how did knee osteoarthritis eligibility differ in the sham surgery and physical therapy comparisons, including any imaging and severity requirements? In the intention-to-treat analyses, did meniscectomy significantly improve any primary outcome over sham surgery at 12 months or physical function over physical therapy at six months?",
+    "year": 2013,
+    "A": "RESULTS: In the intention-to-treat analysis, the mean improvement in the WOMAC score after 6 months was 20.9 points (95% confidence interval [CI], 17.9 to 23.9) in the surgical group and 18.5 (95% CI, 15.6 to 21.5) in the physical-therapy group (mean difference, 2.4 points; 95% CI, -1.8 to 6.5).",
+    "context": [
+      "At 6 months, 51 active participants in the study who were assigned to physical therapy alone (30%) had undergone surgery, and 9 patients assigned to surgery (6%) had not undergone surgery."
+    ]
+  },
+  "12579b2d53": {
+    "question": "Which of three randomized intensive care strategies for acute respiratory distress syndrome significantly reduced mortality? Give mortality percentages for both arms of each comparison, keeping the endpoints separate. Use death before discharge home breathing unassisted for lower versus traditional tidal volumes, 28-day mortality for prone sessions of at least 16 hours versus supine positioning, and 90-day in-hospital mortality for early cisatracurium with deep sedation versus usual care with lighter sedation. Also compare mean ventilator-free days through day 28 in the tidal volume trial.",
+    "year": 2004,
+    "A": "Mortality at day 28 was significantly reduced by lung-protective ventilation: relative risk 0.74 (confidence interval 0.61 to 0.88), whereas beneficial effect on long-term mortality was uncertain: relative risk 0.84 (confidence interval 0.68 to 1.05).",
+    "context": [
+      "OBJECTIVES: To assess the effects of ventilation with lower tidal volume on morbidity and mortality in patients aged 16 years or older affected by acute respiratory distress syndrome and acute lung injury."
+    ]
+  },
+  "2488683672": {
+    "question": "When interpreting the 2013 randomized trials of arthroscopic partial meniscectomy for symptomatic meniscal tears, how did knee osteoarthritis eligibility differ in the sham surgery and physical therapy comparisons, including any imaging and severity requirements? In the intention-to-treat analyses, did meniscectomy significantly improve any primary outcome over sham surgery at 12 months or physical function over physical therapy at six months?",
+    "year": 2013,
+    "A": "The mean changes (improvements) in the primary outcome measures were as follows: Lysholm score, 21.7 points in the partial-meniscectomy group as compared with 23.3 points in the sham-surgery group (between-group difference, -1.6 points; 95% confidence interval [CI], -7.2 to 4.0); WOMET score, 24.6 and 27.1 points, respectively (between-group difference, -2.5 points; 95% CI, -9.2 to 4.1); and score for knee pain after exercise, 3.1 and 3.3 points, respectively (between-group difference, -0.1; 95% CI, -0.9 to 0.7).",
+    "context": []
+  },
+  "257b987100": {
+    "question": "What hazard ratios for gastric cancer did randomized trials of Helicobacter pylori eradication therapy report in three settings? Compare treatment assignment with control in infected first-degree relatives of gastric cancer patients, in patients monitored for metachronous cancer after endoscopic resection of early gastric cancer or high-grade adenoma, and in a Chinese village trial of quadruple therapy. For the relatives, also report the separate hazard ratio comparing confirmed eradication with persistent infection.",
+    "year": 2008,
+    "A": "In the eradication group, 19 (7%) patients had diarrhoea and 32 (12%) had soft stools.",
+    "context": [
+      "BACKGROUND: The relation between Helicobacter pylori infection and gastric cancer has been proven in epidemiological studies and animal experiments."
+    ]
+  },
+  "27cc0eefbd": {
+    "question": "What were the benefits and risks of freezing embryos before transfer in separate randomized IVF trials in women with polycystic ovary syndrome and in ovulatory women? Consider first IVF cycles with up to two cleavage-stage embryos transferred. For each population, did freezing significantly improve the live birth rate after the first transfer, and what were the ovarian hyperstimulation syndrome rates with frozen and fresh transfer?",
+    "year": 2018,
+    "A": "RESULTS: The live-birth rate did not differ significantly between the frozen-embryo group and the fresh-embryo group (48.7% and 50.2%, respectively; relative risk, 0.97; 95% confidence interval [CI], 0.89 to 1.06; P=0.50).",
+    "context": [
+      "The primary outcome was a live birth after the first embryo transfer."
+    ]
+  },
+  "29cf9120bc": {
+    "question": "What were the benefits and risks of freezing embryos before transfer in separate randomized IVF trials in women with polycystic ovary syndrome and in ovulatory women? Consider first IVF cycles with up to two cleavage-stage embryos transferred. For each population, did freezing significantly improve the live birth rate after the first transfer, and what were the ovarian hyperstimulation syndrome rates with frozen and fresh transfer?",
+    "year": 2018,
+    "A": "RESULTS: The live-birth rate did not differ significantly between the frozen-embryo group and the fresh-embryo group (48.7% and 50.2%, respectively; relative risk, 0.97; 95% confidence interval [CI], 0.89 to 1.06; P=0.50).",
+    "context": []
+  },
+  "2a93701314": {
+    "question": "Before patients with stable angina were randomized to PCI or a placebo procedure, how did ORBITA and ORBITA-2 handle antianginal medication, and how long was each preparatory phase? Report the PCI-minus-placebo difference in exercise time improvement in seconds with its 95% confidence interval in ORBITA and the mean 12-week angina symptom score in each arm of ORBITA-2.",
+    "year": 2023,
+    "A": "At the 12-week follow-up, the mean angina symptom score was 2.9 in the PCI group and 5.6 in the placebo group (odds ratio, 2.21; 95% confidence interval, 1.41 to 3.47; P<0.001).",
+    "context": [
+      "In the target vessels, the median fractional flow reserve was 0.63 (interquartile range, 0.49 to 0.75), and the median instantaneous wave-free ratio was 0.78 (interquartile range, 0.55 to 0.87)."
+    ]
+  },
+  "2bab885d7d": {
+    "question": "Before patients with stable angina were randomized to PCI or a placebo procedure, how did ORBITA and ORBITA-2 handle antianginal medication, and how long was each preparatory phase? Report the PCI-minus-placebo difference in exercise time improvement in seconds with its 95% confidence interval in ORBITA and the mean 12-week angina symptom score in each arm of ORBITA-2.",
+    "year": 2023,
+    "A": "At the 12-week follow-up, the mean angina symptom score was 2.9 in the PCI group and 5.6 in the placebo group (odds ratio, 2.21; 95% confidence interval, 1.41 to 3.47; P<0.001).",
+    "context": [
+      "Patients stopped all antianginal medications and underwent a 2-week symptom assessment phase before randomization."
+    ]
+  },
+  "2c2170e515": {
+    "question": "When interpreting the 2013 randomized trials of arthroscopic partial meniscectomy for symptomatic meniscal tears, how did knee osteoarthritis eligibility differ in the sham surgery and physical therapy comparisons, including any imaging and severity requirements? In the intention-to-treat analyses, did meniscectomy significantly improve any primary outcome over sham surgery at 12 months or physical function over physical therapy at six months?",
+    "year": 2013,
+    "A": "RESULTS: In the intention-to-treat analysis, the mean improvement in the WOMAC score after 6 months was 20.9 points (95% confidence interval [CI], 17.9 to 23.9) in the surgical group and 18.5 (95% CI, 15.6 to 21.5) in the physical-therapy group (mean difference, 2.4 points; 95% CI, -1.8 to 6.5).",
+    "context": []
+  },
+  "2d303845e5": {
+    "question": "Which of three randomized intensive care strategies for acute respiratory distress syndrome significantly reduced mortality? Give mortality percentages for both arms of each comparison, keeping the endpoints separate. Use death before discharge home breathing unassisted for lower versus traditional tidal volumes, 28-day mortality for prone sessions of at least 16 hours versus supine positioning, and 90-day in-hospital mortality for early cisatracurium with deep sedation versus usual care with lighter sedation. Also compare mean ventilator-free days through day 28 in the tidal volume trial.",
+    "year": 2000,
+    "A": "RESULTS: The trial was stopped after the enrollment of 861 patients because mortality was lower in the group treated with lower tidal volumes than in the group treated with traditional tidal volumes (31.0 percent vs. 39.8 percent, P=0.007), and the number of days without ventilator use during the first 28 days after randomization was greater in this group (mean [+/-SD], 12+/-11 vs. 10+/-11; P=0.007).",
+    "context": [
+      "The primary outcomes were death before a patient was discharged home and was breathing without assistance and the number of days without ventilator use from day 1 to day 28."
+    ]
+  },
+  "3b24d7ef17": {
+    "question": "When interpreting the 2013 randomized trials of arthroscopic partial meniscectomy for symptomatic meniscal tears, how did knee osteoarthritis eligibility differ in the sham surgery and physical therapy comparisons, including any imaging and severity requirements? In the intention-to-treat analyses, did meniscectomy significantly improve any primary outcome over sham surgery at 12 months or physical function over physical therapy at six months?",
+    "year": 2013,
+    "A": "The mean changes (improvements) in the primary outcome measures were as follows: Lysholm score, 21.7 points in the partial-meniscectomy group as compared with 23.3 points in the sham-surgery group (between-group difference, -1.6 points; 95% confidence interval [CI], -7.2 to 4.0); WOMET score, 24.6 and 27.1 points, respectively (between-group difference, -2.5 points; 95% CI, -9.2 to 4.1); and score for knee pain after exercise, 3.1 and 3.3 points, respectively (between-group difference, -0.1; 95% CI, -0.9 to 0.7).",
+    "context": [
+      "CONCLUSIONS: In this trial involving patients without knee osteoarthritis but with symptoms of a degenerative medial meniscus tear, the outcomes after arthroscopic partial meniscectomy were no better than those after a sham surgical procedure."
+    ]
+  },
+  "3ceadbbf6f": {
+    "question": "What were the benefits and risks of freezing embryos before transfer in separate randomized IVF trials in women with polycystic ovary syndrome and in ovulatory women? Consider first IVF cycles with up to two cleavage-stage embryos transferred. For each population, did freezing significantly improve the live birth rate after the first transfer, and what were the ovarian hyperstimulation syndrome rates with frozen and fresh transfer?",
+    "year": 2016,
+    "A": "RESULTS: Frozen-embryo transfer resulted in a higher frequency of live birth after the first transfer than did fresh-embryo transfer (49.3% vs. 42.0%), for a rate ratio of 1.17 (95% confidence interval [CI], 1.05 to 1.31; P=0.004).",
+    "context": [
+      "The primary outcome was a live birth after the first embryo transfer."
+    ]
+  },
+  "4dc4e4ad07": {
+    "question": "What were the benefits and risks of freezing embryos before transfer in separate randomized IVF trials in women with polycystic ovary syndrome and in ovulatory women? Consider first IVF cycles with up to two cleavage-stage embryos transferred. For each population, did freezing significantly improve the live birth rate after the first transfer, and what were the ovarian hyperstimulation syndrome rates with frozen and fresh transfer?",
+    "year": 2016,
+    "A": "RESULTS: Frozen-embryo transfer resulted in a higher frequency of live birth after the first transfer than did fresh-embryo transfer (49.3% vs. 42.0%), for a rate ratio of 1.17 (95% confidence interval [CI], 1.05 to 1.31; P=0.004).",
+    "context": []
+  },
+  "51c6fce7a3": {
+    "question": "What hazard ratios for gastric cancer did randomized trials of Helicobacter pylori eradication therapy report in three settings? Compare treatment assignment with control in infected first-degree relatives of gastric cancer patients, in patients monitored for metachronous cancer after endoscopic resection of early gastric cancer or high-grade adenoma, and in a Chinese village trial of quadruple therapy. For the relatives, also report the separate hazard ratio comparing confirmed eradication with persistent infection.",
+    "year": 2018,
+    "A": "MGC developed in 18 (4.1%) eradication and 36 (8.2%) control group patients (log-rank test, P = .01).",
+    "context": [
+      "BACKGROUND AND AIMS: Whether eradication of Helicobacter pylori reduces the incidence of metachronous gastric cancer (MGC) is still debatable."
+    ]
+  },
+  "5361e04f84": {
+    "question": "When interpreting the 2013 randomized trials of arthroscopic partial meniscectomy for symptomatic meniscal tears, how did knee osteoarthritis eligibility differ in the sham surgery and physical therapy comparisons, including any imaging and severity requirements? In the intention-to-treat analyses, did meniscectomy significantly improve any primary outcome over sham surgery at 12 months or physical function over physical therapy at six months?",
+    "year": 2013,
+    "A": "RESULTS: In the intention-to-treat analysis, the mean improvement in the WOMAC score after 6 months was 20.9 points (95% confidence interval [CI], 17.9 to 23.9) in the surgical group and 18.5 (95% CI, 15.6 to 21.5) in the physical-therapy group (mean difference, 2.4 points; 95% CI, -1.8 to 6.5).",
+    "context": [
+      "The primary outcome was the difference between the groups with respect to the change in the Western Ontario and McMaster Universities Osteoarthritis Index (WOMAC) physical-function score (ranging from 0 to 100, with higher scores indicating more severe symptoms) 6 months after randomization."
+    ]
+  },
+  "541bca120c": {
+    "question": "Which of three randomized intensive care strategies for acute respiratory distress syndrome significantly reduced mortality? Give mortality percentages for both arms of each comparison, keeping the endpoints separate. Use death before discharge home breathing unassisted for lower versus traditional tidal volumes, 28-day mortality for prone sessions of at least 16 hours versus supine positioning, and 90-day in-hospital mortality for early cisatracurium with deep sedation versus usual care with lighter sedation. Also compare mean ventilator-free days through day 28 in the tidal volume trial.",
+    "year": 2004,
+    "A": "Mortality at day 28 was significantly reduced by lung-protective ventilation: relative risk 0.74 (confidence interval 0.61 to 0.88), whereas beneficial effect on long-term mortality was uncertain: relative risk 0.84 (confidence interval 0.68 to 1.05).",
+    "context": [
+      "MAIN RESULTS: Five trials, involving 1202 patients, were eligible."
+    ]
+  },
+  "65a8c47c3d": {
+    "question": "For latent tuberculosis infection, what was the difference in treatment completion in percentage points for four months of rifampin versus nine months of isoniazid in the 2018 randomized trials in children and adults? Use the adjusted estimate for children. How many children in each arm developed active tuberculosis, and did the adult trial establish noninferiority or superiority of rifampin for prevention?",
+    "year": 2018,
+    "A": "The difference in the treatment-completion rates was 15.1 percentage points (95% CI, 12.7 to 17.4).",
+    "context": [
+      "METHODS: In an open-label trial conducted in nine countries, we randomly assigned adults with latent tuberculosis infection to receive treatment with a 4-month regimen of rifampin or a 9-month regimen of isoniazid for the prevention of confirmed active tuberculosis within 28 months after randomization."
+    ]
+  },
+  "6767b3e8e6": {
+    "question": "When interpreting the 2013 randomized trials of arthroscopic partial meniscectomy for symptomatic meniscal tears, how did knee osteoarthritis eligibility differ in the sham surgery and physical therapy comparisons, including any imaging and severity requirements? In the intention-to-treat analyses, did meniscectomy significantly improve any primary outcome over sham surgery at 12 months or physical function over physical therapy at six months?",
+    "year": 2013,
+    "A": "RESULTS: In the intention-to-treat analysis, the mean improvement in the WOMAC score after 6 months was 20.9 points (95% confidence interval [CI], 17.9 to 23.9) in the surgical group and 18.5 (95% CI, 15.6 to 21.5) in the physical-therapy group (mean difference, 2.4 points; 95% CI, -1.8 to 6.5).",
+    "context": [
+      "BACKGROUND: Whether arthroscopic partial meniscectomy for symptomatic patients with a meniscal tear and knee osteoarthritis results in better functional outcomes than nonoperative therapy is uncertain."
+    ]
+  },
+  "6c4d11bc4d": {
+    "question": "When interpreting the 2013 randomized trials of arthroscopic partial meniscectomy for symptomatic meniscal tears, how did knee osteoarthritis eligibility differ in the sham surgery and physical therapy comparisons, including any imaging and severity requirements? In the intention-to-treat analyses, did meniscectomy significantly improve any primary outcome over sham surgery at 12 months or physical function over physical therapy at six months?",
+    "year": 2013,
+    "A": "The mean changes (improvements) in the primary outcome measures were as follows: Lysholm score, 21.7 points in the partial-meniscectomy group as compared with 23.3 points in the sham-surgery group (between-group difference, -1.6 points; 95% confidence interval [CI], -7.2 to 4.0); WOMET score, 24.6 and 27.1 points, respectively (between-group difference, -2.5 points; 95% CI, -9.2 to 4.1); and score for knee pain after exercise, 3.1 and 3.3 points, respectively (between-group difference, -0.1; 95% CI, -0.9 to 0.7).",
+    "context": [
+      "METHODS: We conducted a multicenter, randomized, double-blind, sham-controlled trial in 146 patients 35 to 65 years of age who had knee symptoms consistent with a degenerative medial meniscus tear and no knee osteoarthritis."
+    ]
+  },
+  "6c5a15671f": {
+    "question": "Before patients with stable angina were randomized to PCI or a placebo procedure, how did ORBITA and ORBITA-2 handle antianginal medication, and how long was each preparatory phase? Report the PCI-minus-placebo difference in exercise time improvement in seconds with its 95% confidence interval in ORBITA and the mean 12-week angina symptom score in each arm of ORBITA-2.",
+    "year": 2018,
+    "A": "There was no significant difference in the primary endpoint of exercise time increment between groups (PCI minus placebo 16·6 s, 95% CI -8·9 to 42·0, p=0·200).",
+    "context": [
+      "After the medication optimisation phase and between Jan 6, 2014, and Aug 11, 2017, 200 patients underwent randomisation, with 105 patients assigned PCI and 95 assigned the placebo procedure."
+    ]
+  },
+  "6e6e35124d": {
+    "question": "What hazard ratios for gastric cancer did randomized trials of Helicobacter pylori eradication therapy report in three settings? Compare treatment assignment with control in infected first-degree relatives of gastric cancer patients, in patients monitored for metachronous cancer after endoscopic resection of early gastric cancer or high-grade adenoma, and in a Chinese village trial of quadruple therapy. For the relatives, also report the separate hazard ratio comparing confirmed eradication with persistent infection.",
+    "year": 2008,
+    "A": "In the eradication group, 19 (7%) patients had diarrhoea and 32 (12%) had soft stools.",
+    "context": [
+      "METHODS: In this multi-centre, open-label, randomised controlled trial, 544 patients with early gastric cancer, either newly diagnosed and planning to have endoscopic treatment or in post-resection follow-up after endoscopic treatment, were randomly assigned to receive an H pylori eradication regimen (n=272) or control (n=272)."
+    ]
+  },
+  "7c3baefddb": {
+    "question": "Before patients with stable angina were randomized to PCI or a placebo procedure, how did ORBITA and ORBITA-2 handle antianginal medication, and how long was each preparatory phase? Report the PCI-minus-placebo difference in exercise time improvement in seconds with its 95% confidence interval in ORBITA and the mean 12-week angina symptom score in each arm of ORBITA-2.",
+    "year": 2023,
+    "A": "At the 12-week follow-up, the mean angina symptom score was 2.9 in the PCI group and 5.6 in the placebo group (odds ratio, 2.21; 95% confidence interval, 1.41 to 3.47; P<0.001).",
+    "context": []
+  },
+  "8014e78ef1": {
+    "question": "What were the benefits and risks of freezing embryos before transfer in separate randomized IVF trials in women with polycystic ovary syndrome and in ovulatory women? Consider first IVF cycles with up to two cleavage-stage embryos transferred. For each population, did freezing significantly improve the live birth rate after the first transfer, and what were the ovarian hyperstimulation syndrome rates with frozen and fresh transfer?",
+    "year": 2016,
+    "A": "RESULTS: Frozen-embryo transfer resulted in a higher frequency of live birth after the first transfer than did fresh-embryo transfer (49.3% vs. 42.0%), for a rate ratio of 1.17 (95% confidence interval [CI], 1.05 to 1.31; P=0.004).",
+    "context": [
+      "BACKGROUND: The transfer of fresh embryos is generally preferred over the transfer of frozen embryos for in vitro fertilization (IVF), but some evidence suggests that frozen-embryo transfer may improve the live-birth rate and lower the rates of the ovarian hyperstimulation syndrome and pregnancy complications in women with the polycystic ovary syndrome."
+    ]
+  },
+  "808fe8ebaf": {
+    "question": "Which of three randomized intensive care strategies for acute respiratory distress syndrome significantly reduced mortality? Give mortality percentages for both arms of each comparison, keeping the endpoints separate. Use death before discharge home breathing unassisted for lower versus traditional tidal volumes, 28-day mortality for prone sessions of at least 16 hours versus supine positioning, and 90-day in-hospital mortality for early cisatracurium with deep sedation versus usual care with lighter sedation. Also compare mean ventilator-free days through day 28 in the tidal volume trial.",
+    "year": 2000,
+    "A": "RESULTS: The trial was stopped after the enrollment of 861 patients because mortality was lower in the group treated with lower tidal volumes than in the group treated with traditional tidal volumes (31.0 percent vs. 39.8 percent, P=0.007), and the number of days without ventilator use during the first 28 days after randomization was greater in this group (mean [+/-SD], 12+/-11 vs. 10+/-11; P=0.007).",
+    "context": []
+  },
+  "82eb5758dc": {
+    "question": "What hazard ratios for gastric cancer did randomized trials of Helicobacter pylori eradication therapy report in three settings? Compare treatment assignment with control in infected first-degree relatives of gastric cancer patients, in patients monitored for metachronous cancer after endoscopic resection of early gastric cancer or high-grade adenoma, and in a Chinese village trial of quadruple therapy. For the relatives, also report the separate hazard ratio comparing confirmed eradication with persistent infection.",
+    "year": 2018,
+    "A": "MGC developed in 18 (4.1%) eradication and 36 (8.2%) control group patients (log-rank test, P = .01).",
+    "context": [
+      "Median follow-up was 71.6 months (interquartile range, 42.1-90.0)."
+    ]
+  },
+  "8bd78d3b26": {
+    "question": "Before patients with stable angina were randomized to PCI or a placebo procedure, how did ORBITA and ORBITA-2 handle antianginal medication, and how long was each preparatory phase? Report the PCI-minus-placebo difference in exercise time improvement in seconds with its 95% confidence interval in ORBITA and the mean 12-week angina symptom score in each arm of ORBITA-2.",
+    "year": 2018,
+    "A": "There was no significant difference in the primary endpoint of exercise time increment between groups (PCI minus placebo 16·6 s, 95% CI -8·9 to 42·0, p=0·200).",
+    "context": [
+      "METHODS: ORBITA is a blinded, multicentre randomised trial of PCI versus a placebo procedure for angina relief that was done at five study sites in the UK."
+    ]
+  },
+  "8ddc803948": {
+    "question": "Before patients with stable angina were randomized to PCI or a placebo procedure, how did ORBITA and ORBITA-2 handle antianginal medication, and how long was each preparatory phase? Report the PCI-minus-placebo difference in exercise time improvement in seconds with its 95% confidence interval in ORBITA and the mean 12-week angina symptom score in each arm of ORBITA-2.",
+    "year": 2023,
+    "A": "At the 12-week follow-up, the mean angina symptom score was 2.9 in the PCI group and 5.6 in the placebo group (odds ratio, 2.21; 95% confidence interval, 1.41 to 3.47; P<0.001).",
+    "context": [
+      "METHODS: We conducted a double-blind, randomized, placebo-controlled trial of PCI in patients with stable angina."
+    ]
+  },
+  "90dfb9db15": {
+    "question": "When interpreting the 2013 randomized trials of arthroscopic partial meniscectomy for symptomatic meniscal tears, how did knee osteoarthritis eligibility differ in the sham surgery and physical therapy comparisons, including any imaging and severity requirements? In the intention-to-treat analyses, did meniscectomy significantly improve any primary outcome over sham surgery at 12 months or physical function over physical therapy at six months?",
+    "year": 2013,
+    "A": "The mean changes (improvements) in the primary outcome measures were as follows: Lysholm score, 21.7 points in the partial-meniscectomy group as compared with 23.3 points in the sham-surgery group (between-group difference, -1.6 points; 95% confidence interval [CI], -7.2 to 4.0); WOMET score, 24.6 and 27.1 points, respectively (between-group difference, -2.5 points; 95% CI, -9.2 to 4.1); and score for knee pain after exercise, 3.1 and 3.3 points, respectively (between-group difference, -0.1; 95% CI, -0.9 to 0.7).",
+    "context": [
+      "RESULTS: In the intention-to-treat analysis, there were no significant between-group differences in the change from baseline to 12 months in any primary outcome."
+    ]
+  },
+  "9ca10ac261": {
+    "question": "What hazard ratios for gastric cancer did randomized trials of Helicobacter pylori eradication therapy report in three settings? Compare treatment assignment with control in infected first-degree relatives of gastric cancer patients, in patients monitored for metachronous cancer after endoscopic resection of early gastric cancer or high-grade adenoma, and in a Chinese village trial of quadruple therapy. For the relatives, also report the separate hazard ratio comparing confirmed eradication with persistent infection.",
+    "year": 2008,
+    "A": "In the eradication group, 19 (7%) patients had diarrhoea and 32 (12%) had soft stools.",
+    "context": [
+      "In the full intention-to-treat population, including all patients irrespective of length of follow-up (272 patients in each group), the odds ratio for metachronous gastric carcinoma was 0.353 (95% CI 0.161-0.775; p=0.009); in the modified intention-to-treat population, including patients with at least one post-randomisation assessment of tumour status and adjusting for loss to follow-up (255 patients in the eradication group, 250 in the control group), the hazard ratio for metachronous gastric carcinoma was 0.339 (95% CI 0.157-0.729; p=0.003)."
+    ]
+  },
+  "9ecee06828": {
+    "question": "Before patients with stable angina were randomized to PCI or a placebo procedure, how did ORBITA and ORBITA-2 handle antianginal medication, and how long was each preparatory phase? Report the PCI-minus-placebo difference in exercise time improvement in seconds with its 95% confidence interval in ORBITA and the mean 12-week angina symptom score in each arm of ORBITA-2.",
+    "year": 2018,
+    "A": "There was no significant difference in the primary endpoint of exercise time increment between groups (PCI minus placebo 16·6 s, 95% CI -8·9 to 42·0, p=0·200).",
+    "context": [
+      "Lesions had mean area stenosis of 84·4% (SD 10·2), fractional flow reserve of 0·69 (0·16), and instantaneous wave-free ratio of 0·76 (0·22)."
+    ]
+  },
+  "a9812f5c75": {
+    "question": "Before patients with stable angina were randomized to PCI or a placebo procedure, how did ORBITA and ORBITA-2 handle antianginal medication, and how long was each preparatory phase? Report the PCI-minus-placebo difference in exercise time improvement in seconds with its 95% confidence interval in ORBITA and the mean 12-week angina symptom score in each arm of ORBITA-2.",
+    "year": 2018,
+    "A": "There was no significant difference in the primary endpoint of exercise time increment between groups (PCI minus placebo 16·6 s, 95% CI -8·9 to 42·0, p=0·200).",
+    "context": []
+  },
+  "aaf80062fd": {
+    "question": "Which of three randomized intensive care strategies for acute respiratory distress syndrome significantly reduced mortality? Give mortality percentages for both arms of each comparison, keeping the endpoints separate. Use death before discharge home breathing unassisted for lower versus traditional tidal volumes, 28-day mortality for prone sessions of at least 16 hours versus supine positioning, and 90-day in-hospital mortality for early cisatracurium with deep sedation versus usual care with lighter sedation. Also compare mean ventilator-free days through day 28 in the tidal volume trial.",
+    "year": 2004,
+    "A": "Mortality at day 28 was significantly reduced by lung-protective ventilation: relative risk 0.74 (confidence interval 0.61 to 0.88), whereas beneficial effect on long-term mortality was uncertain: relative risk 0.84 (confidence interval 0.68 to 1.05).",
+    "context": [
+      "SELECTION CRITERIA: Randomized trials comparing ventilation using either lower tidal volume or low airway driving pressure (plateau pressure 30 cm H(2)O or less), resulting in tidal volume of 7 ml/kg or less versus ventilation that uses Vt in the range of 10 to 15 ml/kg, in adults (aged 16 years or older)."
+    ]
+  },
+  "b335af6bcf": {
+    "question": "Which of three randomized intensive care strategies for acute respiratory distress syndrome significantly reduced mortality? Give mortality percentages for both arms of each comparison, keeping the endpoints separate. Use death before discharge home breathing unassisted for lower versus traditional tidal volumes, 28-day mortality for prone sessions of at least 16 hours versus supine positioning, and 90-day in-hospital mortality for early cisatracurium with deep sedation versus usual care with lighter sedation. Also compare mean ventilator-free days through day 28 in the tidal volume trial.",
+    "year": 2004,
+    "A": "Mortality at day 28 was significantly reduced by lung-protective ventilation: relative risk 0.74 (confidence interval 0.61 to 0.88), whereas beneficial effect on long-term mortality was uncertain: relative risk 0.84 (confidence interval 0.68 to 1.05).",
+    "context": []
+  },
+  "c017da9475": {
+    "question": "What hazard ratios for gastric cancer did randomized trials of Helicobacter pylori eradication therapy report in three settings? Compare treatment assignment with control in infected first-degree relatives of gastric cancer patients, in patients monitored for metachronous cancer after endoscopic resection of early gastric cancer or high-grade adenoma, and in a Chinese village trial of quadruple therapy. For the relatives, also report the separate hazard ratio comparing confirmed eradication with persistent infection.",
+    "year": 2018,
+    "A": "MGC developed in 18 (4.1%) eradication and 36 (8.2%) control group patients (log-rank test, P = .01).",
+    "context": []
+  },
+  "c62a39b5bc": {
+    "question": "For latent tuberculosis infection, what was the difference in treatment completion in percentage points for four months of rifampin versus nine months of isoniazid in the 2018 randomized trials in children and adults? Use the adjusted estimate for children. How many children in each arm developed active tuberculosis, and did the adult trial establish noninferiority or superiority of rifampin for prevention?",
+    "year": 2018,
+    "A": "The difference in the treatment-completion rates was 15.1 percentage points (95% CI, 12.7 to 17.4).",
+    "context": []
+  },
+  "cbb82268e5": {
+    "question": "What hazard ratios for gastric cancer did randomized trials of Helicobacter pylori eradication therapy report in three settings? Compare treatment assignment with control in infected first-degree relatives of gastric cancer patients, in patients monitored for metachronous cancer after endoscopic resection of early gastric cancer or high-grade adenoma, and in a Chinese village trial of quadruple therapy. For the relatives, also report the separate hazard ratio comparing confirmed eradication with persistent infection.",
+    "year": 2008,
+    "A": "In the eradication group, 19 (7%) patients had diarrhoea and 32 (12%) had soft stools.",
+    "context": []
+  },
+  "cddbbca9c4": {
+    "question": "For latent tuberculosis infection, what was the difference in treatment completion in percentage points for four months of rifampin versus nine months of isoniazid in the 2018 randomized trials in children and adults? Use the adjusted estimate for children. How many children in each arm developed active tuberculosis, and did the adult trial establish noninferiority or superiority of rifampin for prevention?",
+    "year": 2018,
+    "A": "The difference in the treatment-completion rates was 15.1 percentage points (95% CI, 12.7 to 17.4).",
+    "context": [
+      "The upper boundaries of the 95% confidence interval for the rate differences of the confirmed cases and for the confirmed or clinically diagnosed cases of tuberculosis were less than the prespecified noninferiority margin of 0.75 percentage points in cumulative incidence; the rifampin regimen was not superior to the isoniazid regimen."
+    ]
+  },
+  "d0ce708938": {
+    "question": "What were the benefits and risks of freezing embryos before transfer in separate randomized IVF trials in women with polycystic ovary syndrome and in ovulatory women? Consider first IVF cycles with up to two cleavage-stage embryos transferred. For each population, did freezing significantly improve the live birth rate after the first transfer, and what were the ovarian hyperstimulation syndrome rates with frozen and fresh transfer?",
+    "year": 2016,
+    "A": "RESULTS: Frozen-embryo transfer resulted in a higher frequency of live birth after the first transfer than did fresh-embryo transfer (49.3% vs. 42.0%), for a rate ratio of 1.17 (95% confidence interval [CI], 1.05 to 1.31; P=0.004).",
+    "context": [
+      "METHODS: In this multicenter trial, we randomly assigned 1508 infertile women with the polycystic ovary syndrome who were undergoing their first IVF cycle to undergo either fresh-embryo transfer or embryo cryopreservation followed by frozen-embryo transfer."
+    ]
+  },
+  "d602c7bace": {
+    "question": "What hazard ratios for gastric cancer did randomized trials of Helicobacter pylori eradication therapy report in three settings? Compare treatment assignment with control in infected first-degree relatives of gastric cancer patients, in patients monitored for metachronous cancer after endoscopic resection of early gastric cancer or high-grade adenoma, and in a Chinese village trial of quadruple therapy. For the relatives, also report the separate hazard ratio comparing confirmed eradication with persistent infection.",
+    "year": 2018,
+    "A": "MGC developed in 18 (4.1%) eradication and 36 (8.2%) control group patients (log-rank test, P = .01).",
+    "context": [
+      "Eradication group patients received oral omeprazole 20 mg, amoxicillin 1 g, and clarithromycin 500 mg twice daily for a week, whereas control group patients received no H pylori treatment."
+    ]
+  },
+  "eaa398a0a7": {
+    "question": "Which of three randomized intensive care strategies for acute respiratory distress syndrome significantly reduced mortality? Give mortality percentages for both arms of each comparison, keeping the endpoints separate. Use death before discharge home breathing unassisted for lower versus traditional tidal volumes, 28-day mortality for prone sessions of at least 16 hours versus supine positioning, and 90-day in-hospital mortality for early cisatracurium with deep sedation versus usual care with lighter sedation. Also compare mean ventilator-free days through day 28 in the tidal volume trial.",
+    "year": 2000,
+    "A": "RESULTS: The trial was stopped after the enrollment of 861 patients because mortality was lower in the group treated with lower tidal volumes than in the group treated with traditional tidal volumes (31.0 percent vs. 39.8 percent, P=0.007), and the number of days without ventilator use during the first 28 days after randomization was greater in this group (mean [+/-SD], 12+/-11 vs. 10+/-11; P=0.007).",
+    "context": [
+      "METHODS: Patients with acute lung injury and the acute respiratory distress syndrome were enrolled in a multicenter, randomized trial."
+    ]
+  },
+  "ed395dfe5f": {
+    "question": "What were the benefits and risks of freezing embryos before transfer in separate randomized IVF trials in women with polycystic ovary syndrome and in ovulatory women? Consider first IVF cycles with up to two cleavage-stage embryos transferred. For each population, did freezing significantly improve the live birth rate after the first transfer, and what were the ovarian hyperstimulation syndrome rates with frozen and fresh transfer?",
+    "year": 2018,
+    "A": "RESULTS: The live-birth rate did not differ significantly between the frozen-embryo group and the fresh-embryo group (48.7% and 50.2%, respectively; relative risk, 0.97; 95% confidence interval [CI], 0.89 to 1.06; P=0.50).",
+    "context": [
+      "CONCLUSIONS: The live-birth rate did not differ significantly between fresh-embryo transfer and frozen-embryo transfer among ovulatory women with infertility, but frozen-embryo transfer resulted in a lower risk of the ovarian hyperstimulation syndrome."
+    ]
+  },
+  "fb2966d8c0": {
+    "question": "What were the benefits and risks of freezing embryos before transfer in separate randomized IVF trials in women with polycystic ovary syndrome and in ovulatory women? Consider first IVF cycles with up to two cleavage-stage embryos transferred. For each population, did freezing significantly improve the live birth rate after the first transfer, and what were the ovarian hyperstimulation syndrome rates with frozen and fresh transfer?",
+    "year": 2018,
+    "A": "RESULTS: The live-birth rate did not differ significantly between the frozen-embryo group and the fresh-embryo group (48.7% and 50.2%, respectively; relative risk, 0.97; 95% confidence interval [CI], 0.89 to 1.06; P=0.50).",
+    "context": [
+      "METHODS: In this multicenter, randomized trial, we randomly assigned 2157 women who were undergoing their first in vitro fertilization cycle to undergo either fresh-embryo transfer or embryo cryopreservation followed by frozen-embryo transfer."
+    ]
+  }
+}
