@@ -1,0 +1,21 @@
+{
+  "0e925d68c1":["SSS","A first tuple is 83.7% (95.88% CI 66.0–92.2). 3 directly reports randomization of adults ≥60 to one dose of mRNA-1345 vs placebo in this trial.",[3]],
+  "0eac68c3f5":["SSU","A gives week-24 frequency difference −1.93 with 95% CI. 1, 2 and 7 give regimen, daily change and population; registration 9 does not establish random assignment.",null],
+  "194d125a3d":["SSS","5 identifies the Myc-omitted protocol. A reports no tumours in the derived Myc(-) mice during study, not the earlier Myc method.",[5]],
+  "1e8489b55b":["CSS","A first estimate has the requested threshold and interval. 3 explicitly assigns adults ≥60 to one RSVpreF injection or placebo, not mRNA-1345. Other requested trial features hold.",[3]],
+  "2d55e4c95a":["SSS","A acute respiratory disease efficacy 68.4% with 95% CI 50.9–79.7. 1 directly identifies the investigators' one-dose mRNA-1345 trial, adults ≥60 and placebo.",[1]],
+  "3cc51d30a3":["SSU","10 names Caravaggio and 4 binds drugs and population to A recurrence rates, HR and CI. 5 states treatment length; 6 names the trial period but does not define its length as follow-up.",null],
+  "3e51c2ffc4":["SSS","A frequency difference −1.93 (95% CI −2.64 to −1.22). 4 gives unsuitable population and randomization, 5 the 45 mg daily and placebo regimen, 6 daily change through week 24.",[4,5,6]],
+  "6030407fec":["SSU","A acute efficacy 62.1% with 95% CI; 2, 8 and 9 link the trial, age and RSVpreF. No single dose or bivalent specification.",null],
+  "6151c98943":["SSS","A acute illness efficacy 62.1% (95% CI 37.1–77.9). 2 identifies bivalency; 3 reports own randomized single RSVpreF injection vs placebo in adults ≥60.",[2,3]],
+  "6c85cea9f0":["SUU","A names week, drug, PROMIS change and bounds; 3 prints 95% for frequency only. 1 and 7 give regimen/population but no explicit randomization.",null],
+  "8d50fb0a64":["SSS","5 specifies the modified protocol without Myc retrovirus. A attributes fewer non-iPS background cells to this protocol.",[5]],
+  "98dd4c341a":["SSS","A states 68.4%, 95% CI 50.9–79.7 for acute disease. 3 is the original assignment of adults ≥60 to one dose of mRNA-1345 vs placebo.",[3]],
+  "b4f875b9c4":["SUS","A gives PROMIS change and bounds at week 24; 4, 5, 7 bind population, randomization, doses and sleep endpoint. 11's 95% interval applies to frequency; no sleep-specific or shared level.",null],
+  "ba6f841f1d":["CSU","8 attributes efficacy to RSVpreF, not mRNA-1345. A first tuple reports two-sign efficacy and CI versus placebo; 8 gives age but no single-dose evidence.",[8]],
+  "ba81613688":["SSS","A first tuple 66.7% with 96.66% CI 28.8–85.8 is for at least two signs. 2 gives bivalent RSVpreF; 3 establishes this trial's one dose vs placebo at age ≥60.",[2,3]],
+  "c339d44d8f":["SSS","A first tuple 83.7% with 95.88% CI 66.0–92.2 is for at least two signs. 1 is the investigators' own randomized mRNA-1345 single dose vs placebo in adults ≥60.",[1]],
+  "dc487fce58":["SSU","A first tuple 66.7% with 96.66% CI fits the threshold. 1, 8 and 9 identify the trial, age and RSVpreF but not bivalency or a single dose.",null],
+  "e564724870":["SSU","10 Caravaggio, 4 population and oral apixaban vs dalteparin, A rates, HR and CI. 5 is treatment duration; 6 refers to recurrence. Bleeding observation length is unstated.",null],
+  "f35364e6fa":["SSS","3 identifies Nanog selection and 5 ties chimaeras to next-generation germline transmission. A records about 20% offspring tumours attributed to c-Myc reactivation.",[3,5]]
+}
