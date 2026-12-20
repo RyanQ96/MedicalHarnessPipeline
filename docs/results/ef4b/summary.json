@@ -1,0 +1,270 @@
+{
+  "D": {
+    "batches": 34,
+    "attempts": 13,
+    "direct": [
+      "11.2",
+      "11.3",
+      "11.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "context_only": [
+      "11.1"
+    ],
+    "unseen": [
+      "1.2",
+      "1.4"
+    ],
+    "first_per_request": [
+      "11.2",
+      "11.3",
+      "11.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "initial": [
+      "11.2",
+      "11.3",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "repeated": [],
+    "distinct": 12,
+    "outside_list": 3,
+    "read_tokens": 26611,
+    "read_errors": 0,
+    "candidates": 12,
+    "bound": 11,
+    "bound_targets": [
+      "11.3",
+      "11.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "check_errors": 3,
+    "check_tokens": 64156,
+    "fields": {
+      "comparisons": 52,
+      "discontinuous": 21,
+      "multi_study": 4,
+      "single_continuous": 27,
+      "incomplete": 3
+    },
+    "links": [
+      {
+        "qid": "W17_EXT_11",
+        "ids": [
+          "18059259#a6",
+          "18059259#a4",
+          "18059259#a5",
+          "18059259#a7"
+        ],
+        "request": 6,
+        "anchor_target": "11.4"
+      }
+    ]
+  },
+  "S": {
+    "batches": 34,
+    "attempts": 71,
+    "direct": [
+      "1.2",
+      "1.4",
+      "11.3",
+      "11.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "context_only": [],
+    "unseen": [
+      "11.1",
+      "11.2"
+    ],
+    "first_per_request": [
+      "1.2",
+      "1.4",
+      "11.3",
+      "11.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "initial": [
+      "11.3",
+      "11.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "repeated": [
+      {
+        "qid": "W17_EXT_11",
+        "prior": 5,
+        "event": 20,
+        "changed": false
+      },
+      {
+        "qid": "W17_EXT_11",
+        "prior": 6,
+        "event": 21,
+        "changed": true
+      }
+    ],
+    "distinct": 60,
+    "outside_list": 50,
+    "read_tokens": 27912,
+    "read_errors": 0,
+    "candidates": 64,
+    "bound": 57,
+    "bound_targets": [
+      "1.2",
+      "1.4",
+      "11.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "check_errors": 4,
+    "check_tokens": 281534,
+    "fields": {
+      "comparisons": 250,
+      "discontinuous": 46,
+      "multi_study": 11,
+      "single_continuous": 193,
+      "incomplete": 4
+    },
+    "links": [
+      {
+        "qid": "W17_EXT_01",
+        "ids": [
+          "PMC8918974:11.s1",
+          "PMC8918974:30.s0"
+        ],
+        "request": 4,
+        "anchor_target": null
+      }
+    ]
+  },
+  "I": {
+    "batches": 34,
+    "attempts": 36,
+    "direct": [
+      "1.2",
+      "1.4",
+      "11.3",
+      "11.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "context_only": [],
+    "unseen": [
+      "11.1",
+      "11.2"
+    ],
+    "first_per_request": [
+      "1.2",
+      "1.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "initial": [
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "repeated": [
+      {
+        "qid": "W17_EXT_11",
+        "prior": 5,
+        "event": 20,
+        "changed": true
+      },
+      {
+        "qid": "W17_EXT_11",
+        "prior": 6,
+        "event": 21,
+        "changed": false
+      }
+    ],
+    "distinct": 34,
+    "outside_list": 24,
+    "read_tokens": 15677,
+    "read_errors": 0,
+    "candidates": 34,
+    "bound": 33,
+    "bound_targets": [
+      "1.2",
+      "1.4",
+      "11.3",
+      "11.4",
+      "3.1",
+      "3.2",
+      "3.3",
+      "3.4",
+      "6.2",
+      "6.4"
+    ],
+    "check_errors": 3,
+    "check_tokens": 161509,
+    "fields": {
+      "comparisons": 138,
+      "discontinuous": 35,
+      "multi_study": 3,
+      "single_continuous": 100,
+      "incomplete": 3
+    },
+    "links": [
+      {
+        "qid": "W17_EXT_11",
+        "ids": [
+          "18059259#a5",
+          "18059259#a4",
+          "18059259#a7"
+        ],
+        "request": 5,
+        "anchor_target": "11.3"
+      }
+    ]
+  }
+}

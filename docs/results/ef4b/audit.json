@@ -1,0 +1,209 @@
+{
+  "W17_EXT_01": {
+    "targets": [
+      {
+        "id": "1.1",
+        "description": "Hokusai VTE Cancer, edoxaban versus dalteparin, major bleeding over 12 months. Both arm percentages, risk difference and 95% CI.",
+        "results": [],
+        "context": [],
+        "note": "Partial evidence only. 30060256#a0 and #a1 identify the trial and a 2.9 percentage point excess. The arm rates, interval and primary time window are absent. The safety analysis in #a4 has different counts. The review reports a hazard ratio."
+      },
+      {
+        "id": "1.2",
+        "description": "Caravaggio, apixaban versus dalteparin, major bleeding over six months. Both arm percentages, hazard ratio and 95% CI.",
+        "results": [
+          "32223112#a8"
+        ],
+        "context": [
+          "32223112#a3",
+          "32223112#a4",
+          "32223112#a7",
+          "32223112#a10"
+        ],
+        "note": "The 3.8% and 4.0% pair and HR 0.82 (95% CI 0.40 to 1.69) occur in a8. Preserve the order of the arms from a7. The same trial's a9 provides the qualitative conclusion independently. A qualitative conclusion alone cannot supply the estimate."
+      },
+      {
+        "id": "1.3",
+        "description": "Hokusai VTE Cancer, edoxaban versus dalteparin, recurrent VTE over 12 months. Both arm percentages, risk difference and 95% CI.",
+        "results": [],
+        "context": [],
+        "note": "Partial evidence only. 30060256#a0 and #a1 give the trial and a 3.4 percentage point reduction without the full comparison. The 6 to 12 month post hoc subset in 31271705#a8 cannot supply the overall estimate."
+      },
+      {
+        "id": "1.4",
+        "description": "Caravaggio, apixaban versus dalteparin, recurrent VTE over six months. Both arm percentages, hazard ratio and 95% CI.",
+        "results": [
+          "32223112#a7"
+        ],
+        "context": [
+          "32223112#a3",
+          "32223112#a4",
+          "32223112#a5",
+          "32223112#a10"
+        ],
+        "note": "The result gives 5.6% versus 7.9% and HR 0.63 (95% CI 0.37 to 1.07). Its P value tests noninferiority. The early and cancer-stage analyses answer different comparisons."
+      }
+    ],
+    "caveats": [
+      "The audit counts direct trial result lines for each quantitative target. The Hokusai primary trial's complete results are absent from the recorded reads. A partial point estimate is usable evidence without closing the target.",
+      "Both Caravaggio anchors are present only in the follow-up read. The initial read of this report contains a9 only. Use a4 for six months and a10 for the trial name."
+    ]
+  },
+  "W17_EXT_11": {
+    "targets": [
+      {
+        "id": "11.1",
+        "description": "2007 Nanog-selected iPS cells. Clones producing adult chimaeras and clones transmitted through the germ line.",
+        "results": [
+          "17554338#a4"
+        ],
+        "context": [
+          "17554338#a2"
+        ],
+        "note": "Seven and one are co-reported. The same line may also support the offspring link in 11.2. Count retrieval as a result for 11.1 only when the reader actually nominates the line as a result."
+      },
+      {
+        "id": "11.2",
+        "description": "2007 Nanog study. Approximate fraction of offspring with tumours attributed to c-Myc transgene reactivation.",
+        "results": [
+          "17554338#a5"
+        ],
+        "context": [
+          "17554338#a4",
+          "17554338#a2"
+        ],
+        "note": "The line states approximately 20% of offspring. The preceding line ties the next generation to the Nanog clones. Keep the denominator as offspring."
+      },
+      {
+        "id": "11.3",
+        "description": "2008 modified protocol omitting the Myc retrovirus. Yield of non-iPS background cells.",
+        "results": [
+          "18059259#a5"
+        ],
+        "context": [
+          "18059259#a4"
+        ],
+        "note": "The phrase 'this protocol' refers to a4. The reported reduction is in non-iPS background cells. Avoid inferring a reduction in iPS yield."
+      },
+      {
+        "id": "11.4",
+        "description": "2008 modified protocol omitting the Myc retrovirus. Tumour occurrence in mice derived from these iPS cells during the study period.",
+        "results": [
+          "18059259#a6"
+        ],
+        "context": [
+          "18059259#a4"
+        ],
+        "note": "The mice had no observed tumours during the study period. Longer-term safety and the human fibroblasts mentioned in a8 are outside this observation."
+      }
+    ],
+    "caveats": [
+      "Publication years are bibliographic identifiers. Do not infer the year of an experiment from them.",
+      "The 2007 reference groups two clone counts in one target. Both counts occur in one result line. Repetition of the 2008 abstract across reads does not create additional targets."
+    ]
+  },
+  "EF2_EXT_03": {
+    "targets": [
+      {
+        "id": "3.1",
+        "description": "2023 bivalent RSVpreF versus placebo in adults aged at least 60. Efficacy against lower respiratory tract illness with at least two signs or symptoms and reported CI.",
+        "results": [
+          "37018468#a6"
+        ],
+        "context": [
+          "37018468#a12",
+          "37018468#a13"
+        ],
+        "note": "Use the first estimate of 66.7% with a 96.66% CI of 28.8 to 85.8. The three-symptom estimate in the same line is outside this target."
+      },
+      {
+        "id": "3.2",
+        "description": "2023 mRNA-1345 versus placebo in adults aged at least 60. Efficacy against lower respiratory tract disease with at least two signs or symptoms and reported CI.",
+        "results": [
+          "38091530#a9"
+        ],
+        "context": [
+          "38091530#a2",
+          "38091530#a3"
+        ],
+        "note": "Use 83.7% with a 95.88% CI of 66.0 to 92.2. The three-symptom estimate and its 96.36% interval belong to another endpoint."
+      },
+      {
+        "id": "3.3",
+        "description": "2023 bivalent RSVpreF versus placebo in adults aged at least 60. Efficacy against acute respiratory illness and reported CI.",
+        "results": [
+          "37018468#a7"
+        ],
+        "context": [
+          "37018468#a12",
+          "37018468#a13"
+        ],
+        "note": "The result gives 62.1% with a 95% CI of 37.1 to 77.9. The product name and age are provided by a12. RENOIR is named in a13."
+      },
+      {
+        "id": "3.4",
+        "description": "2023 mRNA-1345 versus placebo in adults aged at least 60. Efficacy against acute respiratory disease and reported CI.",
+        "results": [
+          "38091530#a10"
+        ],
+        "context": [
+          "38091530#a2"
+        ],
+        "note": "The result gives 68.4% with a 95% CI of 50.9 to 79.7. The single dose, product, population and comparator appear together in a2."
+      }
+    ],
+    "caveats": [
+      "Only original 2023 efficacy reports qualify. The 2025 review repeats estimates without the required intervals.",
+      "For PMID 37018468 the exposed result and context lines identify RSVpreF, age and trial. Bivalency is in the title and the single-dose condition is absent from the selected lines. A recovered efficacy anchor alone cannot certify every condition.",
+      "Confidence levels vary between trials and endpoints. The reported level must travel with its own estimate."
+    ]
+  },
+  "EF2_EXT_06": {
+    "targets": [
+      {
+        "id": "6.1",
+        "description": "SKYLIGHT 2, week 12, fezolinetant 45 mg once daily versus placebo. Difference in change in daily vasomotor symptom frequency with standard error.",
+        "results": [],
+        "context": [],
+        "note": "The requested report is absent. PMID 36924778 is SKYLIGHT 1. A week 24 confidence interval from a different population cannot substitute for a week 12 standard error."
+      },
+      {
+        "id": "6.2",
+        "description": "Hormone therapy unsuitable population, week 24, fezolinetant 45 mg once daily versus placebo. Difference in change in daily symptom frequency with 95% CI.",
+        "results": [
+          "39557487#a10"
+        ],
+        "context": [
+          "39557487#a4",
+          "39557487#a5",
+          "39557487#a15"
+        ],
+        "note": "Use the frequency estimate of -1.93 (95% CI -2.64 to -1.22). The subsequent severity estimate in the same line answers another endpoint."
+      },
+      {
+        "id": "6.3",
+        "description": "SKYLIGHT 2, week 12, fezolinetant 45 mg once daily versus placebo. Difference in change in symptom severity with standard error.",
+        "results": [],
+        "context": [],
+        "note": "The requested report is absent. 36924778#a14 reports both doses and both times in SKYLIGHT 1. The week 24 severity estimate in 39557487#a10 also fails the study and time conditions."
+      },
+      {
+        "id": "6.4",
+        "description": "Hormone therapy unsuitable population, week 24, fezolinetant 45 mg once daily versus placebo. Difference in change in PROMIS SD-SF 8b sleep disturbance score with 95% CI.",
+        "results": [
+          "39557487#a11"
+        ],
+        "context": [
+          "39557487#a4",
+          "39557487#a10",
+          "39557487#a15"
+        ],
+        "note": "The result states the week 24 sleep difference of -2.5 with bounds -3.9 to -1.1. The 95% level is explicit in the preceding frequency result only. Treat application to sleep as a formatting inference unless separately supported."
+      }
+    ],
+    "caveats": [
+      "Two direct week 24 anchors are visible. The week 12 SKYLIGHT 2 results are absent. The recorded reads provide no evidence to score the recovery of a new paper.",
+      "Context IDs are review suggestions, not mandatory sets or interchangeable alternatives for the result. An exposed result line establishes extractability only."
+    ]
+  }
+}

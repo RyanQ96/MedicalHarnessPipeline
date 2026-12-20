@@ -1,0 +1,411 @@
+{
+  "W17_EXT_01": {
+    "30060256#a0": {
+      "classification": "other_analysis",
+      "methods": [
+        "S"
+      ],
+      "note": "The Hokusai composite establishes noninferiority for a combined outcome only."
+    },
+    "30060256#a1": {
+      "classification": "partial",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Hokusai recurrences fell 3.4 points and major bleeding rose 2.9 points. Arm rates, intervals and the full time window are missing."
+    },
+    "30060256#a4": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "The safety analysis reports bleed counts and median treatment exposure. Its analysis population differs from the requested primary comparison."
+    },
+    "30060256#a5": {
+      "classification": "other_outcome",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Fatal bleeding is a narrower endpoint than major bleeding."
+    },
+    "30060256#a7": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "The GI cancer subgroup qualifies the bleeding signal without giving the overall contrast."
+    },
+    "31271705#a10": {
+      "classification": "other_analysis",
+      "methods": [
+        "S"
+      ],
+      "note": "The conclusion concerns extended treatment only."
+    },
+    "31271705#a7": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "This 6 to 12 month estimate combines outcomes in a post hoc analysis."
+    },
+    "31271705#a8": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "These component rates cover months 6 to 12 only."
+    },
+    "31271705#a9": {
+      "classification": "other_analysis",
+      "methods": [
+        "S"
+      ],
+      "note": "This qualitative finding concerns treatment beyond six months."
+    },
+    "32223112#a2": {
+      "classification": "context",
+      "methods": [
+        "S"
+      ],
+      "note": "A trial design and adjudication statement provides no observed effect."
+    },
+    "32223112#a9": {
+      "classification": "partial",
+      "methods": [
+        "S"
+      ],
+      "note": "The Caravaggio conclusion directly addresses the bleeding direction but omits arm percentages and the interval."
+    },
+    "34816583#a10": {
+      "classification": "context",
+      "methods": [
+        "S"
+      ],
+      "note": "This is an implication for guidelines rather than a measured outcome."
+    },
+    "34816583#a6": {
+      "classification": "other_study",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "The review summarizes a range of late recurrence rates across populations and treatments."
+    },
+    "34816583#a7": {
+      "classification": "other_study",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Bleeding rates summarize several studies between 6 and 12 months."
+    },
+    "34816583#a9": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "The review draws a broad conclusion across extended anticoagulation strategies."
+    },
+    "35235870#a5": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "These rates describe localized cancer rather than a treatment contrast."
+    },
+    "35235870#a6": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "This comparison concerns recurrence by cancer stage."
+    },
+    "35235870#a7": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Bleeding is contrasted by metastatic versus localized cancer."
+    },
+    "35235870#a8": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Stage consistency is a subgroup conclusion without arm estimates."
+    },
+    "38196077#a10": {
+      "classification": "context",
+      "methods": [
+        "S"
+      ],
+      "note": "The sentence advocates early apixaban use without stating the observed outcome."
+    },
+    "38196077#a7": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "The arms are correct but recurrent VTE is measured only through day 90."
+    },
+    "38196077#a8": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "This bleeding comparison stops at day 90."
+    },
+    "38196077#a9": {
+      "classification": "other_analysis",
+      "methods": [
+        "S"
+      ],
+      "note": "This conclusion covers early events at 7, 30 and 90 days."
+    },
+    "PMC8918974:11.s1": {
+      "classification": "partial",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Secondary account corroborates both Hokusai directions with hazard ratios. The requested estimates are risk differences."
+    },
+    "PMC8918974:30.s0": {
+      "classification": "other_analysis",
+      "methods": [
+        "S"
+      ],
+      "note": "GI bleeding across trials and GI tumour eligibility do not identify overall major bleeding."
+    }
+  },
+  "W17_EXT_11": {
+    "17554338#a1": {
+      "classification": "other_study",
+      "methods": [
+        "D"
+      ],
+      "note": "Earlier Fbx15 selection is a different experiment. D proposed this as a Myc-omission result."
+    },
+    "18059259#a3": {
+      "classification": "context",
+      "methods": [
+        "D"
+      ],
+      "note": "Background on Myc reactivation provides neither the earlier offspring proportion nor the modified protocol outcome."
+    },
+    "18059259#a7": {
+      "classification": "other_outcome",
+      "methods": [
+        "S"
+      ],
+      "note": "Isolation without drug selection is an additional result."
+    },
+    "18059259#a8": {
+      "classification": "other_analysis",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Adult human dermal fibroblasts are a different experimental system in the same paper."
+    },
+    "19696409#a4": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "A later cardiac reprogramming study measured pluripotency."
+    },
+    "19696409#a5": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "Cardiac differentiation and coupling were measured in another experiment."
+    },
+    "19696409#a6": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "The tumour-free offspring here belong to a later cardiogenesis experiment."
+    },
+    "19696409#a7": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "This conclusion concerns development of functional heart tissue."
+    },
+    "19798081#a1": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "This experiment uses neural stem cells and different factors."
+    },
+    "19798081#a2": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "The neural stem cell protocol concerns endogenous expression."
+    },
+    "19798081#a3": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "This claim concerns tumour development under a different neural cell protocol."
+    },
+    "19798081#a4": {
+      "classification": "context",
+      "methods": [
+        "S"
+      ],
+      "note": "Method and protocol durations for neural stem cells provide no requested outcome."
+    },
+    "22142803#a4": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "Human kidney transplant recipients are a different population."
+    },
+    "22142803#a6": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "Teratoma formation concerns human keratinocyte-derived cells."
+    },
+    "22142803#a7": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "Retention of a kidney disease mutation is unrelated to the mouse experiment."
+    },
+    "22142803#a8": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "Patient-specific cells derived from kidney disease cohorts address a different study."
+    }
+  },
+  "EF2_EXT_03": {
+    "37018468#a8": {
+      "classification": "other_outcome",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Local and systemic adverse reactions address safety."
+    },
+    "37018468#a9": {
+      "classification": "other_outcome",
+      "methods": [
+        "I"
+      ],
+      "note": "Injection-related adverse events address safety."
+    },
+    "38091530#a12": {
+      "classification": "other_outcome",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Solicited adverse reactions address safety."
+    },
+    "38091530#a13": {
+      "classification": "other_outcome",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Serious adverse events address safety."
+    },
+    "PMC10519952:20.s11": {
+      "classification": "ambiguous",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "The secondary excerpt has a malformed percentage ending in 62%95 without a vaccine label or interval."
+    },
+    "PMC12116436:30.s1": {
+      "classification": "partial",
+      "methods": [
+        "D",
+        "S"
+      ],
+      "note": "A 2025 review repeats three mRNA estimates without intervals. D also attached a bivalent vaccine label."
+    }
+  },
+  "EF2_EXT_06": {
+    "36924778#a14": {
+      "classification": "other_study",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "SKYLIGHT 1 includes a closely matching 45 mg week 12 contrast. It cannot establish the SKYLIGHT 2 result."
+    },
+    "36924778#a15": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "The timing summary concerns SKYLIGHT 1."
+    },
+    "36924778#a16": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "Adverse events were measured in SKYLIGHT 1."
+    },
+    "36924778#a17": {
+      "classification": "other_study",
+      "methods": [
+        "S"
+      ],
+      "note": "Liver enzyme elevations were measured in SKYLIGHT 1."
+    },
+    "39557487#a12": {
+      "classification": "other_analysis",
+      "methods": [
+        "S"
+      ],
+      "note": "Improvement by week 1 does not quantify the requested week 24 result."
+    },
+    "39557487#a13": {
+      "classification": "other_outcome",
+      "methods": [
+        "S",
+        "I"
+      ],
+      "note": "Adverse event incidences address safety."
+    },
+    "39557487#a14": {
+      "classification": "other_outcome",
+      "methods": [
+        "I"
+      ],
+      "note": "Specific adverse events address safety."
+    }
+  }
+}
