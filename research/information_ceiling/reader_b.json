@@ -1,0 +1,21 @@
+{
+"0e925d68c1":["SSS","3 specifies trial, age, one dose of mRNA-1345 and placebo. A gives the two-sign estimate and CI.",[3]],
+"0eac68c3f5":["SSU","A gives week 24 frequency and CI. 1,2,7 give regimen, endpoint and population; randomization is not stated.",null],
+"194d125a3d":["SSS","5 identifies the modified protocol. A links no tumours in the study period to mice from Myc(-) cells.",[5]],
+"1e8489b55b":["CSS","3 assigns RSVpreF, not mRNA-1345. Age, single dose and placebo are explicit; A gives the two-sign efficacy and CI.",[3]],
+"2d55e4c95a":["SSS","1 identifies the randomized one-dose mRNA-1345 comparison in adults at least 60. A reports acute disease efficacy and CI.",[1]],
+"3cc51d30a3":["SSU","10 names Caravaggio; A gives recurrence rates, HR and CI. 4-6 give arms, treatment duration and trial period but not its length.",null],
+"3e51c2ffc4":["SSS","4,5 establish eligibility, randomization and regimen. 6 defines daily change; A gives the week 24 difference and CI.",[4,5,6]],
+"6030407fec":["SSU","A gives acute illness efficacy and CI. 8 names RSVpreF and age, but one bivalent dose is not established.",null],
+"6151c98943":["SSS","2,3 establish bivalent RSVpreF and the randomized single-dose comparison in adults at least 60. A states acute efficacy and CI.",[2,3]],
+"6c85cea9f0":["SUU","A lacks a confidence level for sleep. 3 reports 95% for frequency only. 1,7 support regimen and population, not randomization.",null],
+"8d50fb0a64":["SSS","5 identifies the Myc-omitted method; A reports fewer non-iPS background cells with this protocol.",[5]],
+"98dd4c341a":["SSS","3 gives original mRNA-1345 allocation, age and one dose vs placebo. A gives acute disease efficacy and CI.",[3]],
+"b4f875b9c4":["SUS","4,5,7 bind eligibility, randomized regimen and PROMIS. A lacks the interval level; 11 specifies 95% for frequency only.",null],
+"ba6f841f1d":["CSU","8 attributes the comparison to RSVpreF, not mRNA-1345. A gives the two-sign result and CI; single dose is unstated.",[8]],
+"ba81613688":["SSS","2,3 establish bivalent RSVpreF and original single-dose trial vs placebo at age 60 or older. A gives the two-sign result and CI.",[2,3]],
+"c339d44d8f":["SSS","1 shows randomized mRNA-1345 allocation, age and single dose vs placebo. A reports the two-sign efficacy and CI.",[1]],
+"dc487fce58":["SSU","8 names RSVpreF and age, A gives two-sign efficacy and CI. Single bivalent dose is not shown.",null],
+"e564724870":["SSU","10 identifies Caravaggio. A gives bleeding rates, HR and CI; 4-7 give arms and six months of therapy, not the bleeding observation window.",null],
+"f35364e6fa":["SSS","3 and 5 establish Nanog selection and germline transmission from chimaeras; A connects offspring tumours to c-myc reactivation.",[3,5]]
+}

@@ -1,0 +1,1024 @@
+{
+  "agreement": {
+    "I": 19,
+    "R": 19,
+    "B": 19,
+    "n": 19,
+    "exact": 19,
+    "joint": 19,
+    "differences": {}
+  },
+  "unchanged": [
+    "1.2",
+    "1.4",
+    "11.2",
+    "11.3",
+    "11.4"
+  ],
+  "unavailable": [],
+  "transitions": {
+    "BE": {
+      "n": 11,
+      "joint": {
+        "U→U": 6,
+        "S→S": 3,
+        "U→S": 2
+      },
+      "readers": {
+        "a": {
+          "U→U": 6,
+          "S→S": 3,
+          "U→S": 2
+        },
+        "b": {
+          "U→U": 6,
+          "S→S": 3,
+          "U→S": 2
+        }
+      },
+      "axes": {
+        "I": {
+          "U→S": 6,
+          "S→S": 5
+        },
+        "R": {
+          "S→S": 10,
+          "U→U": 1
+        },
+        "B": {
+          "U→U": 6,
+          "S→S": 3,
+          "U→S": 2
+        }
+      }
+    },
+    "NE": {
+      "n": 11,
+      "joint": {
+        "U→U": 6,
+        "S→S": 3,
+        "U→S": 2
+      },
+      "readers": {
+        "a": {
+          "U→U": 6,
+          "S→S": 3,
+          "U→S": 2
+        },
+        "b": {
+          "U→U": 6,
+          "S→S": 3,
+          "U→S": 2
+        }
+      },
+      "axes": {
+        "I": {
+          "U→S": 6,
+          "S→S": 5
+        },
+        "R": {
+          "S→S": 10,
+          "U→U": 1
+        },
+        "B": {
+          "U→U": 6,
+          "S→S": 3,
+          "U→S": 2
+        }
+      }
+    },
+    "QE": {
+      "n": 11,
+      "joint": {
+        "U→U": 6,
+        "S→S": 3,
+        "U→S": 2
+      },
+      "readers": {
+        "a": {
+          "U→U": 6,
+          "S→S": 5
+        },
+        "b": {
+          "U→U": 6,
+          "S→S": 3,
+          "U→S": 2
+        }
+      },
+      "axes": {
+        "I": {
+          "S→S": 11
+        },
+        "R": {
+          "S→S": 10,
+          "U→U": 1
+        },
+        "B": {
+          "U→U": 6,
+          "S→S": 3,
+          "U→S": 2
+        }
+      }
+    },
+    "EF": {
+      "n": 11,
+      "joint": {
+        "U→U": 3,
+        "S→S": 5,
+        "U→S": 3
+      },
+      "readers": {
+        "a": {
+          "U→U": 3,
+          "S→S": 5,
+          "U→S": 3
+        },
+        "b": {
+          "U→U": 3,
+          "S→S": 5,
+          "U→S": 3
+        }
+      },
+      "axes": {
+        "I": {
+          "S→S": 11
+        },
+        "R": {
+          "S→S": 10,
+          "U→U": 1
+        },
+        "B": {
+          "U→U": 2,
+          "S→S": 5,
+          "U→S": 4
+        }
+      }
+    }
+  },
+  "changed_EF": {
+    "n": 6,
+    "joint": {
+      "U→S": 3,
+      "S→S": 2,
+      "U→U": 1
+    },
+    "readers": {
+      "a": {
+        "U→S": 3,
+        "S→S": 2,
+        "U→U": 1
+      },
+      "b": {
+        "U→S": 3,
+        "S→S": 2,
+        "U→U": 1
+      }
+    },
+    "axes": {
+      "I": {
+        "S→S": 6
+      },
+      "R": {
+        "S→S": 5,
+        "U→U": 1
+      },
+      "B": {
+        "U→S": 4,
+        "S→S": 2
+      }
+    }
+  },
+  "by_question": {
+    "W17_EXT_01": {
+      "1.2": {
+        "B": "U",
+        "N": "U",
+        "Q": "U",
+        "E": "U",
+        "F": "U"
+      },
+      "1.4": {
+        "B": "U",
+        "N": "U",
+        "Q": "U",
+        "E": "U",
+        "F": "U"
+      }
+    },
+    "W17_EXT_11": {
+      "11.2": {
+        "B": "S",
+        "N": "S",
+        "Q": "S",
+        "E": "S",
+        "F": "S"
+      },
+      "11.3": {
+        "B": "S",
+        "N": "S",
+        "Q": "S",
+        "E": "S",
+        "F": "S"
+      },
+      "11.4": {
+        "B": "S",
+        "N": "S",
+        "Q": "S",
+        "E": "S",
+        "F": "S"
+      }
+    },
+    "EF2_EXT_03": {
+      "3.1": {
+        "B": "U",
+        "N": "U",
+        "Q": "U",
+        "E": "U",
+        "F": "S"
+      },
+      "3.2": {
+        "B": "U",
+        "N": "U",
+        "Q": "U",
+        "E": "S",
+        "F": "S"
+      },
+      "3.3": {
+        "B": "U",
+        "N": "U",
+        "Q": "U",
+        "E": "U",
+        "F": "S"
+      },
+      "3.4": {
+        "B": "U",
+        "N": "U",
+        "Q": "U",
+        "E": "S",
+        "F": "S"
+      }
+    },
+    "EF2_EXT_06": {
+      "6.2": {
+        "B": "U",
+        "N": "U",
+        "Q": "U",
+        "E": "U",
+        "F": "S"
+      },
+      "6.4": {
+        "B": "U",
+        "N": "U",
+        "Q": "U",
+        "E": "U",
+        "F": "U"
+      }
+    }
+  },
+  "control": {
+    "qid": "EF2_EXT_03",
+    "anchor": "37018468#a6",
+    "historical": "control",
+    "B": {
+      "id": "0309781b84",
+      "a": "USU",
+      "b": "USU",
+      "joint": "U",
+      "axes": "USU"
+    },
+    "N": {
+      "id": "53ac09e307",
+      "a": "USU",
+      "b": "USU",
+      "joint": "U",
+      "axes": "USU"
+    },
+    "Q": {
+      "id": "edda59af1d",
+      "a": "CSU",
+      "b": "CSU",
+      "joint": "C",
+      "axes": "CSU"
+    },
+    "E": {
+      "id": "ba6f841f1d",
+      "a": "CSU",
+      "b": "CSU",
+      "axes": "CSU",
+      "joint": "C",
+      "witnesses": {
+        "a": [
+          "37018468#a12"
+        ],
+        "b": [
+          "37018468#a12"
+        ]
+      },
+      "union": [
+        "37018468#a12"
+      ]
+    },
+    "F": {
+      "id": "1e8489b55b",
+      "a": "CSS",
+      "b": "CSS",
+      "axes": "CSS",
+      "joint": "C",
+      "witnesses": {
+        "a": [
+          "37018468#a2"
+        ],
+        "b": [
+          "37018468#a2"
+        ]
+      },
+      "union": [
+        "37018468#a2"
+      ]
+    },
+    "same": false
+  },
+  "targets": {
+    "1.2": {
+      "qid": "W17_EXT_01",
+      "anchor": "32223112#a8",
+      "historical": "continuous",
+      "B": {
+        "id": "915d97d007",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "N": {
+        "id": "0e5e0dd5c1",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "Q": {
+        "id": "68bf6a3e54",
+        "a": "SSU",
+        "b": "SSU",
+        "joint": "U",
+        "axes": "SSU"
+      },
+      "E": {
+        "id": "e564724870",
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "witnesses": {
+          "a": null,
+          "b": null
+        },
+        "union": null
+      },
+      "F": {
+        "id": "e564724870",
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "witnesses": {
+          "a": null,
+          "b": null
+        },
+        "union": null
+      },
+      "same": true
+    },
+    "1.4": {
+      "qid": "W17_EXT_01",
+      "anchor": "32223112#a7",
+      "historical": "continuous",
+      "B": {
+        "id": "9884a495c8",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "N": {
+        "id": "2cfc47d0b0",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "Q": {
+        "id": "46f60e45db",
+        "a": "SSU",
+        "b": "SSU",
+        "joint": "U",
+        "axes": "SSU"
+      },
+      "E": {
+        "id": "3cc51d30a3",
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "witnesses": {
+          "a": null,
+          "b": null
+        },
+        "union": null
+      },
+      "F": {
+        "id": "3cc51d30a3",
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "witnesses": {
+          "a": null,
+          "b": null
+        },
+        "union": null
+      },
+      "same": true
+    },
+    "11.2": {
+      "qid": "W17_EXT_11",
+      "anchor": "17554338#a5",
+      "historical": "unbound",
+      "B": {
+        "id": "0f133c1460",
+        "a": "SSS",
+        "b": "SSS",
+        "joint": "S",
+        "axes": "SSS"
+      },
+      "N": {
+        "id": "312fdaab76",
+        "a": "SSS",
+        "b": "SSS",
+        "joint": "S",
+        "axes": "SSS"
+      },
+      "Q": {
+        "id": "144aa6d644",
+        "a": "SSS",
+        "b": "SSS",
+        "joint": "S",
+        "axes": "SSS"
+      },
+      "E": {
+        "id": "f35364e6fa",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "17554338#a2",
+            "17554338#a4"
+          ],
+          "b": [
+            "17554338#a2",
+            "17554338#a4"
+          ]
+        },
+        "union": [
+          "17554338#a2",
+          "17554338#a4"
+        ]
+      },
+      "F": {
+        "id": "f35364e6fa",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "17554338#a2",
+            "17554338#a4"
+          ],
+          "b": [
+            "17554338#a2",
+            "17554338#a4"
+          ]
+        },
+        "union": [
+          "17554338#a2",
+          "17554338#a4"
+        ]
+      },
+      "same": true
+    },
+    "11.3": {
+      "qid": "W17_EXT_11",
+      "anchor": "18059259#a5",
+      "historical": "unbound",
+      "B": {
+        "id": "dfb1e6fa60",
+        "a": "SSS",
+        "b": "SSS",
+        "joint": "S",
+        "axes": "SSS"
+      },
+      "N": {
+        "id": "732dbbad50",
+        "a": "SSS",
+        "b": "SSS",
+        "joint": "S",
+        "axes": "SSS"
+      },
+      "Q": {
+        "id": "a43c479d4c",
+        "a": "SSS",
+        "b": "SSS",
+        "joint": "S",
+        "axes": "SSS"
+      },
+      "E": {
+        "id": "8d50fb0a64",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "18059259#a4"
+          ],
+          "b": [
+            "18059259#a4"
+          ]
+        },
+        "union": [
+          "18059259#a4"
+        ]
+      },
+      "F": {
+        "id": "8d50fb0a64",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "18059259#a4"
+          ],
+          "b": [
+            "18059259#a4"
+          ]
+        },
+        "union": [
+          "18059259#a4"
+        ]
+      },
+      "same": true
+    },
+    "11.4": {
+      "qid": "W17_EXT_11",
+      "anchor": "18059259#a6",
+      "historical": "continuous",
+      "B": {
+        "id": "614f1aadea",
+        "a": "SSS",
+        "b": "SSS",
+        "joint": "S",
+        "axes": "SSS"
+      },
+      "N": {
+        "id": "52730f6cf3",
+        "a": "SSS",
+        "b": "SSS",
+        "joint": "S",
+        "axes": "SSS"
+      },
+      "Q": {
+        "id": "029650b89e",
+        "a": "SSS",
+        "b": "SSS",
+        "joint": "S",
+        "axes": "SSS"
+      },
+      "E": {
+        "id": "194d125a3d",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "18059259#a4"
+          ],
+          "b": [
+            "18059259#a4"
+          ]
+        },
+        "union": [
+          "18059259#a4"
+        ]
+      },
+      "F": {
+        "id": "194d125a3d",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "18059259#a4"
+          ],
+          "b": [
+            "18059259#a4"
+          ]
+        },
+        "union": [
+          "18059259#a4"
+        ]
+      },
+      "same": true
+    },
+    "3.1": {
+      "qid": "EF2_EXT_03",
+      "anchor": "37018468#a6",
+      "historical": "continuous",
+      "B": {
+        "id": "d91b52ca5b",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "N": {
+        "id": "1b3d011429",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "Q": {
+        "id": "9cf1bc6be1",
+        "a": "SSU",
+        "b": "SSU",
+        "joint": "U",
+        "axes": "SSU"
+      },
+      "E": {
+        "id": "dc487fce58",
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "witnesses": {
+          "a": null,
+          "b": null
+        },
+        "union": null
+      },
+      "F": {
+        "id": "ba81613688",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "37018468#a1",
+            "37018468#a2"
+          ],
+          "b": [
+            "37018468#a1",
+            "37018468#a2"
+          ]
+        },
+        "union": [
+          "37018468#a1",
+          "37018468#a2"
+        ]
+      },
+      "same": false,
+      "outside_E_witness": [
+        "37018468#a1",
+        "37018468#a2"
+      ]
+    },
+    "3.2": {
+      "qid": "EF2_EXT_03",
+      "anchor": "38091530#a9",
+      "historical": "discontinuous",
+      "B": {
+        "id": "bfbaebb1c6",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "N": {
+        "id": "2818c9f40e",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "Q": {
+        "id": "8e0a9f2db6",
+        "a": "SSS",
+        "b": "SSU",
+        "joint": "U",
+        "axes": "SSU"
+      },
+      "E": {
+        "id": "c339d44d8f",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "38091530#a2"
+          ],
+          "b": [
+            "38091530#a2"
+          ]
+        },
+        "union": [
+          "38091530#a2"
+        ]
+      },
+      "F": {
+        "id": "0e925d68c1",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "38091530#a2"
+          ],
+          "b": [
+            "38091530#a2"
+          ]
+        },
+        "union": [
+          "38091530#a2"
+        ]
+      },
+      "same": false,
+      "additional_E_witness": [
+        "38091530#a2"
+      ]
+    },
+    "3.3": {
+      "qid": "EF2_EXT_03",
+      "anchor": "37018468#a7",
+      "historical": "discontinuous",
+      "B": {
+        "id": "9cafbb6b2d",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "N": {
+        "id": "d924c06fb4",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "Q": {
+        "id": "f702c4ce59",
+        "a": "SSU",
+        "b": "SSU",
+        "joint": "U",
+        "axes": "SSU"
+      },
+      "E": {
+        "id": "6030407fec",
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "witnesses": {
+          "a": null,
+          "b": null
+        },
+        "union": null
+      },
+      "F": {
+        "id": "6151c98943",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "37018468#a1",
+            "37018468#a2"
+          ],
+          "b": [
+            "37018468#a1",
+            "37018468#a2"
+          ]
+        },
+        "union": [
+          "37018468#a1",
+          "37018468#a2"
+        ]
+      },
+      "same": false,
+      "outside_E_witness": [
+        "37018468#a1",
+        "37018468#a2"
+      ]
+    },
+    "3.4": {
+      "qid": "EF2_EXT_03",
+      "anchor": "38091530#a10",
+      "historical": "discontinuous",
+      "B": {
+        "id": "737e076a6a",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "N": {
+        "id": "8ec2ea768c",
+        "a": "USU",
+        "b": "USU",
+        "joint": "U",
+        "axes": "USU"
+      },
+      "Q": {
+        "id": "30ab6b4616",
+        "a": "SSS",
+        "b": "SSU",
+        "joint": "U",
+        "axes": "SSU"
+      },
+      "E": {
+        "id": "2d55e4c95a",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "38091530#a2"
+          ],
+          "b": [
+            "38091530#a2"
+          ]
+        },
+        "union": [
+          "38091530#a2"
+        ]
+      },
+      "F": {
+        "id": "98dd4c341a",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "38091530#a2"
+          ],
+          "b": [
+            "38091530#a2"
+          ]
+        },
+        "union": [
+          "38091530#a2"
+        ]
+      },
+      "same": false,
+      "additional_E_witness": [
+        "38091530#a2"
+      ]
+    },
+    "6.2": {
+      "qid": "EF2_EXT_06",
+      "anchor": "39557487#a10",
+      "historical": "continuous",
+      "B": {
+        "id": "99909fac7b",
+        "a": "SSU",
+        "b": "SSU",
+        "joint": "U",
+        "axes": "SSU"
+      },
+      "N": {
+        "id": "6952a030e8",
+        "a": "SSU",
+        "b": "SSU",
+        "joint": "U",
+        "axes": "SSU"
+      },
+      "Q": {
+        "id": "6952a030e8",
+        "a": "SSU",
+        "b": "SSU",
+        "joint": "U",
+        "axes": "SSU"
+      },
+      "E": {
+        "id": "0eac68c3f5",
+        "a": "SSU",
+        "b": "SSU",
+        "axes": "SSU",
+        "joint": "U",
+        "witnesses": {
+          "a": null,
+          "b": null
+        },
+        "union": null
+      },
+      "F": {
+        "id": "3e51c2ffc4",
+        "a": "SSS",
+        "b": "SSS",
+        "axes": "SSS",
+        "joint": "S",
+        "witnesses": {
+          "a": [
+            "39557487#a3",
+            "39557487#a4",
+            "39557487#a5"
+          ],
+          "b": [
+            "39557487#a3",
+            "39557487#a4",
+            "39557487#a5"
+          ]
+        },
+        "union": [
+          "39557487#a3",
+          "39557487#a4",
+          "39557487#a5"
+        ]
+      },
+      "same": false,
+      "outside_E_witness": [
+        "39557487#a3"
+      ]
+    },
+    "6.4": {
+      "qid": "EF2_EXT_06",
+      "anchor": "39557487#a11",
+      "historical": "continuous",
+      "B": {
+        "id": "fab4c1206b",
+        "a": "SUU",
+        "b": "SUU",
+        "joint": "U",
+        "axes": "SUU"
+      },
+      "N": {
+        "id": "7896a8aa40",
+        "a": "SUU",
+        "b": "SUU",
+        "joint": "U",
+        "axes": "SUU"
+      },
+      "Q": {
+        "id": "4492e91f00",
+        "a": "SUU",
+        "b": "SUU",
+        "joint": "U",
+        "axes": "SUU"
+      },
+      "E": {
+        "id": "6c85cea9f0",
+        "a": "SUU",
+        "b": "SUU",
+        "axes": "SUU",
+        "joint": "U",
+        "witnesses": {
+          "a": null,
+          "b": null
+        },
+        "union": null
+      },
+      "F": {
+        "id": "b4f875b9c4",
+        "a": "SUS",
+        "b": "SUS",
+        "axes": "SUS",
+        "joint": "U",
+        "witnesses": {
+          "a": null,
+          "b": null
+        },
+        "union": null
+      },
+      "same": false
+    }
+  },
+  "hashes": {
+    "protocol.md": "86a3af861baf3f89470a41792af79f6bd8ed11769dd8d87e1b45c3cd50abb9a1",
+    "mapping.json": "5520a4a71849fcf75780542dad1ca7779f23bbfb1bc0f586e73568bffb71960d",
+    "packets.json": "e17e100b61127a35d2c72a8c22e5e3ea061090bdd0c019af51963c754a89811e",
+    "reader_a.json": "0979b2ff3be02c57a8e1e56d475a79a687e4b614b5cf15cd5ac8349825ac5dbb",
+    "reader_b.json": "560ee91f4455bbbe163353716c9573a0052e05996ca18488c713c389703f4b5d"
+  }
+}
