@@ -1,0 +1,830 @@
+{
+  "W11_EXT_02": {
+    "chosen": "27190355",
+    "reference": "23121377",
+    "same_report": false,
+    "core": {
+      "5": "unseen"
+    },
+    "scope": {
+      "2": "unseen",
+      "3": "E36"
+    },
+    "identifier": {
+      "10": "unseen"
+    },
+    "sources": {
+      "23121377": {
+        "sha256": "d8d40644818ba2eb030b00c2f0b0f6cd3dad4f46cc7a520427451fd4b05bc4b9",
+        "lines": {
+          "23121377#a0": {
+            "location": "unseen",
+            "chars": 143,
+            "lexical": 25,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "23121377#a1": {
+            "location": "unseen",
+            "chars": 133,
+            "lexical": 23,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "23121377#a2": {
+            "location": "unseen",
+            "chars": 432,
+            "lexical": 99,
+            "within_text_cap": false,
+            "repeated": false
+          },
+          "23121377#a3": {
+            "location": "E36",
+            "chars": 77,
+            "lexical": 15
+          },
+          "23121377#a4": {
+            "location": "unseen",
+            "chars": 204,
+            "lexical": 35,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "23121377#a5": {
+            "location": "unseen",
+            "chars": 224,
+            "lexical": 75,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "23121377#a6": {
+            "location": "unseen",
+            "chars": 289,
+            "lexical": 84,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "23121377#a7": {
+            "location": "unseen",
+            "chars": 201,
+            "lexical": 58,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "23121377#a8": {
+            "location": "unseen",
+            "chars": 273,
+            "lexical": 54,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "23121377#a9": {
+            "location": "unseen",
+            "chars": 251,
+            "lexical": 46,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "23121377#a10": {
+            "location": "unseen",
+            "chars": 146,
+            "lexical": 25,
+            "within_text_cap": true,
+            "repeated": false
+          }
+        }
+      },
+      "27190355": {
+        "sha256": "246d2b2528c6adc82d4854ea8723d10d90ac17a8f2eb8b0a5da588b240241eb9",
+        "lines": {
+          "27190355#a0": {
+            "location": "E26",
+            "chars": 174,
+            "lexical": 25
+          },
+          "27190355#a1": {
+            "location": "B",
+            "chars": 131,
+            "lexical": 25,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "27190355#a2": {
+            "location": "E27",
+            "chars": 162,
+            "lexical": 35
+          },
+          "27190355#a3": {
+            "location": "unseen",
+            "chars": 207,
+            "lexical": 37,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "27190355#a4": {
+            "location": "A",
+            "chars": 149,
+            "lexical": 30,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "27190355#a5": {
+            "location": "E28",
+            "chars": 141,
+            "lexical": 37
+          },
+          "27190355#a6": {
+            "location": "E29",
+            "chars": 178,
+            "lexical": 56
+          },
+          "27190355#a7": {
+            "location": "E30",
+            "chars": 180,
+            "lexical": 56
+          },
+          "27190355#a8": {
+            "location": "E31",
+            "chars": 179,
+            "lexical": 70
+          },
+          "27190355#a9": {
+            "location": "E32",
+            "chars": 155,
+            "lexical": 29
+          }
+        }
+      }
+    }
+  },
+  "W11_EXT_08": {
+    "chosen": "40426163",
+    "reference": "32668114",
+    "same_report": false,
+    "core": {
+      "7": "unseen"
+    },
+    "scope": {
+      "2": "unseen",
+      "3": "unseen",
+      "4": "unseen"
+    },
+    "identifier": {
+      "11": "unseen"
+    },
+    "sources": {
+      "32668114": {
+        "sha256": "c8fea989b537ed34a7d64a0e4adc32b49f13f415002803d16e5ced4920dc8b8d",
+        "lines": {
+          "32668114#a0": {
+            "location": "unseen",
+            "chars": 117,
+            "lexical": 21,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "32668114#a1": {
+            "location": "unseen",
+            "chars": 88,
+            "lexical": 15,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "32668114#a2": {
+            "location": "unseen",
+            "chars": 134,
+            "lexical": 21,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "32668114#a3": {
+            "location": "unseen",
+            "chars": 357,
+            "lexical": 59,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "32668114#a4": {
+            "location": "unseen",
+            "chars": 56,
+            "lexical": 12,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "32668114#a5": {
+            "location": "unseen",
+            "chars": 215,
+            "lexical": 47,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "32668114#a6": {
+            "location": "unseen",
+            "chars": 159,
+            "lexical": 40,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "32668114#a7": {
+            "location": "unseen",
+            "chars": 215,
+            "lexical": 68,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "32668114#a8": {
+            "location": "unseen",
+            "chars": 264,
+            "lexical": 71,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "32668114#a9": {
+            "location": "unseen",
+            "chars": 167,
+            "lexical": 46,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "32668114#a10": {
+            "location": "E33",
+            "chars": 193,
+            "lexical": 34
+          },
+          "32668114#a11": {
+            "location": "unseen",
+            "chars": 118,
+            "lexical": 24,
+            "within_text_cap": true,
+            "repeated": false
+          }
+        }
+      },
+      "40426163": {
+        "sha256": "7a5998a462e8ac667b87c008c4319a9b33422dbecdb25e9704f0bc84675bcea0",
+        "lines": {
+          "40426163#a0": {
+            "location": "E9",
+            "chars": 117,
+            "lexical": 20
+          },
+          "40426163#a1": {
+            "location": "unseen",
+            "chars": 267,
+            "lexical": 47,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "40426163#a2": {
+            "location": "unseen",
+            "chars": 231,
+            "lexical": 40,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "40426163#a3": {
+            "location": "E10",
+            "chars": 167,
+            "lexical": 31
+          },
+          "40426163#a4": {
+            "location": "B",
+            "chars": 201,
+            "lexical": 35,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "40426163#a5": {
+            "location": "A",
+            "chars": 200,
+            "lexical": 28,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "40426163#a6": {
+            "location": "unseen",
+            "chars": 253,
+            "lexical": 41,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "40426163#a7": {
+            "location": "E11",
+            "chars": 58,
+            "lexical": 11
+          },
+          "40426163#a8": {
+            "location": "E12",
+            "chars": 94,
+            "lexical": 16
+          },
+          "40426163#a9": {
+            "location": "E13",
+            "chars": 290,
+            "lexical": 61
+          },
+          "40426163#a10": {
+            "location": "E14",
+            "chars": 310,
+            "lexical": 88
+          },
+          "40426163#a11": {
+            "location": "E15",
+            "chars": 205,
+            "lexical": 31
+          }
+        }
+      }
+    }
+  },
+  "W11_EXT_09": {
+    "chosen": "38477986",
+    "reference": "38477986",
+    "same_report": true,
+    "core": {
+      "6": "unseen"
+    },
+    "scope": {
+      "1": "unseen",
+      "2": "unseen",
+      "3": "unseen",
+      "4": "unseen"
+    },
+    "identifier": {
+      "12": "unseen"
+    },
+    "sources": {
+      "38477986": {
+        "sha256": "10f7834cacdedea0b84f8571c31493d415254a3dbd31c54e2e5c92cfe1b48177",
+        "lines": {
+          "38477986#a0": {
+            "location": "unseen",
+            "chars": 237,
+            "lexical": 38,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "38477986#a1": {
+            "location": "unseen",
+            "chars": 181,
+            "lexical": 32,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "38477986#a2": {
+            "location": "unseen",
+            "chars": 164,
+            "lexical": 25,
+            "within_text_cap": true,
+            "repeated": true
+          },
+          "38477986#a3": {
+            "location": "unseen",
+            "chars": 205,
+            "lexical": 34,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "38477986#a4": {
+            "location": "unseen",
+            "chars": 353,
+            "lexical": 47,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "38477986#a5": {
+            "location": "unseen",
+            "chars": 192,
+            "lexical": 35,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "38477986#a6": {
+            "location": "unseen",
+            "chars": 193,
+            "lexical": 58,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "38477986#a7": {
+            "location": "B",
+            "chars": 180,
+            "lexical": 51,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "38477986#a8": {
+            "location": "unseen",
+            "chars": 301,
+            "lexical": 96,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "38477986#a9": {
+            "location": "A",
+            "chars": 211,
+            "lexical": 50,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "38477986#a10": {
+            "location": "unseen",
+            "chars": 27,
+            "lexical": 5,
+            "within_text_cap": false,
+            "repeated": false
+          },
+          "38477986#a11": {
+            "location": "E17",
+            "chars": 185,
+            "lexical": 28
+          },
+          "38477986#a12": {
+            "location": "unseen",
+            "chars": 75,
+            "lexical": 18,
+            "within_text_cap": true,
+            "repeated": false
+          }
+        }
+      }
+    }
+  },
+  "W11_EXT_17": {
+    "chosen": "16406070",
+    "reference": "10882080",
+    "same_report": false,
+    "core": {
+      "3": "E4",
+      "4": "E5"
+    },
+    "scope": {
+      "0": "E1",
+      "1": "E2",
+      "2": "E3"
+    },
+    "identifier": {},
+    "sources": {
+      "10882080": {
+        "sha256": "9485f0d9fbef66e407ee1688c2a5b391e34f9c980bc4b8dce67e48117bbc33b4",
+        "lines": {
+          "10882080#a0": {
+            "location": "E1",
+            "chars": 148,
+            "lexical": 22
+          },
+          "10882080#a1": {
+            "location": "E2",
+            "chars": 182,
+            "lexical": 35
+          },
+          "10882080#a2": {
+            "location": "E3",
+            "chars": 60,
+            "lexical": 15
+          },
+          "10882080#a3": {
+            "location": "E4",
+            "chars": 153,
+            "lexical": 36
+          },
+          "10882080#a4": {
+            "location": "E5",
+            "chars": 107,
+            "lexical": 22
+          },
+          "10882080#a5": {
+            "location": "E6",
+            "chars": 125,
+            "lexical": 19
+          }
+        }
+      },
+      "16406070": {
+        "sha256": "ab57c456704767c8294bf4cee16d038b789c7465557b495b7749b9152bdeabcc",
+        "lines": {
+          "16406070#a0": {
+            "location": "unseen",
+            "chars": 139,
+            "lexical": 24,
+            "within_text_cap": true,
+            "repeated": true
+          },
+          "16406070#a1": {
+            "location": "E31",
+            "chars": 255,
+            "lexical": 46
+          },
+          "16406070#a2": {
+            "location": "unseen",
+            "chars": 140,
+            "lexical": 20,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "16406070#a3": {
+            "location": "E32",
+            "chars": 313,
+            "lexical": 60
+          },
+          "16406070#a4": {
+            "location": "B",
+            "chars": 75,
+            "lexical": 15,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "16406070#a5": {
+            "location": "unseen",
+            "chars": 204,
+            "lexical": 33,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "16406070#a6": {
+            "location": "unseen",
+            "chars": 167,
+            "lexical": 35,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "16406070#a7": {
+            "location": "A",
+            "chars": 90,
+            "lexical": 16,
+            "within_text_cap": true,
+            "repeated": false
+          }
+        }
+      }
+    }
+  },
+  "W11_EXT_19": {
+    "chosen": "30542318",
+    "reference": "12522249",
+    "same_report": false,
+    "core": {
+      "1": "E24",
+      "2": "E25"
+    },
+    "scope": {
+      "0": "E23",
+      "1": "E24"
+    },
+    "identifier": {},
+    "sources": {
+      "12522249": {
+        "sha256": "1d56e52799532038f4fa7db9cfc33ae2d4e0bf99f5f73da93c9bb7aa803379ec",
+        "lines": {
+          "12522249#a0": {
+            "location": "E23",
+            "chars": 287,
+            "lexical": 50
+          },
+          "12522249#a1": {
+            "location": "E24",
+            "chars": 224,
+            "lexical": 36
+          },
+          "12522249#a2": {
+            "location": "E25",
+            "chars": 288,
+            "lexical": 49
+          }
+        }
+      },
+      "30542318": {
+        "sha256": "b1f495046dfce06380b5d19526cfc6b93dcfa6b9a2ddf1836a699cf81e29f425",
+        "lines": {
+          "30542318#a0": {
+            "location": "E32",
+            "chars": 234,
+            "lexical": 37
+          },
+          "30542318#a1": {
+            "location": "unseen",
+            "chars": 140,
+            "lexical": 25,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a2": {
+            "location": "unseen",
+            "chars": 289,
+            "lexical": 64,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a3": {
+            "location": "unseen",
+            "chars": 42,
+            "lexical": 8,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a4": {
+            "location": "B",
+            "chars": 163,
+            "lexical": 32,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a5": {
+            "location": "unseen",
+            "chars": 122,
+            "lexical": 25,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a6": {
+            "location": "unseen",
+            "chars": 90,
+            "lexical": 27,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a7": {
+            "location": "unseen",
+            "chars": 60,
+            "lexical": 11,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a8": {
+            "location": "unseen",
+            "chars": 167,
+            "lexical": 25,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a9": {
+            "location": "unseen",
+            "chars": 89,
+            "lexical": 18,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a10": {
+            "location": "unseen",
+            "chars": 200,
+            "lexical": 37,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a11": {
+            "location": "unseen",
+            "chars": 159,
+            "lexical": 24,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a12": {
+            "location": "unseen",
+            "chars": 81,
+            "lexical": 11,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a13": {
+            "location": "unseen",
+            "chars": 190,
+            "lexical": 31,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a14": {
+            "location": "A",
+            "chars": 198,
+            "lexical": 36,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "30542318#a15": {
+            "location": "unseen",
+            "chars": 198,
+            "lexical": 33,
+            "within_text_cap": true,
+            "repeated": false
+          }
+        }
+      }
+    }
+  },
+  "W11_EXT_20": {
+    "chosen": "19276207",
+    "reference": "17074850",
+    "same_report": false,
+    "core": {
+      "2": "E11"
+    },
+    "scope": {
+      "0": "E9",
+      "1": "E10",
+      "2": "E11"
+    },
+    "identifier": {},
+    "sources": {
+      "17074850": {
+        "sha256": "9be46a662f7ab8ad0afcea3d624cc0dc0fb687a96ce088a10c0517cab79a197d",
+        "lines": {
+          "17074850#a0": {
+            "location": "E9",
+            "chars": 121,
+            "lexical": 22
+          },
+          "17074850#a1": {
+            "location": "E10",
+            "chars": 131,
+            "lexical": 22
+          },
+          "17074850#a2": {
+            "location": "E11",
+            "chars": 140,
+            "lexical": 28
+          },
+          "17074850#a3": {
+            "location": "E12",
+            "chars": 132,
+            "lexical": 23
+          },
+          "17074850#a4": {
+            "location": "E13",
+            "chars": 157,
+            "lexical": 24
+          },
+          "17074850#a5": {
+            "location": "E14",
+            "chars": 132,
+            "lexical": 23
+          }
+        }
+      },
+      "19276207": {
+        "sha256": "b367cefd827a4791753afcec6945e45f120fbe1c0e535255dcdf508537788019",
+        "lines": {
+          "19276207#a0": {
+            "location": "E32",
+            "chars": 210,
+            "lexical": 33
+          },
+          "19276207#a1": {
+            "location": "B",
+            "chars": 143,
+            "lexical": 25,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "19276207#a2": {
+            "location": "unseen",
+            "chars": 127,
+            "lexical": 22,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "19276207#a3": {
+            "location": "unseen",
+            "chars": 101,
+            "lexical": 19,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "19276207#a4": {
+            "location": "unseen",
+            "chars": 123,
+            "lexical": 24,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "19276207#a5": {
+            "location": "unseen",
+            "chars": 98,
+            "lexical": 19,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "19276207#a6": {
+            "location": "A",
+            "chars": 129,
+            "lexical": 25,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "19276207#a7": {
+            "location": "unseen",
+            "chars": 134,
+            "lexical": 19,
+            "within_text_cap": true,
+            "repeated": false
+          },
+          "19276207#a8": {
+            "location": "unseen",
+            "chars": 157,
+            "lexical": 26,
+            "within_text_cap": true,
+            "repeated": false
+          }
+        }
+      }
+    }
+  }
+}
