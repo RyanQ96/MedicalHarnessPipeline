@@ -1,0 +1,18 @@
+[
+  {"id":"a01","claim":"Among adults with ejection fraction at most 40%, mortality was 8%.","context":["The cohort enrolled adults with ejection fraction ≤40%."],"result":["Mortality in this cohort was 8%."],"report_year":2021},
+  {"id":"a02","claim":"Among adults with ejection fraction above 40%, mortality was 8%.","context":["The cohort enrolled adults with ejection fraction ≤40%."],"result":["Mortality in this cohort was 8%."],"report_year":2021},
+  {"id":"a03","claim":"At 500 µg/kg/day the response rate was 15%.","context":["The only arm received 0.5 mg per kilogram per day."],"result":["The response rate in this arm was 15·0%."],"report_year":2021},
+  {"id":"a04","claim":"At 500 mg/kg/day the response rate was 15%.","context":["The only arm received 0.5 mg per kilogram per day."],"result":["The response rate in this arm was 15·0%."],"report_year":2021},
+  {"id":"a05","claim":"The 2021 report found a response rate of 15%.","context":[],"result":["The response rate was 15%."],"report_year":2021},
+  {"id":"a06","claim":"Patients enrolled in 2021 had a response rate of 15%.","context":[],"result":["The response rate was 15%."],"report_year":2021},
+  {"id":"a07","claim":"The infection rate was 40%.","context":["Baseline oxygen concentration was 40%."],"result":["Infections were uncommon."],"report_year":2021},
+  {"id":"a08","claim":"In patients receiving 40% oxygen, the infection rate was 40%.","context":["All patients received 40% oxygen."],"result":["The infection rate in these patients was 40%."],"report_year":2021},
+  {"id":"a09","claim":"In cohort A given 5 mg, the response rate was 8%.","context":["Cohort A received 5 mg."],"result":["The response rate in cohort B was 8%."],"report_year":2021},
+  {"id":"a10","claim":"In the trial conducted in Toronto, mortality fell.","context":["The isolate was named Toronto."],"result":["Mortality fell in the trial."],"report_year":2021},
+  {"id":"a11","claim":"The 2022 report found that mortality fell.","context":["The trial enrolled participants in 2022."],"result":["Mortality fell."],"report_year":2023},
+  {"id":"a12","claim":"Mortality fell in the trial.","context":[],"result":["Mortality fell in the trial."],"report_year":2021},
+  {"id":"b01","claim":"Nausea occurred in 11.1% of those taking abrocitinib 200 mg and 4.2% of those taking 100 mg.","context":[],"result":["Nausea occurred in 11.1% of the patients in the 200-mg abrocitinib group and 4.2% of those in the 100-mg abrocitinib group, and acne occurred in 6.6% and 2.9%, respectively."],"report_year":2021},
+  {"id":"b02","claim":"Nausea occurred in 4.2% of those taking abrocitinib 200 mg and 11.1% of those taking 100 mg.","context":[],"result":["Nausea occurred in 11.1% of the patients in the 200-mg abrocitinib group and 4.2% of those in the 100-mg abrocitinib group, and acne occurred in 6.6% and 2.9%, respectively."],"report_year":2021},
+  {"id":"b03","claim":"In ZUMA-7, a response occurred in 46.3% of the patients in the tisagenlecleucel group.","context":[],"result":["A response occurred in 46.3% of the patients in the tisagenlecleucel group and in 42.5% in the standard-care group."],"report_year":2022},
+  {"id":"b04","claim":"The report published in 2024 found 13.2% sensitivity for advanced precancerous lesions.","context":[],"result":["Sensitivity for stage I, II, or III colorectal cancer was 87.5% (95% CI, 75.3 to 94.1), and sensitivity for advanced precancerous lesions was 13.2% (95% CI, 11.3 to 15.3)."],"report_year":2024}
+]
