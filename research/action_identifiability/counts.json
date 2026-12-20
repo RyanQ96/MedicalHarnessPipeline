@@ -1,0 +1,348 @@
+{
+  "inputs": {
+    "information_ceiling": "f3851976968c8dc32c82e6e3b7309ba3771786e8757fba5b1083d2c972756c7b",
+    "local_read": "fe6707a387384936b35114b4618ff5728486ea6a4235837115aa744b48f2aa53",
+    "methods_transfer": "97a768cc4ff256151e220fd5ccf7913d2beb687830e0519a2be215e973a81911"
+  },
+  "panels": {
+    "ES4": {
+      "baseline": {
+        "S": 3,
+        "U": 8
+      },
+      "counts": {
+        "both_outside_prior": 10,
+        "distinct_pairs": 10,
+        "equal_budget": 10,
+        "identical_actions": 1,
+        "in_prior": 0,
+        "positive_when_already_carried": 0,
+        "positive_when_already_supported": 6,
+        "raw_pairs": 11,
+        "raw_slots": 22,
+        "repeated_contrasts": 0,
+        "same_chars": 0
+      },
+      "dedup": {
+        "clusters": 6,
+        "compared_clusters": 6,
+        "compared_questions": 4,
+        "compared_states": 10,
+        "distinct_bundles_across_states": 17,
+        "positive_states": 3,
+        "questions": 4,
+        "underlying_source_lines": 17
+      },
+      "distinct_status": {
+        "S": 6,
+        "U": 13,
+        "X": 2
+      },
+      "extra_line_histogram": {
+        "1": 21
+      },
+      "matched_status": {
+        "SS": 3,
+        "UU": 5,
+        "UX": 2
+      },
+      "prior_overlap": {},
+      "states": 11,
+      "strict_candidates": 0
+    },
+    "ES5": {
+      "baseline": {
+        "S": 3,
+        "U": 8
+      },
+      "counts": {
+        "distinct_pairs": 6,
+        "identical_actions": 5,
+        "in_prior": 0,
+        "positive_when_already_carried": 0,
+        "positive_when_already_supported": 3,
+        "raw_pairs": 11,
+        "raw_slots": 22,
+        "repeated_contrasts": 0,
+        "unequal_budget": 6
+      },
+      "dedup": {
+        "clusters": 6,
+        "distinct_bundles_across_states": 17,
+        "positive_from_U_clusters": 3,
+        "positive_from_U_questions": 2,
+        "positive_from_U_states": 5,
+        "positive_states": 8,
+        "questions": 4,
+        "underlying_source_lines": 66
+      },
+      "distinct_status": {
+        "S": 10,
+        "U": 7
+      },
+      "extra_line_histogram": {
+        "2": 1,
+        "7": 2,
+        "8": 4,
+        "9": 4,
+        "13": 2,
+        "15": 2,
+        "16": 2
+      },
+      "matched_status": {},
+      "prior_overlap": {},
+      "states": 11,
+      "strict_candidates": 0
+    },
+    "ES6": {
+      "baseline": {
+        "C": 2,
+        "U": 9
+      },
+      "counts": {
+        "both_outside_prior": 10,
+        "distinct_pairs": 29,
+        "equal_budget": 29,
+        "identical_actions": 2,
+        "in_prior": 12,
+        "positive_when_already_carried": 2,
+        "positive_when_already_supported": 0,
+        "raw_pairs": 33,
+        "raw_slots": 33,
+        "repeated_contrasts": 2,
+        "same_chars": 0
+      },
+      "dedup": {
+        "SU_both_novel_clusters": 1,
+        "SU_both_novel_questions": 1,
+        "SU_clusters": 4,
+        "SU_questions": 3,
+        "SU_states": 4,
+        "clusters": 11,
+        "compared_clusters": 11,
+        "compared_questions": 6,
+        "compared_states": 11,
+        "distinct_bundles_across_states": 31,
+        "positive_from_U_clusters": 4,
+        "positive_from_U_questions": 3,
+        "positive_from_U_states": 4,
+        "positive_states": 4,
+        "questions": 6,
+        "underlying_source_lines": 31
+      },
+      "distinct_status": {
+        "C": 6,
+        "S": 4,
+        "U": 21
+      },
+      "extra_line_histogram": {
+        "1": 31
+      },
+      "matched_status": {
+        "CC": 6,
+        "SU": 6,
+        "UU": 17
+      },
+      "prior_overlap": {
+        "SU S prior": 2,
+        "SU neither prior": 2,
+        "SU other prior": 2
+      },
+      "states": 11,
+      "strict_candidates": 0
+    },
+    "all_information_sets": {
+      "baseline": {
+        "C": 2,
+        "S": 3,
+        "U": 17
+      },
+      "counts": {
+        "both_outside_prior": 20,
+        "distinct_pairs": 77,
+        "equal_budget": 39,
+        "identical_actions": 8,
+        "in_prior": 12,
+        "positive_when_already_carried": 2,
+        "positive_when_already_supported": 9,
+        "raw_pairs": 99,
+        "raw_slots": 77,
+        "repeated_contrasts": 14,
+        "same_chars": 0,
+        "unequal_budget": 38
+      },
+      "dedup": {
+        "SU_both_novel_clusters": 1,
+        "SU_both_novel_questions": 1,
+        "SU_clusters": 4,
+        "SU_questions": 3,
+        "SU_states": 4,
+        "clusters": 17,
+        "compared_clusters": 17,
+        "compared_questions": 10,
+        "compared_states": 21,
+        "distinct_bundles_across_states": 65,
+        "positive_from_U_clusters": 7,
+        "positive_from_U_questions": 5,
+        "positive_from_U_states": 9,
+        "positive_states": 12,
+        "questions": 10,
+        "underlying_source_lines": 97
+      },
+      "distinct_status": {
+        "C": 6,
+        "S": 20,
+        "U": 41,
+        "X": 2
+      },
+      "extra_line_histogram": {
+        "1": 52,
+        "2": 1,
+        "7": 2,
+        "8": 4,
+        "9": 4,
+        "13": 2,
+        "15": 2,
+        "16": 2
+      },
+      "matched_status": {
+        "CC": 6,
+        "SS": 3,
+        "SU": 6,
+        "UU": 22,
+        "UX": 2
+      },
+      "prior_overlap": {
+        "SU S prior": 2,
+        "SU neither prior": 2,
+        "SU other prior": 2
+      },
+      "states": 22,
+      "strict_candidates": 0
+    },
+    "all_one_line": {
+      "baseline": {
+        "C": 2,
+        "S": 3,
+        "U": 17
+      },
+      "counts": {
+        "both_outside_prior": 20,
+        "distinct_pairs": 39,
+        "equal_budget": 39,
+        "identical_actions": 3,
+        "in_prior": 12,
+        "positive_when_already_carried": 2,
+        "positive_when_already_supported": 6,
+        "raw_pairs": 44,
+        "raw_slots": 55,
+        "repeated_contrasts": 2,
+        "same_chars": 0
+      },
+      "dedup": {
+        "SU_both_novel_clusters": 1,
+        "SU_both_novel_questions": 1,
+        "SU_clusters": 4,
+        "SU_questions": 3,
+        "SU_states": 4,
+        "clusters": 17,
+        "compared_clusters": 17,
+        "compared_questions": 10,
+        "compared_states": 21,
+        "distinct_bundles_across_states": 48,
+        "positive_from_U_clusters": 4,
+        "positive_from_U_questions": 3,
+        "positive_from_U_states": 4,
+        "positive_states": 7,
+        "questions": 10,
+        "underlying_source_lines": 48
+      },
+      "distinct_status": {
+        "C": 6,
+        "S": 10,
+        "U": 34,
+        "X": 2
+      },
+      "extra_line_histogram": {
+        "1": 52
+      },
+      "matched_status": {
+        "CC": 6,
+        "SS": 3,
+        "SU": 6,
+        "UU": 22,
+        "UX": 2
+      },
+      "prior_overlap": {
+        "SU S prior": 2,
+        "SU neither prior": 2,
+        "SU other prior": 2
+      },
+      "states": 22,
+      "strict_candidates": 0
+    },
+    "shared_state_ES4_ES5": {
+      "baseline": {
+        "S": 3,
+        "U": 8
+      },
+      "counts": {
+        "both_outside_prior": 10,
+        "distinct_pairs": 48,
+        "equal_budget": 10,
+        "identical_actions": 6,
+        "in_prior": 0,
+        "positive_when_already_carried": 0,
+        "positive_when_already_supported": 9,
+        "raw_pairs": 66,
+        "raw_slots": 44,
+        "repeated_contrasts": 12,
+        "same_chars": 0,
+        "unequal_budget": 38
+      },
+      "dedup": {
+        "clusters": 6,
+        "compared_clusters": 6,
+        "compared_questions": 4,
+        "compared_states": 10,
+        "distinct_bundles_across_states": 34,
+        "positive_from_U_clusters": 3,
+        "positive_from_U_questions": 2,
+        "positive_from_U_states": 5,
+        "positive_states": 8,
+        "questions": 4,
+        "underlying_source_lines": 66
+      },
+      "distinct_status": {
+        "S": 16,
+        "U": 20,
+        "X": 2
+      },
+      "extra_line_histogram": {
+        "1": 21,
+        "2": 1,
+        "7": 2,
+        "8": 4,
+        "9": 4,
+        "13": 2,
+        "15": 2,
+        "16": 2
+      },
+      "matched_status": {
+        "SS": 3,
+        "UU": 5,
+        "UX": 2
+      },
+      "prior_overlap": {},
+      "states": 11,
+      "strict_candidates": 0
+    }
+  },
+  "separate_control": {
+    "B": "U",
+    "E": "C",
+    "F": "C",
+    "N": "U",
+    "Q": "C"
+  }
+}
