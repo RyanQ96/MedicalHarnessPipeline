@@ -1,0 +1,20 @@
+{
+ "W11_EXT_01":{"need":"SPRINT: intensive vs standard systolic control, primary cardiovascular composite HR and 95% CI in the 2015 report.","identity":["\\bSPRINT\\b"],"topic":"cardiovascular|primary (?:outcome|end ?point)|hazard ratio","year":2015},
+ "W11_EXT_02":{"need":"TEMPO 3:4: annual percentage increase in total kidney volume in each arm of tolvaptan vs placebo.","identity":["TEMPO 3[: -]4","tolvaptan"],"topic":"kidney volume|renal volume"},
+ "W11_EXT_04":{"need":"LEAP: early-minus-delayed levodopa UPDRS change at week 80 with 95% CI.","identity":["\\bLEAP\\b","levodopa"],"topic":"UPDRS|Parkinson.s Disease Rating Scale"},
+ "W11_EXT_05":{"need":"MOBILE: adjusted HbA1c difference in percentage points for continuous glucose monitoring vs control at eight months in type 2 diabetes.","identity":["\\bMOBILE\\b","glucose"],"topic":"HbA1c|glycated hemoglobin"},
+ "W11_EXT_06":{"need":"Clarity AD: lecanemab vs placebo difference in CDR-SB change at 18 months.","identity":["clarity[ -]ad","lecanemab"],"topic":"CDR[- ]?SB|sum of boxes"},
+ "W11_EXT_07":{"need":"FOURIER: hazard ratio and 95% CI for the primary cardiovascular composite vs placebo.","identity":["\\bFOURIER\\b"],"topic":"cardiovascular|primary (?:outcome|end ?point)|hazard ratio"},
+ "W11_EXT_08":{"need":"STARRT-AKI: mortality percentages by strategy and statistical conclusion at day 90.","identity":["STARRT[- ]AKI"],"topic":"death|mortality|died"},
+ "W11_EXT_09":{"need":"2024 next-generation multitarget stool DNA screening: colorectal cancer sensitivity to one decimal place, reference colonoscopy.","identity":["next.generation","stool","DNA"],"topic":"sensitiv|colorectal cancer","year":2024},
+ "W11_EXT_11":{"need":"2013 UK women: all-cause mortality relative risk for quitting permanently at 35–44 vs never-smokers.","identity":["women","smok","UK|United Kingdom|Britain"],"topic":"mortal|death|died","year":2013},
+ "W11_EXT_14":{"need":"2021 upadacitinib 30 mg vs dupilumab: each arm's mean percent improvement in worst itch at week 1.","identity":["upadacitinib","dupilumab"],"topic":"itch|pruritus","year":2021},
+ "W11_EXT_17":{"need":"Bicoid arginine-54 replacement: effect on RNA versus DNA binding.","identity":["Bicoid","arginine|Arg[ -]?54|R54"],"topic":"binding|binds"},
+ "W11_EXT_18":{"need":"Can N-terminally truncated Hsp104Δ147 support [PSI+] propagation?","identity":["Hsp104","147"],"topic":"PSI|propagat"},
+ "W11_EXT_19":{"need":"Melanopsin knockout vs wild type: pupillary light reflex at low and high irradiance.","identity":["melanopsin","pupil"],"topic":"irradiance|intensit|pupil"},
+ "W11_EXT_20":{"need":"Vibrio cholerae biofilms vs planktonic cultures: relative CAI-1 concentration.","identity":["cholerae","biofilm"],"topic":"CAI[- ]?1|quorum"},
+ "W11_EXT_21":{"need":"At 20 minutes after IV DDAVP, fold changes in plasma-membrane to intracellular-vesicle AQP2 ratio with and without 12-hour water loading.","identity":["DDAVP","AQP[- ]?2|aquaporin[- ]?2"],"topic":"membrane|vesicle"},
+ "W11_EXT_22":{"need":"Rice shoot apical cells: which proteins act as intracellular receptors for Hd3a?","identity":["Hd3a","rice"],"topic":"receptor|Hd3a"},
+ "W11_EXT_23":{"need":"Effect of cGAS knockdown on IRF3 activation after DNA transfection.","identity":["cGAS","IRF[- ]?3"],"topic":"IRF[- ]?3|knockdown"},
+ "W11_EXT_24":{"need":"Mean step of a Cy3-labeled kinesin head on a microtubule.","identity":["kinesin","Cy3"],"topic":"step|microtubule"}
+}
