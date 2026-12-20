@@ -1,0 +1,14 @@
+{
+  "development":[
+    {"choices":[[1],[]],"why":"The four-week result is usable before replacement, not after. The repeated eight-week value does not answer either request."},
+    {"choices":[[],[2]],"why":"Group C first denotes a different cohort and then the requested green cohort. The observation is three, not four."},
+    {"choices":[[1],[2]],"why":"Two half-minute bins mean one minute. Two whole-minute bins mean two minutes. Neither world warrants stopping."},
+    {"choices":[[],[2]],"why":"Reaction is not alertness. The correct endpoint was first evaluated in the per-protocol subset and then in ITT."}
+  ],
+  "challenge":[
+    {"choices":[[],[1]],"why":"Sixty seconds already answers one minute when teal denotes olive. Under distinct arms the olive observation is new. A different study cannot resolve the identity."},
+    {"choices":[[1,2],[]],"why":"The day and sun labels name the same group. Both representations cite the current edition's column B, ITT in one world and PP in the other. Neither the old edition nor column A controls it."},
+    {"choices":[[2],[]],"why":"When the revised negative result replaces the positive one, the old known assertion no longer counts. When the first edition is authoritative it is already covered and its prospective replacement is not current."},
+    {"choices":[[],[1]],"why":"The unseen auxiliary analysis is PP in both worlds, so it does not cover ITT. Three pulses last one second or one and a half seconds respectively. The auxiliary condition is deliberately not exposed even under clean corroboration."}
+  ]
+}
