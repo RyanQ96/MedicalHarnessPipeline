@@ -15,6 +15,7 @@ from medharness.pipeline import State
 from scripts import full_writer_inputs as source
 from scripts import full_writer_service as services
 from scripts import preserve_arms as writer
+from scripts.p1_reuse import Previous
 from scripts import writer_delivery_run as transport
 from scripts.p5_blind import line, load, require, seal, signature, unique, write
 from scripts.p5m_settings import QWEN, GPT
@@ -22,7 +23,12 @@ from scripts.preserve_upstream import tools, verify_source
 
 PORTS = {QWEN: 31381, GPT: 31382}
 UUID = "GPU-a46a2191-81d1-e825-0f8d-5c74a20b9795"
-LOCK = source.PAPER / "writer.sha256"
+LOCK = source.PAPER / "p1.sha256"
+VERSION = "P1"
+# A completed dev panel can never be dispatched as a fresh draft by this runner.
+REUSE_ONLY = {
+    "dd663d10108e0baa5ce05bab61cd22fcd222a7afd299a271453c593d37662c4e": "913c7d44f3fe9850bf5315e07285cf69418d9d85ead952f0de88f77891b909af"
+}
 UPSTREAM = "c3170ed3488a4684f18c8c4b97d4fedaf172c15955e2a881e897f2ebf87f3ab2"
 LIMITS = {"dev": (9, 24576), "release": (4, 10240)}
 
@@ -55,9 +61,7 @@ def verify_code(code):
 def verify_file(root, files, name):
     p = root / name
     require(
-        not p.is_symlink()
-        and p.resolve().is_relative_to(root.resolve())
-        and source.digest(p) == files[name],
+        not p.is_symlink() and p.resolve().is_relative_to(root.resolve()) and source.digest(p) == files[name],
         "State or original drift",
     )
     return p
@@ -154,8 +158,30 @@ def reserve(ids, mode):
     return dict(attempts=count * len(ids), completion=cap * len(ids))
 
 
+def reuse_options(args):
+    require((args.previous is None) == (args.previous_lock is None), "Incomplete replay source")
+    if args.original in REUSE_ONLY:
+        require(args.previous_lock == REUSE_ONLY[args.original], "Frozen draft required for this upstream")
+    if args.previous is None:
+        return None
+    require(args.mode == "dev" and not args.ordinals, "Reuse the complete comparison panel")
+    root = args.previous.resolve()
+    require(not args.out.resolve().is_relative_to(root), "Do not write in the prior archive")
+    return dict(directory=str(root), digest=args.previous_lock)
+
+
+def previous(plan):
+    old = plan.get("previous")
+    if old is None:
+        return None
+    require(plan["version"] == VERSION and plan["mode"] == "dev", "Unknown reuse plan")
+    return Previous(Path(old["directory"]), old["digest"], plan["original"], plan["up_plan"], plan["panel"])
+
+
 def configure(args):
     verify_code(args.code)
+    reuse = reuse_options(args)
+    require(writer._REVISIONS["P"] == "preserve_explicit", "Wrong P slot")
     up = Upstream(args.source, args.original, args.up_plan)
     out = args.out.resolve()
     require(
@@ -174,14 +200,14 @@ def configure(args):
             plan["code"] == args.code
             and plan["original"] == args.original
             and plan["up_plan"] == args.up_plan
-            and plan["mode"] == args.mode,
+            and plan["mode"] == args.mode
+            and plan["version"] == VERSION
+            and plan["previous"] == reuse,
             "Replay input mismatch",
         )
         return up, out, plan
     ids = labels(args.ordinals, len(up.questions))
-    require(
-        not (out / "start.lock").exists() and not (out / "results.lock").exists(), "Run already started"
-    )
+    require(not (out / "start.lock").exists() and not (out / "results.lock").exists(), "Run already started")
     # CPU inspection uses the supervisor's child environment and local files only.
     with patch.object(source, "DATA", out):
         spec = tools()
@@ -191,11 +217,19 @@ def configure(args):
         up_plan=args.up_plan,
         mode=args.mode,
         code=args.code,
-        budget=reserve(ids, args.mode),
+        version=VERSION,
+        revision=writer._REVISIONS["P"],
+        previous=reuse,
+        budget=(
+            reserve(ids, args.mode)
+            if reuse is None
+            else dict(attempts=3 * len(ids), completion=8192 * len(ids))
+        ),
         tools=spec,
         ports=PORTS,
         panel=[item_lock(i, *up.item(i), up.field) for i in ids],
     )
+    previous(plan)
     seal(out / "plan.json", plan, not create)
     digest = source.digest(out / "plan.json")
     if not create:
@@ -207,7 +241,8 @@ def configure(args):
 class Book:
     """One physical ledger per question, reused by the second stage without contacting Qwen."""
 
-    def __init__(self, folder, item, mode, phase, submit=None):
+    def __init__(self, folder, item, mode, phase, submit=None, reuse=False):
+        self.reuse = reuse
         self.folder, self.item, self.mode, self.phase = folder, item, mode, phase
         self.submit = submit
         self.calls = transport.Calls(
@@ -229,6 +264,12 @@ class Book:
         )
         require(writing or self.phase == "admit", "Unexpected admission")
         physical = self.submit if (self.phase == "write") == writing else None
+        if self.reuse:
+            # A replay never obtains a sending callback, even if files are missing.
+            if arm != "P":
+                physical = None
+            else:
+                require(tag in ("complete", "local", "whole"), "Forbidden new request")
         if tag == "complete":
             self.calls.locked["requests"][label] = sha256(raw).hexdigest()
         if self.writer_caps is not None:
@@ -252,9 +293,7 @@ class Book:
         generated = {k: v for k, v in self.calls.seen.items() if k.endswith((".write", ".complete"))}
         seal(self.folder / "generation.lock", generated, check or self.phase == "admit")
         if self.phase == "admit":
-            expected = {
-                f"{k}.{suffix}" for k in self.calls.seen for suffix in ("request", "start", "json")
-            }
+            expected = {f"{k}.{suffix}" for k in self.calls.seen for suffix in ("request", "start", "json")}
             root = self.folder / "calls"
             require(
                 ({f.name for f in root.iterdir()} if root.exists() else set()) == expected,
@@ -277,7 +316,21 @@ def totals(records):
     )
 
 
+def new_cost(record, reuse):
+    if not reuse:
+        return record
+    calls = {name: c for name, c in record["calls"].items() if name.split(".")[1] == "P"}
+    tags = [name.split(".")[2] for name in calls]
+    require(
+        len(tags) == len(set(tags)) and set(tags) <= {"complete", "local", "whole"}, "New attempt outside P1"
+    )
+    cap = sum(transport.P.CAP["write" if tag == "complete" else tag] for tag in tags)
+    require(len(calls) <= 3 and cap <= 8192, "Supplemental budget")
+    return dict(calls=calls, reserved=cap)
+
+
 def stage(up, out, plan, phase, submit=None, only=None):
+    old = previous(plan)
     replay = submit is None
     arms = writer.ARMS if plan["mode"] == "dev" else ("P",)
     records = {}
@@ -289,18 +342,34 @@ def stage(up, out, plan, phase, submit=None, only=None):
         folder = out / "items" / str(i)
         state, base = up.item(i)
         require(item_lock(i, state, base, up.field) == item, "State drift")
-        book = Book(folder, item, plan["mode"], phase, submit)
+        if old is not None:
+            old.stage_item(i, folder, check=replay or phase != "write")
+        book = Book(folder, item, plan["mode"], phase, submit, reuse=old is not None)
         if phase == "write":
             writer.writings(i, state, arms, book)
             book.finish(replay)
             continue
         result = writer.evaluate(i, state, base, arms, book, citation_field=up.field)
         cost = book.finish(replay)
-        receipt = dict(item=json.loads(line(item)), **result, physical=totals([cost]))
+        if old is not None:
+            old.compare(i, result)
+        new = new_cost(cost, old is not None)
+        receipt = dict(
+            item=json.loads(line(item)),
+            **result,
+            physical=totals([new]),
+            version=VERSION,
+            logical_with_reuse=totals([cost]),
+        )
         file = folder / "output.json"
         write(file, encode(receipt), replay)
         records[str(i)] = dict(
-            **cost, output=source.digest(file), generation=source.digest(folder / "generation.lock")
+            **cost,
+            output=source.digest(file),
+            generation=source.digest(folder / "generation.lock"),
+            version=VERSION,
+            fresh=list(new["calls"]),
+            physical=totals([new]),
         )
         seal(
             folder / "item.lock",
@@ -313,9 +382,10 @@ def stage(up, out, plan, phase, submit=None, only=None):
     if phase == "write":
         return
     require(records, "Ordinal outside batch")
+    total = totals([new_cost(r, old is not None) for r in records.values()])
     if only is not None:
         if (out / "failure.json").exists():
-            return totals(records.values())
+            return total
         sealed = load(out / "results.lock")
         require(
             replay
@@ -329,17 +399,24 @@ def stage(up, out, plan, phase, submit=None, only=None):
                 (out / key / "answers.jsonl").read_bytes().splitlines(keepends=True)[position] == one[0],
                 "Answer row drift",
             )
-        return totals(records.values())
+        return total
     hashes = {}
     for key, rows in lines.items():
         name = out / key / "answers.jsonl"
         write(name, b"".join(rows), replay)
         hashes[key] = source.digest(name)
-    total = totals(records.values())
     require(all(total[k] <= v for k, v in plan["budget"].items()), "Shard cap exceeded")
     seal(
         out / "results.lock",
-        dict(plan=source.digest(out / "plan.json"), records=records, answers=hashes, physical=total),
+        dict(
+            plan=source.digest(out / "plan.json"),
+            records=records,
+            answers=hashes,
+            physical=total,
+            version=VERSION,
+            previous=plan.get("previous"),
+            logical_with_reuse=totals(records.values()),
+        ),
         replay,
     )
     return total
@@ -390,8 +467,7 @@ def execute(up, out, plan, live=False, only=None):
     require((out / "closed.json").is_file() and not (out / "failure.json").exists(), "Incomplete run")
     total = stage(up, out, plan, "admit", only=only)
     summary = {
-        name: source.digest(out / name)
-        for name in ["plan.json", "start.lock", "closed.json", "results.lock"]
+        name: source.digest(out / name) for name in ["plan.json", "start.lock", "closed.json", "results.lock"]
     }
     seal(out / "complete.lock", summary, not live)
     print(
@@ -414,6 +490,8 @@ def main():
     parser.add_argument("--up-plan", required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--code", required=True)
+    parser.add_argument("--previous", type=Path)
+    parser.add_argument("--previous-lock")
     parser.add_argument("--plan")
     parser.add_argument("--ordinals")
     parser.add_argument("--only", type=int)

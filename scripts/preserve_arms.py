@@ -15,7 +15,7 @@ from medharness import export, full_writer
 from medharness._writer_contract import require
 
 ARMS = ("B0", "B2", "P")
-_REVISIONS = dict(B0="original", B2="complete_comparisons", P="preserve_comparisons")
+_REVISIONS = dict(B0="original", B2="complete_comparisons", P="preserve_explicit")
 # Rotate all three placements of B0 and reverse the two revisions' generation order.
 _ADMIT = (
     ("B0", "P", "B2"),
