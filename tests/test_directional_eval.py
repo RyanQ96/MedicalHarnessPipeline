@@ -43,6 +43,7 @@ class RoundTrip(unittest.TestCase):
             qid=s.qid,
             question=s.question,
             nuggets=[dict(id="secret-target", text="Red 9 and blue 3 marks.")],
+            source_docs={"1": s.docs["d"]},
         )
         self.units = dict(
             flags=[],
@@ -62,6 +63,7 @@ class RoundTrip(unittest.TestCase):
             claims=[
                 dict(
                     claim=i,
+                    duplicate_of=0,
                     supported=True,
                     evidence=[dict(ref=1, quote=q)],
                     labels=[],
@@ -82,9 +84,7 @@ class RoundTrip(unittest.TestCase):
         answers = save(
             self.root / "ans", [self.ans, export.empty_row("empty", "secret-question", "a", "b")]
         )
-        gold = save(
-            self.root / "refs", [self.ref, dict(self.ref, qid="empty"), dict(self.ref, qid="missing")]
-        )
+        gold = save(self.root / "refs", [self.ref, dict(self.ref, qid="empty", source_docs={})])
         m = ev.prepare(answers, gold, self.out, "fixture")
         return ev.freeze(self.out, m["sha256"], self.ballot("units", self.units))["sha256"]
 
@@ -116,9 +116,12 @@ class RoundTrip(unittest.TestCase):
             self.assertNotIn("supported", text)
             self.assertNotIn("text", payload(name)["claims"][0])
             self.assertIn("Red 9 and blue 3", text)
+        self.assertNotIn("duplicate_of", payload("support")["claims"][0])
         report = self.finish(pin)
-        self.assertAlmostEqual(report["macro"]["full"]["gnf1"], 1 / 3)
-        self.assertEqual([r["status"] for r in report["per_question"]], ["answered", "empty", "missing"])
+        self.assertAlmostEqual(report["macro"]["full"]["gnf1"], 1 / 2)
+        self.assertEqual([r["status"] for r in report["per_question"]], ["answered", "empty"])
+        self.assertIsNone(report["per_question"][0]["full"]["metrics"]["false_alarms"])
+        self.assertNotIn("fp", report["per_question"][0]["full"]["counts"])
         self.assertTrue(all(x["full"]["counts"]["reference"] == 1 for x in report["per_question"]))
         self.assertFalse(report["admissible"])
         self.assertEqual(b._read_lock(self.out / "directional.lock"), report)
@@ -162,9 +165,40 @@ class RoundTrip(unittest.TestCase):
         self.support["claims"][0].update(labels=[dict(ref=1, quote="2047")], reason="publication year")
         r = self.finish(self.stage())["per_question"][0]
         self.assertEqual(r["label_dependent"], [1])
-        self.assertEqual(r["strict"]["metrics"]["gnp"], 0.5)
-        self.assertEqual(r["strict"]["metrics"]["gnr"], 0)
+        self.assertEqual(r["reported_label_ablation"]["metrics"]["gnp"], 0.5)
+        self.assertEqual(r["reported_label_ablation"]["metrics"]["gnr"], 0)
         self.assertEqual(r["full"]["metrics"]["gnf1"], 1)
+
+    def test_wrong_duplicate_cannot_launder_support(self):
+        self.units["claims"][1]["duplicate_of"] = 1
+        with self.assertRaisesRegex(ValueError, "independent duplicate"):
+            self.finish(self.stage())
+
+    def test_no_implicit_zero(self):
+        with self.assertRaisesRegex(ValueError, "missing generation"):
+            ev.prepare(save(self.root / "a", []), save(self.root / "g", [self.ref]), self.out, "fixture")
+
+    def test_multiple_identifiers(self):
+        self.ans["response_str"] = self.ans["response_str"].replace("PMID: 11.", "PMID: 2, PMID: 11.")
+        with self.assertRaisesRegex(ValueError, "unbound reference"):
+            self.stage()
+
+    def test_citation_required(self):
+        self.ans["sentences"][0]["sentence1"]["supported_citations"] = []
+        with self.assertRaisesRegex(ValueError, "uncited"):
+            self.stage()
+
+    def test_overstrong_claim_not_hidden_by_exclusion(self):
+        case = dict(
+            facts=[dict(id="n", kind="nuggets"), dict(id="x", kind="excluded_nuggets")], conflicts=[]
+        )
+        first = dict(claims=[dict(id=i, duplicate_of=0, supported=True) for i in (1, 2)], events=[])
+        p = dict(claims=[vote(1, [[1]]), vote(2, [])])
+        r = dict(
+            facts=[dict(target=i, groups=[group(i)], reason="weaker target") for i in (1, 2)],
+            conflicts=[],
+        )
+        self.assertEqual(b._metrics(d.count(case, first, p, r)["counts"])["gnp"], 0.5)
 
     def test_no_favorable_reader_or_guess_on_flag(self):
         self.p["flags"] = ["two readings of denominator"]

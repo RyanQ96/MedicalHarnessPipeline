@@ -13,7 +13,16 @@ Do not repair the answer, import missing conditions, or infer an arm, endpoint, 
 statistical estimator, or strength from topical context. Resolve a shared subject only if explicit
 and unambiguous in the submitted words. Each claim ID is located by its exact focus; read it with
 all qualifiers in the original sentence, not the entire sentence as a single result. If a unit is
-missing, misidentified, or materially ambiguous, explain it in flags; never guess. Otherwise flags=[].
+missing from the inventory, misidentified, or materially ambiguous, explain it in flags; never guess.
+An omitted answer condition or a false assertion is an ordinary negative decision, not an inventory flag.
+Otherwise flags=[]. Equivalent units are allowed. Non-significance does not establish equivalence;
+failing superiority is not noninferiority; an association is not a causal claim. An HR alone is not
+an explicit claim of longer survival; named comparable arm medians can establish that direction.
+Never splice conditions between reports. A genuine contrast across explicitly named studies can be
+proved by compatible study-specific results plus an explicit comparison when required; certify
+same_study=true for these correctly bound contrasts, not for fabricated within-study effects.
+A repeated unit must be equivalent in BOTH directions in the answer: same study, population, arms,
+time, endpoint, quantity, direction, uncertainty and strength. Different citations do not change this.
 """
 INVENTORY = (
     COMMON
@@ -29,7 +38,9 @@ from juxtaposition, unlike p-values, or an absence of superiority. Claim and eve
 )
 SUPPORT = (
     COMMON
-    + """For EVERY claim occurrence in ID order, determine whether its own sentence's linked
+    + """Before assessing support, independently judge duplicates using only the answer itself:
+for every occurrence return duplicate_of=0 or the earliest identical-scope claim ID, even for negatives.
+For EVERY claim occurrence in ID order, determine whether its own sentence's linked
 excerpts jointly support what it actually asserts, independently of relevance or other predicates.
 Cite exact evidence quotes (ref, quote) from those excerpts only. Do not use a neighboring citation.
 A bibliographic title or publication year may identify a report only, never a result, conduct date,
@@ -58,7 +69,7 @@ RECALL = (
 ALL alternative minimal sufficient groups of canonical claim IDs, even if several groups prove the same
 fact. Each group requires same_study, all_qualifiers and minimal all true. Require the complete target,
 including necessary comparisons, timing, population, uncertainty and strength, not just part of it.
-Do not combine studies or allow a nearby focus to substitute for a missing predicate. If missing, groups=[]
+Do not splice studies or allow a nearby focus to substitute for a missing predicate. If missing, groups=[]
 and name the gap. Use only the original answer, never the reference itself to complete its wording.
 No support assessment and no response precision decisions. For each conflict in order, assign one canonical
 event explicitly stating that contrast or 0. No implied conflict or event reuse. Give reasons for all rows."""
@@ -76,7 +87,12 @@ SCHEMAS = {
     "support": b._obj(
         claims=b._array(
             b._obj(
-                claim=b.I, supported=b.B, evidence=b._array(QUOTE), labels=b._array(QUOTE), reason=b.S
+                claim=b.I,
+                duplicate_of=b.I,
+                supported=b.B,
+                evidence=b._array(QUOTE),
+                labels=b._array(QUOTE),
+                reason=b.S,
             )
         ),
         flags=b._array(b.S),
@@ -98,9 +114,14 @@ def protocol():
     )
 
 
-def project(answer, question):
+def project(answer, question, docs):
+    """Intake supplies a pinned source sidecar, indexed by the printed reference number."""
     data, keys = b._project(answer, question)
     data.pop("question")
+    check(all(s["refs"] for s in data["sentences"]), "uncited sentence")
+    check(
+        set(keys) == docs.keys() and len(keys) == len(answer["references"]), "incomplete source binding"
+    )
     lines = answer["response_str"].split("\nReferences\n")
     body = " ".join(
         export._with_marker(x["text"], [str(z) for z in x["supported_citations"]])
@@ -112,11 +133,21 @@ def project(answer, question):
     if keys:
         for line, ref in zip(lines[1].splitlines(), answer["references"], strict=True):
             key = b._id(ref["reference_id"])
+            doc = docs[key]
+            check(("record_id" in ref) != ("citation" in ref), "ambiguous identifier")
             ident = b._text(ref.get("record_id") or ref.get("citation"))
-            check(line.startswith(f"[{key}] ") and line.endswith(f"{ident}."), "unbound reference label")
-            labels[key] = line[len(f"[{key}] ") : -len(ident) - 1].strip()
-    check(set(keys) == labels.keys(), "unused reference")
-    data["bibliography"] = [dict(ref=i, text=labels[k]) for i, k in enumerate(keys, 1)]
+            check(
+                ident == export.record_id(doc) and line == f"[{key}] " + export.citation(doc),
+                "unbound reference label",
+            )
+            title = (doc.get("title") or "").rstrip(".")
+            year = doc.get("year") or None
+            check(
+                title and title in line and (year is None or type(year) is int and str(year) in line),
+                "unprinted identity",
+            )
+            labels[key] = dict(title=title, year=year)
+    data["bibliography"] = [dict(ref=i, **labels[k]) for i, k in enumerate(keys, 1)]
     return data
 
 
@@ -159,7 +190,7 @@ def requests(case, units=None):
     claims = locators("claims")
     semantic = dict(sentences=sentences, claims=claims, facts=targets("facts"))
     views = dict(
-        support=dict(data, claims=claims),
+        support=dict(data, claims=[{k: v for k, v in c.items() if k != "duplicate_of"} for c in claims]),
         precision=semantic,
         recall=dict(semantic, events=locators("events"), conflicts=targets("conflicts")),
     )
@@ -234,9 +265,13 @@ def prepare(answers, gold, out, judge):
             conflicts=b._targets(ref, ("conflicts",)),
             status="missing",
         )
-        if qid in by_id:
-            data = project(by_id.pop(qid), b._text(ref["question"]))
-            case.update(data=data, status="answered" if data["sentences"] else "empty")
+        check(qid in by_id, "missing generation receipt or answer")
+        data = project(by_id.pop(qid), b._text(ref["question"]), ref["source_docs"])
+        cca = ref.get("cca", "unannotated")
+        check(cca in {"positive", "negative", "unannotated", "diagnostic"}, "invalid CCA eligibility")
+        if cca in {"positive", "negative"}:
+            check((cca == "positive") == bool(case["conflicts"]), "conflict status mismatch")
+        case.update(data=data, status="answered" if data["sentences"] else "empty", cca=cca)
         cases.append(case)
     check(cases and not by_id, "empty or mismatched panel")
     out = Path(out)
@@ -271,16 +306,18 @@ def freeze(out, pin, units):
 
 def _first(case, units, vote):
     data = case["data"]
-    labels = {x["ref"]: x["text"] for x in data["bibliography"]}
+    labels = {x["ref"]: (x["title"], str(x["year"] or "")) for x in data["bibliography"]}
     claims = []
     dependent = []
     for item, s in zip(units["claims"], vote["claims"], strict=True):
         check(item["id"] == s["claim"], "out-of-order support")
+        check(item["duplicate_of"] == s["duplicate_of"], "independent duplicate decisions disagree")
         if s["labels"]:
             check(s["supported"], "unsupported label credit")
             for ev in s["labels"]:
                 check(
-                    ev["ref"] in {v["ref"] for v in s["evidence"]} and ev["quote"] in labels[ev["ref"]],
+                    ev["ref"] in {v["ref"] for v in s["evidence"]}
+                    and any(ev["quote"] in text for text in labels[ev["ref"]]),
                     "label not in linked printed citation",
                 )
             dependent.append(item["id"])
@@ -309,10 +346,15 @@ def _evaluate(case, units, views):
     strict = dict(
         first, claims=[dict(x, supported=False) if x["id"] in dependent else x for x in first["claims"]]
     )
-    result = dict(qid=case["qid"], status=case["status"], label_dependent=dependent)
-    for name, inventory in [("full", first), ("strict", strict)]:
+    # Same votes, removing *reported* label dependencies. Not a second blind excerpt reader.
+    result = dict(qid=case["qid"], status=case["status"], label_dependent=dependent, cca=case["cca"])
+    for name, inventory in [("full", first), ("reported_label_ablation", strict)]:
         counted = d.count(case, inventory, p, r)
-        result[name] = dict(**counted, metrics=b._metrics(counted["counts"]))
+        metrics = b._metrics(counted["counts"])
+        if case["cca"] not in ("positive", "negative"):
+            metrics.update(cca_p=None, cca_r=None, cca_f1=None, false_alarms=None)
+            counted["unscored_events"] = {k: counted["counts"].pop(k) for k in ("tp", "fp", "fn")}
+        result[name] = dict(**counted, metrics=metrics)
     return result
 
 
@@ -339,7 +381,7 @@ def score(out, pin, support, precision, recall):
             metric: mean(x[key]["metrics"][metric] for x in rows)
             for metric in ("gnp", "gnr", "gnf1", "raw_gnp", "raw_gnf1")
         }
-        for key in ("full", "strict")
+        for key in ("full", "reported_label_ablation")
     }
     return b._seal(
         out / "directional.lock",

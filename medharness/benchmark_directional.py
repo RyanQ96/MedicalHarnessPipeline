@@ -6,7 +6,7 @@ For the locked file adapter see scripts.directional_eval. Never reuse B1 score f
 
 from . import benchmark_metrics as bm
 
-VERSION = "D1-directional-v1"
+VERSION = "D1-directional-v1.1"
 require = bm._require
 PRECISION_SCHEMA = bm._obj(
     claims=bm._array(bm._obj(claim=bm.I, groups=bm._array(bm._array(bm.I)), reason=bm.S))
@@ -127,7 +127,9 @@ def count(case, first, precision, recall):
     covered, excluded_only = _recall(facts, canonical, supported, recall["facts"])
     # B1 sample carve-out: no neutralization of ungrounded occurrences or any scored overlap.
     # Both directional decisions can now establish such overlap. Also report all-claim precision.
-    neutral_roots = excluded_only - relevant
+    # Proving a weaker excluded fact never excuses a more specific, unreferenced addition.
+    reverse_excluded = {v["claim"] for v in precision["claims"] if v["groups"]}
+    neutral_roots = (excluded_only & reverse_excluded) - relevant
     neutral = [
         c["id"] for c in claims if c["supported"] and (c["duplicate_of"] or c["id"]) in neutral_roots
     ]
