@@ -61,6 +61,22 @@ class Admin(unittest.TestCase):
         for arm in self.arms:
             self.assertFalse((self.home/arm/'pass2.requests.jsonl').exists())
 
+    def test_exact_cache_only(self):
+        from scripts.b1_blind_admin import reuse_votes,request_pool
+        for phase in (1,2):
+            lock,v=self.step(phase)
+            receive(self.home,phase,lock,[file_hash(v)])
+        expected=verify(self.home)
+        for phase in (1,2):
+            pool=request_pool(self.home,self.arms,phase)[0]
+            gold=bm._read_lock(self.home/'O/manifest.json')['gold_sha256']
+            self.assertEqual(set(reuse_votes(self.home,phase,pool,gold,expected)),set(pool))
+            self.assertEqual(reuse_votes(self.home,phase,{'unknown':{}},gold,expected),{})
+            with self.assertRaises(ValueError):
+                reuse_votes(self.home,phase,pool,'other',expected)
+            with self.assertRaises(ValueError):
+                reuse_votes(self.home,phase,{next(iter(pool)):{}},gold,expected)
+
     def test_changed_request(self):
         lock,v=self.step(1)
         (v.parent/'requests.jsonl').write_bytes(b'')

@@ -43,7 +43,34 @@ def request_pool(home, arms, phase):
     return pool, tracks, locks
 
 
-def stage(home, arms, phase, size, roomroot):
+def reuse_votes(source,phase,pool,gold,expected):
+    # Never dedup on a substring of an answer; and never carry stage-one support into stage two.
+    check(phase in (1,2) and verify(source)==expected, 'unverified cache parent')
+    roster=bm._read_lock(source/f'phase{phase}.lock')
+    check(roster['gold']==gold and roster['helper']==HELPER_SHA and roster['clarification']==bm._sha(clarification()),
+          'nonidentical evaluation context')
+    cache={}
+    for arm in roster['arms']:
+        _,requests=bm._load(source/arm,phase)
+        seal=bm._read_lock(source/arm/('freeze.json' if phase==1 else 'score.json'))
+        votes=bm._ingest(source/arm/f'votes{phase}.jsonl',requests)
+        check(votes==seal['judgments'], 'unsigned cached responses')
+        for rid,judgment in votes.items():
+            if rid in pool:
+                check(requests[rid]==pool[rid] and cache.setdefault(rid,judgment)==judgment, 'inconsistent reuse')
+    return cache
+
+
+def _reuse(reference,phase,pool,gold):
+    if not reference:
+        return {}
+    source=ROOT/'data/assessment/devA/judge'
+    check(reference=='05184b2137c1f8bd47c9d975fb658b64417df79e791fe7aa2c9e00823d173feb' and
+          file_hash(source/'paired.json')==reference, 'only the signed A panel may be reused')
+    return reuse_votes(source,phase,pool,gold,bm._read_lock(source/'paired.json')['scores'])
+
+
+def stage(home, arms, phase, size, roomroot, *, reuse=None):
     tools()
     file=home/f'phase{phase}.lock'
     check(not file.exists() and size>0 and home.is_dir() and roomroot.is_dir(), 'invalid stage')
@@ -53,15 +80,21 @@ def stage(home, arms, phase, size, roomroot):
     pool, tracks, locks = request_pool(home, arms, phase)
     digests=[bm._load(home/arm,1)[0]['gold_sha256'] for arm in arms]
     check(len(set(digests))==1, 'unequal denominators')
-    ids=sorted(pool)
+    if phase==2:
+        check(bm._read_lock(home/'phase1.lock').get('reuse')==reuse,'changed source panel between passes')
+    inherited=_reuse(reuse,phase,pool,digests[0])
+    if reuse:
+        check(arms==['O','B0','B2','P'] and all(set(tracks[a])<=inherited.keys() for a in arms[:3]),'unsigned controls')
+    ids=sorted(pool.keys()-inherited.keys())
     rooms=[]
     for i in range(0,len(ids),size):
         room=roomroot/('blind-'+secrets.token_hex(8))
         rows=[pool[key] for key in ids[i:i+size]]
         body=encode(rows)
         rooms.append(dict(path=str(room.resolve()),requests=bm._sha(body),ids=[r['request_id'] for r in rows]))
+    reuse_fields=dict(reuse=reuse,inherited=bm._digest(inherited),inherited_count=len(inherited)) if reuse else {}
     record=bm._seal(file,dict(arms=arms,locks=locks,tracks=tracks,phase=phase,rooms=rooms,gold=digests[0],helper=HELPER_SHA,
-                               clarification=bm._sha(clarification())))
+                               clarification=bm._sha(clarification()),**reuse_fields))
     for r in rooms:
         room=Path(r['path'])
         room.mkdir(mode=0o700, exist_ok=False)
@@ -80,7 +113,9 @@ def receive(home, phase, pinned, votes):
     check(len(votes)==len(groups['rooms']), 'need every signed ballot digest in roster order')
     pool,tracks,locks=request_pool(home,arms,phase)
     check(locks==groups['locks'] and tracks==groups['tracks'], 'batch changed')
-    combined={}
+    combined=_reuse(groups.get('reuse'),phase,pool,groups['gold'])
+    if groups.get('reuse'):
+        check(len(combined)==groups['inherited_count'] and bm._digest(combined)==groups['inherited'],'prior ballots changed')
     for spec,digest in zip(groups['rooms'],votes,strict=True):
         room=Path(spec['path'])
         qfile=room/'requests.jsonl'
@@ -138,11 +173,12 @@ def main():
     p.add_argument('--size',type=int,default=6)
     p.add_argument('--rooms',type=Path,default=ROOT.parent)
     p.add_argument('--pin')
+    p.add_argument('--reuse-dev-a-sha')
     p.add_argument('--votes',nargs='*',default=[])
     args=p.parse_args()
     if args.action in ('first','second'):
         check(args.arms in (['arm'], ['O','B0','B2','P'], ['O','P']), 'unknown arm combination')
-        result=stage(args.home,args.arms,1 if args.action=='first' else 2,args.size,args.rooms)
+        result=stage(args.home,args.arms,1 if args.action=='first' else 2,args.size,args.rooms,reuse=args.reuse_dev_a_sha)
         print('roster',result['sha256'],[(row['path'],len(row['ids'])) for row in result['rooms']])
     elif args.action=='check':
         print(verify(args.home))
