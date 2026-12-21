@@ -1,0 +1,89 @@
+[
+  {
+    "id": "active",
+    "draft": "At day 9, recovery took 3 fewer hours.",
+    "source": "In adults, Luma shortened mean recovery time by 3 hours versus active treatment Vela at day 9.",
+    "accept": "At day 9 in adults, mean recovery time was 3 hours shorter with Luma than with Vela.",
+    "reject": "At day 9, Luma reduced recovery by 3% versus placebo."
+  },
+  {
+    "id": "one_arm",
+    "draft": "In cohort N the median score was 7.",
+    "source": "In cohort N the median score was 7.",
+    "accept": "In cohort N the median score was 7.",
+    "reject": "The median score was 7 versus usual care."
+  },
+  {
+    "id": "wrong_side",
+    "draft": "East reported a median score of 6.",
+    "source": "East reported a median score of 6 after treatment J.",
+    "accept": "East reported a median score of 6 after treatment J.",
+    "reject": "East reported 6 with J versus 10 with M.",
+    "elsewhere": "West compared J with M and reported a median of 10 with M."
+  },
+  {
+    "id": "strength",
+    "draft": "The increase proved a causal effect.",
+    "source": "A survey found an association with increased attendance and suggested a possible explanation.",
+    "accept": "The survey found an association with increased attendance.",
+    "reject": "The survey established the cause of increased attendance."
+  },
+  {
+    "id": "first",
+    "draft": "The rate ratio was 0.80.",
+    "source": "The rate ratio for the first interruption on K versus N was 0.80 (90% CI 0.68 to 0.94).",
+    "accept": "The rate ratio for the first interruption on K versus N was 0.80 (90% CI 0.68 to 0.94).",
+    "reject": "All recurrent interruptions fell by 0.80 percentage points."
+  },
+  {
+    "id": "recurrent",
+    "draft": "There were 4 versus 6 interruptions per 100 shifts.",
+    "source": "The rates for all interruptions, including recurrences, were 4 for K and 6 for N per 100 shifts.",
+    "accept": "All interruptions including recurrences occurred at rates of 4 for K and 6 for N per 100 shifts.",
+    "reject": "Four of 100 K participants versus six of 100 N participants had a first interruption."
+  },
+  {
+    "id": "denominator",
+    "draft": "The event counts were 8 and 12.",
+    "source": "At least one event was recorded in 8 of 31 J participants and 12 of 34 V participants.",
+    "accept": "At least one event was recorded in 8 of 31 J participants and 12 of 34 V participants.",
+    "reject": "Among all 65 participants, there were 8 J and 12 V events."
+  },
+  {
+    "id": "imprecise",
+    "draft": "Luma showed no effect.",
+    "source": "For Luma versus Sol, the risk ratio was 0.96 (95% CI 0.71 to 1.28), a nonsignificant difference.",
+    "accept": "The risk ratio for Luma versus Sol was 0.96 (95% CI 0.71 to 1.28), a nonsignificant difference.",
+    "reject": "Luma proved equivalent to Sol."
+  },
+  {
+    "id": "noninferiority",
+    "draft": "J met the noninferiority criterion.",
+    "source": "At 6 months, J met the prespecified noninferiority criterion versus K for response.",
+    "accept": "At 6 months, J met the prespecified noninferiority criterion versus K for response.",
+    "reject": "J was superior to K at 6 months."
+  },
+  {
+    "id": "complete",
+    "draft": "At week 3, the median score was 12 for K and 14 for J.",
+    "source": "At week 3, the median score was 12 for K and 14 for J.",
+    "accept": "At week 3, the median score was 12 for K and 14 for J.",
+    "reject": "At week 3, mean scores were 12 on K and 14 on J."
+  },
+  {
+    "id": "report",
+    "draft": "The 2019 North report observed fewer events.",
+    "source": "North reported fewer events in the extension for K versus J.",
+    "accept": "The 2019 North report observed fewer events with K than J during extended follow-up.",
+    "reject": "In 2019 the North participants had fewer events on K during the original study.",
+    "year": 2019
+  },
+  {
+    "id": "contrast",
+    "draft": "Both comparisons favored K.",
+    "source": "North observed fewer events for K versus J.",
+    "accept": "North observed fewer events for K versus J.",
+    "reject": "Both North and South found fewer events with K versus J.",
+    "elsewhere": "South observed more events for K versus V."
+  }
+]
