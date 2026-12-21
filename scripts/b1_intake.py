@@ -119,6 +119,11 @@ def _intake_questions(source,writer,pin,upstream,plan,questions,*,dev):
             logical[arm].update(out['logical_cost'])
             material[arm]=view(q,state,obj['bindings'],obj['delivered'],config)
         details.append(dict(question=q['info_need'],arms=material))
+    if spec.get('version')=='P1':
+        from scripts.b1_replay_guard import verify_writer
+        calls=verify_writer(writer,spec,result,load,dev=dev)
+    else:
+        check(not spec.get('previous'),'unsupported replay')
     check(sum(calls.values())==result['physical']['attempts'],'physical total')
     signed=dict(upstream=upstream,plan=plan,results=seal['results.lock'],complete=pin,answers=result['answers'],benchmark=LOCK)
     return dict(items=details,signed=signed),dict(fallbacks=fallbacks,logical=logical,calls=calls),files
@@ -157,7 +162,12 @@ def main():
     for arm,path in files.items():
         m=bm.prepare(path,B1/args.batch/'gold.jsonl',home/arm,judge=TAG,fallback_qids=stats['fallbacks'][arm])
         check(m['answers_sha256']==packet['signed']['answers'][arm], 'wrong actual exports')
-    roster=stage(home,list(files),1,6,ROOT.parent)
+    reuse=None
+    if load(args.writer/'plan.json',args.plan).get('previous'):
+        from scripts.b1_replay_guard import PRIOR_PAIRED
+        check(args.batch=='devA','only A has a frozen earlier reading')
+        reuse=PRIOR_PAIRED
+    roster=stage(home,list(files),1,6,ROOT.parent,reuse=reuse)
     print('pass one',roster['sha256'],[(r['path'],len(r['ids'])) for r in roster['rooms']])
 
 
