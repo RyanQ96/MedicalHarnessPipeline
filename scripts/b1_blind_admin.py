@@ -9,7 +9,14 @@ from tempfile import TemporaryDirectory
 
 from medharness import benchmark_metrics as bm
 from scripts.benchmark_registry import check, ROOT, file_hash, encode, index, unpack
-from scripts.b1_controls import TAG
+TAG = 'B1-file-blind-v1.1'
+SUPPLEMENT = ROOT/'docs/benchmark/B1-measurement-clarification.md'
+SUPPLEMENT_SHA = 'b730343cad1490aa80a4b430a664221e08a68c61dccdeaa598fdc7303f2c0882'
+
+
+def clarification():
+    check(file_hash(SUPPLEMENT) == SUPPLEMENT_SHA, 'changed clarification')
+    return SUPPLEMENT.read_bytes().split(b'### Common reader clarification\n\n')[1]
 
 HELPER = ROOT/'scripts/benchmark_ballot.py'
 HELPER_SHA = '5b1ef52dc293e8c5f21439b69d53fa326239375a41163d823806d8ecb5d8fb12'
@@ -53,11 +60,13 @@ def stage(home, arms, phase, size, roomroot):
         rows=[pool[key] for key in ids[i:i+size]]
         body=encode(rows)
         rooms.append(dict(path=str(room.resolve()),requests=bm._sha(body),ids=[r['request_id'] for r in rows]))
-    record=bm._seal(file,dict(arms=arms,locks=locks,tracks=tracks,phase=phase,rooms=rooms,gold=digests[0],helper=HELPER_SHA))
+    record=bm._seal(file,dict(arms=arms,locks=locks,tracks=tracks,phase=phase,rooms=rooms,gold=digests[0],helper=HELPER_SHA,
+                               clarification=bm._sha(clarification())))
     for r in rooms:
         room=Path(r['path'])
         room.mkdir(mode=0o700, exist_ok=False)
         shutil.copyfile(HELPER, room/HELPER.name)
+        bm._publish(room/'rubric.txt',clarification())
         bm._publish(room/'requests.jsonl',encode([pool[key] for key in r['ids']]))
     return record
 
@@ -78,6 +87,7 @@ def receive(home, phase, pinned, votes):
         jfile=room/'judgments.jsonl'
         check(not room.is_symlink() and all(f.is_file() and not f.is_symlink() and f.stat().st_nlink==1
               for f in (jfile,qfile,room/HELPER.name)), 'indirect review')
+        check(file_hash(room/'rubric.txt')==groups['clarification']==bm._sha(clarification()), 'rubric changed')
         check(file_hash(qfile)==spec['requests'] and file_hash(room/HELPER.name)==HELPER_SHA and
               file_hash(jfile)==digest, 'room changed')
         reqs={k:pool[k] for k in spec['ids']}
