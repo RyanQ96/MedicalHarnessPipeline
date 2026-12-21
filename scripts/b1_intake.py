@@ -67,6 +67,11 @@ def intake(source,writer,batch,pin,upstream,plan,*,dev=True):
     check(file_hash(B1/batch/'gold.jsonl')==batch_info['gold_sha256'], 'new gold')
     check(file_hash(source/'questions.jsonl')==file_hash(B1/batch/'questions.jsonl')==batch_info['questions_sha256'], 'cohort')
     questions=unpack((source/'questions.jsonl').read_bytes())
+    return _intake_questions(source,writer,pin,upstream,plan,questions,dev=dev)
+
+
+def _intake_questions(source,writer,pin,upstream,plan,questions,*,dev):
+    """Caller validates the question list against the whole cohort or a locked public shard."""
     seal=load(writer/'complete.lock',pin)
     check(set(seal)=={'closed.json','plan.json','results.lock','start.lock'} and seal['plan.json']==plan, 'seal drift')
     check(all(file_hash(writer/k)==h for k,h in seal.items()) and not (writer/'failure.json').exists(),'incomplete execution')
