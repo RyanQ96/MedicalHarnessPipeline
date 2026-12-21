@@ -26,7 +26,7 @@ def instruction(option):
     revision = option.get('revision', 'original')
     if revision == 'original':
         return protocol.WRITE
-    if revision == 'complete_comparisons':
+    if revision in ('complete_comparisons', 'preserve_comparisons'):
         require(option['order'] == 'uses_first', 'invalid first-draft order')
         return protocol.WRITE
     require(revision == 'claim_boundary' and option['order'] == 'uses_first', 'unknown treatment')
@@ -186,12 +186,13 @@ def deliver(harness, state, *, backend=None):
         summary['uses'] = [s['uses'] for s in draft['sentences']]
         phase = 'binding'
         rows = expand(payload, draft)
-        if summary['revision'] == 'complete_comparisons':
+        if summary['revision'] in ('complete_comparisons', 'preserve_comparisons'):
             from . import comparison_completion
             summary['first_draft'] = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']])
                                       for s in rows]
             revised = ask('complete', *comparison_completion.request(
-                payload['question'], payload['sources'], rows))
+                payload['question'], payload['sources'], rows,
+                preserve=summary['revision'] == 'preserve_comparisons'))
             rows = comparison_completion.apply(rows, revised)
         proposed = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']]) for s in rows]
         summary['candidate'] = proposed
