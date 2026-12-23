@@ -195,8 +195,13 @@ def deliver(harness, state, *, backend=None, shared_write=None):
         arm = {'text_first': 'A', 'uses_first': 'B'}[option['order']]
         relation_mode = option.get('relation_witnesses', False)
         require(type(relation_mode) is bool, 'invalid relation switch')
-        if relation_mode:
-            summary['relation_witnesses'] = dict(positions=[])
+        bind_summary = option.get('relation_completion', False)
+        require(type(bind_summary) is bool, 'invalid relation completion switch')
+        if relation_mode and bind_summary:
+            summary['reason'] = 'conflicting_relation_modes'
+            return
+        if relation_mode or bind_summary:
+            summary['relation_witnesses' if relation_mode else 'relation_completion'] = dict(positions=[])
             if (variant != 'off' or shared_write is not None or arm != 'B'
                     or option.get('revision') != 'preserve_explicit'
                     or any(option.get(k) for k in ('inline', 'inline_card_evidence', 'evidence_menu',
@@ -260,11 +265,20 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             from . import comparison_completion
             summary['first_draft'] = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']])
                                       for s in rows]
-            revised = ask('complete', *comparison_completion.request(
-                payload['question'], payload['sources'], rows,
-                preserve=summary['revision'] == 'preserve_comparisons',
-                explicit=summary['revision'] == 'preserve_explicit'))
-            rows = comparison_completion.apply(rows, revised)
+            plan = None
+            if bind_summary:
+                from . import relation_completion
+                plan = relation_completion.offer(state, payload, aliases, summary['uses'], rows)
+                summary['relation_completion'] = dict(status='off_path' if plan is None else 'offered', plan=plan)
+            if plan is not None:
+                decision = ask('complete', *relation_completion.request(payload, rows, plan))
+                rows, summary['relation_completion'] = relation_completion.apply(rows, plan, decision)
+            else:
+                revised = ask('complete', *comparison_completion.request(
+                    payload['question'], payload['sources'], rows,
+                    preserve=summary['revision'] == 'preserve_comparisons',
+                    explicit=summary['revision'] == 'preserve_explicit'))
+                rows = comparison_completion.apply(rows, revised)
         proposed = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']]) for s in rows]
         summary['candidate'] = proposed
         checks = protocol.admit(payload['sources'], rows, payload['question'], ask)
