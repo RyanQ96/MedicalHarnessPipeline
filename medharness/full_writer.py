@@ -67,13 +67,21 @@ def project(state):
     return dict(question=state.question, cards=cards, sources=sources), {v: k for k, v in aliases.items()}, excluded
 
 
-def expand(payload, draft):
+def expand(payload, draft, *, relations=None, audit=None):
     paths = {c['id']: c['source_ids'] for c in payload['cards']}
     rows = []
-    for sentence in draft['sentences']:
-        uses = sentence['uses']
-        require(1 <= len(uses) <= 2 and len(set(uses)) == len(uses) and set(uses) <= paths.keys(),
-                'unknown or repeated card')
+    for position, sentence in enumerate(draft['sentences'], 1):
+        if relations is not None and 'witnesses' in sentence:
+            from .relation_witnesses import resolve
+            sides = resolve(sentence, *relations)
+            uses = [side['card'] for side in sides]
+            require(all(w['result'] in paths[w['card']] for w in sides), 'result outside card')
+            if audit is not None:
+                audit.append(dict(position=position, outcome=sentence['outcome'], sides=sides))
+        else:
+            uses = sentence['uses']
+            require(1 <= len(uses) <= 2 and len(set(uses)) == len(uses) and set(uses) <= paths.keys(),
+                    'unknown or repeated card')
         require(sentence['text'].strip(), 'blank sentence')
         ids = list(dict.fromkeys(s for card in uses for s in paths[card]))
         rows.append(dict(text=sentence['text'], source_ids=ids))
@@ -185,6 +193,16 @@ def deliver(harness, state, *, backend=None, shared_write=None):
     try:
         from jsonschema import Draft202012Validator
         arm = {'text_first': 'A', 'uses_first': 'B'}[option['order']]
+        relation_mode = option.get('relation_witnesses', False)
+        require(type(relation_mode) is bool, 'invalid relation switch')
+        if relation_mode:
+            summary['relation_witnesses'] = dict(positions=[])
+            if (variant != 'off' or shared_write is not None or arm != 'B'
+                    or option.get('revision') != 'preserve_explicit'
+                    or any(option.get(k) for k in ('inline', 'inline_card_evidence', 'evidence_menu',
+                                                   'evidence_rebind', 'reminder'))):
+                summary['reason'] = 'relation_requires_plain_p1'
+                return
         if variant != 'off':
             summary['outcome_map'] = variant
             require(variant in ('direct', 'map') and arm == 'B'
@@ -208,7 +226,14 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             summary['reason'] = 'no_single_report'
             return
         summary['revision'] = option.get('revision', 'original')
-        if variant == 'off':
+        if relation_mode:
+            from . import relation_witnesses
+            relations = relation_witnesses.index(state, payload, aliases)
+            system, data, schema = relation_witnesses.request(payload, *relations)
+            relation_log = summary['relation_witnesses']
+            relation_log.update(enabled='witness_options' in data, options=relations[0])
+            draft = ask('write', system, data, schema)
+        elif variant == 'off':
             draft = ask('write', instruction(option), payload, protocol.schema(payload, arm))
         else:
             from experiments.outcome_map import p1_rewrite
@@ -220,9 +245,15 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             if variant == 'map':
                 summary['pre_complete_diagnostics'] = diagnostics
         summary['field_order'] = [list(s) for s in draft['sentences']]
-        summary['uses'] = [s['uses'] for s in draft['sentences']]
         phase = 'binding'
-        rows = expand(payload, draft)
+        if relation_mode:
+            rows = expand(payload, draft, relations=relations, audit=relation_log['positions'])
+            by_position = {r['position']: [w['card'] for w in r['sides']] for r in relation_log['positions']}
+            summary['uses'] = [by_position[i] if i in by_position else s['uses']
+                               for i, s in enumerate(draft['sentences'], 1)]
+        else:
+            summary['uses'] = [s['uses'] for s in draft['sentences']]
+            rows = expand(payload, draft)
         if variant != 'off':
             require(rows == expected, 'rewrite binding drift')
         if summary['revision'] in ('complete_comparisons', 'preserve_comparisons', 'preserve_explicit'):
