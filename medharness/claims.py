@@ -236,6 +236,9 @@ def _check_one(h, verifier, memory, sentence, direct, articles, context=None):
         if result or any(_blocked(e) for e in events):
             return result, events
     options, supported = [], []
+    guard_recites = ((h.cfg.get("claim_verification") or {}).get("guard_disputed_recite") is True
+                     and len({sp["key"] for sp in direct}) > 1)
+    disputed = []
     for article in sorted(articles, key=lambda a: a["key"]):
         cited = [sp for sp in direct if sp["key"] == article["key"]]
         lines = cited + article["spans"]
@@ -250,11 +253,22 @@ def _check_one(h, verifier, memory, sentence, direct, articles, context=None):
             result = verify(text, chosen, "readback")
             if result:
                 supported.append(result)
+                missing = out.get("missing")
+                if (guard_recites and out.get("status") == "contradicted"
+                        and isinstance(missing, str) and missing.strip()):
+                    disputed.append(events[-1])
                 continue
         options.append((out, chosen, lines))
     if any(_blocked(e) for e in events):
         return None, events
     if supported:
+        # Only count objections on the exact single-report paths that passed.
+        # If all disagree, abstain on the unchanged claim, not on the papers.
+        # Keep both verdicts intact and do not spend a second repair budget.
+        if len(disputed) == len(supported):
+            for check in disputed:
+                check["recite_withheld"] = True
+            return None, events
         return min(supported, key=lambda r: len(r["spans"])), events
 
     # The proposed sentence must still address the original finding. Recheck
