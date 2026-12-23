@@ -80,6 +80,35 @@ def expand(payload, draft):
     return rows
 
 
+def write_view(option, payload):
+    """Opt-in evidence locality. Only the display passed to the first write changes."""
+    if option.get('inline_card_evidence') is not True:
+        return payload
+    require(option.get('outcome_map', 'off') == 'off'
+            and option.get('revision') == 'preserve_explicit'
+            and option.get('order') == 'uses_first'
+            and not option.get('evidence_menu') and not option.get('evidence_rebind'),
+            'card-local display requires unmodified P1')
+    cards = []
+    seen = set()
+    for card in payload['cards']:
+        excerpts = []
+        report = None
+        for sid in card['source_ids']:
+            row = payload['sources'][sid]
+            meta = {k: row[k] for k in ('record_id', 'title', 'year')}
+            require(report is None or report == meta, 'multi-report card')
+            report = meta
+            excerpts.append(dict(source_id=sid, view=row['view'], section=row['section'],
+                                 text=row['text']))
+            seen.add(sid)
+        require(excerpts and len(card['source_ids']) == len(set(card['source_ids'])),
+                'invalid card path')
+        cards.append(dict(id=card['id'], report=report, excerpts=excerpts, text=card['text']))
+    require(seen == set(payload['sources']), 'orphan source')
+    return dict(question=payload['question'], cards=cards)
+
+
 def _unique(pairs):
     obj = dict(pairs)
     require(len(obj) == len(pairs), 'duplicate key')
@@ -185,6 +214,15 @@ def deliver(harness, state, *, backend=None, shared_write=None):
     try:
         from jsonschema import Draft202012Validator
         arm = {'text_first': 'A', 'uses_first': 'B'}[option['order']]
+        inline = option.get('inline_card_evidence', False)
+        if type(inline) is not bool:
+            summary['reason'] = 'invalid_inline_card_evidence'
+            return
+        if inline:
+            summary['inline_card_evidence'] = True
+            if variant != 'off':
+                summary.update(outcome_map=variant, reason='inline_outcome_map_conflict')
+                return
         if variant != 'off':
             summary['outcome_map'] = variant
             require(variant in ('direct', 'map') and arm == 'B'
@@ -209,7 +247,8 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             return
         summary['revision'] = option.get('revision', 'original')
         if variant == 'off':
-            draft = ask('write', instruction(option), payload, protocol.schema(payload, arm))
+            # Only the first Writer's display changes. Binding and admission use the flat projection.
+            draft = ask('write', instruction(option), write_view(option, payload), protocol.schema(payload, arm))
         else:
             from experiments.outcome_map import p1_rewrite
             phase = 'shared_write'
