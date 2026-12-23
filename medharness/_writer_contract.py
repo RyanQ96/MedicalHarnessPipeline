@@ -74,12 +74,13 @@ def schema(payload, arm):
         sentence["properties"] = dict(reversed(list(sentence["properties"].items())))
     return obj(sentences=dict(type="array", minItems=1, maxItems=10, items=sentence))
 
-def wire(tag, system, payload, contract):
-    """Serialize once. Actual delivery must use the returned bytes as-is."""
+def wire(tag, system, payload, contract, *, serialized=False):
+    """Serialize once. Pre-serialized Writer projections preserve their original field order."""
     writer = tag == "write"
     require(tag in CAP, "Unknown operation")
+    user = payload if serialized else line(payload)
     request = dict(model=QWEN if writer else GPT, temperature=0, seed=0, max_tokens=CAP[tag],
-                   messages=[dict(role="system", content=system), dict(role="user", content=line(payload))],
+                   messages=[dict(role="system", content=system), dict(role="user", content=user)],
                    response_format=dict(type="json_schema", json_schema=dict(name="output", schema=contract)))
     if writer:
         request["chat_template_kwargs"] = dict(enable_thinking=False)

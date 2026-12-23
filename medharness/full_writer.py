@@ -86,7 +86,7 @@ def _unique(pairs):
     return obj
 
 
-def _local(cfg, tag, raw):
+def _local(cfg, tag, raw, *, raw_content=False):
     """Exactly one POST. Never forward elsewhere, retry or persist a raw model response."""
     role = cfg['llm' if tag == 'write' else 'verifier']
     url = urlsplit(role['base_url'])
@@ -116,6 +116,10 @@ def _local(cfg, tag, raw):
     text = msg.get('content')
     if not isinstance(text, str) or any(t in text.lower() for t in ('<think>', '</think>', '<¦channel¦>')):
         return result
+    if raw_content:
+        # The rewrite decoder must see duplicate keys and field order, not re-encoded JSON.
+        result['value'] = text
+        return result
     try:
         result['value'] = json.loads(text, object_pairs_hook=_unique)
     except ValueError:
@@ -123,8 +127,12 @@ def _local(cfg, tag, raw):
     return result
 
 
-def deliver(harness, state, *, backend=None):
-    """One preassigned order, never a tournament. Keep candidate failure and fallback distinct."""
+def deliver(harness, state, *, backend=None, shared_write=None):
+    """One preassigned order, never a tournament. Keep candidate failure and fallback distinct.
+
+    full_writer.outcome_map = 'direct' or 'map' requires the original shared_write
+    (.request bytes, .json bytes). Only the rewrite backend returns raw JSON in value.
+    """
     cfg = harness.cfg
     option = cfg.get('full_writer', {})
     if option.get('enabled') is not True:
@@ -135,19 +143,25 @@ def deliver(harness, state, *, backend=None):
     start = time.time()
     phase = 'projection'
 
+    variant = option.get('outcome_map', 'off')
     rebind = option.get('evidence_rebind') is True
     local_vote = None
 
-    def ask(tag, system, data, schema):
+    def ask(tag, system, data, schema, *, decode=None):
         nonlocal phase, local_vote
         phase = tag
-        role = 'write' if tag == 'complete' else tag.removeprefix('rebind_')
-        raw = protocol.wire(role, system, data, schema)
+        role = 'write' if tag in ('complete', 'rewrite') else tag.removeprefix('rebind_')
+        raw = protocol.wire(role, system, data, schema, serialized=tag == 'rewrite')
         t0 = time.time()
         summary['attempts'] += 1
         usage, ok = None, False
         try:
-            reply = backend(tag, raw) if backend is not None else _local(cfg, role, raw)
+            if backend is not None:
+                reply = backend(tag, raw)
+            elif tag == 'rewrite':
+                reply = _local(cfg, role, raw, raw_content=True)
+            else:
+                reply = _local(cfg, role, raw)
             p, c = reply['prompt'], reply['completion']
             require(type(p) is int and p > 0 and type(c) is int and c >= 0, 'usage')
             usage = dict(model=protocol.QWEN if role == 'write' else protocol.GPT,
@@ -155,7 +169,10 @@ def deliver(harness, state, *, backend=None):
             require(reply['finish'] == 'stop' and 0 < c <= protocol.CAP[role]
                     and p + protocol.CAP[role] <= 32768, 'unfinished or over budget')
             value = reply['value']
-            require(Draft202012Validator(schema).is_valid(value), 'malformed reply')
+            if decode is not None:
+                value = decode(value)
+            else:
+                require(Draft202012Validator(schema).is_valid(value), 'malformed reply')
             if rebind and tag == 'local':
                 local_vote = value
             ok = True
@@ -166,6 +183,14 @@ def deliver(harness, state, *, backend=None):
     try:
         from jsonschema import Draft202012Validator
         arm = {'text_first': 'A', 'uses_first': 'B'}[option['order']]
+        if variant != 'off':
+            summary['outcome_map'] = variant
+            require(variant in ('direct', 'map') and arm == 'B'
+                    and option.get('revision') == 'preserve_explicit' and shared_write is not None
+                    and not any(option.get(k) for k in ('evidence_menu', 'evidence_rebind', 'inline', 'reminder')),
+                    'rewrite requires plain P1 and a frozen shared write')
+        else:
+            require(shared_write is None, 'shared write requires an explicit rewrite arm')
         if rebind:
             require(arm == 'B' and option.get('revision') == 'complete_comparisons'
                     and not option.get('evidence_menu'), 'rebind requires unexpanded B2')
@@ -181,11 +206,23 @@ def deliver(harness, state, *, backend=None):
             summary['reason'] = 'no_single_report'
             return
         summary['revision'] = option.get('revision', 'original')
-        draft = ask('write', instruction(option), payload, protocol.schema(payload, arm))
+        if variant == 'off':
+            draft = ask('write', instruction(option), payload, protocol.schema(payload, arm))
+        else:
+            from experiments.outcome_map import p1_rewrite
+            phase = 'shared_write'
+            shared = p1_rewrite.replay(payload, shared_write, summary)
+            draft, expected, diagnostics = p1_rewrite.rewrite(payload, shared, variant, ask)
+            phase = 'binding'
+            require(Draft202012Validator(protocol.schema(payload, arm)).is_valid(draft), 'invalid P1 draft')
+            if variant == 'map':
+                summary['pre_complete_diagnostics'] = diagnostics
         summary['field_order'] = [list(s) for s in draft['sentences']]
         summary['uses'] = [s['uses'] for s in draft['sentences']]
         phase = 'binding'
         rows = expand(payload, draft)
+        if variant != 'off':
+            require(rows == expected, 'rewrite binding drift')
         if summary['revision'] in ('complete_comparisons', 'preserve_comparisons', 'preserve_explicit'):
             from . import comparison_completion
             summary['first_draft'] = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']])
@@ -199,6 +236,15 @@ def deliver(harness, state, *, backend=None):
         summary['candidate'] = proposed
         checks = protocol.admit(payload['sources'], rows, payload['question'], ask)
         summary.update(checks)
+        if variant != 'off':
+            # Do not report a filtered residual as a pass for the tested candidate.
+            from dataclasses import replace
+            if checks['status'] != 'global_checked' or checks['final_indices'] != list(range(1, len(rows) + 1)):
+                summary['reason'] = 'rewrite_not_admitted'
+                return
+            if export.verbatim_issues(replace(state, answer=proposed)):
+                summary['reason'] = 'non_verbatim'
+                return
         kept = [proposed[i - 1] for i in checks['final_indices']]
         summary['admitted'] = kept
         if not kept:
