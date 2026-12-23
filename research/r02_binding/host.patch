@@ -1,0 +1,45 @@
+--- a/medharness/pipeline.py
++++ b/medharness/pipeline.py
+@@ -424,7 +424,7 @@
+         total = {k: sum(u[k] for u in usages) for k in ("prompt", "completion", "seconds")}
+         s.log("verify", t0, dict(model=self.llm.model, **total), removed=removed)
+ 
+-    def acquire(self, s, leads=None):
++    def acquire(self, s, leads=None, *, r02=None):
+         """One complementary retrieval action after a verified exportable draft."""
+         from . import expansion
+ 
+@@ -432,7 +432,12 @@
+         if leads is None:
+             t0 = time.time()
+             leads, usage = expansion.expand(self.llm, s.question, s.plan["queries"], cfg)
+-            s.log("expand", t0, usage, leads=leads)
++            if r02 is not None:
++                from .r02_binding.bridge import after_expand
++                leads, exchange = after_expand(leads, r02, cfg)
++                s.log("expand", t0, usage, leads=leads, r02=exchange)
++            else:
++                s.log("expand", t0, usage, leads=leads)
+         if not leads and not self.cfg.get("dense"):
+             return False
+         s.log("action", time.time(), action=dict(kind="SEARCH_EXPANDED", target="complementary evidence"))
+@@ -497,6 +502,10 @@
+         return s
+ 
+     def from_draft(self, s):
++        r02 = None
++        if (self.cfg.get("expansion") or {}).get("r02_gap") is True:
++            from .r02_binding.bridge import before_verify
++            r02 = before_verify(s, self.cfg)
+         choose = policy.POLICIES[self.cfg["policy"]["name"]]
+         for _ in range(self.cfg["policy"].get("max_rounds", 0)):
+             t0 = time.time()
+@@ -509,6 +518,8 @@
+             self.select(s)
+             self.compose(s)
+         self.verify(s)
++        if r02 is not None:
++            return s, bool(self.acquire(s, r02=r02))
+         return s, bool(self.cfg.get("expansion") and self.acquire(s))
+ 
+     def initial(self, qid, question, plan=None):
