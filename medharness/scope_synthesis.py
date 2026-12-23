@@ -434,7 +434,8 @@ def finish(h, s, shared, view):
     schema = {"type": "object", "required": ["ids"], "properties": {
         "ids": {"type": "array", "maxItems": limit, "items": {"type": "string", "enum": list(pool)}}}}
     out = _call(s, h.llm, "scope_pick", _SELECT, presentation(s, shared, view), schema, 380)
-    selected = preserve(out.get("ids", []), facets, pool, limit)
+    picked = out.get("ids", [])
+    selected = preserve(picked, facets, pool, limit)
     proposals = {i: dict(text=pool[i]["text"], reports=[
         metadata(s, key, shared[1]) for key in keys(s, pool[i])]) for i in selected}
     # Recheck the proposed revision against the request. Only an explicit scope
@@ -443,6 +444,10 @@ def finish(h, s, shared, view):
                      _PRUNE_SCHEMA, 540)
     blocked = {r["id"] for r in findings.get("violations", []) if r["reason"].strip()}
     blocked.intersection_update(selected)
+    # Preserve can nominate a facet witness that the picker never requested.
+    # Clearing an objection is not a positive selection of that candidate.
+    guarded = h.cfg.get("scope_synthesis", {}).get("guard_challenged_fills") is True
+    challenged_fills = blocked.difference(picked) if guarded else set()
     if blocked:
         # Independent, question-conditioned check of proposed removals. The blind
         # evidence verifier receives neither this question nor this decision.
@@ -450,6 +455,12 @@ def finish(h, s, shared, view):
                            dict(question=s.question, proposals={i: proposals[i] for i in selected if i in blocked}),
                            _PRUNE_SCHEMA, 1600)
         blocked.intersection_update(r["id"] for r in reconsider.get("violations", []) if r["reason"].strip())
+    audit = {}
+    if guarded:
+        # Keep the original appeal payload and the double-veto rule for direct picks.
+        # Use the same effective block set for selection and the all-blocked fallback.
+        audit["withheld_fills"] = [i for i in selected if i in challenged_fills and i not in blocked]
+        blocked.update(challenged_fills)
     safe = [i for i in selected if i not in blocked]
     if safe:
         selected = safe
@@ -458,13 +469,14 @@ def finish(h, s, shared, view):
         s.answer = [r for r in s.answer if not imported_comparison(s, r)
                     and r not in [pool[i] for i in blocked if i in pool]
                     and all(bound.accepts(s.docs[k]) for k in keys(s, r))]
-        s.log("scope_merge", time.time(), view=view, selected=[], fallback=True, answer=s.answer)
+        s.log("scope_merge", time.time(), view=view, selected=[], fallback=True, answer=s.answer, **audit)
         return
     records = {i: pool[i] for i in selected}
     relation = compare(h, s, records) if len(records) < limit else None
     s.answer = list(records.values()) + ([relation] if relation else [])
     s.evidence = list(dict.fromkeys(s.evidence + [i for row in s.answer for i in row["spans"]]))
-    s.log("scope_merge", time.time(), view=view, selected=selected, relation=relation, fallback=False, answer=s.answer)
+    s.log("scope_merge", time.time(), view=view, selected=selected, relation=relation, fallback=False,
+          answer=s.answer, **audit)
 
 
 def update(h, state, view="G"):
