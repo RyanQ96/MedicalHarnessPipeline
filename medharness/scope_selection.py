@@ -19,7 +19,7 @@ def _terms(text):
     return relevance._terms(text) - _STOP
 
 
-def select(s, eligible) -> list[str]:
+def select(s, eligible, *, complementary=False) -> list[str]:
     """Choose up to eight abstracts. At most three require a fresh reading."""
     start = time.time()
     before = next((e["papers"] for e in reversed(s.events) if e["stage"] == "report_merge"), [])
@@ -102,7 +102,19 @@ def select(s, eligible) -> list[str]:
         if best not in before:
             added.append(best)
         covered = [max(a, b) for a, b in zip(covered, matches[best])]
+    extra = {}
+    if complementary:
+        from .complementary import choose
+        visible = {key: {field: d.get(field) for field in ("pmid", "title", "abstract", "year", "pub_types")}
+                   for key, d in s.docs.items()}
+        prior = {e["key"] for e in s.events if e["stage"] == "report_read"}
+        papers, audit = choose(s.question, s.plan.get("facets", []), visible, prior, before,
+                               papers, scores, matches, _terms)
+        added = [k for k in papers if k not in before]
+        if papers:
+            covered = [max(col) for col in zip(*(matches[k] for k in papers))]
+        extra["complementary"] = audit
     s.log("scope_selection", start, papers=papers, before=before, added=added,
           removed=[k for k in before if k not in papers], candidates=len(scores),
-          facet_coverage=[round(v, 3) for v in covered])
+          facet_coverage=[round(v, 3) for v in covered], **extra)
     return papers

@@ -177,7 +177,10 @@ def clean_facets(out, candidates):
 
 def prepare(h, s):
     constraint = question_scope.years(s.question)
-    papers = scope_selection.select(s, constraint.accepts)
+    if h.cfg.get("scope_synthesis", {}).get("complementary") is True:
+        papers = scope_selection.select(s, constraint.accepts, complementary=True)
+    else:
+        papers = scope_selection.select(s, constraint.accepts)
     prior = {e["key"] for e in s.events if e["stage"] == "report_read"}
     _read_extra(h, s, papers)
     nodes = {e["key"]: e for e in s.events if e["stage"] == "study_map"}
