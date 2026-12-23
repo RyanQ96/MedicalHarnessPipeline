@@ -86,7 +86,7 @@ def _unique(pairs):
     return obj
 
 
-def _local(cfg, tag, raw, *, raw_content=False):
+def _local(cfg, tag, raw, *, raw_content=False, transport_meta=None):
     """Exactly one POST. Never forward elsewhere, retry or persist a raw model response."""
     role = cfg['llm' if tag == 'write' else 'verifier']
     url = urlsplit(role['base_url'])
@@ -98,6 +98,8 @@ def _local(cfg, tag, raw, *, raw_content=False):
     try:
         conn.request('POST', '/v1/chat/completions', raw, {'Content-Type': 'application/json'})
         response = conn.getresponse()
+        if transport_meta is not None and type(response.status) is int and 100 <= response.status <= 599:
+            transport_meta['http_status'] = response.status
         require(response.status == 200, 'transport failure')
         reply = json.loads(response.read(), object_pairs_hook=_unique)
     finally:

@@ -1,4 +1,5 @@
 """Local P1 experiment only. No file access, transport, admission or answer selection."""
+from copy import deepcopy
 from hashlib import sha256
 import json
 
@@ -32,6 +33,21 @@ def replay(payload, shared_write, summary):
     return draft
 
 
+def _wire_schema(schema):
+    """SGLang rejects uniqueItems. Keep it authoritative at decode time in both arms."""
+    wire = deepcopy(schema)
+    fields = wire['items']['properties']
+    arrays = [fields['sentences']['items']['properties']['uses']]
+    if 'map' in fields:
+        link = fields['map']['items']['properties']
+        arrays.extend((link['left'], link['right']))
+    for ids in arrays:
+        require(ids['type'] == 'array' and ids['items']['type'] == 'string'
+                and ids['items']['enum'] and ids['uniqueItems'] is True, 'unexpected ID schema')
+        del ids['uniqueItems']
+    return wire
+
+
 def rewrite(payload, draft, variant, ask):
     """One active-only projection; direct omits only the map instructions and map field."""
     request = bridge.prepare(payload, draft, variant='map')
@@ -52,4 +68,4 @@ def rewrite(payload, draft, variant, ask):
             require(sum(len(s['text'].split()) for s in sentences) <= 210, 'word budget')
             return (*request._bind(sentences), [])
 
-    return ask('rewrite', system, request.user, schema, decode=decode)
+    return ask('rewrite', system, request.user, _wire_schema(schema), decode=decode)

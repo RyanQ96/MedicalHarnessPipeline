@@ -131,7 +131,16 @@ class OutcomeWriter(unittest.TestCase):
             self.assertNotIn(b'U3', calls['rewrite'])
             fields = wire['response_format']['json_schema']['schema']['items']['properties']
             self.assertEqual(list(fields), ['map', 'sentences'] if calls is mapped else ['sentences'])
-            self.assertEqual(fields['sentences'], req.schema['items']['properties']['sentences'])
+            strict = req.schema['items']['properties']
+            expected = deepcopy(strict)
+            self.assertIs(expected['sentences']['items']['properties']['uses'].pop('uniqueItems'), True)
+            if calls is mapped:
+                for side in ('left', 'right'):
+                    self.assertIs(expected['map']['items']['properties'][side].pop('uniqueItems'), True)
+            else:
+                del expected['map']
+            self.assertEqual(json.dumps(fields), json.dumps(expected))
+            self.assertEqual(req.schema['items']['properties'], strict)
             for tag in ('complete', 'local', 'whole'):
                 self.assertEqual(calls[tag], direct[tag])
                 self.assertNotIn(b'qualified', calls[tag])
@@ -167,6 +176,23 @@ class OutcomeWriter(unittest.TestCase):
                 self.assertTrue(event['fallback'])
         with patch.object(full_writer, 'expand', return_value=[]):
             self.assertEqual(list(self.exercise('map')[0]), ['rewrite'])
+
+    def test_wire_relaxation_does_not_change_local_checks(self):
+        for variant in ('direct', 'map'):
+            invalid = [dict(uses=['U1', 'U1'], text='A.'), dict(text='A.', uses=['U1'])]
+            cases = [dict(sentences=[row]) for row in invalid]
+            if variant == 'map':
+                cases = [dict(map=[LINK], **case) for case in cases]
+                for bad in (dict(LINK, left=['U1', 'U1']), dict(LINK, right=['U2', 'U2']),
+                            dict(LINK, right=['U1'])):
+                    cases.append(dict(map=[bad], sentences=[ROW]))
+            for case in cases:
+                with self.subTest(variant=variant, case=case):
+                    calls, event, _ = self.exercise(variant, change=dict(rewrite=dict(value=json.dumps([case]))))
+                    self.assertEqual(list(calls), ['rewrite'])
+                    self.assertEqual(event['reason'], 'rewrite_failure')
+                    self.assertEqual(event['error'], 'Invalid')
+                    self.assertTrue(event['fallback'])
 
     def test_full_diagnostic_coverage_cannot_admit_a_failure(self):
         for change, last in [

@@ -73,7 +73,8 @@ class Runner(unittest.TestCase):
         self.enterContext(patch.object(run, 'RUNS', self.root))
         self.host = self.enterContext(patch.object(run, 'uname'))
         self.host.return_value.nodename = 'devvm24554.rva0.facebook.com'
-        self.enterContext(patch.object(full_writer, 'HTTPConnection', side_effect=AssertionError('network')))
+        self.http = self.enterContext(patch.object(full_writer, 'HTTPConnection', side_effect=AssertionError('network')))
+        self.transport = full_writer._local
         self.items = []
         for i in range(1, 7):
             s = checkpoint()
@@ -91,7 +92,7 @@ class Runner(unittest.TestCase):
         self.permits.append(info)
         return True
 
-    def reply(self, cfg, role, raw, *, raw_content):
+    def reply(self, cfg, role, raw, *, raw_content, transport_meta):
         info = self.permits[-1]
         tag = info['tag']
         self.assertTrue((self.out / f"{info['job']}.{tag}.start").exists())
@@ -212,10 +213,33 @@ class Runner(unittest.TestCase):
         self.assertEqual((totals['posts'], totals['reserved'], totals['unknown_usage']), (3, 7168, 1))
         self.assertFalse((self.out / 'results.lock').exists())
         self.assertEqual(load(self.out / '1.direct.json')['outcome'], 'failed')
+        meter = load(self.out / '1.direct.local.meter')
+        self.assertEqual(meter['category'], 'timeout')
+        self.assertNotIn('http_status', meter)
         self.assertTrue(all(b'PRIVATE' not in f.read_bytes() for f in self.out.iterdir()))
         with self.assertRaises(FileExistsError):
             self.execute()
         self.assertEqual(self.fake.call_count, 3)
+
+    def test_http_failure_retains_only_code_and_category_no_body_or_retry(self):
+        self.fake.side_effect = self.transport
+        self.http.side_effect = None  # still a Mock; no socket
+        response = self.http.return_value.getresponse.return_value
+        response.status = 422
+        response.reason = 'PRIVATE'
+        response.read.side_effect = AssertionError('must not read error body')
+        with self.assertRaises(RuntimeError):
+            self.execute()
+        self.assertEqual(self.plan['version'], 'devA-outcome-2')
+        self.assertEqual(self.fake.call_count, 1)
+        response.read.assert_not_called()
+        meter = load(self.out / '1.direct.rewrite.meter')
+        record = load(self.out / '1.direct.json')
+        for item in (meter, record['calls'][0]):
+            self.assertEqual((item['http_status'], item['category']), (422, 'http_error'))
+            self.assertNotIn('public', item)
+        self.assertEqual(load(self.out / 'failure.lock')['totals']['unknown_usage'], 1)
+        self.assertTrue(all(b'PRIVATE' not in f.read_bytes() for f in self.out.iterdir()))
 
     def test_invalid_rewrite_does_not_persist_response_or_advance(self):
         self.change[1] = dict(value='[{"reasoning":"PRIVATE"}]')

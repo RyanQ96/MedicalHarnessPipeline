@@ -94,7 +94,7 @@ def _prepare():
                              user=digest(user.encode()), rewrite=digest(raw)))
         require(users[0] == users[1], 'arm input drift')
     code = {name: digest((ROOT / name).read_bytes()) for name in CODE}
-    plan = dict(version='devA-outcome-1', code=code, source=source, options=OPTIONS, jobs=jobs,
+    plan = dict(version='devA-outcome-2', code=code, source=source, options=OPTIONS, jobs=jobs,
                 ports=PORTS, steps=STEPS, limits=LIMITS, max_posts=MAX_POSTS, max_tokens=MAX_TOKENS)
     return plan, items
 
@@ -154,9 +154,10 @@ class Ledger:
             call = dict(info, start=attempt)
             calls.append(call)
             cfg = {'llm' if n < 2 else 'verifier': dict(model=model, base_url=f'http://127.0.0.1:{port}')}
+            meta = {}
             t0 = monotonic()
             try:
-                reply = full_writer._local(cfg, role, raw, raw_content=tag == 'rewrite')
+                reply = full_writer._local(cfg, role, raw, raw_content=tag == 'rewrite', transport_meta=meta)
                 p, c = reply['prompt'], reply['completion']
                 if type(p) is int and type(c) is int and p > 0 and c >= 0:
                     self.prompt += p
@@ -166,7 +167,20 @@ class Ledger:
                 call['stopped'] = reply['finish'] == 'stop'
                 values.append(reply['value'])
                 return reply
+            except Exception as exc:
+                if isinstance(exc, TimeoutError):
+                    call['category'] = 'timeout'
+                elif isinstance(exc, (OSError, full_writer.HTTPException)):
+                    call['category'] = 'transport'
+                else:
+                    call['category'] = 'invalid_response'
+                raise
             finally:
+                status = meta.get('http_status')
+                if type(status) is int and 100 <= status <= 599:
+                    call['http_status'] = status
+                    if status != 200:
+                        call['category'] = 'http_error'
                 call['seconds'] = round(monotonic() - t0, 6)
                 # Commit metering before any next request; never journal unvalidated model content.
                 call['meter'] = seal(self.folder / f'{key}.{tag}.meter', call)
@@ -179,6 +193,8 @@ class Ledger:
             call['valid'] = logged['valid']
             if logged['valid']:
                 call['public'] = public_value(call['tag'], values[n])
+            else:
+                call.setdefault('category', 'unfinished' if call.get('stopped') is False else 'validation')
         candidate = event['candidate']
         indices = event.get('final_indices', [])
         filtered = [candidate[i - 1] for i in indices]
