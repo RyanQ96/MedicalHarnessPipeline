@@ -194,8 +194,16 @@ def _read(h, s, budget, facets, keys, aliases, cards, query=None):
         return []
     start = time.time()
     dropped = []
+    addresses = []
     for j, obs in enumerate(out['observations'], 1):
         path = obs['result'] + obs['context']
+        if budget.h.cfg['fast'].get('whole') == 'keyed':
+            # Passive diagnosis only. Changing Reader eligibility would confound Whole.
+            result, context = obs['result'], obs['context']
+            addresses.append(dict(position=j, reports=list(dict.fromkeys(s.spans[visible[a]]['key'] for a in path)),
+                                  repeat_result=len(set(result)) < len(result),
+                                  repeat_context=len(set(context)) < len(context),
+                                  overlap=sorted(set(result).intersection(context))))
         # Check addresses, not scientific entailment. A single source can still
         # contain several analyses, and declared result roles require Local.
         if len(set(path)) != len(path) or len({s.spans[visible[a]]['key'] for a in path}) != 1:
@@ -206,7 +214,8 @@ def _read(h, s, budget, facets, keys, aliases, cards, query=None):
             dropped.append([j, 'duplicate'])
         else:
             cards.append(dict(id=f'U{len(cards) + 1}', **obs))
-    s.log('fast_bind', start, supplement=extra, cards=[c['id'] for c in cards], dropped=dropped)
+    diagnostic = dict(addresses=addresses) if budget.h.cfg['fast'].get('whole') == 'keyed' else {}
+    s.log('fast_bind', start, supplement=extra, cards=[c['id'] for c in cards], dropped=dropped, **diagnostic)
     return out.get('search', [])
 
 
@@ -303,10 +312,20 @@ def _admit(s, budget, draft, cards, src, aliases):
         raise Stop('local_empty')
     rows = [dict(index=i, **cases[k]) for i, k in enumerate(chosen, 1)]
     packet = _packet(rows, src)
-    whole = budget.ask('whole', WHOLE, dict(question=s.question, answer=rows, sources=packet['sources']),
-                       p.GLOBAL)
-    if whole is None:
-        raise Stop('invalid_whole')
+    if budget.h.cfg['fast'].get('whole') == 'keyed':
+        from . import fast_whole
+        origin, payload, schema = fast_whole.request(s.question, rows, packet['sources'])
+        vote = budget.ask('whole', fast_whole.INSTRUCTION, payload, schema)
+        whole, reason = fast_whole.resolve(origin, vote)
+        s.log('fast_whole_check', time.time(), origin=origin, status=reason,
+              decisions=vote['decisions'] if vote else None, residual=vote['residual'] if vote else None)
+        if whole is None:
+            raise Stop(reason)
+    else:
+        whole = budget.ask('whole', WHOLE, dict(question=s.question, answer=rows, sources=packet['sources']),
+                           p.GLOBAL)
+        if whole is None:
+            raise Stop('invalid_whole')
     final, status = p.global_keep(list(range(1, len(rows) + 1)), whole)
     if status != 'global_checked' or any(type(x) is not int for x in whole['reject']):
         raise Stop('unsafe_residual')
@@ -323,6 +342,7 @@ def run(h, qid, question, *, backend=None):
     """Harness.run delegates here for an enabled config. No state shared across questions."""
     cfg = h.cfg
     require(cfg['fast'].get('admission') in ('qwen', 'gpt'), 'unknown fast verifier')
+    require(cfg['fast'].get('whole', 'legacy') in ('legacy', 'keyed'), 'unknown Whole protocol')
     require(cfg['llm']['model'] == p.QWEN and not cfg['llm'].get('thinking'), 'expected Qwen off')
     if cfg['fast']['admission'] == 'gpt':
         require(cfg['verifier']['model'] == p.GPT and cfg['verifier']['reasoning_effort'] == 'low',

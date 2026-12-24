@@ -1,0 +1,6 @@
+# Same retrieval, Reader, Writer, Local, admission model and stage budgets as fast v1.
+extends = "fast_v1.toml"
+name = "competition-fast-v2-whole"
+
+[fast]
+whole = "keyed"
