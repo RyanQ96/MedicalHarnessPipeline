@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 from medharness import cli
 from scripts.batch04.dispatch import LocalPair, check, encode
 from scripts.batch04.metrics import replay
-from scripts.batch04.runner import Harness, execute, limits
+from scripts.batch04.runner import FastHarness as Harness, execute, limits
 
 
 def main(argv=None):

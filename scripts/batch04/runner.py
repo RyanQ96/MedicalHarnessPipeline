@@ -8,11 +8,33 @@ import re
 import time
 
 from medharness import export, full_writer
+from medharness.pipeline import Harness as FastHarness
 from .dispatch import (Broker, Fault, GPT, LocalPair, PublicArchive, QWEN, check, encode,
                        fast_mode, public_only, scrub)
 from .metrics import digest, replay, seal_public
-from .runtime.llm import LLM
-from .runtime.pipeline import Harness
+
+_DEFAULT = object()
+
+
+def __getattr__(name):
+    # Preserve legacy import identities without loading a second pipeline on Fast.
+    if name in ('Harness', 'LLM'):
+        from .runtime import pipeline
+        return getattr(pipeline, name)
+    raise AttributeError(name)
+
+
+def _resolve_factory(factory, admission):
+    if factory is _DEFAULT and admission:
+        return FastHarness, True
+    if factory is FastHarness:  # Explicit canonical injection was always synthetic.
+        return factory, False
+    from .runtime import pipeline
+    check(Path(pipeline.__file__).resolve() == Path(__file__).resolve().parents[2] / 'medharness/pipeline.py',
+          'wrong_checkout')
+    if factory is _DEFAULT:
+        factory = pipeline.Harness
+    return factory, factory is pipeline.Harness
 
 
 def limits(workers=6, qwen=6, verifier=4, queue=32, wait_s=900, budget=200):
@@ -84,6 +106,7 @@ def run_one(base, qid, text, dispatch):
     h.cfg = deepcopy(base.cfg)
     if fast_mode(h.cfg):
         return fast_one(h, qid, text, dispatch)
+    from .runtime.llm import LLM
     for role in ('llm', 'verifier'):
         h.cfg[role]['dispatch'] = dispatch
     h.llm = LLM(**h.cfg['llm'])
@@ -140,7 +163,7 @@ def save_lines(path, rows):
             f.write(encode(row) + '\n')
 
 
-def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, runner_start=None,
+def execute(cfg, pairs, out, caps, backend, *, factory=_DEFAULT, origin=None, runner_start=None,
             external_start=False):
     if runner_start is None:
         runner_start = time.monotonic()
@@ -149,6 +172,7 @@ def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, run
           'invalid_clock')
     validate(cfg, pairs, caps)
     admission = fast_mode(cfg)
+    factory, native = _resolve_factory(factory, admission)
     if admission:
         from inspect import signature
         check('fast_backend' in signature(factory.run).parameters, 'integrate_fast_core_first')
@@ -158,13 +182,15 @@ def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, run
     out = Path(out)
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     (out / 'traces').mkdir()
-    mode = 'local_pair' if type(backend) is LocalPair and factory is Harness else 'synthetic'
+    mode = 'local_pair' if type(backend) is LocalPair and native else 'synthetic'
     results = [None] * len(pairs)
     with (out / 'requests.jsonl').open('x', encoding='utf-8') as handle:
         broker = Broker(backend, handle, caps, origin, admission, archive=PublicArchive(out))
         submitted = broker.now()  # all input rows are available before the one shared initialization
         try:
             base = factory(cfg)
+            if admission and factory is FastHarness:
+                base.llm = None  # Fast only uses fast_backend; fail closed on ordinary chat.
         except Exception as exc:
             broker.fatal = 'startup_' + type(exc).__name__
             base = None
