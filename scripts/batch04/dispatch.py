@@ -2,7 +2,7 @@
 from collections import Counter, deque
 from dataclasses import asdict, dataclass
 from hashlib import sha256
-from http.client import HTTPConnection
+from http.client import HTTPConnection, HTTPException
 import json
 import math
 import re
@@ -51,12 +51,26 @@ class Receipt:
     payload: bytes
 
 
+FAST_STAGES = ('plan', 'screen', 'read', 'supplement', 'write', 'local', 'whole')
+
+
+def fast_mode(cfg):
+    option = cfg.get('fast', {})
+    if option.get('enabled') is not True:
+        return None
+    check(option.get('admission') in ('qwen', 'gpt'), 'invalid_admission')
+    return option['admission']
+
+
 class LocalPair:
     """One local connection and exactly one POST per ticket. No listener, proxy or redirect."""
     def __init__(self, cfg, guard):
         self.guard = guard
         self.endpoints = {}
-        for model, role in [(QWEN, 'llm'), (GPT, 'verifier')]:
+        roles = [(QWEN, 'llm')]
+        if fast_mode(cfg) != 'qwen':
+            roles.append((GPT, 'verifier'))
+        for model, role in roles:
             options = cfg[role]
             url = options['base_url'].removesuffix('/')
             port = urlsplit(url).port
@@ -65,7 +79,7 @@ class LocalPair:
                   and url == f'http://127.0.0.1:{port}'
                   and math.isfinite(timeout) and 0 < timeout <= 3600, 'invalid_endpoint')
             self.endpoints[model] = port, timeout
-        check(len({p for p, _ in self.endpoints.values()}) == 2, 'shared_port')
+        check(len({p for p, _ in self.endpoints.values()}) == len(roles), 'shared_port')
 
     def __call__(self, ticket, raw):
         port, timeout = self.endpoints[ticket.model]
@@ -99,6 +113,12 @@ def decode(ticket, body, receipt, record):
     choice, = reply['choices']
     finish = choice.get('finish_reason')
     record['finish'] = finish if finish in ('stop', 'length', 'content_filter', 'tool_calls') else 'other'
+    usage = dict(model=ticket.model, prompt=p, completion=c, finish=finish, ticket=ticket.key)
+    fast = ticket.tag.startswith('fast_')
+    if fast and (finish == 'length' or (finish == 'stop' and not c)):
+        # Preserve Fast's own recovery/abstention logic. No partial text leaves the adapter.
+        record['incomplete'] = True
+        return None, usage
     check(finish == 'stop' and 0 < c <= body['max_tokens'], 'unfinished')
     msg = choice['message']
     text = msg['content']
@@ -107,18 +127,27 @@ def decode(ticket, body, receipt, record):
     if ticket.model == QWEN:
         check(not (msg.get('reasoning_content') or msg.get('reasoning')), 'unexpected_reasoning')
     schema = body.get('response_format', {}).get('json_schema', {}).get('schema')
-    value = json.loads(text, object_pairs_hook=_unique) if schema else text
+    try:
+        value = json.loads(text, object_pairs_hook=_unique) if schema else text
+    except ValueError:
+        if not fast:
+            raise
+        value = None
     check(not re.search(r'</?think|</?analysis|<\||<¦|reasoning_content|"reasoning"\s*:',
                         json.dumps(value, ensure_ascii=False), re.I), 'non_public_content')
-    if schema:
-        check(Draft202012Validator(schema).is_valid(value), 'invalid_schema')
-    return value, dict(model=ticket.model, prompt=p, completion=c, finish=finish, ticket=ticket.key)
+    if schema and not Draft202012Validator(schema).is_valid(value):
+        check(fast, 'invalid_schema')
+        record['incomplete'] = True
+        value = None
+    return value, usage
 
 
 class Broker:
     """Per-model FIFO admission. No executor or unbounded request queue behind it."""
-    def __init__(self, backend, ledger, limits, origin):
+    def __init__(self, backend, ledger, limits, origin, admission=None):
         self.backend, self.ledger, self.limits, self.origin = backend, ledger, limits, origin
+        self.admission = admission
+        self.last_stage = {}
         self.batch = uuid4().hex
         self.cv = Condition()
         self.inflight = Counter()
@@ -171,7 +200,10 @@ class Broker:
                 ticket, prompt, completion = self.receipts[key]
                 check((qid, usage['model'], usage['prompt'], usage['completion']) ==
                       (ticket.qid, ticket.model, prompt, completion), 'wrong_event_binding')
-                if ticket.tag != 'chat':
+                if ticket.tag.startswith('fast_'):
+                    check(event['stage'] == ticket.tag and event['attempt']['request_sha256'] == ticket.request_sha256,
+                          'wrong_fast_binding')
+                elif ticket.tag != 'chat':
                     check(event['stage'] == 'full_writer_' + ticket.tag
                           and event['request_sha256'] == ticket.request_sha256, 'wrong_writer_binding')
 
@@ -184,12 +216,21 @@ class Broker:
         body = json.loads(raw, object_pairs_hook=_unique)
         model = body['model']
         check(model in self.waiters, 'unknown_model')
-        if tag != 'chat':
-            check(tag in ('write', 'complete', 'local', 'whole', 'rebind_local', 'rebind_whole')
-                  and model == (QWEN if tag in ('write', 'complete') else GPT), 'wrong_writer_role')
         with self.cv:
             check(qid in self.counts and qid not in self.closed, 'unbound_question')
             check(not self.fatal and qid not in self.failed, 'question_stopped')
+            if self.admission:
+                stage = tag.removeprefix('fast_')
+                expected = GPT if self.admission == 'gpt' and stage in ('local', 'whole') else QWEN
+                prior = self.last_stage.get(qid, -1)
+                if (not tag.startswith('fast_') or stage not in FAST_STAGES or model != expected
+                        or FAST_STAGES.index(stage) <= prior):
+                    self.failed[qid] = 'invalid_fast_route'
+                    raise Fault('invalid_fast_route')
+                self.last_stage[qid] = FAST_STAGES.index(stage)
+            elif tag != 'chat':
+                check(tag in ('write', 'complete', 'local', 'whole', 'rebind_local', 'rebind_whole')
+                      and model == (QWEN if tag in ('write', 'complete') else GPT), 'wrong_writer_role')
             if self.counts[qid] >= self.limits['budget']:
                 self.failed[qid] = 'budget'
                 self.cv.notify_all()
@@ -237,7 +278,8 @@ class Broker:
                 self.failed.setdefault(qid, error)
                 # Outstanding server work is unknowable after a transport loss. Stop
                 # rather than recycling its slot and possibly exceeding capacity.
-                if isinstance(exc, (OSError, MemoryError)) or error in ('wrong_echo', 'response_too_large'):
+                if (isinstance(exc, (OSError, MemoryError, HTTPException)) or
+                        error in ('wrong_echo', 'response_too_large', 'stop_requested')):
                     self.fatal = error
             raise Fault(error) from exc
         finally:

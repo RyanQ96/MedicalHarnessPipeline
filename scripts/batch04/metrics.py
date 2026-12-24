@@ -56,6 +56,10 @@ def summarize(meta, questions, events):
             del pending[i]
             if row['error']:
                 check(q not in valid, 'invalid_success')
+            elif row.get('incomplete'):
+                check(dispatch is not None and ticket.tag.startswith('fast_') and row['status'] == 200,
+                      'invalid_partial')
+                totals['incomplete'] = totals.get('incomplete', 0) + 1
             else:
                 check(dispatch is not None and row['status'] == 200 and row['finish'] == 'stop'
                       and 'prompt' in row and 'completion' in row, 'missing_usage')
@@ -77,16 +81,26 @@ def summarize(meta, questions, events):
     starts = [q['start_s'] for q in questions]
     done = [q['end_s'] for q in questions]
     cost = wall / len(valid) if valid else None
-    eligible = meta['mode'] == 'local_pair' and meta['external_start'] and not meta['fatal']
+    measured = meta['mode'] == 'local_pair' and meta['external_start']
+    clean = (not meta['fatal'] and len(valid) == len(ids) and all(counts[q] for q in ids)
+             and all(not t['unknown_usage'] and t['success'] == t['attempts'] for t in models.values())
+             and not any(q.get('incomplete') for q in questions))
+    delivery = [q['delivered_s'] - q['submitted_s'] for q in questions if 'delivered_s' in q]
     return dict(batch=meta['batch'], mode=meta['mode'], batch_wall_s=wall,
+                scope='batch_screen_only', clean=clean, submit_to_delivery=quantiles(delivery),
+                submit_to_start=quantiles([q['start_s'] - q['submitted_s'] for q in questions if 'submitted_s' in q]),
                 includes_service_start=meta['external_start'], startup_s=min(starts),
+                external_cold_start_s=meta['pre_runner_s'] if meta['external_start'] else None,
+                runner_startup_s=min(starts) - meta['pre_runner_s'],
                 pre_runner_s=meta['pre_runner_s'], admission_s=max(starts) - min(starts),
                 drain_s=max(done) - max(starts), export_and_close_s=wall - max(done),
+                admission=meta.get('admission'),
+                incomplete_questions=sum(bool(q.get('incomplete')) for q in questions),
                 questions=len(ids), valid=len(valid), failed=len(ids) - len(valid),
                 success_rate=len(valid) / len(ids), amortized_s=cost, fatal=meta['fatal'],
                 latency=quantiles([q['end_s'] - q['start_s'] for q in questions]),
                 valid_latency=quantiles([q['end_s'] - q['start_s'] for q in questions if not q['error']]),
-                models=models, within_60s=bool(cost is not None and cost <= 60) if eligible else None)
+                models=models, within_60s=bool(clean and cost is not None and cost <= 60) if measured else None)
 
 
 def replay(out):

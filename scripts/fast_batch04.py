@@ -1,4 +1,18 @@
-"""Experimental bounded Harness runner; services are externally supervised, never started here."""
+"""Experimental bounded Harness runner, not a launcher or competition-scale certification.
+
+Run only in an authorized deployment, with the service owner already supervising
+loopback 32571 (Qwen), plus 32572 (GPT) unless fast.admission='qwen'. Override
+example URLs in the deployment TOML; the client rejects other hosts/ports.
+Record T0=time.monotonic_ns() on this host BEFORE launching any service, then:
+  ... run --enable-local-pair --config CFG --questions INPUT --out NEW --batch-start-ns T0
+  ... replay NEW
+Without T0 this is a warm diagnostic only. NEW/STOP blocks future POSTs. Fast
+requires the fast_core commit in the same checkout; this runner never imports
+another worktree. All batch rows are submitted together before shared Harness
+initialization; delivery is the ordered JSONL flush, not the completion of a model
+call. batch_wall_s runs through ordered export and checksums. Metrics calculations
+are postprocessing. within_60s is null for fake/warm runs and never asserts quality.
+"""
 import time
 
 START = time.monotonic()
