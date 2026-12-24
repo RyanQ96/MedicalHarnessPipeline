@@ -1,0 +1,6 @@
+# Reader selects addresses. Only the Writer supplies sentences.
+extends = "fast_v3.toml"
+name = "competition-fast-r2"
+
+[fast]
+reader_pointers = true
