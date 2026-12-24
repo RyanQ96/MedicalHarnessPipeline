@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 import math
 
-from .dispatch import QWEN, GPT, Ticket, check
+from .dispatch import QWEN, GPT, Ticket, check, encode, public_only
 
 
 def digest(path):
@@ -101,6 +101,121 @@ def summarize(meta, questions, events):
                 latency=quantiles([q['end_s'] - q['start_s'] for q in questions]),
                 valid_latency=quantiles([q['end_s'] - q['start_s'] for q in questions if not q['error']]),
                 models=models, within_60s=bool(clean and cost is not None and cost <= 60) if measured else None)
+
+
+def _file_hash(path):
+    try:
+        return digest(path) if path.is_file() and not path.is_symlink() else None
+    except OSError:
+        return None
+
+
+def _public_index(out, meta):
+    """Derive identity only from the dispatch ledger, never from stage similarity."""
+    directory = out / 'public'
+    dispatched, finished = set(), {}
+    with (out / 'requests.jsonl').open() as f:
+        for line in f:
+            r = json.loads(line)
+            if r['event'] == 'dispatch':
+                dispatched.add(r['index'])
+            if r['event'] == 'finish':
+                finished[r['index']] = r
+    entries = []
+    for i, r in sorted(finished.items()):
+        fields = {k: r[k] for k in Ticket.__annotations__}
+        ticket = Ticket(**fields)
+        request_known = _file_hash(directory / f'{i:05d}.request') == ticket.request_sha256
+        value_sha = _file_hash(directory / f'{i:05d}.json')
+        usage_known = all(type(r.get(k)) is int and r[k] >= 0 for k in ('prompt', 'completion'))
+        replayable = bool(i in dispatched and request_known and value_sha and usage_known
+                          and r.get('status') == 200 and r.get('finish') == 'stop'
+                          and not r['error'] and not r.get('incomplete'))
+        entries.append(dict(fields, ticket=ticket.key, dispatched=i in dispatched, request_known=request_known,
+                            value_sha256=value_sha, usage_known=usage_known, replayable=replayable))
+    traces = []
+    for qid in meta['ids']:
+        path = out / 'traces' / f'{qid}.json'
+        try:
+            data = path.read_bytes()
+            trace = json.loads(data)
+            check(trace['qid'] == qid, 'foreign_trace')
+            known = trace.get('state_known', True) is True
+            checksum = sha256(data).hexdigest()
+        except (OSError, ValueError, KeyError, TypeError):
+            known, checksum = False, None
+        traces.append(dict(qid=qid, sha256=checksum, state_known=known))
+    return dict(version=1, batch=meta['batch'], tickets=entries, traces=traces)
+
+
+def seal_public(out, meta):
+    """Called before the wall clock stops; the four baseline digests stay unchanged."""
+    index = _public_index(out, meta)
+    path = out / 'public/index.json'
+    with path.open('xb') as f:
+        f.write((encode(index) + '\n').encode())
+    rows = index['tickets']
+    missing = dict(unknown_requests=sum(not r['request_known'] for r in rows),
+                   unknown_values=sum(not r['value_sha256'] for r in rows),
+                   unknown_usage=sum(not r['usage_known'] for r in rows),
+                   unknown_traces=sum(not t['state_known'] for t in index['traces']))
+    return dict(version=1, index_sha256=digest(path), tickets=len(rows), **missing,
+                complete=not any(missing.values()))
+
+
+def public_calls(out, qid, *, batch_sha256=None):
+    """Offline only. Verify the sealed files, then return one question in ordinal order.
+
+    Pin batch_sha256 to an independently accepted digest for external verification.
+    Unknowns remain None. No response envelope or network client is required.
+    """
+    raw_meta = (out / 'batch.json').read_bytes()
+    check(batch_sha256 is None or sha256(raw_meta).hexdigest() == batch_sha256, 'batch_mismatch')
+    meta = json.loads(raw_meta)
+    check(qid in meta['ids'], 'unknown_question')
+    replay(out)
+    root = out / 'public'
+    index_data = (root / 'index.json').read_bytes()
+    check(sha256(index_data).hexdigest() == meta['public']['index_sha256'], 'public_index_mismatch')
+    index = json.loads(index_data)
+    check(index == _public_index(out, meta), 'public_artifact_mismatch')
+    with (out / 'requests.jsonl').open() as f:
+        finished = {r['index']: r for r in map(json.loads, f) if r['event'] == 'finish' and r['qid'] == qid}
+    rows = []
+    for entry in index['tickets']:
+        if entry['qid'] != qid:
+            continue
+        i = entry['index']
+        raw = value = None
+        if entry['request_known']:
+            raw = (root / f'{i:05d}.request').read_bytes()
+            check(sha256(raw).hexdigest() == entry['request_sha256'], 'request_mismatch')
+        if entry['value_sha256']:
+            data = (root / f'{i:05d}.json').read_bytes()
+            check(sha256(data).hexdigest() == entry['value_sha256'], 'value_mismatch')
+            value = json.loads(data)
+            check(isinstance(value, (dict, list)) and public_only(value), 'non_public_value')
+        finish = finished[i]
+        rows.append(dict(entry, raw=raw, value=value, prompt=finish.get('prompt'),
+                         completion=finish.get('completion'), finish=finish.get('finish'), error=finish['error']))
+    return sorted(rows, key=lambda r: r['ordinal'])
+
+
+def frozen_prefix(out, qid, through='write', *, batch_sha256=None):
+    """Strict Fast backend for the original prefix. Never invoke or fall through to a live model."""
+    rows = public_calls(out, qid, batch_sha256=batch_sha256)
+    stops = [n for n, row in enumerate(rows, 1) if row['tag'] == 'fast_' + through]
+    check(len(stops) == 1 and all(r['replayable'] for r in rows[:stops[0]]), 'incomplete_prefix')
+    remaining = iter(rows[:stops[0]])
+    failed = False
+
+    def backend(stage, raw):
+        nonlocal failed
+        row = next(remaining, None)
+        failed = failed or row is None or row['tag'] != 'fast_' + stage or row['raw'] != raw
+        check(not failed, 'prefix_mismatch')
+        return {k: row[k] for k in ('prompt', 'completion', 'finish', 'value')}
+    return backend
 
 
 def replay(out):
