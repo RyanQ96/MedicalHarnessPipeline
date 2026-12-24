@@ -1,0 +1,6 @@
+# Opt-in experiment on Fast v3. Only the write stage system instruction changes.
+extends = "fast_v3.toml"
+name = "competition-fast-v4-writer"
+
+[fast]
+writer = "excerpts_first"
