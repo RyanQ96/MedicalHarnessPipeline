@@ -545,7 +545,14 @@ class Harness:
     def initial(self, qid, question, plan=None):
         return self.from_draft(self.draft(qid, question, plan))
 
-    def run(self, qid, question, plan=None, *, shared_write=None):
+    def run(self, qid, question, plan=None, *, shared_write=None, fast_backend=None):
+        if self.cfg.get("fast", {}).get("enabled") is True:
+            from .fast_core import run
+            if shared_write is not None or plan is not None:
+                raise ValueError("Fast v1 requires an original question without shared outputs or plans")
+            return run(self, qid, question, backend=fast_backend)
+        if fast_backend is not None:
+            raise ValueError("fast_backend requires fast.enabled")
         binding = self.cfg.get("condition_graph")
         early = self.cfg.get("question_graph")
         if binding and early:

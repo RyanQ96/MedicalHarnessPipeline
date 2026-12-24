@@ -77,7 +77,12 @@ def cmd_run(a):
     plans = load_plans(a.plans_from, questions) if a.plans_from else {}
     out = Path(a.out or f"runs/{cfg['name']}-{time.strftime('%Y%m%d-%H%M%S')}")
     (out / "traces").mkdir(parents=True, exist_ok=True)
+    fast = cfg.get("fast", {}).get("enabled") is True
+    fast_start = time.perf_counter() if fast else None
+    if fast and plans:
+        raise ValueError("fast v1 measures planning, --plans-from is unsupported")
     h = Harness(cfg)
+    fast_ready = time.perf_counter() if fast else None
     t0 = time.time()
 
     def one(q):
@@ -89,6 +94,10 @@ def cmd_run(a):
             trace = dict(s.to_json(), cost=s.cost(), verbatim_issues=export.verbatim_issues(s))
             (out / "traces" / f"{qid}.json").write_text(json.dumps(trace, indent=1, ensure_ascii=False))
             print(f"{qid}: {len(s.answer)} sentences, {len(row['references'])} refs, {s.cost()['seconds']}s", flush=True)
+            if fast:
+                summary = s.events[-1]
+                if summary["empty"]:
+                    return row, dict(qid=qid, error=summary["status"], attempts=summary["attempts"])
             return row, None
         except Exception as e:  # never drop a question: emit an empty row and record the error
             print(f"{qid}: ERROR {e}", flush=True)
@@ -97,6 +106,8 @@ def cmd_run(a):
 
     with ThreadPoolExecutor(cfg.get("run", {}).get("workers", 4)) as ex:
         results = list(ex.map(one, questions))
+    if fast:
+        fast_end = time.perf_counter()
     with open(out / "answers.jsonl", "w", encoding="utf-8") as f:
         for row, _ in results:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -114,6 +125,14 @@ def cmd_run(a):
                     n=len(questions), errors=len(errors),
                     seconds=round(time.time() - t0, 1), started=time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t0)),
                     git=git_state(), indexes=builds, audit=export.audit([r for r, _ in results])["counts"])
+    if fast:
+        manifest["fast"] = dict(
+            harness_init_seconds=fast_ready - fast_start,
+            batch_wall_seconds=fast_end - fast_ready,
+            amortized_seconds=(fast_end - fast_ready) / len(questions) if questions else None,
+            empty=sum(not r["sentences"] for r, _ in results),
+            # Admission and evidence preservation still need independent checks.
+            timing_only=True)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     print(f"wrote {out} ({len(questions)} questions, {len(errors)} errors, {manifest['seconds']}s)")
 

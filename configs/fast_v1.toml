@@ -1,0 +1,27 @@
+# Opt-in alternative path. Override paths, model endpoints, and devices per deployment.
+extends = "s0_q35_rank.toml"
+name = "competition-fast-v1"
+
+[fast]
+enabled = true
+admission = "qwen"  # "gpt" for a verifier-only comparison, same stage caps
+
+[llm]
+thinking = false
+
+[verifier]
+base_url = "http://127.0.0.1:30003"
+model = "openai/gpt-oss-20b"
+reasoning_effort = "low"
+timeout = 60
+
+[expansion]
+k_per_query = 180
+pmc_passages_per_query = 320
+
+[dense]
+path = "data/w2/dense-pmc"
+query_model = "data/models/medcpt-query"
+device = "cuda:0"
+k = 160
+weight = 2.0
