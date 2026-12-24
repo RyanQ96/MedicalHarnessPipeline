@@ -1,0 +1,47 @@
+--- a/medharness/fast_core.py
++++ b/medharness/fast_core.py
+@@ -283,6 +283,18 @@
+     return src
+ 
+ 
++def _group_reports(cards, src):
++    """Layout only. Each original U keeps its own links and its position in the uses enum."""
++    grouped = {}
++    for uid, card in cards.items():
++        require(card['id'] == uid and card['result'], 'invalid observation')
++        report = src[card['result'][0]]['record_id']
++        require(report and all(src[a]['record_id'] == report for a in card['result'] + card['context']),
++                'inconsistent observation report')
++        grouped.setdefault(report, []).append(card)
++    return grouped
++
++
+ def _compose(s, budget, cards, src, *, facet_names=None):
+     units = list(cards)
+     sentence = obj(uses=seq(choice(cards), min(4, len(cards)), 1), text=p.STR)
+@@ -291,6 +303,8 @@
+     if facet_names is not None:
+         instruction = WRITE_SYNTHESIS if budget.h.cfg['fast'].get('writer_synthesis') else WRITE_POINTERS
+         payload['facets'] = {c['facet']: facet_names[c['facet']] for c in cards.values()}
++        if budget.h.cfg['fast'].get('writer_group_reports'):
++            payload['observations'] = _group_reports(cards, src)
+     draft = budget.ask('write', instruction, payload, obj(sentences=seq(sentence, MAX_ROWS, 1)))
+     if draft is None:
+         if facet_names is not None:
+@@ -416,6 +430,8 @@
+             'reader_pointers requires Fast V3')
+     synthesis = cfg['fast'].get('writer_synthesis', False)
+     require(type(synthesis) is bool and (not synthesis or pointers), 'writer_synthesis requires R2 pointers')
++    grouped = cfg['fast'].get('writer_group_reports', False)
++    require(type(grouped) is bool and (not grouped or synthesis), 'writer_group_reports requires R2-W')
+     require(overlap in ('reject', 'result_first'), 'unknown Reader overlap policy')
+     require(overlap == 'reject' or cfg['fast'].get('whole') == 'keyed', 'requires keyed Whole')
+     require(cfg['fast'].get('admission') in ('qwen', 'gpt'), 'unknown fast verifier')
+--- /dev/null
++++ b/configs/fast_r2w_group.toml
+@@ -0,0 +1,5 @@
++extends = "fast_r2w.toml"
++name = "competition-fast-r2w-group"
++
++[fast]
++writer_group_reports = true
