@@ -1,0 +1,5 @@
+extends = "fast_pair_bind.toml"
+name = "competition-fast-bind-context"
+
+[fast]
+bind_context = true
