@@ -1,0 +1,6 @@
+# Opt-in Fast v3 ablation. Only Writer observations change; all linked lines remain.
+extends = "fast_v3.toml"
+name = "competition-fast-v5-addresses"
+
+[fast]
+writer_input = "addresses"
