@@ -1,0 +1,6 @@
+# Opt-in compact named observations on both reads. All V3 limits still apply.
+extends = "fast_v3.toml"
+name = "competition-fast-r1"
+
+[fast]
+reader_compact = true

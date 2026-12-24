@@ -1,0 +1,214 @@
+{
+  "normal": {
+    "v3": {
+      "summary": "delivered",
+      "reserved": 2944,
+      "sentences": 3,
+      "render_sha256": "12acf1f8834d419db668ef42eb7e128df7b63b14cc279ed5542493959698b301",
+      "stages": {
+        "plan": {
+          "request_sha256": "057f8b0615e4f39305d58edacdfd837cfc1f78a36c7ece653b8d4dcee3684a7c",
+          "wire_bytes": 1283,
+          "content_bytes": 709,
+          "mock_reply_bytes": 85
+        },
+        "screen": {
+          "request_sha256": "8dac188270b8eb1a5aa4e31c3a03f8a57a5811035fe1af48a017b1997b75f0d1",
+          "wire_bytes": 1371,
+          "content_bytes": 878,
+          "mock_reply_bytes": 23
+        },
+        "read": {
+          "request_sha256": "66fc66c7671cb81e34dadfbb2cd2658a32427081adafe034fe25f464752903d9",
+          "wire_bytes": 3372,
+          "content_bytes": 2073,
+          "mock_reply_bytes": 633
+        },
+        "write": {
+          "request_sha256": "f2983d1b26e5a02cd6172a7e5996772ac6a082e47085903d87ed997a37303b71",
+          "wire_bytes": 3426,
+          "content_bytes": 2585,
+          "mock_reply_bytes": 329
+        },
+        "local": {
+          "request_sha256": "bfff016bce5c8c8a3af40782ece0d470a793038cf99082f0518fafbc9a2f47e3",
+          "wire_bytes": 2887,
+          "content_bytes": 2179,
+          "mock_reply_bytes": 31
+        },
+        "whole": {
+          "request_sha256": "5b7f68c416979e5e9d1694b62e15d4f9c202499b33d2539cc28f9918b689b44a",
+          "wire_bytes": 3868,
+          "content_bytes": 2886,
+          "mock_reply_bytes": 69
+        }
+      },
+      "totals": {
+        "wire_bytes": 16207,
+        "content_bytes": 11310,
+        "mock_reply_bytes": 1170
+      }
+    },
+    "r1": {
+      "summary": "delivered",
+      "reserved": 2944,
+      "sentences": 3,
+      "render_sha256": "12acf1f8834d419db668ef42eb7e128df7b63b14cc279ed5542493959698b301",
+      "stages": {
+        "plan": {
+          "request_sha256": "057f8b0615e4f39305d58edacdfd837cfc1f78a36c7ece653b8d4dcee3684a7c",
+          "wire_bytes": 1283,
+          "content_bytes": 709,
+          "mock_reply_bytes": 85
+        },
+        "screen": {
+          "request_sha256": "8dac188270b8eb1a5aa4e31c3a03f8a57a5811035fe1af48a017b1997b75f0d1",
+          "wire_bytes": 1371,
+          "content_bytes": 878,
+          "mock_reply_bytes": 23
+        },
+        "read": {
+          "request_sha256": "a98b74222d162ca079402ab3dcd164bc58d1fe3cc12ffd465aa5fbc25685a8bf",
+          "wire_bytes": 3288,
+          "content_bytes": 2071,
+          "mock_reply_bytes": 441
+        },
+        "write": {
+          "request_sha256": "75549a8f48ba932d119012c65bfa5965bf59251891efddba2808f0fd7e52bdb6",
+          "wire_bytes": 3210,
+          "content_bytes": 2393,
+          "mock_reply_bytes": 329
+        },
+        "local": {
+          "request_sha256": "bfff016bce5c8c8a3af40782ece0d470a793038cf99082f0518fafbc9a2f47e3",
+          "wire_bytes": 2887,
+          "content_bytes": 2179,
+          "mock_reply_bytes": 31
+        },
+        "whole": {
+          "request_sha256": "5b7f68c416979e5e9d1694b62e15d4f9c202499b33d2539cc28f9918b689b44a",
+          "wire_bytes": 3868,
+          "content_bytes": 2886,
+          "mock_reply_bytes": 69
+        }
+      },
+      "totals": {
+        "wire_bytes": 15907,
+        "content_bytes": 11116,
+        "mock_reply_bytes": 978
+      }
+    }
+  },
+  "conflict": {
+    "v3": {
+      "summary": "delivered",
+      "reserved": 3584,
+      "sentences": 4,
+      "render_sha256": "ad0e3ccf40cb44570fa1e700c30678156a6c8d9ac9c9ae564c21019b4013eb7e",
+      "stages": {
+        "plan": {
+          "request_sha256": "057f8b0615e4f39305d58edacdfd837cfc1f78a36c7ece653b8d4dcee3684a7c",
+          "wire_bytes": 1283,
+          "content_bytes": 709,
+          "mock_reply_bytes": 85
+        },
+        "screen": {
+          "request_sha256": "8dac188270b8eb1a5aa4e31c3a03f8a57a5811035fe1af48a017b1997b75f0d1",
+          "wire_bytes": 1371,
+          "content_bytes": 878,
+          "mock_reply_bytes": 23
+        },
+        "read": {
+          "request_sha256": "66fc66c7671cb81e34dadfbb2cd2658a32427081adafe034fe25f464752903d9",
+          "wire_bytes": 3372,
+          "content_bytes": 2073,
+          "mock_reply_bytes": 740
+        },
+        "supplement": {
+          "request_sha256": "f3319d0823a4ab38c650c515b7547d0952409ae59bb1f9448bafd591c1291a9f",
+          "wire_bytes": 2313,
+          "content_bytes": 1394,
+          "mock_reply_bytes": 225
+        },
+        "write": {
+          "request_sha256": "e4916c0e0c3ca278d8db0418a438c137dd2a1a4ffa0e1459d3a7b75d666a20f3",
+          "wire_bytes": 3894,
+          "content_bytes": 2998,
+          "mock_reply_bytes": 444
+        },
+        "local": {
+          "request_sha256": "aeed5a6e388edf0e05c459840b27df2f5e73242d1a65cb65932ce19b03c0db2a",
+          "wire_bytes": 3351,
+          "content_bytes": 2539,
+          "mock_reply_bytes": 41
+        },
+        "whole": {
+          "request_sha256": "e3d084a79a31242beaa898f96f1d7a92ee8c3346045d8617582e6730e561dfa8",
+          "wire_bytes": 4344,
+          "content_bytes": 3229,
+          "mock_reply_bytes": 81
+        }
+      },
+      "totals": {
+        "wire_bytes": 19928,
+        "content_bytes": 13820,
+        "mock_reply_bytes": 1639
+      }
+    },
+    "r1": {
+      "summary": "delivered",
+      "reserved": 3584,
+      "sentences": 4,
+      "render_sha256": "ad0e3ccf40cb44570fa1e700c30678156a6c8d9ac9c9ae564c21019b4013eb7e",
+      "stages": {
+        "plan": {
+          "request_sha256": "057f8b0615e4f39305d58edacdfd837cfc1f78a36c7ece653b8d4dcee3684a7c",
+          "wire_bytes": 1283,
+          "content_bytes": 709,
+          "mock_reply_bytes": 85
+        },
+        "screen": {
+          "request_sha256": "8dac188270b8eb1a5aa4e31c3a03f8a57a5811035fe1af48a017b1997b75f0d1",
+          "wire_bytes": 1371,
+          "content_bytes": 878,
+          "mock_reply_bytes": 23
+        },
+        "read": {
+          "request_sha256": "a98b74222d162ca079402ab3dcd164bc58d1fe3cc12ffd465aa5fbc25685a8bf",
+          "wire_bytes": 3288,
+          "content_bytes": 2071,
+          "mock_reply_bytes": 548
+        },
+        "supplement": {
+          "request_sha256": "03bc38fbdf7ff75dffc9b1bbef99cc5576e021ec2a62fd9a7feb28855662baaa",
+          "wire_bytes": 2229,
+          "content_bytes": 1392,
+          "mock_reply_bytes": 161
+        },
+        "write": {
+          "request_sha256": "98abf7028d7dd4fb335b58719ce8cc6ed3faa546a9e9fa4cdae55ace729da3e7",
+          "wire_bytes": 3606,
+          "content_bytes": 2742,
+          "mock_reply_bytes": 444
+        },
+        "local": {
+          "request_sha256": "aeed5a6e388edf0e05c459840b27df2f5e73242d1a65cb65932ce19b03c0db2a",
+          "wire_bytes": 3351,
+          "content_bytes": 2539,
+          "mock_reply_bytes": 41
+        },
+        "whole": {
+          "request_sha256": "e3d084a79a31242beaa898f96f1d7a92ee8c3346045d8617582e6730e561dfa8",
+          "wire_bytes": 4344,
+          "content_bytes": 3229,
+          "mock_reply_bytes": 81
+        }
+      },
+      "totals": {
+        "wire_bytes": 19472,
+        "content_bytes": 13560,
+        "mock_reply_bytes": 1383
+      }
+    }
+  }
+}
