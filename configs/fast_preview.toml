@@ -1,0 +1,6 @@
+# Research opt-in. Change only the cue in an already allocated Fast v3 Screen slot.
+extends = "fast_v3.toml"
+name = "competition-fast-preview"
+
+[fast]
+preview = "facet_gain"

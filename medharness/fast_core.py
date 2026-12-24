@@ -159,6 +159,9 @@ def _screen(h, s, budget, facets):
     start = time.time()
     keys, ranks = evidence.frontier(s, [*facets.values(), *s.plan['queries']])
     menu, links = evidence.menu(s, keys)
+    if h.cfg['fast'].get('preview') == 'facet_gain':
+        from .fast_preview import project
+        menu = project(s.docs, menu, links, facets.values())
     s.log('fast_frontier', start, pool=len(ranks), reports=links, ranks={k:ranks[k] for k in links.values()})
     if not menu:
         raise Stop('no_readable_reports')
@@ -359,6 +362,7 @@ def _admit(s, budget, draft, cards, src, aliases):
 def run(h, qid, question, *, backend=None):
     """Harness.run delegates here for an enabled config. No state shared across questions."""
     cfg = h.cfg
+    require(cfg['fast'].get('preview', 'original') in ('original', 'facet_gain'), 'unknown preview mode')
     overlap = cfg['fast'].get('reader_overlap', 'reject')
     require(overlap in ('reject', 'result_first'), 'unknown Reader overlap policy')
     require(overlap == 'reject' or cfg['fast'].get('whole') == 'keyed', 'requires keyed Whole')
