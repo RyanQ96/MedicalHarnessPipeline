@@ -1,0 +1,169 @@
+"""Opt-in batch execution. One resource owner, short-lived question views, no global meter."""
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+from copy import copy, deepcopy
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import time
+
+from medharness import export, full_writer
+from .dispatch import Broker, Fault, GPT, LocalPair, QWEN, check, encode
+from .metrics import digest, replay
+from .runtime.llm import LLM
+from .runtime.pipeline import Harness
+
+
+def limits(workers=6, qwen=6, verifier=4, queue=32, wait_s=900, budget=200):
+    for value, low, high in [(workers, 1, 64), (qwen, 1, 64), (verifier, 1, 64),
+                             (queue, 0, 256), (wait_s, 1, 3600), (budget, 1, 200)]:
+        check(type(value) is int and low <= value <= high, 'invalid_limit')
+    return dict(workers=workers, queue=queue, wait_s=wait_s, budget=budget,
+                **{QWEN: qwen, GPT: verifier})
+
+
+def validate(cfg, pairs, caps):
+    check(caps == limits(caps['workers'], caps[QWEN], caps[GPT], caps['queue'],
+                         caps['wait_s'], caps['budget']), 'invalid_limits')
+    check(pairs and len(pairs) <= 10000, 'empty_or_oversized_batch')
+    ids = set()
+    for qid, text in pairs:
+        check(isinstance(qid, str) and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}', qid)
+              and qid not in ids and isinstance(text, str) and text.strip(), 'bad_question')
+        ids.add(qid)
+    check(not cfg.get('fast', {}).get('enabled'), 'unsupported_fast_path')
+    check(cfg['llm']['model'] == QWEN and cfg['verifier']['model'] == GPT, 'bad_pair')
+    check(cfg.get('full_writer', {}).get('outcome_map', 'off') == 'off', 'no_shared_tickets')
+    for section in cfg.values():
+        if isinstance(section, dict) and section is not cfg.get('run'):
+            for k in ('workers', 'paper_workers'):
+                check(type(section.get(k, 1)) is int and 1 <= section.get(k, 1) <= 16, 'inner_workers')
+
+
+def run_one(base, qid, text, dispatch):
+    h = copy(base)  # share Tantivy, locked DenseIndex and locked CrossEncoder, never the mutable state
+    h.cfg = deepcopy(base.cfg)
+    for role in ('llm', 'verifier'):
+        h.cfg[role]['dispatch'] = dispatch
+    h.llm = LLM(**h.cfg['llm'])
+    option = h.cfg.get('full_writer', {})
+    enabled = option.get('enabled') is True
+    if enabled:
+        # Harness.run calls deliver as its final operation, without a backend argument.
+        # Defer just that operation so we can use deliver's documented backend seam.
+        h.cfg['full_writer'] = dict(option, enabled=False)
+    state = h.run(qid, text)
+    check((state.qid, state.question) == (qid, text), 'wrong_state')
+    if enabled:
+        h.cfg['full_writer'] = option
+
+        # deliver logs the Writer request digest but rebuilds usage from scratch.
+        # Reattach the exact ticket, without ever matching by token count or finish order.
+        writer_calls = []
+
+        def writer(tag, raw):
+            value, usage = dispatch(tag, raw)
+            writer_calls.append((tag, sha256(raw).hexdigest(), usage))
+            return dict(usage, value=value)
+
+        full_writer.deliver(h, state, backend=writer)
+        events = [e for e in state.events if e['stage'].startswith('full_writer_') and e.get('usage')]
+        check(len(events) == len(writer_calls), 'writer_call_count')
+        for event, (tag, request_hash, usage) in zip(events, writer_calls, strict=True):
+            check(event['stage'] == 'full_writer_' + tag and event['request_sha256'] == request_hash
+                  and all(event['usage'][k] == usage[k] for k in ('model', 'prompt', 'completion')),
+                  'writer_receipt_mismatch')
+            event['usage']['ticket'] = usage['ticket']
+    return state
+
+
+def render(state, cfg):
+    # check_revision.valid=False is a scientific rejection, not a failed transport.
+    check(not any(e.get('error') or e.get('verifier_unavailable')
+                  or (e['stage'].startswith('full_writer_') and e.get('valid') is False)
+                  for e in state.events), 'event_error')
+    if cfg.get('full_writer', {}).get('enabled') is True:
+        check(state.events and state.events[-1]['stage'] == 'full_writer'
+              and state.events[-1]['fallback'] is False, 'writer_fallback')
+    row = export.render(state, cfg['team_id'], cfg['submission_id'],
+                        cfg.get('export', {}).get('citation_field', 'record_id'))
+    check(state.answer and all(a['text'].strip() and a['spans'] for a in state.answer)
+          and row['references'] and not export.verbatim_issues(state)
+          and not export.audit([row])['warnings'], 'invalid_export')
+    return row
+
+
+def save_lines(path, rows):
+    with path.open('x', encoding='utf-8') as f:
+        for row in rows:
+            f.write(encode(row) + '\n')
+
+
+def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, runner_start=None,
+            external_start=False):
+    if runner_start is None:
+        runner_start = time.monotonic()
+    origin = runner_start if origin is None else origin
+    check(0 < origin <= runner_start <= time.monotonic(), 'invalid_clock')
+    validate(cfg, pairs, caps)
+    out = Path(out)
+    out.mkdir(mode=0o700, parents=True, exist_ok=False)
+    (out / 'traces').mkdir()
+    mode = 'local_pair' if type(backend) is LocalPair and factory is Harness else 'synthetic'
+    results = [None] * len(pairs)
+    with (out / 'requests.jsonl').open('x', encoding='utf-8') as handle:
+        broker = Broker(backend, handle, caps, origin)
+        try:
+            base = factory(cfg)
+        except Exception as exc:
+            broker.fatal = 'startup_' + type(exc).__name__
+            base = None
+
+        def one(slot):
+            qid, text = pairs[slot]
+            detail = dict(qid=qid, slot=slot, start_s=broker.now(), error=None)
+            dispatch = broker.bind(qid)
+            try:
+                check(not broker.fatal, 'batch_stopped')
+                state = run_one(base, qid, text, dispatch)
+                broker.verify(qid, state.events)
+                row = render(state, cfg)
+                trace = dict(state.to_json(), cost=state.cost(), verbatim_issues=[])
+                save_lines(out / 'traces' / f'{qid}.json', [trace])
+            except Exception as exc:
+                detail['error'] = str(exc) if isinstance(exc, Fault) else type(exc).__name__
+            finally:
+                detail['error'] = broker.close(qid) or detail['error']
+            if detail['error']:
+                row = export.empty_row(qid, text, cfg['team_id'], cfg['submission_id'])
+            detail.update(end_s=broker.now(), attempts=broker.counts[qid])
+            return row, detail
+
+        # Only workers live futures; refill on completion, not in input order.
+        with ThreadPoolExecutor(max_workers=caps['workers']) as pool:
+            pending = {}
+            next_slot = 0
+            while pending or next_slot < len(pairs):
+                while next_slot < len(pairs) and len(pending) < caps['workers']:
+                    pending[pool.submit(one, next_slot)] = next_slot
+                    next_slot += 1
+                for future in wait(pending, return_when=FIRST_COMPLETED).done:
+                    results[pending.pop(future)] = future.result()
+    rows, questions = zip(*results)
+    check([(row['metadata']['info_need_id'], row['metadata']['info_need']) for row in rows]
+          == list(pairs), 'export_order')
+    check(not export.audit(rows)['warnings'], 'batch_export')
+    save_lines(out / 'answers.jsonl', rows)
+    save_lines(out / 'questions.jsonl', questions)
+    save_lines(out / 'errors.jsonl', (q for q in questions if q['error']))
+    meta = dict(batch=broker.batch, ids=[q for q, _ in pairs], limits=caps, mode=mode,
+                queue_peak=broker.queue_peak, fatal=broker.fatal, external_start=external_start,
+                pre_runner_s=runner_start - origin, config_sha256=sha256(encode(cfg).encode()).hexdigest(),
+                input_sha256=sha256(encode(pairs).encode()).hexdigest(),
+                digests={name: digest(out / name) for name in
+                         ('answers.jsonl', 'errors.jsonl', 'questions.jsonl', 'requests.jsonl')})
+    meta['batch_wall_s'] = broker.now()  # through all joins, final ordered exports and checksums
+    save_lines(out / 'batch.json', [meta])
+    result = replay(out)
+    save_lines(out / 'metrics.json', [result])
+    return result
