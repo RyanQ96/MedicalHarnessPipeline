@@ -187,6 +187,12 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([q['attempts'] for q in self.lines('questions.jsonl')], [2, 6, 7, 1, 1, 7])
         self.assertEqual([bool(r['sentences']) for r in self.lines('answers.jsonl')], [False] * 5 + [True])
         self.assertEqual(result['models'][QWEN]['unknown_usage'], 2)
+        # Exercise the real-mode admission predicate on a synthetic ledger ONLY.
+        meta = dict(self.lines('batch.json')[0], mode='local_pair', external_start=True)
+        gate = summarize(meta, self.lines('questions.jsonl'), self.lines('requests.jsonl'))
+        self.assertFalse(gate['clean'])
+        self.assertIs(gate['within_60s'], False)
+        self.assertEqual(gate['amortized_s'], result['batch_wall_s'])
 
     def test_budget_and_zero_denominator(self):
         r = self.run_fake(FakePair(), budget=1)

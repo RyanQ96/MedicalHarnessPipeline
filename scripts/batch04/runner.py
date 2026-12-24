@@ -8,7 +8,7 @@ import re
 import time
 
 from medharness import export, full_writer
-from .dispatch import Broker, Fault, GPT, LocalPair, QWEN, check, encode
+from .dispatch import Broker, Fault, GPT, LocalPair, QWEN, check, encode, fast_mode
 from .metrics import digest, replay
 from .runtime.llm import LLM
 from .runtime.pipeline import Harness
@@ -31,8 +31,14 @@ def validate(cfg, pairs, caps):
         check(isinstance(qid, str) and re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,126}', qid)
               and qid not in ids and isinstance(text, str) and text.strip(), 'bad_question')
         ids.add(qid)
-    check(not cfg.get('fast', {}).get('enabled'), 'unsupported_fast_path')
-    check(cfg['llm']['model'] == QWEN and cfg['verifier']['model'] == GPT, 'bad_pair')
+    check('team_id' in cfg and 'submission_id' in cfg, 'missing_export_metadata')
+    mode = fast_mode(cfg)
+    check(cfg['llm']['model'] == QWEN and (mode == 'qwen' or cfg['verifier']['model'] == GPT), 'bad_pair')
+    if mode:
+        check(not cfg.get('full_writer', {}).get('enabled') and not cfg.get('scope_synthesis')
+              and not cfg.get('reconsider') and not cfg.get('policy', {}).get('max_rounds')
+              and not cfg['llm'].get('thinking'), 'incompatible_fast_config')
+        check(mode == 'qwen' or cfg['verifier'].get('reasoning_effort') == 'low', 'expected_low')
     check(cfg.get('full_writer', {}).get('outcome_map', 'off') == 'off', 'no_shared_tickets')
     for section in cfg.values():
         if isinstance(section, dict) and section is not cfg.get('run'):
@@ -40,9 +46,43 @@ def validate(cfg, pairs, caps):
                 check(type(section.get(k, 1)) is int and 1 <= section.get(k, 1) <= 16, 'inner_workers')
 
 
+def fast_one(h, qid, text, dispatch):
+    calls = {}
+
+    def backend(stage, raw):
+        value, usage = dispatch('fast_' + stage, raw)
+        calls[stage] = (sha256(raw).hexdigest(), usage)
+        return dict(prompt=usage['prompt'], completion=usage['completion'], finish=usage['finish'], value=value)
+
+    state = h.run(qid, text, fast_backend=backend)
+    check((state.qid, state.question) == (qid, text), 'wrong_state')
+    summary = state.events[-1]
+    check(summary['stage'] == 'fast_summary' and summary['admission'] == fast_mode(h.cfg), 'wrong_fast_summary')
+    events = [e for e in state.events if e.get('attempt') and e.get('usage')]
+    check(len(events) == len(calls), 'fast_call_count')
+    for event in events:
+        attempt, usage = event['attempt'], event['usage']
+        stage = attempt['stage']
+        check(stage in calls and event['stage'] == 'fast_' + stage, 'unknown_fast_attempt')
+        request_hash, receipt = calls.pop(stage)
+        check(request_hash == attempt['request_sha256'] and all(
+            attempt[k] == usage[k] == receipt[k] for k in ('model', 'prompt', 'completion', 'finish')),
+            'fast_usage_mismatch')
+        usage['ticket'] = receipt['ticket']
+    if summary['status'] == 'delivered':
+        stages = [e['attempt']['stage'] for e in events]
+        check(stages in (['plan', 'screen', 'read', 'write', 'local', 'whole'],
+                         ['plan', 'screen', 'read', 'supplement', 'write', 'local', 'whole'])
+              and summary['attempts'] == len(events) and not summary['usage_unknown']
+              and summary['delivered'] and not summary['empty'], 'incomplete_fast_delivery')
+    return state
+
+
 def run_one(base, qid, text, dispatch):
     h = copy(base)  # share Tantivy, locked DenseIndex and locked CrossEncoder, never the mutable state
     h.cfg = deepcopy(base.cfg)
+    if fast_mode(h.cfg):
+        return fast_one(h, qid, text, dispatch)
     for role in ('llm', 'verifier'):
         h.cfg[role]['dispatch'] = dispatch
     h.llm = LLM(**h.cfg['llm'])
@@ -104,15 +144,24 @@ def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, run
     if runner_start is None:
         runner_start = time.monotonic()
     origin = runner_start if origin is None else origin
-    check(0 < origin <= runner_start <= time.monotonic(), 'invalid_clock')
+    check(0 < origin <= runner_start <= time.monotonic() and (not external_start or origin < runner_start),
+          'invalid_clock')
     validate(cfg, pairs, caps)
+    admission = fast_mode(cfg)
+    if admission:
+        from inspect import signature
+        check('fast_backend' in signature(factory.run).parameters, 'integrate_fast_core_first')
+        caps = dict(caps, budget=min(7, caps['budget']))
+        if admission == 'qwen':
+            caps[GPT] = 0
     out = Path(out)
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     (out / 'traces').mkdir()
     mode = 'local_pair' if type(backend) is LocalPair and factory is Harness else 'synthetic'
     results = [None] * len(pairs)
     with (out / 'requests.jsonl').open('x', encoding='utf-8') as handle:
-        broker = Broker(backend, handle, caps, origin)
+        broker = Broker(backend, handle, caps, origin, admission)
+        submitted = broker.now()  # all input rows are available before the one shared initialization
         try:
             base = factory(cfg)
         except Exception as exc:
@@ -121,11 +170,15 @@ def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, run
 
         def one(slot):
             qid, text = pairs[slot]
-            detail = dict(qid=qid, slot=slot, start_s=broker.now(), error=None)
+            detail = dict(qid=qid, slot=slot, submitted_s=submitted, start_s=broker.now(), error=None)
             dispatch = broker.bind(qid)
             try:
                 check(not broker.fatal, 'batch_stopped')
                 state = run_one(base, qid, text, dispatch)
+                if admission:
+                    summary = state.events[-1]
+                    detail.update(fast_status=summary['status'], incomplete=summary['incomplete'])
+                    check(summary['status'] == 'delivered', 'fast_' + summary['status'])
                 broker.verify(qid, state.events)
                 row = render(state, cfg)
                 trace = dict(state.to_json(), cost=state.cost(), verbatim_issues=[])
@@ -153,10 +206,14 @@ def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, run
     check([(row['metadata']['info_need_id'], row['metadata']['info_need']) for row in rows]
           == list(pairs), 'export_order')
     check(not export.audit(rows)['warnings'], 'batch_export')
-    save_lines(out / 'answers.jsonl', rows)
+    with (out / 'answers.jsonl').open('x', encoding='utf-8') as answers:
+        for row, q in zip(rows, questions, strict=True):
+            answers.write(encode(row) + '\n')
+            answers.flush()
+            q['delivered_s'] = broker.now()
     save_lines(out / 'questions.jsonl', questions)
     save_lines(out / 'errors.jsonl', (q for q in questions if q['error']))
-    meta = dict(batch=broker.batch, ids=[q for q, _ in pairs], limits=caps, mode=mode,
+    meta = dict(batch=broker.batch, ids=[q for q, _ in pairs], limits=caps, mode=mode, admission=admission,
                 queue_peak=broker.queue_peak, fatal=broker.fatal, external_start=external_start,
                 pre_runner_s=runner_start - origin, config_sha256=sha256(encode(cfg).encode()).hexdigest(),
                 input_sha256=sha256(encode(pairs).encode()).hexdigest(),
