@@ -8,8 +8,9 @@ import re
 import time
 
 from medharness import export, full_writer
-from .dispatch import Broker, Fault, GPT, LocalPair, QWEN, check, encode, fast_mode
-from .metrics import digest, replay
+from .dispatch import (Broker, Fault, GPT, LocalPair, PublicArchive, QWEN, check, encode,
+                       fast_mode, public_only, scrub)
+from .metrics import digest, replay, seal_public
 from .runtime.llm import LLM
 from .runtime.pipeline import Harness
 
@@ -160,7 +161,7 @@ def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, run
     mode = 'local_pair' if type(backend) is LocalPair and factory is Harness else 'synthetic'
     results = [None] * len(pairs)
     with (out / 'requests.jsonl').open('x', encoding='utf-8') as handle:
-        broker = Broker(backend, handle, caps, origin, admission)
+        broker = Broker(backend, handle, caps, origin, admission, archive=PublicArchive(out))
         submitted = broker.now()  # all input rows are available before the one shared initialization
         try:
             base = factory(cfg)
@@ -172,6 +173,7 @@ def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, run
             qid, text = pairs[slot]
             detail = dict(qid=qid, slot=slot, submitted_s=submitted, start_s=broker.now(), error=None)
             dispatch = broker.bind(qid)
+            state = None
             try:
                 check(not broker.fatal, 'batch_stopped')
                 state = run_one(base, qid, text, dispatch)
@@ -181,12 +183,25 @@ def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, run
                     check(summary['status'] == 'delivered', 'fast_' + summary['status'])
                 broker.verify(qid, state.events)
                 row = render(state, cfg)
-                trace = dict(state.to_json(), cost=state.cost(), verbatim_issues=[])
-                save_lines(out / 'traces' / f'{qid}.json', [trace])
             except Exception as exc:
                 detail['error'] = str(exc) if isinstance(exc, Fault) else type(exc).__name__
             finally:
                 detail['error'] = broker.close(qid) or detail['error']
+            # A legitimate abstention is still a complete state. Keep the original
+            # fast_summary last, never substitute the empty export for this trace.
+            trace = dict(qid=qid, events=[], state_known=False)
+            if state is not None and (state.qid, state.question) == (qid, text):
+                try:
+                    trace = dict(state.to_json(), cost=state.cost(),
+                                 verbatim_issues=export.verbatim_issues(state) if detail['error'] else [])
+                    if not public_only(trace):
+                        trace = dict(scrub(trace), state_known=False)
+                except (KeyError, TypeError, ValueError, RecursionError):
+                    trace = dict(qid=qid, events=[], state_known=False)
+            try:
+                save_lines(out / 'traces' / f'{qid}.json', [trace])
+            except (OSError, ValueError, TypeError, RecursionError) as exc:
+                detail['error'] = detail['error'] or type(exc).__name__
             if detail['error']:
                 row = export.empty_row(qid, text, cfg['team_id'], cfg['submission_id'])
             detail.update(end_s=broker.now(), attempts=broker.counts[qid])
@@ -219,6 +234,7 @@ def execute(cfg, pairs, out, caps, backend, *, factory=Harness, origin=None, run
                 input_sha256=sha256(encode(pairs).encode()).hexdigest(),
                 digests={name: digest(out / name) for name in
                          ('answers.jsonl', 'errors.jsonl', 'questions.jsonl', 'requests.jsonl')})
+    meta['public'] = seal_public(out, meta)
     meta['batch_wall_s'] = broker.now()  # through all joins, final ordered exports and checksums
     save_lines(out / 'batch.json', [meta])
     result = replay(out)

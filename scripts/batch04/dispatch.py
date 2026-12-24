@@ -142,9 +142,93 @@ def decode(ticket, body, receipt, record):
     return value, usage
 
 
+# Archival is a side channel, never a source of replies for live execution.
+# Singular public JSON values only: do not serialize Receipt, response envelopes,
+# headers, reasoning fields, exception messages, or unparsed/truncated prose.
+_PRIVATE_FIELD = re.compile(
+    r'^(?:reasoning(?!_effort$).*|analysis|hidden.*|thoughts?|think|thinking|chain_of_thought|'
+    r'choices|raw(?:_.*)?|.*headers?|authorization|.*credentials?|.*password|.*secret|.*api[_-]?key|'
+    r'(?:access[_-]?|refresh[_-]?|auth[_-]?)?token|cookie|set-cookie)$', re.I)
+_PRIVATE_TEXT = re.compile(
+    r'</?(?:think|analysis|reasoning|thought)|<\||<¦|\bBearer\s+\S+|\bsk-[\w-]{12,}|'
+    r'-----BEGIN [\w ]*PRIVATE KEY|://[^/\s]+:[^/\s]+@|'
+    r'''["'](?:analysis|thoughts?|thinking|token|choices)["']\s*:|'''
+    r'''(?:["']|\b)(?:reasoning(?:_content)?|hidden_thoughts?|chain_of_thought|'''
+    r'''authorization|api[_-]?key|password|access[_-]?token|credentials?|http_headers)["']?\s*[:=]''', re.I)
+
+
+def public_only(value):
+    if isinstance(value, dict):
+        return all(not _PRIVATE_FIELD.fullmatch(str(k)) and public_only(str(k)) and public_only(v)
+                   for k, v in value.items())
+    if isinstance(value, (list, tuple)):
+        return all(public_only(v) for v in value)
+    if isinstance(value, str):
+        return not _PRIVATE_TEXT.search(value)
+    return not isinstance(value, float) or math.isfinite(value)
+
+
+def scrub(value):
+    """For a state with a private field, preserve the remaining public diagnostics only."""
+    if isinstance(value, dict):
+        return {k: scrub(v) for k, v in value.items()
+                if not _PRIVATE_FIELD.fullmatch(str(k)) and public_only(str(k))}
+    if isinstance(value, (list, tuple)):
+        return [scrub(v) for v in value]
+    return value if public_only(value) else None
+
+
+class PublicArchive:
+    """Ticket indices are globally unique in this exclusive batch directory.
+
+    Write before POST and before releasing the ticket respectively. Absence is
+    explicit unknown at seal time, never a reason to repeat a model call.
+    """
+    def __init__(self, out):
+        self.root = out / 'public'
+        self.root.mkdir(mode=0o700)
+
+    def put(self, ticket, suffix, data):
+        path = self.root / f'{ticket.index:05d}.{suffix}'
+        temp = path.with_suffix(path.suffix + '.part')
+        with temp.open('xb') as stream:
+            stream.write(data)
+        temp.rename(path)
+
+    def request(self, ticket, raw, body):
+        try:
+            if (set(body) <= {'model', 'messages', 'seed', 'temperature', 'max_tokens', 'response_format',
+                              'chat_template_kwargs', 'reasoning_effort'}
+                    and all(set(m) == {'role', 'content'} and m['role'] in ('system', 'user', 'assistant')
+                            and isinstance(m['content'], str) for m in body['messages']) and public_only(body)):
+                self.put(ticket, 'request', raw)
+        except (OSError, ValueError, TypeError, KeyError, RecursionError):
+            pass  # no alternate destination; incomplete bytes fail the ledger hash
+
+    def response(self, ticket, receipt, error):
+        try:
+            if (receipt is None or receipt.ticket != ticket or receipt.status != 200
+                    or error in ('duplicate_response', 'wrong_model', 'wrong_ticket')):
+                return
+            reply = json.loads(receipt.payload, object_pairs_hook=_unique)
+            choice, = reply['choices']
+            msg = choice['message']
+            if (reply['model'] != ticket.model or msg.get('role') != 'assistant'
+                    or msg.get('refusal') or msg.get('tool_calls') or not isinstance(msg.get('content'), str)):
+                return
+            text = msg['content']
+            value = json.loads(text, object_pairs_hook=_unique)
+            if isinstance(value, (dict, list)) and public_only(value):
+                # Preserve public content field order and spelling, not the HTTP reply.
+                self.put(ticket, 'json', text.encode('utf-8'))
+        except (OSError, ValueError, TypeError, AttributeError, KeyError, RecursionError):
+            pass  # missing public JSON is unknown, not a fabricated empty verdict
+
+
 class Broker:
     """Per-model FIFO admission. No executor or unbounded request queue behind it."""
-    def __init__(self, backend, ledger, limits, origin, admission=None):
+    def __init__(self, backend, ledger, limits, origin, admission=None, archive=None):
+        self.archive = archive
         self.backend, self.ledger, self.limits, self.origin = backend, ledger, limits, origin
         self.admission = admission
         self.last_stage = {}
@@ -241,6 +325,7 @@ class Broker:
             self.log(ticket, 'submit')
         record = {}
         admitted = False
+        receipt = None
         error = None
         try:
             with self.cv:
@@ -263,6 +348,8 @@ class Broker:
                 admitted = True
                 self.peak[model] = max(self.peak[model], self.inflight[model])
                 self.log(ticket, 'dispatch')
+            if self.archive is not None:
+                self.archive.request(ticket, raw, body)
             receipt = self.backend(ticket, raw)
             result = decode(ticket, body, receipt, record)
             with self.cv:
@@ -283,6 +370,8 @@ class Broker:
                     self.fatal = error
             raise Fault(error) from exc
         finally:
+            if self.archive is not None and admitted:
+                self.archive.response(ticket, receipt, error)
             with self.cv:
                 if admitted:
                     self.inflight[model] -= 1
