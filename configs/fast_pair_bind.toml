@@ -1,0 +1,5 @@
+extends = "fast_r2_pair.toml"
+name = "competition-fast-pair-bind"
+
+[fast]
+pair_bind = true

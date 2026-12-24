@@ -282,6 +282,22 @@ def _sources(s, aliases, cards):
     return src
 
 
+def _bind_results(sentence, cards, src):
+    # _read already checked every U's result and context against one report.
+    groups = {}
+    for unit, card in cards.items():
+        report = src[card['result'][0]]['record_id']
+        groups.setdefault(report, []).append(unit)
+    if len(groups) == 1:
+        return sentence
+    # The union must cover whole arrays. A union per item would still mix reports.
+    paths = [seq(choice(units), min(4, len(units)), 1) for units in groups.values()]
+    return dict(anyOf=[
+        obj(role=choice(['result']), uses=dict(anyOf=paths), text=p.STR),
+        obj(role=choice(['relation']), uses=sentence['properties']['uses'], text=p.STR),
+    ])
+
+
 def _compose(s, budget, cards, src, *, facet_names=None):
     units = list(cards)
     sentence = obj(uses=seq(choice(cards), min(4, len(cards)), 1), text=p.STR)
@@ -293,6 +309,8 @@ def _compose(s, budget, cards, src, *, facet_names=None):
     if budget.h.cfg['fast'].get('writer_pair'):
         instruction = WRITE_PAIR
         sentence = obj(role=choice(['result', 'relation']), **sentence['properties'])
+        if budget.h.cfg['fast'].get('pair_bind'):
+            sentence = _bind_results(sentence, cards, src)
     draft = budget.ask('write', instruction, payload, obj(sentences=seq(sentence, MAX_ROWS, 1)))
     if draft is None:
         if facet_names is not None:
@@ -443,6 +461,8 @@ def run(h, qid, question, *, backend=None):
     overlap = cfg['fast'].get('reader_overlap', 'reject')
     pointers = cfg['fast'].get('reader_pointers', False)
     pair = cfg['fast'].get('writer_pair', False)
+    bind = cfg['fast'].get('pair_bind', False)
+    require(type(bind) is bool and (not bind or pair), 'pair_bind requires writer_pair')
     require(type(pair) is bool and (not pair or pointers), 'writer_pair requires Fast R2')
     require(type(pointers) is bool and (not pointers or overlap == 'result_first'),
             'reader_pointers requires Fast V3')
