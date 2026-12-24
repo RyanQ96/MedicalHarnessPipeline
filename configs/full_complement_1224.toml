@@ -1,0 +1,5 @@
+extends = "full_quality_1224.toml"
+name = "full-complement-1224"
+
+[scope_synthesis]
+offer_complement = true

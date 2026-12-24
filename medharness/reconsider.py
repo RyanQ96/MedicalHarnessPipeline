@@ -101,10 +101,14 @@ def menu(h, s):
                 if v["reason"].strip()}
 
     vetoed = flagged("scope_revision") & flagged("scope_appeal")
+    # A declined optional fill cannot turn into an extra recheck or displace an old one.
+    complement = None
+    if h.cfg.get("scope_synthesis", {}).get("offer_complement") is True:
+        complement = stages.get("scope_merge", {}).get("complement", {}).get("candidate")
     actions = {STOP: {}}
     if len(s.answer) < h.cfg["focus"]["max_sentences"]:
         for k, row in pool.items():
-            if k not in p.get("eligible", []) or row in s.answer or len(synth.keys(s, row)) != 1:
+            if k == complement or k not in p.get("eligible", []) or row in s.answer or len(synth.keys(s, row)) != 1:
                 continue
             key, = synth.keys(s, row)
             doc = s.docs[key]

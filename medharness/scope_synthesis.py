@@ -436,6 +436,12 @@ def finish(h, s, shared, view):
     out = _call(s, h.llm, "scope_pick", _SELECT, presentation(s, shared, view), schema, 380)
     picked = out.get("ids", [])
     selected = preserve(picked, facets, pool, limit)
+    complement = None
+    if h.cfg.get("scope_synthesis", {}).get("offer_complement") is True:
+        from . import scope_complement
+        complement = scope_complement.choose(h, s, shared, picked, selected, limit)
+        if complement["candidate"]:
+            selected = selected + [complement["candidate"]]
     proposals = {i: dict(text=pool[i]["text"], reports=[
         metadata(s, key, shared[1]) for key in keys(s, pool[i])]) for i in selected}
     # Recheck the proposed revision against the request. Only an explicit scope
@@ -444,6 +450,7 @@ def finish(h, s, shared, view):
                      _PRUNE_SCHEMA, 540)
     blocked = {r["id"] for r in findings.get("violations", []) if r["reason"].strip()}
     blocked.intersection_update(selected)
+    challenged = blocked.copy()
     # Preserve can nominate a facet witness that the picker never requested.
     # Clearing an objection is not a positive selection of that candidate.
     guarded = h.cfg.get("scope_synthesis", {}).get("guard_challenged_fills") is True
@@ -461,6 +468,9 @@ def finish(h, s, shared, view):
         # Use the same effective block set for selection and the all-blocked fallback.
         audit["withheld_fills"] = [i for i in selected if i in challenged_fills and i not in blocked]
         blocked.update(challenged_fills)
+    if complement is not None:
+        scope_complement.protect(complement, findings, challenged, blocked)
+        audit["complement"] = complement
     safe = [i for i in selected if i not in blocked]
     if safe:
         selected = safe
