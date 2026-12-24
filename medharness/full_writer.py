@@ -197,6 +197,10 @@ def deliver(harness, state, *, backend=None, shared_write=None):
         require(type(relation_mode) is bool, 'invalid relation switch')
         bind_summary = option.get('relation_completion', False)
         require(type(bind_summary) is bool, 'invalid relation completion switch')
+        fidelity = option.get('comparison_fidelity', False)
+        if type(fidelity) is not bool or (fidelity and not bind_summary):
+            summary['reason'] = 'fidelity_requires_relation_completion'
+            return
         if relation_mode and bind_summary:
             summary['reason'] = 'conflicting_relation_modes'
             return
@@ -274,10 +278,13 @@ def deliver(harness, state, *, backend=None, shared_write=None):
                 decision = ask('complete', *relation_completion.request(payload, rows, plan))
                 rows, summary['relation_completion'] = relation_completion.apply(rows, plan, decision)
             else:
+                if fidelity:
+                    summary['comparison_fidelity'] = True
                 revised = ask('complete', *comparison_completion.request(
                     payload['question'], payload['sources'], rows,
                     preserve=summary['revision'] == 'preserve_comparisons',
-                    explicit=summary['revision'] == 'preserve_explicit'))
+                    explicit=summary['revision'] == 'preserve_explicit',
+                    comparison_fidelity=fidelity))
                 rows = comparison_completion.apply(rows, revised)
         proposed = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']]) for s in rows]
         summary['candidate'] = proposed

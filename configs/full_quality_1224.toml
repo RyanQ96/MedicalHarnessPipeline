@@ -1,0 +1,14 @@
+extends = "w15_recheck.toml"
+name = "full-quality-1224"
+
+[scope_synthesis]
+complementary = true
+guard_challenged_fills = true
+
+[full_writer]
+enabled = true
+order = "uses_first"
+revision = "preserve_explicit"
+outcome_map = "off"
+relation_completion = true
+comparison_fidelity = true
