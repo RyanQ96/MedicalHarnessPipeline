@@ -1,5 +1,22 @@
 # 09 | A100 SGLang 合成容量试验（默认离线）
 
+## 首选短筛查（独立入口，非全链前置条件）
+
+00 可在冻结批结束并确认独占后选择是否做；**筛查和下方长试验都不是 Fast 全链的必经步骤**。只跑一个 Qwen 服务、一个 cap，默认不启动。CPU 核对（树根）：
+
+```sh
+python3 -IBS tools/serve_capacity_09/screen.py --cap 2
+python3 -IBS tools/serve_capacity_09/test_screen.py -v
+~/.conda/envs/sglang/bin/python -IBS tools/serve_capacity_09/screen.py --audit-tokens
+```
+
+- 安全首档 cap 2/10：1 短热身 → 4 短单路 → 4 短双路 → 1 长热身 → 2 长双路，**12 个请求含热身**。有余量依据时可单独选择 cap 4/20，同样前缀再加 8 短四路，**一次启动共 20 个请求含热身**。不重复启动 2 和 4，不自动升级，均无重试。计数指探针发起的 chat 请求，不含 guard 的 GET 或 SGLang 内部初始化。默认保留 2048 MiB 最低空闲和所有 guard/服务身份、配置、使用量、grammar、关闭及封存校验。
+- 仅 CPU `tokenizers 0.23.2`，pin `5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42`，对实际种子生成的所有 user 文本计数，无截断、无 padding、无 special tokens。两档短输入 **569–572** tokens（9/17 条）、长输入 **12059–12060**（各 3 条）；另留 256 个模板 token 仍在计划内。长版 cap4 全 241 条也已离线核对：短 567–573、中 2755–2761、长 12056–12061、edge 29059。**256 是预留，不是实测模板开销**；仍以运行时带 chat template 的 usage 为准，超限停。短版执行前自动再核 tokenizer 和范围。
+- 仅未来：满足下方相同资源/授权条件后，使用 `~/MedicalHarness/.venv/bin/python -IB tools/serve_capacity_09/screen.py` 显式追加 `--cap 2 --execute-screen --confirm-exclusive 00-cleared-qwen-screen-2`。一次启动选择 4 时两处 2 同换为 4，需再次确认 4 档配额。长版确认串不能启动短版，反之亦然。`screen` 是小样本分组，`steady` 为空。短输入每档必须在调度器采样中看到相应批宽，否则停止，不把 HTTP 重叠判为成功。双长仅检查适配、记录批宽，不保证能同时 decode。
+- 筛查只看实际 cap、语法/停止、空闲、批宽、单次墙钟、有效 rps、tok/s、p50 和 TTFT；同形短输入比较 `rps_vs_width_1`，宽度首次 JIT、填充和排空也在内。**不报 P95 或稳定吞吐**，不证明 32K 边界、4 长同驻留、持续负载、跨模型、与 MedCPT 同跑、评测质量、业务请求数或 ≤60 秒/题。需要这些证据再单独安排对应验证；不要仅因小样本批宽观测不足就自动复跑。
+
+## 后续可选长试验（`probe.py`，非默认启动）
+
 交给 00。只动服务配置，不改业务调用、跨题并行、模型、模板策略或现有 guard。**没有 GPU 结果。** 首选 Qwen 单服务在 0 号卡，一次启动固定 `--max-running-requests 4 --max-mamba-cache-size 20`，在同一进程里依次给 1、2、4 条客户端流。1 是相同资源配置下的串行控制，**不是**旧 1/8 服务；要隔离静态池变化需另行批准 `--cap 1`。第一步若只需最小变更则为 2/10。保留 GPT 单独在 1 号卡的配置，不把它和 Qwen 塞到一张卡。可由 00 在独立授权的两张空卡上分别启动两角色，互不借用已有服务；该探针不执行 Local/Whole 或 MedCPT。单 Qwen + 另一卡 MedCPT 的端到端成本仍计两卡。
 
 ## 现在可做（仅 CPU）
@@ -40,7 +57,7 @@ python3 -IBS tools/serve_capacity_09/probe.py --role qwen --cap 4
 
 ## 读数和放行
 
-- 固定颜色词合成、早期不同随机种子，避免复用长前缀。非 Dev A 分布估计。单流先验短/中/长/近上限，再逐档一轮同宽预热和 24 个闭环请求（4 档一次共 216 个计时 + 25 个预热/检查）。短/中/长/edge 分别约 512/2700/12000/29000 词；用服务实际 usage 验 prompt 在 450–1024/2500–3200/11000–13500/27000–31000 tokens。输出预算 768 已计入所有 lane；预留至少 1024 池空间。输入范围是设计值，非 tokenizer 预先实测；越界即停。1/2 宽做同质长输入；4/8 宽仅 1 条长 lane + 其余短，最坏分别 19644/26812；8 中为 31744；edge 仅串行。**不声称 4/8 条长请求能同时驻留**。
+- 固定颜色词合成、早期不同随机种子，避免复用长前缀。非 Dev A 分布估计。单流先验短/中/长/近上限，再逐档一轮同宽预热和 24 个闭环请求（4 档一次共 216 个计时 + 25 个预热/检查）。短/中/长/edge 分别约 512/2700/12000/29000 词；用服务实际 usage 验 prompt 在 450–1024/2500–3200/11000–13500/27000–31000 tokens。输出预算 768 已计入所有 lane；预留至少 1024 池空间。输入范围是设计值（上述 CPU 实测仅覆盖指定 Qwen 原文，未测封装后长度或 GPT）；越界即停。1/2 宽做同质长输入；4/8 宽仅 1 条长 lane + 其余短，最坏分别 19644/26812；8 中为 31744；edge 仅串行。**不声称 4/8 条长请求能同时驻留**。
 - `entrypoints/openai/{protocol.py,serving_chat.py}`：流式 chat，严格 `json_schema`，Qwen thinking off、GPT low。仅验证公开 JSON 对象、64 个整数枚举、无重复键、`stop`、usage 和 `[DONE]`；独立计 `exact`（复述一致度，不是科学质量）。无原始响应、推理内容、日志或业务题落盘。`ttft_s` 是第一个带正 completion 计数的 SSE choice 到达时间（客户端代理量，含排队/流式缓冲），`visible_s` 是首个非空公开 content；不冒充内核 TTFT。
 - `cold_s`、`warm`、`steady`、总 `elapsed_s` 分开。比较同长度 `valid_rps`、`rps_vs_width_1`、prompt/completion tok/s、延迟与 TTFT p50/p95（nearest rank，24 个样本仅筛选）；整档 wall 含填充、排空及失败，`all_lanes_active` 另给最后一条 lane 起到首条结束期间的完成率，不等于服务实际 batch。`managers/scheduler_components/metrics_reporter.py:926-957` 的 decode `len(batch.reqs)` 默认每 40 步抽样，`decode_batch_hist` 为观测分布，未命中不宣称成功；混合组不算相对同质加速。检查 `errors`、`alarm`、`sampled_min_free_MiB`、各档完整性及 exact 回退。若短/中吞吐无提升或尾延迟/正确性恶化，不推广；保存较低通过档，再由 00 做相同负载复验。该试验不定义生产默认值。
 - 这里只量合成请求，不是题目。**不能从请求吞吐、旧 B200 数字或并行倍数推断 ≤60 秒/题**。由 00 在真实分布式全链上另算从整批启动到全量有效导出墙钟 / 全部题数，报告冷启动、单题 latency、硬件/GPU 成本、失败回退、质量与冲突检出，不能丢弃失败题缩小分母。

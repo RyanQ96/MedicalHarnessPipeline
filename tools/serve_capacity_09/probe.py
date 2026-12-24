@@ -224,8 +224,9 @@ def summary(rows, wall):
     for key in ('latency_s', 'ttft_s', 'visible_s', 'prompt', 'completion'):
         values = sorted(r[key] for r in good)
         if values:
+            quantiles = (50, 95) if len(values) >= 20 else (50,)
             out[key] = {f'p{q}': values[math.ceil(q * len(values) / 100) - 1]
-                        for q in (50, 95)}
+                        for q in quantiles}
     return out
 
 
@@ -321,6 +322,19 @@ def stage(server, obs, lanes, count, seed, report, send=request):
     server.validate()
 
 
+def cases(spec):
+    """Each tuple is (output group, lanes, request count, first seed)."""
+    if 'screen' in spec:
+        for case in spec['screen']:
+            yield case['group'], case['lanes'], case['requests'], case['seed']
+        return
+    for shape in SHAPES:
+        yield 'warm', [shape], 1, -1
+    for i, lanes in enumerate(workload(spec['cap'])):
+        yield 'warm', lanes, len(lanes), -1000 * (i + 1)
+        yield 'steady', lanes, COUNT, 1000 * i
+
+
 def experiment(guard, server, obs, spec, report):
     floor = spec['min_free_MiB']
     with contextlib.redirect_stdout(None):  # suppress startup tail even on failure
@@ -341,15 +355,17 @@ def experiment(guard, server, obs, spec, report):
     thread = threading.Thread(target=monitor)
     thread.start()
     try:
-        for shape in SHAPES:
-            stage(server, obs, [shape], 1, -1, report['warm'])
-        for i, lanes in enumerate(workload(spec['cap'])):
-            stage(server, obs, lanes, len(lanes), -1000 * (i + 1), report['warm'])
-            stage(server, obs, lanes, COUNT, 1000 * i, report['steady'])
-            row = report['steady'][-1]
+        for group, lanes, count, seed in cases(spec):
+            results = report.setdefault(group, [])
+            stage(server, obs, lanes, count, seed, results)
+            if group == 'warm':
+                obs.sample(guard, server, floor)
+                continue
+            row = results[-1]
             if len(set(lanes)) == 1:
-                baseline = next(r for r in report['steady'] if r['lanes'] == [lanes[0]])
-                row['rps_vs_width_1'] = row['valid_rps'] / baseline['valid_rps']
+                baseline = next((r for r in results if r['lanes'] == [lanes[0]]), None)
+                if baseline is not None:
+                    row['rps_vs_width_1'] = row['valid_rps'] / baseline['valid_rps']
             # Do not escalate merely because HTTP clients overlapped. Mixed or
             # long batches may serialize prefill; their evidence stays separate.
             if lanes[0] in ('short', 'medium'):
