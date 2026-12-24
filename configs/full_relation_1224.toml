@@ -1,0 +1,4 @@
+extends = "full_quality_1224.toml"
+
+[full_writer]
+relation_recovery = true

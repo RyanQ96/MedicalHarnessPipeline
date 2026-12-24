@@ -579,6 +579,9 @@ class Harness:
         if self.cfg.get('full_writer', {}).get('enabled') is True:
             from .full_writer import deliver
             deliver(self, state, shared_write=shared_write)
+            if self.cfg["full_writer"].get("relation_recovery") is True:
+                from . import full_relation
+                full_relation.append(self, state)
         return state
 
     def finish_initial(self, s, acquired):
