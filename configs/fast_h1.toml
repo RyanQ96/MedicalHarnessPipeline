@@ -1,0 +1,6 @@
+# Opt-in. Preserve the initial Screen selection, then try one complete abstract.
+extends = "fast_v3.toml"
+name = "competition-fast-h1"
+
+[fast]
+reader_headroom = true

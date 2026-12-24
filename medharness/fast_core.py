@@ -186,6 +186,14 @@ def _read(h, s, budget, facets, keys, aliases, cards, query=None, *, challenge_c
     start = time.time()
     reports, visible, sizes = evidence.window(h, s, keys, [query] if extra else list(facets.values()),
                                                aliases, supplement=extra)
+    prompt = READ + ('\nReturn up to two observations addressing the gap.' if extra else
+                     '\nReturn at most eight observations. ' + GAP)
+    if not extra and h.cfg['fast'].get('reader_headroom') is True:
+        from . import fast_headroom
+        reports, visible, sizes = fast_headroom.extend(
+            h, s, keys, aliases, reports, visible, sizes, prompt, facets)
+        if sizes['headroom']['added'] is not None:
+            keys = [*keys, sizes['headroom']['added']]
     s.log('fast_window', start, supplement=extra, keys=keys, visible=visible, **sizes)
     if not reports:
         return []
@@ -196,8 +204,6 @@ def _read(h, s, budget, facets, keys, aliases, cards, query=None, *, challenge_c
     if not extra:
         schema = obj(**schema['properties'], search=seq(obj(kind=choice(['missing', 'conflict']),
                      facet=choice(facets), need=p.STR, query=p.STR), 1))
-    prompt = READ + ('\nReturn up to two observations addressing the gap.' if extra else
-                     '\nReturn at most eight observations. ' + GAP)
     payload = dict(question=s.question, facets=facets, reports=reports)
     if extra:
         payload['gap'] = query
@@ -360,6 +366,9 @@ def run(h, qid, question, *, backend=None):
     """Harness.run delegates here for an enabled config. No state shared across questions."""
     cfg = h.cfg
     overlap = cfg['fast'].get('reader_overlap', 'reject')
+    headroom = cfg['fast'].get('reader_headroom', False)
+    require(type(headroom) is bool and (not headroom or overlap == 'result_first'),
+            'headroom requires fast v3')
     require(overlap in ('reject', 'result_first'), 'unknown Reader overlap policy')
     require(overlap == 'reject' or cfg['fast'].get('whole') == 'keyed', 'requires keyed Whole')
     require(cfg['fast'].get('admission') in ('qwen', 'gpt'), 'unknown fast verifier')
