@@ -1,0 +1,20 @@
+# R1 | Named Reader observations
+
+Parent 523c21f99fefdff1cc092b1761efbad7b5191bb3. Freeze before coding or tests. Offline, fabricated inventory records only. No external inputs, retrieval engines, services, model, tokenizer, evaluation or deployment.
+
+## One change
+
+Use configs/fast_r1.toml extending fast_v3.toml. Absent or false fast.reader_compact preserves V3. Accept true only with V3 result-first overlap handling and keyed Whole. Replace each observation on both reads with the ordered required JSON object facet, result, context, text. Forbid extra properties and keep the existing facet and line enums, result and context counts and card limits. Describe these named fields in the Reader instruction. Put the comparison, measured outcome and relevant arm mapping in a concise stand-alone sentence, with period, units and uncertainty when supported. Keep distinct findings separate. No replacement labels or invented values. Preserve the raw response for audit and project validated fields in schema order. Writer sees id followed by these four fields. No changes to WRITE.
+
+Preserve the same public interfaces, Plan, Screen, first and supplementary windows, sources, challenge query and trigger logic, alternatives, per-sentence and whole-answer checks, ordered export and stage limits. Keep the raw pre-normalization challenge population. Only the existing V3 same-report overlap can remove an edge. Drop blanks and retain exact object equality on the entire represented observation. Separate statements with the same address must survive. When two observations differ only in removed labels they are now indistinguishable and can merge. Expose this loss in tests, do not guess a replacement label. A shared address or retained number is insufficient to infer the intended comparison.
+
+## Fixed checks
+
+1. Before product edits, capture original request and render hashes with deterministic inventory fixtures through Harness.run and an in-memory backend, including the optional conflict read. Verify the absent and explicitly false options against that baseline. No real retrieval or POST.
+2. Independently compare both request schemas and payloads. Plan, Screen, original report/line bytes, search shape and order, address constraints, caps and serialization outside the intervention must remain identical. With equivalent synthetic observations and drafts, Local, Whole and render must match and the Writer input delta must equal removal of two fields. Report serialization byte counts separately from actual tokens or time.
+3. Exercise paired arms, unit and timing links, uncertainty, two distinct measurements at one address, conflicts and missing sides, mixed reports, duplicate and overlapping IDs, empty or extra fields and invalid responses. Include a collision with only the gone labels distinguishing the reports of the findings. Reject incomplete votes and test an alternative, a static failure, Local rejection, Whole rejection and unsafe residual. Preserve citations and article excerpts. Show a semantic counterexample which structural checks alone cannot resolve.
+4. Normal maxima in stage order are 288, 224, 1088, 832, 320 and 192. The optional supplemental read costs at most 640. Preserve 6 calls / 2944 completion tokens, 7 / 3584 with supplement, and the existing message-byte and 32768 context gate. Fewer answers, early failures or skipped checks cannot count as a benefit.
+
+## Stop conditions
+
+Stop if requiring a change to a non-Reader stage, weaker evidence/admission, greater budget, different search policy, silent reconstruction of labels or access to any external data. Report any representational collision and possible propagation to later IDs. A positive CPU result establishes implementation compatibility only. To establish a benefit later requires separately authorized paired measurements of completeness, missing claims, misbinding, conflict retention, fallbacks, empties, token use and whole-batch throughput with failed questions included. No such test is authorized here.
