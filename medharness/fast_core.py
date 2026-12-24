@@ -169,7 +169,19 @@ def _screen(h, s, budget, facets):
     return list(dict.fromkeys(links[k] for k in result['reports']))
 
 
-def _read(h, s, budget, facets, keys, aliases, cards, query=None):
+def _attach(cards, obs, reports):
+    path = obs['result'] + obs['context']
+    if len(set(path)) != len(path) or len(reports) != 1:
+        return 'mixed_or_repeated'
+    if not all(obs[k].strip() for k in ('text', 'outcome', 'comparison')):
+        return 'blank'
+    if any(obs == {k:c[k] for k in obs} for c in cards):
+        return 'duplicate'
+    cards.append(dict(id=f'U{len(cards) + 1}', **obs))
+    return None
+
+
+def _read(h, s, budget, facets, keys, aliases, cards, query=None, *, challenge_cards=None):
     extra = query is not None
     start = time.time()
     reports, visible, sizes = evidence.window(h, s, keys, [query] if extra else list(facets.values()),
@@ -195,26 +207,32 @@ def _read(h, s, budget, facets, keys, aliases, cards, query=None):
     start = time.time()
     dropped = []
     addresses = []
+    normalized = []
+    enabled = h.cfg['fast'].get('reader_overlap') == 'result_first'
     for j, obs in enumerate(out['observations'], 1):
-        path = obs['result'] + obs['context']
-        if budget.h.cfg['fast'].get('whole') == 'keyed':
-            # Passive diagnosis only. Changing Reader eligibility would confound Whole.
-            result, context = obs['result'], obs['context']
-            addresses.append(dict(position=j, reports=list(dict.fromkeys(s.spans[visible[a]]['key'] for a in path)),
-                                  repeat_result=len(set(result)) < len(result),
-                                  repeat_context=len(set(context)) < len(context),
-                                  overlap=sorted(set(result).intersection(context))))
-        # Check addresses, not scientific entailment. A single source can still
-        # contain several analyses, and declared result roles require Local.
-        if len(set(path)) != len(path) or len({s.spans[visible[a]]['key'] for a in path}) != 1:
-            dropped.append([j, 'mixed_or_repeated'])
-        elif not all(obs[k].strip() for k in ('text', 'outcome', 'comparison')):
-            dropped.append([j, 'blank'])
-        elif any(obs == {k:c[k] for k in obs} for c in cards):
-            dropped.append([j, 'duplicate'])
-        else:
-            cards.append(dict(id=f'U{len(cards) + 1}', **obs))
+        result, context = obs['result'], obs['context']
+        reports = list(dict.fromkeys(s.spans[visible[a]]['key'] for a in result + context))
+        address = dict(position=j, reports=reports, repeat_result=len(set(result)) < len(result),
+                       repeat_context=len(set(context)) < len(context),
+                       overlap=sorted(set(result).intersection(context)))
+        addresses.append(address)
+        if enabled:
+            # Challenge eligibility is fixed by the unmodified primary read. A rescued
+            # card cannot unlock a new conflict search, even via a dedup collision.
+            if challenge_cards is not None:
+                _attach(challenge_cards, obs, reports)
+            if (address['overlap'] and len(reports) == 1
+                    and not address['repeat_result'] and not address['repeat_context']):
+                # Normalize only the redundant edge. Keep the raw event, every result
+                # and the ordered union of original lines. No role is promoted.
+                obs = dict(obs, context=[a for a in context if a not in result])
+                normalized.append(j)
+        reason = _attach(cards, obs, reports)
+        if reason:
+            dropped.append([j, reason])
     diagnostic = dict(addresses=addresses) if budget.h.cfg['fast'].get('whole') == 'keyed' else {}
+    if enabled:
+        diagnostic.update(normalized=normalized, reader_overlap='result_first')
     s.log('fast_bind', start, supplement=extra, cards=[c['id'] for c in cards], dropped=dropped, **diagnostic)
     return out.get('search', [])
 
@@ -341,6 +359,9 @@ def _admit(s, budget, draft, cards, src, aliases):
 def run(h, qid, question, *, backend=None):
     """Harness.run delegates here for an enabled config. No state shared across questions."""
     cfg = h.cfg
+    overlap = cfg['fast'].get('reader_overlap', 'reject')
+    require(overlap in ('reject', 'result_first'), 'unknown Reader overlap policy')
+    require(overlap == 'reject' or cfg['fast'].get('whole') == 'keyed', 'requires keyed Whole')
     require(cfg['fast'].get('admission') in ('qwen', 'gpt'), 'unknown fast verifier')
     require(cfg['fast'].get('whole', 'legacy') in ('legacy', 'keyed'), 'unknown Whole protocol')
     require(cfg['llm']['model'] == p.QWEN and not cfg['llm'].get('thinking'), 'expected Qwen off')
@@ -358,8 +379,9 @@ def run(h, qid, question, *, backend=None):
     try:
         facets = _plan(s, budget)
         keys = _screen(h, s, budget, facets)
-        gap = _read(h, s, budget, facets, keys, aliases, cards)
-        query, reason = evidence.challenge(s, gap, cards, facets)
+        baseline = [] if overlap == 'result_first' else None
+        gap = _read(h, s, budget, facets, keys, aliases, cards, challenge_cards=baseline)
+        query, reason = evidence.challenge(s, gap, baseline if baseline is not None else cards, facets)
         if query:
             h.retrieve(s, [query], 'SEARCH_EXPANDED', rrf_k=20)
             keys, ranks = evidence.frontier(s, [query, facets[gap[0]['facet']]], limit=8)
@@ -381,6 +403,8 @@ def run(h, qid, question, *, backend=None):
         status = 'exception_' + type(exc).__name__
     wall = time.perf_counter()-started
     calls = budget.attempts
+    if overlap == 'result_first':
+        audit['reader_overlap'] = overlap
     s.log('fast_summary', time.time(), status=status, empty=not s.answer, wall_seconds=round(wall, 6),
           admission=budget.admission, attempts=len(calls), incomplete=budget.incomplete,
           metered_prompt=sum(r.get('prompt', 0) for r in calls),

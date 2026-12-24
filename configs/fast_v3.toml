@@ -1,0 +1,6 @@
+# Same budgets and model stages as fast_v2. Keep an overlapping S ID once as result.
+extends = "fast_v2.toml"
+name = "competition-fast-v3-reader"
+
+[fast]
+reader_overlap = "result_first"
