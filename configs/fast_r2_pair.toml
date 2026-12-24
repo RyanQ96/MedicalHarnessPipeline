@@ -1,0 +1,5 @@
+extends = "fast_r2.toml"
+name = "competition-fast-r2-pair"
+
+[fast]
+writer_pair = true
