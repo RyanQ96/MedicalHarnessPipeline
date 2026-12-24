@@ -251,7 +251,11 @@ def _sources(s, aliases, cards):
 def _compose(s, budget, cards, src):
     units = list(cards)
     sentence = obj(uses=seq(choice(cards), min(4, len(cards)), 1), text=p.STR)
-    draft = budget.ask('write', WRITE, dict(question=s.question, observations=list(cards.values()),
+    observations = list(cards.values())
+    if budget.h.cfg['fast'].get('writer_input') == 'without_text':
+        # Writer view only. Keep the original cards for alternatives and invalid drafts.
+        observations = [{k: v for k, v in c.items() if k != 'text'} for c in observations]
+    draft = budget.ask('write', WRITE, dict(question=s.question, observations=observations,
                                            sources=src), obj(sentences=seq(sentence, MAX_ROWS, 1)))
     if draft is None:
         # An invalid draft contributes no text. Every stand-alone alternative
@@ -360,6 +364,9 @@ def run(h, qid, question, *, backend=None):
     """Harness.run delegates here for an enabled config. No state shared across questions."""
     cfg = h.cfg
     overlap = cfg['fast'].get('reader_overlap', 'reject')
+    writer_input = cfg['fast'].get('writer_input', 'full')
+    require(writer_input in ('full', 'without_text'), 'unknown Fast Writer input')
+    require(writer_input == 'full' or overlap == 'result_first', 'without_text requires fast v3')
     require(overlap in ('reject', 'result_first'), 'unknown Reader overlap policy')
     require(overlap == 'reject' or cfg['fast'].get('whole') == 'keyed', 'requires keyed Whole')
     require(cfg['fast'].get('admission') in ('qwen', 'gpt'), 'unknown fast verifier')

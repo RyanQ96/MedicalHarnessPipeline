@@ -1,0 +1,6 @@
+# Fast v3 with the Reader sentence omitted only from the first Writer input.
+extends = "fast_v3.toml"
+name = "competition-fast-v6-without-text"
+
+[fast]
+writer_input = "without_text"
