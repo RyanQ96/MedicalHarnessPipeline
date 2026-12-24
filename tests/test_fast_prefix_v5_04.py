@@ -179,6 +179,32 @@ class LineageTests(unittest.TestCase):
             with self.assertRaisesRegex(pf.Unknown, 'not_address_projection_only'):
                 pf.projection_only(previous, changed)
 
+    def test_pinned_writer_matches_precomputed_projection_and_keeps_cards(self):
+        module, hashes = pf.sources()
+        self.assertEqual(hashes['candidate'], pf.CANDIDATE)
+        self.assertEqual(module.WRITE, pf.fast_core.WRITE)
+        self.assertEqual(module.CAP, pf.fast_core.CAP)
+        question = 'Which arm changed?'
+        payload = json.loads(self.wire()['messages'][1]['content'])
+        # The two distinct U IDs may have identical addresses. Never dedup by path.
+        cards = {o['id']: o for o in payload['observations']}
+        cards['U2'].update(result=['S3', 'S1'], context=['S2'])
+        original = deepcopy(cards)
+        requests = []
+        for core, mode in [(pf.fast_core, 'original'), (module, 'full'), (module, 'addresses')]:
+            h = pf.RecordedRetrieval(dict(qid='q', question=question, docs={}, rounds=[]), writer=mode)
+            state = pf.pipeline.State('q', question)
+            def capture(stage, raw):
+                self.assertEqual(stage, 'write')
+                requests.append(raw)
+                return dict(prompt=10, completion=2, finish='length', value=None)
+            fallback = core._compose(state, core.Budget(h, state, capture), cards, payload['sources'])
+            self.assertEqual(cards, original)
+            self.assertEqual([a['text'] for a in fallback], ['first', 'second'])
+        self.assertEqual(requests[0], requests[1])
+        self.assertEqual(pf.address_projection(requests[0]), requests[2])
+        self.assertEqual(pf.projection_only(requests[0], requests[2])['cards'], 2)
+
     def test_bad_historical_cards_and_hash_rejected(self):
         for patch in (dict(result=[]), dict(result=['S9']), dict(result=['S1', 'S1']),
                       dict(context=['S1']), dict(id='U2'), dict(other=True)):

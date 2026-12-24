@@ -7,8 +7,11 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
+from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -59,6 +62,13 @@ def pinned(path, expected):
     return data
 
 
+CANDIDATE = '392f68f25cef6e4df254fb6bb185859be84a74a3'
+CORE = 'a0688ff846498a9bab771c4b14d7dcc31ca5ff7fec266e3b94e72d12c60da635'
+CONFIG = '2c59453958761c218de46c81cede62d8e0551df0bf07f492d990b75ef9c93669'
+PROJECTION = '0284c61be9baa1abbb56561305ad086b35160d9d'
+PROJECTION_SOURCE = '701ac064b36187efb58dd7dab7d79db6306e4d07469f0490a6a02ca3d3405f3a'
+
+
 def sources():
     names = 'fast_core fast_evidence fast_whole pipeline _writer_contract full_writer export index prompts corpus'
     files = [f'medharness/{name}.py' for name in names.split()] + [
@@ -68,8 +78,27 @@ def sources():
     require(all(Path(m.__file__).resolve().is_relative_to(ROOT) for m in
                 (fast_core, fast_core.evidence, pipeline, export, metrics)), 'wrong_checkout')
 
-    return None, dict(base=BASE, candidate=None, base_digest=BASE_DIGEST, files=hashes,
-                      script=digest(Path(__file__).read_bytes()))
+    def git(*args):
+        return subprocess.check_output(['git', '--no-replace-objects', *args], cwd=ROOT,
+                                       env=dict(os.environ, GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0'))
+
+    require(git('rev-parse', CANDIDATE + '^').strip().decode() == BASE, 'candidate_parent')
+    changes = git('diff', '--no-ext-diff', '--name-only', BASE, CANDIDATE, '--', 'medharness', 'configs')
+    require(changes.splitlines() == [b'configs/fast_v5.toml', b'medharness/fast_core.py'], 'candidate_scope')
+    original = git('cat-file', 'blob', PROJECTION + ':scripts/fast_prefix_v5_04.py')
+    require(digest(original) == PROJECTION_SOURCE and all(x.encode() in original for x in EXPECTED),
+            'projection_source')
+    require(digest(git('cat-file', 'blob', CANDIDATE + ':configs/fast_v5.toml')) == CONFIG, 'candidate_config')
+    path = CANDIDATE + ':medharness/fast_core.py'
+    raw = git('cat-file', 'blob', path)
+    require(digest(raw) == CORE, 'candidate_source')
+    candidate = ModuleType('medharness._v5_audit')
+    candidate.__package__ = 'medharness'
+    exec(compile(raw, path, 'exec'), candidate.__dict__)
+    require(candidate.WRITE == fast_core.WRITE and candidate.CAP == fast_core.CAP, 'candidate_contract')
+    return candidate, dict(base=BASE, candidate=CANDIDATE, base_digest=BASE_DIGEST, files=hashes,
+                           candidate_core=CORE, candidate_config=CONFIG, script=digest(Path(__file__).read_bytes()),
+                           projection=PROJECTION, projection_source=PROJECTION_SOURCE)
 
 
 
@@ -81,11 +110,13 @@ def retrieval_view(trace):
 class RecordedRetrieval:
     spans_of = pipeline.Harness.spans_of
 
-    def __init__(self, trace, overlap='result_first', *, writer='original'):
-        require(overlap == 'result_first' and writer == 'original', 'only_v3_control')
+    def __init__(self, trace, overlap='result_first', *, writer='addresses'):
+        require(overlap == 'result_first' and writer in ('original', 'full', 'addresses'), 'invalid_arm')
         self.trace = retrieval_view(trace)
         self.cfg = dict(llm=dict(model=QWEN, thinking=False), fast=dict(enabled=True, admission='qwen',
                         whole='keyed', reader_overlap=overlap))
+        if writer != 'original':
+            self.cfg['fast']['writer_input'] = writer
         self.state = None
         self.error = None
 
@@ -279,14 +310,11 @@ def fork_at_write(candidate, trace, prefix, previous):
         if not frozen.complete:
             return frozen(stage, raw)
         require(stage == 'write', 'branch_stage')
-        if candidate is None:
-            require(raw == previous, 'v3_reference_mismatch')
-            raw = address_projection(raw)
         wire.update(stage=stage, previous_raw=previous, next_raw=raw)
         raise StopBeforeWrite()
 
     try:
-        (candidate or fast_core).run(h, trace['qid'], trace['question'], backend=backend)
+        candidate.run(h, trace['qid'], trace['question'], backend=backend)
     except StopBeforeWrite:
         before = [e for e in trace['events'] if e['stage'] in ('fast_frontier', 'fast_challenge', 'fast_window')]
         require(frozen.complete and not h.error and h.state.rounds == trace['rounds']
@@ -354,10 +382,10 @@ def prepare():
             trace = latest
         match_trace(trace, calls)
         control(fast_core, trace, calls, line)
-        if candidate is not None:
-            control(candidate, trace, calls, line)
+        control(candidate, trace, calls, line)
         wire, proof = fork_at_write(candidate, trace, prefix, suffix[0]['raw'])
         require(digest(wire['next_raw']) == EXPECTED[IDS.index(qid)], 'unexpected_projection_pin')
+        require(all(digest(wire['next_raw']) != r['request_sha256'] for r in old + new), 'old_wire')
         forks[qid] = wire
         snapshots[qid] = retrieval_view(trace), prefix, wire['next_raw']
         all_tickets.update(r['ticket'] for r in calls)
