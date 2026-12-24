@@ -1,0 +1,5 @@
+extends = "fast_r2.toml"
+name = "competition-fast-reader-direct"
+
+[fast]
+reader_direct = true
