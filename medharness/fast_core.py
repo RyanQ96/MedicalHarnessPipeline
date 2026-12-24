@@ -81,6 +81,9 @@ class Stop(Exception):
 
 class Budget:
     """Per-State transport. A slot is spent before calling the single-POST backend."""
+    caps = CAP
+    maximum = MAXIMUM
+
     def __init__(self, h, s, backend):
         self.h, self.s, self.backend = h, s, backend
         self.admission = h.cfg['fast']['admission']
@@ -89,11 +92,11 @@ class Budget:
 
     def ask(self, tag, system, payload, schema):
         role = tag if tag in ('local', 'whole') and self.admission == 'gpt' else 'write'
-        cap = CAP[tag]
+        cap = self.caps[tag]
         prior = [x['stage'] for x in self.attempts]
-        require(tag not in prior and all(list(CAP).index(x) < list(CAP).index(tag) for x in prior),
+        require(tag not in prior and all(list(self.caps).index(x) < list(self.caps).index(tag) for x in prior),
                 'repeated or reordered fast stage')
-        require(sum(CAP[x] for x in prior) + cap <= MAXIMUM, 'call budget')
+        require(sum(self.caps[x] for x in prior) + cap <= self.maximum, 'call budget')
         visible = json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
         body = json.loads(p.wire(role, system, visible, schema, serialized=True))
         body['max_tokens'] = cap
@@ -371,6 +374,11 @@ def run(h, qid, question, *, backend=None):
     require(not cfg.get('full_writer', {}).get('enabled') and not cfg.get('scope_synthesis')
             and not cfg.get('reconsider') and not cfg.get('policy', {}).get('max_rounds'),
             'fast is a separate path')
+    completion = cfg['fast'].get('guarded_completion', False)
+    require(type(completion) is bool, 'invalid completion option')
+    if completion:
+        from . import fast_completion
+        fast_completion.check_config(h, backend)
     started = time.perf_counter()
     s = State(qid, question)
     budget = Budget(h, s, backend)
@@ -414,4 +422,4 @@ def run(h, qid, question, *, backend=None):
           peak_prompt=max((r.get('prompt', 0) for r in calls), default=0),
           peak_context_reserved=max((r.get('prompt', 0) + r['cap'] for r in calls if 'prompt' in r), default=0),
           challenge=reason, query=query, aliases=aliases, cards=cards, **audit)
-    return s
+    return fast_completion.apply(h, s, backend=backend) if completion else s
