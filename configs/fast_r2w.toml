@@ -1,0 +1,6 @@
+# Single-pass synthesis using the R2 evidence pointers.
+extends = "fast_r2.toml"
+name = "competition-fast-r2w"
+
+[fast]
+writer_synthesis = true
