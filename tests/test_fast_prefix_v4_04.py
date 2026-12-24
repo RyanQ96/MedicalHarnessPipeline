@@ -1,0 +1,152 @@
+"""Offline adversarial tests. No historical data, indexes, or HTTP used here."""
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+from threading import Barrier
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts import fast_prefix_v4_04 as pf
+
+
+def data(qid, batch, tags):
+    rows = []
+    for n, tag in enumerate(tags, 1):
+        raw = pf.encode([qid, tag, batch]).encode()
+        value = {'answer': [batch, qid, tag]}
+        index = pf.IDS.index(qid) * 10 + n
+        rows.append(dict(qid=qid, ordinal=n, batch=batch, index=index, ticket=f'{batch}-{index}',
+                         model=pf.QWEN, tag=tag, request_sha256=pf.digest(raw), raw=raw,
+                         value_sha256=pf.digest(pf.encode(value).encode()), value=value, prompt=8, completion=2,
+                         finish='stop', error=None, dispatched=True, request_known=True,
+                         usage_known=True, replayable=True))
+    return rows
+
+
+def fixture(qid):
+    changed = qid in pf.INCREMENTAL
+    old = data(qid, 'old', pf.prefix_tags(qid) + ([] if qid == pf.IDS[1] else pf.SUFFIX))
+    new = data(qid, 'new', pf.SUFFIX if changed else [])
+    cut = len(pf.prefix_tags(qid)) if changed else len(old)
+    decision = dict(qid=qid, full_reuse=not changed, prefix=list(map(pf.reference, old[:cut])),
+                    invalidated=[r['ticket'] for r in old[cut:]],
+                    branch={'next_sha256': new[0]['request_sha256']} if new else None)
+    return old, new, decision
+
+
+def assemble(qid, parts):
+    return pf.assemble(qid, *parts, ('old', 'new'))
+
+
+class LineageTests(unittest.TestCase):
+    def test_all_six_with_distinct_ordinal_spaces(self):
+        calls = [assemble(q, fixture(q)) for q in pf.IDS]
+        self.assertEqual(sum(map(len, calls)), 37)
+        self.assertEqual(sum(len(pf.prefix_tags(q)) for q in pf.IDS), 19)
+        for qid, rows in zip(pf.IDS, calls, strict=True):
+            suffix = rows[-3:]
+            self.assertEqual([r['tag'] for r in suffix], pf.SUFFIX)
+            if qid in pf.INCREMENTAL:
+                self.assertEqual([r['ordinal'] for r in suffix], [1, 2, 3])
+                self.assertEqual([r['batch'] for r in suffix], ['new'] * 3)
+            else:
+                self.assertEqual([r['batch'] for r in suffix], ['old'] * 3)
+            with self.assertRaisesRegex(pf.Unknown, 'illegal_prefix'):
+                pf.Prefix(rows)
+
+    def test_no_old_suffix_substitution_missing_or_foreign_tickets(self):
+        q = pf.IDS[0]
+        old, fresh, d = fixture(q)
+        for bad in ([], old[-3:], fresh[:-1], fresh[::-1], fixture(pf.IDS[1])[1],
+                    [fresh[0], old[-2], fresh[2]], [fresh[0], fresh[0], fresh[2]]):
+            with self.assertRaises(pf.Unknown):
+                assemble(q, (old, bad, d))
+        with self.assertRaises(pf.Unknown):
+            assemble(q, (old, fresh, dict(d, invalidated=[])))
+        with self.assertRaises(pf.Unknown):
+            assemble(q, (old, fresh, dict(d, branch={'next_sha256': 'not-the-request'})))
+        q = pf.IDS[5]  # an original rejection cannot buy a replacement V3 vote
+        a, _, c = fixture(q)
+        with self.assertRaises(pf.Unknown):
+            assemble(q, (a, data(q, 'new', pf.SUFFIX), c))
+
+    def test_ticket_or_raw_drift_is_not_a_scientific_branch(self):
+        q = pf.IDS[1]
+        for field, bad in [('raw', b'changed'), ('ordinal', 2), ('error', 'failed'), ('qid', pf.IDS[0]),
+                           ('finish', 'length'), ('dispatched', False), ('usage_known', False),
+                           ('replayable', False), ('request_known', False), ('ticket', 'old-1')]:
+            with self.subTest(field=field):
+                old, new, d = fixture(q)
+                new[0][field] = bad
+                with self.assertRaises(pf.Unknown):
+                    assemble(q, (old, new, d))
+
+    def test_mandatory_supplement_and_closed_prefix(self):
+        q = pf.IDS[4]
+        rows = assemble(q, fixture(q))[:-3]
+        with self.assertRaises(pf.Unknown):
+            pf.Prefix(rows[:-1])
+        for tag, raw in [('plan', rows[0]['raw'] + b' '), ('screen', rows[0]['raw']),
+                         ('plan', fixture(pf.IDS[0])[0][0]['raw'])]:
+            p = pf.Prefix(rows)
+            with self.assertRaises(pf.Unknown):
+                p(tag, raw)
+            with self.assertRaises(pf.Unknown):
+                p('plan', rows[0]['raw'])
+            self.assertFalse(p.complete)
+
+    def test_concurrent_frozen_has_no_access_to_historical_answers(self):
+        forks, snapshots = {}, {}
+        for q in pf.IDS:
+            view = pf.retrieval_view(dict(qid=q, question=q, docs={}, rounds=[], answer=['forbidden'], events=[]))
+            rows = assemble(q, fixture(q))
+            snapshots[q] = (view, rows[:-3], b'expected')
+            forks[q] = dict(next_raw=b'expected')
+        b = pf.Bundle({}, forks, snapshots)
+        barrier = Barrier(6, timeout=5)
+
+        def replay(q):
+            h, prefix, raw = b.frozen(q)
+            self.assertEqual(raw, b'expected')
+            self.assertEqual(set(h.trace), {'qid', 'question', 'docs', 'rounds'})
+            self.assertEqual(h.cfg['fast']['writer'], 'excerpts_first')
+            h.trace['docs']['local'] = q
+            barrier.wait()
+            for row in snapshots[q][1]:
+                value = prefix(row['tag'][5:], row['raw'])['value']
+                self.assertEqual(value['answer'][1], q)
+                value.clear()
+                self.assertIn('answer', row['value'])
+            self.assertTrue(prefix.complete)
+            self.assertNotIn('local', b.frozen(q)[0].trace['docs'])
+            with self.assertRaises(pf.Unknown):
+                prefix('write', b'expected')
+            return len(prefix.used)
+        with ThreadPoolExecutor(6) as pool:
+            self.assertEqual(sum(pool.map(replay, pf.IDS)), 19)
+
+    def test_only_literal_system_replacement_is_allowed(self):
+        module, hashes = pf.sources()
+        self.assertEqual(hashes['candidate'], pf.CANDIDATE)
+        body = dict(model=pf.QWEN, max_tokens=832, messages=[dict(role='system', content=pf.fast_core.WRITE),
+                     dict(role='user', content='{"S1":"same excerpt"}')], seed=0, schema=['U1', 'U2'])
+        previous = pf.encode(body).encode()
+        body['messages'][0]['content'] = module.EXCERPTS_FIRST
+        wire = pf.encode(body).encode()
+        self.assertEqual(pf.system_only(previous, wire, module), pf.digest(body['messages'][1]['content'].encode()))
+        other = deepcopy(body)
+        other['messages'][1]['content'] += ' '
+        for changed in [previous, wire + b' ', pf.encode(other).encode(),
+                        pf.encode(dict(body, seed=1)).encode(), pf.encode(dict(body, max_tokens=833)).encode(),
+                        pf.encode(dict(body, schema=['U2', 'U1'])).encode(), json.dumps(body).encode()]:
+            with self.assertRaisesRegex(pf.Unknown, 'not_system_only'):
+                pf.system_only(previous, changed, module)
+        with self.assertRaisesRegex(pf.Unknown, 'hash:'):
+            pf.pinned(Path(__file__), '0' * 64)
+
+
+if __name__ == '__main__':
+    unittest.main()
