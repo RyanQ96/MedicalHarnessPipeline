@@ -212,6 +212,37 @@ class LineageTests(unittest.TestCase):
         with self.assertRaises(pf.Unknown):
             pf.projection_only(original, pf.encode(projected).encode())
 
+    def test_pinned_candidate_preserves_complete_cards_and_invalid_draft_fallback(self):
+        module, hashes = pf.sources()
+        self.assertEqual(hashes['candidate'], pf.CANDIDATE)
+        self.assertEqual(module.WRITE, pf.fast_core.WRITE)
+        self.assertEqual(module.CAP, pf.fast_core.CAP)
+        payload = json.loads(self.wire()['messages'][1]['content'])
+        cards = {o['id']: o for o in payload['observations']}
+        cards['U2'].update(result=['S3', 'S1'], context=['S2'])
+        original = deepcopy(cards)
+        requests = []
+        for core, mode in ((pf.fast_core, 'original'), (module, 'full'), (module, 'without_text')):
+            h = pf.RecordedRetrieval(dict(qid='q', question=payload['question'], docs={}, rounds=[]), writer=mode)
+            state = pf.pipeline.State('q', payload['question'])
+
+            def capture(stage, raw):
+                self.assertEqual(stage, 'write')
+                requests.append(raw)
+                return dict(prompt=10, completion=2, finish='length', value=None)
+
+            fallback = core._compose(state, core.Budget(h, state, capture), cards, payload['sources'])
+            self.assertEqual(cards, original)
+            self.assertEqual([a['text'] for a in fallback], ['first', 'second'])
+        self.assertEqual(requests[0], requests[1])
+        self.assertEqual(pf.address_projection(requests[0]), requests[2])
+        self.assertEqual(pf.projection_only(requests[0], requests[2])['cards'], 2)
+        obs = json.loads(json.loads(requests[2])['messages'][1]['content'])['observations']
+        self.assertEqual([o['id'] for o in obs], ['U1', 'U2'])
+        self.assertEqual([o['comparison'] for o in obs], ['x', 'y'])
+        self.assertEqual([o['outcome'] for o in obs], ['α', 'β'])
+        self.assertTrue(all('text' not in o for o in obs))
+
     def test_bad_historical_cards_and_hash_rejected(self):
         for patch in (dict(result=[]), dict(result=['S9']), dict(result=['S1', 'S1']),
                       dict(context=['S1']), dict(id='U2'), dict(other=True)):

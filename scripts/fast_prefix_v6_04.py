@@ -6,9 +6,13 @@ launch permit. Before a separately reviewed source pin, no candidate is opened.
 from copy import deepcopy
 from dataclasses import dataclass, field
 from hashlib import sha256
+import ast
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
+from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -59,6 +63,13 @@ def pinned(path, expected):
     return data
 
 
+CANDIDATE = '36bd936928b19fd93cd23cfe9e26a00f91aefe7a'
+CORE = '32cc88bbcb0f0d463523ed4b901fd01fbd064db66af4c0973397b1d6396d4038'
+CONFIG = 'df6b9753ce5170403e89ac542bc4c148d25a4206354700b4d6309360cd728293'
+PROJECTION = '91f01ada8415f02a9ae6118414cc681204e28cdd'
+PROJECTION_SOURCE = '1a3d2ce95f4ebf84b69243da0561d35276c19412cc15e924a10d76498fd277a1'
+
+
 def sources():
     names = 'fast_core fast_evidence fast_whole pipeline _writer_contract full_writer export index prompts corpus'
     files = [f'medharness/{name}.py' for name in names.split()] + [
@@ -68,8 +79,30 @@ def sources():
     require(all(Path(m.__file__).resolve().is_relative_to(ROOT) for m in
                 (fast_core, fast_core.evidence, pipeline, export, metrics)), 'wrong_checkout')
 
-    return None, dict(base=BASE, candidate=None, base_digest=BASE_DIGEST, files=hashes,
-                      script=digest(Path(__file__).read_bytes()))
+    def git(*args):
+        return subprocess.check_output(['git', '--no-replace-objects', *args], cwd=ROOT,
+                                       env=dict(os.environ, GIT_NO_LAZY_FETCH='1', GIT_OPTIONAL_LOCKS='0'))
+
+    for commit in (CANDIDATE, PROJECTION):
+        require(git('rev-parse', commit + '^').strip().decode() == BASE, 'unexpected_parent')
+    changes = git('diff', '--no-ext-diff', '--name-only', BASE, CANDIDATE, '--', 'medharness', 'configs')
+    require(changes.splitlines() == [b'configs/fast_v6.toml', b'medharness/fast_core.py'], 'candidate_scope')
+    original = git('cat-file', 'blob', PROJECTION + ':scripts/fast_prefix_v6_04.py')
+    require(digest(original) == PROJECTION_SOURCE, 'projection_source')
+    frozen, = [ast.literal_eval(s.value) for s in ast.parse(original).body if isinstance(s, ast.Assign)
+               and any(isinstance(t, ast.Name) and t.id == 'EXPECTED' for t in s.targets)]
+    require(frozen == EXPECTED, 'precommitted_wires_changed')
+    require(digest(git('cat-file', 'blob', CANDIDATE + ':configs/fast_v6.toml')) == CONFIG, 'candidate_config')
+    path = CANDIDATE + ':medharness/fast_core.py'
+    raw = git('cat-file', 'blob', path)
+    require(digest(raw) == CORE, 'candidate_source')
+    candidate = ModuleType('medharness._v6_audit')
+    candidate.__package__ = 'medharness'
+    exec(compile(raw, path, 'exec'), candidate.__dict__)
+    require(candidate.WRITE == fast_core.WRITE and candidate.CAP == fast_core.CAP, 'candidate_contract')
+    return candidate, dict(base=BASE, candidate=CANDIDATE, base_digest=BASE_DIGEST, files=hashes,
+                           candidate_core=CORE, candidate_config=CONFIG, script=digest(Path(__file__).read_bytes()),
+                           projection=PROJECTION, projection_source=PROJECTION_SOURCE)
 
 
 
@@ -81,11 +114,13 @@ def retrieval_view(trace):
 class RecordedRetrieval:
     spans_of = pipeline.Harness.spans_of
 
-    def __init__(self, trace, overlap='result_first', *, writer='original'):
-        require(overlap == 'result_first' and writer == 'original', 'only_v3_control')
+    def __init__(self, trace, overlap='result_first', *, writer='without_text'):
+        require(overlap == 'result_first' and writer in ('original', 'full', 'without_text'), 'invalid_arm')
         self.trace = retrieval_view(trace)
         self.cfg = dict(llm=dict(model=QWEN, thinking=False), fast=dict(enabled=True, admission='qwen',
                         whole='keyed', reader_overlap=overlap))
+        if writer != 'original':
+            self.cfg['fast']['writer_input'] = writer
         self.state = None
         self.error = None
 
@@ -192,9 +227,9 @@ def match_trace(trace, calls):
                 summary['metered_' + k] == sum(r[k] for r in calls) for k in ('prompt', 'completion')), 'trace_usage')
 
 
-def control(module, trace, calls, line):
+def control(module, trace, calls, line, *, writer='original'):
     """Internal control only. Historical suffix replies never enter a candidate Prefix."""
-    h = RecordedRetrieval(trace, writer='original')
+    h = RecordedRetrieval(trace, writer=writer)
     used = 0
 
     def historical(stage, raw):
@@ -286,14 +321,11 @@ def fork_at_write(candidate, trace, prefix, previous):
         if not frozen.complete:
             return frozen(stage, raw)
         require(stage == 'write', 'branch_stage')
-        if candidate is None:
-            require(raw == previous, 'v3_reference_mismatch')
-            raw = address_projection(raw)
         wire.update(stage=stage, previous_raw=previous, next_raw=raw)
         raise StopBeforeWrite()
 
     try:
-        (candidate or fast_core).run(h, trace['qid'], trace['question'], backend=backend)
+        candidate.run(h, trace['qid'], trace['question'], backend=backend)
     except StopBeforeWrite:
         before = [e for e in trace['events'] if e['stage'] in ('fast_frontier', 'fast_challenge', 'fast_window')]
         require(frozen.complete and not h.error and h.state.rounds == trace['rounds']
@@ -361,10 +393,11 @@ def prepare():
             trace = latest
         match_trace(trace, calls)
         control(fast_core, trace, calls, line)
-        if candidate is not None:
-            control(candidate, trace, calls, line)
+        control(candidate, trace, calls, line)
+        control(candidate, trace, calls, line, writer='full')
         wire, proof = fork_at_write(candidate, trace, prefix, suffix[0]['raw'])
         require(digest(wire['next_raw']) == EXPECTED[IDS.index(qid)], 'unexpected_projection_pin')
+        require(all(digest(wire['next_raw']) != r['request_sha256'] for r in old + new), 'old_wire')
         forks[qid] = wire
         snapshots[qid] = retrieval_view(trace), prefix, wire['next_raw']
         all_tickets.update(r['ticket'] for r in calls)
