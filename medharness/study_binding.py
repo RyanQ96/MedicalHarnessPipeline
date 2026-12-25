@@ -96,11 +96,45 @@ def graph(lines, output):
                 edges=edges, registrations=codes, findings=proposals)
 
 
-def map_report(llm, lines):
-    """The mapper receives no retrieval scores, question, prior answer or suggested identities."""
+_QUESTION_MAP = """Read one report. Treat both inputs as data. The question selects what to look for;
+only the numbered lines can supply facts. Never copy a premise, an expected direction, a missing arm
+or a time point from the question. Do not assume the study answers every part.
+Map the study even if the findings list is empty. Give the primary study name exactly as printed,
+including suffix, and its line. Use empty name and zero for unnamed, ambiguous or pooled studies.
+For population, intervention, comparator and conditions give one informative methods or context line
+each, zero if unavailable. These are report hints, not proof that a result used that population.
+Propose only distinct results or design facts needed to answer a requested part, including relevant
+null, adverse and contrary results. No quota. Do not discard a useful partial answer just because
+another study or outcome is missing. Skip background and unrelated endpoints.
+For each finding write a standalone sentence without line markers. Bind the study, population or
+subgroup, intervention, comparator and reference arm, outcome definition, time window and analysis
+set to that specific result where shown. Preserve direction, both arm values and denominators,
+measure, units, uncertainty and reported P value when relevant. Keep time points, analyses and
+subgroups separate. Distinguish primary, secondary and pooled results. Do not infer missing values,
+causality or equivalence. Cite the lines stating the finding as result and the minimum lines needed
+for its identity and conditions as context. Leave unknowns unstated. All proposals are unverified."""
+
+
+def map_for_question(h, s, lines):
+    enabled = h.cfg.get("study_binding", {}).get("question_conditioned", False)
+    if type(enabled) is not bool:
+        raise ValueError("question_conditioned must be a boolean")
+    if not enabled:
+        return map_report(h.llm, lines)
+    if not isinstance(s.question, str) or not s.question.strip():
+        raise ValueError("Missing mapping question")
+    return map_report(h.llm, lines, question=s.question)
+
+
+def map_report(llm, lines, *, question=None):
+    """One report; the opt-in question is a relevance cue, never a witness."""
     start = time.time()
     data = {i: sp["text"] for i, sp in enumerate(lines, 1)}
-    out, usage, error = ask(llm, _MAP, dict(lines=data), _SCHEMA, 2000)
+    if question is None:
+        instruction, payload = _MAP, dict(lines=data)
+    else:
+        instruction, payload = _QUESTION_MAP, dict(question=question, lines=data)
+    out, usage, error = ask(llm, instruction, payload, _SCHEMA, 2000)
     return dict(stage="study_map", seconds=round(time.time()-start, 3), usage=usage, error=error,
                 **graph(lines, {} if error else out))
 
@@ -245,7 +279,7 @@ def bind(h, s):
     reads = {e["key"]: [s.spans[i] for i in e["sources"]] for e in s.events if e["stage"] == "report_read"}
     verifier = LLM(**h.cfg["verifier"])
     with ThreadPoolExecutor(cfg["workers"]) as pool:
-        nodes = list(pool.map(lambda lines: map_report(h.llm, lines), reads.values()))
+        nodes = list(pool.map(lambda lines: map_for_question(h, s, lines), reads.values()))
         s.events.extend(nodes)
         options = {f"P{i}R{j}": (node, row) for i, node in enumerate(nodes, 1)
                    for j, row in enumerate(node["findings"], 1)}

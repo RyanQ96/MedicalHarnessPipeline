@@ -156,7 +156,7 @@ def _read_extra(h, s, papers):
         s.events.extend(events)
         batches.append(lines)
     with ThreadPoolExecutor(3) as pool:
-        s.events.extend(pool.map(lambda lines: study_binding.map_report(h.llm, lines), batches))
+        s.events.extend(pool.map(lambda lines: study_binding.map_for_question(h, s, lines), batches))
 
 
 def _call(s, llm, stage, system, data, schema, limit):
