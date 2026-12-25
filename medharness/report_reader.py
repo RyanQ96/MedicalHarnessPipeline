@@ -206,10 +206,23 @@ def inspect_report(h, verifier, question, lines, year=None):
     return events
 
 
+PAPER_LIMIT = 8
+
+
 def slate(s):
     last = next((e for e in reversed(s.events) if e["stage"] == "select" and e.get("pool")), {})
     keys = last.get("pool", [])
-    return list(dict.fromkeys(k for k in keys if s.docs[k].get("abstract")))[:8]
+    return list(dict.fromkeys(k for k in keys if s.docs[k].get("abstract")))[:PAPER_LIMIT]
+
+
+def window(spans):
+    """The numbered input of one report, including its title in the character budget."""
+    lines, left = [], 7200
+    for sp in spans:
+        if sp["text"] and len(sp["text"]) <= min(left, 1600):
+            lines.append(sp)
+            left -= len(sp["text"])
+    return lines
 
 
 def read(h, s, keys):
@@ -217,15 +230,11 @@ def read(h, s, keys):
     verifier = LLM(**h.cfg["verifier"])
     batches = {}
     for k in keys:
-        lines, left = [], 7200
-        for sp in h.spans_of(dict(s.docs[k], passages={})):
-            if not sp["text"] or len(sp["text"]) > min(left, 1600):
-                continue
+        lines = window(h.spans_of(dict(s.docs[k], passages={})))
+        for sp in lines:
             sid = sp["id"]
             if sid in s.spans and s.spans[sid] != sp:
                 raise ValueError("Inconsistent source line")
-            lines.append(sp)
-            left -= len(sp["text"])
         if any(sp["view"] == "abstract" for sp in lines):
             batches[k] = lines
     with ThreadPoolExecutor(h.cfg["report_reader"]["workers"]) as pool:
@@ -278,4 +287,14 @@ def update(h, s):
     keys = slate(s)
     if h.cfg["report_reader"].get("relevance") and keys:
         keys = relevance.select(s, keys)
+    if keys and h.cfg["report_reader"].get("retain_clinical_report") is True:
+        from .clinical_retain import plan
+
+        start = time.time()
+        decision = plan(vars(s), study_binding=bool(h.cfg.get("study_binding")))
+        if decision["control"] != keys:
+            raise ValueError("Clinical reread control differs from the live slate")
+        if decision["reason"] != "outside_scope":
+            s.log("clinical_retain", start, **decision)
+            keys = decision["keys"]
     return merge(h, s, keys, read(h, s, keys)) if keys else s

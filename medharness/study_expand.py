@@ -79,6 +79,13 @@ def _report(d, years):
 def expand(s, keys):
     """Return up to two extra keys, without changing the original reading window."""
     start = time.time()
+    added = additions(s, keys)
+    s.log("study_expand", start, added=list(added), reasons=added)
+    return list(added)
+
+
+def additions(s, keys):
+    """Compute the named-study supplement without logging or opening a report."""
     names = [m.group() for m in _LONG.finditer(s.question)
              if relevance._terms(m.group()) - _DESCRIPTORS]
     short = list(primary._NAME.finditer(s.question))
@@ -124,5 +131,4 @@ def expand(s, keys):
             added[key] = candidates[key]
         if len(added) == 2:
             break
-    s.log("study_expand", start, added=list(added), reasons=added)
-    return list(added)
+    return added
