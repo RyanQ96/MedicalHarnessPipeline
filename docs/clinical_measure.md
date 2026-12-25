@@ -64,3 +64,63 @@ losses, wrong-arm transfers, changed estimands and interval errors on each
 side, along with admission and coverage. Do not select winners per item.
 This implementation task stops at deterministic request and plumbing tests.
 No inference, service contact, real data, quality estimate or promotion.
+
+## Offline reconstruction for 00
+
+From the treatment checkout, pass the exact untouched pre-Writer State
+(or `SimpleNamespace(**snapshot)` for its in-memory dictionary form).
+The projection reads `question`, ordered `answer` including each ordered
+`spans` path, `spans` and `docs`. It recomputes the original aliases.
+Call only for the plain pair specified above.
+
+```python
+from hashlib import sha256
+from medharness.clinical_measure import reconstruct
+
+control = reconstruct(pre_writer, enabled=False)
+treatment = reconstruct(pre_writer, enabled=True)
+if control is not None:
+    injected = treatment != control
+    delta_bytes = len(treatment) - len(control)
+    hashes = [sha256(raw).hexdigest() for raw in (control, treatment)]
+```
+
+Compare each digest to that arm's `full_writer_write.request_sha256` without
+reserializing. No eligible single-report cards yields `None` for both.
+Invalid projection inputs raise. The switch selects the measure aid only.
+The function makes no request, loads no state and needs no model or validator.
+
+The matcher removes recognized parenthesized CI and IQR ranges for location
+only. It requires the remaining words, units, arm order and literal values
+to agree after removing recognized measure words and minor grammar.
+Card cues must be present in the source. A complete card can also trigger
+because compression can occur during writing itself. The index contains
+only source substrings. Original excerpt text, including intervals, stays
+intact. The heuristic can miss paraphrases, multi-result sentences, complex
+time windows, differently formatted values and definitions in other spans.
+Even exact text overlap can be ambiguous. No cue authorizes a claim.
+
+## Reproduce the synthetic checks on this host
+
+Run from the worktree in Bash. The standalone test installs a Linux seccomp
+filter before third-party and project imports, extracts only installed
+validator dependencies into a private temporary directory and disables the
+index implementation. It uses the real validator, projection, delivery,
+completion, admission, rendering, verbatim check and export audit with
+scripted replies. The optional second invocation also compares against
+the SHA-256-pinned ancestor Writer supplied on stdin.
+
+```bash
+set -o pipefail
+/usr/local/fbcode/platform010/bin/python3.14 -I -S -B tests/clinical_measure_cpu.py
+GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=file git show 105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d:medharness/full_writer.py | /usr/local/fbcode/platform010/bin/python3.14 -I -S -B tests/clinical_measure_cpu.py --ancestor
+```
+
+In the synthetic two-arm example, the source reports mean numbers of
+recurrent admissions with separate confidence intervals. The abbreviated
+card retains both arm values. The index is
+`{"U1:S1":["Mean","number of","recurrent"]}`. The serialized write grows
+from 3,226 to 3,854 bytes. With the same abbreviated wording in the source,
+both requests are identical at 3,164 bytes. Tests cover both byte cutoffs,
+including exact admission at 30,720 bytes, and mock the original token
+usage checks at and beyond each limit. Actual token counts are unknown.
