@@ -147,7 +147,7 @@ class Offline(unittest.TestCase):
             return 'spare'
         self.assertEqual([x['ok'] for x in run06.post(NS(idle=idle),[NS(i=i,guard_lock=lambda:None,uid='spare') for i in range(2)])],[False,True]);self.assertEqual(order,[0,1])
     def test_locked_control(self):
-        self.assertTrue(q.HEAD=='26f55b5fe7d6eaf9f50f656973a214695e7d8016' and q.BASE=='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d' and cfg['full_writer'].get('relation_completion')and cfg['report_reader']['retain_clinical_report'] is True)
+        self.assertTrue(q.HEAD=='6b97ebab8496dd09f46c5ca4651208ebfe624255' and q.BASE=='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d' and cfg['full_writer'].get('relation_completion')and cfg['study_binding']['question_conditioned'] is True)
         self.assertNotIn('comparison_fidelity',cfg['full_writer'])
         self.assertNotIn('outcome_navigation',cfg['full_writer'])
         for k in ['llm','verifier']:
