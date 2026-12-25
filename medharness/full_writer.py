@@ -197,6 +197,9 @@ def deliver(harness, state, *, backend=None, shared_write=None):
         require(type(relation_mode) is bool, 'invalid relation switch')
         bind_summary = option.get('relation_completion', False)
         require(type(bind_summary) is bool, 'invalid relation completion switch')
+        measure = option.get('clinical_measure', False)
+        require(type(measure) is bool and (not measure or bind_summary),
+                'clinical_measure requires plain relation completion')
         if relation_mode and bind_summary:
             summary['reason'] = 'conflicting_relation_modes'
             return
@@ -238,6 +241,9 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             relation_log = summary['relation_witnesses']
             relation_log.update(enabled='witness_options' in data, options=relations[0])
             draft = ask('write', system, data, schema)
+        elif measure:
+            from . import clinical_measure
+            draft = ask('write', *clinical_measure.request(payload, enabled=measure))
         elif variant == 'off':
             draft = ask('write', instruction(option), payload, protocol.schema(payload, arm))
         else:
