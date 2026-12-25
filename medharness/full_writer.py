@@ -197,6 +197,8 @@ def deliver(harness, state, *, backend=None, shared_write=None):
         require(type(relation_mode) is bool, 'invalid relation switch')
         bind_summary = option.get('relation_completion', False)
         require(type(bind_summary) is bool, 'invalid relation completion switch')
+        guarded = option.get('guarded_position', False)
+        require(type(guarded) is bool and (not guarded or bind_summary), 'guarded position requires plain P1')
         if relation_mode and bind_summary:
             summary['reason'] = 'conflicting_relation_modes'
             return
@@ -294,6 +296,9 @@ def deliver(harness, state, *, backend=None, shared_write=None):
                     preserve=summary['revision'] == 'preserve_comparisons',
                     explicit=summary['revision'] == 'preserve_explicit'))
                 rows = comparison_completion.apply(rows, revised)
+        if guarded:
+            from . import guarded_position
+            rows, summary['guarded_position'] = guarded_position.apply(state, payload, aliases, rows, summary)
         proposed = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']]) for s in rows]
         summary['candidate'] = proposed
         checks = protocol.admit(payload['sources'], rows, payload['question'], ask)
