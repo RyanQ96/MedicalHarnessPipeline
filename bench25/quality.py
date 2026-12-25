@@ -2,16 +2,16 @@
 import hashlib, json, os, socket, subprocess, sys, tomllib
 from pathlib import Path as P
 
-H=P('/home/qiurui96'); D=H/'MedHarnessCompute'; R=D/'cmp25-r2b/bench25'; W=D/'cmp25-binding-02'
-A=D/'cmp25-r2b-00'; OUT=A/'r2-first'; S=D/'scope-devA-1223'; G=D/'a100_service_guard.py'
+H=P('/home/qiurui96'); D=H/'MedHarnessCompute'; R=D/'cmp25-retain2/bench25'; W=D/'clinical-retain-report-25'
+A=D/'cmp25-retain2-00'; OUT=A/'r2-first'; S=D/'scope-devA-1223'; G=D/'a100_service_guard.py'
 DEV=H/'MedicalHarnessReports/wt-preserve-writer-127b17f6/data/preserve/devA/assets.json'
-BASE='6b5c4c1033c2378a0538d5bef91f7c047e24b73f'; HEAD='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d'
+BASE='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d'; HEAD='26f55b5fe7d6eaf9f50f656973a214695e7d8016'
 GUARD='fb6ccdd6c9212aef788d529e60382e7a286366cb78c6fd150f4b24936bbf4493'
 ASSETS='0dd15405afe0e44e41acf34a9426445093a1b379b2f3ca34a3dbc009b6053868'
-INPUT='33cae27f5874c16e87fbcb05e257b52790451a9fb49f949b42159e0c95c3b5f6'
-QUESTIONS='af61450b0ec3db9b3dffd1b3606f3b6226f4299d49735229a901e0c6ff34b7a7'
+INPUT='78d1b37b8d848ba1cd1fb32f5ed64e46c93701b7384888e8721fb79d82e78e53'
+QUESTIONS='836a9dba0555c0048ff7283fa052a9a7577b92541594bc9f4c4ca8516d44e8af'
 CONTROL='bf408fb12b978bf163128a65ade5b3f5775977fd7dd8e05ebfbfa17945fc2ca3'
-IDS=('W14_EXT_01','W17_EXT_02','W12_EXT_11','W16_EXT_06')
+IDS=('W12_EXT_11',)
 OWNER='97478af1-fe0a-4419-ba38-8c635991fbe8'
 PKG=('quality.py','billing.py','run06.py','scripts/__init__.py','scripts/full_writer_meter.py')
 
@@ -31,9 +31,9 @@ def git(*args):
 def sources():
     check(W==W.resolve() and git('rev-parse','HEAD').decode().strip()==HEAD,'scientific HEAD')
     check(not git('status','--porcelain','-uall'),'dirty source')
-    check(git('diff','--name-only',BASE,HEAD).decode().splitlines()==['medharness/full_writer.py','medharness/result_memory.py','tests/test_cmp25_binding.py','tests/test_cmp25_headroom.py'],'delta');read(W/'medharness/result_memory.py','ad7ed8b9c9e55f70142513610b5e8ab5c55de6f612098c0ea27e60d950397b09')
-    read(R/'README.md','64f03bb22debdb556efc4e08739f74502f38e40692cf984a838e750fc63238ab')
-    read(A/'unresolved.deny','a1ff4e016cc97c1d4c7c3c32a5fd74b79f0ffb80cfe805e0788bb3f2cb921f84')
+    check(git('diff','--name-only',BASE,HEAD).decode().splitlines()==['clinical_retain_design.md', 'clinical_retain_synthetic.py', 'clinical_retain_v2_design.md', 'medharness/clinical_retain.py', 'medharness/report_reader.py', 'medharness/scope_synthesis.py'],'delta');read(W/'medharness/result_memory.py','ad7ed8b9c9e55f70142513610b5e8ab5c55de6f612098c0ea27e60d950397b09')
+    read(R/'README.md','16b39de841c71dcaf9135b20b531ba7415cfc39ba7389e6c8fb825f523145c82')
+    read(A/'unresolved.deny','bb7b5a0179bdeda08f4bfd815381dd12a1c0942e4bf09925230dab1e0d57408d')
     pins={}
     for directory in ('medharness','configs'):
         listing=git('ls-tree',HEAD+':'+directory).decode().splitlines()
@@ -67,7 +67,7 @@ def config():
     old=D/'night-devB-1223'; b=read(old/'data/frozen-B-01/config.toml',CONTROL)
     check(b.count(bytes(old))==1 and b.endswith(b'\n'),'control config')
     check(b.count(b'timeout = 300')==2 and b'seed' not in b,'original timeout and defaults')
-    return b.replace(bytes(old),bytes(W)).replace(b'timeout = 300',b'timeout = 900\nseed = 25')
+    return b.replace(bytes(old),bytes(W)).replace(b'timeout = 300',b'timeout = 900\nseed = 25')+b'\n[report_reader]\nretain_clinical_report = true\n'
 
 def science():
     check(not any(x in sys.modules for x in ('torch','medharness','scripts','a100_service_guard')),'preload')
@@ -85,6 +85,8 @@ def expected(cli,b):
     cfg['full_writer']=dict(enabled=True,order='uses_first',revision='preserve_explicit',outcome_map='off',relation_completion=True)
     cfg['name']='A100-24554-fresh-S021-P1';cfg['run']['workers']=1
     for k,p in [('llm',32571),('verifier',32572)]:cfg[k].update(base_url=f'http://127.0.0.1:{p}',timeout=900,seed=25)
+    check(sha(wire(cfg))=='853149d8c5e68e29f316b05dc311536fe198675a33e3bb46b1cfe373a88e0e2f' and cfg['report_reader']==dict(workers=3,relevance=True),'baseline mismatch')
+    cfg['report_reader']['retain_clinical_report']=True
     # Independently expand the historical template against the pinned inherited chain.
     overlay=tomllib.loads(b.decode());check(overlay.pop('extends')==str(W/'configs/w15_recheck.toml'),'config root')
     base=cli.load_config(W/'configs/w15_recheck.toml')
@@ -95,7 +97,7 @@ def preflight():
     check(sys.flags.isolated and not sys.flags.optimize and sys.flags.dont_write_bytecode and P(__file__).resolve()==R/'quality.py' and P.cwd()==R==R.resolve() and socket.gethostname()=='devvm24554.rva0.facebook.com','wrong environment')
     check(all(os.getenv(k)=='1' for k in ('HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE','HF_HUB_DISABLE_TELEMETRY','GIT_NO_LAZY_FETCH')) and os.environ.get('CUDA_VISIBLE_DEVICES')=='','not offline')
     src=sources();rows=inputs();b=config();cli=science();cfg=expected(cli,b)
-    plan=dict(version='clinical/cmp25-r2b-v1',code=HEAD,base=BASE,source=src,files={n:sha(read(R/n)) for n in PKG},input=INPUT,questions=QUESTIONS,
+    plan=dict(version='clinical/cmp25-retain2-v1',code=HEAD,base=BASE,source=src,files={n:sha(read(R/n)) for n in PKG},input=INPUT,questions=QUESTIONS,
               order=IDS,slots=[dict(qid=q,line=sha(rows[q])) for q in IDS],assets=ASSETS,guard=GUARD,control=CONTROL,config=sha(b),resolved=sha(wire(cfg)),
               cwd=str(S),out=str(OUT),bounds=dict(upstream=200,terminal=4,serial=True,seconds=23100,app_fraction=.13),history=False)
     return plan,rows,b,cfg

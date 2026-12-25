@@ -7,7 +7,7 @@ os.umask(0o077);sys.path.insert(0,str(P(__file__).resolve().parent));import qual
 q.sources();cli=q.science();template=q.config();cfg=q.expected(cli,template);git=cli.git_state()
 assert git==dict(commit=q.HEAD,dirty=False)
 import billing as b,run06
-assert len(b.PRIOR)==2
+assert len(b.PRIOR)==3
 from medharness import pipeline,full_writer as fw,scope_synthesis as scope
 from medharness.llm import LLM
 from scripts import full_writer_meter as meter
@@ -147,7 +147,7 @@ class Offline(unittest.TestCase):
             return 'spare'
         self.assertEqual([x['ok'] for x in run06.post(NS(idle=idle),[NS(i=i,guard_lock=lambda:None,uid='spare') for i in range(2)])],[False,True]);self.assertEqual(order,[0,1])
     def test_locked_control(self):
-        self.assertTrue(q.HEAD=='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d' and q.BASE=='6b5c4c1033c2378a0538d5bef91f7c047e24b73f' and cfg['full_writer'].get('relation_completion'))
+        self.assertTrue(q.HEAD=='26f55b5fe7d6eaf9f50f656973a214695e7d8016' and q.BASE=='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d' and cfg['full_writer'].get('relation_completion')and cfg['report_reader']['retain_clinical_report'] is True)
         self.assertNotIn('comparison_fidelity',cfg['full_writer'])
         self.assertNotIn('outcome_navigation',cfg['full_writer'])
         for k in ['llm','verifier']:

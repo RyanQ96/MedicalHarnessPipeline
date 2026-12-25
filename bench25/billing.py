@@ -5,8 +5,8 @@ from dataclasses import fields
 from unittest.mock import patch
 from quality import check, sha, wire, read, HEAD, A
 
-PRIOR = frozenset(json.loads(read(A/'unresolved.deny', 'a1ff4e016cc97c1d4c7c3c32a5fd74b79f0ffb80cfe805e0788bb3f2cb921f84')))
-check(len(PRIOR)==2,'exclusion integrity')
+PRIOR = frozenset(json.loads(read(A/'unresolved.deny', 'bb7b5a0179bdeda08f4bfd815381dd12a1c0942e4bf09925230dab1e0d57408d')))
+check(len(PRIOR)==3,'exclusion integrity')
 
 def permit(raw):
     check(sha(raw) not in PRIOR, 'prior unknown')
