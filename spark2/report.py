@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 CSS = """
-body{font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:24px auto;max-width:1180px;color:#1d2228;padding:0 16px}
+body{font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:24px auto;max-width:1180px;color:#1d2228;background:#ffffff;color-scheme:light;padding:0 16px}
 h1{font-size:22px}h2{font-size:18px;margin-top:28px;border-bottom:1px solid #dde2e8;padding-bottom:4px}h3{font-size:15px}
 table{border-collapse:collapse;margin:8px 0 14px;width:100%}th,td{border:1px solid #dde2e8;padding:4px 7px;text-align:left;vertical-align:top}
 th{background:#f3f5f8;font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums}
