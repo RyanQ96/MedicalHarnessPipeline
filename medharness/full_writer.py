@@ -1,4 +1,4 @@
-"""Default-off final Writer. The original answer is unmodified until admission succeeds."""
+"""Default-off final Writer. Active outcome navigation suppresses unadmitted fallback."""
 from hashlib import sha256
 from http.client import HTTPConnection, HTTPException
 import json
@@ -137,6 +137,58 @@ def _local(cfg, tag, raw, *, raw_content=False, transport_meta=None):
     return result
 
 
+def _navigation_enabled(option, shared_write):
+    enabled = option.get('outcome_navigation', False)
+    require(type(enabled) is bool, 'invalid outcome_navigation switch')
+    if enabled:
+        require(option.get('enabled') is True and shared_write is None
+                and option.get('order') == 'uses_first' and option.get('revision') == 'preserve_explicit'
+                and option.get('outcome_map', 'off') == 'off'
+                and type(option.get('relation_completion', False)) is bool
+                and option.get('relation_witnesses', False) is False
+                and not any(option.get(k) for k in ('inline', 'inline_card_evidence', 'evidence_menu',
+                                                     'evidence_rebind', 'reminder')),
+                'outcome_navigation requires plain P1, optionally with its original relation_completion')
+    return enabled
+
+
+def _navigation_input(state, payload, aliases):
+    from .outcome_navigation import qualify
+    audit = qualify(state, payload, aliases)
+    if not audit['eligible']:
+        return payload, audit
+    return dict(payload, comparison_to_check=audit['navigation']), audit
+
+
+def navigation_preflight(state, option):
+    """Build both exact W1 requests in memory, with no backend or state changes.
+
+    Supply the enabled candidate full_writer section. An empty single-report
+    projection gives no W1 on either path and therefore no packet hashes.
+    """
+    require(_navigation_enabled(option, None), 'enable outcome_navigation to compare W1')
+    payload, aliases, _ = project(state)
+    data, audit = _navigation_input(state, payload, aliases)
+    control = candidate = None
+    if payload['cards']:
+        schema = protocol.schema(payload, 'B')
+        control = protocol.wire('write', instruction(option), payload, schema)
+        candidate = protocol.wire('write', instruction(option), data, schema)
+        # Independently remove the sole permitted difference from the serialized W1.
+        request = json.loads(candidate)
+        user = json.loads(request['messages'][1]['content'])
+        if audit['eligible']:
+            require(user.pop('comparison_to_check') == audit['navigation'], 'navigation drift')
+        request['messages'][1]['content'] = protocol.line(user)
+        require(json.dumps(request, ensure_ascii=False, allow_nan=False,
+                           separators=(',', ':')).encode() == control, 'W1 drift')
+        require((candidate != control) == audit['eligible'], 'activation drift')
+    return dict(audit=audit, control=control, candidate=candidate,
+                control_sha256=sha256(control).hexdigest() if control else None,
+                candidate_sha256=sha256(candidate).hexdigest() if candidate else None,
+                delta_bytes=len(candidate or b'') - len(control or b''))
+
+
 def deliver(harness, state, *, backend=None, shared_write=None):
     """One preassigned order, never a tournament. Keep candidate failure and fallback distinct.
 
@@ -147,6 +199,7 @@ def deliver(harness, state, *, backend=None, shared_write=None):
     option = cfg.get('full_writer', {})
     if option.get('enabled') is not True:
         return
+    navigate = _navigation_enabled(option, shared_write)
     original, evidence = state.answer, state.evidence
     summary = dict(original=original, prior_evidence=evidence, fallback=True, attempts=0,
                    order=option.get('order'), candidate=[], admitted=[])
@@ -239,7 +292,12 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             relation_log.update(enabled='witness_options' in data, options=relations[0])
             draft = ask('write', system, data, schema)
         elif variant == 'off':
-            draft = ask('write', instruction(option), payload, protocol.schema(payload, arm))
+            data = payload
+            if navigate:
+                data, audit = _navigation_input(state, payload, aliases)
+                if audit['eligible']:
+                    summary['outcome_navigation'] = audit
+            draft = ask('write', instruction(option), data, protocol.schema(payload, arm))
         else:
             from experiments.outcome_map import p1_rewrite
             phase = 'shared_write'
@@ -314,5 +372,17 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             RuntimeError, ArithmeticError) as exc:
         summary.update(reason=phase + '_failure', error=type(exc).__name__)
     finally:
+        if 'outcome_navigation' in summary:
+            audit = summary['outcome_navigation']
+            pair = {side['card'] for side in audit['navigation']['sides']}
+            # These count joint citations only, never inferred agreement or coverage.
+            positions = [i for i, ids in enumerate(summary.get('uses', []), 1) if set(ids) == pair]
+            audit['paired_draft_positions'] = positions
+            audit['paired_kept_positions'] = [i for i in positions if i in summary.get('final_indices', [])]
+            audit['blocked_upstream_fallback'] = summary['fallback']
+            if summary['fallback']:
+                # No draft or upstream comparison has passed this complete admission.
+                # Keep original and failure in the event, with an explicit empty export.
+                state.answer = []
         # Model durations are already counted once in the per-call events.
         state.log('full_writer', time.time(), elapsed=round(time.time() - start, 3), **summary)
