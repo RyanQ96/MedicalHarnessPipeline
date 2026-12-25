@@ -232,19 +232,27 @@ class Finish(unittest.TestCase):
 
 FUNDED = "(Funded by the Virela Foundation and others; QVEX-7 ClinicalTrials.gov number, NCT99000007.)"
 REG_ID = "90000000007#a5"
+INSTITUTE = "Regional Health, Care, and Safety Institute"
+BOTH = ("(Funded by the Regional Health, Care, and Safety Institute and others; "
+        "HARBOR ClinicalTrials.gov number, NCT00000001.).")
+PUNCTUATION = {
+    "commas": BOTH[:-1],
+    "two periods": BOTH.replace(INSTITUTE, "Regional Health Institute"),
+    "both": BOTH,
+}
 
 
-def funded_finish(*, veto=False, enabled=True):
+def funded_finish(*, veto=False, enabled=True, line=FUNDED, name="QVEX-7"):
     """Four picked findings in one paper. Only the first originally cites the identity line."""
-    s = State("synthetic", "Compare week 8 scores in QVEX-7 and JAZU.")
+    s = State("synthetic", f"Compare week 8 scores in {name} and JAZU.")
     key = "90000000007"
     results = [f"At week 8 the {color} score fell by {i} points."
                for i, color in enumerate(("violet", "amber", "indigo", "blue"), 1)]
     doc = s.docs[key] = dict(key=key, pmid=key, title="Four scores after tint therapy", year=2004,
-                             abstract="\n".join(["Methods: We enrolled adults.", *results, FUNDED]))
+                             abstract="\n".join(["Methods: We enrolled adults.", *results, line]))
     lines = Harness.spans_of(None, doc)
     s.spans.update({sp["id"]: sp for sp in lines})
-    nodes = {key: graph(lines, dict(name="QVEX-7", identity=7, population=2))}
+    nodes = {key: graph(lines, dict(name=name, identity=7, population=2))}
     pool = {f"C{i}": dict(text=text, spans=[f"{key}#a{i}", key + "#a0"])
             for i, text in enumerate(results, 1)}
     pool["C1"]["spans"].append(REG_ID)
@@ -297,6 +305,65 @@ class Funding(unittest.TestCase):
         report, = item["reports"]
         self.assertEqual(report["evidence"], {key + "#a0": result})
         return report.get("report_context", {})
+
+    def test_institution_and_sentence_punctuation(self):
+        for case, line in PUNCTUATION.items():
+            with self.subTest(case=case):
+                calls, merge, state, pool = funded_finish(line=line, name="HARBOR")
+                self.assertEqual(merge["selected"], list(pool))
+                self.assertEqual(state.answer, list(pool.values()))
+                for pos, report in enumerate(funded_reports(calls)):
+                    self.assertEqual(REG_ID in report["evidence"], pos == 0)
+                    self.assertEqual(report.get("report_context", {}), {} if pos == 0 else {REG_ID: line})
+                    self.assertEqual(REG_ID in state.answer[pos]["spans"], pos == 0)
+                repeated, blocked, after, _ = funded_finish(line=line, name="HARBOR", veto=True)
+                self.assertEqual(calls, repeated)
+                self.assertTrue(blocked["fallback"])
+                self.assertEqual(after.answer, [])
+
+    def test_single_institution_with_and_without_optional_words(self):
+        for sponsor in ("Coastal Air, Water and Climate Council", "Institute of Air, Water, and Climate",
+                        "Coastal Air and Water Council", "Coastal Climate Council"):
+            line = BOTH.replace(INSTITUTE + " and others", sponsor)
+            with self.subTest(sponsor=sponsor):
+                self.assertEqual(self.context(line, "HARBOR", claim="In HARBOR, 15 adults improved."),
+                                 {"90000000002#a1": line})
+        for sponsor in ("Health, Care, and Safety", "Health, , and Safety Institute",
+                        "Regional Health,, Care, and Safety Institute", "Regional Health and",
+                        "Care Trust and Safety Institute", "Air Trust, Care Council, and Safety Institute",
+                        "Regional Health, JAZU, and Safety Institute", "Air, Water, and JAZU Trial Institute",
+                        "Climate, Safety Institute and", "Training. More Text", "Air, Lab Inc., and Health Institute"):
+            with self.subTest(sponsor=sponsor):
+                self.assertFalse(self.context(BOTH.replace(INSTITUTE + " and others", sponsor), "HARBOR"))
+
+    def test_punctuation_does_not_relax_identity_or_sentence_boundaries(self):
+        for line in (BOTH.replace("HARBOR ", ""), BOTH.replace("HARBOR", "HARBOR and JAZU"),
+                     BOTH.replace("HARBOR", "HARBOR I and II"), BOTH.replace("HARBOR", "HARBOR-8"),
+                     BOTH.replace("HARBOR", "other trial HARBOR"), BOTH.replace("HARBOR", "HARBOR [2]"),
+                     BOTH.replace("NCT00000001", "NCT00000001, NCT00000002"),
+                     BOTH.replace("NCT00000001", ""), BOTH.replace(".)", "..)"), BOTH + ".",
+                     BOTH + " further results followed.", BOTH.replace(";", ". mortality fell;"),
+                     BOTH.replace(";", "; prior study;"), "Reference 4 " + BOTH):
+            with self.subTest(line=line):
+                self.assertFalse(self.context(line, "HARBOR"))
+        self.assertFalse(self.context(BOTH, "HARBOR", edit=lambda n: n.update(edges={})))
+        self.assertFalse(self.context(BOTH, "HARBOR", edit=lambda n: n.update(name="HARBOR II")))
+        self.assertFalse(self.context(BOTH, "HARBOR", extra="Registered as NCT00000001."))
+        self.assertFalse(self.context(BOTH, "HARBOR", claim="The JAZU trial reported a difference."))
+
+    def test_coordinated_studies_and_elided_versions(self):
+        line = BOTH.replace("HARBOR", "HARBOR I")
+        for label in ("HARBOR I and II", "HARBOR I/II", "HARBOR I, II", "HARBOR I & II",
+                      "HARBOR I vs JAZU", "JAZU and HARBOR I", "HARBOR II", "HARBOR"):
+            with self.subTest(label=label):
+                self.assertFalse(self.context(line, "HARBOR I", title=label + " trial"))
+                self.assertFalse(self.context(line, "HARBOR I", claim=label + " reported lower scores."))
+        for name, label in (("HARBOR 1", "HARBOR 1 and 2"), ("HARBOR-7", "HARBOR-7 and -8")):
+            self.assertFalse(self.context(BOTH.replace("HARBOR", name), name, title=label))
+        self.assertTrue(self.context(BOTH, "HARBOR", claim="In HARBOR, RST decreased."))
+        self.assertTrue(self.context(line, "HARBOR I", claim="In HARBOR I, 16% reported less pain."))
+        self.assertEqual(self.context(line, "HARBOR I", title="The HARBOR I trial"),
+                         {"90000000002#a1": line})
 
     def test_registration_forms_and_full_name(self):
         for name, line in (
@@ -538,18 +605,25 @@ class Binding(unittest.TestCase):
             pair(s, pool, nodes)
 
 
-def check_funding():
-    """Compare real finish calls with the immediately preceding appeal implementation."""
+def check_funding(*, punctuation=False):
+    """Compare real finish calls with the pinned pre-change appeal implementation."""
     source = sys.stdin.buffer.read()
-    if hashlib.sha256(source).hexdigest() != "30bce83af2349dd4ae5456d8c78dfc053278d15748b2fca6fc0b70d5c2e23cfa":
-        raise ValueError("Expected the original scope_appeal.py at 82bc8f09")
+    expected = ("9dff36c0b2dd484e71ef602b8ac34f252bd6738b8403cbdcfeb7e83283c51ca1" if punctuation else
+                "30bce83af2349dd4ae5456d8c78dfc053278d15748b2fca6fc0b70d5c2e23cfa")
+    if hashlib.sha256(source).hexdigest() != expected:
+        raise ValueError("Expected scope_appeal.py at " + ("1257878a" if punctuation else "82bc8f09"))
     prior = ModuleType("medharness.prior_appeal")
     prior.__package__ = "medharness"
     exec(compile(source, "prior/scope_appeal.py", "exec"), vars(prior))
+    for case, line in (PUNCTUATION if punctuation else {"original": FUNDED}).items():
+        compare_funding(prior, case, line, "HARBOR" if punctuation else "QVEX-7")
+
+
+def compare_funding(prior, case, line, name):
     check = Funding()
-    new, merge, state, _ = funded_finish()
+    new, merge, state, _ = funded_finish(line=line, name=name)
     with patch.object(sys.modules["medharness"], "scope_appeal", prior):
-        old, earlier, before, _ = funded_finish()
+        old, earlier, before, _ = funded_finish(line=line, name=name)
     check.assertEqual(old[:2], new[:2])
     check.assertEqual(old[2][1:], new[2][1:])
     check.assertEqual(old[2][0][0], new[2][0][0])
@@ -559,9 +633,9 @@ def check_funding():
     old_data, new_data = [json.loads(c[2][0][1]["content"]) for c in (old, new)]
     for cid in ("C2", "C3", "C4"):
         report, = new_data["proposals"][cid]["reports"]
-        check.assertEqual(report.pop("report_context"), {REG_ID: FUNDED})
+        check.assertEqual(report.pop("report_context"), {REG_ID: line})
     check.assertEqual(old_data, new_data)
-    print("Synthetic finish: registration visible on 1/4 -> 4/4. Only C2-C4 report_context changed.")
+    print(f"Synthetic finish ({case}): registration visible on 1/4 -> 4/4. Only C2-C4 report_context changed.")
 
 
 def check_base():
@@ -603,8 +677,8 @@ def check_base():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--requests"]:
         print(json.dumps(pair(*prefix()), ensure_ascii=False, indent=2))
-    elif sys.argv[1:] == ["--check-funding"]:
-        check_funding()
+    elif sys.argv[1:] in (["--check-funding"], ["--check-punctuation"]):
+        check_funding(punctuation=sys.argv[1] == "--check-punctuation")
     elif sys.argv[1:] == ["--check-base"]:
         check_base()
     else:

@@ -38,12 +38,16 @@ _RESULT = re.compile(r"\b(?:results?|conclusions?|hazard ratio|odds ratio|CI)\b|
 # A separate, whole-line form. Only a sponsor declaration and one named
 # registration can appear here. Never scan free prose for a registration suffix.
 _TRIAL_ID = r"[A-Z][A-Z0-9]{2,}(?:-[A-Z0-9]+)*(?: (?:[IVX]+|[0-9]+[A-Z]?))?"
+_INSTITUTION = re.compile(r"\b(?:Institute|Center|Centre|Foundation|Council|Society|Association|"
+                          r"Agency|University|Hospital|Trust|College|Academy|Department|Labs)\b")
+_COMPONENT = r"[A-Z][a-z][A-Za-z-]*(?: [A-Z][a-z][A-Za-z-]*){0,4}"
+_SERIES = re.compile(rf"{_COMPONENT}(?:(?:, {_COMPONENT}){{1,4}},?)? and {_COMPONENT}")
 _FUNDED = re.compile(
     r"\((?:Funded|Supported) by (?:the )?(?P<sponsor>[A-Z][a-z][A-Za-z-]*"
-    r"(?: (?:[A-Z][a-z][A-Za-z-]*|of|the|for|in|and|on)){0,20}(?: and others)?); "
+    r"(?:,? (?:[A-Z][a-z][A-Za-z-]*|of|the|for|in|and|on)){0,20})(?: and others)?; "
     rf"(?P<name>{_TRIAL_ID}) (?:trial )?"
     r"(?:(?P<gov>ClinicalTrials\.gov) (?:number|identifier)|registration)[:,] "
-    r"(?P<code>(?:NCT|ISRCTN)[0-9]{8}) *(?:\.\)|\)\.?)")
+    r"(?P<code>(?:NCT|ISRCTN)[0-9]{8}) *\.?\)\.?")
 _TRIAL_MENTION = re.compile(
     rf"(?<![\w-])({_TRIAL_ID}) (?:[Tt]rial|[Ss]tudy|[Cc]ohort|registration|ClinicalTrials\.gov|"
     r"showed|reported|found|enrolled)\b")
@@ -51,10 +55,30 @@ _ATTRIBUTION = re.compile(
     rf"\b(?:[Ii]n|[Ff]rom|[Rr]esults of) (?:the )?({_TRIAL_ID})(?=,| group\b| participants\b| indicated\b)")
 
 
+def _single_sponsor(sponsor):
+    """Allow coordinated fields of one institution, never a list of institutions."""
+    heads = _INSTITUTION.findall(sponsor)
+    if len(heads) > 1 or sponsor.split()[-1].islower():
+        return False
+    if "," not in sponsor and " and " not in sponsor:
+        return True
+    if not heads:
+        return False
+    head = heads[0]
+    if sponsor.endswith(" " + head):
+        fields = sponsor.removesuffix(" " + head)
+    elif sponsor.startswith(head + " of "):
+        fields = sponsor.removeprefix(head + " of ")
+    else:
+        return False
+    return bool(_SERIES.fullmatch(fields))
+
+
 def _funded_identity(quote, node, sid, code, text, claim):
     """Use a verbatim identity-only quote when both map links resolve to this exact line."""
     m = _FUNDED.fullmatch(quote)
     if (not m or m["name"] != node.get("name") or m["code"] != code
+            or not _single_sponsor(m["sponsor"])
             or (m["gov"] and not code.startswith("NCT"))
             or node.get("edges", {}).get("identity") != [sid] or node["registrations"][code] != [sid]
             or registry._CODE.findall(text.upper()) != [code]
@@ -67,6 +91,17 @@ def _funded_identity(quote, node, sid, code, text, claim):
     mentions = _TRIAL_MENTION.findall(combined) + _ATTRIBUTION.findall(combined)
     if any(label != name for label in mentions + re.findall(rf"^({_TRIAL_ID}):", claim)):
         return False
+    # A coordinated name or elided version ("NAME I and II") is ambiguous
+    # even if only one registration is printed. Never consult the question.
+    join = r"(?:,? (?:and|or|vs\.?|versus|&) | ?/ ?)"
+    pair = rf"(?:{name}{join}{_TRIAL_ID}|{_TRIAL_ID}{join}{name})"
+    if re.search(rf"(?<![\w-]){pair}(?![\w-])", combined):
+        return False
+    # A comma before a measurement acronym is not by itself a second trial.
+    if re.search(r"[ -](?:[IVX]+|[0-9]+[A-Z]?)$", name):
+        tail = rf"(?:(?:{join}|, )-?[IVX]+|{join}-?[0-9]+[A-Z]?)"
+        if re.search(rf"(?<![\w-]){name}{tail}(?![\w%-]|[.,][0-9])", combined):
+            return False
     root = re.split("[- ]", name)[0]
     versions = re.findall(rf"(?<![\w-]){root}(?:-[A-Z0-9]+)*(?: (?:[IVX]+|[0-9]+[A-Z]?))?(?![\w-])",
                           combined)
