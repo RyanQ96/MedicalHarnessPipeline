@@ -31,3 +31,87 @@ Do not advance without a net increase in complete grounded comparisons, or
 with lost supported atomic coverage, new unsupported generalizations,
 duplicate trials, tangents, repeated estimates or increased fallback.
 Record truncations, usage and elapsed cost. Scripted outputs test plumbing only.
+
+## Implementation and reproduction
+
+For the blinded pair start with the same plain P1 configuration on both
+sides. Leave all upstream settings, endpoints, sampling and completion
+untouched. The sole treatment delta is the last key below. Omit it or use
+false for control. Combining with relation_witnesses, relation_completion,
+rewrite or evidence variants is invalid.
+
+```json
+{"full_writer":{"enabled":true,"order":"uses_first","revision":"preserve_explicit","clinical_governed":true}}
+```
+
+A multi-report input is conservatively treated as an incoming relationship.
+Otherwise the Writer gets the same cards and sources plus eligible U:S
+addresses when there is a distinct pair. Known report, registration and
+study-name overlaps veto links. No identity match does not prove independence.
+Titles, known context-only lines and cards with non-verbatim spans cannot
+nominate a side. With no map, methods can still appear in the menu. Writer
+must read the evidence and both existing checks remain authoritative.
+
+Each link binds the entire selected card paths, including context. Three
+sides also require single-report entries for all three cards in the draft.
+In the full_writer event compare clinical_governed.positions, first_draft,
+candidate, flags, kept, final_indices and fallback against rendered sentences.
+The export groups excerpts by article, so inspect per-sentence spans too.
+A safe residual can lose an estimate or a whole requested comparison. Do
+not reinstate rejected material or credit fallback as a candidate success.
+A missing side in the prose, wrong direction, or a third report mentioned
+with only two addresses can require semantic rejection. No lexical rule
+decides these. Check cost, constrained decoding and actual behavior in the
+future blinded pair.
+
+### Offline check on devvm45448
+
+Run this Bash block from the recovery worktree. Python 3.14 and libseccomp
+are installed here. Extract only the offline Python dependencies from a
+local ZIP application without executing it. The runner checks the two
+baseline module hashes, installs seccomp before package imports and uses an
+empty tantivy import placeholder because retrieval is out of scope. A
+scripted backend supplies hypothetical Writer and verifier replies. The
+actual wire, validation, expansion, completion application, admission,
+State update and export are exercised. No service, model or evaluator runs.
+
+```bash
+(
+set -eu
+cd /home/qiurui96/MedHarnessRecovery/clinical-governed-25
+export GIT_ALLOW_PROTOCOL='' GIT_NO_LAZY_FETCH=1
+deps=$(mktemp -d -p . .writer-deps.XXXXXXXX)
+cleanup_writer_deps() {
+    python3 -I -S -B - "$deps" <<'PY'
+import pathlib, shutil, sys
+path = pathlib.Path(sys.argv[1])
+if path.parent == pathlib.Path(".") and path.name.startswith(".writer-deps."):
+    shutil.rmtree(path)
+PY
+}
+trap cleanup_writer_deps EXIT
+python3 -I -S -B - "$deps" <<'PY'
+import sys, zipfile
+with zipfile.ZipFile('/usr/local/bin/bento-watchdog') as z:
+    print(z.read('jsonschema.egg-info/PKG-INFO').decode().splitlines()[:3])
+    for path in z.namelist():
+        if path.split('/')[0] in {'attr','attrs','jsonschema','jsonschema_specifications',
+                                'referencing','rpds','typing_extensions.py'}:
+            z.extract(path, sys.argv[1])
+PY
+base=6b5c4c1033c2378a0538d5bef91f7c047e24b73f
+mkdir "$deps/pinned"
+for name in full_writer relation_witnesses; do
+    git show "$base:medharness/$name.py" > "$deps/pinned/$name.py"
+done
+python3 -I -S -B tests/clinical_governed_cpu.py "$deps"
+)
+```
+
+Expect 16 tests. In the three-report example the overview cites 1, 2 and
+3 with all six context and result spans. Its three result sentences cite
+one report each. A local veto excludes that position before whole review.
+An unsafe remainder restores the pre-Writer answer. An omitted report can
+pass both checks with no rejection. The off controls compare raw byte
+strings and final exports to the pinned modules, including filtering and
+truncation. None of these assertions measures model quality.
