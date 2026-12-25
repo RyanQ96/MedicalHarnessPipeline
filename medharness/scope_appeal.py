@@ -35,6 +35,44 @@ _IDENTITY = re.compile(r"^(?:this (?:trial|study) (?:was |is )?(?:named|called)|
 _RESULT = re.compile(r"\b(?:results?|conclusions?|hazard ratio|odds ratio|CI)\b|\bp\s*[<=>]|%", re.I)
 
 
+# A separate, whole-line form. Only a sponsor declaration and one named
+# registration can appear here. Never scan free prose for a registration suffix.
+_TRIAL_ID = r"[A-Z][A-Z0-9]{2,}(?:-[A-Z0-9]+)*(?: (?:[IVX]+|[0-9]+[A-Z]?))?"
+_FUNDED = re.compile(
+    r"\((?:Funded|Supported) by (?:the )?(?P<sponsor>[A-Z][a-z][A-Za-z-]*"
+    r"(?: (?:[A-Z][a-z][A-Za-z-]*|of|the|for|in|and|on)){0,20}(?: and others)?); "
+    rf"(?P<name>{_TRIAL_ID}) (?:trial )?"
+    r"(?:(?P<gov>ClinicalTrials\.gov) (?:number|identifier)|registration)[:,] "
+    r"(?P<code>(?:NCT|ISRCTN)[0-9]{8}) *(?:\.\)|\)\.?)")
+_TRIAL_MENTION = re.compile(
+    rf"(?<![\w-])({_TRIAL_ID}) (?:[Tt]rial|[Ss]tudy|[Cc]ohort|registration|ClinicalTrials\.gov|"
+    r"showed|reported|found|enrolled)\b")
+_ATTRIBUTION = re.compile(
+    rf"\b(?:[Ii]n|[Ff]rom|[Rr]esults of) (?:the )?({_TRIAL_ID})(?=,| group\b| participants\b| indicated\b)")
+
+
+def _funded_identity(quote, node, sid, code, text, claim):
+    """Use a verbatim identity-only quote when both map links resolve to this exact line."""
+    m = _FUNDED.fullmatch(quote)
+    if (not m or m["name"] != node.get("name") or m["code"] != code
+            or (m["gov"] and not code.startswith("NCT"))
+            or node.get("edges", {}).get("identity") != [sid] or node["registrations"][code] != [sid]
+            or registry._CODE.findall(text.upper()) != [code]
+            or re.search(r"\b(?:trial|study|cohort|reference|cited|prior|previous|other|review|analysis|"
+                         r"deaths?|outcome|mortality)\b", m["sponsor"], re.I)):
+        return False
+    # Other labels can only disqualify this quote. Never use them to infer a name.
+    name = m["name"]
+    combined = text + "\n" + claim
+    mentions = _TRIAL_MENTION.findall(combined) + _ATTRIBUTION.findall(combined)
+    if any(label != name for label in mentions + re.findall(rf"^({_TRIAL_ID}):", claim)):
+        return False
+    root = re.split("[- ]", name)[0]
+    versions = re.findall(rf"(?<![\w-]){root}(?:-[A-Z0-9]+)*(?: (?:[IVX]+|[0-9]+[A-Z]?))?(?![\w-])",
+                          combined)
+    return all(label == name for label in versions)
+
+
 def _context(s, node, key, lines, row):
     """Map edges locate quotes only. Never emit the mapper's names, roles or findings."""
     sources, edges = node.get("sources"), node.get("edges", {})
@@ -61,7 +99,8 @@ def _context(s, node, key, lines, row):
             return []
         for i in ids:
             quote = lines[i]["text"]
-            if _REGISTRATION.match(quote) or study_context._REGISTERED.match(quote):
+            if (_REGISTRATION.match(quote) or study_context._REGISTERED.match(quote)
+                    or _funded_identity(quote, node, i, code, text, row["text"])):
                 pointers.append(i)
     for role in ("identity", *study_binding._ROLES):
         ids = edges.get(role, [])

@@ -230,6 +230,122 @@ class Finish(unittest.TestCase):
                 self.assertNotIn("STALE_VALUE", calls[2][0][1]["content"])
 
 
+FUNDED = "(Funded by the Virela Foundation and others; QVEX-7 ClinicalTrials.gov number, NCT99000007.)"
+REG_ID = "90000000007#a5"
+
+
+def funded_finish(*, veto=False, enabled=True):
+    """Four picked findings in one paper. Only the first originally cites the identity line."""
+    s = State("synthetic", "Compare week 8 scores in QVEX-7 and JAZU.")
+    key = "90000000007"
+    results = [f"At week 8 the {color} score fell by {i} points."
+               for i, color in enumerate(("violet", "amber", "indigo", "blue"), 1)]
+    doc = s.docs[key] = dict(key=key, pmid=key, title="Four scores after tint therapy", year=2004,
+                             abstract="\n".join(["Methods: We enrolled adults.", *results, FUNDED]))
+    lines = Harness.spans_of(None, doc)
+    s.spans.update({sp["id"]: sp for sp in lines})
+    nodes = {key: graph(lines, dict(name="QVEX-7", identity=7, population=2))}
+    pool = {f"C{i}": dict(text=text, spans=[f"{key}#a{i}", key + "#a0"])
+            for i, text in enumerate(results, 1)}
+    pool["C1"]["spans"].append(REG_ID)
+    facets = [dict(part="Score", ids=[i]) for i in pool]
+    s.events.append(dict(stage="scope_pool", candidates=pool, eligible=list(pool), facets=facets))
+    return Finish().exercise(example=(s, (pool, nodes, facets)), picks=list(pool),
+                             revision=objections(*pool), appeal=objections(*pool) if veto else objections(),
+                             limit=4, facet_appeal=enabled)
+
+
+def funded_reports(calls):
+    data = json.loads(calls[2][0][1]["content"])
+    return [item["reports"][0] for item in data["proposals"].values()]
+
+
+class Funding(unittest.TestCase):
+    def test_four_picks_through_merge(self):
+        calls, merge, s, pool = funded_finish()
+        control, _, _, _ = funded_finish(enabled=False)
+        self.assertEqual(control[:2], calls[:2])
+        self.assertEqual(control[2][1:], calls[2][1:])
+        self.assertNotIn(FUNDED, control[2][0][1]["content"])
+        self.assertEqual(merge["selected"], list(pool))
+        self.assertEqual(s.answer, list(pool.values()))
+        self.assertEqual([REG_ID in r["spans"] for r in s.answer], [True, False, False, False])
+        reports = funded_reports(calls)
+        self.assertEqual(reports[0]["evidence"][REG_ID], FUNDED)
+        self.assertNotIn("report_context", reports[0])
+        for r in reports[1:]:
+            self.assertNotIn(REG_ID, r["evidence"])
+            self.assertEqual(r.get("report_context"), {REG_ID: FUNDED})
+        repeated, blocked, state, _ = funded_finish(veto=True)
+        self.assertEqual(calls, repeated)
+        self.assertTrue(blocked["fallback"])
+        self.assertEqual(state.answer, [])
+
+    def context(self, line=FUNDED, name="QVEX-7", *, title="Pulse changes", claim=None, extra="", edit=None):
+        s, pool, nodes = prefix()
+        key = "90000000002"
+        result = "The pulse score fell at week 8."
+        doc = s.docs[key]
+        doc.update(title=title, abstract="\n".join([result, line, extra]))
+        lines = Harness.spans_of(None, doc)
+        s.spans.update({sp["id"]: sp for sp in lines})
+        pool["C2"].update(text=claim or result, spans=[key + "#a0"])
+        node = nodes[key] = graph(lines, dict(name=name, identity=3))
+        if edit:
+            edit(node)
+        item = pair(s, pool, nodes)["treatment"]["data"]["proposals"]["C2"]
+        report, = item["reports"]
+        self.assertEqual(report["evidence"], {key + "#a0": result})
+        return report.get("report_context", {})
+
+    def test_registration_forms_and_full_name(self):
+        for name, line in (
+            ("QVEX-7", FUNDED),
+            ("XORIN II", "(Funded by Fable Labs; XORIN II ClinicalTrials.gov number, NCT99000007 .)"),
+            ("VALE", "(Supported by the Linden Institute; VALE trial registration: ISRCTN99000007)."),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(self.context(line, name), {"90000000002#a1": line})
+        for name in ("", "QVEX", "QVEX-70", "qvex-7", "Different"):
+            self.assertFalse(self.context(edit=lambda n: n.update(name=name)))
+        self.assertFalse(self.context(FUNDED.replace("QVEX-7", "QVEX II"), "QVEX"))
+
+    def test_identity_and_registration_must_share_one_pointer(self):
+        for edit in (
+            lambda n: n.update(edges={}),
+            lambda n: n["edges"].update(identity=["90000000002#a0"]),
+            lambda n: n["edges"]["identity"].append("90000000002#a0"),
+            lambda n: n.update(registrations={"NCT99000007": ["90000000002#a0"]}),
+            lambda n: n["registrations"].clear(),
+            lambda n: n["sources"].remove("90000000002#a1"),
+        ):
+            self.assertFalse(self.context(edit=edit))
+        for code in ("NCT99000007", "NCT99000008"):
+            self.assertFalse(self.context(extra="Another registration: " + code + "."))
+
+    def test_no_embedded_citations_other_trials_or_results(self):
+        for bad in (
+            "See reference 8 " + FUNDED, FUNDED + " [8]", FUNDED + " Further details.",
+            FUNDED.replace("Funded by", "As cited in"), FUNDED.replace("QVEX-7", "related trial QVEX-7"),
+            FUNDED.replace("QVEX-7", "JAZU and QVEX-7"), FUNDED.replace("QVEX-7", "QVEX-7 and II"),
+            FUNDED.replace("Virela Foundation", "JAZU trial"), FUNDED.replace(";", ". The study ended;"),
+            FUNDED.replace(";", "; JAZU registration: NCT99000008;"),
+            FUNDED.replace(";", "; 3 deaths;"), FUNDED.replace(".)", ", reducing events by 8%.)"),
+            FUNDED.replace(".)", ". events decreased.)"), FUNDED.replace(".)", ", NCT99000007.)"),
+            FUNDED.replace("NCT", "ISRCTN"), FUNDED.replace("by the", "by the previous trial and the"),
+        ):
+            with self.subTest(bad=bad):
+                self.assertFalse(self.context(bad))
+
+    def test_conflicting_candidate_or_source(self):
+        self.assertFalse(self.context(claim="JAZU: the score fell."))
+        for other in ("The JAZU trial", "The JAZU study", "The QVEX trial", "QVEX-70", "QVEX II",
+                      "In JAZU, treatment", "In the JAZU group, treatment", "JAZU showed benefit and"):
+            with self.subTest(other=other):
+                self.assertFalse(self.context(claim=other + " showed lower pulse scores."))
+                self.assertFalse(self.context(title=other + " in adults"))
+
+
 def prefix():
     s, (pool, nodes, _) = fixture()
     s.events.extend([dict(stage="scope_pick", response=dict(ids=["C1", "C2"])),
@@ -422,6 +538,32 @@ class Binding(unittest.TestCase):
             pair(s, pool, nodes)
 
 
+def check_funding():
+    """Compare real finish calls with the immediately preceding appeal implementation."""
+    source = sys.stdin.buffer.read()
+    if hashlib.sha256(source).hexdigest() != "30bce83af2349dd4ae5456d8c78dfc053278d15748b2fca6fc0b70d5c2e23cfa":
+        raise ValueError("Expected the original scope_appeal.py at 82bc8f09")
+    prior = ModuleType("medharness.prior_appeal")
+    prior.__package__ = "medharness"
+    exec(compile(source, "prior/scope_appeal.py", "exec"), vars(prior))
+    check = Funding()
+    new, merge, state, _ = funded_finish()
+    with patch.object(sys.modules["medharness"], "scope_appeal", prior):
+        old, earlier, before, _ = funded_finish()
+    check.assertEqual(old[:2], new[:2])
+    check.assertEqual(old[2][1:], new[2][1:])
+    check.assertEqual(old[2][0][0], new[2][0][0])
+    check.assertEqual((earlier["selected"], before.answer, before.evidence),
+                      (merge["selected"], state.answer, state.evidence))
+    check.assertEqual([REG_ID in r["evidence"] for r in funded_reports(old)], [True, False, False, False])
+    old_data, new_data = [json.loads(c[2][0][1]["content"]) for c in (old, new)]
+    for cid in ("C2", "C3", "C4"):
+        report, = new_data["proposals"][cid]["reports"]
+        check.assertEqual(report.pop("report_context"), {REG_ID: FUNDED})
+    check.assertEqual(old_data, new_data)
+    print("Synthetic finish: registration visible on 1/4 -> 4/4. Only C2-C4 report_context changed.")
+
+
 def check_base():
     """Compare directly with the pinned original scope_synthesis.py supplied by local Git."""
     source = sys.stdin.buffer.read()
@@ -461,6 +603,8 @@ def check_base():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--requests"]:
         print(json.dumps(pair(*prefix()), ensure_ascii=False, indent=2))
+    elif sys.argv[1:] == ["--check-funding"]:
+        check_funding()
     elif sys.argv[1:] == ["--check-base"]:
         check_base()
     else:
