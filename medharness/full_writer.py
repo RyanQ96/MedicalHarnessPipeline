@@ -251,6 +251,21 @@ def deliver(harness, state, *, backend=None, shared_write=None):
                 summary['pre_complete_diagnostics'] = diagnostics
         summary['field_order'] = [list(s) for s in draft['sentences']]
         phase = 'binding'
+        # CMP25: the JSON schema permits the same address twice. In a plain
+        # draft this is one evidence path, never two independent witnesses.
+        # Keep expand's strict checks and both downstream verifiers intact.
+        if bind_summary and not relation_mode and variant == 'off':
+            duplicate_positions = []
+            normalized = []
+            for i, sentence in enumerate(draft['sentences'], 1):
+                ids = sentence['uses']
+                if len(ids) == 2 and ids[0] == ids[1]:
+                    duplicate_positions.append(i)
+                    sentence = dict(sentence, uses=ids[:1])
+                normalized.append(sentence)
+            if duplicate_positions:
+                summary['collapsed_uses_positions'] = duplicate_positions
+                draft = dict(draft, sentences=normalized)
         if relation_mode:
             rows = expand(payload, draft, relations=relations, audit=relation_log['positions'])
             by_position = {r['position']: [w['card'] for w in r['sides']] for r in relation_log['positions']}
