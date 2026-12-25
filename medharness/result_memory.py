@@ -90,7 +90,9 @@ def prepare(h, s, ids):
             out, usage, error = {}, None, "missing_reader"
         else:
             try:
-                out, usage, error = _ask(h.llm, _READ, prompt, _SCHEMA, 1600)
+                # CMP25 B0.1: leave room for all eight structured findings. A
+                # truncated response is still rejected, never parsed as a prefix.
+                out, usage, error = _ask(h.llm, _READ, prompt, _SCHEMA, 3200)
                 if error and usage and usage.get("finish") == "length" and len(group) > 1:
                     # The valid prefix of truncated JSON is never accepted.
                     schema = deepcopy(_SCHEMA)
