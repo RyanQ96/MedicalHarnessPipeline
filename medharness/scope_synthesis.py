@@ -420,6 +420,51 @@ def compare(h, s, records):
     return dict(text=text, spans=list(dict.fromkeys(records[a]["spans"] + records[b]["spans"])))
 
 
+def _appeal_request(s, pool, nodes, challenged, *, facet_appeal):
+    system = _REVIEW
+    if facet_appeal is True:
+        from . import scope_appeal
+        system = scope_appeal.SYSTEM
+        challenged = scope_appeal.view(s, pool, nodes, challenged)
+    return dict(system=system, data=dict(question=s.question, proposals=challenged),
+                schema=_PRUNE_SCHEMA, limit=1600)
+
+
+def reconstruct_appeals(s, pool, nodes, *, max_sentences, facets=None):
+    """Build the two _call keyword sets without an LLM, logging, or a later state.
+
+    Supply the original eligible pool and nodes from prepare(). Use the logged
+    facets unless passing prepare()'s third value explicitly. None means no call.
+    """
+    if not pool:
+        return None
+    if [e["stage"] for e in s.events[-2:]] != ["scope_pick", "scope_revision"]:
+        raise ValueError("Expected a prefix ending at scope_pick and scope_revision")
+    if len(s.events) >= 3 and s.events[-3]["stage"] == "scope_pool":
+        source = s.events[-3]
+        if "eligible" in source:
+            rows = source.get("candidates", {})
+            if list(pool) != source["eligible"] or any(row != rows.get(i) for i, row in pool.items()):
+                raise ValueError("Different scope pool")
+        if facets is not None and facets != source["facets"]:
+            raise ValueError("Different scope facets")
+        facets = source["facets"]
+    if facets is None:
+        raise ValueError("Need original facets or the corresponding scope_pool event")
+    pick, revision = s.events[-2:]
+    picked = [] if pick.get("error") else pick["response"].get("ids", [])
+    selected = preserve(picked, facets, pool, max_sentences)
+    violations = [] if revision.get("error") else revision["response"].get("violations", [])
+    blocked = {r["id"] for r in violations if r["reason"].strip()}
+    challenged = {i: dict(text=pool[i]["text"], reports=[
+        metadata(s, key, nodes) for key in keys(s, pool[i])]) for i in selected if i in blocked}
+    if not challenged:
+        return None
+    from copy import deepcopy
+    return {arm: deepcopy(_appeal_request(s, pool, nodes, challenged, facet_appeal=on))
+            for arm, on in (("control", False), ("treatment", True))}
+
+
 def finish(h, s, shared, view):
     pool, _, facets = shared
     start = time.time()
@@ -451,9 +496,10 @@ def finish(h, s, shared, view):
     if blocked:
         # Independent, question-conditioned check of proposed removals. The blind
         # evidence verifier receives neither this question nor this decision.
-        reconsider = _call(s, LLM(**h.cfg["verifier"]), "scope_appeal", _REVIEW,
-                           dict(question=s.question, proposals={i: proposals[i] for i in selected if i in blocked}),
-                           _PRUNE_SCHEMA, 1600)
+        request = _appeal_request(s, pool, shared[1], {i: proposals[i] for i in selected if i in blocked},
+                                  facet_appeal=h.cfg.get("scope_synthesis", {}).get("facet_appeal"))
+        reconsider = _call(s, LLM(**h.cfg["verifier"]), "scope_appeal", request["system"],
+                           request["data"], request["schema"], request["limit"])
         blocked.intersection_update(r["id"] for r in reconsider.get("violations", []) if r["reason"].strip())
     audit = {}
     if guarded:
