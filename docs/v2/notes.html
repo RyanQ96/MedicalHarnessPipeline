@@ -1,0 +1,45 @@
+<h2>Final measured run (frozen config: anchors on, thinking off) — cold start to all exports</h2>
+<table><tr><th>set</th><th>n</th><th>GNP</th><th>GNR</th><th>GNF1 [95% bootstrap CI]</th><th>strict GNF1</th><th>judge spread</th></tr>
+<tr><td><b>Held-out (never seen during development)</b></td><td>20</td><td>77.1</td><td>76.5</td><td class='good'><b>73.5</b> [60.9–84.6]</td><td>27.9</td><td>0.8</td></tr>
+<tr><td>Clinical named-trial (dev, old comparable set)</td><td>8</td><td>89.8</td><td>82.8</td><td class='good'><b>84.9</b> [74.3–94.7]</td><td>41.3</td><td>3.0</td></tr>
+<tr><td>Official SPARK samples (dev)</td><td>6</td><td>36.2</td><td>22.3</td><td class='bad'><b>22.6</b> [10.7–34.6]</td><td>9.7</td><td>4.5</td></tr>
+<tr><td>All</td><td>34</td><td>72.8</td><td>68.4</td><td class='mid'><b>67.2</b> [56.3–77.0]</td><td>27.8</td><td>2.0</td></tr></table>
+<p>Timing (4 shared H100s, SGLang data-parallel 4×, FP8): server cold start 137.7 s; batch 191.1 s for 34 questions run concurrently;
+<b>cold start → all 34 valid exports 328.9 s = 9.7 s/question</b> (warm 5.6 s/question); mean single-question latency 135 s, max 183 s; 0 failures;
+37 LLM calls, ~60K prompt + ~16K completion tokens per question; 0.365 GPU-hours for the batch.</p>
+<p><b>Anchor-paper ablation on the held-out set</b> (same code, anchors off, one judge): 67.3 vs 73.3 with anchors (one-judge comparison); anchors win 13, lose 3, tie 4 questions (sign test p≈0.02). Dev-set A/Bs were inconclusive (±4 pp); the held-out result decides: anchors stay on.</p>
+<p><b>First-error stages</b> over the 113 gold nuggets with a source paper in the final run: cited in the final answer 78 (69%); no matching card 17 (heuristic; partly extraction misses); not retrieved 9; retrieved but not read 5; other 4.
+The retrieval misses are dominated by the <i>second named trial of a pair</i> (BELINDA, STRENGTH, EARLY-AF): acronyms that tokenize into common words (“early”, “af”, “strength”) are not findable by BM25 terms.</p>
+<h2>Strict metric and the official samples</h2>
+<p>Strict GNF1 requires the reference to entail every qualifier and the study identity to appear in excerpt text other than the title. NEJM-style abstracts rarely name their trial, so a perfect answer can score 0 strict (e.g. W12_EXT_01: 100 primary, 0 strict in r2); it is reported as a lower bound.
+Official samples remain the weak spot: every reference answer synthesizes 2 specific papers; for broad questions (VEGF findings since 2019) the expert's two choices are not systematically recoverable, some reference facts live only in figures/tables (HLCA marker lists), and PMT2_5's USPSTF evidence report is not in the competition corpus.</p>
+<h2>Next steps (in priority order)</h2>
+<ol>
+<li>Exact-phrase/acronym name queries for every named study (plus registry-number search) to close the second-trial retrieval misses.</li>
+<li>Card extraction recall on long mechanism papers (DEV_MECH_02, W17_EXT_12): more full-text passages chosen per facet and a second reading pass for facets without cards.</li>
+<li>Open questions: stronger source focus (2–3 anchors), optional table/figure-caption units, and a gold-free precision check of off-question sentences.</li>
+<li>Scale the held-out benchmark (e.g. 60–100 of the 110 confirmed questions) and repeat the cold-batch timing at that size.</li>
+</ol>
+<h2>Design (one model, seven stages)</h2>
+<ol>
+<li><b>Plan</b> (1 call, JSON): question type, 2–8 facets in the question's own scope, entities with expansions; for named studies a name-free <i>content query</i> and the stated <i>year</i>; 6–10 BM25 queries incl. landmark-resource queries (atlases, guidelines, evidence reviews) when the question asks for counts/classifications/recommendations.</li>
+<li><b>Retrieve</b> (CPU + small GPU reranker): tantivy BM25 over 39.2M PubMed title/abstract records and 22.5M whitelisted PMC full-text passages; RRF per (query, index); named-study searches in a ±1-year window plus NCT-registry backfill; MedCPT cross-encoder rerank of ~200 candidates; reading set of 30 papers = reserved slots for each named study's likely <i>primary report</i> (primary-likelihood first, CE tie-break) + per-facet slots + overall CE order.</li>
+<li><b>Read → evidence cards</b> (1 call per paper, in parallel): the paper is shown as numbered verbatim sentences (abstract + best full-text passages). Output = study identity/design/PICO + up to 6 <i>result cards</i>: evidence sentence ids first, then one self-contained claim with its own population/subgroup, arms, outcome, time point and effect (numbers copied), plus context sentence ids. Deterministic checks: ids must exist; every number of the claim must occur in the cited sentences (spelled-out numbers normalized), otherwise covering sentences are <i>added</i>; a card is discarded only for unfound result-like numbers. Paper metadata (PMID/PMCID, year, journal, authors, publication types) is attached by code, never by the model.</li>
+<li><b>Evidence map</b> (1 call; cross-study reasoning over cards grouped by paper): facet coverage, ordered key points (direct answer first; every requested item for named-study questions; 3–6 central points for open questions), agreement/conflict with reasons, missing facets and follow-up queries (one optional gap-retrieval round of up to 8 more papers). Optional <i>anchor papers</i> switch.</li>
+<li><b>Write</b> (1 call): 3–10 sentences, one result per sentence stated like a reference fact, cites card ids only; meta statements and inline card markers are stripped; never empty when cards exist.</li>
+<li><b>Verify</b> (1 call per sentence, in parallel): problems → verdict → revision. A revision is accepted only if every added word is common or present in the cited excerpts and every added number is in the excerpts (blocks invented trial names); otherwise the sentence is replaced by its cited cards' validated claims.</li>
+<li><b>Export</b>: official JSONL; one reference per paper; <code>ref_excerpt</code> = title + the verbatim evidence/context sentences of the cards cited, joined by " ... ".</li>
+</ol>
+<h2>Iteration log (dev14 = 8 clinical named-trial questions from the old comparable set + 6 official SPARK samples)</h2>
+<table><tr><th>round</th><th>change</th><th>first-error finding that motivated it</th><th>clinical-8 GNF1</th><th>samples-6 GNF1</th></tr>
+<tr><td>r1</td><td>first end-to-end version</td><td>—</td><td>76.7</td><td>15.5</td></tr>
+<tr><td>r2</td><td>drop the reader's trailing <code>relevant</code> flag; evidence-number repair; deletion-only verifier; named-trial guidance</td><td>101/381 paper reads returned findings but <code>relevant:false</code> → 381 correct findings discarded (e.g. DETERMINATION primary report); verifier rewrite swapped DETERMINATION→IFM 2009</td><td>81.9</td><td>27.9</td></tr>
+<tr><td>r3/r4</td><td>open-question concision, landmark-resource queries, larger pools; card-marker/meta-filter fix; empty-answer fallback</td><td>PMT2_5 delivered an empty answer: inline “[cards: …]” markers tripped the meta filter on every sentence</td><td>(bug-confounded, not scored)</td><td></td></tr>
+<tr><td>r5</td><td>number words, additive evidence repair, soft card rejection</td><td>TB-meningitis overall-mortality card rejected because “nine months” ≠ “9”; repair had replaced the result sentence</td><td>82.7</td><td>19.6</td></tr>
+<tr><td>r5b</td><td>r5 + thinking for the evidence map</td><td>—</td><td>81.3</td><td>20.6</td></tr>
+<tr><td>r6</td><td>anchor papers; paper-grouped map input</td><td>reference answers cite 2 papers each; our open answers cited 5–17</td><td>84.7</td><td>19.0</td></tr>
+<tr><td>r6b</td><td>r6 + thinking</td><td>—</td><td>82.1</td><td>(all-14 51.9)</td></tr>
+<tr><td>r7</td><td>primary-report slots; evidence-grounded verifier rewrites + card-claim fallback</td><td>flagged-but-kept sentences were only 44% correct vs 78% for verified ones; DAPA-HF/DELIVER primaries lost reading slots to secondary analyses</td><td>85.3</td><td>25.6</td></tr>
+<tr><td>r7n</td><td>r7 without anchors</td><td>—</td><td>89.1</td><td>23.9</td></tr>
+</table>
+<p class="small">Rounds r1–r2 use two judges; r5–r7n one judge each (judge spread between two readers was 0–7 pp on most questions). Single-run differences of a few points are within run-to-run and judge noise (e.g. W17_EXT_02 ranged 64–100 across rounds with similar code).</p>

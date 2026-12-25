@@ -1,0 +1,2345 @@
+{
+ "questions": 34,
+ "macro": {
+  "GNP": 0.7284041122276417,
+  "GNR": 0.6842728758169935,
+  "GNF1": 0.6718712285638366,
+  "GNP_strict": 0.2812343089916619,
+  "GNR_strict": 0.3732434640522876,
+  "GNF1_strict": 0.2782531603259938,
+  "SNP": 0.7475648534472064,
+  "SNR": 0.7063316993464053,
+  "SNF1": 0.6898498313241416,
+  "GNR_partial": 0.7728962418300654
+ },
+ "per_question": {
+  "PMT2_1": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 21,
+     "GNP": 0.23809523809523808,
+     "GNR": 0.3333333333333333,
+     "GNF1": 0.2777777777777778,
+     "GNP_strict": 0.047619047619047616,
+     "GNR_strict": 0.3333333333333333,
+     "GNF1_strict": 0.08333333333333333,
+     "SNP": 0.2857142857142857,
+     "SNR": 0.3333333333333333,
+     "SNF1": 0.30769230769230765,
+     "GNR_partial": 0.5,
+     "GNR_vital": 0.6666666666666666,
+     "unsupported_claims": 7,
+     "off_reference_claims": 15,
+     "gold": 6,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [],
+     "spurious_conflicts": 1
+    },
+    {
+     "reader": "r2",
+     "claims": 20,
+     "GNP": 0.2,
+     "GNR": 0.3333333333333333,
+     "GNF1": 0.25,
+     "GNP_strict": 0.05,
+     "GNR_strict": 0.3333333333333333,
+     "GNF1_strict": 0.08695652173913045,
+     "SNP": 0.35,
+     "SNR": 0.3333333333333333,
+     "SNF1": 0.3414634146341463,
+     "GNR_partial": 0.5,
+     "GNR_vital": 0.6666666666666666,
+     "unsupported_claims": 8,
+     "off_reference_claims": 13,
+     "gold": 6,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.21904761904761905,
+    "GNR": 0.3333333333333333,
+    "GNF1": 0.2638888888888889,
+    "GNP_strict": 0.04880952380952381,
+    "GNR_strict": 0.3333333333333333,
+    "GNF1_strict": 0.08514492753623189,
+    "SNP": 0.31785714285714284,
+    "SNR": 0.3333333333333333,
+    "SNF1": 0.32457786116322696,
+    "GNR_partial": 0.5
+   },
+   "spread_GNF1": 0.02777777777777779
+  },
+  "PMT2_2": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 12,
+     "GNP": 0.3333333333333333,
+     "GNR": 0.5,
+     "GNF1": 0.4,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.0,
+     "SNP": 0.3333333333333333,
+     "SNR": 0.5,
+     "SNF1": 0.4,
+     "GNR_partial": 0.5833333333333334,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 2,
+     "off_reference_claims": 8,
+     "gold": 6,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 13,
+     "GNP": 0.3076923076923077,
+     "GNR": 0.5,
+     "GNF1": 0.380952380952381,
+     "GNP_strict": 0.07692307692307693,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.13333333333333336,
+     "SNP": 0.3076923076923077,
+     "SNR": 0.5,
+     "SNF1": 0.380952380952381,
+     "GNR_partial": 0.5,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 4,
+     "off_reference_claims": 9,
+     "gold": 6,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.3205128205128205,
+    "GNR": 0.5,
+    "GNF1": 0.39047619047619053,
+    "GNP_strict": 0.038461538461538464,
+    "GNR_strict": 0.5,
+    "GNF1_strict": 0.06666666666666668,
+    "SNP": 0.3205128205128205,
+    "SNR": 0.5,
+    "SNF1": 0.39047619047619053,
+    "GNR_partial": 0.5416666666666667
+   },
+   "spread_GNF1": 0.019047619047619035
+  },
+  "PMT2_3": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 12,
+     "GNP": 0.0,
+     "GNR": 0.0,
+     "GNF1": 0.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.0,
+     "SNR": 0.0,
+     "SNF1": 0.0,
+     "GNR_partial": 0.0,
+     "GNR_vital": 0.0,
+     "unsupported_claims": 1,
+     "off_reference_claims": 12,
+     "gold": 5,
+     "gold_full": 0,
+     "gold_grounded": 0,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 12,
+     "GNP": 0.0,
+     "GNR": 0.0,
+     "GNF1": 0.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.0,
+     "SNR": 0.0,
+     "SNF1": 0.0,
+     "GNR_partial": 0.0,
+     "GNR_vital": 0.0,
+     "unsupported_claims": 2,
+     "off_reference_claims": 12,
+     "gold": 5,
+     "gold_full": 0,
+     "gold_grounded": 0,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.0,
+    "GNR": 0.0,
+    "GNF1": 0.0,
+    "GNP_strict": 0.0,
+    "GNR_strict": 0.0,
+    "GNF1_strict": 0.0,
+    "SNP": 0.0,
+    "SNR": 0.0,
+    "SNF1": 0.0,
+    "GNR_partial": 0.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "PMT2_4": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 14,
+     "GNP": 0.35714285714285715,
+     "GNR": 0.0,
+     "GNF1": 0.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.5,
+     "SNR": 0.0,
+     "SNF1": 0.0,
+     "GNR_partial": 0.3125,
+     "GNR_vital": 0.0,
+     "unsupported_claims": 6,
+     "off_reference_claims": 7,
+     "gold": 8,
+     "gold_full": 0,
+     "gold_grounded": 0,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 2
+    },
+    {
+     "reader": "r2",
+     "claims": 14,
+     "GNP": 0.35714285714285715,
+     "GNR": 0.125,
+     "GNF1": 0.18518518518518517,
+     "GNP_strict": 0.07142857142857142,
+     "GNR_strict": 0.125,
+     "GNF1_strict": 0.09090909090909091,
+     "SNP": 0.42857142857142855,
+     "SNR": 0.125,
+     "SNF1": 0.19354838709677416,
+     "GNR_partial": 0.375,
+     "GNR_vital": 0.3333333333333333,
+     "unsupported_claims": 6,
+     "off_reference_claims": 7,
+     "gold": 8,
+     "gold_full": 1,
+     "gold_grounded": 1,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 2
+    }
+   ],
+   "mean": {
+    "GNP": 0.35714285714285715,
+    "GNR": 0.0625,
+    "GNF1": 0.09259259259259259,
+    "GNP_strict": 0.03571428571428571,
+    "GNR_strict": 0.0625,
+    "GNF1_strict": 0.045454545454545456,
+    "SNP": 0.4642857142857143,
+    "SNR": 0.0625,
+    "SNF1": 0.09677419354838708,
+    "GNR_partial": 0.34375
+   },
+   "spread_GNF1": 0.18518518518518517
+  },
+  "PMT2_5": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 12,
+     "GNP": 0.75,
+     "GNR": 0.1111111111111111,
+     "GNF1": 0.19354838709677416,
+     "GNP_strict": 0.16666666666666666,
+     "GNR_strict": 0.1111111111111111,
+     "GNF1_strict": 0.13333333333333333,
+     "SNP": 0.75,
+     "SNR": 0.1111111111111111,
+     "SNF1": 0.19354838709677416,
+     "GNR_partial": 0.3888888888888889,
+     "GNR_vital": 0.16666666666666666,
+     "unsupported_claims": 0,
+     "off_reference_claims": 3,
+     "gold": 9,
+     "gold_full": 1,
+     "gold_grounded": 1,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c6",
+        "c9"
+       ]
+      },
+      {
+       "index": 1,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 12,
+     "GNP": 0.6666666666666666,
+     "GNR": 0.1111111111111111,
+     "GNF1": 0.1904761904761905,
+     "GNP_strict": 0.16666666666666666,
+     "GNR_strict": 0.1111111111111111,
+     "GNF1_strict": 0.13333333333333333,
+     "SNP": 0.6666666666666666,
+     "SNR": 0.1111111111111111,
+     "SNF1": 0.1904761904761905,
+     "GNR_partial": 0.3888888888888889,
+     "GNR_vital": 0.16666666666666666,
+     "unsupported_claims": 0,
+     "off_reference_claims": 3,
+     "gold": 9,
+     "gold_full": 1,
+     "gold_grounded": 1,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c6",
+        "c9",
+        "c12"
+       ]
+      },
+      {
+       "index": 1,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.7083333333333333,
+    "GNR": 0.1111111111111111,
+    "GNF1": 0.19201228878648233,
+    "GNP_strict": 0.16666666666666666,
+    "GNR_strict": 0.1111111111111111,
+    "GNF1_strict": 0.13333333333333333,
+    "SNP": 0.7083333333333333,
+    "SNR": 0.1111111111111111,
+    "SNF1": 0.19201228878648233,
+    "GNR_partial": 0.3888888888888889
+   },
+   "spread_GNF1": 0.003072196620583667
+  },
+  "PMT2_6": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 11,
+     "GNP": 0.6363636363636364,
+     "GNR": 0.3333333333333333,
+     "GNF1": 0.43749999999999994,
+     "GNP_strict": 0.2727272727272727,
+     "GNR_strict": 0.3333333333333333,
+     "GNF1_strict": 0.3,
+     "SNP": 0.6363636363636364,
+     "SNR": 0.3333333333333333,
+     "SNF1": 0.43749999999999994,
+     "GNR_partial": 0.6666666666666666,
+     "GNR_vital": 0.25,
+     "unsupported_claims": 0,
+     "off_reference_claims": 2,
+     "gold": 6,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      },
+      {
+       "index": 1,
+       "identified": true,
+       "event_claims": [
+        "c8",
+        "c9"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 14,
+     "GNP": 0.5,
+     "GNR": 0.3333333333333333,
+     "GNF1": 0.4,
+     "GNP_strict": 0.14285714285714285,
+     "GNR_strict": 0.3333333333333333,
+     "GNF1_strict": 0.2,
+     "SNP": 0.5,
+     "SNR": 0.3333333333333333,
+     "SNF1": 0.4,
+     "GNR_partial": 0.6666666666666666,
+     "GNR_vital": 0.25,
+     "unsupported_claims": 0,
+     "off_reference_claims": 5,
+     "gold": 6,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      },
+      {
+       "index": 1,
+       "identified": true,
+       "event_claims": [
+        "c11",
+        "c12"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.5681818181818181,
+    "GNR": 0.3333333333333333,
+    "GNF1": 0.41874999999999996,
+    "GNP_strict": 0.20779220779220778,
+    "GNR_strict": 0.3333333333333333,
+    "GNF1_strict": 0.25,
+    "SNP": 0.5681818181818181,
+    "SNR": 0.3333333333333333,
+    "SNF1": 0.41874999999999996,
+    "GNR_partial": 0.6666666666666666
+   },
+   "spread_GNF1": 0.03749999999999992
+  },
+  "W12_EXT_01": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 5,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.4,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.4444444444444445,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 5,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.4,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.4444444444444445,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 1.0,
+    "GNF1": 1.0,
+    "GNP_strict": 0.4,
+    "GNR_strict": 0.5,
+    "GNF1_strict": 0.4444444444444445,
+    "SNP": 1.0,
+    "SNR": 1.0,
+    "SNF1": 1.0,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W12_EXT_11": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 4,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.5,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.5,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 4,
+     "GNP": 1.0,
+     "GNR": 0.75,
+     "GNF1": 0.8571428571428571,
+     "GNP_strict": 0.5,
+     "GNR_strict": 0.25,
+     "GNF1_strict": 0.3333333333333333,
+     "SNP": 1.0,
+     "SNR": 0.75,
+     "SNF1": 0.8571428571428571,
+     "GNR_partial": 0.875,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 0.875,
+    "GNF1": 0.9285714285714286,
+    "GNP_strict": 0.5,
+    "GNR_strict": 0.375,
+    "GNF1_strict": 0.41666666666666663,
+    "SNP": 1.0,
+    "SNR": 0.875,
+    "SNF1": 0.9285714285714286,
+    "GNR_partial": 0.9375
+   },
+   "spread_GNF1": 0.1428571428571429
+  },
+  "W14_EXT_01": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 8,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.75,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.6,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c8",
+        "c9",
+        "c10"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 8,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.75,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.6,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c8"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 1.0,
+    "GNF1": 1.0,
+    "GNP_strict": 0.75,
+    "GNR_strict": 0.5,
+    "GNF1_strict": 0.6,
+    "SNP": 1.0,
+    "SNR": 1.0,
+    "SNF1": 1.0,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W14_EXT_11": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 6,
+     "GNP": 1.0,
+     "GNR": 0.5,
+     "GNF1": 0.6666666666666666,
+     "GNP_strict": 0.5,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.5,
+     "SNP": 1.0,
+     "SNR": 0.5,
+     "SNF1": 0.6666666666666666,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.5,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 8,
+     "GNP": 0.875,
+     "GNR": 0.5,
+     "GNF1": 0.6363636363636364,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.875,
+     "SNR": 0.5,
+     "SNF1": 0.6363636363636364,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.5,
+     "unsupported_claims": 0,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.9375,
+    "GNR": 0.5,
+    "GNF1": 0.6515151515151515,
+    "GNP_strict": 0.25,
+    "GNR_strict": 0.25,
+    "GNF1_strict": 0.25,
+    "SNP": 0.9375,
+    "SNR": 0.5,
+    "SNF1": 0.6515151515151515,
+    "GNR_partial": 0.75
+   },
+   "spread_GNF1": 0.030303030303030276
+  },
+  "W16_EXT_03": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 9,
+     "GNP": 0.5555555555555556,
+     "GNR": 0.75,
+     "GNF1": 0.6382978723404256,
+     "GNP_strict": 0.2222222222222222,
+     "GNR_strict": 0.25,
+     "GNF1_strict": 0.23529411764705882,
+     "SNP": 0.6666666666666666,
+     "SNR": 1.0,
+     "SNF1": 0.8,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 2,
+     "off_reference_claims": 3,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 9,
+     "GNP": 0.5555555555555556,
+     "GNR": 0.75,
+     "GNF1": 0.6382978723404256,
+     "GNP_strict": 0.2222222222222222,
+     "GNR_strict": 0.25,
+     "GNF1_strict": 0.23529411764705882,
+     "SNP": 0.6666666666666666,
+     "SNR": 1.0,
+     "SNF1": 0.8,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 2,
+     "off_reference_claims": 3,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.5555555555555556,
+    "GNR": 0.75,
+    "GNF1": 0.6382978723404256,
+    "GNP_strict": 0.2222222222222222,
+    "GNR_strict": 0.25,
+    "GNF1_strict": 0.23529411764705882,
+    "SNP": 0.6666666666666666,
+    "SNR": 1.0,
+    "SNF1": 0.8,
+    "GNR_partial": 0.75
+   },
+   "spread_GNF1": 0.0
+  },
+  "W16_EXT_06": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 12,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.3333333333333333,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.4,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 12,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.9166666666666666,
+     "GNR_strict": 1.0,
+     "GNF1_strict": 0.9565217391304348,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 1.0,
+    "GNF1": 1.0,
+    "GNP_strict": 0.625,
+    "GNR_strict": 0.75,
+    "GNF1_strict": 0.6782608695652175,
+    "SNP": 1.0,
+    "SNR": 1.0,
+    "SNF1": 1.0,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W17_EXT_02": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 10,
+     "GNP": 1.0,
+     "GNR": 0.75,
+     "GNF1": 0.8571428571428571,
+     "GNP_strict": 0.2,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 0.75,
+     "SNF1": 0.8571428571428571,
+     "GNR_partial": 0.875,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 10,
+     "GNP": 1.0,
+     "GNR": 0.75,
+     "GNF1": 0.8571428571428571,
+     "GNP_strict": 0.2,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 0.75,
+     "SNF1": 0.8571428571428571,
+     "GNR_partial": 0.875,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 0.75,
+    "GNF1": 0.8571428571428571,
+    "GNP_strict": 0.2,
+    "GNR_strict": 0.0,
+    "GNF1_strict": 0.0,
+    "SNP": 1.0,
+    "SNR": 0.75,
+    "SNF1": 0.8571428571428571,
+    "GNR_partial": 0.875
+   },
+   "spread_GNF1": 0.0
+  },
+  "W17_EXT_07": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 8,
+     "GNP": 0.75,
+     "GNR": 0.75,
+     "GNF1": 0.75,
+     "GNP_strict": 0.625,
+     "GNR_strict": 0.75,
+     "GNF1_strict": 0.6818181818181818,
+     "SNP": 0.75,
+     "SNR": 0.75,
+     "SNF1": 0.75,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 2,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      },
+      {
+       "index": 1,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 8,
+     "GNP": 0.625,
+     "GNR": 0.75,
+     "GNF1": 0.6818181818181818,
+     "GNP_strict": 0.625,
+     "GNR_strict": 0.75,
+     "GNF1_strict": 0.6818181818181818,
+     "SNP": 0.625,
+     "SNR": 0.75,
+     "SNF1": 0.6818181818181818,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 2,
+     "off_reference_claims": 2,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      },
+      {
+       "index": 1,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.6875,
+    "GNR": 0.75,
+    "GNF1": 0.7159090909090908,
+    "GNP_strict": 0.625,
+    "GNR_strict": 0.75,
+    "GNF1_strict": 0.6818181818181818,
+    "SNP": 0.6875,
+    "SNR": 0.75,
+    "SNF1": 0.7159090909090908,
+    "GNR_partial": 0.75
+   },
+   "spread_GNF1": 0.06818181818181823
+  },
+  "DEV_MECH_02": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 16,
+     "GNP": 0.375,
+     "GNR": 0.8,
+     "GNF1": 0.5106382978723405,
+     "GNP_strict": 0.0625,
+     "GNR_strict": 0.4,
+     "GNF1_strict": 0.10810810810810811,
+     "SNP": 0.375,
+     "SNR": 0.8,
+     "SNF1": 0.5106382978723405,
+     "GNR_partial": 0.9,
+     "GNR_vital": 0.8,
+     "unsupported_claims": 1,
+     "off_reference_claims": 10,
+     "gold": 5,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 15,
+     "GNP": 0.3333333333333333,
+     "GNR": 0.8,
+     "GNF1": 0.47058823529411764,
+     "GNP_strict": 0.13333333333333333,
+     "GNR_strict": 0.8,
+     "GNF1_strict": 0.2285714285714286,
+     "SNP": 0.3333333333333333,
+     "SNR": 0.8,
+     "SNF1": 0.47058823529411764,
+     "GNR_partial": 0.9,
+     "GNR_vital": 0.8,
+     "unsupported_claims": 3,
+     "off_reference_claims": 10,
+     "gold": 5,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.35416666666666663,
+    "GNR": 0.8,
+    "GNF1": 0.49061326658322907,
+    "GNP_strict": 0.09791666666666667,
+    "GNR_strict": 0.6000000000000001,
+    "GNF1_strict": 0.16833976833976835,
+    "SNP": 0.35416666666666663,
+    "SNR": 0.8,
+    "SNF1": 0.49061326658322907,
+    "GNR_partial": 0.9
+   },
+   "spread_GNF1": 0.040050062578222856
+  },
+  "DEV_MECH_04": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 13,
+     "GNP": 0.6153846153846154,
+     "GNR": 1.0,
+     "GNF1": 0.761904761904762,
+     "GNP_strict": 0.38461538461538464,
+     "GNR_strict": 1.0,
+     "GNF1_strict": 0.5555555555555556,
+     "SNP": 0.6153846153846154,
+     "SNR": 1.0,
+     "SNF1": 0.761904761904762,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 2,
+     "off_reference_claims": 5,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 13,
+     "GNP": 0.6153846153846154,
+     "GNR": 1.0,
+     "GNF1": 0.761904761904762,
+     "GNP_strict": 0.38461538461538464,
+     "GNR_strict": 1.0,
+     "GNF1_strict": 0.5555555555555556,
+     "SNP": 0.6153846153846154,
+     "SNR": 1.0,
+     "SNF1": 0.761904761904762,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 2,
+     "off_reference_claims": 5,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.6153846153846154,
+    "GNR": 1.0,
+    "GNF1": 0.761904761904762,
+    "GNP_strict": 0.38461538461538464,
+    "GNR_strict": 1.0,
+    "GNF1_strict": 0.5555555555555556,
+    "SNP": 0.6153846153846154,
+    "SNR": 1.0,
+    "SNF1": 0.761904761904762,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W10_EXT_03": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 4,
+     "GNP": 1.0,
+     "GNR": 0.5,
+     "GNF1": 0.6666666666666666,
+     "GNP_strict": 0.5,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 0.5,
+     "SNF1": 0.6666666666666666,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.5,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 4,
+     "GNP": 1.0,
+     "GNR": 0.5,
+     "GNF1": 0.6666666666666666,
+     "GNP_strict": 0.5,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 0.5,
+     "SNF1": 0.6666666666666666,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.5,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 0.5,
+    "GNF1": 0.6666666666666666,
+    "GNP_strict": 0.5,
+    "GNR_strict": 0.0,
+    "GNF1_strict": 0.0,
+    "SNP": 1.0,
+    "SNR": 0.5,
+    "SNF1": 0.6666666666666666,
+    "GNR_partial": 0.75
+   },
+   "spread_GNF1": 0.0
+  },
+  "W10_EXT_05": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 4,
+     "GNP": 0.75,
+     "GNR": 0.75,
+     "GNF1": 0.75,
+     "GNP_strict": 0.5,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.5,
+     "SNP": 0.75,
+     "SNR": 1.0,
+     "SNF1": 0.8571428571428571,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 1,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 4,
+     "GNP": 0.75,
+     "GNR": 0.75,
+     "GNF1": 0.75,
+     "GNP_strict": 0.5,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.5,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 1,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.75,
+    "GNR": 0.75,
+    "GNF1": 0.75,
+    "GNP_strict": 0.5,
+    "GNR_strict": 0.5,
+    "GNF1_strict": 0.5,
+    "SNP": 0.875,
+    "SNR": 1.0,
+    "SNF1": 0.9285714285714286,
+    "GNR_partial": 0.75
+   },
+   "spread_GNF1": 0.0
+  },
+  "W11_EXT_06": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 4,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.5,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.5,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 4,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.5,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.5,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 1.0,
+    "GNF1": 1.0,
+    "GNP_strict": 0.5,
+    "GNR_strict": 0.5,
+    "GNF1_strict": 0.5,
+    "SNP": 1.0,
+    "SNR": 1.0,
+    "SNF1": 1.0,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W11_EXT_10": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 4,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.75,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 4,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 1.0,
+    "GNF1": 1.0,
+    "GNP_strict": 0.0,
+    "GNR_strict": 0.375,
+    "GNF1_strict": 0.0,
+    "SNP": 1.0,
+    "SNR": 1.0,
+    "SNF1": 1.0,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W12_EXT_04": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 3,
+     "GNP": 0.6666666666666666,
+     "GNR": 0.5,
+     "GNF1": 0.5714285714285715,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.6666666666666666,
+     "SNR": 0.5,
+     "SNF1": 0.5714285714285715,
+     "GNR_partial": 0.5,
+     "GNR_vital": 0.5,
+     "unsupported_claims": 0,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 3,
+     "GNP": 0.6666666666666666,
+     "GNR": 0.5,
+     "GNF1": 0.5714285714285715,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.6666666666666666,
+     "SNR": 0.5,
+     "SNF1": 0.5714285714285715,
+     "GNR_partial": 0.5,
+     "GNR_vital": 0.5,
+     "unsupported_claims": 0,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.6666666666666666,
+    "GNR": 0.5,
+    "GNF1": 0.5714285714285715,
+    "GNP_strict": 0.0,
+    "GNR_strict": 0.0,
+    "GNF1_strict": 0.0,
+    "SNP": 0.6666666666666666,
+    "SNR": 0.5,
+    "SNF1": 0.5714285714285715,
+    "GNR_partial": 0.5
+   },
+   "spread_GNF1": 0.0
+  },
+  "W12_EXT_07": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 5,
+     "GNP": 0.6,
+     "GNR": 0.25,
+     "GNF1": 0.35294117647058826,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.6,
+     "SNR": 0.25,
+     "SNF1": 0.35294117647058826,
+     "GNR_partial": 0.625,
+     "GNR_vital": 0.25,
+     "unsupported_claims": 1,
+     "off_reference_claims": 2,
+     "gold": 4,
+     "gold_full": 1,
+     "gold_grounded": 1,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c1"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 5,
+     "GNP": 0.6,
+     "GNR": 0.25,
+     "GNF1": 0.35294117647058826,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.6,
+     "SNR": 0.25,
+     "SNF1": 0.35294117647058826,
+     "GNR_partial": 0.625,
+     "GNR_vital": 0.25,
+     "unsupported_claims": 1,
+     "off_reference_claims": 2,
+     "gold": 4,
+     "gold_full": 1,
+     "gold_grounded": 1,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c1"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.6,
+    "GNR": 0.25,
+    "GNF1": 0.35294117647058826,
+    "GNP_strict": 0.0,
+    "GNR_strict": 0.0,
+    "GNF1_strict": 0.0,
+    "SNP": 0.6,
+    "SNR": 0.25,
+    "SNF1": 0.35294117647058826,
+    "GNR_partial": 0.625
+   },
+   "spread_GNF1": 0.0
+  },
+  "W13_EXT_01": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 9,
+     "GNP": 0.7777777777777778,
+     "GNR": 0.5,
+     "GNF1": 0.6086956521739131,
+     "GNP_strict": 0.4444444444444444,
+     "GNR_strict": 0.25,
+     "GNF1_strict": 0.32,
+     "SNP": 0.8888888888888888,
+     "SNR": 0.5,
+     "SNF1": 0.64,
+     "GNR_partial": 0.625,
+     "GNR_vital": 0.5,
+     "unsupported_claims": 1,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c1",
+        "c2",
+        "c3"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 8,
+     "GNP": 0.875,
+     "GNR": 0.5,
+     "GNF1": 0.6363636363636364,
+     "GNP_strict": 0.625,
+     "GNR_strict": 0.25,
+     "GNF1_strict": 0.35714285714285715,
+     "SNP": 0.875,
+     "SNR": 0.5,
+     "SNF1": 0.6363636363636364,
+     "GNR_partial": 0.625,
+     "GNR_vital": 0.5,
+     "unsupported_claims": 1,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 2,
+     "gold_grounded": 2,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c1",
+        "c2",
+        "c3"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.8263888888888888,
+    "GNR": 0.5,
+    "GNF1": 0.6225296442687747,
+    "GNP_strict": 0.5347222222222222,
+    "GNR_strict": 0.25,
+    "GNF1_strict": 0.3385714285714286,
+    "SNP": 0.8819444444444444,
+    "SNR": 0.5,
+    "SNF1": 0.6381818181818182,
+    "GNR_partial": 0.625
+   },
+   "spread_GNF1": 0.02766798418972327
+  },
+  "W13_EXT_09": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 8,
+     "GNP": 0.875,
+     "GNR": 1.0,
+     "GNF1": 0.9333333333333333,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.875,
+     "SNR": 1.0,
+     "SNF1": 0.9333333333333333,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 8,
+     "GNP": 0.875,
+     "GNR": 1.0,
+     "GNF1": 0.9333333333333333,
+     "GNP_strict": 0.375,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.42857142857142855,
+     "SNP": 0.875,
+     "SNR": 1.0,
+     "SNF1": 0.9333333333333333,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.875,
+    "GNR": 1.0,
+    "GNF1": 0.9333333333333333,
+    "GNP_strict": 0.1875,
+    "GNR_strict": 0.25,
+    "GNF1_strict": 0.21428571428571427,
+    "SNP": 0.875,
+    "SNR": 1.0,
+    "SNF1": 0.9333333333333333,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W14_EXT_09": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 5,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 5,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": false,
+       "event_claims": []
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 1.0,
+    "GNF1": 1.0,
+    "GNP_strict": 0.0,
+    "GNR_strict": 0.0,
+    "GNF1_strict": 0.0,
+    "SNP": 1.0,
+    "SNR": 1.0,
+    "SNF1": 1.0,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W14_EXT_16": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 6,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.6666666666666666,
+     "GNR_strict": 1.0,
+     "GNF1_strict": 0.8,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 6,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.5,
+     "GNR_strict": 1.0,
+     "GNF1_strict": 0.6666666666666666,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 1.0,
+    "GNF1": 1.0,
+    "GNP_strict": 0.5833333333333333,
+    "GNR_strict": 1.0,
+    "GNF1_strict": 0.7333333333333334,
+    "SNP": 1.0,
+    "SNR": 1.0,
+    "SNF1": 1.0,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W16_EXT_02": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 4,
+     "GNP": 0.5,
+     "GNR": 0.0,
+     "GNF1": 0.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.5,
+     "SNR": 0.0,
+     "SNF1": 0.0,
+     "GNR_partial": 0.375,
+     "GNR_vital": 0.0,
+     "unsupported_claims": 2,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 0,
+     "gold_grounded": 0,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 4,
+     "GNP": 0.5,
+     "GNR": 0.0,
+     "GNF1": 0.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.5,
+     "SNR": 0.0,
+     "SNF1": 0.0,
+     "GNR_partial": 0.375,
+     "GNR_vital": 0.0,
+     "unsupported_claims": 2,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 0,
+     "gold_grounded": 0,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.5,
+    "GNR": 0.0,
+    "GNF1": 0.0,
+    "GNP_strict": 0.0,
+    "GNR_strict": 0.0,
+    "GNF1_strict": 0.0,
+    "SNP": 0.5,
+    "SNR": 0.0,
+    "SNF1": 0.0,
+    "GNR_partial": 0.375
+   },
+   "spread_GNF1": 0.0
+  },
+  "W16_EXT_09": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 8,
+     "GNP": 0.75,
+     "GNR": 1.0,
+     "GNF1": 0.8571428571428571,
+     "GNP_strict": 0.375,
+     "GNR_strict": 1.0,
+     "GNF1_strict": 0.5454545454545454,
+     "SNP": 0.75,
+     "SNR": 1.0,
+     "SNF1": 0.8571428571428571,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 2,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 8,
+     "GNP": 0.75,
+     "GNR": 1.0,
+     "GNF1": 0.8571428571428571,
+     "GNP_strict": 0.375,
+     "GNR_strict": 1.0,
+     "GNF1_strict": 0.5454545454545454,
+     "SNP": 0.75,
+     "SNR": 1.0,
+     "SNF1": 0.8571428571428571,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 2,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.75,
+    "GNR": 1.0,
+    "GNF1": 0.8571428571428571,
+    "GNP_strict": 0.375,
+    "GNR_strict": 1.0,
+    "GNF1_strict": 0.5454545454545454,
+    "SNP": 0.75,
+    "SNR": 1.0,
+    "SNF1": 0.8571428571428571,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W17_EXT_05": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 6,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c1",
+        "c2",
+        "c3",
+        "c5"
+       ]
+      },
+      {
+       "index": 1,
+       "identified": true,
+       "event_claims": [
+        "c1",
+        "c2",
+        "c4",
+        "c6"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 6,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 1.0,
+     "GNR_strict": 1.0,
+     "GNF1_strict": 1.0,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c1",
+        "c2",
+        "c3",
+        "c5"
+       ]
+      },
+      {
+       "index": 1,
+       "identified": true,
+       "event_claims": [
+        "c1",
+        "c2",
+        "c4",
+        "c6"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 1.0,
+    "GNF1": 1.0,
+    "GNP_strict": 0.5,
+    "GNR_strict": 0.5,
+    "GNF1_strict": 0.5,
+    "SNP": 1.0,
+    "SNR": 1.0,
+    "SNF1": 1.0,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W17_EXT_12": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 13,
+     "GNP": 0.3076923076923077,
+     "GNR": 0.5,
+     "GNF1": 0.380952380952381,
+     "GNP_strict": 0.15384615384615385,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.23529411764705882,
+     "SNP": 0.46153846153846156,
+     "SNR": 0.75,
+     "SNF1": 0.5714285714285714,
+     "GNR_partial": 0.625,
+     "GNR_vital": 0.5,
+     "unsupported_claims": 5,
+     "off_reference_claims": 5,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 2,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c14"
+       ]
+      },
+      {
+       "index": 1,
+       "identified": true,
+       "event_claims": [
+        "c14",
+        "c9"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 13,
+     "GNP": 0.3076923076923077,
+     "GNR": 0.5,
+     "GNF1": 0.380952380952381,
+     "GNP_strict": 0.23076923076923078,
+     "GNR_strict": 0.5,
+     "GNF1_strict": 0.3157894736842105,
+     "SNP": 0.46153846153846156,
+     "SNR": 0.75,
+     "SNF1": 0.5714285714285714,
+     "GNR_partial": 0.625,
+     "GNR_vital": 0.5,
+     "unsupported_claims": 5,
+     "off_reference_claims": 7,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 2,
+     "conflicts": [
+      {
+       "index": 0,
+       "identified": true,
+       "event_claims": [
+        "c14"
+       ]
+      },
+      {
+       "index": 1,
+       "identified": true,
+       "event_claims": [
+        "c14"
+       ]
+      }
+     ],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.3076923076923077,
+    "GNR": 0.5,
+    "GNF1": 0.380952380952381,
+    "GNP_strict": 0.19230769230769232,
+    "GNR_strict": 0.5,
+    "GNF1_strict": 0.27554179566563464,
+    "SNP": 0.46153846153846156,
+    "SNR": 0.75,
+    "SNF1": 0.5714285714285714,
+    "GNR_partial": 0.625
+   },
+   "spread_GNF1": 0.0
+  },
+  "W8_HOLDOUT_03": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 4,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 4,
+     "GNP": 1.0,
+     "GNR": 1.0,
+     "GNF1": 1.0,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 1.0,
+     "SNR": 1.0,
+     "SNF1": 1.0,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 1.0,
+    "GNR": 1.0,
+    "GNF1": 1.0,
+    "GNP_strict": 0.0,
+    "GNR_strict": 0.0,
+    "GNF1_strict": 0.0,
+    "SNP": 1.0,
+    "SNR": 1.0,
+    "SNF1": 1.0,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W8_HOLDOUT_04": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 6,
+     "GNP": 0.8333333333333334,
+     "GNR": 1.0,
+     "GNF1": 0.9090909090909091,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.8333333333333334,
+     "SNR": 1.0,
+     "SNF1": 0.9090909090909091,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 6,
+     "GNP": 0.8333333333333334,
+     "GNR": 1.0,
+     "GNF1": 0.9090909090909091,
+     "GNP_strict": 0.0,
+     "GNR_strict": 0.0,
+     "GNF1_strict": 0.0,
+     "SNP": 0.8333333333333334,
+     "SNR": 1.0,
+     "SNF1": 0.9090909090909091,
+     "GNR_partial": 1.0,
+     "GNR_vital": 1.0,
+     "unsupported_claims": 0,
+     "off_reference_claims": 1,
+     "gold": 4,
+     "gold_full": 4,
+     "gold_grounded": 4,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.8333333333333334,
+    "GNR": 1.0,
+    "GNF1": 0.9090909090909091,
+    "GNP_strict": 0.0,
+    "GNR_strict": 0.0,
+    "GNF1_strict": 0.0,
+    "SNP": 0.8333333333333334,
+    "SNR": 1.0,
+    "SNF1": 0.9090909090909091,
+    "GNR_partial": 1.0
+   },
+   "spread_GNF1": 0.0
+  },
+  "W9_EXT_02": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 4,
+     "GNP": 0.75,
+     "GNR": 0.75,
+     "GNF1": 0.75,
+     "GNP_strict": 0.75,
+     "GNR_strict": 0.75,
+     "GNF1_strict": 0.75,
+     "SNP": 0.75,
+     "SNR": 0.75,
+     "SNF1": 0.75,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 6,
+     "GNP": 0.8333333333333334,
+     "GNR": 0.75,
+     "GNF1": 0.7894736842105262,
+     "GNP_strict": 0.8333333333333334,
+     "GNR_strict": 0.75,
+     "GNF1_strict": 0.7894736842105262,
+     "SNP": 0.8333333333333334,
+     "SNR": 0.75,
+     "SNF1": 0.7894736842105262,
+     "GNR_partial": 0.75,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 0,
+     "off_reference_claims": 0,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.7916666666666667,
+    "GNR": 0.75,
+    "GNF1": 0.769736842105263,
+    "GNP_strict": 0.7916666666666667,
+    "GNR_strict": 0.75,
+    "GNF1_strict": 0.769736842105263,
+    "SNP": 0.7916666666666667,
+    "SNR": 0.75,
+    "SNF1": 0.769736842105263,
+    "GNR_partial": 0.75
+   },
+   "spread_GNF1": 0.039473684210526216
+  },
+  "W9_EXT_07": {
+   "readers": [
+    {
+     "reader": "r1",
+     "claims": 14,
+     "GNP": 0.5,
+     "GNR": 0.75,
+     "GNF1": 0.6,
+     "GNP_strict": 0.35714285714285715,
+     "GNR_strict": 0.75,
+     "GNF1_strict": 0.48387096774193544,
+     "SNP": 0.5,
+     "SNR": 0.75,
+     "SNF1": 0.6,
+     "GNR_partial": 0.875,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 3,
+     "off_reference_claims": 7,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    },
+    {
+     "reader": "r2",
+     "claims": 12,
+     "GNP": 0.5833333333333334,
+     "GNR": 0.75,
+     "GNF1": 0.6562499999999999,
+     "GNP_strict": 0.3333333333333333,
+     "GNR_strict": 0.75,
+     "GNF1_strict": 0.46153846153846156,
+     "SNP": 0.5833333333333334,
+     "SNR": 0.75,
+     "SNF1": 0.6562499999999999,
+     "GNR_partial": 0.875,
+     "GNR_vital": 0.75,
+     "unsupported_claims": 2,
+     "off_reference_claims": 5,
+     "gold": 4,
+     "gold_full": 3,
+     "gold_grounded": 3,
+     "conflicts": [],
+     "spurious_conflicts": 0
+    }
+   ],
+   "mean": {
+    "GNP": 0.5416666666666667,
+    "GNR": 0.75,
+    "GNF1": 0.6281249999999999,
+    "GNP_strict": 0.34523809523809523,
+    "GNR_strict": 0.75,
+    "GNF1_strict": 0.4727047146401985,
+    "SNP": 0.5416666666666667,
+    "SNR": 0.75,
+    "SNF1": 0.6281249999999999,
+    "GNR_partial": 0.875
+   },
+   "spread_GNF1": 0.05624999999999991
+  }
+ }
+}

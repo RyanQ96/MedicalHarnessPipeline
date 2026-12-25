@@ -10,7 +10,7 @@ PORT=${PORT:-31100}
 NGPU=$(echo "$GPUS" | tr ',' '\n' | wc -l)
 mkdir -p "$OUT"
 T0=$(date +%s.%N)
-scripts/serve_v2.sh "$GPUS" "$PORT" 0.85 --dp-size "$NGPU" --load-balance-method total_tokens > "$OUT/sglang.log" 2>&1 &
+scripts/serve_v2.sh "$GPUS" "$PORT" 0.85 --dp-size "$NGPU" --load-balance-method total_tokens ${SERVE_EXTRA:-} > "$OUT/sglang.log" 2>&1 &
 SPID=$!
 trap 'kill $SPID 2>/dev/null || true' EXIT
 until curl -sf "http://127.0.0.1:$PORT/health" >/dev/null 2>&1 && grep -q "fired up and ready" "$OUT/sglang.log"; do
