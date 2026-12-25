@@ -86,13 +86,14 @@ READ_SCHEMA = {
 }
 
 # ------------------------------------------------------------------ 4. cross-study evidence map
-MAP_SYSTEM = """You are a senior evidence-synthesis methodologist. You receive a question, its facets, and evidence cards extracted from individual papers (card id, study identity, design, year, claim, effect).
+MAP_SYSTEM = """You are a senior evidence-synthesis methodologist. You receive a question, its facets, and evidence cards grouped by paper (paper id P#, identity, design, year, journal, title; then its cards P#.F# with claim and effect).
 Reason across studies before any writing (write brief working notes first, max ~120 words):
+- First choose 2-4 anchor papers that together best answer the question as a whole: directly on the question's population/intervention/outcome or mechanism, authoritative (guideline or evidence review, systematic review/meta-analysis, landmark primary study, reference atlas), and recent where the field has moved. If the question names specific studies, the anchors are the primary reports of those studies. Expert reference answers are usually built from a few such sources.
 - For each facet decide whether the cards answer it (answered/partial/unanswered) and which cards are the best direct evidence: prefer the primary report of a trial over reviews or secondary papers repeating its results, then larger and higher-level designs, and results matching the question's population/intervention/outcome/time/analysis.
 - Build the answer plan as ordered key points. The first key point directly answers the question. Each key point is one proposition that is supported by the cited cards, keeping each result's own conditions; group cards that report the same result (agreement), and make separate points for results that differ.
 - Identify genuine conflicts or mixed evidence between studies (different directions/significance for the same question) and explain plausible reasons from the cards (population, design, dose, comparator, follow-up, outcome definition). Do not call differences in outcome or population a conflict unless they bear on the same question.
 - Leave out cards that are off-question, redundant or weaker duplicates. Do not plan background statements that are not needed to answer the question.
-- Order key points by centrality: the direct answer first, then the findings a domain expert would consider essential (best-supported, most authoritative, most directly on the question). If the question names specific studies or asks for specific values, plan every requested item (at most 10 key points). If the question is open-ended, plan only the 3-6 most central key points and drop peripheral findings even if they are true.
+- Order key points by centrality: the direct answer first, then the findings a domain expert would consider essential (best-supported, most authoritative, most directly on the question). If the question names specific studies or asks for specific values, plan every requested item (at most 10 key points). If the question is open-ended, plan only the 3-6 most central key points, built from the anchor papers' cards; use a non-anchor card only for a facet the anchors do not address. Drop peripheral findings even if they are true.
 - missing: important facets that no card answers; followup_queries: up to 4 BM25 keyword queries that could find the missing evidence (empty if nothing important is missing).
 Return JSON only."""
 
@@ -100,6 +101,8 @@ MAP_SCHEMA = {
     "type": "object",
     "properties": {
         "notes": {"type": "string", "maxLength": 1500},
+        "anchor_papers": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"type": "object", "properties": {
+            "paper": {"type": "string"}, "why": {"type": "string"}}, "required": ["paper", "why"]}},
         "facet_status": {"type": "array", "items": {"type": "object", "properties": {
             "facet": {"type": "string"}, "status": {"type": "string", "enum": ["answered", "partial", "unanswered"]},
             "cards": {"type": "array", "items": {"type": "string"}}}, "required": ["facet", "status", "cards"]}},
@@ -114,7 +117,7 @@ MAP_SCHEMA = {
         "missing": {"type": "array", "items": {"type": "string"}},
         "followup_queries": {"type": "array", "maxItems": 4, "items": {"type": "string"}},
     },
-    "required": ["notes", "facet_status", "key_points", "conflicts", "missing", "followup_queries"],
+    "required": ["notes", "anchor_papers", "facet_status", "key_points", "conflicts", "missing", "followup_queries"],
 }
 
 # ------------------------------------------------------------------ 5. write
@@ -161,3 +164,13 @@ VERIFY_SCHEMA = {
     },
     "required": ["problems", "verdict", "revised"],
 }
+
+
+# ------------------------------------------------------------------ ablation: evidence map without anchor papers
+import copy as _copy
+MAP_SYSTEM_NOANCHOR = MAP_SYSTEM.replace(
+    "- First choose 2-4 anchor papers that together best answer the question as a whole: directly on the question's population/intervention/outcome or mechanism, authoritative (guideline or evidence review, systematic review/meta-analysis, landmark primary study, reference atlas), and recent where the field has moved. If the question names specific studies, the anchors are the primary reports of those studies. Expert reference answers are usually built from a few such sources.\n", "").replace(
+    ", built from the anchor papers' cards; use a non-anchor card only for a facet the anchors do not address", "")
+MAP_SCHEMA_NOANCHOR = _copy.deepcopy(MAP_SCHEMA)
+MAP_SCHEMA_NOANCHOR["properties"].pop("anchor_papers")
+MAP_SCHEMA_NOANCHOR["required"] = [k for k in MAP_SCHEMA_NOANCHOR["required"] if k != "anchor_papers"]

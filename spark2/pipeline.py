@@ -11,20 +11,23 @@ import time
 from . import prompts as P
 from .text import clip, numbers, unsupported_numbers
 
-META = re.compile(r"\b(provided|available|retrieved|these|the) (studies|evidence|cards|excerpts|papers|sources)\b(?! (?:show|found|report|indicate|suggest))"
-                  r"|\bno (?:conflicting|contradictory) (?:evidence|findings|results)\b|\bcards?\b|\bevidence base\b", re.I)
+META = re.compile(r"\b(?:provided|available|retrieved|supplied|given) (?:studies|evidence|cards|excerpts|papers|sources|data)\b"
+                  r"|\b(?:the|these|cited) (?:cards|excerpts)\b|\bcards?\b|\bexcerpts?\b"
+                  r"|\bno (?:conflicting|contradictory) (?:evidence|findings|results) (?:was|were) (?:identified|found)\b", re.I)
+CARD_MARK = re.compile(r"\s*[\[(](?:cards?\s*:?\s*)?(?:P\d+\.F\d+[,;\s]*)+[\])]", re.I)
 
 
 def _repair_evidence(claim, ev, ctx, units):
-    """Re-bind evidence to the sentences that actually contain the claim's numbers.
+    """Add the sentences that contain the claim's numbers when the cited ones lack them.
 
+    Keeps the reader's own evidence (it usually holds the result) and appends covering sentences.
     Returns (evidence, context, remaining_unfound_numbers, repaired_flag)."""
     flagged = unsupported_numbers(claim, " ".join(units[s]["text"] for s in ev + ctx))
     if not flagged:
         return ev, ctx, [], False
     remaining, chosen = set(flagged), []
-    cand = [(uid, numbers(u["text"])) for uid, u in units.items()]
-    while remaining and len(chosen) < 3:
+    cand = [(uid, numbers(u["text"])) for uid, u in units.items() if uid not in ev and uid not in ctx]
+    while remaining and len(chosen) < 3 and cand:
         uid, nums = max(cand, key=lambda x: len(x[1] & remaining))
         gain = nums & remaining
         if not gain:
@@ -34,9 +37,22 @@ def _repair_evidence(claim, ev, ctx, units):
     if not chosen:
         return ev, ctx, sorted(remaining), False
     order = list(units)
-    new_ev = sorted(set(chosen), key=order.index)
-    new_ctx = [x for x in dict.fromkeys(ev + ctx) if x not in new_ev][:3]
+    new_ev = sorted(set(ev) | set(chosen), key=order.index)[:4]
+    new_ctx = [x for x in ctx if x not in new_ev][:3]
     return new_ev, new_ctx, sorted(remaining), True
+
+
+def _hard_reject(unfound):
+    """Discard a card only for numbers that look like results; one small integer (duration/count) is tolerated."""
+    if not unfound:
+        return False
+    if len(unfound) == 1:
+        try:
+            v = float(unfound[0])
+            return not (v.is_integer() and v <= 31)
+        except ValueError:
+            return True
+    return True
 
 
 _STOP = set("a an the and or of in on at to for with by from as is are was were be been than that this these those "
@@ -44,14 +60,27 @@ _STOP = set("a an the and or of in on at to for with by from as is are was were 
 
 
 def _content_tokens(t):
-    return {w for w in re.findall(r"[a-z0-9.%-]+", (t or "").lower()) if w not in _STOP}
+    return {w.strip(".,;:()[]") for w in re.findall(r"[a-z0-9][a-z0-9.%\-]*", (t or "").lower())} - _STOP - {""}
 
 
-def _deletion_only(original, revised):
-    """True if the revision introduces no content word or number that the original lacks."""
+_COMMON = set("""additionally also however whereas while although though compared versus vs than more less lower higher
+increased decreased reduced similar significant significantly nonsignificant reported reports showed shows found finds
+observed associated association may might suggest suggests suggested indicate indicates demonstrated demonstrates being
+have has had been were was are is be study studies trial trials analysis analyses patients participants group groups
+respectively overall including include included within among across between during after before per""".split())
+
+
+def _revision_ok(original, revised, evidence_text):
+    """Accept a verifier rewrite if every added word is common or present in the cited evidence, and every added
+    number occurs in the evidence (blocks invented entities such as a swapped trial name)."""
+    ev_tok = _content_tokens(evidence_text)
     new = _content_tokens(revised) - _content_tokens(original)
-    new = {w.strip(".,;:") for w in new} - {""} - _content_tokens(original)
-    return not new
+    if any(w not in _COMMON and w not in ev_tok for w in new):
+        return False
+    return not unsupported_numbers(revised, evidence_text + " " + original)
+
+
+_deletion_only = None  # superseded by _revision_ok
 
 
 def _facet_list(plan):
@@ -94,12 +123,63 @@ def _card_block(c, with_study=True):
     return "\n".join(lines)
 
 
+def _cards_by_paper(cards):
+    """Map input: one header per paper (identity, design, year, journal, title, study PICO), then its cards."""
+    groups = {}
+    for c in cards:
+        groups.setdefault(c["id"].split(".")[0], []).append(c)
+    blocks = []
+    for pid, cs in groups.items():
+        c0, s = cs[0], cs[0]["study"]
+        ident = f"PMID {c0['pmid']}" if c0.get("pmid") else c0.get("pmcid", "")
+        head = (f"[{pid}] {s.get('label') or c0['paper_key']} — {s.get('design', '')} — {c0.get('year') or ''} — {ident}\n"
+                f"  title: {clip(c0.get('title', ''), 200)}")
+        pico = "; ".join(f"{k}: {clip(s.get(v, ''), 140)}" for k, v in
+                         [("population", "population"), ("intervention", "intervention_or_exposure"),
+                          ("comparator", "comparator"), ("follow-up", "follow_up")] if s.get(v))
+        lines = [head] + ([f"  study: {pico}"] if pico else [])
+        for c in cs:
+            lines.append(f"  [{c['id']}] (facets {', '.join(c['facets']) or '-'}) {c['claim']}" +
+                         (f" | effect: {c['effect']}" if c.get("effect") else ""))
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
+
+
+SECONDARY_TITLE = re.compile(
+    r"\b(analys[ie]s|insights?|secondary|post[- ]?hoc|subgroups?|pooled|patient[- ]level|according to|by baseline|"
+    r"cost[- ]effectiveness|quality of life|health status|sub-?stud(?:y|ies)|exploratory|pre-?specified|"
+    r"rationale|design of|protocol|baseline characteristics|long-term follow-up|extension|in relation to)\b", re.I)
+TOP_JOURNALS = ("new england journal of medicine", "n engl j med", "lancet", "jama", "bmj")
+
+
+def _primary_score(doc, ncts, earliest):
+    """Heuristic likelihood that a candidate is the primary results report of a named trial."""
+    title = doc.get("title") or ""
+    pt = " ".join(doc.get("pub_types") or [])
+    b = 0.0
+    if "Randomized Controlled Trial" in pt or "Clinical Trial" in pt:
+        b += 1.5
+    if not SECONDARY_TITLE.search(title):
+        b += 2.0
+    if any(n in (doc.get("abstract") or "") for n in ncts):
+        b += 2.0
+        if earliest and doc.get("year") == earliest:
+            b += 1.5
+    if (doc.get("journal") or "").lower().startswith(TOP_JOURNALS):
+        b += 1.0
+    if "Review" in pt or "Meta-Analysis" in pt:
+        b -= 2.0
+    if re.search(r"\b(rationale|design of|protocol)\b", title, re.I):
+        b -= 3.0
+    return b
+
+
 class Pipeline:
     def __init__(self, llm, retriever, reranker, cfg=None):
         self.llm, self.ret, self.rr = llm, retriever, reranker
         self.cfg = dict(n_candidates=200, n_read=30, per_facet=3, per_entity=2, n_passages=6, max_units=60,
                         followup=True, n_read_followup=8, think_map=False, think_write=False,
-                        verify=True, max_read_tokens=3000, rerank_threads=None)
+                        verify=True, max_read_tokens=3000, rerank_threads=None, anchors=True)
         self.cfg.update(cfg or {})
 
     # ---------------------------------------------------------------- stages
@@ -163,18 +243,20 @@ class Pipeline:
                 continue
             es = self.rr.score(f"{e['entity']}: {e['expansion']}", texts)
             ncts = nct_of.get(e["entity"], [])
-            def bonus(i):
+            years = [cands[i][2].get("year") for i in range(len(cands))
+                     if any(n in (cands[i][2].get("abstract") or "") for n in ncts) and cands[i][2].get("year")]
+            earliest = min(years) if years else None
+
+            def bonus(i, e=e, ncts=ncts, earliest=earliest):
                 d = cands[i][2]
-                pt = " ".join(d.get("pub_types") or [])
-                b = 2.0 if ("Randomized Controlled Trial" in pt or "Clinical Trial" in pt) else 0.0
+                b = _primary_score(d, ncts, earliest)
                 if e.get("year") and d.get("year") and abs(d["year"] - e["year"]) <= 1:
                     b += 1.5
-                if any(n in (d.get("abstract") or "") for n in ncts):
-                    b += 3.0
-                if "Review" in pt or "Meta-Analysis" in pt:
-                    b -= 1.0
                 return b
-            for i in sorted(range(len(cands)), key=lambda i: -(es[i] + bonus(i)))[: self.cfg["per_entity"]]:
+            top = max(es) if es else 0.0
+            on_topic = [i for i in range(len(cands)) if es[i] >= top - 5.0]
+            # primary-report likelihood first (cross-encoder scores saturate for on-topic papers), entity CE breaks ties
+            for i in sorted(on_topic, key=lambda i: (-round(bonus(i) * 2) / 2, -es[i]))[: self.cfg["per_entity"]]:
                 if i not in chosen:
                     chosen.append(i)
         for fs in f_scores:  # per-facet coverage
@@ -222,10 +304,11 @@ class Pipeline:
         return out, cards
 
     async def evidence_map(self, qid, question, plan, cards):
-        body = "\n\n".join(_card_block(c, with_study=False) for c in cards)
-        msgs = [{"role": "system", "content": P.MAP_SYSTEM},
+        body = _cards_by_paper(cards)
+        system, schema = (P.MAP_SYSTEM, P.MAP_SCHEMA) if self.cfg["anchors"] else (P.MAP_SYSTEM_NOANCHOR, P.MAP_SCHEMA_NOANCHOR)
+        msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nEvidence cards:\n{body}"}]
-        return await self.llm.chat(msgs, schema=P.MAP_SCHEMA, max_tokens=6000 if self.cfg["think_map"] else 3000,
+        return await self.llm.chat(msgs, schema=schema, max_tokens=6000 if self.cfg["think_map"] else 3000,
                                    think=self.cfg["think_map"], tag="map", qid=qid)
 
     async def write(self, qid, question, plan, emap, cards):
@@ -249,10 +332,10 @@ class Pipeline:
         sents = []
         for s in out["sentences"]:
             cs = [c for c in dict.fromkeys(s.get("cards", [])) if c in ids]
-            text = re.sub(r"\s*\[(?:P\d+\.F\d+[,;\s]*)+\]", "", s.get("text", "")).strip()
+            text = CARD_MARK.sub("", s.get("text", "")).strip()
             if text and cs and not META.search(text):
                 sents.append(dict(text=text, cards=cs))
-        return sents
+        return sents, out
 
     def _excerpt_block(self, card, packets_by_key):
         pk = packets_by_key[card["paper_key"]]
@@ -288,8 +371,8 @@ class Pipeline:
         reads = await asyncio.gather(*[self.read(qid, question, plan, pk, i) for i, pk in enumerate(packets, 1)])
         mark("read", t)
         all_cards = [c for _, cs in reads for c in cs]
-        cards = [c for c in all_cards if not c["num_flags"]]
-        tr["cards_rejected"] = [c for c in all_cards if c["num_flags"]]
+        cards = [c for c in all_cards if not _hard_reject(c["num_flags"])]
+        tr["cards_rejected"] = [c for c in all_cards if _hard_reject(c["num_flags"])]
         tr["reads"] = [dict(key=pk["key"], rank=pk["rank"], fulltext=pk["fulltext"], n_units=len(pk["units"]), out=r)
                        for pk, (r, _) in zip(packets, reads)]
         if not cards:  # nothing usable was read: one broader retry with the plan's queries before giving up
@@ -308,8 +391,8 @@ class Pipeline:
                 self.cfg["n_read_followup"])
             base = len(packets)
             reads2 = await asyncio.gather(*[self.read(qid, question, plan, pk, base + i) for i, pk in enumerate(packets2, 1)])
-            new_cards = [c for _, cs in reads2 for c in cs if not c["num_flags"]]
-            tr["cards_rejected"] += [c for _, cs in reads2 for c in cs if c["num_flags"]]
+            new_cards = [c for _, cs in reads2 for c in cs if not _hard_reject(c["num_flags"])]
+            tr["cards_rejected"] += [c for _, cs in reads2 for c in cs if _hard_reject(c["num_flags"])]
             tr["followup"] = dict(queries=emap["followup_queries"], missing=emap["missing"],
                                   reads=[dict(key=pk["key"], fulltext=pk["fulltext"], out=r) for pk, (r, _) in zip(packets2, reads2)])
             packets += packets2
@@ -326,9 +409,10 @@ class Pipeline:
             cf["cards"] = [c for c in cf["cards"] if c in valid]
         tr["map"] = emap
         t = time.time()
-        draft = await self.write(qid, question, plan, emap, cards) if cards else []
+        draft, write_raw = await self.write(qid, question, plan, emap, cards) if cards else ([], None)
         mark("write", t)
         tr["draft"] = draft
+        tr["write_raw"] = write_raw
         cards_by_id = {c["id"]: c for c in cards}
         packets_by_key = {pk["key"]: pk for pk in packets}
         final = draft
@@ -338,26 +422,32 @@ class Pipeline:
             mark("verify", t)
             tr["verify"] = verdicts
             final = []
+            used_elsewhere = {}
+            for x in draft:
+                for c in x["cards"]:
+                    used_elsewhere[c] = used_elsewhere.get(c, 0) + 1
             for s, v in zip(draft, verdicts):
                 rev = (v.get("revised") or "").strip()
                 ev_text = " ".join(self._excerpt_block(cards_by_id[c], packets_by_key) for c in s["cards"])
-                nums_ok = not unsupported_numbers(s["text"], ev_text)
                 if v.get("verdict") in ("supported", "error"):
                     s["verify_action"] = "keep"
                     final.append(s)
-                elif rev and not META.search(rev) and _deletion_only(s["text"], rev):
+                elif rev and not META.search(rev) and _revision_ok(s["text"], rev, ev_text):
                     final.append(dict(text=rev, cards=s["cards"], revised_from=s["text"], verify_action="revise"))
-                elif nums_ok and v.get("verdict") == "partially_supported":
-                    s["verify_action"] = "keep_unrevisable"  # objection without a safe deletion: numbers check out
-                    final.append(s)
-                else:
-                    others = {c for x in draft if x is not s for c in x["cards"]}
-                    alt = [c for c in s["cards"] if c not in others and not cards_by_id[c]["num_flags"]]
-                    if alt:  # fall back to the card's own validated claim instead of losing the result
-                        final.append(dict(text=cards_by_id[alt[0]]["claim"], cards=[alt[0]], revised_from=s["text"],
-                                          verify_action="card_fallback"))
-                    else:
+                else:  # objection without an acceptable rewrite: fall back to the cited cards' validated claims
+                    alt = [c for c in s["cards"] if used_elsewhere.get(c, 0) <= 1 and not _hard_reject(cards_by_id[c]["num_flags"])][:2]
+                    for c in alt:
+                        final.append(dict(text=cards_by_id[c]["claim"], cards=[c], revised_from=s["text"], verify_action="card_fallback"))
+                    if not alt:
                         s["verify_action"] = "drop"
+        if not final and cards:  # never deliver an empty answer when usable evidence exists
+            tr["empty_fallback"] = True
+            seen = set()
+            for kp in emap.get("key_points", [])[:6]:
+                cid = next((c for c in kp["cards"] if c in cards_by_id and c not in seen), None)
+                if cid:
+                    seen.add(cid)
+                    final.append(dict(text=cards_by_id[cid]["claim"], cards=[cid], verify_action="empty_fallback"))
         tr["final"] = final
         tr["packets"] = [dict(key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], title=pk["title"], year=pk["year"],
                               journal=pk["journal"], authors=pk["authors"][:4], fulltext=pk["fulltext"], units=pk["units"])

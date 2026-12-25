@@ -15,6 +15,20 @@ from pathlib import Path
 T_PROCESS = time.time()
 
 
+def _provenance():
+    import hashlib
+    import subprocess
+    root = Path(__file__).resolve().parent.parent
+    def git(*args):
+        try:
+            return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=10).stdout.strip()
+        except Exception:
+            return ""
+    return dict(commit=git("rev-parse", "HEAD"), dirty=bool(git("status", "--porcelain", "spark2")),
+                prompts_sha256=hashlib.sha256((root / "spark2" / "prompts.py").read_bytes()).hexdigest(),
+                pipeline_sha256=hashlib.sha256((root / "spark2" / "pipeline.py").read_bytes()).hexdigest())
+
+
 def load_questions(paths, qids=None):
     out = []
     for p in paths:
@@ -86,7 +100,7 @@ async def main_async(a):
         latency_s=lat, latency_mean_s=round(sum(lat.values()) / max(1, len(lat)), 1),
         stage_timings={qid: tr["timings"] for qid, tr in traces.items()},
         usage=usage_summary(llm.ledger), audit=dict(counts=dict(audit.get("counts", {})), warnings=audit.get("warnings", [])),
-        cfg=pipe.cfg, concurrency=a.concurrency, llm_url=a.llm_url,
+        cfg=pipe.cfg, concurrency=a.concurrency, llm_url=a.llm_url, provenance=_provenance(),
     )
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     (out / "ledger.jsonl").write_text("\n".join(json.dumps(r) for r in llm.ledger) + "\n")

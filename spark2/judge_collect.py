@@ -12,6 +12,7 @@ def main():
     ap.add_argument("--journal", required=True)
     ap.add_argument("--run", required=True)
     ap.add_argument("--out", default="")
+    ap.add_argument("--tag", default="", help="only labels of the form STAGE:TAG:QID:rN")
     a = ap.parse_args()
     rows = [json.loads(l) for l in open(a.journal) if l.strip()]
     label = {r["agentId"]: r["label"] for r in rows if r.get("type") == "started"}
@@ -19,8 +20,15 @@ def main():
     for r in rows:
         if r.get("type") != "result" or not isinstance(r.get("result"), dict):
             continue
-        lab = label.get(r["agentId"], "")
-        stage, qid, reader = (lab.split(":") + ["", "", ""])[:3]
+        parts = label.get(r["agentId"], "").split(":")
+        if len(parts) == 4:
+            stage, tag, qid, reader = parts
+            if a.tag and tag != a.tag:
+                continue
+        else:
+            stage, qid, reader = (parts + ["", "", ""])[:3]
+            if a.tag:
+                continue
         got.setdefault((qid, reader), {})[stage] = r["result"]
     out = []
     for (qid, reader), d in sorted(got.items()):

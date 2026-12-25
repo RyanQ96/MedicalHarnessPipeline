@@ -36,9 +36,18 @@ def passage_units(text):
     return [s for s in _split(text or "") if len(s) >= 3]
 
 
+_WORDNUM = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                             "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+_WORDNUM.update(thirty="30", forty="40", fifty="50", sixty="60", seventy="70", eighty="80", ninety="90", hundred="100",
+                half="0.5", once="1", twice="2", thrice="3", single="1", double="2", triple="3")
+_WORD_RE = re.compile(r"\b(" + "|".join(_WORDNUM) + r")\b", re.I)
+
+
 def numbers(text):
-    """Normalized numeric tokens (for checking that numbers in a claim occur in its evidence)."""
-    out = set()
+    """Normalized numeric tokens (for checking that numbers in a claim occur in its evidence).
+
+    Spelled-out numbers ("nine months", "twice daily") count as their digits."""
+    out = {_WORDNUM[m.group(1).lower()] for m in _WORD_RE.finditer(text or "")}
     for m in _NUM.finditer(text or ""):
         tok = m.group().replace(" ", "").replace("·", ".").replace(",", "")
         tok = tok.lstrip("+")
