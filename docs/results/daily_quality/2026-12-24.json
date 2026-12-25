@@ -1,0 +1,507 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "provenance": {
+    "track": "DQ24 clinical development",
+    "design": "837acd819ac36a4cb4f9ccb893651b75b0b2acf644f46c770447003fc35fef40",
+    "addendum": "93d074a086d9001f0652bf8cde8cb114b7250deefdb577af3e037bc49ddd8019",
+    "population": "ba2ac64c767f4bd1c240d27871c392bc32cbfa1c4de9ca35acd5d4cd4b9c5b6b",
+    "prior_source": "211848c2b28b5578e1522015acd9e1a1b3a515a0e1f2317624fb7bd40cdb00c8",
+    "applied_to_current_observations": "97ce0582f84419f9a35fe843a0b5a99f93b50ab91225c93e7801cd52fbdf3e0d"
+  },
+  "baseline": "S",
+  "cases": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "targets": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "conflicts": [
+    0,
+    0,
+    0,
+    2
+  ],
+  "arms": {
+    "S": {
+      "mode": "historical_full",
+      "revision": "6b5c4c1033c2378a0538d5bef91f7c047e24b73f",
+      "rows": [
+        {
+          "case": "A1",
+          "status": "delivered",
+          "logical_calls": 116,
+          "calls": null,
+          "seconds": 1900.048,
+          "unknown": null,
+          "clock": "parent_core",
+          "prompt": 121717,
+          "completion": 18153,
+          "answer": "889de0cd4b0f108e570989526a92b6b64508eb5ad78be5f327a02c0b94a81d15",
+          "reads": [
+            {
+              "claims": 5,
+              "matched": 0,
+              "semantic": 3,
+              "grounded": 0,
+              "unsupported": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            },
+            {
+              "claims": 5,
+              "matched": 0,
+              "semantic": 3,
+              "grounded": 0,
+              "unsupported": 5,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            }
+          ],
+          "agreement": 4
+        },
+        {
+          "case": "A2",
+          "status": "delivered",
+          "logical_calls": 91,
+          "calls": null,
+          "seconds": 1856.342,
+          "unknown": null,
+          "clock": "parent_core",
+          "prompt": 113345,
+          "completion": 16863,
+          "answer": "e4c65927e4b566dc5ea6889054313cd9814879f0999e94bf360e328bd6d4871c",
+          "reads": [
+            {
+              "claims": 6,
+              "matched": 0,
+              "semantic": 4,
+              "grounded": 3,
+              "unsupported": 2,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            },
+            {
+              "claims": 8,
+              "matched": 0,
+              "semantic": 4,
+              "grounded": 4,
+              "unsupported": 3,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            }
+          ],
+          "agreement": 3
+        },
+        {
+          "case": "A3",
+          "status": "delivered",
+          "logical_calls": 121,
+          "calls": null,
+          "seconds": 1994.487,
+          "unknown": null,
+          "clock": "parent_core",
+          "prompt": 128672,
+          "completion": 18949,
+          "answer": "5c14dc4c1e2fa9e13c5dbf93113806f77a5742a3dc2f1e63388ef939f73538cb",
+          "reads": [
+            {
+              "claims": 5,
+              "matched": 3,
+              "semantic": 2,
+              "grounded": 2,
+              "unsupported": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            },
+            {
+              "claims": 5,
+              "matched": 2,
+              "semantic": 4,
+              "grounded": 4,
+              "unsupported": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            }
+          ],
+          "agreement": 2
+        },
+        {
+          "case": "A4",
+          "status": "delivered",
+          "logical_calls": 134,
+          "calls": null,
+          "seconds": 1888.963,
+          "unknown": null,
+          "clock": "parent_core",
+          "prompt": 147601,
+          "completion": 17613,
+          "answer": "59999a29c33dac0d00f07e98938d7bd3decfc8b7b591bf94425db8c7d068ac55",
+          "reads": [
+            {
+              "claims": 4,
+              "matched": 0,
+              "semantic": 3,
+              "grounded": 3,
+              "unsupported": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "direct": 0
+            },
+            {
+              "claims": 4,
+              "matched": 0,
+              "semantic": 3,
+              "grounded": 3,
+              "unsupported": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "direct": 0
+            }
+          ],
+          "agreement": 4
+        }
+      ]
+    },
+    "F": {
+      "mode": "retained_prefix",
+      "revision": "c871718349dbe4b77feac127f8a0a83be2fcbf5d",
+      "rows": [
+        {
+          "case": "A1",
+          "status": "delivered",
+          "logical_calls": 6,
+          "calls": 4,
+          "seconds": 64.927,
+          "unknown": 0,
+          "clock": "incremental",
+          "prompt": 9424,
+          "completion": 450,
+          "answer": "37e61e3305f60b32dd6fc3c8690700c2ffee74de6ab3d6652d04c4e904b6aeb2",
+          "reads": [
+            {
+              "claims": 3,
+              "matched": 0,
+              "semantic": 1,
+              "grounded": 1,
+              "unsupported": 2,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            },
+            {
+              "claims": 3,
+              "matched": 0,
+              "semantic": 1,
+              "grounded": 1,
+              "unsupported": 2,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            }
+          ],
+          "agreement": 4
+        },
+        {
+          "case": "A2",
+          "status": "delivered",
+          "logical_calls": 6,
+          "calls": 4,
+          "seconds": 74.724,
+          "unknown": 0,
+          "clock": "incremental",
+          "prompt": 10759,
+          "completion": 578,
+          "answer": "f78c1cc52ca2f2ef443fe003522d3f666f480553be143fc1f2169e139d017a9b",
+          "reads": [
+            {
+              "claims": 6,
+              "matched": 0,
+              "semantic": 0,
+              "grounded": 0,
+              "unsupported": 6,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            },
+            {
+              "claims": 6,
+              "matched": 0,
+              "semantic": 0,
+              "grounded": 0,
+              "unsupported": 6,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            }
+          ],
+          "agreement": 4
+        },
+        {
+          "case": "A3",
+          "status": "delivered",
+          "logical_calls": 6,
+          "calls": 4,
+          "seconds": 63.485,
+          "unknown": 0,
+          "clock": "incremental",
+          "prompt": 10600,
+          "completion": 483,
+          "answer": "eaaaa5551b38adae4d1d8c48a39b82d7dba9d9c3ab0f0b94f1f3d4fced116347",
+          "reads": [
+            {
+              "claims": 4,
+              "matched": 2,
+              "semantic": 2,
+              "grounded": 2,
+              "unsupported": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            },
+            {
+              "claims": 4,
+              "matched": 2,
+              "semantic": 2,
+              "grounded": 2,
+              "unsupported": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            }
+          ],
+          "agreement": 4
+        },
+        {
+          "case": "A4",
+          "status": "delivered",
+          "logical_calls": 6,
+          "calls": 4,
+          "seconds": 86.63,
+          "unknown": 0,
+          "clock": "incremental",
+          "prompt": 11173,
+          "completion": 672,
+          "answer": "890e3a1d71b57474e76e0a0adef08ac0a5966a29ade2ff2a3f10d938a1c3c7f3",
+          "reads": [
+            {
+              "claims": 6,
+              "matched": 0,
+              "semantic": 2,
+              "grounded": 2,
+              "unsupported": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "direct": 0
+            },
+            {
+              "claims": 6,
+              "matched": 0,
+              "semantic": 2,
+              "grounded": 2,
+              "unsupported": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "direct": 0
+            }
+          ],
+          "agreement": 4
+        }
+      ]
+    },
+    "C": {
+      "mode": "first_attempt_shards",
+      "revision": "6d9774ebdaf24347eefc82c35b791f2218102350",
+      "rows": [
+        {
+          "case": "A1",
+          "status": "delivered",
+          "logical_calls": null,
+          "calls": 119,
+          "seconds": 1887.746,
+          "unknown": 0,
+          "clock": "query_to_delivery",
+          "prompt": 120888,
+          "completion": 18389,
+          "answer": "284d1f5fbff1b631fd0d28e1331b4fe49ca7cb4c3ddcde47561c431ef6bac1e1",
+          "reads": [
+            {
+              "claims": 4,
+              "matched": 0,
+              "semantic": 3,
+              "grounded": 0,
+              "unsupported": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            },
+            {
+              "claims": 4,
+              "matched": 0,
+              "semantic": 3,
+              "grounded": 0,
+              "unsupported": 4,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            }
+          ],
+          "agreement": 4
+        },
+        {
+          "case": "A2",
+          "status": "failed",
+          "logical_calls": null,
+          "calls": 7,
+          "seconds": 403.90071964263916,
+          "unknown": 2,
+          "reason": "Result Memory transport timeout",
+          "clock": "to_timeout",
+          "reads": [],
+          "answer": null,
+          "prompt": 5860,
+          "completion": 1674,
+          "agreement": null
+        },
+        {
+          "case": "A3",
+          "status": "delivered",
+          "logical_calls": null,
+          "calls": 123,
+          "seconds": 1881.269,
+          "unknown": 0,
+          "clock": "query_to_delivery",
+          "prompt": 132842,
+          "completion": 19096,
+          "answer": "720104a5e2097fc343026287663202ab49abe174cac91c1c2c5978c338c87b30",
+          "reads": [
+            {
+              "claims": 8,
+              "matched": 2,
+              "semantic": 2,
+              "grounded": 2,
+              "unsupported": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            },
+            {
+              "claims": 8,
+              "matched": 2,
+              "semantic": 4,
+              "grounded": 4,
+              "unsupported": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "direct": 0
+            }
+          ],
+          "agreement": 2
+        },
+        {
+          "case": "A4",
+          "status": "delivered",
+          "logical_calls": null,
+          "calls": 132,
+          "seconds": 1828.629,
+          "unknown": 0,
+          "clock": "query_to_delivery",
+          "prompt": 146509,
+          "completion": 17578,
+          "answer": "7fc8b1d5ac3d9ffe405bc506dcc30698fd382580fabbd1fb9fa8d0f9a5e522ac",
+          "reads": [
+            {
+              "claims": 4,
+              "matched": 0,
+              "semantic": 3,
+              "grounded": 3,
+              "unsupported": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "direct": 0
+            },
+            {
+              "claims": 4,
+              "matched": 0,
+              "semantic": 3,
+              "grounded": 3,
+              "unsupported": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 2,
+              "direct": 0
+            }
+          ],
+          "agreement": 4
+        }
+      ]
+    }
+  },
+  "batches": [
+    {
+      "arm": "C",
+      "slots": [
+        "A1",
+        "A2"
+      ],
+      "wall": 2506.1111655709974,
+      "first_idle": [
+        true,
+        true
+      ],
+      "status": "transport_failure"
+    },
+    {
+      "arm": "C",
+      "slots": [
+        "A3",
+        "A4"
+      ],
+      "wall": 3917.462609869981,
+      "first_idle": [
+        false,
+        true
+      ],
+      "status": "supervision_failure"
+    }
+  ],
+  "hardware": "2 × A100",
+  "models": [
+    "Qwen/Qwen3.5-35B-A3B",
+    "openai/gpt-oss-20b"
+  ],
+  "report": "https://artifacts.internalmeta.com/a/40915383811409595"
+}
