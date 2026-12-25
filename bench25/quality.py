@@ -2,10 +2,10 @@
 import hashlib, json, os, socket, subprocess, sys, tomllib
 from pathlib import Path as P
 
-H=P('/home/qiurui96'); D=H/'MedHarnessCompute'; R=D/'qmap-release-guard-v1/bench25'; W=D/'clinical-qmap-v1-25'
-A=D/'qmap-release-guard-v1-00'; OUT=A/'r2-first'; S=D/'scope-devA-1223'; G=D/'a100_service_guard.py'
+H=P('/home/qiurui96'); D=H/'MedHarnessCompute'; R=D/'qmap-local-b-25/bench25'; W=D/'clinical-qmap-attribution-25'
+A=D/'qmap-local-b-25-00'; OUT=A/'r2-first'; S=D/'scope-devA-1223'; G=D/'a100_service_guard.py'
 DEV=H/'MedicalHarnessReports/wt-preserve-writer-127b17f6/data/preserve/devA/assets.json'
-BASE='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d'; HEAD='6b97ebab8496dd09f46c5ca4651208ebfe624255'
+BASE='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d'; HEAD='f29b209cd1f5ef7d295af68debf79fb094ed0044'
 GUARD='fb6ccdd6c9212aef788d529e60382e7a286366cb78c6fd150f4b24936bbf4493'
 ASSETS='0dd15405afe0e44e41acf34a9426445093a1b379b2f3ca34a3dbc009b6053868'
 INPUT='33cae27f5874c16e87fbcb05e257b52790451a9fb49f949b42159e0c95c3b5f6'
@@ -31,8 +31,8 @@ def git(*args):
 def sources():
     check(W==W.resolve() and git('rev-parse','HEAD').decode().strip()==HEAD,'scientific HEAD')
     check(not git('status','--porcelain','-uall'),'dirty source')
-    check(git('diff','--name-only',BASE,HEAD).decode().splitlines()==['clinical_qmap_v1.md', 'medharness/scope_synthesis.py', 'medharness/study_binding.py', 'tests/test_clinical_qmap.py'],'delta');read(W/'medharness/result_memory.py','ad7ed8b9c9e55f70142513610b5e8ab5c55de6f612098c0ea27e60d950397b09')
-    read(R/'README.md','7b98fbc5c99b88a78791780dd6d83d46723f8d8c21dec20bff6a4eee9457a170')
+    check(git('diff','--name-only',BASE,HEAD).decode().splitlines()==['clinical_qmap_v1.md', 'clinical_qmap_v11.md', 'medharness/scope_synthesis.py', 'medharness/study_binding.py', 'tests/test_clinical_qmap.py'],'delta');read(W/'medharness/result_memory.py','ad7ed8b9c9e55f70142513610b5e8ab5c55de6f612098c0ea27e60d950397b09')
+    read(R/'README.md','31efaee21738afd2f3e481b7ce1ac1b0fdaea25d25595c83be7114cc804b255e')
     read(A/'unresolved.deny','bb7b5a0179bdeda08f4bfd815381dd12a1c0942e4bf09925230dab1e0d57408d')
     pins={}
     for directory in ('medharness','configs'):
@@ -97,7 +97,7 @@ def preflight():
     check(sys.flags.isolated and not sys.flags.optimize and sys.flags.dont_write_bytecode and P(__file__).resolve()==R/'quality.py' and P.cwd()==R==R.resolve() and socket.gethostname()=='devvm24554.rva0.facebook.com','wrong environment')
     check(all(os.getenv(k)=='1' for k in ('HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE','HF_HUB_DISABLE_TELEMETRY','GIT_NO_LAZY_FETCH')) and os.environ.get('CUDA_VISIBLE_DEVICES')=='','not offline')
     src=sources();rows=inputs();b=config();cli=science();cfg=expected(cli,b)
-    plan=dict(version='clinical/qmap-release-guard-v1-v1',code=HEAD,base=BASE,source=src,files={n:sha(read(R/n)) for n in PKG},input=INPUT,questions=QUESTIONS,
+    plan=dict(version='clinical/qmap-local-b-25-v1',code=HEAD,base=BASE,source=src,files={n:sha(read(R/n)) for n in PKG},input=INPUT,questions=QUESTIONS,
               order=IDS,slots=[dict(qid=q,line=sha(rows[q])) for q in IDS],assets=ASSETS,guard=GUARD,control=CONTROL,config=sha(b),resolved=sha(wire(cfg)),
               cwd=str(S),out=str(OUT),bounds=dict(upstream=200,terminal=4,serial=True,seconds=23100,app_fraction=.13),history=False)
     return plan,rows,b,cfg

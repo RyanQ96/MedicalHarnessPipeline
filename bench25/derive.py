@@ -1,43 +1,35 @@
-"""Build the first independent QMap clinical B plan. Does not run the model."""
-import os,sys,subprocess as sp,hashlib,json,ast
+"""Offline derivation only. New gated experiment, fresh ownership roots. Never run the parent."""
 from pathlib import Path as P
-os.umask(0o077)
-R=P.cwd();D=R.parent.parent;A=D/'cmp25-qmap-a-00';B=D/'cmp25-r2b-00';Q=D/'qmap-release-guard-v1-00'
-assert R==P(__file__).resolve().parent==P.home()/'MedHarnessCompute/qmap-release-guard-v1/bench25' and sys.flags.isolated and sys.dont_write_bytecode and __debug__
-if not Q.exists():Q.mkdir(mode=0o700)
-assert Q.resolve()==Q and not any(os.path.lexists(Q/x)for x in ('run-r2','r2-first'))
-H=lambda b:hashlib.sha256(b).hexdigest();J=json.loads;parent='d833aa62fa4da3d7cdf3ef5e9c4373e7f313dda0';ctrl='fa3753b9f493cb2fe1ff53ec085ea0ade0f9d261'
-git=lambda *a:sp.check_output(['git','--no-optional-locks','--no-replace-objects','-C',R,*a]);orig=lambda f,rev=parent:git('show',rev+':bench25/'+f)
-assert git('rev-parse','HEAD').decode().strip()==parent
-qmap=J(orig('plan.json'));control=J(orig('plan.json',ctrl));ids=control['order'];assert ids==['W14_EXT_01','W17_EXT_02','W12_EXT_11','W16_EXT_06'];assert control['code']==qmap['base']and qmap['code']=='6b97ebab8496dd09f46c5ca4651208ebfe624255'
-assert H(orig('plan.json'))=='fa93ee1130b4632216a63a8ecf9a2ed650d9c1a5c654a21b983ab8b7f26dc5c0' and H(orig('plan.json',ctrl))=='e1bf2e84f3c9f22d41d0d82000759204a7b24b00187011e8aae4bed5260872d9'
-def copy(f,root,h):
- p=root/f;b=p.read_bytes();assert p==p.resolve() and H(b)==h
- t=Q/f
- if not t.exists():t.open('xb').write(b);t.chmod(0o400)
- assert t.resolve()==t and t.read_bytes()==b
-copy('input.json',B,control['input']);copy('questions.jsonl',B,control['questions']);copy('unresolved.deny',A,'bb7b5a0179bdeda08f4bfd815381dd12a1c0942e4bf09925230dab1e0d57408d');copy('scope-assets00.json',B,'5149201392acc8ea196b86b71e8c5eb502b76b5677b50ed0e202c3db0afff87c')
-def derive(f,b):
- p=R/f;assert p.resolve()==p and p.read_bytes()in (orig(f),b),f
- if p.read_bytes()!=b:
-  t=R/(f+'.derive');t.open('xb').write(b);os.replace(t,p)
+import hashlib,json,subprocess as sp,os,sys,ast
+os.umask(0o077);R=P.cwd();D=R.parent.parent;N='qmap-local-b-25';Q=D/(N+'-00');A=D/'qmap-release-guard-v1-00';S=D/'clinical-qmap-attribution-25';B='7baa390ac5776142c5cc152fd317119b30a722f0';V='f29b209cd1f5ef7d295af68debf79fb094ed0044';H=lambda b:hashlib.sha256(b).hexdigest();git=lambda *a:sp.check_output(['git','--no-replace-objects','--no-optional-locks',*a]);orig=lambda f:git('show',B+':bench25/'+f)
+assert R==P(__file__).resolve().parent==P.home()/'MedHarnessCompute'/N/'bench25'and __debug__ and sys.flags.isolated and not any(os.path.lexists(Q/x)for x in ('run-r2','r2-first'))and Q.resolve()==Q
+assert git('rev-parse','HEAD').decode().strip()==B and H(orig('plan.json'))=='6549395abfe940dfbbf50c7c04c4e53c4516d5ea67f3f568d6768064e38ebcc1';v=json.loads(orig('plan.json'));assert git('-C',S,'rev-parse','HEAD','HEAD^').decode().splitlines()==[V,v['code']]
+assert git('diff','--name-only',v['code'],V).decode().splitlines()==['clinical_qmap_v11.md','medharness/study_binding.py']
+def parse(tag):
+ m=ast.parse(git('show',tag+':medharness/study_binding.py'));node,=[n for n in m.body if isinstance(n,ast.Assign)and n.targets[0].id=='_QUESTION_MAP'];m.body.remove(node);return ast.dump(m),H(node.value.value.encode())
+a,b=parse(v['code']);c,d=parse(V);assert a==c and b!=d and d=='08c6f8d8e5ea3bb9e0a27ebfd268dac91f9b4dee96e4c88e9caa6641f14b048e'
+for f,h in [('input.json',v['input']),('questions.jsonl',v['questions']),('unresolved.deny','bb7b5a0179bdeda08f4bfd815381dd12a1c0942e4bf09925230dab1e0d57408d'),('scope-assets00.json','5149201392acc8ea196b86b71e8c5eb502b76b5677b50ed0e202c3db0afff87c')]:
+ p=A/f;t=Q/f;raw=p.read_bytes();assert p==p.resolve()and H(raw)==h
+ if not t.exists():t.open('xb').write(raw);t.chmod(0o400)
+ assert t.resolve()==t and t.read_bytes()==raw
+for f in ('scripts/__init__.py','scripts/full_writer_meter.py','fixture25.py','billing.py','run06.py'):assert orig(f)==(R/f).read_bytes()
+def change(f,b):
+ p=R/f;assert p==p.resolve()and p.read_bytes()in(orig(f),b),f
+ if b!=p.read_bytes():
+  t=R/(f+'.next');t.open('xb').write(b);os.replace(t,p)
+def derive(f):
+ s=orig(f).decode()
+ for a,b in [('qmap-release-guard-v1',N),('clinical-qmap-v1-25',S.name),(v['code'],V),(H(orig('README.md')),H((R/'README.md').read_bytes()))]:s=s.replace(a,b)
+ return s
 def once(s,a,b):assert s.count(a)==1,(a,s.count(a));return s.replace(a,b)
-def changed(f):
- t=orig(f).decode()
- for a,b in [('cmp25-qmap-a','qmap-release-guard-v1'),(H(orig('README.md')),H((R/'README.md').read_bytes())),(qmap['questions'],control['questions']),(qmap['input'],control['input'])]:t=t.replace(a,b)
- return t
-for f in ('scripts/__init__.py','scripts/full_writer_meter.py','fixture25.py','billing.py'):assert (R/f).read_bytes()==orig(f)
-run=orig('run06.py',ctrl);curr=(R/'run06.py').read_bytes();assert run[:run.index(b'def post(')]==curr[:curr.index(b'def post(')] and run[run.index(b'def launch('):]==curr[curr.index(b'def launch('):]
-qa=[z['qid']for z in qmap['slots']];s=changed('quality.py');s=once(s,repr(tuple(qa)),repr(tuple(ids)));s=once(s,'order=IDS[1:]+IDS[:1]','order=IDS');ast.parse(s);derive('quality.py',s.encode());raw=sp.check_output([str(P.home()/'MedicalHarness/.venv/bin/python'),'-IBu','quality.py','plan']);v=J(raw)
-for k in ('order','questions','input','slots','cwd','assets','bounds','history','control','guard'):assert v[k]==control[k],k
-for k in ('code','source','base','resolved','config','bounds','guard','assets','history','control','cwd'):assert v[k]==qmap[k],k
-assert v['out']==str(Q/'r2-first') and v['version']=='clinical/qmap-release-guard-v1-v1';derive('plan.json',raw);manifest=''.join(H((R/n).read_bytes())+'  '+n+'\n' for n in sorted([*v['files'],'plan.json','README.md','test06.py'])).encode();derive('SHA256SUMS',manifest)
-s=changed('owner25.py');s=once(s,repr(qa),repr(ids));s=once(s,"assert plan['order']=="+repr(qmap['order']),"assert plan['order']=="+repr(ids));s=once(s,"baseline['order']==plan['order']","baseline['order']=="+repr(qmap['order'])+" and report['order']==plan['order']");s=s.replace('QMAP_A_','QMAP_B_').replace('once-qmap-a','once-qmap-b').replace('1798218600<=time.time()<1798236000','1798226000<=time.time()<1798233600');s=once(s," assert os.environ['QMAP_B_OWNER_SHA']",''' qa=D/'cmp25-qmap-a-00'
- settled=json.loads(locked(qa/'run-r2/settled.json','0a379c80faf99af230617d8f529f8682941f9442a1867625f39922a18ac98304'))
- rel=json.loads(locked(qa/'r2-first/release.json',settled['files']['release.json']))
- hw=json.loads(locked(qa/'post-qmap-a.json','5ba223b729563dabdda560cad1e90c65519b1135a1d5e773cf415e619f3a40db'))
- diag=json.loads(locked(qa/'diagnostic-qmap-a.json','d48d9db9884f5aee10c55259f2d56d563ba537579023c868b15241b90f646029'))
- assert not diag['admitted'] and not diag['score_permitted'] and hw['admitted'] is False and hw['hardware']['locks']==2 and hw['hardware']['ports']==4
- assert settled['rc']==1 and 'supervision_failed.json' in settled['files'] and rel['rc']==0 and rel['locks_closed'] and [x['ok']for x in rel['first_idle']]==[False,False]
- assert set(plan['order']).isdisjoint(baseline['order']) and report['base']==plan['base'] and report['all_valid']==4
- assert os.environ['QMAP_B_OWNER_SHA']''');assert 'once-qmap-a' not in s;ast.parse(s);derive('owner25.py',s.encode());print('first B',ids,'version',v['code'],'plan',H(raw),'manifest',H(manifest),'owner',H(s.encode()))
+s=once(derive('quality.py'),"['clinical_qmap_v1.md', ","['clinical_qmap_v1.md', 'clinical_qmap_v11.md', ");change('quality.py',s.encode());change('test06.py',derive('test06.py').encode());raw=sp.check_output([str(P.home()/'MedicalHarness/.venv/bin/python'),'-IBu','quality.py','plan']);plan=json.loads(raw)
+assert {k for k in v if v[k]!=plan[k]}=={'version','config','out','code','source','files'};assert set(v['files'])==set(plan['files'])and [k for k in v['files']if v['files'][k]!=plan['files'][k]]==['quality.py'];assert plan['code']==V and plan['out']==str(Q/'r2-first') and plan['config']==H((A/'r2-first/config.toml').read_bytes().replace(b'clinical-qmap-v1-25',S.name.encode())) and H((A/'r2-first/config.toml').read_bytes())==v['config'];change('plan.json',raw);manifest=''.join(H((R/n).read_bytes())+'  '+n+'\n' for n in sorted([*plan['files'],'plan.json','README.md','test06.py'])).encode();change('SHA256SUMS',manifest)
+s=derive('owner25.py').replace(v['config'],plan['config']).replace('QMAP_B_','LOCALMAP_B_').replace('once-qmap-b','once-localmap-b').replace('1798226000<=time.time()<1798233600','1798233900<=time.time()<1798244400');s=once(s," assert os.environ['LOCALMAP_B_OWNER_SHA']",''' prev=D/'qmap-release-guard-v1-00'
+ r=json.loads(locked(prev/'V1B-final.json','fca9617d1fd8cc687079af555bbc8926b517475c8365427e49d7ea1120f9b5d7'))
+ x=json.loads(locked(prev/'run-r2/settled.json',r['settlement']));fw=json.loads(locked(prev/'r2-first/first_idle.json',x['files']['first_idle.json']));release=json.loads(locked(prev/'r2-first/release.json',x['files']['release.json']));end=json.loads(locked(prev/'post-B.json','b6ccd6cbfc004b98514b22a2d94272c0d4877f2b682c6a1525c211f1c8fe348a'))
+ assert r['all_valid']==4 and r['base']=='6b97ebab8496dd09f46c5ca4651208ebfe624255' and r['internal_release'] and r['resolved']==plan['resolved'] and r['order']==plan['order'] and not r['usage']['unknown']
+ assert x['rc']==release['rc']==fw['rc']==0 and fw['audit']['ok'] and release['locks_closed'] and release['first_idle']==fw['first'] and [z['ok']for z in fw['first']]==[True,True]
+ assert end['settlement']==r['settlement']and end['hardware']['locks']==2 and end['hardware']['ports']==4
+ for k,z in r['slots'].items():
+  assert len(json.loads(locked(prev/('V1B'+k+'.counts.json'),z['counts_sha']))['rows'])==2 and not z['writer_fallback'] and not z['scope_fallback']
+ assert os.environ['LOCALMAP_B_OWNER_SHA']''');ast.parse(s);change('owner25.py',s.encode());print(plan['version'],plan['config'],plan['resolved'],'plan',H(raw),'manifest',H(manifest),'owner',H(s.encode()))
