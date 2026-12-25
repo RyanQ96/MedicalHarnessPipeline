@@ -106,8 +106,14 @@ each, zero if unavailable. These are report hints, not proof that a result used 
 Propose only distinct results or design facts needed to answer a requested part, including relevant
 null, adverse and contrary results. No quota. Do not discard a useful partial answer just because
 another study or outcome is missing. Skip background and unrelated endpoints.
-For each finding write a standalone sentence without line markers. Bind the study, population or
-subgroup, intervention, comparator and reference arm, outcome definition, time window and analysis
+For each finding write one sentence local to THIS report, without line markers. Separate report
+attribution from the scientific result: keep the study label in the name/identity fields, not as
+an introductory phrase in findings. Do not tag results with publication years, author names or
+question labels. Keep any identifier essential to distinguish results within the report only if
+literally supported by the linked lines. Preserve actual treatment dates, observation periods,
+follow-up times and subgroup restrictions. Check every number and condition against the chosen
+lines, adding the exact context line if necessary. Bind population or subgroup, intervention,
+comparator and reference arm, outcome definition, time window and analysis
 set to that specific result where shown. Preserve direction, both arm values and denominators,
 measure, units, uncertainty and reported P value when relevant. Keep time points, analyses and
 subgroups separate. Distinguish primary, secondary and pooled results. Do not infer missing values,
