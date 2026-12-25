@@ -132,6 +132,64 @@ def map_for_question(h, s, lines):
     return map_report(h.llm, lines, question=s.question)
 
 
+# Accept only a complete registration declaration, not an acronym or a registry
+# number mentioned in prose. A sponsor by itself is never a named trial.
+_REGISTERED = re.compile(
+    r"\((?:(?:Funded|Supported) by (?P<sponsor>[^();\n]{1,180}); )?"
+    r"(?P<label>[A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*(?: (?:[IVX]+|\d+[A-Z]?))?)"
+    r"(?: [Ss]tudy| [Tt]rial)? ClinicalTrials\.gov (?:number|identifier)[:,] "
+    r"(?P<code>NCT\d{8}) *\.?\)\.?"
+)
+_MULTI = re.compile(
+    r"\b(?:pooled|meta.analysis|systematic review|combined analysis|two (?:trials|studies)|"
+    r"multiple (?:trials|studies)|cross.trial|previous (?:trial|study)|other (?:trial|study))\b", re.I
+)
+
+
+def _registration_hint(lines, node):
+    """Recover a missing *report* label only from an explicit local registration."""
+    if node['name'] or len(node['registrations']) != 1:
+        return node
+    (code, refs), = node['registrations'].items()
+    if len(refs) != 1 or any(_MULTI.search(v['text']) for v in lines):
+        return node
+    line = next((v for v in lines if v['id'] == refs[0]), None)
+    if not line or line['view'] != 'abstract' or line['key'] != node['key']:
+        return node
+    m = _REGISTERED.fullmatch(line['text'].strip())
+    if not m or m['code'] != code or re.search(
+        r'\b(?:trials?|studies|study|cohort|analysis|outcomes?|prior|previous|cited)\b',
+        m['sponsor'] or '', re.I,
+    ):
+        return node
+    label = m['label']
+    if (not 3 <= len(label) <= 72 or len(re.findall('[A-Z]', label)) < 2
+            or registry._CODE.search(label) or label.upper() in {'TRIAL', 'STUDY', 'NCT', 'RCT'}):
+        return node
+    for v in lines:
+        if v is line:
+            continue
+        if any(mention != label for mention in _TRIAL.findall(v['text'])):
+            return node
+    # Preserve result/context IDs and proposals. The existing witness() path can
+    # only add the registration as context and still requires semantic review.
+    edge = dict(node['edges'], identity=[line['id']])
+    proposals = []
+    # An incomplete prefix (e.g. a distinct version) must never activate
+    # witness() via a substring match. Fail closed for this map in that case.
+    collision = re.compile(r"(?<![\w-])" + re.escape(label) + r"(?:[\w-]|\s+\d|\s+[IVX]+\b)")
+    for row in node['findings']:
+        text = row['text']
+        if (line['id'] in row['result'] or collision.search(text)
+                or re.search(r"[\w-]" + re.escape(label), text)):
+            return node
+        hints = row['bindings']
+        if line['id'] in row['context']:
+            hints = dict(hints, identity=[line['id']])
+        proposals.append(dict(row, bindings=hints))
+    return dict(node, name=label, edges=edge, findings=proposals)
+
+
 def map_report(llm, lines, *, question=None):
     """One report; the opt-in question is a relevance cue, never a witness."""
     start = time.time()
@@ -141,8 +199,11 @@ def map_report(llm, lines, *, question=None):
     else:
         instruction, payload = _QUESTION_MAP, dict(question=question, lines=data)
     out, usage, error = ask(llm, instruction, payload, _SCHEMA, 2000)
+    node = graph(lines, {} if error else out)
+    if question is not None and not error:
+        node = _registration_hint(lines, node)
     return dict(stage="study_map", seconds=round(time.time()-start, 3), usage=usage, error=error,
-                **graph(lines, {} if error else out))
+                **node)
 
 
 def witness(node, row, spans):
