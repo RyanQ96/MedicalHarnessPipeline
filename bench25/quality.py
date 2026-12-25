@@ -2,16 +2,16 @@
 import hashlib, json, os, socket, subprocess, sys, tomllib
 from pathlib import Path as P
 
-H=P('/home/qiurui96'); D=H/'MedHarnessCompute'; R=D/'baseline-cmp-1225/bench25'; W=D/'iter-relations-complete-01'
-A=D/'cmp25-00'; OUT=A/'b0-first'; S=D/'scope-devA-1223'; G=D/'a100_service_guard.py'
+H=P('/home/qiurui96'); D=H/'MedHarnessCompute'; R=D/'baseline-devb-1225/bench25'; W=D/'iter-relations-complete-01'
+A=D/'cmp25-devb-00'; OUT=A/'b0-first'; S=D/'scope-devA-1223'; G=D/'a100_service_guard.py'
 DEV=H/'MedicalHarnessReports/wt-preserve-writer-127b17f6/data/preserve/devA/assets.json'
 BASE='6b5c4c1033c2378a0538d5bef91f7c047e24b73f'; HEAD='6b5c4c1033c2378a0538d5bef91f7c047e24b73f'
 GUARD='fb6ccdd6c9212aef788d529e60382e7a286366cb78c6fd150f4b24936bbf4493'
 ASSETS='0dd15405afe0e44e41acf34a9426445093a1b379b2f3ca34a3dbc009b6053868'
-INPUT='1e90e31ee8ad1d94c9cf6474fc6dd6a078eef5ca9d2410b14abdea851edb98f3'
-QUESTIONS='ba2ac64c767f4bd1c240d27871c392bc32cbfa1c4de9ca35acd5d4cd4b9c5b6b'
+INPUT='33cae27f5874c16e87fbcb05e257b52790451a9fb49f949b42159e0c95c3b5f6'
+QUESTIONS='af61450b0ec3db9b3dffd1b3606f3b6226f4299d49735229a901e0c6ff34b7a7'
 CONTROL='bf408fb12b978bf163128a65ade5b3f5775977fd7dd8e05ebfbfa17945fc2ca3'
-IDS=('W12_EXT_01','W16_EXT_03','W14_EXT_11','W17_EXT_07')
+IDS=('W14_EXT_01','W17_EXT_02','W12_EXT_11','W16_EXT_06')
 OWNER='97478af1-fe0a-4419-ba38-8c635991fbe8'
 PKG=('quality.py','billing.py','run06.py','scripts/__init__.py','scripts/full_writer_meter.py')
 
@@ -32,7 +32,7 @@ def sources():
     check(W==W.resolve() and git('rev-parse','HEAD').decode().strip()==HEAD,'scientific HEAD')
     check(not git('status','--porcelain','-uall'),'dirty source')
     check(BASE==HEAD,'unexpected baseline')
-    read(R/'README.md','350c4b17ee07da3705ceb4b15b5f3752c8800046352a68b3c0af2fdd2ff5b5b8')
+    read(R/'README.md','74011de1605d81123c068b914bb71791587a1b31158bec94093ddfcbda18fac8')
     read(A/'unresolved.deny','a1ff4e016cc97c1d4c7c3c32a5fd74b79f0ffb80cfe805e0788bb3f2cb921f84')
     pins={}
     for directory in ('medharness','configs'):
@@ -95,7 +95,7 @@ def preflight():
     check(sys.flags.isolated and not sys.flags.optimize and sys.flags.dont_write_bytecode and P(__file__).resolve()==R/'quality.py' and P.cwd()==R==R.resolve() and socket.gethostname()=='devvm24554.rva0.facebook.com','wrong environment')
     check(all(os.getenv(k)=='1' for k in ('HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE','HF_HUB_DISABLE_TELEMETRY','GIT_NO_LAZY_FETCH')) and os.environ.get('CUDA_VISIBLE_DEVICES')=='','not offline')
     src=sources();rows=inputs();b=config();cli=science();cfg=expected(cli,b)
-    plan=dict(version='clinical/cmp25-b0-v1',code=HEAD,base=BASE,source=src,files={n:sha(read(R/n)) for n in PKG},input=INPUT,questions=QUESTIONS,
+    plan=dict(version='clinical/cmp25-b0-devb-v1',code=HEAD,base=BASE,source=src,files={n:sha(read(R/n)) for n in PKG},input=INPUT,questions=QUESTIONS,
               slots=[dict(qid=q,line=sha(rows[q])) for q in IDS],assets=ASSETS,guard=GUARD,control=CONTROL,config=sha(b),resolved=sha(wire(cfg)),
               cwd=str(S),out=str(OUT),bounds=dict(upstream=200,terminal=4,serial=True,seconds=23100,app_fraction=.13),history=False)
     return plan,rows,b,cfg

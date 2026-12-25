@@ -1,7 +1,7 @@
 """Only 00. New CMP25 B0 campaign. Check gates, record wall at final seal as well as teardown."""
 import contextlib,hashlib,json,os,sys,subprocess,time,socket,stat,fcntl,shutil
 from pathlib import Path as P
-H=P.home();D=H/'MedHarnessCompute';A=D/'cmp25-00';R=D/'baseline-cmp-1225/bench25';OUT=A/'b0-first';LOG=A/'run-b0';py=H/'MedicalHarness/.venv/bin/python'
+H=P.home();D=H/'MedHarnessCompute';A=D/'cmp25-devb-00';R=D/'baseline-devb-1225/bench25';OUT=A/'b0-first';LOG=A/'run-b0';py=H/'MedicalHarness/.venv/bin/python'
 os.umask(0o077);sha=lambda b:hashlib.sha256(b).hexdigest();ID='97478af1-fe0a-4419-ba38-8c635991fbe8'
 def save(p,v):
  b=(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
@@ -28,19 +28,27 @@ def hardware():
 def pre(plan_h,files_h):
  assert sys.flags.isolated and not sys.flags.optimize and sys.dont_write_bytecode and P.cwd()==R==R.resolve() and P(sys.executable)==py and __debug__ and os.environ['AGENTCLOUD_SESSION_ID']==ID and socket.gethostname()=='devvm24554.rva0.facebook.com'
  assert os.environ['CUDA_VISIBLE_DEVICES']=='' and os.environ['GIT_OPTIONAL_LOCKS']=='0' and all(os.environ[k]=='1'for k in ('HF_HUB_OFFLINE','HF_HUB_DISABLE_TELEMETRY','TRANSFORMERS_OFFLINE','GIT_NO_LAZY_FETCH'));assert not os.path.lexists(OUT)and not os.path.lexists(LOG) and A.resolve()==A and shutil.disk_usage(A).free>(100<<30)
- locked(R/'README.md','350c4b17ee07da3705ceb4b15b5f3752c8800046352a68b3c0af2fdd2ff5b5b8');locked(A/'input.json','1e90e31ee8ad1d94c9cf6474fc6dd6a078eef5ca9d2410b14abdea851edb98f3');locked(A/'questions.jsonl','ba2ac64c767f4bd1c240d27871c392bc32cbfa1c4de9ca35acd5d4cd4b9c5b6b')
- material=locked(R/'plan.json',plan_h);plan=json.loads(material);assert plan['history'] is False and plan['out']==str(OUT)and plan['code']==plan['base']=='6b5c4c1033c2378a0538d5bef91f7c047e24b73f'and plan['resolved']=='853149d8c5e68e29f316b05dc311536fe198675a33e3bb46b1cfe373a88e0e2f' and plan['config']=='222497bde3a2aacf92b677653add505ceb9fa3b928e5bebfe6516d515b0db114' and [z['qid'] for z in plan['slots']]==['W12_EXT_01','W16_EXT_03','W14_EXT_11','W17_EXT_07'];files=locked(R/'SHA256SUMS',files_h);seen=set()
+ locked(R/'README.md','74011de1605d81123c068b914bb71791587a1b31158bec94093ddfcbda18fac8');locked(A/'input.json','33cae27f5874c16e87fbcb05e257b52790451a9fb49f949b42159e0c95c3b5f6');locked(A/'questions.jsonl','af61450b0ec3db9b3dffd1b3606f3b6226f4299d49735229a901e0c6ff34b7a7')
+ material=locked(R/'plan.json',plan_h);plan=json.loads(material);assert plan['history'] is False and plan['out']==str(OUT)and plan['code']==plan['base']=='6b5c4c1033c2378a0538d5bef91f7c047e24b73f'and plan['resolved']=='853149d8c5e68e29f316b05dc311536fe198675a33e3bb46b1cfe373a88e0e2f' and plan['config']=='222497bde3a2aacf92b677653add505ceb9fa3b928e5bebfe6516d515b0db114' and [z['qid'] for z in plan['slots']]==['W14_EXT_01','W17_EXT_02','W12_EXT_11','W16_EXT_06'];files=locked(R/'SHA256SUMS',files_h);seen=set()
  for line in files.decode().splitlines():
   h,f=line.split('  ');assert f not in seen and not P(f).is_absolute()and '..'not in P(f).parts;locked(R/f,h);seen.add(f)
  assert set(plan['files'])<=seen and 'plan.json'in seen
  assert command(str(py),'-IBu',str(R/'quality.py'),'plan')==material
  assert not command('git','-C',str(R),'status','--porcelain','-uall')
+ # Require the single original A supervisor to be settled before any B hardware checks.
+ a=D/'cmp25-00';log=a/'run-b0';out=a/'b0-first'
+ locked(log/'entry.json','26d20085afb2de263f476b83ed09fd80492c61d205692fab16634f963fdf9d4b')
+ final=json.loads((log/'settled.json').read_bytes());post=json.loads((log/'hardware.json').read_bytes())
+ assert final['rc']==0 and post['weights']==38 and post['locks']==2 and post['ports']==4
+ release=json.loads(locked(out/'release.json',final['files']['release.json']));assert release['locks_closed'] and release['rc']==0 and [x['ok']for x in release['first_idle']]==[True,True]
+ assert not (out/'failure.lock').exists()and not (out/'supervision_failed.json').exists()
+ results=json.loads(locked(out/'results.lock',final['files']['results.lock']));assert results['plan']=='6bfb31ba1353ea7615c9f34ce5485c1a6cdb339d99dc1b20bc9d2c645c550cde' and len(results['pins'])==4
  return dict(plan=plan_h,manifest=files_h,runner=sha(P(__file__).read_bytes()),version=plan['code'],bench=command('git','-C',str(R),'rev-parse','HEAD').decode().strip(),at=time.time(),**hardware())
 
 def run():
- mode,pin,manifest=sys.argv[1:];assert mode in ('verify','cmp25-cold-b0');start=time.monotonic_ns();info=pre(pin,manifest);print('preflight',info,flush=True)
+ mode,pin,manifest=sys.argv[1:];assert mode in ('verify','cmp25-devb-cold-b0');start=time.monotonic_ns();info=pre(pin,manifest);print('preflight',info,flush=True)
  if mode=='verify':return
- assert 1798176667<=time.time()<1798183800 and not os.path.lexists(OUT);LOG.mkdir(mode=0o700);t0=time.monotonic_ns();print('entry',save(LOG/'entry.json',dict(preflight=info,at=time.time(),cold_start_ns=start,launch_ns=t0)),flush=True)
+ assert 1798179209<=time.time()<1798210800 and not os.path.lexists(OUT);LOG.mkdir(mode=0o700);t0=time.monotonic_ns();print('entry',save(LOG/'entry.json',dict(preflight=info,at=time.time(),cold_start_ns=start,launch_ns=t0)),flush=True)
  with (LOG/'public.txt').open('xb',buffering=0)as f:
   proc=subprocess.run([str(py),'-IBu',str(R/'quality.py'),'launch00',pin,manifest],stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.DEVNULL);os.fsync(f.fileno())
  now=time.monotonic_ns();out=(LOG/'public.txt').read_bytes();v=dict(rc=proc.returncode,external=(now-t0)/1e9,with_preflight=(now-start)/1e9,stdout_sha256=sha(out),at=time.time(),files={name:sha((OUT/name).read_bytes())for name in ('intake.lock','boot.json','results.lock','failure.lock','closed.json','first_idle.json','release.json','supervision_failed.json') if (OUT/name).is_file()});print('settled00',save(LOG/'settled.json',v),v,flush=True)
