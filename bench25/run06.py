@@ -67,7 +67,7 @@ def supervise(guard,servers,plan,rows,b,cfg,pin,start,parent):
                 import torch
                 check(torch.cuda.device_count()==1 and torch.cuda.get_device_capability()==(8,0),'app device')
                 torch.cuda.set_per_process_memory_fraction(.13,0);sys.addaudithook(no_remote)
-                check(tuple(plan['order'])==IDS[1:]+IDS[:1],'fixed order')
+                check(tuple(plan['order'])==IDS,'fixed order')
                 for qid in plan['order']:
                     gate();verify_env(plan,guard,rows,b,cfg);folder=OUT/qid;folder.mkdir(mode=0o700);sync(OUT)
                     path=folder/'question.jsonl';put(path,rows[qid]);text=json.loads(rows[qid])['info_need']
