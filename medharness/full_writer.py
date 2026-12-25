@@ -239,7 +239,12 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             relation_log.update(enabled='witness_options' in data, options=relations[0])
             draft = ask('write', system, data, schema)
         elif variant == 'off':
-            draft = ask('write', instruction(option), payload, protocol.schema(payload, arm))
+            system = instruction(option)
+            # bind_summary has already required plain P1 and no shared write.
+            if bind_summary and option.get('pair_guide') is True:
+                from . import pair_guide
+                system, _, _ = pair_guide.instruction(system, state, payload, aliases, excluded)
+            draft = ask('write', system, payload, protocol.schema(payload, arm))
         else:
             from experiments.outcome_map import p1_rewrite
             phase = 'shared_write'

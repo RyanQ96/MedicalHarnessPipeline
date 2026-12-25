@@ -70,3 +70,49 @@ excerpt digest in contrast_check. Consistent rewrites across the trace and
 documents, hidden study overlap, scientific comparability, entailment,
 Writer compliance and retention through verification cannot be certified by
 the join. A synthetic pass establishes no clinical or quality result.
+
+## Offline use after implementation
+
+The only opt-in setting is the last line of this example.
+
+```yaml
+full_writer:
+  enabled: true
+  order: uses_first
+  revision: preserve_explicit
+  relation_completion: true
+  outcome_map: "off"
+  pair_guide: true
+```
+
+For 00, pass an already available pre-Writer `State` or its dictionary form
+to `medharness.pair_guide.reconstruct(state)`. It uses `question`, `answer`,
+`evidence`, `docs`, `spans` and `events`. It assumes the plain P1 configuration
+above, reads no files and makes no model requests. A Writer event means the
+snapshot is too late and raises `ValueError`. The helper returns `eligible`,
+`pair` (in contrast order), `reason`, `original_w1_sha256` and `guided_w1_sha256`.
+The hashes cover actual serialized request bytes. Compare the original hash
+with the control's `full_writer_write.request_sha256` separately. Equal hashes
+on abstention mean the original request was preserved. Null hashes mean P1
+could not construct a request. No new runtime events are needed.
+
+From the worktree root on devvm45448, run the following commands. The test
+script verifies the ancestor source hash before executing that module, uses
+the installed validator in a temporary directory and stubs the index before
+repository imports. Only the synthetic cases in the script are accepted.
+
+```bash
+export GIT_NO_LAZY_FETCH=1
+base=105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d
+git show "$base:medharness/full_writer.py" | /usr/local/bin/python3 -I -S -B tests/clinical_pair_guide_cpu.py -v
+git show "$base:medharness/full_writer.py" | /usr/local/bin/python3 -I -S -B tests/clinical_pair_guide_cpu.py --reconstruct
+```
+
+The positive fixture places another proposition on the same lines before the
+original left claim. The correct pair is U3 and U2. A veto on those same
+inputs leaves the original hash unchanged. A stale claim and a duplicate
+exact claim each abstain against their own original request. The checker
+trusts the logged left/right IDs. If those IDs were consistently substituted
+between two propositions on identical lines, the historical verifier input
+would not distinguish them. Scripted responses test binding and veto behavior
+for fixed outputs. They cannot predict what a Writer will choose to say.
