@@ -182,6 +182,46 @@ class PercentPosition(unittest.TestCase):
                 self.assertEqual(r.log['final_indices'], [1])
                 self.assertEqual(r.wire, previous(s, changed).wire)
 
+    def test_design_and_planned_amount_are_context_only(self):
+        _, rows, _, qualifier = example()
+        for phase, amount in [('2b', '125 mg'), ('4', '8 mL')]:
+            text = (f'METHODS: In a phase {phase} trial, we randomly assigned 642 workers with '
+                    'a baseline sorting load of 37% or less to receive scanner labels '
+                    f'with a dose of {amount} of ink or paper labels.')
+            s = warehouse(method=text)
+            ballot = proof(text, qualifier)
+            r = run(s, rows, ballot)
+            audit, wire = semantic.reconstruct(s, dict(sentences=rows))
+            self.assertEqual(audit['status'], 'offered')
+            self.assertEqual(wire, r.raw['condition_review'])
+            self.assertEqual(r.log['final_indices'], [1, 2])
+            self.assertEqual(r.row['references'][2]['ref_excerpt'], text + ' ... ' + ANCHOR)
+            self.assertNotIn(amount, r.answer[1]['text'])
+            for veto in (dict(local=[2]), dict(reject=[2])):
+                self.assertEqual(run(s, rows, ballot, **veto).log['final_indices'], [1])
+            for bad in (text.replace('METHODS:', 'BACKGROUND:'),
+                        text.replace('randomly assigned', 'enrolled'),
+                        text.replace('to receive', 'who received'),
+                        text.replace('a dose', 'a median dose'),
+                        text.replace('a dose', 'an actual dose'),
+                        text.replace('a dose', 'a cumulative dose'),
+                        text.replace('a dose', 'a measured level'),
+                        text.replace('37% or less', '37% or more'),
+                        text.replace('37% or less', '37%'),
+                        text.replace('37% or less', '37% or less and 18 delays'),
+                        text[:-1] + ', and three errors occurred.',
+                        text[:-1] + ', with 5 incidents.',
+                        text[:-1] + ' (95% CI 3-8).'):
+                with self.subTest(bad=bad):
+                    self.refused(warehouse(method=bad), rows, bad, qualifier)
+
+    def test_definition_never_licenses_the_planned_amount_as_a_result(self):
+        _, rows, _, qualifier = example()
+        method = ('Methods: We randomly allocated 533 workers with a baseline sorting load '
+                  'of 37% or less to receive scanners with a dose of 26 mg of ink or paper.')
+        rows[1]['text'] = rows[1]['text'].replace('7% with scanners', '26% with scanners')
+        self.refused(warehouse(method=method), rows, method, qualifier)
+
     def test_no_drift_for_prior_non_percentage_offer_or_disabled_repair(self):
         s, rows = warehouse(), draft()
         try:

@@ -95,6 +95,33 @@ def _quantities(text):
     return Counter(grounding._quantities(text))
 
 
+_ASSIGNED = re.compile(r'\brandomly\s+(?:assigned|allocated)\b', re.I)
+_DESIGN = re.compile(r'\bphase\s+[1-4][ab]?(?=[, ]|$)', re.I)
+_PLANNED_DOSE = re.compile(r'\bdose of\s+\d+(?:\.\d+)?\s*(?:[mµu]g|mcg|g|ml)\b', re.I)
+
+
+def _method_context(text):
+    """Classify residual *design* numbers, only inside their own method clause.
+
+    This is a candidate screen, not a witness. Keep the entire original line
+    for the semantic review, source validation and native admission checks.
+    """
+    assignment = _ASSIGNED.search(text)
+    if not re.match(r'^\s*methods?\s*:', text, re.I) or not assignment:
+        return text
+    before, after = text[:assignment.start()], text[assignment.start():]
+    before = _DESIGN.sub('design', before, count=1)
+    planned = re.search(r'\bto receive\b', after, re.I)
+    if planned:
+        prefix, treatment = after[:planned.end()], after[planned.end():]
+        # Never credit dose received, a measured level or a follow-up amount.
+        if not re.search(r'\b(?:actual|received|achieved|mean|median|cumulative|final|measured)\b',
+                         treatment, re.I):
+            treatment = _PLANNED_DOSE.sub('planned dose', treatment, count=1)
+        after = prefix + treatment
+    return before + after
+
+
 def _definition(text, gap):
     """Exempt a single bounded eligibility percentage from the generic outcome veto."""
     if re.search(r'%|\bper\s*cent\b', text, re.I):
@@ -106,7 +133,7 @@ def _definition(text, gap):
             return False
         # Sample size and allocation ratios can accompany a definition. They
         # cannot supply any missing claim value. Check the rest for results.
-        text = text[:bound.start()] + ' threshold ' + text[bound.end():]
+        text = _method_context(text[:bound.start()] + ' threshold ' + text[bound.end():])
         if re.search(r'\b(?:randomi[sz]\w*|assign\w*|allocat\w*)\b', text, re.I):
             text = _ALLOCATION.sub('allocation', text, count=1)
         text = _SAMPLE.sub(' sample ', text, count=1)
