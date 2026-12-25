@@ -287,14 +287,4 @@ def update(h, s):
     keys = slate(s)
     if h.cfg["report_reader"].get("relevance") and keys:
         keys = relevance.select(s, keys)
-    if keys and h.cfg["report_reader"].get("retain_clinical_report") is True:
-        from .clinical_retain import plan
-
-        start = time.time()
-        decision = plan(vars(s), study_binding=bool(h.cfg.get("study_binding")))
-        if decision["control"] != keys:
-            raise ValueError("Clinical reread control differs from the live slate")
-        if decision["reason"] != "outside_scope":
-            s.log("clinical_retain", start, **decision)
-            keys = decision["keys"]
     return merge(h, s, keys, read(h, s, keys)) if keys else s

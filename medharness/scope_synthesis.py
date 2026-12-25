@@ -115,6 +115,9 @@ def imported_comparison(s, row):
     return len(keys(s, row)) > 1 and bool(_IMPORTED.search(row["text"]))
 
 
+CANDIDATE_LIMIT = 32
+
+
 def eligible_candidates(s, eligible):
     """A later failed remerge cannot erase a verified, in-scope candidate."""
     seen = set()
@@ -137,7 +140,7 @@ def eligible_candidates(s, eligible):
             continue
         seen.add(token)
         result["C" + str(len(result) + 1)] = row
-        if len(result) == 32:
+        if len(result) == CANDIDATE_LIMIT:
             break
     return result
 
@@ -195,6 +198,19 @@ def prepare(h, s):
         with ThreadPoolExecutor(3) as pool:
             s.events.extend(pool.map(lambda cid: study_binding.check(
                 verifier, *options[cid], s.spans, cid), ids))
+    # Spend the dedicated clinical slot only after ordinary supplements and
+    # their study checks. It never competes for the original six checks.
+    if (h.cfg.get("report_reader") or {}).get("retain_clinical_report") is True:
+        from .clinical_retain import plan
+
+        start = time.time()
+        decision = plan(vars(s))
+        if decision["reason"] != "outside_scope":
+            s.log("clinical_retain", start, **decision)
+        if decision["added"]:
+            offset = len(s.events)
+            _read_extra(h, s, decision["added"])
+            nodes.update((e["key"], e) for e in s.events[offset:] if e["stage"] == "study_map")
     candidates = eligible_candidates(s, constraint.accepts)
     info = {key: metadata(s, key, nodes) for r in candidates.values() for key in keys(s, r)}
     options = {i: dict(finding=r["text"], reports=keys(s, r)) for i, r in candidates.items()}

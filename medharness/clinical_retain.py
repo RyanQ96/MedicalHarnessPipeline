@@ -1,72 +1,26 @@
-"""Reopen one omitted, previously cited clinical abstract. Never restore a claim."""
+"""Offer one still-unread clinical report after ordinary scope supplements.
+
+Only pre-reader source addresses nominate reports. Later, already completed
+reading stages can remove duplicates. No proposed answer text ranks a report.
+"""
 import re
-from decimal import Decimal
 from types import SimpleNamespace
 
-from . import (intervals, primary, question_scope, registry, relevance, report_identity,
-               report_reader, report_scope, selection, study_expand)
+from . import (evidence_map, intervals, primary, question_scope, registry, relevance,
+               report_identity, report_reader, selection, study_expand)
 from .pipeline import Harness
 
 _HUMAN = re.compile(r"\b(?:patients?|participants?|individuals?|people|humans?|adults?|"
                     r"women|men|children|infants?|volunteers?)\b", re.I)
 _EXCLUDE = re.compile(r"\b(?:animals?|mouse|mice|murine|rats?|rodents?|rabbits?|canine|"
                       r"in vitro|cells?|molecular|pathways?|mechanis\w*|biomarkers?)\b", re.I)
-_EFFECT = re.compile(r"\b(?:outcomes?|end[- ]?points?|benefits?|harms?|risks?|"
-                     r"efficacy|safety|effects?|confidence intervals?|CI)\b", re.I)
-_STOP = relevance._terms(
-    "hazard odds relative adjusted confidence limits efficacy safety benefit harm main endpoint findings "
-    "assigned randomly adults participants women men children weeks days reported observed occurred "
-    "fewer more less frequent lower higher reduced associated compared versus estimates significantly")
-_INTERVAL = re.compile(r"\b(?:CI|confidence interval)\b", re.I)
-_PLANNED = re.compile(r"\b(?:expected|assumed|projected|planned|hypothesized|power calculation)\b", re.I)
 _ASSIGNED = re.compile(r"\b(?:randomly (?:assigned|allocated)|randomi[sz]ed)\b[^.;]*?\bto\b([^.;]+)", re.I)
-
-
-def _terms(text):
-    return relevance._terms(text) - _STOP
+_FIRST_READER = {"report_links", "report_read", "report_merge"}
+_CUT = {"clinical_retain", "scope_review", "scope_pool", "scope_pick", "scope_merge"}
 
 
 def _lines(doc):
     return report_reader.window(Harness.spans_of(None, dict(doc, passages={})))
-
-
-def replay(trace, *, study_binding):
-    """Rebuild both sets of numbered source lines before any model-generated reading map."""
-    decision = plan(trace, study_binding=study_binding)
-    windows = {}
-    for key in decision["keys"]:
-        lines = _lines(trace["docs"][key])
-        if any(sp["view"] == "abstract" for sp in lines):
-            windows[key] = lines
-    return dict(decision=decision, question=trace["question"],
-                control={k: windows[k] for k in decision["control"] if k in windows},
-                treatment=windows)
-
-
-def _observations(lines):
-    """Only one labeled estimate per result line. Keep adjacent limits on that line."""
-    in_results = not any(relevance._RESULTS.search(sp["text"]) for sp in lines if sp["view"] == "abstract")
-    for sp in lines:
-        text = sp["text"]
-        if sp["view"] != "abstract":
-            continue
-        if relevance._RESULTS.search(text):
-            in_results = True
-        if not in_results or selection._SETUP.search(text) or _PLANNED.search(text):
-            continue
-        hits = report_scope.measures(text)
-        if len(hits) != 1 or "value" not in hits[0]:
-            continue
-        hit, = hits
-        clause = re.split(r";|\b(?:whereas|while|but)\b", text[:hit["start"]], flags=re.I)[-1]
-        suffix = text[hit["end"]:].lstrip(" ,;:([")
-        complete = False
-        if match := intervals._CI.match(suffix):
-            level, lo, hi, percent = intervals._key(match)
-            complete = 0 < level < 100 and not percent and lo < Decimal(hit["value"]) < hi
-        # An unlabeled pair of bounds or other trailing numbers are ambiguous.
-        point_only = not _INTERVAL.search(text) and not re.search(r"\d", suffix)
-        yield sp["id"], hit["kind"], _terms(clause), complete, point_only
 
 
 def _bindings(events, short, selected):
@@ -89,7 +43,7 @@ def _bindings(events, short, selected):
 
 
 def _original(s, key, bound):
-    """Require the same original report in the index and the actual reader window."""
+    """Require a primary human trial in both the record and its readable window."""
     doc = s.docs.get(key, {})
     if (not report_identity.publication(s, key) or not question_scope.years(s.question).accepts(doc)
             or not study_expand._report(doc, set())):
@@ -117,100 +71,142 @@ def _original(s, key, bound):
                  if relevance._terms(m[0]) - study_expand._DESCRIPTORS)
     if names and not any(study_expand._anchor(n, doc["title"], methods, body, codes, True) for n in names):
         return
-    return lines
+    assigned = _ASSIGNED.findall(methods)
+    subject = " ".join(assigned) if assigned else doc["title"]
+    return visible, relevance._terms(_HUMAN.sub("", subject))
 
 
-def _lead(s, key, bound, comparisons):
-    lines = _original(s, key, bound)
-    if not lines:
+def _address(row, sp, topic, subjects):
+    """Localize the interval by the stored outcome offset, even on a multi-result line."""
+    try:
+        evidence_map._quote(row, sp)
+    except (ValueError, TypeError, KeyError, AttributeError):
         return
-    # Find a subject independently of the endpoint. Exclude assignment terms from
-    # the endpoint so a repeated treatment alone cannot connect unrelated outcomes.
-    topic = _terms(s.question)
-    design = " ".join(sp["text"] for sp in lines if sp["view"] == "abstract"
-                      and primary._TRIAL.search(sp["text"]))
-    setup = _terms(design)
-    # A disease in both titles is insufficient when the assigned treatments differ.
-    assigned = _ASSIGNED.findall(design)
-    subjects = topic & _terms(s.docs[key]["title"]) & (_terms(" ".join(assigned)) if assigned else setup)
-    if not subjects:
+    outcome = row["fields"].get("outcome")
+    if not outcome or selection._SETUP.search(sp["text"]):
         return
-    wanted = {m["kind"] for m in report_scope.measures(s.question)}
-    for sid, kind, words, complete, _ in _observations(lines):
-        if sid not in bound or not complete or (wanted and kind not in wanted):
-            continue
-        # Preserve unmatched qualifiers. Intersecting each phrase with the
-        # question first could collapse two different specific outcomes.
-        endpoints = words - setup
-        if not endpoints or not endpoints <= topic:
-            continue
-        gaps = []
-        for title, other, measure, tokens, point_only in comparisons:
-            shared = (subjects & title) - endpoints
-            if not shared or measure != kind or endpoints != tokens - setup:
-                continue
-            if not point_only:
-                return
-            gaps.append(other)
-        if gaps:
-            return dict(key=key, result=sid, measure=kind, endpoints=sorted(endpoints), point_only=gaps,
-                        sources=[sp["id"] for sp in lines], chars=sum(len(sp["text"]) for sp in lines))
+    words = relevance._terms(outcome["text"])
+    if not words or not words <= topic or not subjects - words:
+        return
+    text = sp["text"]
+    start = text.rfind(";", 0, outcome["start"]) + 1
+    end = (text + ";").index(";", start)
+    effect = row["fields"].get("effect")
+    if outcome["end"] > end or (effect and not start <= effect["start"] < effect["end"] <= end):
+        return
+    # Keep the original character coordinates and never change a citation.
+    clause = re.sub(r"\bpercent\b", "%".rjust(len("percent")), text[start:end], flags=re.I)
+    matches = list(intervals._CI.finditer(clause))
+    if len(matches) != 1:
+        return
+    match, = matches
+    level, lo, hi, _ = intervals._key(match)
+    if not (0 < level < 100 and lo < hi):
+        return
+    left, right = start + match.start(), start + match.end()
+    # A short extract may stop just before its parenthetical limits. Never
+    # reach across another observation, even within one semicolon clause.
+    inside = row["start"] <= left and right <= row["end"]
+    adjacent = row["end"] <= left and not text[row["end"]:left].strip(" \t([,:")
+    if not (inside or adjacent):
+        return
+    if effect and effect["end"] <= left and any(c.isdigit() for c in text[effect["end"]:left]):
+        return
+    return dict(span=sp["id"], quote=[row["start"], row["end"]],
+                outcome=[outcome["start"], outcome["end"]], interval=[left, right])
 
 
-def plan(trace, *, study_binding):
-    """Replay the original pre-read prefix using only source records and event-local IDs.
-
-    Pass the original study_binding setting. No final answer, final evidence, model,
-    index, precomputed retention decision or later report verdict is needed.
-    """
-    events = []
-    for event in trace["events"]:
-        if event["stage"] in ("clinical_retain", "report_links", "report_read", "report_merge"):
-            break
-        events.append(event)
-    s = SimpleNamespace(question=trace["question"], events=events, docs=trace["docs"])
-    control = report_reader.slate(s)
-    if events and events[-1]["stage"] == "relevance_selection":
-        if events[-1]["before"] != control:
-            raise ValueError("Inconsistent pre-read ranking")
-        control = list(events[-1]["keys"])
-
-    def stay(reason):
-        return dict(control=control, keys=list(control), reason=reason, added=[])
-
+def _nominations(s, control):
+    """Operate exclusively on events preceding the first report reader."""
+    events = s.events
     short = next((i for i, e in enumerate(events) if e["stage"] == "focus_papers"), None)
     selected = next((e for e in reversed(events) if e["stage"] == "select"), {})
     if (short is None or events[short]["kind"] not in ("clinical", "comparison")
-            or not selected.get("retained_for_verification") or _EXCLUDE.search(s.question)
-            or not (_HUMAN.search(s.question) or study_expand._STUDY.search(s.question))
-            or not (_EFFECT.search(s.question) or report_scope.measures(s.question))):
-        return stay("outside_scope")
-    if not control or len(control) >= report_reader.PAPER_LIMIT:
-        return stay("no_slot")
+            or not selected.get("retained_for_verification") or _EXCLUDE.search(s.question)):
+        return None
     groups = _bindings(events, short, selected)
     missing = (groups.keys() & set(events[short]["pool"])) - set(selected["pool"]) - set(control)
-    if not missing:
-        return stay("no_omission")
-    # Archived span dictionaries can contain lines first opened after this cut.
-    # Only compare stored excerpts already exposed by a prefix window.
-    s.spans = {i: trace["spans"][i] for e in events if e["stage"] == "select"
-               for i in e["spans"] if i.partition("#")[0] in missing and i in trace["spans"]}
-    comparisons = []
-    for k in control:
-        doc = s.docs[k]
-        if not _EXCLUDE.search(doc["title"] + " " + doc["abstract"]):
-            title = _terms(doc["title"])
-            for sid, kind, words, _, point_only in _observations(_lines(doc)):
-                comparisons.append((title, sid, kind, words, point_only))
-    leads = [lead for k in sorted(missing) if (lead := _lead(s, k, groups[k], comparisons))]
-    if len(leads) != 1:
-        return stay("ambiguous" if leads else "no_visible_gap")
-    lead, = leads
-    doc = s.docs[lead["key"]]
-    if any(doc.get(field) and doc[field] == s.docs[k].get(field)
-           for k in control for field in ("pmid", "pmcid", "doi")):
-        return stay("duplicate_publication")
-    keys = control + [lead["key"]]
-    if study_binding and list(study_expand.additions(s, control)) != list(study_expand.additions(s, keys)):
-        return stay("changes_study_supplement")
-    return dict(control=control, keys=keys, reason="missing_interval", added=[lead])
+    topic = relevance._terms(s.question)
+    leads = {}
+    for key in sorted(missing):
+        original = _original(s, key, groups[key])
+        if not original:
+            continue
+        visible, subjects = original
+        for n, event in enumerate(events, 1):
+            if event["stage"] != "result_memory" or event.get("error") or event["key"] != key:
+                continue
+            for row in event["results"]:
+                sid = row.get("span")
+                if sid not in groups[key] or sid not in event["sources"]:
+                    continue
+                address = _address(row, visible[sid], topic, subjects & topic)
+                if address:
+                    leads.setdefault(key, []).append(dict(event=n, **address))
+    return leads
+
+
+def plan(trace, *, study_binding=None):
+    """CPU replay up to (but excluding) clinical_retain or the first scope_review.
+
+    A shorter pre-reader prefix exposes nominations only. The original v1
+    study_binding argument is accepted for replay compatibility. Only actual
+    logged selections determine which supplements have taken place.
+    """
+    from .scope_synthesis import CANDIDATE_LIMIT, eligible_candidates
+
+    events = []
+    for event in trace["events"]:
+        if event["stage"] in _CUT:
+            break
+        events.append(event)
+    first = next((i for i, e in enumerate(events) if e["stage"] in _FIRST_READER), len(events))
+    prefix = events[:first]
+    s = SimpleNamespace(question=trace["question"], events=prefix, docs=trace["docs"],
+                        spans={sid: trace["spans"][sid] for e in prefix if e["stage"] == "select"
+                               for sid in e["spans"] if sid in trace["spans"]})
+    initial = report_reader.slate(s)
+    if prefix and prefix[-1]["stage"] == "relevance_selection":
+        if prefix[-1]["before"] != initial:
+            raise ValueError("Inconsistent pre-read ranking")
+        initial = list(prefix[-1]["keys"])
+    leads = _nominations(s, initial)
+    study = next((e["added"] for e in events if e["stage"] == "study_expand"), [])
+    scope = next((e for e in events if e["stage"] == "scope_selection"), None)
+    fresh = [k for k in scope["papers"] if k not in initial + study] if scope else []
+    control = initial + study + fresh
+
+    def decision(reason, added=()):
+        return dict(initial=initial, study=study, scope=fresh, control=control, nominations=leads or {},
+                    reason=reason, extra_limit=1, added=list(added), keys=control + list(added))
+
+    if leads is None:
+        return decision("outside_scope")
+    if not scope:
+        return decision("await_scope")
+    if scope["before"] != initial or not initial:
+        return decision("inconsistent_control")
+    read = [e["key"] for e in events if e["stage"] == "report_read"]
+    if read != control:
+        return decision("incomplete_control")
+    remaining = [k for k in leads if k not in control and not any(
+        s.docs[k].get(f) and s.docs[k][f] == s.docs[other].get(f)
+        for other in control for f in ("pmid", "pmcid", "doi"))]
+    if not remaining:
+        return decision("already_covered" if leads else "no_address")
+    if len(remaining) > 1:
+        return decision("ambiguous")
+    # The last pre-review answer is logged by report_merge or study_merge.
+    # eligible_candidates already includes both in reverse order.
+    before = SimpleNamespace(question=s.question, events=events, docs=s.docs, spans=trace["spans"], answer=[])
+    if len(eligible_candidates(before, question_scope.years(s.question).accepts)) >= CANDIDATE_LIMIT:
+        return decision("candidate_limit")
+    return decision("unread_interval", remaining)
+
+
+def replay(trace, *, study_binding=None):
+    """Rebuild numbered source lines for both arms, without model-generated hints."""
+    decision = plan(trace, study_binding=study_binding)
+    windows = {k: _lines(trace["docs"][k]) for k in decision["keys"]}
+    return dict(decision=decision, question=trace["question"],
+                control={k: windows[k] for k in decision["control"]}, treatment=windows)
