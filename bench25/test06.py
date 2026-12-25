@@ -146,6 +146,29 @@ class Offline(unittest.TestCase):
             if not i:raise RuntimeError('first')
             return 'spare'
         self.assertEqual([x['ok'] for x in run06.post(NS(idle=idle),[NS(i=i,guard_lock=lambda:None,uid='spare') for i in range(2)])],[False,True]);self.assertEqual(order,[0,1])
+    def test_final_audit(self):
+        for state,expected in [('111 ZD',False),('222 S',False),('222 Z',True),('33 R',True),('',False)]:
+            calls=[];guard=NS(cmd=lambda *a:state)
+            servers=[NS(guard_lock=lambda:calls.append('lock')) for i in range(2)]
+            with patch.object(run06,'verify_env',side_effect=lambda *a:calls.append('env')),patch.object(run06,'verify_assets',side_effect=lambda:calls.append('assets')),patch.object(run06,'read',return_value=b'{"services":[{"pid":111},{"pid":222}]}'):
+                a=run06.final_audit(guard,servers,{},[],b'',{})
+            self.assertEqual(a['ok'],expected);self.assertEqual(calls[:4],['lock','lock','env','assets'])
+            if expected:self.assertEqual(calls[4:],['lock','lock'])
+    def test_asset_failure_blocks_release(self):
+        with patch.object(run06,'verify_env',return_value=None),patch.object(run06,'verify_assets',side_effect=ValueError):
+            self.assertFalse(run06.final_audit(NS(),[],{},[],b'',{})['ok'])
+    def test_single_observed_probe(self):
+        calls=[]
+        def cmd(*args):
+            calls.append(args[2]);return '6, 0, 8.0, dummy' if args[2]=='0' else '6, 3, 8.0, dummy'
+        def idle(i):
+            obj=g.cmd('nvidia-smi','-i',str(i),'--query-gpu=memory.used,utilization.gpu,compute_cap,uuid','--format=csv,noheader,nounits')
+            if int(obj.split(',')[1])>=2:raise RuntimeError('not idle')
+            return 'dummy'
+        g=NS(cmd=cmd,idle=idle);servers=[NS(i=i,uid='dummy',guard_lock=lambda:None)for i in (0,1)]
+        rows=run06.measured_post(g,servers)
+        self.assertEqual(calls,['0','1']);self.assertEqual([x['ok']for x in rows],[True,False]);self.assertIs(g.cmd,cmd)
+        self.assertEqual(rows[1]['sample'],{'mib':6,'util_pct':3,'cc':'8.0'})
     def test_locked_control(self):
         self.assertTrue(q.HEAD=='6b97ebab8496dd09f46c5ca4651208ebfe624255' and q.BASE=='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d' and cfg['full_writer'].get('relation_completion')and cfg['study_binding']['question_conditioned'] is True)
         self.assertNotIn('comparison_fidelity',cfg['full_writer'])

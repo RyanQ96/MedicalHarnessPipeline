@@ -67,7 +67,7 @@ def supervise(guard,servers,plan,rows,b,cfg,pin,start,parent):
                 import torch
                 check(torch.cuda.device_count()==1 and torch.cuda.get_device_capability()==(8,0),'app device')
                 torch.cuda.set_per_process_memory_fraction(.13,0);sys.addaudithook(no_remote)
-                check(tuple(plan['order'])==IDS[1:]+IDS[:1],'fixed order')
+                check(tuple(plan['order'])==IDS,'fixed order')
                 for qid in plan['order']:
                     gate();verify_env(plan,guard,rows,b,cfg);folder=OUT/qid;folder.mkdir(mode=0o700);sync(OUT)
                     path=folder/'question.jsonl';put(path,rows[qid]);text=json.loads(rows[qid])['info_need']
@@ -107,6 +107,44 @@ def post(guard,servers):
     return records
 
 
+def final_audit(guard,servers,plan,rows,b,cfg):
+    """Re-verify actual read assets and service ownership under the inherited locks, no GPU probe."""
+    result=dict(started=time.time(),ok=False)
+    try:
+        for s in servers:s.guard_lock()
+        verify_env(plan,guard,rows,b,cfg)
+        verify_assets()
+        ready=json.loads(read(OUT/'boot.json'))['services']
+        pids={s['pid'] for s in ready}
+        check(len(ready)==len(pids)==2 and all(type(p) is int and p>1 for p in pids),'service sessions')
+        # The guard creates a dedicated session for each server. No signal or process changes.
+        population=guard.cmd('/usr/bin/ps','-e','-o','sid=,state=')
+        sessions=[(int(sid),state) for sid,state in (z.split() for z in population.splitlines())]
+        check(sessions and not any(sid in pids and state!='Z' for sid,state in sessions),'live service member')
+        for s in servers:s.guard_lock()
+        result.update(ok=True,services=2)
+    except Exception as exc:result['error']=type(exc).__name__
+    result['ended']=time.time()
+    return result
+
+
+def measured_post(guard,servers):
+    # Observe just the return value of the frozen guard's OWN utilization query.
+    original=guard.cmd;observations={}
+    def observe(*args):
+        raw=original(*args)
+        if (len(args)==5 and args[:2]==('nvidia-smi','-i') and
+            args[3]=='--query-gpu=memory.used,utilization.gpu,compute_cap,uuid'):
+            gpu=int(args[2]);check(gpu not in observations,'duplicate sample')
+            m,u,c,_=map(str.strip,raw.split(','));observations[gpu]=dict(mib=int(m),util_pct=int(u),cc=c)
+        return raw
+    guard.cmd=observe
+    try:rows=post(guard,servers)
+    finally:guard.cmd=original
+    for row in rows:row['sample']=observations.get(row['gpu'])
+    return rows
+
+
 def hold(guard,servers,plan,rows,b,cfg,pin,manifest,start):
     # fork before any pool/CUDA initialization. Child inherits both existing flock OFDs;
     # no close/reopen or explicit LOCK_UN on either side. Parent never imports torch.
@@ -130,11 +168,13 @@ def hold(guard,servers,plan,rows,b,cfg,pin,manifest,start):
             _,status=os.waitpid(pid,0);pid=None
         finally:
             for sig,handler in previous.items():signal.signal(sig,handler)
-            first=post(guard,servers)
+            audit=final_audit(guard,servers,plan,rows,b,cfg)
+            first=measured_post(guard,servers)
             rc=None if status is None else os.waitstatus_to_exitcode(status)
-            seal(OUT/'first_idle.json',dict(first=first,rc=rc,at=time.time()))
+            seal(OUT/'first_idle.json',dict(first=first,rc=rc,at=time.time(),audit=audit))
     # Outside the stack: the parent's last descriptors are closed only now.
-    clean=all(x['ok'] for x in first);ok=rc==0 and clean
+    clean=all(x['ok'] and x['sample'] is not None for x in first)
+    ok=rc==0 and clean and audit['ok'] and all(s.fd.closed for s in servers)
     seal(OUT/'release.json',dict(first_idle=first,rc=rc,locks_closed=all(s.fd.closed for s in servers),seconds=round(time.monotonic()-start,3)))
     progress('released',child_rc=rc,first=[x['ok'] for x in first]);check(ok,'release or run failed')
 

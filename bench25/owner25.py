@@ -1,7 +1,7 @@
 """Only 00. New CMP25 B0 campaign. Check gates, record wall at final seal as well as teardown."""
 import contextlib,hashlib,json,os,sys,subprocess,time,socket,stat,fcntl,shutil
 from pathlib import Path as P
-H=P.home();D=H/'MedHarnessCompute';A=D/'cmp25-qmap-a-00';R=D/'cmp25-qmap-a/bench25';OUT=A/'r2-first';LOG=A/'run-r2';py=H/'MedicalHarness/.venv/bin/python'
+H=P.home();D=H/'MedHarnessCompute';A=D/'qmap-release-guard-v1-00';R=D/'qmap-release-guard-v1/bench25';OUT=A/'r2-first';LOG=A/'run-r2';py=H/'MedicalHarness/.venv/bin/python'
 os.umask(0o077);sha=lambda b:hashlib.sha256(b).hexdigest();ID='97478af1-fe0a-4419-ba38-8c635991fbe8'
 def save(p,v):
  b=(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
@@ -28,8 +28,8 @@ def hardware():
 def pre(plan_h,files_h):
  assert sys.flags.isolated and not sys.flags.optimize and sys.dont_write_bytecode and P.cwd()==R==R.resolve() and P(sys.executable)==py and __debug__ and os.environ['AGENTCLOUD_SESSION_ID']==ID and socket.gethostname()=='devvm24554.rva0.facebook.com'
  assert os.environ['CUDA_VISIBLE_DEVICES']=='' and os.environ['GIT_OPTIONAL_LOCKS']=='0' and all(os.environ[k]=='1'for k in ('HF_HUB_OFFLINE','HF_HUB_DISABLE_TELEMETRY','TRANSFORMERS_OFFLINE','GIT_NO_LAZY_FETCH'));assert not os.path.lexists(OUT)and not os.path.lexists(LOG) and A.resolve()==A and shutil.disk_usage(A).free>(100<<30)
- locked(R/'README.md','92e00ca90d3084ca5f1f57166e9ad34c82ce195ee75f78594aa84ce635d40eed');locked(A/'input.json','1e90e31ee8ad1d94c9cf6474fc6dd6a078eef5ca9d2410b14abdea851edb98f3');locked(A/'questions.jsonl','ba2ac64c767f4bd1c240d27871c392bc32cbfa1c4de9ca35acd5d4cd4b9c5b6b')
- material=locked(R/'plan.json',plan_h);plan=json.loads(material);assert plan['history'] is False and plan['out']==str(OUT)and plan['code']=='6b97ebab8496dd09f46c5ca4651208ebfe624255' and plan['base']=='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d'and plan['resolved']=='3132ca74bf066fe1dbc3f0564b7a7d0163bade2dcef2a9c3a56abc335e6a98eb' and plan['config']=='d8fd403d7a8ded66d8f67b0b1949e97a61d72c3059f5e6f8a778775c9d346823' and [z['qid'] for z in plan['slots']]==['W12_EXT_01', 'W16_EXT_03', 'W14_EXT_11', 'W17_EXT_07'];files=locked(R/'SHA256SUMS',files_h);seen=set()
+ locked(R/'README.md','7b98fbc5c99b88a78791780dd6d83d46723f8d8c21dec20bff6a4eee9457a170');locked(A/'input.json','33cae27f5874c16e87fbcb05e257b52790451a9fb49f949b42159e0c95c3b5f6');locked(A/'questions.jsonl','af61450b0ec3db9b3dffd1b3606f3b6226f4299d49735229a901e0c6ff34b7a7')
+ material=locked(R/'plan.json',plan_h);plan=json.loads(material);assert plan['history'] is False and plan['out']==str(OUT)and plan['code']=='6b97ebab8496dd09f46c5ca4651208ebfe624255' and plan['base']=='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d'and plan['resolved']=='3132ca74bf066fe1dbc3f0564b7a7d0163bade2dcef2a9c3a56abc335e6a98eb' and plan['config']=='d8fd403d7a8ded66d8f67b0b1949e97a61d72c3059f5e6f8a778775c9d346823' and [z['qid'] for z in plan['slots']]==['W14_EXT_01', 'W17_EXT_02', 'W12_EXT_11', 'W16_EXT_06'];files=locked(R/'SHA256SUMS',files_h);seen=set()
  for line in files.decode().splitlines():
   h,f=line.split('  ');assert f not in seen and not P(f).is_absolute()and '..'not in P(f).parts;locked(R/f,h);seen.add(f)
  assert set(plan['files'])<=seen and 'plan.json'in seen
@@ -41,7 +41,7 @@ def pre(plan_h,files_h):
  released=json.loads(locked(prior/'b0-first/release.json',outcome['files']['release.json']))
  evidence=json.loads(locked(prior/'length25.json','09ee2579e985c36cb709844510ce92b1abb87b63b52c2f5339baa222e85fb4d9'))
  assert outcome['rc']==released['rc']==1 and released['locks_closed'] and [z['ok']for z in released['first_idle']]==[True,True] and not evidence['known_unknown'] and post['hardware']['ports']==4 and post['hardware']['locks']==2
- assert plan['order']==['W16_EXT_03', 'W14_EXT_11', 'W17_EXT_07', 'W12_EXT_01']
+ assert plan['order']==['W14_EXT_01', 'W17_EXT_02', 'W12_EXT_11', 'W16_EXT_06']
  failed=D/'cmp25-r1-00'
  f1=json.loads(locked(failed/'run-r1/settled.json','f80de5d8ad28105d2c2b6f2173522c41b243de6743ae4ee494f735a38e0e7886'))
  off=json.loads(locked(failed/'r1-first/release.json',f1['files']['release.json']))
@@ -59,19 +59,27 @@ def pre(plan_h,files_h):
  assert set(json.loads(locked(A/'unresolved.deny','bb7b5a0179bdeda08f4bfd815381dd12a1c0942e4bf09925230dab1e0d57408d')))==set(json.loads(locked(prior_b/'unresolved.deny','a1ff4e016cc97c1d4c7c3c32a5fd74b79f0ffb80cfe805e0788bb3f2cb921f84')))|{prior['denied']}
  prior_a=D/'cmp25-r2-00';pr=D/'cmp25-retain2-00'
  baseline=json.loads(locked(prior_a/'R2A-final.json','c780d33b6ee726161bd65dee0da796d2e6b23c5037fa93093211e59cb00b63cc'))
- assert baseline['order']==plan['order'] and baseline['internal_release'] and baseline['all_valid']==4 and not baseline['usage']['unknown'] and baseline['base']==plan['base']
+ assert baseline['order']==['W16_EXT_03', 'W14_EXT_11', 'W17_EXT_07', 'W12_EXT_01'] and report['order']==plan['order'] and baseline['internal_release'] and baseline['all_valid']==4 and not baseline['usage']['unknown'] and baseline['base']==plan['base']
  locked(prior_a/'post-r2-after-exit.json','1b407f2e1cf64ca4ec3665eaa5b2060d54ed741144db685628d5802c2ed3cd3c')
  failed_run=json.loads(locked(pr/'run-r2/settled.json','9f6ec10528653c693670e6d31eb9eeb8ee2bfc550e3a77ecb791ad80e4b28552'))
  release=json.loads(locked(pr/'r2-first/release.json',failed_run['files']['release.json']))
  post_pr=json.loads(locked(pr/'post-retain2.json','4273bd16865e88d12c5a4e7b6d815d955852c5abaf87472508a9722cdf2259b3'))
  assert failed_run['rc']==1 and 'supervision_failed.json' in failed_run['files'] and release['locks_closed'] and [x['ok']for x in release['first_idle']]==[True,False] and post_pr['admitted'] is False and post_pr['hardware']['ports']==4
- assert os.environ['QMAP_A_OWNER_SHA']==sha(P(__file__).read_bytes()) and os.environ['QMAP_A_BENCH']==command('git','-C',str(R),'rev-parse','HEAD').decode().strip()
+ qa=D/'cmp25-qmap-a-00'
+ settled=json.loads(locked(qa/'run-r2/settled.json','0a379c80faf99af230617d8f529f8682941f9442a1867625f39922a18ac98304'))
+ rel=json.loads(locked(qa/'r2-first/release.json',settled['files']['release.json']))
+ hw=json.loads(locked(qa/'post-qmap-a.json','5ba223b729563dabdda560cad1e90c65519b1135a1d5e773cf415e619f3a40db'))
+ diag=json.loads(locked(qa/'diagnostic-qmap-a.json','d48d9db9884f5aee10c55259f2d56d563ba537579023c868b15241b90f646029'))
+ assert not diag['admitted'] and not diag['score_permitted'] and hw['admitted'] is False and hw['hardware']['locks']==2 and hw['hardware']['ports']==4
+ assert settled['rc']==1 and 'supervision_failed.json' in settled['files'] and rel['rc']==0 and rel['locks_closed'] and [x['ok']for x in rel['first_idle']]==[False,False]
+ assert set(plan['order']).isdisjoint(baseline['order']) and report['base']==plan['base'] and report['all_valid']==4
+ assert os.environ['QMAP_B_OWNER_SHA']==sha(P(__file__).read_bytes()) and os.environ['QMAP_B_BENCH']==command('git','-C',str(R),'rev-parse','HEAD').decode().strip()
  return dict(plan=plan_h,manifest=files_h,runner=sha(P(__file__).read_bytes()),version=plan['code'],bench=command('git','-C',str(R),'rev-parse','HEAD').decode().strip(),at=time.time(),**hardware())
 
 def run():
- mode,pin,manifest=sys.argv[1:];assert mode in ('verify','once-qmap-a');start=time.monotonic_ns();info=pre(pin,manifest);print('preflight',info,flush=True)
+ mode,pin,manifest=sys.argv[1:];assert mode in ('verify','once-qmap-b');start=time.monotonic_ns();info=pre(pin,manifest);print('preflight',info,flush=True)
  if mode=='verify':return
- assert 1798218600<=time.time()<1798236000 and not os.path.lexists(OUT);LOG.mkdir(mode=0o700);t0=time.monotonic_ns();print('entry',save(LOG/'entry.json',dict(preflight=info,at=time.time(),cold_start_ns=start,launch_ns=t0)),flush=True)
+ assert 1798226000<=time.time()<1798233600 and not os.path.lexists(OUT);LOG.mkdir(mode=0o700);t0=time.monotonic_ns();print('entry',save(LOG/'entry.json',dict(preflight=info,at=time.time(),cold_start_ns=start,launch_ns=t0)),flush=True)
  with (LOG/'public.txt').open('xb',buffering=0)as f:
   proc=subprocess.run([str(py),'-IBu',str(R/'quality.py'),'launch00',pin,manifest],stdin=subprocess.DEVNULL,stdout=f,stderr=subprocess.DEVNULL);os.fsync(f.fileno())
  now=time.monotonic_ns();out=(LOG/'public.txt').read_bytes();v=dict(rc=proc.returncode,external=(now-t0)/1e9,with_preflight=(now-start)/1e9,stdout_sha256=sha(out),at=time.time(),files={name:sha((OUT/name).read_bytes())for name in ('intake.lock','boot.json','results.lock','failure.lock','closed.json','first_idle.json','release.json','supervision_failed.json') if (OUT/name).is_file()});print('settled00',save(LOG/'settled.json',v),v,flush=True)
