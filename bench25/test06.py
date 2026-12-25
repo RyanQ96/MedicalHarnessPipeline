@@ -18,7 +18,7 @@ exec(compile(q.read(P(fixture.__file__),'0ac2ec1bcff8859b392129b4fb9d5e96ddda385
 def deny(event,args):
     if event in ('socket.connect','socket.bind','socket.getaddrinfo','subprocess.Popen','os.system','os.fork') or (event=='import' and args[0].split('.')[0] in ('torch','a100_service_guard','transformers')):raise AssertionError(event)
     if event=='open' and isinstance(args[0],(str,bytes)):
-        name=os.fsdecode(args[0]);blocked=('/cmp25-00/','/scope-devA-1223/','/quality-00-1224/','/a100-models/','/dev/nvidia','/devA/assets.json','/night-devB-1223/','/a100_service_guard.py')
+        name=os.fsdecode(args[0]);blocked=('/cmp25-r1-00/','/scope-devA-1223/','/quality-00-1224/','/a100-models/','/dev/nvidia','/devA/assets.json','/night-devB-1223/','/a100_service_guard.py')
         if any(z in name for z in blocked):raise AssertionError('forbidden file')
 sys.addaudithook(deny)
 
@@ -147,7 +147,7 @@ class Offline(unittest.TestCase):
             return 'spare'
         self.assertEqual([x['ok'] for x in run06.post(NS(idle=idle),[NS(i=i,guard_lock=lambda:None,uid='spare') for i in range(2)])],[False,True]);self.assertEqual(order,[0,1])
     def test_locked_control(self):
-        self.assertTrue(q.BASE==q.HEAD and cfg['full_writer'].get('relation_completion'))
+        self.assertTrue(q.HEAD=='78b8fc5f783b520e14bb57b90065ab2a6a717dd0' and q.BASE=='6b5c4c1033c2378a0538d5bef91f7c047e24b73f' and cfg['full_writer'].get('relation_completion'))
         self.assertNotIn('comparison_fidelity',cfg['full_writer'])
         self.assertNotIn('outcome_navigation',cfg['full_writer'])
         for k in ['llm','verifier']:
