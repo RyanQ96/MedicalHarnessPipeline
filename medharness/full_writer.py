@@ -137,6 +137,21 @@ def _local(cfg, tag, raw, *, raw_content=False, transport_meta=None):
     return result
 
 
+def _collapse(draft, summary):
+    duplicate_positions = []
+    normalized = []
+    for i, sentence in enumerate(draft['sentences'], 1):
+        ids = sentence['uses']
+        if len(ids) == 2 and ids[0] == ids[1]:
+            duplicate_positions.append(i)
+            sentence = dict(sentence, uses=ids[:1])
+        normalized.append(sentence)
+    if duplicate_positions:
+        summary['collapsed_uses_positions'] = duplicate_positions
+        draft = dict(draft, sentences=normalized)
+    return draft
+
+
 def deliver(harness, state, *, backend=None, shared_write=None):
     """One preassigned order, never a tournament. Keep candidate failure and fallback distinct.
 
@@ -161,6 +176,8 @@ def deliver(harness, state, *, backend=None, shared_write=None):
         nonlocal phase, local_vote
         phase = tag
         role = 'write' if tag in ('complete', 'rewrite') else tag.removeprefix('rebind_')
+        if tag == 'condition_review':
+            role = 'local'
         raw = protocol.wire(role, system, data, schema, serialized=tag == 'rewrite')
         t0 = time.time()
         summary['attempts'] += 1
@@ -199,6 +216,9 @@ def deliver(harness, state, *, backend=None, shared_write=None):
         require(type(bind_summary) is bool, 'invalid relation completion switch')
         guarded = option.get('guarded_position', False)
         require(type(guarded) is bool and (not guarded or bind_summary), 'guarded position requires plain P1')
+        semantic = option.get('semantic_position', False)
+        require(type(semantic) is bool and (not semantic or (bind_summary and not guarded)),
+                'semantic position requires independent plain P1')
         if relation_mode and bind_summary:
             summary['reason'] = 'conflicting_relation_modes'
             return
@@ -257,17 +277,7 @@ def deliver(harness, state, *, backend=None, shared_write=None):
         # draft this is one evidence path, never two independent witnesses.
         # Keep expand's strict checks and both downstream verifiers intact.
         if bind_summary and not relation_mode and variant == 'off':
-            duplicate_positions = []
-            normalized = []
-            for i, sentence in enumerate(draft['sentences'], 1):
-                ids = sentence['uses']
-                if len(ids) == 2 and ids[0] == ids[1]:
-                    duplicate_positions.append(i)
-                    sentence = dict(sentence, uses=ids[:1])
-                normalized.append(sentence)
-            if duplicate_positions:
-                summary['collapsed_uses_positions'] = duplicate_positions
-                draft = dict(draft, sentences=normalized)
+            draft = _collapse(draft, summary)
         if relation_mode:
             rows = expand(payload, draft, relations=relations, audit=relation_log['positions'])
             by_position = {r['position']: [w['card'] for w in r['sides']] for r in relation_log['positions']}
@@ -295,7 +305,12 @@ def deliver(harness, state, *, backend=None, shared_write=None):
                     payload['question'], payload['sources'], rows,
                     preserve=summary['revision'] == 'preserve_comparisons',
                     explicit=summary['revision'] == 'preserve_explicit'))
-                rows = comparison_completion.apply(rows, revised)
+                first = rows
+                rows = comparison_completion.apply(first, revised)
+                if semantic:
+                    from . import semantic_position
+                    rows, summary['semantic_position'] = semantic_position.apply(
+                        state, payload, aliases, summary['uses'], first, rows, ask)
         if guarded:
             from . import guarded_position
             rows, summary['guarded_position'] = guarded_position.apply(state, payload, aliases, rows, summary)

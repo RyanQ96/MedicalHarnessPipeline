@@ -64,11 +64,12 @@ from medharness.pipeline import Harness, State
 
 # Read only the pinned Writer module from git show on stdin. Other dependencies unchanged.
 source = sys.stdin.buffer.read()
-if sha256(source).hexdigest() != '110598b28fcbe069f5a3ad1c0f6c5137b28f136d00d934f7309aaafa44b2213d':
-    raise RuntimeError('expected 105d398:medharness/full_writer.py')
+semantic_tests = sha256(source).hexdigest() == 'f17a5e091d68fd5fe89beefea30a2ec7fe1f87ba40b34b3a671c808dd98612a6'
+if not semantic_tests and sha256(source).hexdigest() != '110598b28fcbe069f5a3ad1c0f6c5137b28f136d00d934f7309aaafa44b2213d':
+    raise RuntimeError('expected 105d398 or f3c3d5b:medharness/full_writer.py')
 BASE = ModuleType('medharness.pinned_writer')
 BASE.__spec__ = ModuleSpec(BASE.__name__, loader=None)
-exec(compile(source, '105d398/full_writer.py', 'exec'), vars(BASE))
+exec(compile(source, 'pinned/full_writer.py', 'exec'), vars(BASE))
 
 P1 = dict(enabled=True, order='uses_first', revision='preserve_explicit',
           relation_completion=True, outcome_map='off')
@@ -111,7 +112,7 @@ def draft(s, text=CLAIM, uses=('U1', 'U1')):
 
 
 def deliver(s, rows, module=full_writer, enabled=True, *, settings=None, local=(), reject=(),
-            safe=True, edit=None, fail=None):
+            safe=True, edit=None, fail=None, review=None):
     s = deepcopy(s)
     opts = dict(P1, **(settings or {}))
     if enabled is not None:
@@ -132,6 +133,8 @@ def deliver(s, rows, module=full_writer, enabled=True, *, settings=None, local=(
             value = {p['position']: p['draft'] for p in args['positions']}
             if edit:
                 value['sentence2'] = edit
+        elif tag == 'condition_review' and review is not None:
+            value = review(args)
         elif tag == 'local':
             votes = [dict(index=c['index'], supported=c['index'] not in local, defect='')
                      for c in args['cases']]
@@ -396,5 +399,8 @@ class GuardedPosition(unittest.TestCase):
             self.assertTrue(r.log['fallback'])
         self.assertFalse(deliver(s, draft(s), enabled='yes').raw)
 
+
+if semantic_tests:
+    from tests.semantic_position_cases import SemanticPosition
 
 unittest.main(verbosity=2)
