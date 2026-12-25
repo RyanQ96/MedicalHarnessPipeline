@@ -241,10 +241,25 @@ def deliver(harness, state, *, backend=None, shared_write=None):
         elif variant == 'off':
             system = instruction(option)
             # bind_summary has already required plain P1 and no shared write.
-            if bind_summary and option.get('pair_guide') is True:
-                from . import pair_guide
-                system, _, _ = pair_guide.instruction(system, state, payload, aliases, excluded)
-            draft = ask('write', system, payload, protocol.schema(payload, arm))
+            pair = []
+            if (bind_summary and option.get('pair_structure') is True
+                    and option.get('pair_guide', False) is False):
+                from . import pair_structure
+                system, schema, pair, _ = pair_structure.request(state, payload, aliases, excluded)
+                if pair:
+                    summary['pair_structure'] = dict(offered=pair, decision=None, selected=[], position=None)
+            else:
+                if bind_summary and option.get('pair_guide') is True:
+                    from . import pair_guide
+                    system, _, _ = pair_guide.instruction(system, state, payload, aliases, excluded)
+                schema = protocol.schema(payload, arm)
+            draft = ask('write', system, payload, schema)
+            if pair:
+                phase = 'binding'
+                choice = draft['relation']
+                draft = pair_structure.lower(draft, pair)
+                summary['pair_structure'].update(decision=choice['decision'], selected=choice.get('uses', []),
+                                                 position=1 if choice['decision'] == 'describe' else None)
         else:
             from experiments.outcome_map import p1_rewrite
             phase = 'shared_write'

@@ -99,3 +99,70 @@ selection, loss of independent results, inappropriate links, or no additional
 well-supported common outcome in final nonfallback exports would defeat the
 hypothesis even if more relations were emitted. Synthetic checks establish
 mechanics only. There is no evidence here for live benefit or admission.
+
+## Offline checks after implementation
+
+The option is `full_writer.pair_structure: true` on the plain P1 settings
+above. Leave `pair_guide` absent or false. No configuration default changes.
+The original guard still controls invalid modes. On a valid offer the
+decision precedes uses and text, then ordinary rows follow. Skip requires
+at least one ordinary row. Describe uses one of ten positions. The schema
+limits card vocabulary and size. The binding code also rejects out-of-order
+fields in the decision, duplicate IDs, swapped sides and any ordinary reuse
+of the exact pair in either order. A malformed response fails once.
+
+From this tree on devvm45448, run only the invented warehouse fixtures.
+
+```bash
+export GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 GIT_ALLOW_PROTOCOL='' CUDA_VISIBLE_DEVICES=''
+python3 -ISB tests/clinical_pair_structure_cpu.py -v
+python3 -ISB tests/clinical_pair_structure_cpu.py --reconstruct
+```
+
+Both modes install the audit hook before repository imports. They substitute
+an inert index symbol and a test-only validator for the schema keywords
+exercised here. They use actual scope finish, Writer request serialization,
+binding, completion, admission, deliver and export.render with scripted
+backend data. The tests check SHA-256 of 21 original dependency files and
+the original full_writer.py outside the W1 change, using only working files.
+They do not test the installed validator, constrained decoding, transport,
+real model behavior or clinical correctness.
+
+The two in-memory functions in `medharness.pair_structure` take State objects
+or dictionaries. Neither loads traces or invokes a model.
+
+* `reconstruct(before, include_bytes=True)` takes only a pre-Writer snapshot.
+  It returns eligibility, pair, reason, original_w1, structured_w1 and both
+  SHA-256 digests. A veto on the fixture with unchanged cards restores the
+  exact original bytes. Unavailable W1 bytes are None.
+* `verify_delivery(before, after, structured=True, include_bytes=True)` takes
+  a separate snapshot immediately after deliver. Set structured=False for
+  the plain control. It rebuilds the ordered requests and checks them against
+  each logged request_sha256, the proposed and admitted paths and the delivered
+  state. The requests dictionary contains the actual serialized form for each
+  stage. Omit include_bytes to return diagnostics without request bodies.
+  Neither function needs raw replies. For drafts with four or more rows the
+  preexisting relation_completion import chain uses the pipeline index symbol.
+  The standalone test supplies the stub before import. An incomplete trace
+  without the survivor mask needed to rebuild Whole fails verification.
+* Compare pair (eligible), offered, decision, selected, uses, pair_positions
+  and delivered_pair_positions for the two arms. Pair positions use actual
+  card IDs in either order, even for the control. candidate_position and
+  delivered_position refer only to the new explicit slot. Positions are
+  one-based. Compare the corresponding first_draft, candidate and exported
+  text and citations separately. Completion can change wording. Neither a
+  retained position nor reference overlap establishes two-sided support.
+
+The demonstration fixes identical lowered drafts and downstream decisions in
+both arms. It checks byte equality after W1 and equal exports for adoption,
+skip, Local veto, Whole veto and unsafe residual. A separate test scripts
+different W1 choices with both ordinary slots occupied by one warehouse.
+The added binding changes downstream bytes as expected and the independent
+results remain intact. Neither test estimates the chance of actual adoption.
+
+The shared-path example resolves U3 and U2 even though U1 uses U3's lines.
+If the recorded contrast ID is itself replaced by that other proposition,
+the historical excerpt-only check cannot distinguish the substitution.
+A valid selection still needs independent examination of both claims. The
+scripted semantic vetoes test deletion and survival only. An incorrect
+affirmative vote could leave a scientifically inadequate link in the export.
