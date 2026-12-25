@@ -195,13 +195,17 @@ def deliver(harness, state, *, backend=None, shared_write=None):
         arm = {'text_first': 'A', 'uses_first': 'B'}[option['order']]
         switches = ('relation_witnesses', 'relation_completion', 'clinical_governed')
         require(all(type(option.get(k, False)) is bool for k in switches), 'invalid relation switch')
-        modes = [k for k in switches if option.get(k)]
-        if len(modes) > 1:
+        # B0 completion is independent of the governed first draft, including on skip.
+        bind_summary = option.get('relation_completion', False)
+        governed = option.get('clinical_governed', False)
+        relation_mode = option.get('relation_witnesses', False)
+        if relation_mode and (bind_summary or governed):
             summary['reason'] = 'conflicting_relation_modes'
             return
-        mode = modes[0] if modes else None
-        if mode:
-            summary[mode] = dict(positions=[])
+        if relation_mode or governed or bind_summary:
+            for key in switches:
+                if option.get(key):
+                    summary[key] = dict(positions=[])
             if (variant != 'off' or shared_write is not None or arm != 'B'
                     or option.get('revision') != 'preserve_explicit'
                     or any(option.get(k) for k in ('inline', 'inline_card_evidence', 'evidence_menu',
@@ -231,11 +235,10 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             summary['reason'] = 'no_single_report'
             return
         summary['revision'] = option.get('revision', 'original')
-        if mode == 'clinical_governed' and excluded:
-            summary[mode].update(enabled=False, skip='incoming_multi_report')
-            mode = None
-        governed = mode == 'clinical_governed'
-        use_witnesses = mode == 'relation_witnesses' or governed
+        if governed and excluded:
+            summary['clinical_governed'].update(enabled=False, skip='incoming_multi_report')
+            governed = False
+        use_witnesses = relation_mode or governed
         if use_witnesses:
             if governed:
                 from . import clinical_governed as writer
@@ -243,7 +246,7 @@ def deliver(harness, state, *, backend=None, shared_write=None):
                 from . import relation_witnesses as writer
             relations = writer.index(state, payload, aliases)
             system, data, schema = writer.request(payload, *relations)
-            relation_log = summary[mode]
+            relation_log = summary['clinical_governed' if governed else 'relation_witnesses']
             relation_log.update(enabled=governed or 'witness_options' in data, options=relations[0])
             draft = ask('write', system, data, schema)
         elif variant == 'off':
@@ -277,7 +280,9 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             summary['first_draft'] = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']])
                                       for s in rows]
             plan = None
-            if mode == 'relation_completion':
+            if bind_summary:
+                # Offer sees the exact expanded rows. Its single-report guard already
+                # declines multi-report positions. Never project or reindex a subset.
                 from . import relation_completion
                 plan = relation_completion.offer(state, payload, aliases, summary['uses'], rows)
                 summary['relation_completion'] = dict(status='off_path' if plan is None else 'offered', plan=plan)

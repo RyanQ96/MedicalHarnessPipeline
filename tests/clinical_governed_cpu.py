@@ -97,8 +97,34 @@ def comparison(s, ids=(1, 2, 3), text=OVERVIEW):
                 outcome="night shift parcel delays with scanners versus paper", text=text)
 
 
+def registered():
+    s = warehouse()
+    for key in s.docs:
+        sid = key + "#a0"
+        code = "NCT0000000" + key
+        s.spans[sid]["text"] += " " + code
+        s.docs[key]["abstract"] = s.spans[sid]["text"] + " " + s.spans[key + "#a1"]["text"]
+        s.events.append(dict(stage="study_map", key=key, sources=[sid, key + "#a1"],
+                             edges={"identity": [sid]}, registrations={code: [sid]},
+                             findings=[dict(result=[key + "#a1"])]))
+    return s
+
+
+def with_overview(*, incoming=False):
+    s = registered()
+    # The upstream summary is attached to Ash only. B0 can identify its redundant anchor.
+    s.answer.append(dict(text=OVERVIEW, spans=list(s.answer[0]["spans"])))
+    if incoming:
+        s.answer.append(dict(text=OVERVIEW, spans=list(s.evidence)))
+    return s
+
+
+B0 = dict(enabled=True, order="uses_first", revision="preserve_explicit",
+          outcome_map="off", relation_completion=True)
+
+
 def run_case(s, draft, *, module=full_writer, enabled=True, settings=None, local=(), reject=(),
-             safe=True, edits=None, truncate=None):
+             safe=True, edits=None, truncate=None, vote="bind_lower"):
     opts = dict(enabled=True, order="uses_first", revision="preserve_explicit")
     if enabled is not None:
         opts["clinical_governed"] = enabled
@@ -113,6 +139,14 @@ def run_case(s, draft, *, module=full_writer, enabled=True, settings=None, local
         data = calls[tag] = json.loads(wire["messages"][1]["content"])
         if tag == "write":
             value = dict(sentences=draft)
+        elif tag == "complete" and "comparisons" in data:
+            votes = [dict(result=x["result"], direction="lower") for x in data["comparisons"]]
+            if vote == "conflict":
+                votes[-1]["direction"] = "unclear"
+            if vote == "missing":
+                votes.pop()
+            value = (dict(decision="keep", witnesses=[]) if vote == "keep"
+                     else dict(decision="bind_lower", witnesses=votes))
         elif tag == "complete":
             value = {p["position"]: p["draft"] for p in data["positions"]}
             value.update(edits or {})
@@ -333,17 +367,6 @@ class WriterTest(unittest.TestCase):
                             self.assertEqual(r.log.get(k), b.log.get(k))
 
     def test_existing_witness_syntax_still_needs_three(self):
-        def registered():
-            s = warehouse()
-            for key in s.docs:
-                sid = key + "#a0"
-                code = "NCT0000000" + key
-                s.spans[sid]["text"] += " " + code
-                s.docs[key]["abstract"] = s.spans[sid]["text"] + " " + s.spans[key + "#a1"]["text"]
-                s.events.append(dict(stage="study_map", key=key, sources=[sid, key + "#a1"],
-                                     edges={"identity": [sid]}, registrations={code: [sid]},
-                                     findings=[dict(result=[key + "#a1"])]))
-            return s
         for ids, reason in [((1, 2), "write_failure"), ((1, 2, 3), "delivered")]:
             draft = [comparison(registered(), ids)]
             opts = dict(relation_witnesses=True)
@@ -371,8 +394,8 @@ class WriterTest(unittest.TestCase):
                             s, backend=lambda *_: self.fail("disabled Writer made a call"))
         self.assertEqual(s.to_json(), original)
 
-    def test_only_plain_p1_and_budget(self):
-        for settings in (dict(clinical_governed="yes"), dict(relation_completion=True),
+    def test_only_compatible_p1_and_budget(self):
+        for settings in (dict(clinical_governed="yes"), dict(relation_completion=1),
                          dict(relation_witnesses=True), dict(order="text_first"),
                          dict(evidence_rebind=True), dict(revision="original")):
             r = run_case(warehouse(), [], settings=settings)
@@ -386,6 +409,114 @@ class WriterTest(unittest.TestCase):
         schema = wire["response_format"]["json_schema"]["schema"]
         Draft202012Validator.check_schema(schema)
         self.assertEqual(schema["properties"]["sentences"]["maxItems"], 10)
+
+
+class FrozenB0Test(unittest.TestCase):
+    def paired(self, factory, draft, *, skip=False, **replies):
+        control = run_case(factory(), draft, module=BASE, enabled=None, settings=B0, **replies)
+        off = run_case(factory(), draft, enabled=False, settings=B0, **replies)
+        self.assertEqual(off.raw, control.raw)
+        self.assertEqual(off.row, control.row)
+        treatment = run_case(factory(), draft, settings=B0, **replies)
+        self.assertEqual(treatment.log["reason"], control.log["reason"])
+        self.assertEqual(list(treatment.raw), list(control.raw))
+        for tag in control.raw:
+            if tag == "write" and not skip:
+                self.assertNotEqual(treatment.raw[tag], control.raw[tag])
+            else:
+                self.assertEqual(treatment.raw[tag], control.raw[tag])
+        for field in ("relation_completion", "first_draft", "uses", "candidate", "kept",
+                      "final_indices", "admitted", "status", "fallback", "attempts"):
+            self.assertEqual(treatment.log.get(field), control.log.get(field), field)
+        self.assertEqual(treatment.row, control.row)
+        return treatment
+
+    def test_off_path_native_two_three_four_calls(self):
+        draft = singles(warehouse())
+        invalid = [dict(draft[0], text="Ash reported 99% delayed parcels.")]
+        for rows, replies, calls, status, fallback in (
+            (invalid, {}, 2, "no_valid_input", True),
+            (draft, dict(local=(1, 2, 3)), 3, "local_checked", True),
+            (draft, dict(local=(2,)), 4, "global_checked", False),
+            (draft, dict(reject=(2,), safe=False), 4, "residual_unresolved", True),
+            (draft, dict(reject=(2,)), 4, "global_checked", False),
+        ):
+            with self.subTest(status=status, replies=replies):
+                r = self.paired(warehouse, rows, **replies)
+                self.assertEqual(list(r.raw), ["write", "complete", "local", "whole"][:calls])
+                self.assertEqual(r.log["status"], status)
+                self.assertEqual(r.log["fallback"], fallback)
+                self.assertEqual(r.log["relation_completion"]["status"], "off_path")
+                if not fallback:
+                    self.assertEqual(r.log["final_indices"], [1, 3])
+
+    def test_existing_summary_preserves_old_offer_and_vetoes(self):
+        draft = [dict(uses=["U4"], text=OVERVIEW), *singles(warehouse())]
+        for vote, status in (("bind_lower", "proposed"), ("conflict", "direction_conflict"),
+                             ("missing", "incomplete_or_wrong_order"), ("keep", "keep")):
+            with self.subTest(vote=vote):
+                accepted = status == "proposed"
+                r = self.paired(with_overview, draft, vote=vote, local=() if accepted else (1,))
+                self.assertEqual(r.log["relation_completion"]["status"], status)
+                self.assertEqual(r.log["excluded_positions"], [])
+                self.assertEqual(r.log["first_draft"][0]["spans"], ["1#a0", "1#a1"])
+                added = ["2#a1", "3#a1"] if accepted else []
+                self.assertEqual(r.log["candidate"][0]["spans"], ["1#a0", "1#a1"] + added)
+                self.assertEqual(r.log["final_indices"], [1, 2, 3, 4] if accepted else [2, 3, 4])
+                if accepted:
+                    self.assertEqual(r.row["sentences"][0]["sentence1"]["supported_citations"], ["1", "2", "3"])
+
+    def test_incoming_skip_keeps_all_bytes_including_offer(self):
+        draft = [dict(uses=["U4"], text=OVERVIEW), *singles(warehouse())]
+        r = self.paired(lambda: with_overview(incoming=True), draft, skip=True)
+        self.assertEqual(r.log["clinical_governed"]["skip"], "incoming_multi_report")
+        self.assertEqual(r.log["relation_completion"]["status"], "proposed")
+
+    def test_bound_triple_and_atomic_veto_do_not_reindex_or_rebind(self):
+        for local in ((), (3,), (1,)):
+            s = with_overview()
+            # Put the overview second, with witnesses in a different order than the atomic rows.
+            atomic = singles(s)
+            link = comparison(s, (3, 1, 2), OVERVIEW.replace("Ash, Elm and Oak", "Oak, Ash and Elm"))
+            draft = [atomic[0], link, *atomic[1:]]
+            r = run_case(s, draft, settings=B0, local=local)
+            self.assertEqual(r.log["reason"], "delivered")
+            self.assertEqual(r.log["relation_completion"], dict(status="off_path", plan=None))
+            self.assertIn("positions", r.calls["complete"])
+            self.assertEqual(r.log["uses"][1], ["U3", "U1", "U2"])
+            expected = ["3#a0", "3#a1", "1#a0", "1#a1", "2#a0", "2#a1"]
+            self.assertEqual(r.log["candidate"][1]["spans"], expected)
+            indices = [i for i in range(1, 5) if i not in local]
+            self.assertEqual([a["index"] for a in r.calls["whole"]["answer"]], indices)
+            self.assertEqual(r.log["final_indices"], indices)
+            self.assertEqual(r.answer[indices.index(2)]["spans"], expected)
+
+    def test_mixed_draft_never_offers_a_reindexed_subset(self):
+        # Removing the pair would manufacture an eligible offer for U4.
+        s = with_overview()
+        pair = comparison(s, (1, 2), "Ash and Elm reported lower night shift delay rates with scanners than with paper.")
+        draft = [pair, dict(uses=["U4"], text=OVERVIEW), *singles(s)]
+        b = run_case(with_overview(), [dict(uses=["U1", "U2"], text=pair["text"]), *draft[1:]],
+                     module=BASE, enabled=None, settings=B0, local=(2,))
+        r = run_case(s, draft, settings=B0, local=(2,))
+        self.assertEqual(r.log["relation_completion"]["status"], "off_path")
+        self.assertEqual(r.log["candidate"][1]["spans"], ["1#a0", "1#a1"])
+        self.assertEqual(r.log["final_indices"], [1, 3, 4, 5])
+        for tag in ("complete", "local", "whole"):
+            self.assertEqual(r.raw[tag], b.raw[tag])
+        self.assertEqual(r.row, b.row)
+
+    def test_bad_structure_cannot_be_promoted_by_completion(self):
+        s = with_overview()
+        original, evidence = s.answer, s.evidence
+        r = run_case(s, [comparison(s), *singles(s)[:2]], settings=B0)
+        self.assertEqual(list(r.raw), ["write"])
+        self.assertEqual(r.log["reason"], "binding_failure")
+        self.assertTrue(r.log["fallback"])
+        self.assertEqual(r.log["candidate"], [])
+        self.assertEqual(r.log["admitted"], [])
+        self.assertIs(s.answer, original)
+        self.assertIs(s.evidence, evidence)
 
 
 unittest.main(argv=[sys.argv[0]], verbosity=2)
