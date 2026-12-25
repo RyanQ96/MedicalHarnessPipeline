@@ -2,10 +2,10 @@
 import hashlib, json, os, socket, subprocess, sys, tomllib
 from pathlib import Path as P
 
-H=P('/home/qiurui96'); D=H/'MedHarnessCompute'; R=D/'cmp25-r1/bench25'; W=D/'cmp25-memory-room'
-A=D/'cmp25-r1-00'; OUT=A/'r1-first'; S=D/'scope-devA-1223'; G=D/'a100_service_guard.py'
+H=P('/home/qiurui96'); D=H/'MedHarnessCompute'; R=D/'cmp25-r2/bench25'; W=D/'cmp25-binding-02'
+A=D/'cmp25-r2-00'; OUT=A/'r2-first'; S=D/'scope-devA-1223'; G=D/'a100_service_guard.py'
 DEV=H/'MedicalHarnessReports/wt-preserve-writer-127b17f6/data/preserve/devA/assets.json'
-BASE='6b5c4c1033c2378a0538d5bef91f7c047e24b73f'; HEAD='78b8fc5f783b520e14bb57b90065ab2a6a717dd0'
+BASE='6b5c4c1033c2378a0538d5bef91f7c047e24b73f'; HEAD='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d'
 GUARD='fb6ccdd6c9212aef788d529e60382e7a286366cb78c6fd150f4b24936bbf4493'
 ASSETS='0dd15405afe0e44e41acf34a9426445093a1b379b2f3ca34a3dbc009b6053868'
 INPUT='1e90e31ee8ad1d94c9cf6474fc6dd6a078eef5ca9d2410b14abdea851edb98f3'
@@ -31,8 +31,8 @@ def git(*args):
 def sources():
     check(W==W.resolve() and git('rev-parse','HEAD').decode().strip()==HEAD,'scientific HEAD')
     check(not git('status','--porcelain','-uall'),'dirty source')
-    check(git('diff','--name-only',BASE,HEAD).decode().splitlines()==['medharness/result_memory.py','tests/test_cmp25_headroom.py'],'delta');read(W/'medharness/result_memory.py','ad7ed8b9c9e55f70142513610b5e8ab5c55de6f612098c0ea27e60d950397b09')
-    read(R/'README.md','36be48188a941192f1b7805d42f5e9fd8e5e7515fb84cd3f796d6627d3c96e6b')
+    check(git('diff','--name-only',BASE,HEAD).decode().splitlines()==['medharness/full_writer.py','medharness/result_memory.py','tests/test_cmp25_binding.py','tests/test_cmp25_headroom.py'],'delta');read(W/'medharness/result_memory.py','ad7ed8b9c9e55f70142513610b5e8ab5c55de6f612098c0ea27e60d950397b09')
+    read(R/'README.md','322e93be45463b5b04c1784663c8bcef20cc068a4551960702b41762147cc8d6')
     read(A/'unresolved.deny','a1ff4e016cc97c1d4c7c3c32a5fd74b79f0ffb80cfe805e0788bb3f2cb921f84')
     pins={}
     for directory in ('medharness','configs'):
@@ -95,7 +95,7 @@ def preflight():
     check(sys.flags.isolated and not sys.flags.optimize and sys.flags.dont_write_bytecode and P(__file__).resolve()==R/'quality.py' and P.cwd()==R==R.resolve() and socket.gethostname()=='devvm24554.rva0.facebook.com','wrong environment')
     check(all(os.getenv(k)=='1' for k in ('HF_HUB_OFFLINE','TRANSFORMERS_OFFLINE','HF_HUB_DISABLE_TELEMETRY','GIT_NO_LAZY_FETCH')) and os.environ.get('CUDA_VISIBLE_DEVICES')=='','not offline')
     src=sources();rows=inputs();b=config();cli=science();cfg=expected(cli,b)
-    plan=dict(version='clinical/cmp25-r1-v1',code=HEAD,base=BASE,source=src,files={n:sha(read(R/n)) for n in PKG},input=INPUT,questions=QUESTIONS,
+    plan=dict(version='clinical/cmp25-r2-v1',code=HEAD,base=BASE,source=src,files={n:sha(read(R/n)) for n in PKG},input=INPUT,questions=QUESTIONS,
               order=IDS[1:]+IDS[:1],slots=[dict(qid=q,line=sha(rows[q])) for q in IDS],assets=ASSETS,guard=GUARD,control=CONTROL,config=sha(b),resolved=sha(wire(cfg)),
               cwd=str(S),out=str(OUT),bounds=dict(upstream=200,terminal=4,serial=True,seconds=23100,app_fraction=.13),history=False)
     return plan,rows,b,cfg
