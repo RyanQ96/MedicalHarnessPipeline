@@ -124,3 +124,42 @@ from 3,226 to 3,854 bytes. With the same abbreviated wording in the source,
 both requests are identical at 3,164 bytes. Tests cover both byte cutoffs,
 including exact admission at 30,720 bytes, and mock the original token
 usage checks at and beyond each limit. Actual token counts are unknown.
+
+## Revision 2 design before code · source reading pointers
+
+The preceding design and measurements describe revision 1 at
+`7fbcf70b5f3ab408e033b4903c6f23f7d300446d`. Independent feedback found
+that the whole-sentence alignment requirement prevented activation on
+complex clinical statements. This revision replaces that selector. It
+keeps the original control, switch, reconstruction API and single W1 hook.
+No additional treatment or later-stage change is planned.
+
+* Work from the same single-report projection. Walk existing card source
+  paths in order and visit each S ID once. Never inspect card prose,
+  question content, titles, other spans or study maps to select pointers.
+  Keep abstract/full-text and methods, protocol, background, planned-result
+  and non-result safeguards. A digit in a measurement phrase alone is
+  insufficient. Drop the arm, value and clause alignment grammar.
+* In the W1 user data, key `measure_checks` by S ID alone. Each list
+  consists of short literal source phrases in occurrence order. These
+  are locations to reread. They assert no link to any card, number, arm
+  or outcome. Multiple results can share a source. No generated labels,
+  values to copy, inferred event roles or new evidence.
+* One fixed instruction asks the Writer to reread the exact attached S
+  and verify clause structure and shared wording for each chosen result
+  before retaining its measurement basis. It must keep people, events,
+  summaries, time bases, point estimates and intervals in scope and
+  never transfer a qualifier between clauses, endpoints or reports.
+* Keep at most eight unique source pointers. Fit whole pointer entries
+  within the same 1,024 additional and 30,720 total wire bytes, in binding
+  order, without truncating evidence. With nothing eligible or fitting,
+  preserve the original wire. Off always uses the untouched control.
+* Test fictional parallel arms joined by semicolons, counts with
+  percentages and hazard ratios with confidence intervals, and people
+  with at least one event versus total events. Vary the questions,
+  reported numbers and lead wording. Recheck excluded and unbound
+  sources, methods, question-only cues, budget edges, both completion
+  routes, vetoes, fallback and delivery through export. For mismatched
+  card prose the new negative control is an invariant source-only pointer
+  with no card or value assignment. It is no longer a demand for a
+  card-to-result match. No inference or real inputs in this worktree.
