@@ -403,4 +403,17 @@ class GuardedPosition(unittest.TestCase):
 if semantic_tests:
     from tests.semantic_position_cases import SemanticPosition
 
+    if sys.argv[1:2] == ['--percent']:
+        _, _, path = sys.argv
+        del sys.argv[1:]
+        previous = Path(path).read_bytes()
+        if (sha256(previous).hexdigest() != '68d30ceb4624aacedc0390054935d04523f71c54f7a08e20584539d7f43348d1'
+                or sha256(Path(full_writer.__file__).read_bytes()).hexdigest()
+                != '84241a6ccc23cca93461d04625e980d4864e43169b9600a9f9c3ab7f97e42eb8'):
+            raise RuntimeError('expected 85296d3 semantic_position and unchanged full_writer')
+        PREVIOUS = ModuleType('medharness.pinned_semantic')
+        PREVIOUS.__spec__ = ModuleSpec(PREVIOUS.__name__, loader=None)
+        exec(compile(previous, '85296d3/semantic_position.py', 'exec'), vars(PREVIOUS))
+        from tests.percent_position_cases import PercentPosition
+
 unittest.main(verbosity=2)

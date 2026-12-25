@@ -44,11 +44,110 @@ _SUBSET = re.compile(r'\b(?:sub[- ]?(?:group|cohort|set)|restricted to|only amon
 _INVALID = (LookupError, TypeError, ValueError, AttributeError, ArithmeticError)
 
 
+# Keep both boundaries in the original text for checking verbatim quotes.
+_PREFIX = {
+    '<': '<', '>': '>', '<=': '<=', '>=': '>=', '≤': '<=', '≥': '>=',
+    'less than': '<', 'below': '<', 'under': '<', 'more than': '>', 'greater than': '>',
+    'above': '>', 'over': '>', 'at most': '<=', 'no more than': '<=', 'at least': '>=',
+    'no less than': '>=', 'up to': '<=', 'less than or equal to': '<=', 'greater than or equal to': '>=',
+}
+_SUFFIX = {'less': '<=', 'lower': '<=', 'below': '<=', 'fewer': '<=', 'under': '<=',
+           'more': '>=', 'higher': '>=', 'above': '>=', 'greater': '>=', 'over': '>='}
+_PERCENT = re.compile(
+    r'(?:(?P<pre>[<>]=?|[≤≥]|\b(?:' + '|'.join(k for k in _PREFIX if k[0].isalpha()) + r')\s+)\s*'
+    r'|(?<![\w.+-]))(?P<value>[0-9]+(?:\.[0-9]+)?)\s*(?:%|per\s*cent\b)'
+    r'(?:\s+(?:or|and)\s+(?P<post>' + '|'.join(_SUFFIX) + r')\b)?', re.I)
+_ASSIGN = r'(?:enrolled|included|randomi[sz]ed|randomly (?:assigned|allocated))'
+_ENROLLMENT = re.compile(
+    rf'\b(?:(?:we|they|were|was|study|trial|investigators) {_ASSIGN}|{_ASSIGN} (?:a total of )?\d+|'
+    r'eligibility|inclusion|enrollment|defined as|definition of|eligible (?:if|when|for)|'
+    r'(?:were|was) eligible)\b', re.I)
+_RATIO = r'\b[1-9]\d?\s*(?::|to|-to-)\s*[1-9]\d?\b'
+_ALLOCATION = re.compile(rf'\b(?:allocation |in a |in an allocation )ratio of\s+{_RATIO}|'
+                         rf'{_RATIO}(?:\s+(?:allocation )?ratio\b)?', re.I)
+_SAMPLE = re.compile(rf'(?:\b{_ASSIGN}(?:,? (?:in a )?allocation,?)?\s+|\ba total of\s+|\bn\s*=\s*|^(?:methods?:\s*)?)'
+                     r'(?:\d{1,3}(?:,\d{3})+|\d+)\b', re.I)
+_MIXED = re.compile(r'\b(?:occurred|reported|experienced|affected|developed|achieved|failed|improved|'
+                    r'worsened|rose|fell|died|resulted|recorded|yielded|observed|events?|outcomes?|'
+                    r'results?|versus|vs|except|excluding|excluded|approximately|about)\b|[;!?]', re.I)
+
+
+def _operator(match):
+    before, after = match['pre'], match['post']
+    require(not (before and after), 'two_percentage_bounds')
+    if before or after:
+        left, right = match.string[:match.start()], match.string[match.end():]
+        require(not re.search(r'(?:\b(?:not|no|neither|nearly|approximately|about|than|above|below)|[<>≤≥])\s*$', left, re.I)
+                and not re.match(r'\s+(?:or|and)\s+(?:less|more|higher|lower|above|below|greater|fewer)\b', right, re.I),
+                'ambiguous_percentage_bound')
+    if before:
+        return _PREFIX[before.strip().lower()]
+    return _SUFFIX[after.lower()] if after else ''
+
+
 def _quantities(text):
-    # Preserve strict versus inclusive bounds. The model must check their clinical meaning too.
-    text = grounding._normalize(text)
+    def canonical(match):
+        op = _operator(match)
+        return (op + match['value'] + '%') if op else match.group()
+
+    text = grounding._normalize(_PERCENT.sub(canonical, text))
     text = re.sub(r'\b(above|below)\s+(?=\d)', lambda m: '>' if m[1] == 'above' else '<', text)
     return Counter(grounding._quantities(text))
+
+
+def _definition(text, gap):
+    """Exempt a single bounded eligibility percentage from the generic outcome veto."""
+    if re.search(r'%|\bper\s*cent\b', text, re.I):
+        matches = list(_PERCENT.finditer(text))
+        if len(matches) != 1 or not _ENROLLMENT.search(text) or _MIXED.search(text):
+            return False
+        bound = matches[0]
+        if not _operator(bound) or _quantities(bound.group()) != gap or any(v > 100 for v, _, _ in gap):
+            return False
+        # Sample size and allocation ratios can accompany a definition. They
+        # cannot supply any missing claim value. Check the rest for results.
+        text = text[:bound.start()] + ' threshold ' + text[bound.end():]
+        if re.search(r'\b(?:randomi[sz]\w*|assign\w*|allocat\w*)\b', text, re.I):
+            text = _ALLOCATION.sub('allocation', text, count=1)
+        text = _SAMPLE.sub(' sample ', text, count=1)
+        if re.search(r'%|\bper\s*cent\b|[<>≤≥]|\b\d', text, re.I):
+            return False
+    return not (primary._RESULT.search(text) or study_graph._OUTCOME.search(text))
+
+
+def _attribute(text, bound):
+    """Compare the complete local measurement name, including its modifiers."""
+    lead = text[:bound.start()].casefold().strip()
+    lead = re.sub(r'\s+of$', '', lead)
+    phrase = re.split(r'[,:(]|\b(?:a|an|the|with|in|and|for|whose|had|among|having|'
+                      r'required|requires|defined as)\b', lead)[-1]
+    return ' '.join(phrase.split())
+
+
+def _percent_proof(method, claim, condition, qualifier):
+    # Recheck against both original strings. A genuine substring can still
+    # omit a postposed comparison or chop off the attribute's first modifier.
+    bound = _PERCENT.search(qualifier)
+    require(condition == method and bound and _operator(bound), 'incomplete_percentage_quote')
+    start = claim.index(qualifier)
+    original = next((m for m in _PERCENT.finditer(claim) if m.start() == start + bound.start()), None)
+    attribute = _attribute(qualifier, bound)
+    require(attribute and original and bound.group() == original.group()
+            and attribute == _attribute(claim, original) == _attribute(method, _PERCENT.search(method)),
+            'changed_percentage_attribute')
+
+
+def _review(data):
+    candidate = data['candidate']
+    method = candidate['excerpts'][candidate['definition']]['text']
+    if not _PERCENT.search(method):
+        return REVIEW
+    return REVIEW + """
+
+For a bounded percentage, copy the entire definition sentence, including any enrollment count and
+assignment scheme, into definition. Copy the complete condition phrase into qualifier, including
+the same complete measured attribute, modifiers and full comparison before or after the percent. A percentage
+used as a reported result, or a method mixed with an outcome, requires abstention."""
 
 
 def _names(text, *, title=False):
@@ -143,7 +242,7 @@ def _options(state, payload, aliases, row, first, position, trace):
                     or study_expand._LATER.search(method['text'])):
                 continue
             # Explicit result signals cannot become a definition by sharing a number.
-            if primary._RESULT.search(method['text']) or study_graph._OUTCOME.search(method['text']):
+            if not _definition(method['text'], gap):
                 continue
             # Prefer the method itself for identity. Never append a whole second card.
             for identity in ([sid] if sid in witnesses else witnesses):
@@ -180,7 +279,7 @@ def plan(state, payload, aliases, uses, first, rows):
         if not options:
             return dict(status='no_join' if flagged else 'no_trigger', flagged=flagged), None
         (i, *added), data = next(iter(options.items()))
-        raw = p.wire('local', REVIEW, data, SCHEMA)
+        raw = p.wire('local', _review(data), data, SCHEMA)
         require(len(raw) <= 24000, 'request_limit')
         return dict(status='offered', position=i, original=first[i-1]['source_ids'], added=added,
                     study=data['study'], definition=data['candidate']['definition'],
@@ -206,6 +305,8 @@ def _validate(data, vote):
     require(_exact_offset(condition, method) is not None and _exact_offset(qualifier, claim) is not None
             and len(condition.split()) >= 2 and len(qualifier.split()) >= 2
             and set(data['missing']) == p.numbers(qualifier) <= p.numbers(condition), 'unresolved_condition')
+    if _PERCENT.search(method):
+        _percent_proof(method, claim, condition, qualifier)
     evidence = ' '.join(e['text'] for e in original['excerpts'].values() if e['view'] != 'title')
     require(_quantities(claim) - _quantities(evidence) == _quantities(qualifier), 'mixed_qualifier')
     remaining = _quantities(claim) - _quantities(qualifier)
@@ -219,7 +320,7 @@ def apply(state, payload, aliases, uses, first, rows, ask):
     if data is None:
         return rows, audit
     try:
-        vote = ask('condition_review', REVIEW, data, SCHEMA)
+        vote = ask('condition_review', _review(data), data, SCHEMA)
         if vote['decision'] == 'abstain':
             return rows, dict(audit, status='abstained')
         _validate(data, vote)
@@ -251,4 +352,4 @@ def reconstruct(state, draft, completion=None):
     if completion is not None:
         rows = comparison_completion.apply(first, completion)
     audit, data = plan(state, payload, aliases, uses, first, rows)
-    return audit, p.wire('local', REVIEW, data, SCHEMA) if data is not None else None
+    return audit, p.wire('local', _review(data), data, SCHEMA) if data is not None else None

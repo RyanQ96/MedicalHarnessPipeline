@@ -147,3 +147,52 @@ judgments. Literal quotations prove location only. A model could approve
 a real but inapplicable quotation and both downstream verifiers could
 also err. No real questions, service, model, score or throughput test was
 used. Neither live opportunity nor quality has been established.
+
+## Amendment on 85296d3 · bounded percentage conditions
+
+00 reported that the old donor screen stopped at definition on a methods
+percentage. The frozen code also mapped “37% or less”, “37% or more” and
+“37%” to the same quantity in the warehouse control. The amendment is
+confined to semantic_position. No default, card selection, static admission,
+verifier, index, export, request count or public reconstruction API changes.
+
+Only one directional percentage can supply the entire numeric gap. Keep
+strict and inclusive operators distinct and normalize common prefix,
+symbolic and postfix forms. Require explicit enrollment, assignment or
+definition language. Screen the remaining method for outcome signals after
+accounting for the threshold, a sample count and an explicit allocation
+ratio. Never apply the exception to a separate registration line. Retain
+the original excerpts for review, admission and export.
+
+For this case alone the review asks for the entire method as the definition
+witness. The qualifier must cover the local measurement name, modifiers
+and the full original comparison. Check it against both original strings.
+A structurally affirmative vote with a clipped bound, changed attribute or
+unsupported result leaves the static rejection in place. The two native
+verifiers still decide admission. A safe paraphrase or abbreviation can
+fail this conservative lexical check. A method with extra numeric details
+or multiple thresholds can abstain. The outcome screen cannot recognize
+every narrative result or prove applicability across reports.
+
+Run from this worktree in Bash. The isolated runner checks the hashes of
+the earlier Writer, the 85296d3 repair and the unchanged current Writer.
+
+```bash
+export GIT_ALLOW_PROTOCOL='' GIT_NO_LAZY_FETCH=1
+git show f3c3d5b:medharness/full_writer.py |
+  python3 -I -S -B tests/clinical_guarded_position_cpu.py --percent \
+    <(git show 85296d3:medharness/semantic_position.py)
+```
+
+The 33 tests include the earlier 23 and ten percentage controls. The old
+repair stopped before review on the fictional allocation case. The new
+offer reproduced the actual review request byte for byte and reached
+export with positive scripted votes. The extra report supplied its method
+and registration only. Either native veto removed the position. Tests vary
+the warehouse question, result, attribute, threshold, comparison form,
+enrollment count placement and allocation syntax. Negative controls include
+bare percentages, reversed or changed inclusivity, negation, mixed outcomes,
+clipped evidence and reassignment of the threshold to another measure.
+The earlier non-percentage offer and disabled path retained request and
+export bytes. No live prefix was read. Actual eligibility and benefit remain
+unknown. Reverting this amendment alone restores 85296d3.
