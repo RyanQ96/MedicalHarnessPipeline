@@ -61,17 +61,25 @@ from jsonschema import Draft202012Validator
 from medharness import _writer_contract as p, clinical_measure as measure, export, full_writer as writer
 from medharness.pipeline import State
 
-# Optional second control from local Git. Only accept the exact parent Writer.
-ancestor = None
-if sys.argv[1:] == ["--ancestor"]:
+
+def pinned_source(flag, name, digest):
+    """Optional offline comparisons. Accept only the exact specified local Git source."""
+    if sys.argv[1:] != [flag]:
+        return None
     sys.argv.pop()
     source = sys.stdin.buffer.read(65536)
-    if sha256(source).hexdigest() != "110598b28fcbe069f5a3ad1c0f6c5137b28f136d00d934f7309aaafa44b2213d":
-        raise RuntimeError("expected full_writer.py from 105d398")
-    ancestor = ModuleType("medharness.full_writer_105")
-    ancestor.__package__ = "medharness"
-    exec(compile(source, "105d398:medharness/full_writer.py", "exec"), ancestor.__dict__)
+    if sha256(source).hexdigest() != digest:
+        raise RuntimeError("unexpected source for " + name)
+    module = ModuleType("medharness." + name)
+    module.__package__ = "medharness"
+    exec(compile(source, name, "exec"), module.__dict__)
+    return module
 
+
+ancestor = pinned_source("--ancestor", "full_writer_105d398",
+                         "110598b28fcbe069f5a3ad1c0f6c5137b28f136d00d934f7309aaafa44b2213d")
+previous = pinned_source("--previous", "clinical_measure_7fbcf70",
+                         "5b753bdb164e74c8b9516d1a407b8c7e8391c0f0cd022db924ecb553ea9bcde8")
 
 PLAIN = dict(enabled=True, order="uses_first", revision="preserve_explicit",
              relation_completion=True, outcome_map="off")
@@ -79,6 +87,26 @@ LEAD = "Admissions were 2.1 with therapy versus 3.4 with usual care."
 RESULT = ("Mean number of recurrent admissions was 2.1 (95% CI 1.8–2.4) with therapy "
           "versus 3.4 (95% CI 3.0–3.8) with usual care.")
 OTHER = "Median recovery was 6 days with therapy versus 9 days with usual care."
+
+
+COMPLEX = [
+    ("How often did adults fall across the three exercise groups?",
+     "Adults fell less often in the supervised group.",
+     "The mean number of recurrent falls was 1.6 with supervision; 2.2 with home exercise; "
+     "and 2.9 with usual care over 18 months.",
+     ["mean number of", "recurrent falls"]),
+    ("Did the intervention delay relapse in adults?",
+     "There were fewer relapses with counseling.",
+     "A first relapse occurred in 23 adults (11.5%) receiving counseling and 36 (18.0%) "
+     "receiving usual care (HR 0.64, 95% CI 0.39–1.07).",
+     ["first relapse", "HR", "95% CI"]),
+    ("How many adults experienced symptoms and how often?",
+     "Symptoms occurred in 28 adults.",
+     "Of 160 adults, 28 (17.5%) had at least one episode; 51 total events were recorded, "
+     "including 23 recurrent events.",
+     ["at least one episode", "total events", "recurrent events"]),
+]
+RESULT_MARKS = ["Mean number of", "recurrent admissions", "95% CI", "95% CI"]
 
 
 def human(lead=LEAD, *sources):
@@ -126,14 +154,19 @@ class Addresses(unittest.TestCase):
         payload = data(on)
         checks = payload.pop("measure_checks")
         _, aliases, _ = writer.project(s)
-        self.assertEqual({(uid, aliases[sid]): cues for k, cues in checks.items()
-                          for uid, sid in [k.split(":")]}, expected)
-        for label, cues in checks.items():
-            uid, sid = label.split(":")
-            self.assertIn(sid, next(c["source_ids"] for c in payload["cards"] if c["id"] == uid))
+        self.assertEqual({aliases[sid]: cues for sid, cues in checks.items()}, expected)
+        bound = {sid for card in payload["cards"] for sid in card["source_ids"]}
+        self.assertLessEqual(len(checks), 8)
+        for sid, cues in checks.items():
+            self.assertRegex(sid, r"^S[1-9]\d*$")
+            self.assertIn(sid, bound)
             text = payload["sources"][sid]["text"]
+            self.assertTrue(0 < len(cues) <= 6)
+            start = 0
             for cue in cues:
-                self.assertIn(cue, text)
+                self.assertIsInstance(cue, str)
+                # Each literal occurrence must exist in order, including repeated labels.
+                start = text.index(cue, start) + len(cue)
         # Undo only the two pieces of the index. Re-serialize and compare the entire wire.
         self.assertTrue(new["messages"][0]["content"].startswith(p.WRITE + "\n"))
         new["messages"][0]["content"] = p.WRITE
@@ -143,92 +176,93 @@ class Addresses(unittest.TestCase):
         self.assertEqual(list(new["response_format"]["json_schema"]["schema"]["properties"]
                               ["sentences"]["items"]["properties"]), ["uses", "text"])
 
+    def test_complex_results_and_fallible_leads(self):
+        for question, lead, result, cues in COMPLEX:
+            with self.subTest(question=question):
+                s = human(lead, result)
+                s.question = question
+                self.check_pair(s, {"fiction1#a0": cues})
+                raw = measure.reconstruct(s, enabled=True)
+                if previous is not None:
+                    # Also eliminate paraphrase as the explanation for a missed trigger.
+                    exact = deepcopy(s)
+                    exact.answer[0]["text"] = result
+                    for state in (s, exact):
+                        self.assertEqual(previous.reconstruct(state, enabled=True), control(state))
+                        self.assertNotEqual(measure.reconstruct(state, enabled=True), control(state))
+                print("Synthetic pointer", data(raw)["measure_checks"], "delta", len(raw) - len(control(s)))
+                # Changing the lead, including to a wrong statistic, must assign nothing.
+                s.answer[0]["text"] = "Median recovery was 99 days in both groups."
+                s.question = "Was cumulative risk lower per 100 person-years?"
+                s.docs["fiction1"]["title"] = "Time to first infection"
+                s.events.append(dict(stage="study_map", text="Crude count of infections"))
+                self.check_pair(s, {"fiction1#a0": cues})
+                other = measure.reconstruct(s, enabled=True)
+                self.assertEqual(json.loads(raw)["messages"][0], json.loads(other)["messages"][0])
+
     def test_literal_role_statistic_and_scale(self):
-        for lead, result, cues in [
-            (LEAD, RESULT, ["Mean", "number of", "recurrent"]),
-            ("Recovery was 6 days with therapy vs. 9 days with usual care.", OTHER, ["Median"]),
-            ("Time to infection was 7 days.", "Median time to first infection was 7 days.", ["Median", "first"]),
-            ("Admissions affected 8% of adults.", "First admissions affected 8% of adults.", ["First"]),
-            ("Adults with infection comprised 12%.", "Adults with any infection comprised 12%.", ["any"]),
-            ("8% of adults had a fall.", "8% of adults had at least one fall.", ["at least one"]),
-            ("12% of participants experienced a relapse.", "12% of participants experienced at least 1 relapse.",
-             ["at least 1"]),
-            ("The rate of infection was 3 vs 5.",
-             "The rate of recurrent infection was 3 vs 5 per 1,000 patient-months.",
-             ["recurrent", "per 1,000 patient-months"]),
-            ("Admissions were 19.", "Crude count of admissions was 19.", ["Crude count"]),
-            ("Readmissions were 3.2 vs 4.8.",
-             "Recurrent readmissions were 3.2 vs 4.8 per 100 person-years.",
-             ["Recurrent", "per 100 person-years"]),
-            ("Readmissions were 2 with therapy versus 4 with usual care.",
-             "Recurrent readmissions were 2 per 100 person-years with therapy "
-             "versus 4 per 100 person-years with usual care.", ["Recurrent", "per 100 person-years"]),
-            ("Infection was 9% versus 12%.", "Cumulative risk of infection was 9% versus 12%.",
-             ["Cumulative risk"]),
-            ("Recovery was 5 days.", "Median recovery was 5 days (IQR 3 to 8).", ["Median"]),
+        for result, cues in [
+            (RESULT, RESULT_MARKS), (OTHER, ["Median"]),
+            ("Median time to first infection was 7 days.", ["Median", "first infection"]),
+            ("First admissions affected 8% of adults.", ["First admissions"]),
+            ("Adults with any infection comprised 12%.", ["any infection"]),
+            ("8% of adults had at least one fall.", ["at least one fall"]),
+            ("12% of participants experienced at least 1 relapse.", ["at least 1 relapse"]),
+            ("The rate of recurrent infection was 3 vs 5 per 1,000 patient-months.",
+             ["recurrent infection", "per 1,000 patient-months"]),
+            ("Crude count of admissions was 19.", ["Crude count"]),
+            ("Recurrent readmissions were 2 per 100 person-years with therapy "
+             "versus 4 per 100 person-years with usual care.",
+             ["Recurrent readmissions", "per 100 person-years", "per 100 person-years"]),
+            ("Cumulative risk of infection was 9% versus 12%.", ["Cumulative risk"]),
+            ("Median recovery was 5 days (IQR 3 to 8).", ["Median", "IQR"]),
         ]:
             with self.subTest(result=result):
-                self.check_pair(human(lead, result), {("U1", "fiction1#a0"): cues})
+                self.check_pair(human("Outcomes were reported.", result), {"fiction1#a0": cues})
 
-    def test_never_join_results_or_reports(self):
-        s = human(LEAD, OTHER, RESULT)
-        add(s, "Recovery was 6 days with therapy versus 9 days with usual care.", OTHER)
-        s.answer.append(dict(text=LEAD, spans=["fiction1#a1", "fiction2#a0"]))  # excluded
-        expected = {("U1", "fiction1#a1"): ["Mean", "number of", "recurrent"],
-                    ("U2", "fiction2#a0"): ["Median"]}
+    def test_no_assignment_across_outcomes_or_reports(self):
+        mixed = ("Mean recovery was 12 days with home care; median pain scores were 4 and 7, "
+                 "respectively; cumulative risk of infection was 6%.")
+        s = human("Pain scores differed.", mixed, RESULT)
+        add(s, "Adults took longer to recover.", OTHER)
+        s.answer.append(deepcopy(s.answer[0]))  # duplicate S paths, just one entry per S
+        expected = {"fiction1#a0": ["Mean", "median", "cumulative risk"],
+                    "fiction1#a1": RESULT_MARKS, "fiction2#a0": ["Median"]}
         self.check_pair(s, expected)
-        s.question = "Were these cumulative risks or medians per 100 person-years?"
-        s.docs["fiction1"]["title"] = "Cumulative incidence in adults"
-        s.events.append(dict(stage="study_map", text="first admissions"))
-        self.check_pair(s, expected)
-        s.answer[0]["spans"] = ["fiction1#a0"]
-        self.check_pair(s, {("U2", "fiction2#a0"): ["Median"]})
-        s.answer[1]["spans"] = ["fiction1#a1"]
-        self.check_pair(s, {})
+        # Only the excluded cross-report card and an unused span mention those sources.
+        s.answer = [dict(text="Different reports.", spans=["fiction1#a1", "fiction2#a0"]),
+                    dict(text="Recovery took longer.", spans=["fiction1#a0"])]
+        s.evidence = ["fiction1#a1", "fiction2#a0"]
+        self.check_pair(s, {"fiction1#a0": expected["fiction1#a0"]})
+        s.answer = s.answer[:1]
+        self.assertIsNone(measure.reconstruct(s, enabled=True))
+        s = human("Admissions were 2.4 with therapy.", RESULT, RESULT.replace("Mean", "Median"))
+        self.check_pair(s, {"fiction1#a0": RESULT_MARKS,
+                            "fiction1#a1": ["Median number of", *RESULT_MARKS[1:]]})
 
-    def test_no_local_anchor(self):
-        for lead, sources in [
-            (LEAD, [LEAD]), ("Median " + LEAD, [LEAD]), ("Median " + LEAD, [RESULT]),
-            (LEAD, [RESULT, RESULT.replace("Mean", "Median")]),
-            (LEAD, ["The endpoint was recurrent admissions.", LEAD]),
-            (LEAD, [RESULT.replace("admissions", "infections")]),
-            (LEAD, [RESULT.replace("therapy", "usual care")]),
-            (LEAD, [RESULT.replace("2.1", "3.4").replace("3.4 (95% CI 3", "2.1 (95% CI 3")]),
-            (LEAD, [RESULT.replace("2.1", "12.1")]),
-            (LEAD, [RESULT.replace("2.1", "-2.1")]),
-            ("Admissions were 2.4 with therapy.", [RESULT]),
-            ("Admissions were 95%.", ["Mean admissions (95% CI 2 to 3)."]),
-            ("Admissions were 2.", ["Mean admissions were 3 (95% CI 2 to 4)."]),
-            ("Admissions were 2.", ["Mean admissions were 2–4."]),
-            ("Admissions were 100.", ["Recurrent admissions per 100 person-years."]),
-            ("Admissions were 7.", ["Median follow-up was short; admissions were 7."]),
-            ("Admissions were 7.", ["Mean age was high. Admissions were 7."]),
-            ("Admissions were 7.", ["Mean age was high and admissions were 7."]),
-            ("Admissions were 7.", ["Mean admissions were not 7."]),
-            ("Admissions were 7.", ["Mean admissions were expected to be 7."]),
-            ("Admissions were frequent.", ["Mean admissions were frequent."]),
-            ("Admissions in the week were 7.", ["Admissions in the first week were 7."]),
-            ("Admissions were 7 vs 8.", ["Mean admissions were 7 vs median admissions of 8."]),
-            ("Recovery at 7 days was faster.", ["Mean recovery at 7 days was faster."]),
-            ("Recovery was 7 days vs 8 weeks.", ["Median recovery was 7 days vs 8 weeks."]),
-            ("Admissions were 2 vs 3 infections.", ["Mean admissions were 2 vs 3 infections."]),
-            ("Infection was 2% vs 3.", ["Cumulative risk of infection was 2% vs 3."]),
-            ("Admissions were 2 vs 4.", ["Admissions were 2 per 100 person-years vs 4 per 10 person-years."]),
-            ("Admissions were 7.", ["First and recurrent admissions were 7."]),
-            ("After a stroke adults had 3 admissions.", ["After a first stroke adults had 3 admissions."]),
-            ("Adults receiving therapy had 7 admissions.", ["Adults receiving any therapy had 7 admissions."]),
-            ("Adults had 7 admissions.", ["Adults had first 7 admissions."]),
-            ("5 days.", ["Median 5 days."]),
-            ("Adults had 7.", ["Mean adults had 7."]),
-            ("Readmissions were 7%.", ["Cumulative risk of readmissions was 7% per 100 person-years."]),
-            ("Admissions were 7.", ["Mean admissions were 7 per 100 person-years per 50 patient-days."]),
-            ("Admissions were 7 vs 8.", ["Mean admissions were 7 vs median 8."]),
-            ("Admissions were 7 with arm A vs 8 with arm B.",
-             ["Mean admissions were 7 with arm B vs 8 with arm A."]),
-            ("Admissions were 7 vs 8.", ["Mean admissions were 7 days vs 8 days."]),
+    def test_card_disagreement_cannot_create_or_reassign_cues(self):
+        for lead in [LEAD.replace("2.1", "12.1"), LEAD.replace("2.1", "-2.1"),
+                     LEAD.replace("Admissions", "Infections"),
+                     LEAD.replace("therapy", "usual care"), "Admissions were 95%.",
+                     "Admissions were 2.4 with therapy.", "Median " + LEAD,
+                     "Admissions were 3.4 with therapy versus 2.1 with usual care."]:
+            with self.subTest(lead=lead):
+                self.check_pair(human(lead, RESULT), {"fiction1#a0": RESULT_MARKS})
+                self.check_pair(human(lead, LEAD), {})
+
+    def test_no_eligible_text(self):
+        for source in [
+            LEAD, "The endpoint was recurrent admissions.", "Mean admissions were frequent.",
+            "Mean admissions (95% CI 2 to 3).", "Recurrent admissions per 100 person-years.",
+            "Adults with at least 1 episode.", "Admissions were 7 in the first week.",
+            "Adults receiving any treatment had 7 admissions.", "Admissions occurred in 9% (95% CI 6–12).",
+            "Mean admissions were expected to be 7.", "Mean admissions will be measured at 6 months.",
+            "The protocol required a median of 6 visits.", "The first event was defined at week 4.",
+            "Methods: Mean number of visits was assessed at 5 weeks.", "Baseline mean age was 49.",
+            "The planned sample size was 120 for the mean difference.",
         ]:
-            with self.subTest(sources=sources):
-                s = human(lead, *sources)
+            with self.subTest(source=source):
+                s = human("Median recovery was 7 days.", source)
                 s.question = "What was the mean number of recurrent admissions?"
                 s.docs["fiction1"]["title"] = RESULT
                 self.check_pair(s, {})
@@ -247,7 +281,7 @@ class Addresses(unittest.TestCase):
         sp.update(id=sid, view="fulltext", section="Study design and methods")
         self.check_pair(s, {})
         sp["section"] = "Results"
-        self.check_pair(s, {("U1", sid): ["Mean", "number of", "recurrent"]})
+        self.check_pair(s, {sid: RESULT_MARKS})
         s.answer.clear()
         self.assertIsNone(measure.reconstruct(s, enabled=True))
 
@@ -266,19 +300,24 @@ class Addresses(unittest.TestCase):
         self.assertEqual(len(measure.reconstruct(s, enabled=True)), 30720)
         s.question += "é"
         self.check_pair(s, {})
+        s = human(OTHER, OTHER)
+        for _ in range(9):
+            add(s, OTHER, OTHER)
+        self.check_pair(s, {f"fiction{i}#a0": ["Median"] for i in range(1, 9)})
+        # A dense index crosses the delta cap. Keep a fitting prefix of whole S entries.
         s = human()
-        for i in range(9):
+        for _ in range(9):
             add(s, LEAD, RESULT)
-        self.assertEqual(len(data(measure.reconstruct(s, enabled=True))["measure_checks"]), 8)
-        for sp in s.spans.values():
-            sp["text"] = RESULT[:-1] + " per 100 person-years."
+        wire = measure.reconstruct(s, enabled=True)
+        n = len(data(wire)["measure_checks"])
+        self.assertTrue(0 < n < 8)
+        self.check_pair(s, {f"fiction{i}#a0": RESULT_MARKS for i in range(1, n + 1)})
         payload = writer.project(s)[0]
-        checks = dict(measure._check(card, payload["sources"]) for card in payload["cards"][:8])
-        oversized = p.wire("write", p.WRITE + measure._NOTE, dict(payload, measure_checks=checks),
+        extra = {c["source_ids"][0]: RESULT_MARKS for c in payload["cards"][:n + 1]}
+        oversized = p.wire("write", p.WRITE + measure._NOTE, dict(payload, measure_checks=extra),
                            p.schema(payload, "B"))
         self.assertLess(len(oversized), 30720)
         self.assertGreater(len(oversized) - len(control(s)), 1024)
-        self.check_pair(s, {})
 
 
 def votes(*indices):
@@ -343,6 +382,19 @@ class Delivery(unittest.TestCase):
             self.assertEqual([(e["stage"], e["request_sha256"]) for e in events[:-1]],
                              [("full_writer_" + t, sha256(raw).hexdigest()) for t, raw in calls])
         return b, treated, second
+
+    def test_complex_source_through_delivery(self):
+        for question, lead, result, cues in COMPLEX:
+            with self.subTest(question=question):
+                s = human(lead, result)
+                s.question = question
+                draft = dict(sentences=[dict(uses=["U1"], text=result)])
+                b, calls, row = self.paired(s, replies=dict(write=draft))
+                self.assertEqual([t for t, _ in calls], ["write", "complete", "local", "whole"])
+                self.assertEqual(data(calls[0][1])["measure_checks"], {"S1": cues})
+                self.assertEqual(b.events[-1]["reason"], "delivered")
+                self.assertEqual(row["sentences"][0]["sentence1"]["text"], result)
+                self.assertEqual(row["references"][0]["ref_excerpt"], result)
 
     def test_duplicate_and_export(self):
         s = human()

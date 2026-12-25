@@ -1,6 +1,10 @@
 # Clinical measure preservation · lane 45448
 
-## Design before implementation
+**Current version is revision 2.** See the source reading pointer design
+and synthetic results at the end. The control, switch, reconstruction
+entry point and standalone verification commands apply to both versions.
+
+## Revision 1 design before implementation
 
 Parent and control are `105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d`.
 A pair starts from two independent copies of the **same exact pre-Writer state**.
@@ -90,7 +94,7 @@ reserializing. No eligible single-report cards yields `None` for both.
 Invalid projection inputs raise. The switch selects the measure aid only.
 The function makes no request, loads no state and needs no model or validator.
 
-The matcher removes recognized parenthesized CI and IQR ranges for location
+The revision 1 matcher removes recognized parenthesized CI and IQR ranges for location
 only. It requires the remaining words, units, arm order and literal values
 to agree after removing recognized measure words and minor grammar.
 Card cues must be present in the source. A complete card can also trigger
@@ -116,7 +120,7 @@ set -o pipefail
 GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=file git show 105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d:medharness/full_writer.py | /usr/local/fbcode/platform010/bin/python3.14 -I -S -B tests/clinical_measure_cpu.py --ancestor
 ```
 
-In the synthetic two-arm example, the source reports mean numbers of
+In the revision 1 synthetic two-arm example, the source reports mean numbers of
 recurrent admissions with separate confidence intervals. The abbreviated
 card retains both arm values. The index is
 `{"U1:S1":["Mean","number of","recurrent"]}`. The serialized write grows
@@ -163,3 +167,44 @@ No additional treatment or later-stage change is planned.
   card prose the new negative control is an invariant source-only pointer
   with no card or value assignment. It is no longer a demand for a
   card-to-result match. No inference or real inputs in this worktree.
+
+### Revision 2 implementation and synthetic checks
+
+The selector reads only the existing S paths, source view, section and
+text. It looks for literal measurement phrases in numeric excerpts.
+It preserves up to six occurrences per S in source order, including
+repeated interval labels. It stops before the first whole entry that
+would exceed either byte limit. Question and card text contribute to
+overall wire size but cannot supply a phrase or select an endpoint.
+
+Use the same `reconstruct(pre_writer, enabled=False)` and
+`reconstruct(pre_writer, enabled=True)` calls above. For an injected
+request inspect only the user message's `measure_checks` for the pointers.
+For example, `{"S1":["first relapse","HR","95% CI"]}` locates three literal
+phrases without attaching them to any arm, estimate or card. No card ID
+or point value is added to the pointer. The original S text remains the
+only source of meaning.
+
+| Fictional adult result | Revision 1 byte change | Revision 2 byte change |
+|---|---:|---:|
+| Three arms sharing a mean across semicolons | 0 | +538 |
+| Event counts, percentages, hazard ratio and interval | 0 | +535 |
+| People with at least one episode and total events | 0 | +562 |
+| No explicit measurement phrase | 0 | 0 |
+
+The standalone and `--ancestor` commands above still apply. The following
+additional invocation checks the three complex cases against the pinned
+revision 1 selector, both with abbreviated leads and with each source
+copied verbatim into its lead.
+
+```bash
+set -o pipefail
+GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL=file git show 7fbcf70b5f3ab408e033b4903c6f23f7d300446d:medharness/clinical_measure.py | /usr/local/fbcode/platform010/bin/python3.14 -I -S -B tests/clinical_measure_cpu.py --previous
+```
+
+All 15 synthetic tests passed in each mode. A pointer may highlight a
+different outcome in the same source or a phrase that has another meaning.
+The Writer must check scope in the original text. The lexical filter can
+also miss genuine results. These checks establish a request difference
+and exercise delivery with identical scripted replies. They cannot
+establish real activation rates, model behavior or answer quality.
