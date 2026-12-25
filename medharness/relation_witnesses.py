@@ -121,9 +121,9 @@ def request(payload, options, identities):
     return prefix + _FORMAT + example + suffix, dict(payload, witness_options=list(options)), schema
 
 
-def resolve(sentence, options, identities):
+def resolve(sentence, options, identities, *, minimum=3):
     """Called only after schema validation. Resolve exact pairs, never add a side."""
     witnesses = [options[label] for label in sentence['witnesses']]
-    p.require(sentence['outcome'].strip() and len(witnesses) > 2, 'missing relation')
+    p.require(sentence['outcome'].strip() and len(witnesses) >= minimum, 'missing relation')
     p.require(distinct([w['report'] for w in witnesses], identities), 'overlapping reports')
     return witnesses

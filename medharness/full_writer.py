@@ -67,13 +67,13 @@ def project(state):
     return dict(question=state.question, cards=cards, sources=sources), {v: k for k, v in aliases.items()}, excluded
 
 
-def expand(payload, draft, *, relations=None, audit=None):
+def expand(payload, draft, *, relations=None, audit=None, min_witnesses=3):
     paths = {c['id']: c['source_ids'] for c in payload['cards']}
     rows = []
     for position, sentence in enumerate(draft['sentences'], 1):
         if relations is not None and 'witnesses' in sentence:
             from .relation_witnesses import resolve
-            sides = resolve(sentence, *relations)
+            sides = resolve(sentence, *relations, minimum=min_witnesses)
             uses = [side['card'] for side in sides]
             require(all(w['result'] in paths[w['card']] for w in sides), 'result outside card')
             if audit is not None:
@@ -193,15 +193,15 @@ def deliver(harness, state, *, backend=None, shared_write=None):
     try:
         from jsonschema import Draft202012Validator
         arm = {'text_first': 'A', 'uses_first': 'B'}[option['order']]
-        relation_mode = option.get('relation_witnesses', False)
-        require(type(relation_mode) is bool, 'invalid relation switch')
-        bind_summary = option.get('relation_completion', False)
-        require(type(bind_summary) is bool, 'invalid relation completion switch')
-        if relation_mode and bind_summary:
+        switches = ('relation_witnesses', 'relation_completion', 'clinical_governed')
+        require(all(type(option.get(k, False)) is bool for k in switches), 'invalid relation switch')
+        modes = [k for k in switches if option.get(k)]
+        if len(modes) > 1:
             summary['reason'] = 'conflicting_relation_modes'
             return
-        if relation_mode or bind_summary:
-            summary['relation_witnesses' if relation_mode else 'relation_completion'] = dict(positions=[])
+        mode = modes[0] if modes else None
+        if mode:
+            summary[mode] = dict(positions=[])
             if (variant != 'off' or shared_write is not None or arm != 'B'
                     or option.get('revision') != 'preserve_explicit'
                     or any(option.get(k) for k in ('inline', 'inline_card_evidence', 'evidence_menu',
@@ -231,12 +231,20 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             summary['reason'] = 'no_single_report'
             return
         summary['revision'] = option.get('revision', 'original')
-        if relation_mode:
-            from . import relation_witnesses
-            relations = relation_witnesses.index(state, payload, aliases)
-            system, data, schema = relation_witnesses.request(payload, *relations)
-            relation_log = summary['relation_witnesses']
-            relation_log.update(enabled='witness_options' in data, options=relations[0])
+        if mode == 'clinical_governed' and excluded:
+            summary[mode].update(enabled=False, skip='incoming_multi_report')
+            mode = None
+        governed = mode == 'clinical_governed'
+        use_witnesses = mode == 'relation_witnesses' or governed
+        if use_witnesses:
+            if governed:
+                from . import clinical_governed as writer
+            else:
+                from . import relation_witnesses as writer
+            relations = writer.index(state, payload, aliases)
+            system, data, schema = writer.request(payload, *relations)
+            relation_log = summary[mode]
+            relation_log.update(enabled=governed or 'witness_options' in data, options=relations[0])
             draft = ask('write', system, data, schema)
         elif variant == 'off':
             draft = ask('write', instruction(option), payload, protocol.schema(payload, arm))
@@ -251,8 +259,11 @@ def deliver(harness, state, *, backend=None, shared_write=None):
                 summary['pre_complete_diagnostics'] = diagnostics
         summary['field_order'] = [list(s) for s in draft['sentences']]
         phase = 'binding'
-        if relation_mode:
-            rows = expand(payload, draft, relations=relations, audit=relation_log['positions'])
+        if use_witnesses:
+            rows = expand(payload, draft, relations=relations, audit=relation_log['positions'],
+                          min_witnesses=2 if governed else 3)
+            if governed:
+                writer.check(payload, draft, relation_log['positions'])
             by_position = {r['position']: [w['card'] for w in r['sides']] for r in relation_log['positions']}
             summary['uses'] = [by_position[i] if i in by_position else s['uses']
                                for i, s in enumerate(draft['sentences'], 1)]
@@ -266,7 +277,7 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             summary['first_draft'] = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']])
                                       for s in rows]
             plan = None
-            if bind_summary:
+            if mode == 'relation_completion':
                 from . import relation_completion
                 plan = relation_completion.offer(state, payload, aliases, summary['uses'], rows)
                 summary['relation_completion'] = dict(status='off_path' if plan is None else 'offered', plan=plan)
