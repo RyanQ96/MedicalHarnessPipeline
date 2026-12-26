@@ -73,22 +73,32 @@ def _compound_value(phrase):
     return total + cur if seen else None
 
 
-def numbers(text):
+def numbers(text, parts=True):
     """Normalized numeric tokens (for checking that numbers in a claim occur in its evidence).
 
     Spelled-out numbers ("nine months", "twice daily", "One hundred fifty") count as their digits; digit groups
     separated by (thin) spaces ("47 000") also count joined; superscript exponents ("10⁹/L", "10^9/L") are flattened
-    the way abstracts lose them ("109/L")."""
+    the way abstracts lose them ("109/L"). With parts=False a spelled-out compound or digit group counts only as
+    its joined value ('One hundred fifty' -> 150, not also 1, 100 and 50): use it for the side whose numbers must
+    be found, so '150' in the evidence supports 'One hundred fifty' in a claim."""
     text = (text or "").translate(_SUP)
     text = re.sub(r"10\s?\^\s?(\d+)", r"10\1", text)
     text = re.sub(r"(?<![\d.])\.(\d)", r"0.\1", text)  # P = .017 -> 0.017
-    out = {_WORDNUM[m.group(1).lower()] for m in _WORD_RE.finditer(text)}
+    out, joined = set(), []
     for m in _COMPOUND_RE.finditer(text):
         v = _compound_value(m.group())
         if v is not None:
             out.add(str(v))
+            joined.append(m.span())
     for m in _THOUSANDS.finditer(text):
         out.add(str(int(m.group(1) + re.sub(r"\D", "", m.group(2)))))
+        joined.append(m.span())
+    if not parts and joined:
+        chars = list(text)
+        for i, j in joined:
+            chars[i:j] = " " * (j - i)
+        text = "".join(chars)
+    out |= {_WORDNUM[m.group(1).lower()] for m in _WORD_RE.finditer(text)}
     for m in _NUM.finditer(text):
         tok = m.group().replace(" ", "").replace("·", ".").replace(",", "")
         tok = tok.lstrip("+")
@@ -108,7 +118,7 @@ def unsupported_numbers(claim, evidence_text):
     """Numbers stated in the claim that never occur in the evidence (ignores years and 95% CI levels)."""
     ev = numbers(evidence_text)
     bad = []
-    for n in numbers(claim):
+    for n in numbers(claim, parts=False):
         if n in ev or n in ("95", "100", "0", "1", "2"):
             continue
         try:

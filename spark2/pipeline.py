@@ -34,10 +34,13 @@ def _repair_evidence(claim, ev, ctx, units):
             break
         chosen.append(uid)
         remaining -= gain
+    chosen = chosen[:max(0, 4 - len(ev))]  # evidence stays <= 4 without dropping the reader's own ids
     if not chosen:
-        return ev, ctx, sorted(remaining), False
+        return ev, ctx, sorted(flagged), False
+    covered = set().union(*(numbers(units[c]["text"]) for c in chosen))
+    remaining = set(flagged) - covered  # flags reflect only the units actually kept
     order = list(units)
-    new_ev = sorted(set(ev) | set(chosen), key=order.index)[:4]
+    new_ev = sorted(set(ev) | set(chosen), key=order.index)
     new_ctx = [x for x in ctx if x not in new_ev][:3]
     return new_ev, new_ctx, sorted(remaining), True
 
@@ -200,16 +203,30 @@ REGISTRY_PATTERNS = ("{} clinicaltrials gov", "{} study clinicaltrials gov", "{}
                      "{} randomized clinical trial", "{} current controlled trials")
 
 
+_NAME_CONNECTORS = {"and", "of", "the", "in", "for", "on", "with", "to", "a", "trial", "trials", "study", "studies",
+                    "cohort", "investigators", "group", "phase", "program", "programme", "registry", "substudy",
+                    "extension"}
+
+
+def _name_shaped(n):
+    """True for strings a paper would print as a study's name: every word is an acronym, a capitalized word or a
+    number (connectors such as 'trial' or 'of' allowed). Descriptive phrases that merely contain a gene or
+    acronym ('AC3 knockout mice', '2008 CRISPR1 comparison') are not names."""
+    words = re.sub(r"\([^)]*\)", " ", n).replace(",", " ").split()
+    return bool(words) and all(re.search(r"[A-Z0-9]", w) or w.lower() in _NAME_CONNECTORS for w in words)
+
+
 def _study_names(plan, cards=None):
     """Named studies of the question that carry an acronym-like token (EARLY-AF, DAPA-HF, IFM 2009, STOP AF First).
-    Descriptive stand-ins such as '2017 Chinese trial' are not names a paper would print, so they are skipped."""
+    Descriptive stand-ins such as '2017 Chinese trial' or 'AC3 knockout mice' are not names a paper would print,
+    so they are skipped."""
     out = set()
     for e in plan.get("entity_expansions", []):
         n = (e.get("entity") or "").strip()
         if not e.get("named_study") or not n or len(n.split()) > 5:
             continue
         nn = re.sub(r"[^a-z0-9]+", " ", n.lower()).strip()
-        if len(nn) >= 3 and re.search(r"[A-Z]{2,}", n) and nn not in _NAME_STOP:
+        if len(nn) >= 3 and re.search(r"[A-Z]{2,}", n) and nn not in _NAME_STOP and _name_shaped(n):
             out.add(n)
     return out
 
@@ -294,14 +311,29 @@ def _label_names(label):
     return [phrase for _, phrase, toks in _label_chunks(label) if toks]
 
 
+_COLLECTIVE_WORDS = re.compile(r"\b(investigators?|group|committee|consortium|collaborat\w*|trialists?|network|steering|"
+                               r"writing|working|alliance|society|association|council)\b", re.I)
+
+
+def _person_author(a):
+    """PubMed person authors read 'Surname Initials' ('Andrade JG'); collective authors ('KEYNOTE-189
+    Investigators', 'FREEDOM Trial') must not be treated as surnames, or the trial acronym is exempted from
+    validation and the unit that names the trial is never attached."""
+    t = a.split()
+    return (len(t) >= 2 and t[-1].isalpha() and t[-1].isupper() and len(t[-1]) <= 4
+            and not _COLLECTIVE_WORDS.search(a))
+
+
 def _validate_label(study, pk, question_names):
     """Keep only study names whose acronyms the paper itself prints (title or packet units) or the question names;
     a label part with an acronym found nowhere (e.g. a different trial's name) is dropped, and a dropped head is
     replaced by first author + year + design. Returns (study, removed_name_phrases, identity_unit_id, author_year)."""
     label = study.get("label") or ""
-    text = f" {_norm_id(' '.join([pk.get('title') or ''] + [u['text'] for u in pk['units']]))} "
+    authors = pk.get("authors") or []
+    collective = [a for a in authors if not _person_author(a)]  # 'EARLY-AF Investigators', 'FREEDOM Trial'
+    text = f" {_norm_id(' '.join([pk.get('title') or ''] + [u['text'] for u in pk['units']] + collective))} "
     qtext = " ".join(f" {q} " for q in question_names)
-    surnames = [a.split()[0] for a in (pk.get("authors") or []) if a.split()]
+    surnames = [a.split()[0] for a in authors if _person_author(a)]
     chunks = _label_chunks(label, surnames)
     au = (pk.get("authors") or [""])[0].split()
     author_year = " ".join(x for x in [au[0] if au else "", str(pk.get("year") or "")] if x)
