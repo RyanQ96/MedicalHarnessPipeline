@@ -114,7 +114,7 @@ def reread(h, s, key, nodes, need):
         return None
     finding = dict(text=text, result=[sp["id"] for sp in results], context=[sp["id"] for sp in context])
     verifier = LLM(**h.cfg["verifier"])
-    verdict = study_binding.check(verifier, node, finding, s.spans, "policy-" + key)
+    verdict = study_binding.check(verifier, node, finding, s.spans, "policy-" + key, cfg=h.cfg)
     s.events.append(verdict)
     if not verdict["accepted"]:
         repairs = study_binding.correction(h, verifier, node, finding, s.spans, verdict)

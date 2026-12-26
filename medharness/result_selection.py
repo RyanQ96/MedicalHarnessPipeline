@@ -82,7 +82,7 @@ def _span(text, start, end):
     return [start, end, text[start:end]]
 
 
-def _context(text, before, after, directional):
+def _context(text, before, after, directional, middle=""):
     """Isolate one full endpoint and leave any tally for a separate arm check."""
     # A trailing endpoint can follow uncertainty, before the reference marker.
     after = after.strip(_PUNCT)
@@ -91,6 +91,12 @@ def _context(text, before, after, directional):
         after = after[interval.end():].strip(_PUNCT)
         if directional and re.fullmatch(r'p\s*[=<>≤≥]\s*(?:\d+\.)?\d+', after, re.I):
             after = ''
+    if middle:
+        # Exactly one endpoint slot. Never splice across an earlier topic or
+        # a second post-estimate phrase; the latter may only contain uncertainty.
+        if after or _EVENT.search(before) or _TOPIC.search(before):
+            return None
+        after = middle
     if after:
         topic = re.fullmatch(r"for (?:the )?([^,;().]+)", after, re.I)
         if not topic:
@@ -127,7 +133,7 @@ def _context(text, before, after, directional):
         return _span(text, *hit.span()), before
 
 
-def _option(text, *, source):
+def _option(text, *, source, between=False):
     """Find at most one local role window. Never consult the other side."""
     measure = rd._one(rd._RATIO, text)
     if not measure or rd._NEGATIVE.search(text):
@@ -168,6 +174,12 @@ def _option(text, *, source):
         if not role or role.end() > start or text[role.end():start].strip(" ("):
             return None
         start = role.start()
+    middle = ""
+    if between and gap == measure.end():
+        topic = re.fullmatch(r"\s+(for [^,;().]+?)\s+(?:was|is|of)\s+", text[gap:point.start()], re.I)
+        if topic:
+            middle = topic[1]
+            gap += topic.end(1)
     if len(role[0]) > 160 or not re.fullmatch(r"[\s,:=]*(?:(?:was|is|of)\s+)?", text[gap:point.start()], re.I):
         return None
     # A parenthesized contrast has a local right boundary. Keep the entire
@@ -179,7 +191,7 @@ def _option(text, *, source):
             suffix = text[close + 1:].strip(' .')
             if not suffix or suffix.startswith(';'):
                 end = close
-    context = _context(text, text[:start], text[tail:end], start < measure.start())
+    context = _context(text, text[:start], text[tail:end], start < measure.start(), middle)
     if not context:
         return None
     endpoint, listing = context
@@ -188,14 +200,14 @@ def _option(text, *, source):
     return _Option(window, role.groupdict().get("num", ""), role["ref"], listing)
 
 
-def _options(payload):
+def _options(payload, *, between=False):
     sources, claims = {}, {}
     for line in payload["result_lines"]:
-        option = _option(payload["evidence"][line - 1], source=True)
+        option = _option(payload["evidence"][line - 1], source=True, between=between)
         if option:
             option.window["line"] = line
             sources[f"S{line}"] = option
-    claim = _option(payload["claim"], source=False)
+    claim = _option(payload["claim"], source=False, between=between)
     if claim:
         claims["C1"] = claim
     return sources, claims
@@ -245,6 +257,17 @@ def _intact(menu, options):
         for window in menu.values())
 
 
+def _source_proven(source, evidence):
+    """Reject ambiguous definitions or tallies before consulting the claim."""
+    arms = (source.numerator.casefold(), source.reference.casefold())
+    endpoint = source.window["endpoint_context"][2].casefold()
+    citations = "\n".join(evidence)
+    definitions = [rd._names(name, citations) for name in (*arms, endpoint)]
+    descriptors = [[word if word in ("arm", "group") else None for word in name.split()] for name in arms]
+    return (all(definitions) and not definitions[0] & definitions[1] and endpoint not in arms
+            and descriptors[0] == descriptors[1] and _listing(source.listing, arms))
+
+
 def validate(payload, response):
     """Rebuild pointers from the original request. Return orientation only."""
     compare_endpoint = _needs_comparison(payload)
@@ -271,7 +294,13 @@ def validate(payload, response):
     if (not source or not claim or not _intact(payload["source_options"], sources)
             or not _intact(payload["claim_options"], claims)):
         return "unresolved"
-    src, num, ref, listing = source
+    bound = _compare(sources, source, claim, evidence, compare_endpoint)
+    return response["orientation"] if bound == "match" else bound
+
+
+def _compare(sources, source, claim, evidence, compare_endpoint):
+    """Compare locally bound roles only after the caller's semantic checks."""
+    src, num, ref, _ = source
     cand, other, asserted, earlier = claim
     arms = (num.casefold(), ref.casefold())
     endpoint = src["endpoint_context"][2].casefold()
@@ -291,15 +320,8 @@ def validate(payload, response):
                    for k in ("measure", "estimate"))):
         return "unresolved"
 
-    # Reject ambiguous definitions. Never use an alias to complete a label.
-    citations = "\n".join(evidence)
-    definitions = [rd._names(name, citations) for name in (*arms, endpoint)]
-    descriptors = [[word if word in ("arm", "group") else None for word in name.split()] for name in arms]
-    if (not all(definitions) or definitions[0] & definitions[1] or endpoint in arms
-            or descriptors[0] != descriptors[1] or asserted.casefold() not in arms
+    if (not _source_proven(source, evidence) or asserted.casefold() not in arms
             or (other and (other.casefold() not in arms or other.casefold() == asserted.casefold()))
-            or not _listing(listing, arms) or not _listing(earlier, arms)):
+            or not _listing(earlier, arms)):
         return "unresolved"
-    if asserted.casefold() == arms[0] or response["orientation"] == "contradiction":
-        return "contradiction"
-    return response["orientation"]
+    return "contradiction" if asserted.casefold() == arms[0] else "match"

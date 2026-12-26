@@ -1,5 +1,25 @@
 # Reconsider ratio orientation
 
+## Independent opt-in at the first study check
+
+Set **both** `cfg["study_binding"]["question_conditioned"]` and `cfg["study_binding"]["direction_selection"]` to literal `True`. This is separate from Reconsider below. Graph proposals and repairs go through the same `study_binding.check(..., cfg=cfg)`; callers omitting `cfg` retain the original behavior. No extra call or retry budget. For a frozen proposal:
+
+```python
+from medharness import study_binding as sb, study_direction as sd
+
+result, context, flags = sb.witness(node, row, spans)
+if not flags:
+    args = row["text"], result, context
+    system, payload, schema, limit = sb.check_request(cfg, *args)
+    _, route = sd.prepare(cfg, *args)  # text-free code; only "targeted" changes the request
+    if route == "targeted":
+        orientation = sd.validate(payload, response, *args)  # use {} on error/truncation
+```
+
+Only one independently bound result option and a trailing reference-only claim with the same measure and point estimate route. An endpoint can follow the estimate or intervene before `was/is/of` and the estimate. No menu, ambiguous source, different ratio or unsupported syntax means **native verification, not proof**. Native calls keep context first. Targeted calls keep every excerpt in candidate order (results first); `S<n>` indexes this evidence, `C1` addresses the claim. Role choices are unlabelled `ID@start` occurrences, not group identities. The three selections (`source_numerator`, `source_reference`, `claim_reference`) must resolve inside their exact role windows; earlier mentions and `unknown` cannot clear. Select `source_id` and `claim_id` as well. There is no orientation vote.
+
+Only a recomputed match with literal `same_observation=true`, any required `endpoint_equivalent=true`, whole-claim `supported=true`, string `reason`, and intact guards/links can pass. Malformed replies do not retry generically. Ordinary correction may propose a revision on the original results; it receives a fresh check. The event adds `orientation` and, when resolved, `orientation_span`. Semantic equivalence and support still depend on one verifier. `tests/test_study_direction.py` exercises synthetic device reports only.
+
 ## Hypothesis and scope
 
 A generic citation check can overlook a reversed ratio even if every number appears in the excerpts. Asking for the report's ordered arms before the candidate's ordered arms in the same check may expose that mismatch. A mistaken scope objection should still allow a supported recovery. These are hypotheses for coordinator testing. Only scripted behavior was checked here.

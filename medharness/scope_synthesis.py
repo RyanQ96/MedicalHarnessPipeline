@@ -194,7 +194,7 @@ def prepare(h, s):
         verifier = LLM(**h.cfg["verifier"])
         with ThreadPoolExecutor(3) as pool:
             s.events.extend(pool.map(lambda cid: study_binding.check(
-                verifier, *options[cid], s.spans, cid), ids))
+                verifier, *options[cid], s.spans, cid, cfg=h.cfg), ids))
     candidates = eligible_candidates(s, constraint.accepts)
     info = {key: metadata(s, key, nodes) for r in candidates.values() for key in keys(s, r)}
     options = {i: dict(finding=r["text"], reports=keys(s, r)) for i, r in candidates.items()}
