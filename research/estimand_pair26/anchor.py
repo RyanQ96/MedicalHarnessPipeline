@@ -5,7 +5,7 @@ from types import MappingProxyType
 from medharness import _writer_contract as wc
 from medharness import intervals, reader, report_reader, result_direction as rd
 from research.context_witness26.provenance import Refusal, only, project, require
-from research.estimand_guard26.review import _literal, _quantities
+from research.estimand_guard26.review import _endpoint_anchor, _literal, _quantities
 from research.estimand_proof26 import prepare as inventory
 from research.estimand_proof26.review import _estimate
 
@@ -46,6 +46,61 @@ def _frame(text, obs, insert=""):
     return match["lead"], endpoint
 
 
+def _paired_groups(source, card, draft, current, obs, insert):
+    """Additional comparison-only route for a result expanded into separate arm counts.
+
+    Match both original arm labels and rates, but do not infer direction from them.
+    Require a single endpoint group before the two rates, also present in both
+    Writer versions, whose sole change is an explicit arm comparison at the end.
+    The order and interpretation still require independent semantic verification.
+    """
+    require(obs['measure'] and obs['interval'], 'not an interval estimate')
+    require(draft.endswith('.') and current.startswith(draft[:-1] + ' '), 'not a completion')
+    for text, counting in ((source, insert), (card, insert), (draft, ''), (current, '')):
+        require(_estimate(text) == obs and _COUNT.findall(text) == counting.split()
+                and not rd._NEGATIVE.search(text), 'estimate or qualifier drift')
+    groups = re.compile(r'\b(?:in|of) the ([\w-]+) group\b')
+    names = groups.findall(source)
+    require(len(names) == 2 and names == groups.findall(card) and len(set(names)) == 2,
+            'arm labels')
+    left, right = (re.escape(n) for n in names)
+    require(re.fullmatch(rf'for {left} (?:versus|compared with|compared to) {right}\.',
+                         current[len(draft):]), 'unordered or different arms')
+    for name in names:
+        for text in (source, card, current):
+            _literal(name, text)
+        require(name not in draft, 'arm in earlier clause')
+    expected = _quantities(obs['point'] + ' ' + obs['interval'])
+    require(_quantities(draft) == _quantities(current) == expected, 'other Writer numbers')
+    rates = []
+    for text in (source, card):
+        arms = list(groups.finditer(text))
+        pair = []
+        for start, end in [(0, arms[0].start()), (arms[0].end(), arms[1].start())]:
+            nums = _quantities(text[start:end])
+            require(len(nums) in (1, 2) and nums[-1][2] == '%' and
+                    (len(nums) == 1 or not nums[0][2]), 'group quantities')
+            pair.append(nums[-1])
+        require(_quantities(text[arms[-1].end():]) == expected, 'unrelated quantities')
+        rates.append(pair)
+    require(rates[0] == rates[1], 'arm rates')
+    # Exact full words, no stem matching. Source/card may call the component an event.
+    pattern = re.escape(insert) + r'([a-zA-Z]+(?: [a-zA-Z]+){2,8}?) event\b'
+    endpoint = only(re.findall(pattern, source), 'event head')
+    require(re.findall(pattern, card) == [endpoint] and not rd._CONTRAST.search(endpoint),
+            'different endpoint')
+    require(_literal(endpoint, draft) == _literal(endpoint, current), 'draft drift')
+    head = draft.split(endpoint, 1)[1].split(obs['point'], 1)[0]
+    require(re.fullmatch(r' (?:event|endpoint|component)(?: alone)? (?:was|is) ', head),
+            'different endpoint scope')
+    require(not re.search(r'\b(?:and|or|but|except|excluding|whereas|plus)\b|[;/&+]', draft, re.I),
+            'compound Writer observation')
+    start = _literal(endpoint, current)
+    new = current[:start] + insert + current[start:]
+    _endpoint_anchor([source, card], new, start, {'role': 'endpoint', 'phrase': insert.strip()}, obs)
+    return start, new
+
+
 def _option(state, item, positions, expanded, sources):
     proof = item["proof"]
     require(proof["identity"] == "named_map" and not item["flags"], "unsafe target")
@@ -58,17 +113,20 @@ def _option(state, item, positions, expanded, sources):
     require(modifier in RULES, "nonliteral modifier")
     insert = modifier + " "
     draft, old = item["first_draft"]["text"], item["candidate"]["text"]
-    frame = _frame(result["text"], obs, insert)
-    require(frame == _frame(proof["card"], obs, insert) == _frame(draft, obs) == _frame(old, obs),
-            "different observation")
+    try:
+        frame = _frame(result["text"], obs, insert)
+        require(frame == _frame(proof["card"], obs, insert) == _frame(draft, obs) == _frame(old, obs),
+                "different observation")
+        start = _literal(frame[1], old)
+        new = old[:start] + insert + old[start:]
+        require(_frame(new, obs, insert) == frame, "insertion drift")
+    except Refusal:
+        start, new = _paired_groups(result['text'], proof['card'], draft, old, obs, insert)
     for other in positions:
         if other["position"] != pos:
             require(not any(reader._exact(obs["point"], other[k]["text"])
                             for k in ("first_draft", "candidate")), "repeated point")
 
-    start = _literal(frame[1], old)
-    new = old[:start] + insert + old[start:]
-    require(_frame(new, obs, insert) == frame, "insertion drift")
     direct = [state.spans[result["id"]]]
     context = [state.spans[s["id"]] for s in proof["context"]]
     for text in (draft, old, new):
