@@ -12,7 +12,34 @@ The last scope pool must contain the eligible ID. Both successful decisions in t
 
 Routing also requires a ratio and an apparent role assertion in the claim. A named reference, an effect-bound contrast or a direct directional comparison can trigger the audit. A bare ratio or preceding list of arm values alone keeps the original request. Routing is deliberately separate from validation so a disputed but insufficiently supported assertion cannot clear when its role witnesses are missing.
 
-## Pure replay
+## Optional ID selection
+
+Set `cfg["reconsider"]["result_selection"] = True` **in addition** to the two switches above. On exactly the disputed path above, this replaces the copied fields with two choices in the same 1,536-token `recheck_source` call. Missing, false or non-boolean values preserve the original request. An empty menu still goes through selection and cannot clear the dispute.
+
+Use the frozen state just before the call. The request builder and validator are pure. This example assumes the fictional `EVENTS` and `LATE` pair in `tests/test_result_direction.py`, with the result first.
+
+```python
+from medharness import reconsider, result_selection
+
+pool = next(e for e in reversed(s.events) if e["stage"] == "scope_pool")
+row = reconsider.with_title(s, pool["candidates"][cid])
+system, payload, schema, limit = reconsider.source_request(cfg, s, row, check_id=cid)
+assert "source_options" in payload
+response = dict(source_id="S1", claim_id="C1", same_observation=True,
+                orientation="match", supported=True, reason="")
+direction = result_selection.validate(payload, response)
+if direction == "match":
+    line = payload["source_options"][response["source_id"]]["line"]
+    result_id = row["spans"][line - 1]
+```
+
+- The payload keeps intact `evidence`, `result_lines` and `claim`. Each menu maps IDs to verbatim `role`, `endpoint_context`, `measure` and `estimate` windows. Each triple is `[start, end, text]` with zero-based, end-exclusive Python string offsets in the original evidence line or claim. Source options also carry the one-based `line`. Only verified result positions can supply a source option.
+- All six response keys above are required and closed to extras. Choose each ID from its own menu or `"none"`. Both booleans must be explicit. Decide observation identity independently of order. Use `"match"`, `"contradiction"` or `"unresolved"` for orientation. The ordinary whole-claim check retains `supported` and string `reason`. Serialize the payload with `json.dumps(payload, ensure_ascii=False)` and pass `{}` on failure or truncation.
+- Validation rebuilds the menus from the original request. Keep that request as the trusted input. No response field supplies text, coordinates or citation history. The return value is orientation alone. A reversal blocks a match even with the scripted response above. Approval also requires whole-claim support, guard, date, scope on that result line and the existing novelty and confirmation checks.
+
+The menu allows at most one option per result line (up to four) and one for the claim. It covers local measure-bound pairs, directional comparisons and a trailing explicit reference in the claim. Earlier tallies cannot supply roles. Labels are single names optionally marked by group or arm. Case and an optional definite article can vary. Aliases, uncertain subjects, competing same-endpoint options, multiple ratios, unsupported intervals, longer labels and paraphrased endpoints can cause abstention. Both selections share one completion. Semantic identity and whole-claim entailment still require verifier judgment. Only neutral scripted checks were run.
+
+## Legacy pure replay
 
 Use the state immediately before the selected candidate's source call. Use the actual selected pool ID, not an ID inferred from the later answer. With the existing harness imports available, the following requires no client or state mutation.
 
@@ -30,7 +57,7 @@ if "result_lines" in payload:
 
 Here `response` is a scripted or independently obtained response to **that exact request**. Use an empty dict on error or truncation, as the existing call wrapper does. Earlier response formats fail closed on this path. Serialize the user message with `json.dumps(payload, ensure_ascii=False)`. Omitting `check_id` always yields the original call. The standalone stdlib-only `result_direction.prepare(events, spans, cid, row)` takes the already title-augmented row and assumes the two switches and CHECK action have been verified. It returns the same audited payload or `None` for an unaffected request.
 
-## Audited request and response
+## Legacy audited request and response
 
 The disputed `recheck_source` uses `study_binding._VERIFY + result_direction.INSTRUCTION` and the existing 1,536-token cap. The user payload contains `evidence` in citation order, `result_lines` (1-based positions), then `claim`.
 
@@ -63,7 +90,7 @@ for ref, expected in [("Group Y", "match"), ("Group X", "contradiction")]:
 
 Every shown response key is required. No extra keys are accepted. Only `source` has an integer `line`. The remaining fields on both sides are strings except for boolean `single_result`. The basis is `ordered`, `directional`, `reference` or `unresolved`. Top-level `same_observation` and `supported` are booleans, `reason` is a string and `orientation` is `match`, `contradiction` or `unresolved`.
 
-## What is checked
+## Legacy checks
 
 1. The verifier assigns source roles first, then extracts the roles actually asserted in the claim. Each side must describe one two-arm result. The separate `same_observation` decision compares endpoint, analysis, population, groups and timing independently of orientation.
 2. Each short `quote` must select a unique continuous fragment on its own original line or claim, including the role cue and each asserted label once. The validator checks the original text for negation, the endpoint, a single ratio measure and its point estimate. It checks positions around the comparison or reference marker. The listing above cannot witness either role. Both source roles are mandatory. Only a reference-only candidate uses an empty numerator.

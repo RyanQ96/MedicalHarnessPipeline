@@ -2,7 +2,7 @@
 import re
 import time
 
-from . import question_scope, report_reader, result_direction, scope_synthesis as synth, study_binding
+from . import question_scope, report_reader, result_direction, result_selection, scope_synthesis as synth, study_binding
 from .llm import LLM
 
 STOP, CHECK, WRITE = "STOP", "RECHECK_VERIFIER", "REWRITE"
@@ -68,6 +68,10 @@ def source_request(cfg, s, row, *, check_id=None):
             and (cfg.get("study_binding") or {}).get("question_conditioned") is True):
         payload = result_direction.prepare(s.events, s.spans, check_id, row)
         if payload is not None:
+            if cfg["reconsider"].get("result_selection") is True:
+                payload = result_selection.prepare(payload)
+                return (study_binding._VERIFY + result_selection.INSTRUCTION, payload,
+                        result_selection.schema(report_reader._CHECK_SCHEMA, payload), 1536)
             return (study_binding._VERIFY + result_direction.INSTRUCTION, payload,
                     result_direction.schema(report_reader._CHECK_SCHEMA), 1536)
     return (study_binding._VERIFY, dict(claim=row["text"], evidence=cited(s, row)),
@@ -102,10 +106,13 @@ def verify(h, s, row, *, check_id=None):
     supported = support.get("supported") is True and not flags
     audit = {}
     if "result_lines" in payload:
-        direction = result_direction.validate(payload, support)
+        selection = "source_options" in payload
+        validator = result_selection if selection else result_direction
+        direction = validator.validate(payload, support)
         audit["orientation"] = direction
         if direction == "match":
-            source_line = support["source"]["line"]
+            source_line = (payload["source_options"][support["source_id"]]["line"] if selection
+                           else support["source"]["line"])
             audit["orientation_span"] = row["spans"][source_line - 1]
             supported = supported and linked and line == source_line
         else:

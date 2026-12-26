@@ -12,7 +12,7 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     sys.modules["tantivy"] = ModuleType("tantivy")
 
-from medharness import reconsider as rc, result_direction as rd
+from medharness import reconsider as rc, result_direction as rd, result_selection as rs
 from medharness.pipeline import State
 
 
@@ -567,6 +567,215 @@ class DirectionTest(unittest.TestCase):
             return calls, s.answer, s.evidence
 
         self.assertEqual(run_write(False), run_write(True))
+
+
+def selected(f):
+    f[0]["reconsider"]["result_selection"] = True
+    return f
+
+
+def pick(source_id="S1", claim_id="C1", **changes):
+    return dict(dict(source_id=source_id, claim_id=claim_id, same_observation=True,
+                     orientation="match", supported=True, reason=""), **changes)
+
+
+EVENTS = ("Among 30 in the Cedar group and 34 in the Maple group, "
+          "12 events of interruption or loss occurred; the rate was 20% higher "
+          "in the Cedar group than in the Maple group (rate ratio, 1.2; 95% CI, 1.1–1.3).")
+LATE = ("The Cedar group and the Maple group had a rate ratio of 1.2 "
+        "(95% CI, 1.1–1.3) for interruption or loss with the Maple group as the reference.")
+
+
+class SelectionTest(unittest.TestCase):
+    def test_independent_windows_and_schema(self):
+        f = selected(fixture(LATE, [EVENTS]))
+        before = copy.deepcopy(f)
+        system, data, schema, cap = request(f)
+        self.assertEqual(f, before)
+        self.assertEqual(cap, 1536)
+        self.assertTrue(system.startswith(rc.study_binding._VERIFY))
+        self.assertEqual(data["evidence"], rc.cited(f[1], f[2]))
+        self.assertEqual(data["claim"], LATE)
+        self.assertEqual(schema["required"], list(pick()))
+        self.assertFalse(schema["additionalProperties"])
+        self.assertEqual(schema["properties"]["source_id"]["enum"], ["S1", "none"])
+        self.assertEqual(schema["properties"]["claim_id"]["enum"], ["C1", "none"])
+        for private in ("OLD ANSWER", "PRIVATE", "Wrong subset", f[1].question):
+            self.assertNotIn(private, json.dumps(request(f)))
+        for text, option, phrase in [
+                (EVENTS, data["source_options"]["S1"], "higher in the Cedar group than in the Maple group"),
+                (LATE, data["claim_options"]["C1"], "the Maple group as the reference")]:
+            self.assertEqual(option["role"][2], phrase)
+            self.assertEqual(option["endpoint_context"][2], "interruption or loss")
+            self.assertEqual(option["estimate"][2], "1.2")
+            self.assertEqual(option["measure"][2], "rate ratio")
+            for field in ("role", "endpoint_context", "measure", "estimate"):
+                start, end, fragment = option[field]
+                self.assertEqual(text[start:end], fragment)
+        for change in [LATE.replace("with the Maple", "with the Cedar"), sentence()]:
+            other = request(selected(fixture(change, [EVENTS])))[1]
+            self.assertEqual(data["source_options"], other["source_options"])
+        other = request(selected(fixture(LATE, [REPORT])))[1]
+        self.assertEqual(data["claim_options"], other["claim_options"])
+        self.assertEqual(request(f), request(selected(fixture(LATE, [EVENTS], reason="Not reversed"))))
+
+    def test_native_pairs(self):
+        for good, inverse in [
+                (fixture(LATE, [EVENTS]), fixture(LATE.replace("with the Maple", "with the Cedar"), [EVENTS])),
+                (reference_case("Group Y")[0], reference_case("Group X")[0]),
+                (rich_case("Group Y")[0], rich_case("Group X")[0]),
+                (fixture(), fixture(sentence("Silver", "Copper")))]:
+            for f, expected in [(good, "match"), (inverse, "contradiction")]:
+                selected(f)
+                args = request(f)
+                old = copy.deepcopy((f[1].answer, f[1].evidence))
+                calls = replay(f, pick())
+                self.assertEqual(calls[0][0][0]["content"], args[0])
+                self.assertEqual(json.loads(calls[0][0][1]["content"]), args[1])
+                self.assertEqual(calls[0][1:], args[2:])
+                event, = [e for e in f[1].events if e["stage"] == "reconsider_verdict"]
+                self.assertEqual(event["orientation"], expected)
+                if expected == "match":
+                    self.assertEqual(len(calls), 4)
+                    self.assertEqual(event["orientation_span"], "line0")
+                    self.assertEqual(f[1].answer[-1], f[2])
+                else:
+                    self.assertEqual(len(calls), 2)
+                    self.assertEqual((f[1].answer, f[1].evidence), old)
+
+    def test_local_roles_ignore_listing_order(self):
+        for predicate in ("occurred", "were reported", "were recorded", "were observed"):
+            source = EVENTS.replace("occurred", predicate).replace("events of", "events of the")
+            source = source.replace("30 in the Cedar group and 34 in the Maple group",
+                                    "34 in the Maple group and 30 in the Cedar group")
+            for claim in [LATE, LATE.replace("the ", ""), LATE.replace("as the", "as")]:
+                f = selected(fixture(claim, [source]))
+                self.assertEqual(rs.validate(request(f)[1], pick()), "match")
+        claim = "The output rate ratio was 1.4 with Group Y as the reference."
+        self.assertEqual(rs.validate(request(selected(fixture(claim, [REPORT])))[1], pick()), "match")
+        source = ("Among 60 units in Arm N and 40 units in Arm M, 7 episodes of downtime were observed; "
+                  "the incidence was 10% lower for Arm M than for Arm N (risk ratio, 0.90).")
+        for arm, expected in [("N", "match"), ("M", "contradiction")]:
+            claim = f"The downtime risk ratio was 0.90, using Arm {arm} as reference."
+            self.assertEqual(rs.validate(request(selected(fixture(claim, [source])))[1], pick()), expected)
+
+    def test_unsafe_bindings_stay_on_selection(self):
+        sources = [EVENTS.replace(a, b) for a, b in [
+            ("occurred", "did not occur"), ("occurred", "occurred in a subset"),
+            ("occurred", "occurred; the other endpoint"),
+            ("the rate", "the rate of delay"), ("the rate", "the delay"),
+            ("the rate", "the rate of risk"), ("the rate", "the rate in 3"),
+            ("the rate", "the rate was 20%. It"),
+            ("the rate", "the rate was lower in the Maple group than in the Cedar group; the rate"),
+            ("the Maple group (", "the Maple group alone ("),
+            ("Cedar group than", "Cedar group extended than"),
+            ("interruption or loss", "loss"), ("1.2;", "1.25;"),
+            ("rate ratio", "risk ratio"), ("30 in the Cedar", "30 in the Oak")]]
+        sources += [EVENTS + " " + EVENTS, "The rate ratio was 1.2.",
+                    "The Cedar group was preferred to the Maple group. The rate ratio was 1.2.",
+                    "The medians were 30 and 34 in the Cedar group and Maple group (rate ratio 1.2)."]
+        claims = [LATE.replace(a, b) for a, b in [
+            ("with the Maple", "with the Pine"), ("with the Maple group", "with Maple"),
+            ("with the Maple", "not with the Maple"), ("The Cedar", "The Pine"),
+            ("Maple group as", "Maple group alone as"), ("with the Maple group", "with the group"),
+            ("with the Maple group", "with"), ("as the reference", "as the reference or Cedar group"),
+            ("for interruption or loss", "for loss"), ("for interruption", "for delay, for interruption"),
+            ("for interruption", "for interruption or loss; for interruption"),
+            ("1.2 ", "1.1 "), ("with the Maple", "with Cedar group as reference and the Maple")]]
+        for source, claim in [(s, LATE) for s in sources] + [(EVENTS, c) for c in claims]:
+            with self.subTest(source=source, claim=claim):
+                f = selected(fixture(claim, [source]))
+                payload = request(f)[1]
+                self.assertIn("source_options", payload)
+                self.assertEqual(rs.validate(payload, pick()), "unresolved")
+                self.assertEqual(len(replay(f, pick())), 2)
+                self.assertFalse(f[1].events[-1]["accept"])
+
+    def test_no_implicit_or_incomplete_names(self):
+        for arm in ["unknown", "the other", "Copper group", "Silver", "Group", "Copper or Tin"]:
+            claim = "The output ratio was 0.82 with Silver as reference."
+            f = selected(fixture(claim, [sentence(first=arm)]))
+            self.assertEqual(rs.validate(request(f)[1], pick()), "unresolved", arm)
+        context = ["Copper (C) and Silver (S) were tested.", "Carbon (C) was also measured."]
+        f = selected(fixture(sentence("C", "S"), [sentence("C", "S")], context))
+        self.assertEqual(rs.validate(request(f)[1], pick()), "unresolved")
+
+    def test_result_only_and_scope_link(self):
+        other = EVENTS.replace("interruption or loss", "delay")
+        f = selected(fixture(LATE, [other, EVENTS], [EVENTS]))
+        payload = request(f)[1]
+        self.assertEqual(list(payload["source_options"]), ["S1", "S2"])
+        for bad in ("S1", "S3", "S4", "C1", "none"):
+            self.assertEqual(rs.validate(payload, pick(bad)), "unresolved")
+        self.assertEqual(rs.validate(payload, pick("S2")), "match")
+        self.assertEqual(len(replay(copy.deepcopy(f), pick("S2"), line=1)), 2)
+        self.assertEqual(len(replay(f, pick("S2"), line=2)), 4)
+        self.assertEqual(f[1].events[-2]["orientation_span"], "line1")
+        duplicate = selected(fixture(LATE, [EVENTS, EVENTS]))
+        self.assertEqual(rs.validate(request(duplicate)[1], pick()), "unresolved")
+        for change in [dict(result_ids=[]), dict(result_ids=["line1"]), dict(accepted=False)]:
+            f = selected(fixture(LATE, [EVENTS], [EVENTS]))
+            f[1].events[1].update(change)
+            self.assertEqual(request(f)[1]["source_options"], {})
+            self.assertEqual(len(replay(f, dict(supported=True, reason=""))), 2)
+
+    def test_tampering(self):
+        f = selected(fixture(LATE, [EVENTS]))
+        for field, value in [("line", 2), ("line", True), ("role", [0, 5, EVENTS[:5]]),
+                             ("estimate", [0, 1, "1.2"]), ("measure", None)]:
+            payload = request(f)[1]
+            payload["source_options"]["S1"][field] = value
+            self.assertEqual(rs.validate(payload, pick()), "unresolved")
+        payload = request(f)[1]
+        start = LATE.index("Maple group")
+        payload["claim_options"]["C1"]["role"] = [start, start + 11, "Maple group"]
+        self.assertEqual(rs.validate(payload, pick()), "unresolved")
+        for value in [None, [], [True], [0], [2], [1, 1]]:
+            self.assertEqual(rs.validate(dict(request(f)[1], result_lines=value), pick()), "unresolved")
+
+    def test_explicit_semantics_and_other_gates(self):
+        for out in [None, {}, witness(), pick(True), pick(1), pick([]), pick("S0"), pick("S1", "S1"),
+                    pick(claim_id="none"), pick(reason=None), pick(quote=EVENTS), pick(supported=1),
+                    pick(same_observation=1), pick(same_observation=False), pick(orientation="yes"),
+                    pick(orientation="unresolved"), pick(orientation="contradiction"), pick(supported=False),
+                    RuntimeError("offline")] + [{k: v for k, v in pick().items() if k != field} for field in pick()]:
+            self.assertEqual(len(replay(selected(fixture()), out)), 2, out)
+        for options, count in [(dict(finish="length"), 2), (dict(line=0), 2),
+                               (dict(decision="duplicate"), 3), (dict(compatible=False), 4)]:
+            f = selected(fixture())
+            old = copy.deepcopy((f[1].answer, f[1].evidence))
+            self.assertEqual(len(replay(f, pick(), **options)), count)
+            self.assertEqual((f[1].answer, f[1].evidence), old)
+        with patch.object(rc.report_reader, "guard", return_value=["issue"]):
+            self.assertEqual(len(replay(selected(fixture()), pick())), 2)
+
+    def test_size_and_off_path(self):
+        lines = [sentence(endpoint="output" + str(i)).ljust(1600) for i in range(4)]
+        f = selected(fixture(lines[0][:620], lines, ["setting".ljust(800 - len("Device measurements"))]))
+        _, data, schema, cap = request(f)
+        self.assertEqual(sum(map(len, data["evidence"])), 7200)
+        self.assertEqual(len(data["claim"]), 620)
+        self.assertEqual(len(data["source_options"]), 4)
+        self.assertEqual(len(data["claim_options"]), 1)
+        self.assertEqual(cap, 1536)
+        self.assertEqual(json.loads(json.dumps(schema)), schema)
+        padded = sentence().replace(" versus ", " " * 250 + "versus ")
+        self.assertEqual(request(selected(fixture(results=[padded])))[1]["source_options"], {})
+        for flag in (False, None, "true", 1):
+            f = fixture()
+            f[0]["reconsider"]["result_selection"] = flag
+            self.assertEqual(request(f), request(fixture()))
+            self.assertEqual(replay(f, witness()), replay(fixture(), witness()))
+        plain = fixture()
+        plain[0]["reconsider"]["result_direction"] = False
+        off = fixture()
+        off[0]["study_binding"]["question_conditioned"] = False
+        for f in (plain, off, fixture(reason="Wrong time"), fixture("The output ratio was 0.82.")):
+            variant = selected(copy.deepcopy(f))
+            self.assertEqual(request(f), request(variant))
+            self.assertEqual(replay(f, pick()), replay(variant, pick()))
+        self.assertEqual(rc.source_request(*selected(fixture())), rc.source_request(*fixture()))
+        self.assertEqual(replay(selected(fixture()), pick())[1:], replay(fixture(), witness())[1:])
 
 
 if __name__ == "__main__":
