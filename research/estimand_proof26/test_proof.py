@@ -90,6 +90,27 @@ class Proof(unittest.TestCase):
         self.assertEqual(out["status"], "abstain", out)
         self.assertIn("reason", out["positions"][0])
 
+    def test_direct_registration_unquoted_not_an_identity(self):
+        for reg in ("This trial was registered at ClinicalTrials.gov, identifier NCT00000000.",
+                    "This study is registered with ClinicalTrials.gov, number NCT00000000.",
+                    "(ClinicalTrials.gov registry: NCT00000000)."):
+            for origin in ("P", "U"):
+                s, w = example(origin, name="", registration=reg)
+                proof = self.proof(s, w)
+                self.assertEqual(proof["identity"], "unknown")
+                self.assertNotIn("NCT", str(proof))
+                self.assertEqual([r["id"] for r in proof["result"] + proof["context"]],
+                                 w["candidate"][0]["spans"])
+
+    def test_indirect_negated_and_wrong_registry(self):
+        for reg in ("That trial was registered with ClinicalTrials.gov, number NCT00000000.",
+                    "This trial was not registered at ClinicalTrials.gov, number NCT00000000.",
+                    "This study is registered with ClinicalTrials.gov, number ISRCTN00000000.",
+                    "This study is registered with ClinicalTrials.gov, number NCT00000000, in error.",
+                    "This study is registered with ClinicalTrials.gov, number NCT00000000 or NCT00000001.",
+                    "ClinicalTrials.gov registry: ISRCTN00000000."):
+            self.closed(*example("U", name="", registration=reg))
+
     def test_selected_addresses_and_ordered_roles(self):
         for kind, second, cid in (("P", False, "P1R1"), ("P", True, "P2R2"),
                                   ("U", False, "U0R0"), ("U", True, "U1R1")):

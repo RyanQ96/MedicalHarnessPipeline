@@ -26,7 +26,7 @@ assert "per-protocol" in proof["context"][1]["text"]
 - 投影有效时按原序列出所有位置、原句、uses、flags 和可选初稿。每项有 `proof` 或弃权 `reason`。至少一项有证据时为 `ready`，否则为 `abstain`。只处理该句恰用一张卡的情形。位置和事件号均从 1 开始，事件可用 `state.events[n-1]` 核对。
 - `proof` 保留原卡位置与原文、报告键、检查阶段和事件指针。按原序分别列出 `result`、`context`，两者相接恰为原引文路径。只有结果能提供 `effect_id`。分析集可写在已引上下文中。程序不提取、补全或判定限定词。
 - `study_check` 要求唯一未修订的成功检查、原生 `study_pick` 顺序与图中原 finding 一致，重放 witness 和已有方向检查。`study_binding.bind` 的 P 两个序号从 1 开始。`scope_synthesis.prepare` 的 U 两个序号从 0 开始，要求 `scope_selection.papers` 与 `scope_pool.new_reports` 完全一致，先按全名单编号，再考虑已读、已核状态。Writer 卡号另计。`report_check` 单独重放读取后、建图前的直接检查，依赖事件中明示的结果和上下文，不赋予图选择编号。
-- 两条路径都核验唯一读取窗口和原生图。具名图仅标记 `named_map`。匿名图只在原报告中有唯一、完整且在读窗内的注册声明时允许，身份仍为 `unknown`。仅支持部分 NCT 和 ISRCTN 声明。标题、完整摘要及匿名报告中已有的其他段落可否决冲突。未引注册行不会出现在证据里。没有跨报告链接入口。
+- 两条路径都核验唯一读取窗口和原生图。具名图仅标记 `named_map`。匿名图只在原报告中有唯一、完整且在读窗内的注册声明时允许，身份仍为 `unknown`。仅支持部分 NCT 和 ISRCTN 声明。也接受整句、明确主语为本研究的注册声明，和完整的 ClinicalTrials.gov registry 标签；注册库与编号必须一致，不能有否定或其他归属。标题、完整摘要及匿名报告中已有的其他段落可否决冲突。未引注册行不会出现在证据里。没有跨报告链接入口。
 
 ## 边界与测试
 

@@ -15,7 +15,9 @@ _DECLARATION = re.compile(
     r"(?:(?:Funded|Supported) by (?P<sponsor>[^;()\n]{1,180}); )?"
     r"(?:(?:Clinical )?Trial registration(?: number)?\s*:\s*"
     r"(?:ClinicalTrials\.gov(?: (?:number|identifier))?[:,]?\s+)?|"
-    r"ClinicalTrials\.gov (?:number|identifier)[:,]?\s+)"
+    r"ClinicalTrials\.gov (?:number|identifier|registry)[:,]?\s+|"
+    r"This (?:study|trial) (?:is|was) registered (?:with|at) ClinicalTrials\.gov,? "
+    r"(?:number|identifier)[:,]?\s+)"
     r"(?P<code>(?:NCT|ISRCTN)[0-9]{8}) *\.?", re.I)
 _MULTIPLE = re.compile(
     r"\b(?:trials|studies|cohorts|pooling|meta[- ]?analys[ei]s|joint analysis|"
