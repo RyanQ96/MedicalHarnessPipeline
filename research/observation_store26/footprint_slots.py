@@ -60,7 +60,38 @@ def _schema(slots):
     return wc.obj(votes=wc.obj(**dict.fromkeys(slots, kind)), proposal=base._array(proposal, 1))
 
 
-def _maps(state, events, keys):
+def _held_context(state, node, held):
+    """An ancillary report can have its own outcomes outside the cited excerpts.
+
+    This only excludes that report from the set of result witnesses. Its text
+    remains attached for review. Never merge identity, results or citations.
+    """
+    import re
+    from medharness import study_context
+
+    result = {s for f in node["findings"] for s in f["result"]}
+    if all(study_context._method(state.spans[s]) for s in result):
+        return True  # prior methods-only case
+    if not held or held & result:
+        return False
+    edges = {s for role, group in node["edges"].items() if role != "identity" for s in group}
+    context = {s for f in node["findings"] for s in f["context"]}
+    method = {s for s in held if study_context._method(state.spans[s])}
+    if not method or not method <= edges & context:
+        return False
+    name = _norm(node["name"])
+    for sid in held - method:
+        sp = state.spans[sid]
+        text = _norm(sp["text"])
+        if (sp["view"] != "abstract" or not text.startswith("background:")
+                or not name or not re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", text)
+                or re.search(r"%|[<=>±]|\b(?:results?|median|mean|significant(?:ly)?|hazard|ci)\b"
+                             r"|\b\d+\.\d+\b", text)):
+            return False
+    return True
+
+
+def _maps(state, events, keys, held):
     """Replay the graph and its registration window independently of card typing."""
     from medharness import primary, relation_witnesses as rw, study_context
     from research.estimand_proof26.provenance import _window
@@ -97,8 +128,7 @@ def _maps(state, events, keys):
             # A supplemental report has no vote of its own. A design fact
             # may itself have been indexed under 'result' by the reader.
             name = _norm(node["name"])
-            wc.require(name in names and all(study_context._method(state.spans[s])
-                                            for f in node["findings"] for s in f["result"]),
+            wc.require(name in names and _held_context(state, node, held[key]),
                        "unresolved supplement")
             owners[key] = names[name]
     return nodes, owners
@@ -131,7 +161,8 @@ def _paths(state, view, payload, aliases, held, cited):
     reports = {s: state.spans[aliases[s]]["key"] for s in sources if s in cited}
     keys = dict.fromkeys(reports.values())
     wc.require(len({sources[s]["record_id"] for s in reports}) == len(keys), "ambiguous record")
-    nodes, owners = _maps(state, events, keys)
+    attached = {key: {aliases[s] for s, owner in reports.items() if owner == key} for key in keys}
+    nodes, owners = _maps(state, events, keys, attached)
     labels = {aliases[s]: s for s in reports}
     paths, options, lines = {}, {}, {}
     for card, entry in zip(payload["cards"], view.inventory, strict=True):

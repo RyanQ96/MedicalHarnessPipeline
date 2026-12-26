@@ -78,12 +78,12 @@ def grouped(*, groups=(((1, 3), (2,)),), summary=(1, 3, 4), second=SECOND,
                           (last, "All three studies reported an increase in gloss.")])
 
 
-def auxiliary(*, alias="Axle", alias_code="", alias_groups=(), second_name="Beryl",
+def auxiliary(*, alias="Axle", alias_code="", alias_groups=(), alias_line=CONTEXT, second_name="Beryl",
               second_code="NCT00000012", second=SECOND, checks=((1, 0, 5),),
               second_groups=(((1,), (2,)),), summary=(1, 4), extra_title="", context_line=CONTEXT):
     state = State("private-id", "What were the two gauge readings?")
     _, (a,) = report(state, "plate", "Axle", "NCT00000011", FIRST, checks=((1, 2),))
-    extra, _ = report(state, "rim", alias, alias_code, CONTEXT, groups=alias_groups,
+    extra, _ = report(state, "rim", alias, alias_code, alias_line, groups=alias_groups,
                       title=f"{alias} gauge follow-up", edges={"conditions": 3})
     supplement = extra("Rack allocation and timing.", 2, 1)
     b, _ = report(state, "beam", second_name, second_code, second, checks=checks,
@@ -179,6 +179,27 @@ class FootprintSlots(unittest.TestCase):
         for key in ("beam#t", "beam#a4"):
             self.assertNotIn(aliases(native)[key], data["sources"])
         self.proposed(auxiliary(checks=()), 3, [1, 2])
+
+    def test_ancillary_results_outside_citation_do_not_vote(self):
+        text = "Background: The Axle gauge was catalogued earlier."
+        args = auxiliary(alias_groups=(((3,), (2,)),), alias_line=text)
+        review = self.proposed(args, 3, [1, 2])
+        sources = review.data["sources"]
+        self.assertNotIn("On the rim,", json.dumps(sources))
+        self.assertIn(text, [sp["text"] for sp in sources.values()])
+        for slot in review.data["slots"].values():
+            self.assertNotIn("rim", {sources[x["result"]]["record_id"] for x in slot["sides"]})
+
+    def test_no_ambiguous_supplement_or_result_injection(self):
+        for text in ["Background: The Axles gauge was catalogued earlier.",
+                     "Background: Axle changed the reading by 80%.",
+                     "Results: Axle improved.", "Background: Axle measured a mean value."]:
+            self.unavailable(auxiliary(alias_groups=(((3,), (2,)),), alias_line=text))
+        text = "Background: The Axle gauge was catalogued earlier."
+        for group in [((3,), (4,)), ((1, 3), (2,)), ((2, 3), (4,))]:
+            self.unavailable(auxiliary(alias_groups=(group,), alias_line=text))
+        for alias in ["Other", ""]:
+            self.unavailable(auxiliary(alias=alias, alias_groups=(((3,), (2,)),), alias_line=text))
 
     def test_wire_exact_and_detached(self):
         args = auxiliary()
