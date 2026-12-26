@@ -294,6 +294,12 @@ def deliver(harness, state, *, backend=None, shared_write=None):
                     preserve=summary['revision'] == 'preserve_comparisons',
                     explicit=summary['revision'] == 'preserve_explicit'))
                 rows = comparison_completion.apply(rows, revised)
+                if (bind_summary and option.get('carry_registration') is True
+                        and isinstance(cfg.get('study_binding'), dict)
+                        and cfg['study_binding'].get('question_conditioned') is True):
+                    from . import registration_carry
+                    rows, summary['carry_registration'] = registration_carry.apply(
+                        state, payload, aliases, summary['uses'], rows)
         proposed = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']]) for s in rows]
         summary['candidate'] = proposed
         checks = protocol.admit(payload['sources'], rows, payload['question'], ask)
