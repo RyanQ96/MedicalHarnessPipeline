@@ -185,6 +185,27 @@ class StudyDirectionTest(unittest.TestCase):
         self.assertEqual(event["orientation"], "unresolved")
         self.assertFalse(event["accepted"])
 
+    def test_only_attestable_occurrences_without_giving_role_order(self):
+        for numerator, reference in [('Cedar', 'Maple'), ('Zephyr', 'Ash')]:
+            src = EVENTS.replace('Cedar', numerator).replace('Maple', reference)
+            for ref in (numerator, reference):
+                claim = LATE.replace('Cedar', numerator).replace('Maple', reference)
+                claim = claim.replace('with the ' + reference, 'with the ' + ref)
+                f = case(claim, src)
+                _, p, sch, _ = sb.check_request(f[0], *args(f))
+                self.assertEqual(p['evidence'][0], src)
+                self.assertEqual(p['claim'], claim)
+                choices = ['S1@' + str(src.rindex(n + ' group')) for n in sorted([numerator, reference])]
+                self.assertEqual(list(p['source_mentions']), choices)
+                self.assertEqual(list(p['claim_mentions']), ['C1@' + str(claim.rindex(ref + ' group'))])
+                for role in ('source_numerator', 'source_reference'):
+                    self.assertEqual(sch['properties'][role]['enum'], choices + ['unknown'])
+                self.assertIn('unknown', sch['properties']['claim_reference']['enum'])
+                out = vote(claim, src, numerator + ' group', reference + ' group', ref + ' group')
+                self.assertEqual(check(f, out)['orientation'], 'match' if ref == reference else 'contradiction')
+                stale = dict(out, source_numerator='S1@' + str(src.index(numerator + ' group')))
+                self.assertEqual(check(f, stale)['orientation'], 'unresolved')
+
     def test_listing_order_is_not_role_order(self):
         source = EVENTS.replace("30 in the Cedar group and 34 in the Maple group",
                                 "34 in the Maple group and 30 in the Cedar group")

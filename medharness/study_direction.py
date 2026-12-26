@@ -35,16 +35,17 @@ def schema(base, payload):
 
 
 def _mentions(key, option, text):
-    """Unlabelled occurrences, including repeated names in earlier listings."""
+    """Offer exactly the occurrences the checker can accept; retain all text.
+
+    The complete role interval, not an arm name or a preferred direction,
+    determines eligibility. Both source labels remain available to both
+    role fields in the same name-sorted order, plus the unknown option.
+    """
     names = [rd._literal(n) for n in (option.numerator, option.reference) if n]
-    hits = {m.start(): m for m in re.finditer("|".join(names), text, re.I)}
-    # Additional named arms in a listing are distractors only. Never let a
-    # phrase such as "versus Group" consume the start of a real role label.
-    group = rf"\b(?:{rs._NAME}\s+(?:arm|group)|(?:arm|group)\s+{rs._NAME})\b"
-    for m in re.finditer(group, text[:option.window["role"][0]], re.I):
-        hits.setdefault(m.start(), m)
+    start, end, _ = option.window['role']
+    hits = re.compile('|'.join(names), re.I).finditer(text, start, end)
     return {f"{key}@{m.start()}": rs._span(text, *m.span())
-            for m in sorted(hits.values(), key=lambda m: m[0].casefold())}
+            for m in sorted(hits, key=lambda m: m[0].casefold())}
 
 
 def _build(claim, result, context):
