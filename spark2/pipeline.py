@@ -623,11 +623,20 @@ class Pipeline:
             mark("verify", t)
             tr["verify"] = verdicts
             final, pending = [], []
+            names = _study_names(plan) | {n for c in cards for n in _label_names((c.get("study") or {}).get("label"))}
             for s, v in zip(draft, verdicts):
                 rev = (v.get("revised") or "").strip()
                 ev_text = " ".join(self._excerpt_block(cards_by_id[c], packets_by_key) for c in s["cards"])
                 ok_nums = not _hard_reject(unsupported_numbers(s["text"], ev_text))
-                if v.get("verdict") in ("supported", "error") and ok_nums:
+                # a rewrite that only strips a study name the cited excerpts do print is an identity false alarm
+                ev_norm = f" {_norm_id(ev_text)} "
+                stripped = [n for n in names if f" {_norm_id(n)} " in f" {_norm_id(s['text'])} "
+                            and f" {_norm_id(n)} " not in f" {_norm_id(rev)} "] if rev else []
+                name_alarm = bool(stripped) and all(f" {_norm_id(n)} " in ev_norm for n in stripped)
+                if name_alarm and ok_nums and _revision_ok(rev, s["text"], ev_text):
+                    s["verify_action"] = "keep_name"
+                    final.append(s)
+                elif v.get("verdict") in ("supported", "error") and ok_nums:
                     s["verify_action"] = "keep"
                     final.append(s)
                 elif (rev and not _same_text(rev, s["text"]) and not META.search(rev) and _revision_ok(s["text"], rev, ev_text)
@@ -636,15 +645,19 @@ class Pipeline:
                 else:  # unresolved objection (or a number the excerpts lack): at most one validated card claim
                     s["verify_action"] = "drop" if ok_nums else "number_drop"
                     pending.append((len(final), s))
-            cited = {c for x in final for c in x["cards"]}
+            stated = set().union(*[numbers(x["text"]) for x in final]) if final else set()
             for pos, s in reversed(pending):
                 nums = numbers(s["text"])
-                cands = [c for c in s["cards"] if c not in cited and not _hard_reject(cards_by_id[c]["num_flags"])]
+                cands = [c for c in s["cards"] if not _hard_reject(cards_by_id[c]["num_flags"])]
                 best = max(cands, key=lambda c: len(numbers(cards_by_id[c]["claim"]) & nums), default=None)
-                if best and (not nums or numbers(cards_by_id[best]["claim"]) & nums):
-                    cited.add(best)
-                    final.insert(pos, dict(text=cards_by_id[best]["claim"], cards=[best], revised_from=s["text"],
-                                           verify_action="card_fallback"))
+                if not best or (nums and not numbers(cards_by_id[best]["claim"]) & nums):
+                    continue
+                result_nums = {n for n in numbers(cards_by_id[best]["claim"]) & nums if n not in ("95",)}
+                if result_nums and result_nums <= stated:  # its result is already stated by another sentence
+                    continue
+                stated |= numbers(cards_by_id[best]["claim"])
+                final.insert(pos, dict(text=cards_by_id[best]["claim"], cards=[best], revised_from=s["text"],
+                                       verify_action="card_fallback"))
         if self.cfg.get("identity_guard", True) and final:
             # a sentence that names a study none of its cited papers reports (label, title or packet text) binds
             # another study's result to that name: drop it (deterministic; the reader's own labels stay intact)

@@ -30,7 +30,16 @@ def cls(v):
     return "good" if v >= 0.7 else ("mid" if v >= 0.4 else "bad")
 
 
+STRATA = {}
+
+
 def subsets(per_q):
+    if STRATA:
+        groups = {"All": list(per_q)}
+        for q in per_q:
+            st = STRATA.get(q) or ("official" if q.startswith("PMT2_") else "other")
+            groups.setdefault(st, []).append(q)
+        return {k: v for k, v in groups.items() if v}
     groups = {"All": list(per_q), "Clinical named-trial (dev)": [q for q in per_q if q.startswith("W12_EXT_01") or q in
               ("W16_EXT_03", "W14_EXT_11", "W17_EXT_07", "W14_EXT_01", "W17_EXT_02", "W12_EXT_11", "W16_EXT_06", "W12_EXT_01")],
               "Official SPARK samples": [q for q in per_q if q.startswith("PMT2_")]}
@@ -41,7 +50,10 @@ def subsets(per_q):
 
 
 def macro(per_q, qs, key):
-    return sum(per_q[q]["mean"][key] for q in qs) / len(qs) if qs else 0.0
+    vals = [per_q[q]["mean"].get(key) for q in qs]
+    if not qs or any(v is None for v in vals):
+        return None
+    return sum(vals) / len(vals)
 
 
 def main():
@@ -51,7 +63,13 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--cold", nargs="*", default=[])
     ap.add_argument("--notes", default="", help="markdown-ish text file with the iteration log")
+    ap.add_argument("--gold", nargs="*", default=[], help="gold jsonl files; group scores by their stratum field")
     a = ap.parse_args()
+    for g in a.gold:
+        for line in open(g):
+            if line.strip():
+                row = json.loads(line)
+                STRATA[row["qid"]] = row.get("stratum") or ("official" if row["qid"].startswith("PMT2_") else "other")
     out = []
     out.append(f"<!doctype html><html><head><meta charset='utf-8'><title>SPARK v2 evidence-card pipeline</title><style>{CSS}</style></head><body>")
     out.append("<h1>SPARK Task 2 · v2 evidence-card pipeline (single model, dev004)</h1>")
@@ -62,16 +80,17 @@ def main():
         out.append(Path(a.notes).read_text())
     # ---- score overview across runs
     out.append("<h2>Scores by run (macro over questions, two-judge mean where available)</h2>")
-    out.append("<table><tr><th>run</th><th>subset</th><th>n</th><th>GNP</th><th>GNR</th><th>GNF1</th><th>strict GNF1</th><th>semantic F1</th></tr>")
+    out.append("<table><tr><th>run</th><th>subset</th><th>n</th><th>GNP</th><th>GNR</th><th>GNF1</th><th>excerpt GNF1</th><th>strict GNF1</th><th>semantic F1</th></tr>")
     for r in a.runs:
         sp = Path(r) / "eval" / "scores.json"
         if not sp.exists():
             continue
         s = json.loads(sp.read_text())["per_question"]
         for name, qs in subsets(s).items():
-            vals = [macro(s, qs, k) for k in ("GNP", "GNR", "GNF1", "GNF1_strict", "SNF1")]
+            vals = [macro(s, qs, k) for k in ("GNP", "GNR", "GNF1", "GNF1_excerpt", "GNF1_strict", "SNF1")]
             out.append(f"<tr><td>{esc(Path(r).name)}</td><td>{esc(name)}</td><td class='n'>{len(qs)}</td>" +
-                       "".join(f"<td class='n {cls(v) if i == 2 else ''}'>{100*v:.1f}</td>" for i, v in enumerate(vals)) + "</tr>")
+                       "".join(f"<td class='n {cls(v) if (i == 2 and v is not None) else ''}'>{'-' if v is None else f'{100*v:.1f}'}</td>"
+                               for i, v in enumerate(vals)) + "</tr>")
     out.append("</table>")
     # ---- timing
     for c in a.cold:
