@@ -2,6 +2,7 @@
 MedCPT cross-encoder reranking, and per-paper reading packets of numbered verbatim sentences.
 """
 import concurrent.futures as cf
+import re
 import threading
 from collections import defaultdict
 
@@ -22,6 +23,22 @@ class Retriever:
     def pubmed_search(self, q, k=50, year_lo=None, year_hi=None):
         must = [mhindex.year_range(self.pubmed, year_lo, year_hi)] if (year_lo or year_hi) else ()
         hits = self.pubmed.search(q, k, must=must)
+        return [h for h in hits if not (set(h.get("pub_types") or []) & RETRACTED)]
+
+    def phrase_search(self, phrase, k=10, year_lo=None, year_hi=None):
+        """Exact phrase over PubMed title+abstract (tokens in order, stemmed like the index). Used for
+        registry lines such as 'EARLY-AF ClinicalTrials.gov number', where the acronym alone is common words."""
+        words = [w.lower() for w in re.findall(r"[A-Za-z0-9]+", phrase)]
+        if len(words) < 2:
+            return []
+        try:
+            query = self.pubmed.index.parse_query('"' + " ".join(words) + '"', ["title", "abstract"])
+        except ValueError:
+            return []
+        if year_lo or year_hi:
+            query = mhindex.tantivy.Query.boolean_query([(mhindex.tantivy.Occur.Must, query),
+                                                         (mhindex.tantivy.Occur.Must, mhindex.year_range(self.pubmed, year_lo, year_hi))])
+        hits = self.pubmed._hits(query, k)
         return [h for h in hits if not (set(h.get("pub_types") or []) & RETRACTED)]
 
     def pmc_search(self, q, k=50):

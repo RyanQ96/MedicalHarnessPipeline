@@ -131,7 +131,7 @@ Rules:
 - One result per sentence, stated like a reference fact: the study identity, population/subgroup, both arms of a comparison together in the same sentence, outcome, time point and the effect. Do not add outcomes, subgroups, p-values or sample sizes the question does not ask for. If the question asks whether studies agree, answer that once in the first sentence.
 - Keep each result's own conditions: population/subgroup, intervention vs comparator, outcome, time point, and the effect measure with numbers and units exactly as in the cards (arm percentages, HR/OR/RR/difference with 95% CI; "percentage points" stays "percentage points"). Never transfer a condition or number from one result to another; never invent or compute numbers.
 - Never write about missing or unreported evidence, the excerpts, or the cards; if something is not in the cards, simply do not mention it.
-- Name studies by their identity (trial name or design/author) when it makes a statement self-contained, especially when comparing studies.
+- Name studies by their identity (trial name or design/author) when it makes a statement self-contained, especially when comparing studies. Use only the identity on the cited cards' study label: never attach a trial name from the question to a card of a different study; if the named trial's own cards are absent, do not report that trial.
 - Answer every facet the cards can answer, including each item the question explicitly requests. State explicitly when evidence is mixed, conflicting or uncertain, citing the studies on each side and the likely reason.
 - Do not add facts that are not needed to answer the question, recommendations, or statements about the evidence base itself (e.g. "the provided studies").
 Return JSON only."""

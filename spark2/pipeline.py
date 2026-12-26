@@ -152,6 +152,45 @@ SECONDARY_TITLE = re.compile(
 TOP_JOURNALS = ("new england journal of medicine", "n engl j med", "lancet", "jama", "bmj")
 
 
+REGISTRY_PATTERNS = ("{} clinicaltrials gov", "{} study clinicaltrials gov", "{} trial clinicaltrials gov",
+                     "{} randomized clinical trial", "{} current controlled trials")
+
+
+def _study_names(plan, cards=None):
+    """Named studies of the question that carry an acronym-like token (EARLY-AF, DAPA-HF, IFM 2009, STOP AF First).
+    Descriptive stand-ins such as '2017 Chinese trial' are not names a paper would print, so they are skipped."""
+    out = set()
+    for e in plan.get("entity_expansions", []):
+        n = (e.get("entity") or "").strip()
+        if not e.get("named_study") or not n or len(n.split()) > 5:
+            continue
+        nn = re.sub(r"[^a-z0-9]+", " ", n.lower()).strip()
+        if len(nn) >= 3 and re.search(r"[A-Z]{2,}", n) and nn not in _NAME_STOP:
+            out.add(n)
+    return out
+
+
+_NAME_STOP = {"rct", "hr", "ci", "or", "rr", "covid 19", "sars cov 2", "hiv", "usa", "uk", "fda", "nct"}
+
+
+def _named_mismatch(text, cids, cards_by_id, packets_by_key, names):
+    """Study names the sentence mentions that none of its cited papers reports in its card label, title or packet."""
+    sent = " " + re.sub(r"[^a-z0-9]+", " ", text.lower()) + " "
+    blobs = []
+    for cid in cids:
+        c = cards_by_id.get(cid) or {}
+        pk = packets_by_key.get(c.get("paper_key")) or {}
+        blob = " ".join([(c.get("study") or {}).get("label") or "", c.get("title") or "", pk.get("title") or ""] +
+                        [u["text"] for u in pk.get("units", [])])
+        blobs.append(" " + re.sub(r"[^a-z0-9]+", " ", blob.lower()) + " ")
+    bad = []
+    for n in names:
+        nn = " " + re.sub(r"[^a-z0-9]+", " ", n.lower()).strip() + " "
+        if nn in sent and blobs and not any(nn in b for b in blobs):
+            bad.append(n)
+    return bad
+
+
 def _primary_score(doc, ncts, earliest):
     """Heuristic likelihood that a candidate is the primary results report of a named trial."""
     title = doc.get("title") or ""
@@ -202,6 +241,18 @@ class Pipeline:
                 for h in self.ret.pubmed_search(q, 25, (yr - 1) if yr else None, (yr + 1) if yr else None):
                     if h["pmid"] not in have:
                         have.add(h["pmid"]); extra.append((h["pmid"], 0.0, h))
+            # registry-line phrases ('EARLY-AF ClinicalTrials.gov number', 'The STRENGTH Randomized Clinical Trial'):
+            # exact token order makes acronyms made of common words findable and marks reports of that study
+            if self.cfg.get("registry_phrases", True):
+                docs = {k: d for k, _, d in cands + extra}
+                for pat in REGISTRY_PATTERNS:
+                    for h in self.ret.phrase_search(pat.format(e["entity"]), 10):
+                        d = docs.get(h["pmid"])
+                        if d is None:
+                            have.add(h["pmid"]); extra.append((h["pmid"], 0.0, h)); docs[h["pmid"]] = d = h
+                        d.setdefault("_registry_of", [])
+                        if e["entity"] not in d["_registry_of"]:
+                            d["_registry_of"].append(e["entity"])
             # NCT backfill: registry ids that co-occur with the study name in >=2 candidate abstracts
             name = e["entity"].lower()
             toks = [t for t in re.findall(r"[a-z0-9]+", name) if len(t) > 2]
@@ -252,6 +303,8 @@ class Pipeline:
                 b = _primary_score(d, ncts, earliest)
                 if e.get("year") and d.get("year") and abs(d["year"] - e["year"]) <= 1:
                     b += 1.5
+                if e["entity"] in (d.get("_registry_of") or []):
+                    b += 3.0
                 return b
             top = max(es) if es else 0.0
             on_topic = [i for i in range(len(cands)) if es[i] >= top - 5.0]
@@ -440,6 +493,20 @@ class Pipeline:
                         final.append(dict(text=cards_by_id[c]["claim"], cards=[c], revised_from=s["text"], verify_action="card_fallback"))
                     if not alt:
                         s["verify_action"] = "drop"
+        if self.cfg.get("identity_guard", True) and final:
+            # a sentence that names a study none of its cited papers reports (label, title or packet text) binds
+            # another study's result to that name: drop it (deterministic; the reader's own labels stay intact)
+            names = _study_names(plan, cards)
+            kept = []
+            for s in final:
+                bad = _named_mismatch(s["text"], s["cards"], cards_by_id, packets_by_key, names)
+                if bad:
+                    s["verify_action"] = "identity_drop"
+                    s["identity_mismatch"] = bad
+                    tr.setdefault("identity_drops", []).append(dict(text=s["text"], cards=s["cards"], names=bad))
+                else:
+                    kept.append(s)
+            final = kept
         if not final and cards:  # never deliver an empty answer when usable evidence exists
             tr["empty_fallback"] = True
             seen = set()
@@ -457,11 +524,66 @@ class Pipeline:
 
 
 # -------------------------------------------------------------------- export
-def to_submission(tr, team_id="medharness", submission_id="v2"):
+_LABEL_GENERIC = {"trial", "trials", "study", "studies", "randomized", "randomised", "controlled", "cohort", "analysis",
+                  "secondary", "substudy", "registry", "program", "programme", "the", "a", "an", "phase", "of", "et", "al"}
+
+
+def _norm_id(s):
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).split())
+
+
+def _study_labels(card, entities):
+    """Names a sentence may use for the card's own study: the card label head (e.g. 'STOP AF First') and acronyms
+    inside the label, plus named-study entities from the plan that the card label or paper title contains.
+    Only distinctive strings (acronym-like or with digits)."""
+    out = set()
+    lab = (card.get("study") or {}).get("label") or ""
+    words = re.split(r"[(\[]", lab)[0].split()
+    while words and words[-1].lower() in _LABEL_GENERIC:
+        words.pop()
+    while words and words[0].lower() in _LABEL_GENERIC:
+        words.pop(0)
+    head = " ".join(words)
+    own = f" {_norm_id(lab)} {_norm_id(card.get('title'))} "
+    named = [e for e in entities if e and f" {_norm_id(e)} " in own]
+    for cand in [head] + re.findall(r"\b[A-Z][A-Za-z0-9]*[A-Z0-9][A-Za-z0-9\-]*\b", lab) + named:
+        cand = (cand or "").strip()
+        if len(_norm_id(cand)) >= 3 and (re.search(r"[A-Z]{2,}", cand) or re.search(r"\d", cand)):
+            out.add(cand)
+    return out
+
+
+def _identity_units(sentence, card, pk, used, entities, cap=2):
+    """Unit ids from the cited paper that name the study the sentence names, when the current excerpt does not.
+    Keeps excerpts verbatim: only whole packet units are added (e.g. an NEJM '(Funded by ...; ACRONYM
+    ClinicalTrials.gov number ...)' line or a methods sentence naming the trial)."""
+    sent = f" {_norm_id(sentence)} "
+    have = f" {_norm_id(' '.join(u['text'] for u in pk['units'] if u['id'] in used))} "
+    added = []
+    for lab in sorted(_study_labels(card, entities), key=len, reverse=True):
+        ln = _norm_id(lab)
+        if f" {ln} " not in sent or f" {ln} " in have:
+            continue
+        hits = [u for u in pk["units"] if f" {ln} " in f" {_norm_id(u['text'])} " and u["id"] not in used]
+        if not hits:
+            continue
+        hits.sort(key=lambda u: (0 if re.search(r"clinicaltrials|funded by|registration|registered", u["text"], re.I) else 1,
+                                 0 if u.get("src") == "abstract" else 1, len(u["text"])))
+        added.append(hits[0]["id"])
+        have += f" {_norm_id(hits[0]['text'])} "
+        if len(added) >= cap:
+            break
+    return added
+
+
+def to_submission(tr, team_id="medharness", submission_id="v2", identity_units=True):
     packets = {pk["key"]: pk for pk in tr["packets"]}
     cards = {c["id"]: c for c in tr["cards"]}
+    plan = tr.get("plan") or {}
+    entities = [e.get("entity", "") for e in plan.get("entity_expansions") or [] if e.get("named_study")]
     refnum, used_units = {}, {}
     entries, body = [], []
+    tr.setdefault("export", {})["identity_units"] = []
     for i, s in enumerate(tr["final"], 1):
         nums = []
         for cid in s["cards"]:
@@ -469,6 +591,11 @@ def to_submission(tr, team_id="medharness", submission_id="v2"):
             key = c["paper_key"]
             n = refnum.setdefault(key, str(len(refnum) + 1))
             used_units.setdefault(key, set()).update(c["evidence"] + c["context"])
+            if identity_units and key in packets:
+                extra = _identity_units(s["text"], c, packets[key], used_units[key], entities)
+                if extra:
+                    used_units[key].update(extra)
+                    tr["export"]["identity_units"].append(dict(sentence=i, paper=key, units=extra))
             if n not in nums:
                 nums.append(n)
         entries.append({f"sentence{i}": {"text": s["text"], "supported_citations": nums}})

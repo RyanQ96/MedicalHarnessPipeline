@@ -89,6 +89,8 @@ def score_two_stage(u, v, n_gold, vital_ids=()):
     C = len(roots)
     prim = sum(1 for c in roots if vc.get(c, {}).get("primary_correct") and vc.get(c, {}).get("supported_primary"))
     strict = sum(1 for c in roots if vc.get(c, {}).get("strict_correct") and vc.get(c, {}).get("supported_strict"))
+    has_ex = all("supported_excerpt" in vc.get(c, {}) for c in roots) if roots else False
+    excerpt = sum(1 for c in roots if vc.get(c, {}).get("primary_correct") and vc.get(c, {}).get("supported_excerpt"))
     sem_p = sum(1 for c in roots if vc.get(c, {}).get("primary_correct"))
     unsup = sum(1 for c in roots if not vc.get(c, {}).get("supported_primary"))
     off = sum(1 for c in roots if vc.get(c, {}).get("off_reference"))
@@ -96,14 +98,16 @@ def score_two_stage(u, v, n_gold, vital_ids=()):
     full = [k for k, n in ns.items() if n.get("status") == "full"]
     full_sup = [k for k in full if ns[k].get("supported")]
     full_sup_strict = [k for k in full if ns[k].get("supported_strict")]
+    full_sup_ex = [k for k in full if ns[k].get("supported_excerpt")]
     partial = [k for k, n in ns.items() if n.get("status") == "partial"]
     N = n_gold
     gp, gr, gf = _prf(prim, C, len(full_sup), N)
     sp, sr, sf = _prf(strict, C, len(full_sup_strict), N)
     mp, mr, mf = _prf(sem_p, C, len(full), N)
+    ep, er, ef = _prf(excerpt, C, len(full_sup_ex), N) if has_ex else (None, None, None)
     vital = [k for k in vital_ids]
     return dict(claims=C, GNP=gp, GNR=gr, GNF1=gf, GNP_strict=sp, GNR_strict=sr, GNF1_strict=sf,
-                SNP=mp, SNR=mr, SNF1=mf, GNR_partial=(len(full_sup) + 0.5 * len(partial)) / N if N else 0.0,
+                SNP=mp, SNR=mr, SNF1=mf, GNP_excerpt=ep, GNR_excerpt=er, GNF1_excerpt=ef, GNR_partial=(len(full_sup) + 0.5 * len(partial)) / N if N else 0.0,
                 GNR_vital=(sum(1 for k in vital if k in full_sup) / len(vital)) if vital else None,
                 unsupported_claims=unsup, off_reference_claims=off, gold=N, gold_full=len(full), gold_grounded=len(full_sup),
                 conflicts=[c for c in v.get("conflicts", [])], spurious_conflicts=len(v.get("spurious_conflict_claims", [])))
@@ -122,15 +126,17 @@ def aggregate_two_stage(run, results_json):
         vital = [n["id"] for n in pk["reference_nuggets"] if n.get("importance") == "vital"]
         sc = score_two_stage(item["u"], item["v"], len(pk["reference_nuggets"]), vital)
         per_q.setdefault(qid, []).append(dict(reader=item.get("reader"), **sc))
-    keys = ("GNP", "GNR", "GNF1", "GNP_strict", "GNR_strict", "GNF1_strict", "SNP", "SNR", "SNF1", "GNR_partial")
+    keys = ("GNP", "GNR", "GNF1", "GNP_strict", "GNR_strict", "GNF1_strict", "SNP", "SNR", "SNF1", "GNR_partial",
+            "GNP_excerpt", "GNR_excerpt", "GNF1_excerpt")
     rows = {}
     for qid, js in per_q.items():
-        mean = {k: sum(j[k] for j in js) / len(js) for k in keys}
+        mean = {k: (sum(j[k] for j in js) / len(js)) if all(j.get(k) is not None for j in js) else None for k in keys}
         rows[qid] = dict(readers=js, mean=mean, spread_GNF1=max(j["GNF1"] for j in js) - min(j["GNF1"] for j in js))
-    macro = {k: sum(r["mean"][k] for r in rows.values()) / max(1, len(rows)) for k in keys}
+    macro = {k: (sum(r["mean"][k] for r in rows.values()) / max(1, len(rows)))
+             if rows and all(r["mean"][k] is not None for r in rows.values()) else None for k in keys}
     out = dict(questions=len(rows), macro=macro, per_question=rows)
     (run / "eval" / "scores.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps(dict(questions=len(rows), macro={k: round(100 * v, 1) for k, v in macro.items()}), indent=1))
+    print(json.dumps(dict(questions=len(rows), macro={k: (round(100 * v, 1) if v is not None else None) for k, v in macro.items()}), indent=1))
     for qid in sorted(rows):
         r = rows[qid]; m = r["mean"]
         print(f"{qid:12s} GNP {100*m['GNP']:5.1f} GNR {100*m['GNR']:5.1f} GNF1 {100*m['GNF1']:5.1f} | strict F1 {100*m['GNF1_strict']:5.1f}"
@@ -175,7 +181,7 @@ def aggregate(run, judge_files):
     out = dict(questions=len(rows), macro=macro, per_question=rows)
     (run / "eval").mkdir(exist_ok=True)
     (run / "eval" / "scores.json").write_text(json.dumps(out, indent=1))
-    print(json.dumps(dict(questions=len(rows), macro={k: round(100 * v, 1) for k, v in macro.items()}), indent=1))
+    print(json.dumps(dict(questions=len(rows), macro={k: (round(100 * v, 1) if v is not None else None) for k, v in macro.items()}), indent=1))
     for qid, r in sorted(rows.items()):
         m = r["mean"]
         print(f"{qid:14s} GNP {100*m['GNP']:5.1f} GNR {100*m['GNR']:5.1f} GNF1 {100*m['GNF1']:5.1f} | "
