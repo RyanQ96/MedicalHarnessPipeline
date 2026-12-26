@@ -1,3 +1,49 @@
+<h2>Night iteration 2026-12-26 (v2.1): dev rounds, then one validation on a fresh sealed held-out set</h2>
+<p><b>Protocol.</b> All 34 earlier questions became the development set. A fresh held-out set of 40 unused EXT questions (seed 20261226; 16 basic_open, 12 clinical_open, 12 clinical_named) was sealed and committed before any change (<code>eval/v2_heldout40_*</code>, commit 52e6052e) and not inspected until the final candidate was frozen. Every round: cold-start batch on 4 shared H100s, two independent Claude readers per answer (target-blind claim inventory, then matching + excerpt support), macro scores by stratum. The final candidate was chosen by dev all-question GNF1 (failed exports count 0); only that candidate and the frozen v2.0 baseline were judged on the held-out set.</p>
+<h3>Development rounds (dev34, two readers)</h3><table><tr><th>run</th><th>all GNF1</th><th>GNP</th><th>GNR</th><th>clinical_named</th><th>clinical_open</th><th>basic_open</th><th>official</th><th>other</th><th>excerpt GNF1</th><th>strict GNF1</th></tr>
+<tr><td>v2.0 (frozen)</td><td class='n'><b>67.2</b></td><td class='n'>72.8</td><td class='n'>68.4</td><td class='n'>71.3</td><td class='n'>83.3</td><td class='n'>71.7</td><td class='n'>22.6</td><td class='n'>79.0</td><td>-</td><td class='n'>27.8</td></tr>
+<tr><td>r1a</td><td class='n'><b>70.7</b></td><td class='n'>73.0</td><td class='n'>72.7</td><td class='n'>82.8</td><td class='n'>88.7</td><td class='n'>74.6</td><td class='n'>18.8</td><td class='n'>69.9</td><td class='n'>46.9</td><td class='n'>34.1</td></tr>
+<tr><td>r1b</td><td class='n'><b>69.7</b></td><td class='n'>77.4</td><td class='n'>68.3</td><td class='n'>76.3</td><td class='n'>97.1</td><td class='n'>61.3</td><td class='n'>17.8</td><td class='n'>70.9</td><td class='n'>48.7</td><td class='n'>38.0</td></tr>
+<tr><td>r1c</td><td class='n'><b>72.4</b></td><td class='n'>76.2</td><td class='n'>72.9</td><td class='n'>77.3</td><td class='n'>87.0</td><td class='n'>75.1</td><td class='n'>26.8</td><td class='n'>89.7</td><td class='n'>54.4</td><td class='n'>33.9</td></tr>
+<tr><td>r1e (chosen)</td><td class='n'><b>73.7</b></td><td class='n'>76.6</td><td class='n'>75.3</td><td class='n'>85.3</td><td class='n'>96.1</td><td class='n'>60.9</td><td class='n'>17.8</td><td class='n'>85.4</td><td class='n'>58.9</td><td class='n'>42.3</td></tr>
+</table><p class='small'>Stratum sizes: clinical_named 10, clinical_open 10, basic_open 4, official 6, other 4. r1c lost one export (planner looped to max tokens on W11_EXT_10, counted 0); v2.1d added a re-plan / minimal-plan fallback and map/write fallbacks so a question can no longer be lost to one failed call.</p>
+<h3>What each round changed (all general mechanisms; no question-specific rules)</h3><ul>
+<li><b>D1 excerpt identity (export only)</b>: when a sentence names a trial, the cited paper's unit that prints the name (usually the NEJM/Lancet
+'(Funded by ...; ACRONYM ClinicalTrials.gov number ...)' line) is added to the verbatim excerpt. Component test with the answers held fixed and
+only the excerpt re-judged: primary GNF1 67.2 &rarr; 67.5 (unchanged), strict 27.8 &rarr; 36.7; on the 12 touched questions strict 18.1 &rarr; 55.3
+(untouched questions moved within &plusmn;6.5, the re-judging noise of strict).</li>
+<li><b>r1a</b>: registry-line phrase retrieval for named studies (exact token order: <i>"EARLY-AF ClinicalTrials.gov"</i>, <i>"The STRENGTH
+Randomized Clinical Trial"</i>), +3 primary-report bonus for those hits; identity guard (drop a sentence that names a question trial none of its
+cited papers prints); writer rule against moving a trial name onto another study. All 4 previously missed primary reports were read
+(BELINDA, STRENGTH, EARLY-AF, DELIVER); clinical_named 71.3 &rarr; 82.8; W16_EXT_02 0 &rarr; 100.</li>
+<li><b>r1b</b>: fixes from a 10-analyst first-error analysis of all 34 questions: map card ids (the map cited paper ids, so PMT2_1/PMT2_2
+had empty plans), reader label validation (a trial acronym the paper never prints is removed, e.g. ACCENT II on the SONIC report) with the
+identity unit carried in card context (verify and export), number parsing (spelled-out compounds, '47 000', 10^9), journal-name bonus bug,
+planner limited to studies the question names, review conclusions allowed as findings (zero-finding reads 499 &rarr; 350 of ~995), card-faithful
+key points (&le;3 cards, no unrequested reasons or recommendations), evidence-level near-tie fill with a narrative-review cap. Precision rose
+(GNP 73.0 &rarr; 77.4) but recall fell (GNR 72.7 &rarr; 68.3): the verifier/fallback path dropped supported sentences.</li>
+<li><b>r1c</b>: keep a sentence whose rewrite only strips an excerpt-supported study name; fallback de-duplicated by stated result numbers; the
+writer must cover every key point. GNR back to 72.9 with GNP 76.2.</li>
+<li><b>r1e</b> (chosen, commit 588b3c5b): corrections suggested by two synthesis agents that replayed changes against fixed verdicts:
+an unchanged verifier rewrite counts as supported (dropping them cost ~2.7 points); sentence-level number check now repairs from the same
+cited paper's units (exported verbatim) and parses '.017' and identifier digits (GOG-0213, IMpassion130); number-free drafts fall back only to a
+card they paraphrased; neutral prompt examples (dev entities removed) and no single-question planner rule.</li></ul>
+<h3>Validation on the sealed held-out 40 (two readers each)</h3><table><tr><th>stratum</th><th>n</th><th>v2.0 GNP</th><th>v2.0 GNR</th><th>v2.0 GNF1</th><th>v2.1e GNP</th><th>v2.1e GNR</th><th>v2.1e GNF1</th><th>v2.1e GNF1_excerpt</th><th>v2.1e GNF1_strict</th></tr>
+<tr><td>ALL</td><td class='n'>40</td><td class='n'>75.7</td><td class='n'>83.8</td><td class='n'>76.7</td><td class='n'>77.5</td><td class='n'>81.6</td><td class='n'><b>76.4</b></td><td class='n'>56.7</td><td class='n'>48.6</td></tr>
+<tr><td>basic_open</td><td class='n'>16</td><td class='n'>66.3</td><td class='n'>85.9</td><td class='n'>73.3</td><td class='n'>68.0</td><td class='n'>82.8</td><td class='n'><b>72.6</b></td><td class='n'>51.1</td><td class='n'>49.2</td></tr>
+<tr><td>clinical_open</td><td class='n'>12</td><td class='n'>78.0</td><td class='n'>87.5</td><td class='n'>81.2</td><td class='n'>75.9</td><td class='n'>82.3</td><td class='n'><b>77.5</b></td><td class='n'>50.6</td><td class='n'>40.9</td></tr>
+<tr><td>clinical_named</td><td class='n'>12</td><td class='n'>86.1</td><td class='n'>77.1</td><td class='n'>76.9</td><td class='n'>91.8</td><td class='n'>79.2</td><td class='n'><b>80.4</b></td><td class='n'>70.1</td><td class='n'>55.4</td></tr>
+</table><p>Paired difference v2.1e &minus; v2.0: <b>-0.3</b> GNF1 points (95% bootstrap CI -8.7 to +7.4); questions better / worse / tied (&plusmn;2 points): 19 / 14 / 7.</p>
+<p><b>Timing on the held-out 40</b> (4 H100s shared with another user's jobs at 80-100% utilisation, so slower than the first night's 9.7 s): v2.1e cold start 180.1 s, batch 475.6 s, cold start &rarr; all 40 valid exports 655.7 s = <b>16.4 s/question</b> (warm 11.9 s); single-question latency with 40 in flight mean 391.7 s, max 466.0 s; 1496 LLM calls; 0 failures. v2.0 under the same conditions: 15.5 s/question.</p>
+<p><b>Reading the held-out result.</b> On fresh questions the primary GNF1 did not move (both readers agree: &minus;0.1 and &minus;0.5), while evidence grounding improved strongly: excerpt-level GNF1 44.2 &rarr; 56.7 and strict 34.5 &rarr; 48.6 (clinical_named excerpt 31.6 &rarr; 70.1). The +6.5 dev gain came mostly from named-trial failure modes that were common in dev and rarer in the held-out questions, where v2.0 already scored 76.7. The largest held-out loss (W14_EXT_02, 81 &rarr; 0) is a verifier rewrite that replaced 'KEYNOTE-189/407' with 'a trial' although the excerpts print both names; the revision gate still accepts a rewrite that strips an excerpt-supported question trial name when other words also change. Next fix: reject any revision that removes a question-named study the cited excerpt prints.</p>
+<h3>Known open problems after this night</h3><ul>
+<li>Run-to-run variance is large at question level (temperature 0 but batch-dependent decoding): rounds with +3 to +8 mean gains still lose
+8-15 of 34 questions. Small effects need two replicate runs per config.</li>
+<li>Official samples stay low (17-27 across rounds, n=6): two-paper expert references, figure/supplement-only facts and an out-of-corpus report.</li>
+<li>W16_EXT_09 regressed in r1b/r1e (the map built the '1998 study' answer from a different 1998 paper); W14_EXT_16 and PMT2_2 also lower.</li>
+<li>Not yet done (ranked by the analysis): decoder-enforced card ids (schema enum), objective follow-up triggers (facet unanswered, named study
+without its own report), one result and one paper per numeric sentence, citation repair from sibling cards before deletion, a case-sensitive
+acronym check on registry hits, judge rubric clarifications (identity from body descriptors, same-result details).</li></ul>
 <h2>Final measured run (frozen config: anchors on, thinking off) — cold start to all exports</h2>
 <table><tr><th>set</th><th>n</th><th>GNP</th><th>GNR</th><th>GNF1 [95% bootstrap CI]</th><th>strict GNF1</th><th>judge spread</th></tr>
 <tr><td><b>Held-out (never seen during development)</b></td><td>20</td><td>77.1</td><td>76.5</td><td class='good'><b>73.5</b> [60.9–84.6]</td><td>27.9</td><td>0.8</td></tr>

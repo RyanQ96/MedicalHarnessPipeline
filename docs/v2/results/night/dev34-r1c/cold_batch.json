@@ -1,0 +1,23 @@
+{
+ "gpus": "0,1,2,3",
+ "n_gpus": 4,
+ "questions": 34,
+ "valid_exports": 33,
+ "server_cold_start_s": 180.1,
+ "batch_wall_s": 467.6,
+ "cold_to_all_exports_s": 647.7,
+ "amortized_cold_s_per_question": 19.0,
+ "amortized_warm_s_per_question": 13.8,
+ "gpu_hours_cold_to_exports": 0.72,
+ "latency_mean_s": 321.8,
+ "latency_max_s": 457.6,
+ "failures": {
+  "W11_EXT_10": "LLMError: plan failed after 3 attempts (353s): truncated JSON (finish_reason=length)"
+ },
+ "usage": {
+  "calls": 1226,
+  "failed_attempts": 27,
+  "prompt_tokens": 2196490,
+  "completion_tokens": 616380
+ }
+}

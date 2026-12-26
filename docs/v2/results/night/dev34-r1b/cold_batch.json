@@ -1,0 +1,21 @@
+{
+ "gpus": "0,1,2,3",
+ "n_gpus": 4,
+ "questions": 34,
+ "valid_exports": 34,
+ "server_cold_start_s": 172.0,
+ "batch_wall_s": 418.9,
+ "cold_to_all_exports_s": 590.9,
+ "amortized_cold_s_per_question": 17.4,
+ "amortized_warm_s_per_question": 12.3,
+ "gpu_hours_cold_to_exports": 0.657,
+ "latency_mean_s": 323.7,
+ "latency_max_s": 409.0,
+ "failures": {},
+ "usage": {
+  "calls": 1256,
+  "failed_attempts": 12,
+  "prompt_tokens": 2243680,
+  "completion_tokens": 592722
+ }
+}
