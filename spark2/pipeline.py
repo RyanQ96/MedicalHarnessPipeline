@@ -96,6 +96,29 @@ def _revision_ok(original, revised, evidence_text):
     return not unsupported_numbers(revised, evidence_text + " " + original)
 
 
+def _number_units(text, ev_text, cids, cards_by_id, packets_by_key, cap=2):
+    """Units of the cited papers (outside the cards' own units) that state numbers the sentence has but its excerpt
+    lacks; returned as {paper_key: [unit ids]} so the excerpt can cite them (same-paper repair, still verbatim)."""
+    missing = set(unsupported_numbers(text, ev_text))
+    if not missing:
+        return {}
+    out = {}
+    for cid in cids:
+        c = cards_by_id.get(cid) or {}
+        pk = packets_by_key.get(c.get("paper_key")) or {}
+        have = set(c.get("evidence", []) + c.get("context", []))
+        for u in pk.get("units", []):
+            if not missing or sum(len(v) for v in out.values()) >= cap:
+                break
+            if u["id"] in have:
+                continue
+            got = numbers(u["text"]) & missing
+            if got:
+                out.setdefault(pk["key"], []).append(u["id"])
+                missing -= got
+    return out
+
+
 def _same_text(a, b):
     return re.sub(r"\W+", " ", (a or "").lower()).strip() == re.sub(r"\W+", " ", (b or "").lower()).strip()
 
@@ -609,19 +632,23 @@ class Pipeline:
         for c in cards:
             by_paper.setdefault(c["id"].split(".")[0], []).append(c["id"])
 
-        def _expand(ids):  # the map sometimes cites a paper id (P12) instead of its cards: keep its first cards
+        cards_by_id0 = {c["id"]: c for c in cards}
+
+        def _expand(ids, text=""):  # the map sometimes cites a paper id (P12): keep that paper's cards closest to the point
             out = []
+            tt = {_stem(w) for w in _content_tokens(text)}
             for x in ids or []:
                 x = (x or "").strip()
                 if x in valid:
                     out.append(x)
                 elif re.fullmatch(r"P\d+", x) and x in by_paper:
-                    out += by_paper[x][:2]
+                    ranked = sorted(by_paper[x], key=lambda c: -len(tt & {_stem(w) for w in _content_tokens(cards_by_id0[c]["claim"])}))
+                    out += ranked[:2]
             return list(dict.fromkeys(out))
         for kp in emap.get("key_points", []):
-            kp["cards"] = _expand(kp.get("cards"))
+            kp["cards"] = _expand(kp.get("cards"), kp.get("point", ""))
         for cf in emap.get("conflicts", []):
-            cf["cards"] = _expand(cf.get("cards"))
+            cf["cards"] = _expand(cf.get("cards"), cf.get("description", ""))
         for kp in emap.get("key_points", []):
             kp["cards"] = [c for c in kp["cards"] if c in valid]
         emap["key_points"] = [kp for kp in emap.get("key_points", []) if kp["cards"]]
@@ -650,7 +677,13 @@ class Pipeline:
             for s, v in zip(draft, verdicts):
                 rev = (v.get("revised") or "").strip()
                 ev_text = " ".join(self._excerpt_block(cards_by_id[c], packets_by_key) for c in s["cards"])
+                extra = _number_units(s["text"], ev_text, s["cards"], cards_by_id, packets_by_key)
+                if extra:  # numbers stated elsewhere in the same cited paper: cite those units too
+                    s["extra_units"] = extra
+                    ev_text += " " + " ".join(u["text"] for k, ids in extra.items() for u in packets_by_key[k]["units"] if u["id"] in ids)
                 ok_nums = not _hard_reject(unsupported_numbers(s["text"], ev_text))
+                if rev and _same_text(rev, s["text"]):  # an unchanged "revision" is not an objection worth acting on
+                    v = dict(v, verdict="supported")
                 # a rewrite that only strips a study name the cited excerpts do print is an identity false alarm
                 ev_norm = f" {_norm_id(ev_text)} "
                 stripped = [n for n in names if f" {_norm_id(n)} " in f" {_norm_id(s['text'])} "
@@ -664,7 +697,8 @@ class Pipeline:
                     final.append(s)
                 elif (rev and not _same_text(rev, s["text"]) and not META.search(rev) and _revision_ok(s["text"], rev, ev_text)
                       and not _hard_reject(unsupported_numbers(rev, ev_text))):
-                    final.append(dict(text=rev, cards=s["cards"], revised_from=s["text"], verify_action="revise"))
+                    final.append(dict(text=rev, cards=s["cards"], revised_from=s["text"], verify_action="revise",
+                                      extra_units=s.get("extra_units", {})))
                 else:  # unresolved objection (or a number the excerpts lack): at most one validated card claim
                     s["verify_action"] = "drop" if ok_nums else "number_drop"
                     pending.append((len(final), s))
@@ -672,8 +706,15 @@ class Pipeline:
             for pos, s in reversed(pending):
                 nums = numbers(s["text"])
                 cands = [c for c in s["cards"] if not _hard_reject(cards_by_id[c]["num_flags"])]
-                best = max(cands, key=lambda c: len(numbers(cards_by_id[c]["claim"]) & nums), default=None)
+                toks = {_stem(w) for w in _content_tokens(s["text"])}
+
+                def overlap(c):
+                    ct = {_stem(w) for w in _content_tokens(cards_by_id[c]["claim"])}
+                    return len(ct & toks) / max(1, len(ct))
+                best = max(cands, key=lambda c: (len(numbers(cards_by_id[c]["claim"]) & nums), overlap(c)), default=None)
                 if not best or (nums and not numbers(cards_by_id[best]["claim"]) & nums):
+                    continue
+                if not nums and overlap(best) < 0.5:  # a number-free draft only falls back to a card it paraphrased
                     continue
                 result_nums = {n for n in numbers(cards_by_id[best]["claim"]) & nums if n not in ("95",)}
                 if result_nums and result_nums <= stated:  # its result is already stated by another sentence
@@ -785,6 +826,7 @@ def to_submission(tr, team_id="medharness", submission_id="v2", identity_units=T
             key = c["paper_key"]
             n = refnum.setdefault(key, str(len(refnum) + 1))
             used_units.setdefault(key, set()).update(c["evidence"] + c["context"])
+            used_units[key].update((s.get("extra_units") or {}).get(key, []))
             if identity_units and key in packets:
                 extra = _identity_units(s["text"], c, packets[key], used_units[key], entities)
                 if extra:

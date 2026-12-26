@@ -8,7 +8,7 @@ import re
 from medharness.corpus import sentences as _split
 
 _LABEL = re.compile(r"^([A-Z][A-Z0-9 ,/&()\-]{1,60}):\s+")
-_NUM = re.compile(r"(?<![A-Za-z])[-+]?\d+(?:[.,·]\d+)*(?:\s?%)?")
+_NUM = re.compile(r"(?<![A-Za-z0-9])(?<![A-Za-z]-)[-+]?\d+(?:[.,·]\d+)*(?:\s?%)?")  # not inside identifiers (IMpassion130, GOG-0213)
 
 
 def abstract_units(abstract):
@@ -81,6 +81,7 @@ def numbers(text):
     the way abstracts lose them ("109/L")."""
     text = (text or "").translate(_SUP)
     text = re.sub(r"10\s?\^\s?(\d+)", r"10\1", text)
+    text = re.sub(r"(?<![\d.])\.(\d)", r"0.\1", text)  # P = .017 -> 0.017
     out = {_WORDNUM[m.group(1).lower()] for m in _WORD_RE.finditer(text)}
     for m in _COMPOUND_RE.finditer(text):
         v = _compound_value(m.group())
