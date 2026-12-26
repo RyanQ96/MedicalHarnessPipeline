@@ -125,6 +125,28 @@ class DirectionTest(unittest.TestCase):
         self.assertEqual(len(replay(inverse, no)), 2)
         self.assertEqual((inverse[1].answer, inverse[1].evidence), old)
 
+    def test_tallied_endpoint_pair_and_competing_events(self):
+        source = ('Among 30 in the Cedar group and 34 in the Maple group, '
+                  '12 events of interruption or loss occurred; the rate was 20% higher '
+                  'in the Cedar group than in the Maple group (rate ratio, 1.2; interval 1.1 to 1.3).')
+        fields = dict(endpoint='interruption or loss', measure='rate ratio', estimate='1.2', single_result=True)
+        for arm, expected in [('Maple group', 'match'), ('Cedar group', 'contradiction')]:
+            claim = ('The Cedar group and the Maple group had a rate ratio of 1.2 '
+                     f'(interval, 1.1 to 1.3) for interruption or loss with the {arm} as the reference.')
+            response = dict(source=dict(fields, basis='directional', line=1,
+                                        quote='higher in the Cedar group than in the Maple group',
+                                        numerator='Cedar group', reference='Maple group'),
+                            candidate=dict(fields, basis='reference', numerator='', reference=arm,
+                                           quote=arm+' as the reference'),
+                            supported=True, reason='', same_observation=True, orientation='match')
+            for term in ('occurred', 'were observed', 'were recorded', 'were reported'):
+                self.assertEqual(verdict(fixture(claim, [source.replace('occurred', term)]), response), expected)
+            for term in ('occurred in a subset', 'occurred; failures increased', 'did not occur',
+                         'occurred; the other endpoint', 'occurred among night shifts'):
+                self.assertEqual(verdict(fixture(claim, [source.replace('occurred', term)]), response), 'unresolved')
+            self.assertEqual(verdict(fixture(claim, [source.replace('events of', 'counts for')]), response), 'unresolved')
+            f = fixture(claim, [source]); self.assertEqual(len(replay(f, response)), 4 if expected == 'match' else 2)
+
     def test_rich_reference_pair_native(self):
         for ref, expected in [("Group Y", "match"), ("Group X", "contradiction")]:
             f, out = rich_case(ref)

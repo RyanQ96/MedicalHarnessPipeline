@@ -39,7 +39,10 @@ Audit the reported ratio source first. Select one 1-based line from result_lines
 in evidence. Independently extract the report's endpoint, measure, point estimate
 (number only), numerator (arm measured relative to reference) and reference.
 Then extract only what the claim asserts. Use exact text on each side, including
-complete labels. In each quote copy the shortest unique continuous phrase showing
+complete labels. Use the same literal endpoint and arm labels on both sides if
+available without discarding a scientific qualifier. Exclude the article 'the'
+from arm labels; keep the arm or group descriptor. Do not shorten a composite
+endpoint. In each quote copy the shortest unique continuous phrase showing
 the roles, with each asserted arm once. Include the comparison word (ordered),
 comparative and than (directional), or explicit reference marker (reference).
 Require both source roles. Only for a reference-only claim leave numerator empty.
@@ -186,6 +189,11 @@ def _linked(text, endpoint, measure, estimate, arms):
         return _gap(text, left, endpoint, "for of the in", interval=left is estimate)
     # Only the local gap after a list or the endpoint matters. Permit a generic
     # anaphor and magnitude, but no words naming a competing outcome.
+    # A tally may state the endpoint just before a new clause describing
+    # its relative rate. Only bridge an exact count predicate with no
+    # intervening qualifier, secondary event, list or new population.
+    if direction and re.search(r"\b(?:events?|cases?|episodes?) of (?:\w+ )?$", text[:endpoint.start()], re.I):
+        prefix = re.sub(r"^\s+(?:occurred|were (?:recorded|observed|reported))\s*;\s*", "", prefix, count=1, flags=re.I)
     words = set(re.findall(r"[^\W\d_]+", prefix.casefold()))
     if direction:
         words -= set("it this that risk rate odds hazard probability likelihood chance frequency incidence "
@@ -233,7 +241,7 @@ def _bound(text, side, arms):
     if basis == "directional":
         comparative = _one(re.compile(_COMPARATIVE, re.I), text, *quote.span())
         than = _one(re.compile(r"\bthan\b", re.I), text, *quote.span())
-        links = "in for with among on"
+        links = "in for with among on the"
         return (len(directions) == 1 and not markers and not pairs
                 and _gap(text, comparative, num, links) and _gap(text, num, than)
                 and _gap(text, than, ref, links) and _gap(text, ref, measure))
