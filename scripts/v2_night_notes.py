@@ -49,7 +49,7 @@ only the excerpt re-judged: primary GNF1 67.2 &rarr; 67.5 (unchanged), strict 27
 <li><b>r1a</b>: registry-line phrase retrieval for named studies (exact token order: <i>"EARLY-AF ClinicalTrials.gov"</i>, <i>"The STRENGTH
 Randomized Clinical Trial"</i>), +3 primary-report bonus for those hits; identity guard (drop a sentence that names a question trial none of its
 cited papers prints); writer rule against moving a trial name onto another study. All 4 previously missed primary reports were read
-(BELINDA, STRENGTH, EARLY-AF, DELIVER); clinical_named 71.3 &rarr; 82.8; W16_EXT_02 0 &rarr; 100.</li>
+(BELINDA, STRENGTH, EARLY-AF, DELIVER; until r1e BELINDA came in through the follow-up round); clinical_named 71.3 &rarr; 82.8; W16_EXT_02 0 &rarr; 100.</li>
 <li><b>r1b</b>: fixes from a 10-analyst first-error analysis of all 34 questions: map card ids (the map cited paper ids, so PMT2_1/PMT2_2
 had empty plans), reader label validation (a trial acronym the paper never prints is removed, e.g. ACCENT II on the SONIC report) with the
 identity unit carried in card context (verify and export), number parsing (spelled-out compounds, '47 000', 10^9), journal-name bonus bug,
