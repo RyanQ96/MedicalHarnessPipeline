@@ -20,6 +20,25 @@ Only one independently bound result option and a trailing reference-only claim w
 
 Only a recomputed match with literal `same_observation=true`, any required `endpoint_equivalent=true`, whole-claim `supported=true`, string `reason`, and intact guards/links can pass. Malformed replies do not retry generically. Ordinary correction may propose a revision on the original results; it receives a fresh check. The event adds `orientation` and, when resolved, `orientation_span`. Semantic equivalence and support still depend on one verifier. `tests/test_study_direction.py` exercises synthetic device reports only.
 
+## Optional reference-only correction on the initial study graph
+
+`study_binding.role_repair` defaults off. It, `question_conditioned` and `direction_selection` must all be literal `True` in `study_binding`. A rejected, error-free, unflagged, non-repair graph check with a resolved `contradiction` is eligible. `correct` resolves the original `P<i>R<j>` finding, not a new four-context proposal. The ordered result prefix, full witness (including attached identity), report key, claim, and selected result span must agree. The local extractor must independently recover a unique contradiction. Ordinary unsupported/unresolved corrections, policy rereads and Reconsider do not use this edit.
+
+1. **Draft (620)**: the existing correction call sees the intact original claim and linked evidence, views, result positions, windows and mention menus. The only output is `{"source_reference": "S<n>@<offset>"}` or `{"source_reference": "unknown"}`. No prose or citation fields. Only the locally extracted source reference in its role window can authorize the splice. Copy the graph row and replace the one asserted label, never an earlier tally. A failed gate or lost route abstains; no free rewrite or second attempt.
+2. **Recheck (1,536)**: `study_binding.check` gets the new claim and intact links. The verifier sees the normal targeted request plus `evidence_views`, not the old proposal, decision, selected ID or local comparison. In addition to exact selections, observation identity, any endpoint-equivalence check, whole support and string reason, require literal `attribution_supported=true` and `qualifiers_supported=true`. These are separate decisions on result attribution and scientific limits, including meaning-changing omissions. A title alone cannot establish the result. Failure vetoes the entire revision; no qualification is inserted. Neither repair completion is saved as raw text.
+
+Pure inspection, using the original graph finding and the frozen source dictionary:
+
+```python
+from medharness import study_binding as sb
+plan = sb.role_plan(cfg, node, row, spans, previous)
+if plan is not None:
+    draft_system, draft_payload, draft_schema, draft_cap = plan.draft
+    check_system, check_payload, check_schema, check_cap = plan.recheck
+```
+
+Only the request tuples go to `ask`, never the plan. Rebuilding before submission and after verification checks for drift. Native contradictions include a local witness fingerprint. For sanitized replay, retain `accepted`, `error`, `repair`, `candidate_id`, `flags`, `candidate`, `result_ids`, `key`, `orientation`, `orientation_span` and `response={}`. No previous response is consulted. Without the fingerprint, replay requires a trusted frozen graph and spans: IDs alone cannot establish historical bytes. Neither mode proves the semantic judgments or authenticates a forged history. Device-only coverage: `tests/test_role_repair.py`.
+
 ## Hypothesis and scope
 
 A generic citation check can overlook a reversed ratio even if every number appears in the excerpts. Asking for the report's ordered arms before the candidate's ordered arms in the same check may expose that mismatch. A mistaken scope objection should still allow a supported recovery. These are hypotheses for coordinator testing. Only scripted behavior was checked here.

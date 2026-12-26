@@ -81,6 +81,35 @@ def enabled(cfg):
             and settings.get("direction_selection") is True)
 
 
+def repair_enabled(cfg):
+    return enabled(cfg) and cfg["study_binding"].get("role_repair") is True
+
+
+def reference_edit(claim, result, context, orientation_span):
+    """Local proof and sole possible splice. No previous or proposed model fields."""
+    built, _ = _build(claim, result, context)
+    if not built:
+        return None
+    payload, sources, candidate = built
+    (source,) = sources.values()
+    line = source.window["line"]
+    mentions = payload["source_mentions"]
+    if (result[line - 1]["id"] != orientation_span or len(mentions) != 2
+            or len(payload["claim_mentions"]) != 1
+            or rs._compare(sources, source, candidate, payload["evidence"],
+                           rs._needs_comparison(payload)) != "contradiction"):
+        return None
+    # Verify occurrences, not just names: earlier tallies are never editable.
+    refs = [k for k in mentions if _selected(mentions, k, source, source.reference)]
+    if len(refs) != 1 or not any(_selected(mentions, k, source, source.numerator) for k in mentions):
+        return None
+    (start, end, old), = payload["claim_mentions"].values()
+    if old != candidate.reference or old.casefold() == source.reference.casefold():
+        return None
+    revised = claim[:start] + source.reference + claim[end:]
+    return payload, refs[0], revised
+
+
 def prepare(cfg, claim, result, context):
     """Return (selector payload or None, text-free route code) for a guarded witness."""
     if not enabled(cfg):
