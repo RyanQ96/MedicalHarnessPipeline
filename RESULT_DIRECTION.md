@@ -10,7 +10,7 @@ The hook runs inside `reconsider.execute` → `verify` for a selected single-rep
 
 The last scope pool must contain the eligible ID. Both successful decisions in that pass must object to that ID with nonempty reasons. At least one must mention orientation (e.g. reversal, reference arm, numerator, arm order or direction). The cue has no polarity. Even a negated or mistaken objection simply requests proof. No objection text, prior verifier response, question, proposed correction or retained answer enters the source call.
 
-Routing also requires a ratio and an apparent role assertion in the claim. A named reference, an effect-bound contrast or a direct directional comparison can trigger the audit. A bare ratio or preceding list of arm values alone keeps the original request. Routing is deliberately separate from validation so a disputed but insufficiently supported assertion cannot clear by failing the proof grammar.
+Routing also requires a ratio and an apparent role assertion in the claim. A named reference, an effect-bound contrast or a direct directional comparison can trigger the audit. A bare ratio or preceding list of arm values alone keeps the original request. Routing is deliberately separate from validation so a disputed but insufficiently supported assertion cannot clear when its role witnesses are missing.
 
 ## Pure replay
 
@@ -28,32 +28,64 @@ if "result_lines" in payload:
         result_id = row["spans"][response["source"]["line"] - 1]
 ```
 
-Here `response` is a scripted or independently obtained response to **that exact request**. Use an empty dict on error or truncation, as the existing call wrapper does. Neither the two-field generic response nor the earlier clause-only schema can prove orientation. Serialize the user message with `json.dumps(payload, ensure_ascii=False)`. Omitting `check_id` always yields the original call. The standalone stdlib-only `result_direction.prepare(events, spans, cid, row)` takes the already title-augmented row and assumes the two switches and CHECK action have been verified. It returns the same audited payload or `None` for an unaffected request.
+Here `response` is a scripted or independently obtained response to **that exact request**. Use an empty dict on error or truncation, as the existing call wrapper does. Earlier response formats fail closed on this path. Serialize the user message with `json.dumps(payload, ensure_ascii=False)`. Omitting `check_id` always yields the original call. The standalone stdlib-only `result_direction.prepare(events, spans, cid, row)` takes the already title-augmented row and assumes the two switches and CHECK action have been verified. It returns the same audited payload or `None` for an unaffected request.
 
-## Decision and rejection criteria
+## Audited request and response
 
-* Evidence stays in citation order. Only the 1-based positions in `result_lines` can witness an effect. They come from an accepted, error-free exact-text and exact-citation `report_check` or `study_check` before the pool, with its own prior same-report read or map covering the original citations. Missing or conflicting result prefixes yield an empty list and cannot pass. Context and titles remain available for generic verification.
-* The original required boolean `supported` and string `reason` remain. The extended schema first asks for `source` with integer `line` and exact full-line `quote`. Both `source` and `candidate` require literal strings `endpoint`, `measure`, `estimate`, `numerator`, `reference`, a boolean `single_result` and a `basis` of `ordered`, `directional`, `reference` or `unresolved`. The required `orientation` is one of `match`, `contradiction`, `unresolved`.
-* Both sides must attest to one unambiguous two-arm observation. The validator checks the entire source line, one ratio per side, the same endpoint, measure and point estimate, and a direct role anchor for each assertion. Repeated labels can occur in the values list. Their order has no evidentiary weight. The source must supply both roles. A candidate naming only the reference uses `basis="reference"` and `numerator=""`. Compare its explicit reference directly with the source reference and numerator. A proven reversal overrides a claimed match. Missing proof, cropped quotes, unresolved aliases, conflicting roles or unsupported constructions cannot recover the item. No reciprocal or replacement is generated.
-* A match is only a necessary condition. Require the ordinary source support, local citation guard and date check, a valid scope link to **that same line**, novelty when applicable and the configured confirmation. The existing verdict logs orientation and the matched span ID. A rejected row contributes no new citations. Later verification and fallback are untouched.
-* Reject the change in paired replay if an inversion or unproven recovery passes, an unaffected request changes, another model call is introduced, or the original gates can be bypassed. Inspect losses among otherwise valid challenged recoveries, including truncations and unsupported wording, before considering activation.
+The disputed `recheck_source` uses `study_binding._VERIFY + result_direction.INSTRUCTION` and the existing 1,536-token cap. The user payload contains `evidence` in citation order, `result_lines` (1-based positions), then `claim`.
 
-## Scripted counterfactual
+A result position must come from an accepted, error-free, exact-text and exact-citation `report_check` or `study_check` before the pool, with a prior same-report read or map covering the original citations. Missing or conflicting result prefixes give an empty list. Context and titles can help verify identity but cannot supply a result.
 
-`reference_case` in `tests/test_result_direction.py` uses the same source line in both cases.
+This is the scripted pair in `rich_case` in `tests/test_result_direction.py`. Both variants deliberately return generic support and a reassuring orientation even when the reference is reversed.
 
-> For output, the rates were 10 in Group Y and 14 in Group X; the rate was higher in Group X than in Group Y (rate ratio, 1.4; interval 1.1 to 1.7).
+```python
+from medharness import result_direction
 
-The claim repeats the values and interval and ends with either “Group Y as reference” or “Group X as reference”. The scripted verifier returns generic support and a match in both cases. Only the first clears the gate. The second is a contradiction. Falsely copying Group Y from the listing as the second claim's reference yields unresolved. Removing the reference assertion entirely restores the original call.
+tally = "10 in Group Y, 14 in Group X"
+comparison = "higher in Group X than in Group Y"
+report = ("The recorded outcome was output. At dusk, the counters logged " + tally +
+          "; the probability was 40% " + comparison + " (rate ratio, 1.4; interval, 1.1 to 1.7).")
+fields = dict(endpoint="output", measure="rate ratio", estimate="1.4", single_result=True)
+for ref, expected in [("Group Y", "match"), ("Group X", "contradiction")]:
+    claim = (f"The counters logged {tally}; rate ratio 1.4 (interval, 1.1 to 1.7) "
+             f"for output, with {ref} as reference.")
+    payload = dict(evidence=[report, "The devices were tested indoors.", "Device measurements"],
+                   result_lines=[1], claim=claim)
+    response = dict(
+        source=dict(line=1, quote=comparison, **fields, numerator="Group X",
+                    reference="Group Y", basis="directional"),
+        candidate=dict(quote=f"{ref} as reference", **fields, numerator="",
+                       reference=ref, basis="reference"),
+        same_observation=True, orientation="match", supported=True, reason="",
+    )
+    assert result_direction.validate(payload, response) == expected
+```
+
+Every shown response key is required. No extra keys are accepted. Only `source` has an integer `line`. The remaining fields on both sides are strings except for boolean `single_result`. The basis is `ordered`, `directional`, `reference` or `unresolved`. Top-level `same_observation` and `supported` are booleans, `reason` is a string and `orientation` is `match`, `contradiction` or `unresolved`.
+
+## What is checked
+
+1. The verifier assigns source roles first, then extracts the roles actually asserted in the claim. Each side must describe one two-arm result. The separate `same_observation` decision compares endpoint, analysis, population, groups and timing independently of orientation.
+2. Each short `quote` must select a unique continuous fragment on its own original line or claim, including the role cue and each asserted label once. The validator checks the original text for negation, the endpoint, a single ratio measure and its point estimate. It checks positions around the comparison or reference marker. The listing above cannot witness either role. Both source roles are mandatory. Only a reference-only candidate uses an empty numerator.
+3. Arm and endpoint comparisons allow case differences and unambiguous direct parenthetical definitions in the citations, such as `Copper (C)`. An anchored reversal overrides a scripted match. Missing, ambiguous or cross-bound proof yields `unresolved`. The check never derives a role from raw order, favorable direction, values or medians and never computes a reciprocal.
+4. A match still requires ordinary source support, local citation guard, date check, a valid scope link to that same line, novelty when applicable and configured confirmation. The existing verdict logs orientation and the matched span ID. A rejected row contributes no citations. Later Writer verification and fallback are unchanged.
+
+In the native scripted replay, Group Y reaches novelty and confirmation. Group X stops after source and scope. Substituting the earlier listing mention of Group Y for the final Group X assertion fails validation. Removing the assertion entirely leaves a neutral listing on the original call.
 
 ## Limits and offline check
 
-The source completion budget stays at 1,536 tokens. The reader accepts 15–620 characters per proposal and up to four result and four context positions before automatic attachments. Its read window admits up to 1,600 characters per span and 7,200 total. The new input reuses the cited text once and adds position indices. No new truncation is applied. The 14,500-character check in scope synthesis belongs to cross-report contrast. Schema shape, serialization, reader boundaries and scripted length failure are covered locally. Actual decoding, tokenizer fit, model behavior and execution on real histories are untested.
+This checks a scripted contract. Both assignments share one completion. Semantic identity, including what an anaphor denotes and whether a qualification changes the result, still depends on the verifier. Local anchors cannot prove arbitrary prose or authenticate history. Routing can miss disputes. Multiple ratios on one line, repeated or overlapping anchors, nonlocal contrasts, unfamiliar generic subjects or connectors, ambiguous aliases and differing number formats can cause abstention. Separate result lines are individually addressable. The reader limits and truncation behavior are unchanged. Tokenizer fit, live decoding and real histories were not tested.
 
-Routing is lexical and can miss disputes or route unrelated wording. The guard accepts related clauses on one line, including a preceding endpoint and a directional comparison immediately governing a ratio. Separate result lines remain individually addressable. Multiple ratios on the selected line, repeated endpoint or estimate anchors, negation, unfamiliar syntax, expanded aliases, different decimal formatting or roles supplied only in another sentence can cost valid recoveries. Full-line copying costs completion tokens. The semantic checks still have to resolve qualifications, observation identity, population, time, aliases and conflicting evidence. The two extractions share one call. Validation trusts the supplied state and its read history. It cannot independently establish source authenticity or semantic truth.
-
-Run from the checkout root with no installed dependencies or live services. The script stubs the index dependency and every chat call.
+The simulator stubs the index and all chat calls. Run only the neutral file with sockets denied from the checkout root.
 
 ```sh
-CUDA_VISIBLE_DEVICES='' HIP_VISIBLE_DEVICES='' ROCR_VISIBLE_DEVICES='' python3 -IBS tests/test_result_direction.py -v
+CUDA_VISIBLE_DEVICES='' HIP_VISIBLE_DEVICES='' ROCR_VISIBLE_DEVICES='' python3 -IBS - <<'CHECK'
+import runpy, sys
+def deny(event, args):
+    if event.startswith("socket."):
+        raise PermissionError(event)
+sys.addaudithook(deny)
+sys.argv = ["tests/test_result_direction.py", "-v"]
+runpy.run_path(sys.argv[0], run_name="__main__")
+CHECK
 ```
