@@ -324,7 +324,17 @@ class Pipeline:
     # ---------------------------------------------------------------- stages
     async def plan(self, qid, question):
         msgs = [{"role": "system", "content": P.PLAN_SYSTEM}, {"role": "user", "content": f"Question: {question}"}]
-        plan = await self.llm.chat(msgs, schema=P.PLAN_SCHEMA, max_tokens=2048, tag="plan", qid=qid)
+        try:
+            plan = await self.llm.chat(msgs, schema=P.PLAN_SCHEMA, max_tokens=2048, tag="plan", qid=qid)
+        except Exception:  # degenerate (looping) output: one brief re-plan with a changed input, then a minimal plan
+            brief = msgs[:1] + [{"role": "user", "content": f"Question: {question}\n\nBe brief: at most 6 facets, at most 4 "
+                                                            "entity_expansions (one short sentence each), at most 8 short queries."}]
+            try:
+                plan = await self.llm.chat(brief, schema=P.PLAN_SCHEMA, max_tokens=3000, tag="plan", qid=qid, retries=2)
+                plan["replanned"] = True
+            except Exception:
+                plan = dict(question_type="other", answer_shape="", facets=[{"id": "f1", "need": question}], entities=[],
+                            entity_expansions=[], queries=[question], year_min=None, year_max=None, fallback=True)
         for i, f in enumerate(plan["facets"], 1):
             f["id"] = f"f{i}"
         return plan
@@ -562,9 +572,13 @@ class Pipeline:
         if not cards:  # nothing usable was read: one broader retry with the plan's queries before giving up
             tr["no_cards_round1"] = True
         t = time.time()
-        emap = await self.evidence_map(qid, question, plan, cards) if cards else dict(
-            notes="no cards", facet_status=[], key_points=[], conflicts=[], missing=[f["need"] for f in plan["facets"]],
-            followup_queries=plan["queries"][:4])
+        empty_map = dict(notes="no cards", facet_status=[], key_points=[], conflicts=[],
+                         missing=[f["need"] for f in plan["facets"]], followup_queries=plan["queries"][:4])
+        try:
+            emap = await self.evidence_map(qid, question, plan, cards) if cards else empty_map
+        except Exception as e:  # never lose the question to one failed synthesis call
+            emap = dict(empty_map, notes=f"map failed: {str(e)[:120]}", followup_queries=[])
+            tr["map_failed"] = True
         mark("map", t)
         tr["map_round1"] = emap
         if self.cfg["followup"] and emap.get("followup_queries") and emap.get("missing"):
@@ -583,7 +597,12 @@ class Pipeline:
             mark("followup_read", t)
             if new_cards:
                 cards += new_cards
-                t = time.time(); emap = await self.evidence_map(qid, question, plan, cards); mark("map2", t)
+                t = time.time()
+                try:
+                    emap = await self.evidence_map(qid, question, plan, cards)
+                except Exception:
+                    tr["map2_failed"] = True
+                mark("map2", t)
         tr["cards"] = cards
         valid = {c["id"] for c in cards}
         by_paper = {}
@@ -610,7 +629,11 @@ class Pipeline:
             cf["cards"] = [c for c in cf["cards"] if c in valid]
         tr["map"] = emap
         t = time.time()
-        draft, write_raw = await self.write(qid, question, plan, emap, cards) if cards else ([], None)
+        try:
+            draft, write_raw = await self.write(qid, question, plan, emap, cards) if cards else ([], None)
+        except Exception as e:
+            draft, write_raw = [], {"error": str(e)[:200]}
+            tr["write_failed"] = True
         mark("write", t)
         tr["draft"] = draft
         tr["write_raw"] = write_raw
@@ -680,6 +703,12 @@ class Pipeline:
                 if cid:
                     seen.add(cid)
                     final.append(dict(text=cards_by_id[cid]["claim"], cards=[cid], verify_action="empty_fallback"))
+            if not final:  # no plan either: the first validated card of each of the top papers
+                for c in cards:
+                    if len(final) >= 4:
+                        break
+                    if c["paper_key"] not in {cards_by_id[x["cards"][0]]["paper_key"] for x in final} and not _hard_reject(c["num_flags"]):
+                        final.append(dict(text=c["claim"], cards=[c["id"]], verify_action="empty_fallback"))
         tr["final"] = final
         tr["packets"] = [dict(key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], title=pk["title"], year=pk["year"],
                               journal=pk["journal"], authors=pk["authors"][:4], fulltext=pk["fulltext"], units=pk["units"])
