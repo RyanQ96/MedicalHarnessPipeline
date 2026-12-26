@@ -135,11 +135,73 @@ _ENTRY = re.compile(
     r"randomly assigned|(?:we|were|was) randomi[sz]ed|assigned at random)\b", re.I)
 
 
-def check_extension(method, sentence, finding, value, observation):
+POST_HOC = re.compile(r"\bpost[ -]hoc\b", re.I)
+
+
+def visible_secondary(state, origin):
+    """S17c: an explicitly identified secondary analysis is a question, not an answer.
+
+    Never route when the analysis description itself would be hidden from the reviewer.
+    Preserve vetoes for a selected sample even if the result has an overall prefix.
+    """
+    doc = state.docs[origin['report']]
+    context = [state.spans[s]['text'] for s in origin['context']]
+    caution = [text for text in context if POST_HOC.search(text)]
+    if not caution:
+        return False
+    require(len(caution) == len(POST_HOC.findall(doc['title'] + ' ' + doc['abstract'])) == 1
+            and CAUTION.search(caution[0]) and not protocol.numbers(caution[0])
+            and not _SELECTION.search(caution[0])
+            and not _CONDITIONED.search(caution[0]), 'ambiguous secondary methods')
+    # Results for other strata and demographics in other rows cannot prove the scope
+    # of this result. Screen titles and analysis definitions, not other estimates.
+    require(not (_SELECTION.search(doc['title']) or _CONDITIONED.search(doc['title'])
+                 or CAUTION.search(doc['title'])), 'selected report')
+    for text in sentences(doc['abstract']):
+        if not protocol.numbers(text) and _SELECTION.search(text):
+            require(False, 'possible restricted analysis')
+        if re.search(r'\b(?:sites?|centres?|centers?|attended|evaluable|retained|missing|'
+                     r'exclu\w*|available|complete cases|additional criteria|within)\b', text, re.I):
+            require(False, 'possible restricted analysis')
+    return True
+
+
+def direct_scope(text, sentence, bound):
+    """Only a direct overall observation; the added fact must explicitly concern enrollment."""
+    marker = _OVERALL.match(text)
+    require(marker and not _SELECTION.search(text[marker.end():])
+            and not _CONDITIONED.search(text[marker.end():]) and not CAUTION.search(text)
+            and not _PEOPLE.search(text[marker.end():]) and not POST_HOC.search(text),
+            'no independent overall result')
+    prefix = sentence[:bound['start']]
+    entry = _ENTRY.search(prefix)
+    require(entry and not _SELECTION.search(prefix[:entry.start()])
+            and not _SELECTION.search(sentence[bound['end']:]), 'not an explicit trial entry clause')
+    # A quantity noun right before the measured limit may also mean a share of people.
+    # Only defer that single modifier, not a selection elsewhere in the entry clause.
+    for cue in _SELECTION.finditer(prefix, entry.end()):
+        require(cue.end() == len(prefix.rstrip()) and cue.group().endswith(' of'),
+                'possible selection in entry')
+
+
+def check_primary(doc):
+    require('Randomized Controlled Trial' in doc['pub_types']
+            and not CAUTION.search(doc['title']) and not POST_HOC.search(doc['abstract']),
+            'not a registered primary trial')
+    for line in sentences(doc['abstract']):
+        if CAUTION.search(line):
+            # Arm comparison only; e.g. a discussion of those who received each treatment.
+            mentions = list(CAUTION.finditer(line))
+            require(len(mentions) == 2 and _COMPARE.search(line)
+                    and all(_ARM.match(line, m.start()) for m in mentions)
+                    and not _ENTRY.search(line), 'not a separate arm comparison')
+
+
+def check_extension(method, sentence, finding, value, observation, *, secondary=False):
     """Neither an analysis criterion nor an incidental number can fill a gap."""
     require(_ENTRY.search(method) and not CAUTION.search(method)
             and not re.search(r"\b(?:secondary|final|previously)\b", method, re.I), "unclear enrollment")
-    require(not (_SELECTION.search(sentence) or _SELECTION.search(finding)
+    require(not ((not secondary and _SELECTION.search(sentence)) or _SELECTION.search(finding)
                  or _CONDITIONED.search(finding)), "qualified claim")
     numbers = protocol.numbers(sentence) - {value}
     observed = protocol.numbers(observation)

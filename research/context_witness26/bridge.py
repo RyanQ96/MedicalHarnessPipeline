@@ -47,7 +47,7 @@ def _single(text, label, *, report=False):
             "competing identity or analysis")
 
 
-def _screen(state, node, *, donor=False):
+def _screen(state, node, *, donor=False, secondary=False):
     doc, label = state.docs[node["key"]], node["name"]
     require(not primary._EXCLUDE.intersection(doc.get("pub_types", []))
             and label not in {"TRIAL", "STUDY", "RCT", "NCT"}
@@ -55,9 +55,16 @@ def _screen(state, node, *, donor=False):
             "report type")
     # Whole local article for vetoes only. Omitted lines cannot supply a witness.
     text = doc["title"] + "\n" + doc["abstract"]
+    if secondary and not donor:
+        # Defer only the *analysis timing* judgment; retain every other hard veto.
+        text = scope.POST_HOC.sub('secondary', text)
     _single(text, label, report=True)
     require(sorted(registry._CODE.findall(text.upper())) == sorted(node["registrations"]),
             "registration conflict")
+    if secondary:
+        if donor:
+            scope.check_primary(doc)
+        return True
     return scope.separate_context(doc, label, donor=donor)
 
 
@@ -82,8 +89,9 @@ def _pair(state, index, cards, target, item, value, bound):
     key = state.spans[cards[target]["row"]["spans"][0]]["key"]
     report = index.report(key)
     node = report[2]
-    subgroups = _screen(state, node)
     origin = index.card(target, cards[target], report)
+    secondary = scope.visible_secondary(state, origin)
+    subgroups = _screen(state, node, secondary=secondary)
     label = node["name"]
     for text in (item["text"], cards[target]["row"]["text"]):
         _single(text, label)
@@ -95,7 +103,10 @@ def _pair(state, index, cards, target, item, value, bound):
     if subgroups:
         # A methods line about other analyses stays visible, never a population witness.
         result = only(origin["result"], "ambiguous result")
-        scope.overall(state.spans[result]["text"], label)
+        if secondary:
+            scope.direct_scope(state.spans[result]["text"], item["text"], bound)
+        else:
+            scope.overall(state.spans[result]["text"], label)
     else:
         for role in ("population", "conditions"):
             population_sources.update(set(node["edges"].get(role, ())).intersection(origin["context"]))
@@ -118,7 +129,7 @@ def _pair(state, index, cards, target, item, value, bound):
     donor_report = index.report(other)
     donor = donor_report[2]
     require(donor["name"] == label, "different study label")
-    comparison = _screen(state, donor, donor=True)
+    comparison = _screen(state, donor, donor=True, secondary=secondary)
     for field in ("pmcid", "doi"):
         a, b = state.docs[key].get(field), state.docs[other].get(field)
         require(not a or not b or a.casefold() != b.casefold(), "duplicate record")
@@ -142,7 +153,7 @@ def _pair(state, index, cards, target, item, value, bound):
     if subgroups or comparison:
         observation = only(observations, "ambiguous observation")
         scope.check_extension(state.spans[method]["text"], item["text"], cards[target]["row"]["text"],
-                              value, state.spans[observation]["text"])
+                              value, state.spans[observation]["text"], secondary=secondary)
     # A competing bound is a veto even if the reader skipped a long sentence.
     lines = (sp for k in (key, other)
              for sp in Harness.spans_of(None, dict(state.docs[k], passages={})))
