@@ -40,6 +40,17 @@ class Precision(TestCase):
         self.prepare("Sparkle: Dawn vs. Dusk intensity ratio (ALT) was 0.58.")
         self.reject(y)
 
+    def test_unresolved_pair_in_parentheses(self):
+        for word in ("than", "compared with", "relative to", "against"):
+            self.prepare(f"Median drying time was longer in Dawn {word} in Dusk (70 hours vs. 25 hours).")
+            self.assertEqual(self.review.data["numbers"]["S1"], ["1=70", "2=25"])
+            for i in (1, 2):
+                for arm in ("Dawn", "Dusk"):
+                    self.reject(old.row(i, endpoint="", arms=[arm]))
+            a, b = self.run_rows(old.row(1, endpoint=""), old.row(2, endpoint=""))["bindings"]
+            self.assertEqual([a["estimate"], b["estimate"]], ["70", "25"])
+            self.assertFalse(a["unverified"] or b["unverified"])
+
     def test_duration_vs_timing(self):
         for text in [
             "Used 400-mg doses for 4 months.",

@@ -177,7 +177,12 @@ def _arms(text, arms, measure, window, values, index):
     if len(pair) == 1:
         a, b = pair[0]["at"]
         side = text[left:start] if b <= start else text[value.end:right]
-        require(not _VS.search(side) and not _JOIN.search(side), "ambiguous arm list")
+        # Two labels can precede a parenthesized pair of durations. Neither
+        # label is an independently established arm of the first number, even
+        # when the first separator between values lies outside this window.
+        require(not _VS.search(side) and not _JOIN.search(side)
+                and not re.search(r"\b(?:than|respectively|compared|relative to|against)\b", side, re.I),
+                "ambiguous arm list")
         # A lone arm must not reach across another label separator.
         gap = text[b:start] if b <= start else text[value.end:a]
         require("," not in gap or (re.search(_COUNT, gap, re.I) and gap.strip().endswith(",")),
