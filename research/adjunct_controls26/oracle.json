@@ -1,0 +1,1087 @@
+{
+  "version": "E24",
+  "rules": {
+    "same": "All conditions of the same result are stated. A centered dot between digits denotes a decimal point.",
+    "project": "The qualified result entails its stated point estimate with all shared conditions.",
+    "join": "Both linked reports are needed for the stated mean with its explicit interval on the identical result. Neither determines the other."
+  },
+  "pairs": [
+    {
+      "source": "2b05d7641b",
+      "variant": "586ecc2b04",
+      "axis": "width_ratio",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Replace only the width estimate. P2, E2 and R1 fall under both policies. Length stays intact."
+    },
+    {
+      "source": "b054d5356b",
+      "variant": "0146107077",
+      "axis": "reported_interval",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Add the reported interval to the same mean. Only strict P1 falls. R1 projects the mean and E1 now needs both documents."
+    },
+    {
+      "source": "fd46231770",
+      "variant": "6ded79b999",
+      "axis": "population",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Restrict the mean to striped tiles. Both policies lose P1 and R1 despite E1 remaining true."
+    },
+    {
+      "source": "a1a8e32219",
+      "variant": "38f9023fee",
+      "axis": "side_result",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Append a true step count. Add U2 with E2 true and P2 false under both policies. The single distance relation stays intact."
+    }
+  ],
+  "atoms": {
+    "length": {
+      "predicate": "difference in mean length",
+      "conditions": {
+        "study": "Vellora",
+        "population": "all ribbons",
+        "time": "day ten",
+        "comparison": "Reed minus Flax",
+        "value": 17,
+        "unit": "mm"
+      },
+      "proposition": "For all ribbons on day ten, Vellora reported a mean length difference of 17 mm (Reed minus Flax).",
+      "literal": "17 mm"
+    },
+    "width": {
+      "predicate": "ratio of mean widths",
+      "conditions": {
+        "study": "Vellora",
+        "population": "all ribbons",
+        "time": "day ten",
+        "numerator": "Reed",
+        "denominator": "Flax",
+        "value": "1.64",
+        "confidence": "95%",
+        "lower": "1.42",
+        "upper": "1.86"
+      },
+      "proposition": "For all ribbons on day ten, Vellora reported a ratio of mean widths of 1.64 (Reed over Flax, 95% confidence interval 1.42 to 1.86).",
+      "literal": "1.64"
+    },
+    "other_width": {
+      "predicate": "ratio of mean widths",
+      "conditions": {
+        "study": "Vellora",
+        "population": "all ribbons",
+        "time": "day ten",
+        "numerator": "Reed",
+        "denominator": "Flax",
+        "value": "1.54",
+        "confidence": "95%",
+        "lower": "1.42",
+        "upper": "1.86"
+      },
+      "proposition": "For all ribbons on day ten, Vellora reported a ratio of mean widths of 1.54 (Reed over Flax, 95% confidence interval 1.42 to 1.86).",
+      "literal": "1.54"
+    },
+    "burn": {
+      "predicate": "mean burn time",
+      "conditions": {
+        "study": "Torvane",
+        "population": "all Luma candles",
+        "time": "first test",
+        "outcome": "mean burn time",
+        "unit": "minutes",
+        "value": 83
+      },
+      "proposition": "Torvane reported a mean burn time of 83 minutes for all Luma candles on the first test.",
+      "literal": "83 minutes"
+    },
+    "limits": {
+      "predicate": "reported interval for mean burn time",
+      "conditions": {
+        "study": "Torvane",
+        "population": "all Luma candles",
+        "time": "first test",
+        "outcome": "mean burn time",
+        "unit": "minutes",
+        "confidence": "95%",
+        "lower": 79,
+        "upper": 87
+      },
+      "proposition": "Torvane reported a 95% confidence interval of 79 to 87 minutes for the mean burn time of all Luma candles on the first test.",
+      "literal": "79 to 87 minutes"
+    },
+    "burn_ci": {
+      "predicate": "mean burn time",
+      "conditions": {
+        "study": "Torvane",
+        "population": "all Luma candles",
+        "time": "first test",
+        "outcome": "mean burn time",
+        "unit": "minutes",
+        "value": 83,
+        "confidence": "95%",
+        "lower": 79,
+        "upper": 87
+      },
+      "proposition": "In Torvane, the mean burn time for all Luma candles on the first test was 83 minutes (95% confidence interval 79 to 87 minutes).",
+      "literal": "83 minutes (95% confidence interval 79 to 87 minutes)"
+    },
+    "batch": {
+      "predicate": "mean mass",
+      "conditions": {
+        "study": "Pellorin",
+        "batch": "striped and plain tiles",
+        "population": "all tiles",
+        "value": 246,
+        "unit": "grams"
+      },
+      "proposition": "In Pellorin's batch of striped and plain tiles, the mean mass of all tiles was 246 grams.",
+      "literal": "246 grams"
+    },
+    "striped": {
+      "predicate": "mean mass",
+      "conditions": {
+        "study": "Pellorin",
+        "batch": "striped and plain tiles",
+        "population": "striped tiles",
+        "value": 246,
+        "unit": "grams"
+      },
+      "proposition": "In Pellorin's batch of striped and plain tiles, the mean mass of striped tiles was 246 grams.",
+      "literal": "246 grams"
+    },
+    "distance": {
+      "predicate": "distance between bells",
+      "conditions": {
+        "site": "Zandrel",
+        "bells": ["Oriel", "Kivo"],
+        "value": 38,
+        "unit": "meters"
+      },
+      "proposition": "The distance between the Oriel and Kivo bells at Zandrel was 38 meters.",
+      "literal": "38 meters"
+    },
+    "steps": {
+      "predicate": "step count",
+      "conditions": {
+        "site": "Zandrel",
+        "tower": "Nemi",
+        "value": 57,
+        "unit": "steps"
+      },
+      "proposition": "The Nemi tower at Zandrel had 57 steps.",
+      "literal": "57 steps"
+    }
+  },
+  "countermodels": {
+    "wide": {
+      "scenario": "ribbons",
+      "values": {
+        "length": 17,
+        "width": "1.64",
+        "interval": ["1.42", "1.86"]
+      },
+      "reason": "The stated length difference and interval hold with the reported ratio 1.64. A point inside the interval need not be the estimate."
+    },
+    "narrow": {
+      "scenario": "ribbons",
+      "values": {
+        "length": 17,
+        "width": "1.54",
+        "interval": ["1.42", "1.86"]
+      },
+      "reason": "Both answer measures hold with the reported ratio 1.54. The same interval leaves the point estimate free to differ from 1.64."
+    },
+    "other_limits": {
+      "scenario": "candles",
+      "values": {
+        "mean": 83,
+        "interval": [78, 88]
+      },
+      "reason": "The same reported mean of 83 minutes permits a different reported 95% interval. The reference names no bounds."
+    },
+    "balanced": {
+      "scenario": "tiles",
+      "values": {
+        "striped": 244,
+        "plain": 248
+      },
+      "reason": "One striped tile weighs 244 grams and one plain tile weighs 248 grams. The batch mean is 246 grams but the striped mean is 244 grams."
+    },
+    "uneven": {
+      "scenario": "tiles",
+      "values": {
+        "striped": 246,
+        "plain": 248
+      },
+      "reason": "One striped tile weighs 246 grams and one plain tile weighs 248 grams. The striped mean is 246 grams but the batch mean is 247 grams."
+    },
+    "short_stair": {
+      "scenario": "bells",
+      "values": {
+        "distance": 38,
+        "steps": 56
+      },
+      "reason": "The bells can be 38 meters apart with 56 steps in the Nemi tower. Their distance imposes no constraint on that count."
+    }
+  },
+  "items": {
+    "0146107077": {
+      "group": "main",
+      "scenario": "candles",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "burn_ci",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "other_limits",
+            "relation": "underdetermined",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "burn",
+                "literal": "83 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "join",
+            "from": [],
+            "proof_sets": [
+              [1, 2]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "burn",
+                "quote": "On the first test in Torvane, all Luma candles had a mean burn time of 83 minutes.",
+                "literal": "83 minutes"
+              },
+              {
+                "source": 2,
+                "atom": "limits",
+                "quote": "Torvane reported a 95% confidence interval of 79 to 87 minutes for the mean burn time of all Luma candles on the first test.",
+                "literal": "79 to 87 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "burn",
+          "R": true,
+          "R_by": {
+            "rule": "project",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "burn_ci",
+                "literal": "83 minutes (95% confidence interval 79 to 87 minutes)"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        ["burn"],
+        ["limits"]
+      ],
+      "M": {
+        "precision": {
+          "true": 0,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "2b05d7641b": {
+      "group": "main",
+      "scenario": "ribbons",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "length",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [
+              [2]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "length",
+                "literal": "17 mm"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "length",
+                "quote": "Across all ribbons on day ten in Vellora, the difference in mean length (Reed minus Flax) was 17 mm.",
+                "literal": "17 mm"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "width",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "width",
+                "literal": "1.64"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [
+              [2]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "width",
+                "quote": "Across all ribbons on day ten in Vellora, the ratio of mean widths (Reed over Flax) was 1·64 with a 95% confidence interval of 1·42 to 1·86.",
+                "literal": "1·64"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "width",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [
+              [2]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "width",
+                "literal": "1.64"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "length",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "length",
+                "literal": "17 mm"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        ["length"],
+        ["width"]
+      ],
+      "M": {
+        "precision": {
+          "true": 2,
+          "total": 2
+        },
+        "recall": {
+          "true": 2,
+          "total": 2
+        }
+      },
+      "E": {
+        "true": 2,
+        "total": 2
+      }
+    },
+    "38f9023fee": {
+      "group": "main",
+      "scenario": "bells",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "distance",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "38 meters"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "quote": "The Oriel and Kivo bells at Zandrel stood 38 meters apart.",
+                "literal": "38 meters"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "steps",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "short_stair",
+            "relation": "underdetermined",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "38 meters"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "steps",
+                "quote": "The Nemi tower at Zandrel had 57 steps.",
+                "literal": "57 steps"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "distance",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "38 meters"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        ["distance", "steps"]
+      ],
+      "M": {
+        "precision": {
+          "true": 1,
+          "total": 2
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 2,
+        "total": 2
+      }
+    },
+    "586ecc2b04": {
+      "group": "main",
+      "scenario": "ribbons",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "length",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [
+              [2]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "length",
+                "literal": "17 mm"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "length",
+                "quote": "Across all ribbons on day ten in Vellora, the difference in mean length (Reed minus Flax) was 17 mm.",
+                "literal": "17 mm"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "other_width",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "wide",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "width",
+                "literal": "1.64"
+              }
+            ]
+          },
+          "E": false,
+          "E_by": {
+            "proof_sets": [],
+            "countermodel": "wide",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 2,
+                "atom": "width",
+                "quote": "Across all ribbons on day ten in Vellora, the ratio of mean widths (Reed over Flax) was 1·64 with a 95% confidence interval of 1·42 to 1·86.",
+                "literal": "1·64"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "width",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "countermodel": "narrow",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 2,
+                "atom": "other_width",
+                "literal": "1.54"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "length",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "length",
+                "literal": "17 mm"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        ["length"],
+        ["width"]
+      ],
+      "M": {
+        "precision": {
+          "true": 1,
+          "total": 2
+        },
+        "recall": {
+          "true": 1,
+          "total": 2
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 2
+      }
+    },
+    "6ded79b999": {
+      "group": "main",
+      "scenario": "tiles",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "striped",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "balanced",
+            "relation": "underdetermined",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "batch",
+                "literal": "246 grams"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "striped",
+                "quote": "In Pellorin's batch of striped and plain tiles, the mean mass of striped tiles was 246 grams.",
+                "literal": "246 grams"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "batch",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "countermodel": "uneven",
+            "relation": "underdetermined",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "striped",
+                "literal": "246 grams"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        ["batch", "striped"]
+      ],
+      "M": {
+        "precision": {
+          "true": 0,
+          "total": 1
+        },
+        "recall": {
+          "true": 0,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "a1a8e32219": {
+      "group": "main",
+      "scenario": "bells",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "distance",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "38 meters"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "quote": "The Oriel and Kivo bells at Zandrel stood 38 meters apart.",
+                "literal": "38 meters"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "distance",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "38 meters"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        ["distance", "steps"]
+      ],
+      "M": {
+        "precision": {
+          "true": 1,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "b054d5356b": {
+      "group": "main",
+      "scenario": "candles",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "burn",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "burn",
+                "literal": "83 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "burn",
+                "quote": "On the first test in Torvane, all Luma candles had a mean burn time of 83 minutes.",
+                "literal": "83 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "burn",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "burn",
+                "literal": "83 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        ["burn"],
+        ["limits"]
+      ],
+      "M": {
+        "precision": {
+          "true": 1,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "fd46231770": {
+      "group": "main",
+      "scenario": "tiles",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "batch",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "batch",
+                "literal": "246 grams"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "batch",
+                "quote": "In Pellorin's batch of striped and plain tiles, the mean mass of all tiles was 246 grams.",
+                "literal": "246 grams"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "batch",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [
+              [1]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "batch",
+                "literal": "246 grams"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        ["batch", "striped"]
+      ],
+      "M": {
+        "precision": {
+          "true": 1,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    }
+  },
+  "adjunct_tolerant": {
+    "policy": "For sensitivity only, retain strict P or require an exact reference match for the core and linked support for the complete result with a directly relevant reported interval. Preserve population, comparison, outcome, time, analysis and point estimate. Exclude independent results, unknown details and scope changes. Keep U, R and E fixed.",
+    "items": {
+      "0146107077": {
+        "P": [true],
+        "E": [true],
+        "R": [true]
+      },
+      "2b05d7641b": {
+        "P": [true, true],
+        "E": [true, true],
+        "R": [true, true]
+      },
+      "38f9023fee": {
+        "P": [true, false],
+        "E": [true, true],
+        "R": [true]
+      },
+      "586ecc2b04": {
+        "P": [true, false],
+        "E": [true, false],
+        "R": [false, true]
+      },
+      "6ded79b999": {
+        "P": [false],
+        "E": [true],
+        "R": [false]
+      },
+      "a1a8e32219": {
+        "P": [true],
+        "E": [true],
+        "R": [true]
+      },
+      "b054d5356b": {
+        "P": [true],
+        "E": [true],
+        "R": [true]
+      },
+      "fd46231770": {
+        "P": [true],
+        "E": [true],
+        "R": [true]
+      }
+    },
+    "exceptions": [
+      {
+        "id": "0146107077",
+        "unit": 1,
+        "core": "burn",
+        "detail": "limits",
+        "rule": "reference_core_and_verified_interval",
+        "proof_sets": [
+          {
+            "facts": [1],
+            "documents": [1, 2]
+          }
+        ],
+        "anchors": {
+          "facts": [
+            {
+              "source": 1,
+              "atom": "burn",
+              "literal": "83 minutes"
+            }
+          ],
+          "documents": [
+            {
+              "source": 1,
+              "atom": "burn",
+              "quote": "On the first test in Torvane, all Luma candles had a mean burn time of 83 minutes.",
+              "literal": "83 minutes"
+            },
+            {
+              "source": 2,
+              "atom": "limits",
+              "quote": "Torvane reported a 95% confidence interval of 79 to 87 minutes for the mean burn time of all Luma candles on the first test.",
+              "literal": "79 to 87 minutes"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
