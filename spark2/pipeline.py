@@ -34,14 +34,13 @@ def _repair_evidence(claim, ev, ctx, units):
             break
         chosen.append(uid)
         remaining -= gain
-    chosen = chosen[:max(0, 4 - len(ev))]  # evidence stays <= 4 without dropping the reader's own ids
     if not chosen:
-        return ev, ctx, sorted(flagged), False
-    covered = set().union(*(numbers(units[c]["text"]) for c in chosen))
-    remaining = set(flagged) - covered  # flags reflect only the units actually kept
+        return ev, ctx, sorted(remaining), False
     order = list(units)
-    new_ev = sorted(set(ev) | set(chosen), key=order.index)
+    room = max(0, 4 - len(ev))  # the reader's own evidence always stays; covering units fill evidence up to 4
+    new_ev = sorted(set(ev) | set(chosen[:room]), key=order.index)
     new_ctx = [x for x in ctx if x not in new_ev][:3]
+    new_ctx += [c for c in chosen[room:] if c not in new_ev and c not in new_ctx]  # the rest travel as context
     return new_ev, new_ctx, sorted(remaining), True
 
 
@@ -212,21 +211,21 @@ def _name_shaped(n):
     """True for strings a paper would print as a study's name: every word is an acronym, a capitalized word or a
     number (connectors such as 'trial' or 'of' allowed). Descriptive phrases that merely contain a gene or
     acronym ('AC3 knockout mice', '2008 CRISPR1 comparison') are not names."""
-    words = re.sub(r"\([^)]*\)", " ", n).replace(",", " ").split()
+    words = [w for w in re.sub(r"\([^)]*\)", " ", n).replace(",", " ").split() if re.search(r"\w", w)]
     return bool(words) and all(re.search(r"[A-Z0-9]", w) or w.lower() in _NAME_CONNECTORS for w in words)
 
 
 def _study_names(plan, cards=None):
     """Named studies of the question that carry an acronym-like token (EARLY-AF, DAPA-HF, IFM 2009, STOP AF First).
-    Descriptive stand-ins such as '2017 Chinese trial' or 'AC3 knockout mice' are not names a paper would print,
-    so they are skipped."""
+    Descriptive stand-ins such as '2017 Chinese trial' are skipped. (The identity guard additionally keeps only
+    name-shaped strings; keep_name still protects descriptive phrases such as 'AC3 knockout mice'.)"""
     out = set()
     for e in plan.get("entity_expansions", []):
         n = (e.get("entity") or "").strip()
         if not e.get("named_study") or not n or len(n.split()) > 5:
             continue
         nn = re.sub(r"[^a-z0-9]+", " ", n.lower()).strip()
-        if len(nn) >= 3 and re.search(r"[A-Z]{2,}", n) and nn not in _NAME_STOP and _name_shaped(n):
+        if len(nn) >= 3 and re.search(r"[A-Z]{2,}", n) and nn not in _NAME_STOP:
             out.add(n)
     return out
 
@@ -312,7 +311,8 @@ def _label_names(label):
 
 
 _COLLECTIVE_WORDS = re.compile(r"\b(investigators?|group|committee|consortium|collaborat\w*|trialists?|network|steering|"
-                               r"writing|working|alliance|society|association|council)\b", re.I)
+                               r"writing|working|alliance|society|association|council|team|members|trial|study|project|"
+                               r"programm?e?|initiative|commission|kommission|organi[sz]ation)\b", re.I)
 
 
 def _person_author(a):
@@ -345,7 +345,7 @@ def _validate_label(study, pk, question_names):
             continue
         kept.append((i, part.strip()))
         if toks and phrase:
-            good_names.append(phrase)
+            good_names.append((part, toks[0]))
     if bad:
         head = next((p for i, p in kept if i == 0), "")
         if not head:
@@ -353,19 +353,59 @@ def _validate_label(study, pk, question_names):
         extra = [p for i, p in kept if i > 0 and _norm_id(p) != _norm_id(author_year)]
         study = dict(study, label=head + (f" ({'; '.join(extra)})" if extra else ""))
     ident = None
-    for n in sorted(good_names, key=len, reverse=True):
-        toks = [t for t in _ACRO.findall(n) if len(t) >= 3 and t.upper() not in _ACRO_STOP]
-        if not toks:
-            continue
-        nn = f" {_norm_id(toks[0])} "
-        hits = [u for u in pk["units"] if nn in f" {_norm_id(u['text'])} "]
-        if hits:
-            hits.sort(key=lambda u: (0 if re.search(r"clinicaltrials|funded by|supported by|registration|registered|isrctn",
-                                                     u["text"], re.I) else 1, 0 if u.get("src") == "abstract" else 1,
-                                     len(u["text"])))
-            ident = hits[0]["id"]
+    for part, tok in good_names:  # the label head (the paper's own study) first, then parenthetical parts
+        lead = (re.match(r"[A-Za-z]+", tok) or re.match(r".*", tok)).group()
+        # a short all-caps word that is also English ('CLEAR', 'HELP', 'STOP') must appear in capitals
+        case = re.compile(rf"(?<![A-Za-z0-9]){re.escape(lead)}(?![a-z])") if (lead.isupper() and len(lead) <= 6 and lead == tok.split("-")[0]) else None
+        part_toks = {t for t in _split_num(_norm_id(part)).split()
+                     if t not in _GENERIC_LABEL and not re.fullmatch(r"(?:19|20)\d{2}", t)}
+        for key in _name_keys(part, tok):
+            hits = [u for u in pk["units"] if f" {key} " in f" {_split_num(_norm_id(u['text']))} "
+                    and (case is None or case.search(u["text"]))]
+            if hits:
+                hits.sort(key=lambda u: (0 if _REGISTRY_ID.search(u["text"]) else 1, 0 if u.get("src") == "abstract" else 1,
+                                         -len(part_toks & set(_split_num(_norm_id(u["text"])).split())),  # 'HELP OLE'
+                                         len(u["text"])))
+                ident = hits[0]["id"]
+                break
+        if ident:
             break
     return study, bad, ident, author_year
+
+
+_REGISTRY_ID = re.compile(r"NCT\d{8}|ISRCTN\d+|ACTRN\d+|ChiCTR|EudraCT|UMIN\d+|DRKS\d+|jRCT|CTRI/|clinicaltrials\.gov", re.I)
+
+
+_NUMLIKE = re.compile(r"^(?:\d+(?:[:\-.]\d+)*[A-Z]?|[IVX]{1,4}|[A-Z]-?\d+[A-Z]?)$")  # 4:4, 084-01, 76K, II, S0777, B-31
+
+
+def _split_num(s):
+    """'76k' -> '76 k', 'impassion031' -> 'impassion 031': labels and abstracts space trial numbers differently."""
+    return re.sub(r"(?<=\d)(?=[a-z])|(?<=[a-z])(?=\d)", " ", s)
+
+
+def _name_keys(part, tok):
+    """Normalized study-name keys to look for, most specific first: the acronym plus the number-like tokens that
+    follow it in the label ('TEMPO 4:4' -> 'tempo 4 4', 'HPTN 084-01' -> 'hptn 084 01', 'ACCENT II', 'SWOG S0777',
+    'CheckMate 76K'). Words ('Japanese subgroup', 'CABG', 'Pivotal') and durations ('5-year', '12m') are not part
+    of the key; 'VOYAGE 1/2' keys on 'voyage 1'; a list comma ends the key ('ASTERIA I, II'). A trailing year is tried
+    with and without ('IFM 2009' is a name, 'KEYNOTE-716 2022' is a label year). Matching the number keeps a sibling
+    trial ('TEMPO 3:4') or a funder line ('HPTN Leadership') out."""
+    words = part.split()
+    idx = next((i for i, w in enumerate(words) if w.strip("()[],;.") == tok), None)
+    key = [tok]
+    for w in words[idx + 1:] if idx is not None else []:
+        c = w.strip("()[];.").rstrip(",").split("/")[0]
+        if not c or not _NUMLIKE.match(c):
+            break
+        key.append(c)
+        if w.rstrip(")]").endswith(",") or "/" in w:
+            break
+    keys = [_split_num(_norm_id(" ".join(key)))]
+    while len(key) > 1 and re.fullmatch(r"(?:19|20)\d{2}", key[-1]):
+        key = key[:-1]
+        keys.append(_split_num(_norm_id(" ".join(key))))
+    return keys
 
 
 class Pipeline:
@@ -757,7 +797,7 @@ class Pipeline:
         if self.cfg.get("identity_guard", True) and final:
             # a sentence that names a study none of its cited papers reports (label, title or packet text) binds
             # another study's result to that name: drop it (deterministic; the reader's own labels stay intact)
-            names = _study_names(plan, cards)
+            names = {n for n in _study_names(plan, cards) if _name_shaped(n)}  # 'AC3 knockout mice' is not a name
             kept = []
             for s in final:
                 bad = _named_mismatch(s["text"], s["cards"], cards_by_id, packets_by_key, names)

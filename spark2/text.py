@@ -49,53 +49,76 @@ _TENS = dict(twenty=20, thirty=30, forty=40, fifty=50, sixty=60, seventy=70, eig
 _COMPOUND_RE = re.compile(r"\b(?:(?:" + "|".join(list(_UNITS) + list(_TENS) + ["hundred", "thousand"]) +
                           r")(?:[\s\-]+(?:and[\s\-]+)?|\b)){2,}", re.I)
 _SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
-_THOUSANDS = re.compile(r"(?<![\d.,])(\d{1,3})((?:[ \u2009\u202f\u00a0]\d{3})+)(?![\d])")
+_THOUSANDS = re.compile(r"(?<![\d.,])(\d{1,3})((?:[ \u2009\u202f\u00a0]\d{3})+)([.\u00b7]\d+|,\d{1,2}(?!\d))?(?![\d])")
 
 
 def _compound_value(phrase):
-    """'one hundred fifty' -> 150, 'forty-six' -> 46, 'two thousand' -> 2000 (None if not a clean number phrase)."""
-    total, cur, seen = 0, 0, False
+    """'one hundred fifty' -> 150, 'forty-six' -> 46, 'two thousand' -> 2000, 'nineteen hundred and eighty-four' ->
+    1984. None if the words are not one number: 'six and twelve' or 'three four' are two numbers, not 18 or 7."""
+    total, cur, prev = 0, 0, None
     for w in re.split(r"[\s\-]+", phrase.lower()):
-        if not w or w == "and":
+        if not w:
+            continue
+        if w == "and":
+            if prev not in ("hundred", "thousand"):
+                return None
+            prev = "and"
             continue
         if w in _UNITS:
+            if prev in ("unit", "teen") or (prev == "tens" and not 0 < _UNITS[w] < 10):
+                return None
             cur += _UNITS[w]
+            prev = "teen" if _UNITS[w] >= 10 else "unit"
         elif w in _TENS:
+            if prev in ("unit", "teen", "tens"):
+                return None
             cur += _TENS[w]
+            prev = "tens"
         elif w == "hundred":
+            if prev not in (None, "unit", "teen"):
+                return None
             cur = (cur or 1) * 100
+            prev = "hundred"
         elif w == "thousand":
+            if prev == "and":
+                return None
             total += (cur or 1) * 1000
             cur = 0
+            prev = "thousand"
         else:
             return None
-        seen = True
-    return total + cur if seen else None
+    return total + cur if prev not in (None, "and") else None
 
 
 def numbers(text, parts=True):
+    return _numbers(text, parts)[0]
+
+
+def _numbers(text, parts=True):
     """Normalized numeric tokens (for checking that numbers in a claim occur in its evidence).
 
     Spelled-out numbers ("nine months", "twice daily", "One hundred fifty") count as their digits; digit groups
-    separated by (thin) spaces ("47 000") also count joined; superscript exponents ("10⁹/L", "10^9/L") are flattened
-    the way abstracts lose them ("109/L"). With parts=False a spelled-out compound or digit group counts only as
-    its joined value ('One hundred fifty' -> 150, not also 1, 100 and 50): use it for the side whose numbers must
-    be found, so '150' in the evidence supports 'One hundred fifty' in a claim."""
+    separated by (thin) spaces ("47 000", "67 416.50") also count joined; superscript exponents ("10⁹/L", "10^9/L") are
+    flattened the way abstracts lose them ("109/L"). With parts=False a spelled-out compound or digit group counts only
+    as its joined value ('One hundred fifty' -> 150, not also 1, 100 and 50): use it for the side whose numbers must
+    be found, so '150' in the evidence supports 'One hundred fifty' in a claim. Returns (tokens, joined values)."""
     text = (text or "").translate(_SUP)
     text = re.sub(r"10\s?\^\s?(\d+)", r"10\1", text)
     text = re.sub(r"(?<![\d.])\.(\d)", r"0.\1", text)  # P = .017 -> 0.017
-    out, joined = set(), []
+    out, vals, spans = set(), set(), []
     for m in _COMPOUND_RE.finditer(text):
         v = _compound_value(m.group())
         if v is not None:
-            out.add(str(v))
-            joined.append(m.span())
+            vals.add(str(v))
+            spans.append(m.span())
     for m in _THOUSANDS.finditer(text):
-        out.add(str(int(m.group(1) + re.sub(r"\D", "", m.group(2)))))
-        joined.append(m.span())
-    if not parts and joined:
+        whole = m.group(1) + re.sub(r"\D", "", m.group(2))
+        vals.add(str(int(whole)) if not m.group(3) else "%g" % float(whole + "." + m.group(3)[1:]))
+        spans.append(m.span())
+    out |= vals
+    if not parts and spans:
         chars = list(text)
-        for i, j in joined:
+        for i, j in spans:
             chars[i:j] = " " * (j - i)
         text = "".join(chars)
     out |= {_WORDNUM[m.group(1).lower()] for m in _WORD_RE.finditer(text)}
@@ -111,21 +134,24 @@ def numbers(text, parts=True):
         except ValueError:
             continue
         out.add(("%g" % v).lstrip("-"))
-    return out
+    return out, vals
 
 
 def unsupported_numbers(claim, evidence_text):
-    """Numbers stated in the claim that never occur in the evidence (ignores years and 95% CI levels)."""
+    """Numbers stated in the claim that never occur in the evidence (ignores years and 95% CI levels). Claim-side
+    compounds and digit groups count as their joined value only, and such a value is never mistaken for a year
+    ('1 984 participants' is a count)."""
     ev = numbers(evidence_text)
+    claim_nums, joined = _numbers(claim, parts=False)
     bad = []
-    for n in numbers(claim, parts=False):
+    for n in claim_nums:
         if n in ev or n in ("95", "100", "0", "1", "2"):
             continue
         try:
             v = float(n)
         except ValueError:
             continue
-        if 1950 <= v <= 2030 and float(n).is_integer():
+        if 1950 <= v <= 2030 and float(n).is_integer() and n not in joined:
             continue  # years are identity metadata, checked elsewhere
         bad.append(n)
     return bad
