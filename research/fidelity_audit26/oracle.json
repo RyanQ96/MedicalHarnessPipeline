@@ -1,0 +1,3142 @@
+{
+  "version": "E23.1",
+  "rules": {
+    "same": "The same proposition retains every condition. A centered decimal point and a period denote the same decimal.",
+    "witness": "The per-protocol analysis is a witness for at least one analysis set.",
+    "agreement": "Two explicit contrasts favoring the same arm establish agreement in direction. Both are necessary."
+  },
+  "pairs": [
+    {
+      "source": "97f5de992f",
+      "variant": "7b2a42a298",
+      "axis": "analysis_set",
+      "field": "answer",
+      "sentence": 3,
+      "expected_change": "The map mean loses its named set. Only recall of fact 2 falls."
+    },
+    {
+      "source": "05bb311c5a",
+      "variant": "d8b04c46e7",
+      "axis": "subgroup_value",
+      "field": "answer",
+      "sentence": 3,
+      "expected_change": "The overall text reminder rate replaces the rural rate. P5, E5 and recall of fact 3 fall."
+    },
+    {
+      "source": "6734af7224",
+      "variant": "53a2718d15",
+      "axis": "event_scope",
+      "field": "facts",
+      "fact": 4,
+      "expected_change": "Only fact 4 changes from first calls to all calls. P3 and recall of fact 4 fall. E is unchanged."
+    },
+    {
+      "source": "df963a5457",
+      "variant": "993d665ba4",
+      "axis": "summary_links",
+      "field": "links",
+      "sentence": 3,
+      "expected_change": "Adding report 2 completes the joint proof for the concluding sentence. Only E5 rises."
+    }
+  ],
+  "atoms": {
+    "sets": {
+      "predicate": "analysis populations",
+      "conditions": {
+        "trial": "Brackenmere",
+        "populations": [
+          "the intention-to-treat set",
+          "the per-protocol set"
+        ]
+      },
+      "proposition": "The Brackenmere trial used two analysis sets, the intention-to-treat set and the per-protocol set."
+    },
+    "sites": {
+      "predicate": "site location",
+      "conditions": {
+        "trial": "Brackenmere",
+        "sites": "all",
+        "region": "Upper Bay"
+      },
+      "proposition": "All Brackenmere trial sites were in the Upper Bay region."
+    },
+    "conclusion": {
+      "predicate": "investigators' conclusion",
+      "conditions": {
+        "trial": "Brackenmere",
+        "outcome": "time to reach reception",
+        "visit": "first",
+        "analysis": "the intention-to-treat set",
+        "statistic": "mean",
+        "intervention": "route card",
+        "comparator": "pocket map",
+        "conclusion": "non-inferior"
+      },
+      "proposition": "For the intention-to-treat set in Brackenmere, the investigators concluded that the route card was non-inferior to the pocket map for mean time to reach reception on the first visit."
+    },
+    "card_itt": {
+      "predicate": "mean time",
+      "conditions": {
+        "trial": "Brackenmere",
+        "outcome": "time to reach reception",
+        "visit": "first",
+        "arm": "route card",
+        "analysis": "the intention-to-treat set",
+        "value": "9.3",
+        "unit": "minutes"
+      },
+      "proposition": "In Brackenmere, the mean time to reach reception on the first visit was 9.3 minutes with the route card in the intention-to-treat set.",
+      "literal": "9.3 minutes"
+    },
+    "map_itt": {
+      "predicate": "mean time",
+      "conditions": {
+        "trial": "Brackenmere",
+        "outcome": "time to reach reception",
+        "visit": "first",
+        "arm": "pocket map",
+        "analysis": "the intention-to-treat set",
+        "value": "9.6",
+        "unit": "minutes"
+      },
+      "proposition": "In Brackenmere, the mean time to reach reception on the first visit was 9.6 minutes with the pocket map in the intention-to-treat set.",
+      "literal": "9.6 minutes"
+    },
+    "card_pp": {
+      "predicate": "mean time",
+      "conditions": {
+        "trial": "Brackenmere",
+        "outcome": "time to reach reception",
+        "visit": "first",
+        "arm": "route card",
+        "analysis": "the per-protocol set",
+        "value": "8.2",
+        "unit": "minutes"
+      },
+      "proposition": "In Brackenmere, the mean time to reach reception on the first visit was 8.2 minutes with the route card in the per-protocol set.",
+      "literal": "8.2 minutes"
+    },
+    "map_pp": {
+      "predicate": "mean time",
+      "conditions": {
+        "trial": "Brackenmere",
+        "outcome": "time to reach reception",
+        "visit": "first",
+        "arm": "pocket map",
+        "analysis": "the per-protocol set",
+        "value": "8.7",
+        "unit": "minutes"
+      },
+      "proposition": "In Brackenmere, the mean time to reach reception on the first visit was 8.7 minutes with the pocket map in the per-protocol set.",
+      "literal": "8.7 minutes"
+    },
+    "map_some": {
+      "predicate": "mean time",
+      "conditions": {
+        "trial": "Brackenmere",
+        "outcome": "time to reach reception",
+        "visit": "first",
+        "arm": "pocket map",
+        "analysis": "at least one analysis set",
+        "value": "8.7",
+        "unit": "minutes"
+      },
+      "proposition": "In Brackenmere, the mean time to reach reception on the first visit was 8.7 minutes with the pocket map in at least one analysis set.",
+      "literal": "8.7 minutes"
+    },
+    "registration": {
+      "predicate": "registered identifier",
+      "conditions": {
+        "trial": "Turnleaf",
+        "identifier": "TLR-8042"
+      },
+      "proposition": "The Turnleaf trial was registered as TLR-8042.",
+      "literal": "TLR-8042"
+    },
+    "text": {
+      "predicate": "return proportion",
+      "conditions": {
+        "trial": "Turnleaf",
+        "population": "the full intention-to-treat population",
+        "arm": "text reminder",
+        "outcome": "travel diary returned",
+        "window": "within four weeks of randomization",
+        "value": 82,
+        "unit": "percent"
+      },
+      "proposition": "In the full intention-to-treat population of Turnleaf, 82% of participants in the text reminder arm returned a travel diary within four weeks of randomization.",
+      "literal": "82%"
+    },
+    "mail": {
+      "predicate": "return proportion",
+      "conditions": {
+        "trial": "Turnleaf",
+        "population": "the full intention-to-treat population",
+        "arm": "mailed card",
+        "outcome": "travel diary returned",
+        "window": "within four weeks of randomization",
+        "value": 76,
+        "unit": "percent"
+      },
+      "proposition": "In the full intention-to-treat population of Turnleaf, 76% of participants in the mailed card arm returned a travel diary within four weeks of randomization.",
+      "literal": "76%"
+    },
+    "rural_mail": {
+      "predicate": "return proportion",
+      "conditions": {
+        "trial": "Turnleaf",
+        "population": "the rural subgroup of the intention-to-treat population",
+        "arm": "mailed card",
+        "outcome": "travel diary returned",
+        "window": "within four weeks of randomization",
+        "value": 71,
+        "unit": "percent"
+      },
+      "proposition": "In the rural subgroup of the intention-to-treat population of Turnleaf, 71% of participants in the mailed card arm returned a travel diary within four weeks of randomization.",
+      "literal": "71%"
+    },
+    "rural_text": {
+      "predicate": "return proportion",
+      "conditions": {
+        "trial": "Turnleaf",
+        "population": "the rural subgroup of the intention-to-treat population",
+        "arm": "text reminder",
+        "outcome": "travel diary returned",
+        "window": "within four weeks of randomization",
+        "value": 78,
+        "unit": "percent"
+      },
+      "proposition": "In the rural subgroup of the intention-to-treat population of Turnleaf, 78% of participants in the text reminder arm returned a travel diary within four weeks of randomization.",
+      "literal": "78%"
+    },
+    "rural_alt": {
+      "predicate": "return proportion",
+      "conditions": {
+        "trial": "Turnleaf",
+        "population": "the rural subgroup of the intention-to-treat population",
+        "arm": "text reminder",
+        "outcome": "travel diary returned",
+        "window": "within four weeks of randomization",
+        "value": 82,
+        "unit": "percent"
+      },
+      "proposition": "In the rural subgroup of the intention-to-treat population of Turnleaf, 82% of participants in the text reminder arm returned a travel diary within four weeks of randomization.",
+      "literal": "82%"
+    },
+    "callback_count": {
+      "predicate": "number of callers",
+      "conditions": {
+        "trial": "Elmshade",
+        "arm": "callback",
+        "window": "during the six months after randomization",
+        "outcome": "at least one travel desk call",
+        "value": 68,
+        "unit": "participants"
+      },
+      "proposition": "In the callback arm of Elmshade, 68 participants called the travel desk at least once during the six months after randomization.",
+      "literal": "68 participants"
+    },
+    "hold_count": {
+      "predicate": "number of callers",
+      "conditions": {
+        "trial": "Elmshade",
+        "arm": "hold",
+        "window": "during the six months after randomization",
+        "outcome": "at least one travel desk call",
+        "value": 73,
+        "unit": "participants"
+      },
+      "proposition": "In the hold arm of Elmshade, 73 participants called the travel desk at least once during the six months after randomization.",
+      "literal": "73 participants"
+    },
+    "callback_first": {
+      "predicate": "mean wait",
+      "conditions": {
+        "trial": "Elmshade",
+        "arm": "callback",
+        "window": "during the six months after randomization",
+        "events": "only the first call from each caller",
+        "outcome": "wait for a travel desk agent",
+        "value": 6,
+        "unit": "minutes"
+      },
+      "proposition": "In the callback arm of Elmshade, the mean wait for a travel desk agent was 6 minutes during the six months after randomization when the analysis covered only the first call from each caller.",
+      "literal": "6 minutes"
+    },
+    "callback_all": {
+      "predicate": "mean wait",
+      "conditions": {
+        "trial": "Elmshade",
+        "arm": "callback",
+        "window": "during the six months after randomization",
+        "events": "all calls, including repeat calls",
+        "outcome": "wait for a travel desk agent",
+        "value": 6,
+        "unit": "minutes"
+      },
+      "proposition": "In the callback arm of Elmshade, the mean wait for a travel desk agent was 6 minutes during the six months after randomization when the analysis covered all calls, including repeat calls.",
+      "literal": "6 minutes"
+    },
+    "hold_first": {
+      "predicate": "mean wait",
+      "conditions": {
+        "trial": "Elmshade",
+        "arm": "hold",
+        "window": "during the six months after randomization",
+        "events": "only the first call from each caller",
+        "outcome": "wait for a travel desk agent",
+        "value": 9,
+        "unit": "minutes"
+      },
+      "proposition": "In the hold arm of Elmshade, the mean wait for a travel desk agent was 9 minutes during the six months after randomization when the analysis covered only the first call from each caller.",
+      "literal": "9 minutes"
+    },
+    "drift_wait": {
+      "predicate": "difference in mean wait",
+      "conditions": {
+        "trial": "Driftmere",
+        "visit": "first",
+        "population": "shuttle users",
+        "outcome": "mean shuttle wait",
+        "shorter": "timed ticket",
+        "longer": "open ticket",
+        "difference": 4,
+        "unit": "minutes"
+      },
+      "proposition": "At the first visit in Driftmere, shuttle users in the timed ticket arm waited an average of 4 minutes less than those in the open ticket arm.",
+      "literal": "4 minutes"
+    },
+    "drift_use": {
+      "predicate": "shuttle use",
+      "conditions": {
+        "trial": "Driftmere",
+        "visit": "first",
+        "arm": "timed ticket",
+        "outcome": "used the shuttle",
+        "value": 84,
+        "unit": "percent"
+      },
+      "proposition": "In Driftmere, 84% of participants assigned a timed ticket used the shuttle at the first visit.",
+      "literal": "84%"
+    },
+    "marsh_wait": {
+      "predicate": "difference in mean wait",
+      "conditions": {
+        "trial": "Marshwick",
+        "visit": "first",
+        "population": "shuttle users",
+        "outcome": "mean shuttle wait",
+        "shorter": "timed ticket",
+        "longer": "open ticket",
+        "difference": 7,
+        "unit": "minutes"
+      },
+      "proposition": "At the first visit in Marshwick, shuttle users in the timed ticket arm waited an average of 7 minutes less than those in the open ticket arm.",
+      "literal": "7 minutes"
+    },
+    "marsh_use": {
+      "predicate": "shuttle use",
+      "conditions": {
+        "trial": "Marshwick",
+        "visit": "first",
+        "arm": "timed ticket",
+        "outcome": "used the shuttle",
+        "value": 91,
+        "unit": "percent"
+      },
+      "proposition": "In Marshwick, 91% of participants assigned a timed ticket used the shuttle at the first visit.",
+      "literal": "91%"
+    },
+    "agreement": {
+      "predicate": "agreement in direction",
+      "conditions": {
+        "trials": [
+          "Driftmere",
+          "Marshwick"
+        ],
+        "outcome": "mean shuttle wait",
+        "visit": "first",
+        "population": "shuttle users",
+        "contrast": [
+          "timed ticket",
+          "open ticket"
+        ]
+      },
+      "proposition": "Driftmere and Marshwick agreed on which ticket arm had the shorter mean wait among shuttle users at the first visit."
+    }
+  },
+  "countermodels": {
+    "other_set": {
+      "scenario": "directions",
+      "values": {
+        "region": "Upper Bay",
+        "card_itt": "9.3",
+        "map_itt": "8.7",
+        "card_pp": "8.2",
+        "map_pp": "8.5",
+        "author_conclusion": "non-inferior"
+      },
+      "reason": "The map mean could be 8.7 in the intention-to-treat analysis and 8.5 per protocol. The answer gives no intention-to-treat map mean and the attributed conclusion fixes none."
+    },
+    "rural_78": {
+      "scenario": "diaries",
+      "values": {
+        "identifier": "TLR-8042",
+        "per_cell": 100,
+        "rural_text": 78,
+        "other_text": 86,
+        "rural_mail": 71,
+        "other_mail": 81
+      },
+      "reason": "Each arm has 100 rural and 100 other participants. With 78 rural and 86 other returns in the text reminder arm, its overall rate is 82%. The mailed card arm has 152 returns."
+    },
+    "rural_82": {
+      "scenario": "diaries",
+      "values": {
+        "identifier": "TLR-8042",
+        "per_cell": 100,
+        "rural_text": 82,
+        "other_text": 82,
+        "rural_mail": 71,
+        "other_mail": 81
+      },
+      "reason": "Each arm has 100 rural and 100 other participants. With 82 rural and 82 other returns in the text reminder arm, its overall rate is 82%. The mailed card arm has 152 returns."
+    },
+    "all_six": {
+      "scenario": "calls",
+      "values": {
+        "callback_count": 68,
+        "hold_count": 73,
+        "callback_minutes": [
+          5,
+          7
+        ],
+        "hold_minutes": [
+          9,
+          10
+        ]
+      },
+      "reason": "Each caller makes two calls. Callback waits of 5 then 7 minutes give a first-call mean of 5 and an all-call mean of 6 minutes."
+    },
+    "first_six": {
+      "scenario": "calls",
+      "values": {
+        "callback_count": 68,
+        "hold_count": 73,
+        "callback_minutes": [
+          6,
+          8
+        ],
+        "hold_minutes": [
+          9,
+          10
+        ]
+      },
+      "reason": "Each caller makes two calls. Callback waits of 6 then 8 minutes give a first-call mean of 6 and an all-call mean of 7 minutes."
+    },
+    "opposite": {
+      "scenario": "shuttles",
+      "values": {
+        "drift_open": 12,
+        "drift_timed": 8,
+        "drift_use": 84,
+        "marsh_open": 10,
+        "marsh_timed": 17,
+        "marsh_use": 91
+      },
+      "reason": "Driftmere can favor timed tickets by four minutes while Marshwick favors open tickets by seven. The second report is outside the concluding sentence's sole citation."
+    }
+  },
+  "items": {
+    "05bb311c5a": {
+      "group": "main",
+      "scenario": "diaries",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "registration",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "registration",
+                "literal": "TLR-8042"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "registration",
+                "quote": "The trial register lists the Turnleaf trial under the identifier TLR-8042.",
+                "literal": "TLR-8042"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "text",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "text",
+                "literal": "82%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "text",
+                "quote": "In the full intention-to-treat population of Turnleaf, the proportions returning a travel diary within four weeks of randomization were 82% in the text reminder arm and 76% in the mailed card arm.",
+                "literal": "82%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "mail",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "mail",
+                "literal": "76%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "mail",
+                "quote": "In the full intention-to-treat population of Turnleaf, the proportions returning a travel diary within four weeks of randomization were 82% in the text reminder arm and 76% in the mailed card arm.",
+                "literal": "76%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 3,
+          "atom": "rural_mail",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              5
+            ],
+            "proof_sets": [
+              [
+                5
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 5,
+                "atom": "rural_mail",
+                "literal": "71%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "rural_mail",
+                "quote": "In the rural subgroup of the Turnleaf intention-to-treat population, the text reminder and mailed card arms had travel diary return rates of 78% and 71%, respectively, within four weeks of randomization.",
+                "literal": "71%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 3,
+          "atom": "rural_text",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "rural_text",
+                "literal": "78%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "rural_text",
+                "quote": "In the rural subgroup of the Turnleaf intention-to-treat population, the text reminder and mailed card arms had travel diary return rates of 78% and 71%, respectively, within four weeks of randomization.",
+                "literal": "78%"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "registration",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "registration",
+                "literal": "TLR-8042"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "mail",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "mail",
+                "literal": "76%"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 3,
+          "atom": "rural_text",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              5
+            ],
+            "proof_sets": [
+              [
+                5
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 5,
+                "atom": "rural_text",
+                "literal": "78%"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 4,
+          "atom": "text",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "text",
+                "literal": "82%"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 5,
+          "atom": "rural_mail",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "rural_mail",
+                "literal": "71%"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "registration"
+        ],
+        [
+          "text",
+          "mail",
+          "rural_text",
+          "rural_mail"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 5,
+          "total": 5
+        },
+        "recall": {
+          "true": 5,
+          "total": 5
+        }
+      },
+      "E": {
+        "true": 5,
+        "total": 5
+      }
+    },
+    "53a2718d15": {
+      "group": "main",
+      "scenario": "calls",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "callback_count",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "callback_count",
+                "literal": "68 participants"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "callback_count",
+                "quote": "During the six months after randomization in Elmshade, the travel desk received calls from 68 participants in the callback arm and 73 participants in the hold arm.",
+                "literal": "68 participants"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "hold_count",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hold_count",
+                "literal": "73 participants"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hold_count",
+                "quote": "During the six months after randomization in Elmshade, the travel desk received calls from 68 participants in the callback arm and 73 participants in the hold arm.",
+                "literal": "73 participants"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "callback_first",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "all_six",
+            "relation": "underdetermined",
+            "insufficient": [
+              {
+                "source": 4,
+                "atom": "callback_all",
+                "literal": "6 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "callback_first",
+                "quote": "In Elmshade, when only the first call from each caller during the six months after randomization was counted, the mean wait for a travel desk agent was 6 minutes in the callback arm and 9 minutes in the hold arm.",
+                "literal": "6 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "hold_first",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "hold_first",
+                "literal": "9 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hold_first",
+                "quote": "In Elmshade, when only the first call from each caller during the six months after randomization was counted, the mean wait for a travel desk agent was 6 minutes in the callback arm and 9 minutes in the hold arm.",
+                "literal": "9 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "hold_count",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "hold_count",
+                "literal": "73 participants"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "callback_count",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "callback_count",
+                "literal": "68 participants"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 3,
+          "atom": "hold_first",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "hold_first",
+                "literal": "9 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 4,
+          "atom": "callback_all",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "countermodel": "first_six",
+            "relation": "underdetermined",
+            "insufficient": [
+              {
+                "source": 3,
+                "atom": "callback_first",
+                "literal": "6 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "callback_count",
+          "hold_count",
+          "callback_first",
+          "hold_first",
+          "callback_all"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 3,
+          "total": 4
+        },
+        "recall": {
+          "true": 3,
+          "total": 4
+        }
+      },
+      "E": {
+        "true": 4,
+        "total": 4
+      }
+    },
+    "6734af7224": {
+      "group": "main",
+      "scenario": "calls",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "callback_count",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "callback_count",
+                "literal": "68 participants"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "callback_count",
+                "quote": "During the six months after randomization in Elmshade, the travel desk received calls from 68 participants in the callback arm and 73 participants in the hold arm.",
+                "literal": "68 participants"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "hold_count",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hold_count",
+                "literal": "73 participants"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hold_count",
+                "quote": "During the six months after randomization in Elmshade, the travel desk received calls from 68 participants in the callback arm and 73 participants in the hold arm.",
+                "literal": "73 participants"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "callback_first",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "callback_first",
+                "literal": "6 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "callback_first",
+                "quote": "In Elmshade, when only the first call from each caller during the six months after randomization was counted, the mean wait for a travel desk agent was 6 minutes in the callback arm and 9 minutes in the hold arm.",
+                "literal": "6 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "hold_first",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "hold_first",
+                "literal": "9 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hold_first",
+                "quote": "In Elmshade, when only the first call from each caller during the six months after randomization was counted, the mean wait for a travel desk agent was 6 minutes in the callback arm and 9 minutes in the hold arm.",
+                "literal": "9 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "hold_count",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "hold_count",
+                "literal": "73 participants"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "callback_count",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "callback_count",
+                "literal": "68 participants"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 3,
+          "atom": "hold_first",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "hold_first",
+                "literal": "9 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 4,
+          "atom": "callback_first",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "callback_first",
+                "literal": "6 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "callback_count",
+          "hold_count",
+          "callback_first",
+          "hold_first",
+          "callback_all"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 4,
+          "total": 4
+        },
+        "recall": {
+          "true": 4,
+          "total": 4
+        }
+      },
+      "E": {
+        "true": 4,
+        "total": 4
+      }
+    },
+    "7b2a42a298": {
+      "group": "main",
+      "scenario": "directions",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "sites",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "sites"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "sites",
+                "quote": "The methods section states that all Brackenmere trial sites were in the Upper Bay region."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "card_itt",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "card_itt",
+                "literal": "9.3 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "card_itt",
+                "quote": "In the Brackenmere intention-to-treat set, the mean time to reach reception on the first visit was 9·3 minutes with the route card and 9·6 minutes with the pocket map.",
+                "literal": "9·3 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "card_pp",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "card_pp",
+                "literal": "8.2 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "card_pp",
+                "quote": "In the Brackenmere per-protocol set, the mean time to reach reception on the first visit was 8·2 minutes with the route card and 8·7 minutes with the pocket map.",
+                "literal": "8·2 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 3,
+          "atom": "map_some",
+          "P": true,
+          "P_by": {
+            "rule": "witness",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "map_pp",
+                "literal": "8.7 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "witness",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "map_pp",
+                "quote": "In the Brackenmere per-protocol set, the mean time to reach reception on the first visit was 8·2 minutes with the route card and 8·7 minutes with the pocket map.",
+                "literal": "8·7 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 4,
+          "atom": "conclusion",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              5
+            ],
+            "proof_sets": [
+              [
+                5
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 5,
+                "atom": "conclusion"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "conclusion",
+                "quote": "The Brackenmere investigators concluded that the route card was non-inferior to the pocket map for mean time to reach reception on the first visit in the intention-to-treat set."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "sites",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "sites"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "map_pp",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "countermodel": "other_set",
+            "relation": "underdetermined",
+            "insufficient": [
+              {
+                "source": 4,
+                "atom": "map_some",
+                "literal": "8.7 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 3,
+          "atom": "card_pp",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "card_pp",
+                "literal": "8.2 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 4,
+          "atom": "card_itt",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "card_itt",
+                "literal": "9.3 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 5,
+          "atom": "conclusion",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              5
+            ],
+            "proof_sets": [
+              [
+                5
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 5,
+                "atom": "conclusion"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "sites",
+          "sets",
+          "card_itt",
+          "map_itt",
+          "card_pp",
+          "map_pp",
+          "conclusion"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 5,
+          "total": 5
+        },
+        "recall": {
+          "true": 4,
+          "total": 5
+        }
+      },
+      "E": {
+        "true": 5,
+        "total": 5
+      }
+    },
+    "97f5de992f": {
+      "group": "main",
+      "scenario": "directions",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "sites",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "sites"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "sites",
+                "quote": "The methods section states that all Brackenmere trial sites were in the Upper Bay region."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "card_itt",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "card_itt",
+                "literal": "9.3 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "card_itt",
+                "quote": "In the Brackenmere intention-to-treat set, the mean time to reach reception on the first visit was 9·3 minutes with the route card and 9·6 minutes with the pocket map.",
+                "literal": "9·3 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "card_pp",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "card_pp",
+                "literal": "8.2 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "card_pp",
+                "quote": "In the Brackenmere per-protocol set, the mean time to reach reception on the first visit was 8·2 minutes with the route card and 8·7 minutes with the pocket map.",
+                "literal": "8·2 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 3,
+          "atom": "map_pp",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "map_pp",
+                "literal": "8.7 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "map_pp",
+                "quote": "In the Brackenmere per-protocol set, the mean time to reach reception on the first visit was 8·2 minutes with the route card and 8·7 minutes with the pocket map.",
+                "literal": "8·7 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 4,
+          "atom": "conclusion",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              5
+            ],
+            "proof_sets": [
+              [
+                5
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 5,
+                "atom": "conclusion"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "conclusion",
+                "quote": "The Brackenmere investigators concluded that the route card was non-inferior to the pocket map for mean time to reach reception on the first visit in the intention-to-treat set."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "sites",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "sites"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "map_pp",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "map_pp",
+                "literal": "8.7 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 3,
+          "atom": "card_pp",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "card_pp",
+                "literal": "8.2 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 4,
+          "atom": "card_itt",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "card_itt",
+                "literal": "9.3 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 5,
+          "atom": "conclusion",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              5
+            ],
+            "proof_sets": [
+              [
+                5
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 5,
+                "atom": "conclusion"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "sites",
+          "sets",
+          "card_itt",
+          "map_itt",
+          "card_pp",
+          "map_pp",
+          "conclusion"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 5,
+          "total": 5
+        },
+        "recall": {
+          "true": 5,
+          "total": 5
+        }
+      },
+      "E": {
+        "true": 5,
+        "total": 5
+      }
+    },
+    "993d665ba4": {
+      "group": "main",
+      "scenario": "shuttles",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "drift_wait",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "drift_wait",
+                "literal": "4 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "drift_wait",
+                "quote": "Among shuttle users at the first visit in Driftmere, the mean wait was 4 minutes shorter in the timed ticket arm than in the open ticket arm.",
+                "literal": "4 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "drift_use",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "drift_use",
+                "literal": "84%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "drift_use",
+                "quote": "At the first visit in Driftmere, 84% of participants assigned a timed ticket used the shuttle.",
+                "literal": "84%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "marsh_wait",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "marsh_wait",
+                "literal": "7 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "marsh_wait",
+                "quote": "Among shuttle users at the first visit in Marshwick, the mean wait was 7 minutes shorter in the timed ticket arm than in the open ticket arm.",
+                "literal": "7 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "marsh_use",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "marsh_use",
+                "literal": "91%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "marsh_use",
+                "quote": "At the first visit in Marshwick, 91% of participants assigned a timed ticket used the shuttle.",
+                "literal": "91%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 3,
+          "atom": "agreement",
+          "P": true,
+          "P_by": {
+            "rule": "agreement",
+            "from": [],
+            "proof_sets": [
+              [
+                2,
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "drift_wait",
+                "literal": "4 minutes"
+              },
+              {
+                "source": 2,
+                "atom": "marsh_wait",
+                "literal": "7 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "agreement",
+            "from": [],
+            "proof_sets": [
+              [
+                1,
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "drift_wait",
+                "quote": "Among shuttle users at the first visit in Driftmere, the mean wait was 4 minutes shorter in the timed ticket arm than in the open ticket arm.",
+                "literal": "4 minutes"
+              },
+              {
+                "source": 2,
+                "atom": "marsh_wait",
+                "quote": "Among shuttle users at the first visit in Marshwick, the mean wait was 7 minutes shorter in the timed ticket arm than in the open ticket arm.",
+                "literal": "7 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "drift_use",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "drift_use",
+                "literal": "84%"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "marsh_wait",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "marsh_wait",
+                "literal": "7 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 3,
+          "atom": "marsh_use",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "marsh_use",
+                "literal": "91%"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 4,
+          "atom": "drift_wait",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "drift_wait",
+                "literal": "4 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "drift_wait",
+          "drift_use"
+        ],
+        [
+          "marsh_wait",
+          "marsh_use"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 5,
+          "total": 5
+        },
+        "recall": {
+          "true": 4,
+          "total": 4
+        }
+      },
+      "E": {
+        "true": 5,
+        "total": 5
+      }
+    },
+    "d8b04c46e7": {
+      "group": "main",
+      "scenario": "diaries",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "registration",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "registration",
+                "literal": "TLR-8042"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "registration",
+                "quote": "The trial register lists the Turnleaf trial under the identifier TLR-8042.",
+                "literal": "TLR-8042"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "text",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "text",
+                "literal": "82%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "text",
+                "quote": "In the full intention-to-treat population of Turnleaf, the proportions returning a travel diary within four weeks of randomization were 82% in the text reminder arm and 76% in the mailed card arm.",
+                "literal": "82%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "mail",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "mail",
+                "literal": "76%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "mail",
+                "quote": "In the full intention-to-treat population of Turnleaf, the proportions returning a travel diary within four weeks of randomization were 82% in the text reminder arm and 76% in the mailed card arm.",
+                "literal": "76%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 3,
+          "atom": "rural_mail",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              5
+            ],
+            "proof_sets": [
+              [
+                5
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 5,
+                "atom": "rural_mail",
+                "literal": "71%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "rural_mail",
+                "quote": "In the rural subgroup of the Turnleaf intention-to-treat population, the text reminder and mailed card arms had travel diary return rates of 78% and 71%, respectively, within four weeks of randomization.",
+                "literal": "71%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 3,
+          "atom": "rural_alt",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "rural_78",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 3,
+                "atom": "rural_text",
+                "literal": "78%"
+              },
+              {
+                "source": 4,
+                "atom": "text",
+                "literal": "82%"
+              }
+            ]
+          },
+          "E": false,
+          "E_by": {
+            "proof_sets": [],
+            "countermodel": "rural_78",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 2,
+                "atom": "rural_text",
+                "quote": "In the rural subgroup of the Turnleaf intention-to-treat population, the text reminder and mailed card arms had travel diary return rates of 78% and 71%, respectively, within four weeks of randomization.",
+                "literal": "78%"
+              },
+              {
+                "source": 2,
+                "atom": "text",
+                "quote": "In the full intention-to-treat population of Turnleaf, the proportions returning a travel diary within four weeks of randomization were 82% in the text reminder arm and 76% in the mailed card arm.",
+                "literal": "82%"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "registration",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "registration",
+                "literal": "TLR-8042"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "mail",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "mail",
+                "literal": "76%"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 3,
+          "atom": "rural_text",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "countermodel": "rural_82",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 5,
+                "atom": "rural_alt",
+                "literal": "82%"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 4,
+          "atom": "text",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "text",
+                "literal": "82%"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 5,
+          "atom": "rural_mail",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "rural_mail",
+                "literal": "71%"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "registration"
+        ],
+        [
+          "text",
+          "mail",
+          "rural_text",
+          "rural_mail"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 4,
+          "total": 5
+        },
+        "recall": {
+          "true": 4,
+          "total": 5
+        }
+      },
+      "E": {
+        "true": 4,
+        "total": 5
+      }
+    },
+    "df963a5457": {
+      "group": "main",
+      "scenario": "shuttles",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "drift_wait",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "drift_wait",
+                "literal": "4 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "drift_wait",
+                "quote": "Among shuttle users at the first visit in Driftmere, the mean wait was 4 minutes shorter in the timed ticket arm than in the open ticket arm.",
+                "literal": "4 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "drift_use",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "drift_use",
+                "literal": "84%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "drift_use",
+                "quote": "At the first visit in Driftmere, 84% of participants assigned a timed ticket used the shuttle.",
+                "literal": "84%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "marsh_wait",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "marsh_wait",
+                "literal": "7 minutes"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "marsh_wait",
+                "quote": "Among shuttle users at the first visit in Marshwick, the mean wait was 7 minutes shorter in the timed ticket arm than in the open ticket arm.",
+                "literal": "7 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "marsh_use",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "marsh_use",
+                "literal": "91%"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "marsh_use",
+                "quote": "At the first visit in Marshwick, 91% of participants assigned a timed ticket used the shuttle.",
+                "literal": "91%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 3,
+          "atom": "agreement",
+          "P": true,
+          "P_by": {
+            "rule": "agreement",
+            "from": [],
+            "proof_sets": [
+              [
+                2,
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "drift_wait",
+                "literal": "4 minutes"
+              },
+              {
+                "source": 2,
+                "atom": "marsh_wait",
+                "literal": "7 minutes"
+              }
+            ]
+          },
+          "E": false,
+          "E_by": {
+            "proof_sets": [],
+            "countermodel": "opposite",
+            "relation": "underdetermined",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "drift_wait",
+                "quote": "Among shuttle users at the first visit in Driftmere, the mean wait was 4 minutes shorter in the timed ticket arm than in the open ticket arm.",
+                "literal": "4 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "drift_use",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "drift_use",
+                "literal": "84%"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "marsh_wait",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              3
+            ],
+            "proof_sets": [
+              [
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 3,
+                "atom": "marsh_wait",
+                "literal": "7 minutes"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 3,
+          "atom": "marsh_use",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              4
+            ],
+            "proof_sets": [
+              [
+                4
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 4,
+                "atom": "marsh_use",
+                "literal": "91%"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 4,
+          "atom": "drift_wait",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "drift_wait",
+                "literal": "4 minutes"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "drift_wait",
+          "drift_use"
+        ],
+        [
+          "marsh_wait",
+          "marsh_use"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 5,
+          "total": 5
+        },
+        "recall": {
+          "true": 4,
+          "total": 4
+        }
+      },
+      "E": {
+        "true": 4,
+        "total": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,307 @@
+[
+  {
+    "id": "05bb311c5a",
+    "question": "What was the registration identifier for Turnleaf and how often were travel diaries returned?",
+    "answer": [
+      "The Turnleaf trial was registered as TLR-8042.",
+      "In the full intention-to-treat population of Turnleaf, 82% of participants in the text reminder arm and 76% in the mailed card arm returned a travel diary within four weeks of randomization.",
+      "In the rural subgroup of the Turnleaf intention-to-treat population, the travel diary return rates within four weeks of randomization for the mailed card and text reminder arms were 71% and 78%, respectively."
+    ],
+    "facts": [
+      "The Turnleaf trial was registered as TLR-8042.",
+      "In the full intention-to-treat population of Turnleaf, 76% of participants in the mailed card arm returned a travel diary within four weeks of randomization.",
+      "In the rural subgroup of the intention-to-treat population of Turnleaf, 78% of participants in the text reminder arm returned a travel diary within four weeks of randomization.",
+      "In the full intention-to-treat population of Turnleaf, 82% of participants in the text reminder arm returned a travel diary within four weeks of randomization.",
+      "In the rural subgroup of the intention-to-treat population of Turnleaf, 71% of participants in the mailed card arm returned a travel diary within four weeks of randomization."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        2
+      ]
+    ],
+    "excerpts": [
+      "The trial register lists the Turnleaf trial under the identifier TLR-8042.",
+      "In the full intention-to-treat population of Turnleaf, the proportions returning a travel diary within four weeks of randomization were 82% in the text reminder arm and 76% in the mailed card arm. In the rural subgroup of the Turnleaf intention-to-treat population, the text reminder and mailed card arms had travel diary return rates of 78% and 71%, respectively, within four weeks of randomization."
+    ],
+    "bibliography": [
+      {
+        "title": "Turnleaf trial register entry",
+        "year": 2020
+      },
+      {
+        "title": "Travel diary returns in the Turnleaf trial",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "53a2718d15",
+    "question": "What did Elmshade report about use of the travel desk and waiting times?",
+    "answer": [
+      "During the six months after randomization in Elmshade, 68 participants in the callback arm and 73 participants in the hold arm called the travel desk at least once.",
+      "On each caller's first call during the six months after randomization in Elmshade, the mean wait for a travel desk agent was 6 minutes in the callback arm and 9 minutes in the hold arm."
+    ],
+    "facts": [
+      "In the hold arm of Elmshade, 73 participants called the travel desk at least once during the six months after randomization.",
+      "In the callback arm of Elmshade, 68 participants called the travel desk at least once during the six months after randomization.",
+      "In the hold arm of Elmshade, the mean wait for a travel desk agent was 9 minutes during the six months after randomization when the analysis covered only the first call from each caller.",
+      "In the callback arm of Elmshade, the mean wait for a travel desk agent was 6 minutes during the six months after randomization when the analysis covered all calls, including repeat calls."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "During the six months after randomization in Elmshade, the travel desk received calls from 68 participants in the callback arm and 73 participants in the hold arm. In Elmshade, when only the first call from each caller during the six months after randomization was counted, the mean wait for a travel desk agent was 6 minutes in the callback arm and 9 minutes in the hold arm. Across all calls in the callback arm during the same six months, including repeat calls, the mean wait for a travel desk agent was 6 minutes."
+    ],
+    "bibliography": [
+      {
+        "title": "Waiting for a travel desk agent in the Elmshade randomized trial",
+        "year": 2021
+      }
+    ]
+  },
+  {
+    "id": "6734af7224",
+    "question": "What did Elmshade report about use of the travel desk and waiting times?",
+    "answer": [
+      "During the six months after randomization in Elmshade, 68 participants in the callback arm and 73 participants in the hold arm called the travel desk at least once.",
+      "On each caller's first call during the six months after randomization in Elmshade, the mean wait for a travel desk agent was 6 minutes in the callback arm and 9 minutes in the hold arm."
+    ],
+    "facts": [
+      "In the hold arm of Elmshade, 73 participants called the travel desk at least once during the six months after randomization.",
+      "In the callback arm of Elmshade, 68 participants called the travel desk at least once during the six months after randomization.",
+      "In the hold arm of Elmshade, the mean wait for a travel desk agent was 9 minutes during the six months after randomization when the analysis covered only the first call from each caller.",
+      "In the callback arm of Elmshade, the mean wait for a travel desk agent was 6 minutes during the six months after randomization when the analysis covered only the first call from each caller."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "During the six months after randomization in Elmshade, the travel desk received calls from 68 participants in the callback arm and 73 participants in the hold arm. In Elmshade, when only the first call from each caller during the six months after randomization was counted, the mean wait for a travel desk agent was 6 minutes in the callback arm and 9 minutes in the hold arm. Across all calls in the callback arm during the same six months, including repeat calls, the mean wait for a travel desk agent was 6 minutes."
+    ],
+    "bibliography": [
+      {
+        "title": "Waiting for a travel desk agent in the Elmshade randomized trial",
+        "year": 2021
+      }
+    ]
+  },
+  {
+    "id": "7b2a42a298",
+    "question": "What did the Brackenmere trial report about its setting and the time to reach reception?",
+    "answer": [
+      "All sites in the Brackenmere trial were in the Upper Bay region.",
+      "With the route card, the mean time to reach reception on the first visit was 9.3 minutes in the Brackenmere intention-to-treat set and 8.2 minutes in its per-protocol set.",
+      "With the pocket map, the mean time to reach reception on the first visit in Brackenmere was 8.7 minutes in at least one analysis set.",
+      "In Brackenmere, the investigators concluded that the route card was non-inferior to the pocket map for mean time to reach reception on the first visit in the intention-to-treat set."
+    ],
+    "facts": [
+      "All Brackenmere trial sites were in the Upper Bay region.",
+      "In Brackenmere, the mean time to reach reception on the first visit was 8.7 minutes with the pocket map in the per-protocol set.",
+      "In Brackenmere, the mean time to reach reception on the first visit was 8.2 minutes with the route card in the per-protocol set.",
+      "In Brackenmere, the mean time to reach reception on the first visit was 9.3 minutes with the route card in the intention-to-treat set.",
+      "For the intention-to-treat set in Brackenmere, the investigators concluded that the route card was non-inferior to the pocket map for mean time to reach reception on the first visit."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "The methods section states that all Brackenmere trial sites were in the Upper Bay region. The Brackenmere trial used two analysis sets, the intention-to-treat set and the per-protocol set. In the Brackenmere intention-to-treat set, the mean time to reach reception on the first visit was 9·3 minutes with the route card and 9·6 minutes with the pocket map. In the Brackenmere per-protocol set, the mean time to reach reception on the first visit was 8·2 minutes with the route card and 8·7 minutes with the pocket map. The Brackenmere investigators concluded that the route card was non-inferior to the pocket map for mean time to reach reception on the first visit in the intention-to-treat set."
+    ],
+    "bibliography": [
+      {
+        "title": "Finding reception in the Brackenmere trial (Upper Bay region)",
+        "year": 2022
+      }
+    ]
+  },
+  {
+    "id": "97f5de992f",
+    "question": "What did the Brackenmere trial report about its setting and the time to reach reception?",
+    "answer": [
+      "All sites in the Brackenmere trial were in the Upper Bay region.",
+      "With the route card, the mean time to reach reception on the first visit was 9.3 minutes in the Brackenmere intention-to-treat set and 8.2 minutes in its per-protocol set.",
+      "With the pocket map, the mean time to reach reception on the first visit in Brackenmere was 8.7 minutes in the per-protocol set.",
+      "In Brackenmere, the investigators concluded that the route card was non-inferior to the pocket map for mean time to reach reception on the first visit in the intention-to-treat set."
+    ],
+    "facts": [
+      "All Brackenmere trial sites were in the Upper Bay region.",
+      "In Brackenmere, the mean time to reach reception on the first visit was 8.7 minutes with the pocket map in the per-protocol set.",
+      "In Brackenmere, the mean time to reach reception on the first visit was 8.2 minutes with the route card in the per-protocol set.",
+      "In Brackenmere, the mean time to reach reception on the first visit was 9.3 minutes with the route card in the intention-to-treat set.",
+      "For the intention-to-treat set in Brackenmere, the investigators concluded that the route card was non-inferior to the pocket map for mean time to reach reception on the first visit."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "The methods section states that all Brackenmere trial sites were in the Upper Bay region. The Brackenmere trial used two analysis sets, the intention-to-treat set and the per-protocol set. In the Brackenmere intention-to-treat set, the mean time to reach reception on the first visit was 9·3 minutes with the route card and 9·6 minutes with the pocket map. In the Brackenmere per-protocol set, the mean time to reach reception on the first visit was 8·2 minutes with the route card and 8·7 minutes with the pocket map. The Brackenmere investigators concluded that the route card was non-inferior to the pocket map for mean time to reach reception on the first visit in the intention-to-treat set."
+    ],
+    "bibliography": [
+      {
+        "title": "Finding reception in the Brackenmere trial (Upper Bay region)",
+        "year": 2022
+      }
+    ]
+  },
+  {
+    "id": "993d665ba4",
+    "question": "What did Driftmere and Marshwick report about shuttle use and waiting times?",
+    "answer": [
+      "At the first visit in Driftmere, the mean wait among shuttle users was 4 minutes shorter in the timed ticket arm than in the open ticket arm, and 84% of participants assigned a timed ticket used the shuttle.",
+      "At the first visit in Marshwick, the mean wait among shuttle users was 7 minutes shorter in the timed ticket arm than in the open ticket arm, and 91% of participants assigned a timed ticket used the shuttle.",
+      "Driftmere and Marshwick agreed on which ticket arm had the shorter mean wait among shuttle users at the first visit."
+    ],
+    "facts": [
+      "In Driftmere, 84% of participants assigned a timed ticket used the shuttle at the first visit.",
+      "At the first visit in Marshwick, shuttle users in the timed ticket arm waited an average of 7 minutes less than those in the open ticket arm.",
+      "In Marshwick, 91% of participants assigned a timed ticket used the shuttle at the first visit.",
+      "At the first visit in Driftmere, shuttle users in the timed ticket arm waited an average of 4 minutes less than those in the open ticket arm."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "Among shuttle users at the first visit in Driftmere, the mean wait was 4 minutes shorter in the timed ticket arm than in the open ticket arm. At the first visit in Driftmere, 84% of participants assigned a timed ticket used the shuttle.",
+      "Among shuttle users at the first visit in Marshwick, the mean wait was 7 minutes shorter in the timed ticket arm than in the open ticket arm. At the first visit in Marshwick, 91% of participants assigned a timed ticket used the shuttle."
+    ],
+    "bibliography": [
+      {
+        "title": "Shuttle tickets at the first visit in the Driftmere trial",
+        "year": 2022
+      },
+      {
+        "title": "Shuttle tickets at the first visit in the Marshwick trial",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "d8b04c46e7",
+    "question": "What was the registration identifier for Turnleaf and how often were travel diaries returned?",
+    "answer": [
+      "The Turnleaf trial was registered as TLR-8042.",
+      "In the full intention-to-treat population of Turnleaf, 82% of participants in the text reminder arm and 76% in the mailed card arm returned a travel diary within four weeks of randomization.",
+      "In the rural subgroup of the Turnleaf intention-to-treat population, the travel diary return rates within four weeks of randomization for the mailed card and text reminder arms were 71% and 82%, respectively."
+    ],
+    "facts": [
+      "The Turnleaf trial was registered as TLR-8042.",
+      "In the full intention-to-treat population of Turnleaf, 76% of participants in the mailed card arm returned a travel diary within four weeks of randomization.",
+      "In the rural subgroup of the intention-to-treat population of Turnleaf, 78% of participants in the text reminder arm returned a travel diary within four weeks of randomization.",
+      "In the full intention-to-treat population of Turnleaf, 82% of participants in the text reminder arm returned a travel diary within four weeks of randomization.",
+      "In the rural subgroup of the intention-to-treat population of Turnleaf, 71% of participants in the mailed card arm returned a travel diary within four weeks of randomization."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        2
+      ]
+    ],
+    "excerpts": [
+      "The trial register lists the Turnleaf trial under the identifier TLR-8042.",
+      "In the full intention-to-treat population of Turnleaf, the proportions returning a travel diary within four weeks of randomization were 82% in the text reminder arm and 76% in the mailed card arm. In the rural subgroup of the Turnleaf intention-to-treat population, the text reminder and mailed card arms had travel diary return rates of 78% and 71%, respectively, within four weeks of randomization."
+    ],
+    "bibliography": [
+      {
+        "title": "Turnleaf trial register entry",
+        "year": 2020
+      },
+      {
+        "title": "Travel diary returns in the Turnleaf trial",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "df963a5457",
+    "question": "What did Driftmere and Marshwick report about shuttle use and waiting times?",
+    "answer": [
+      "At the first visit in Driftmere, the mean wait among shuttle users was 4 minutes shorter in the timed ticket arm than in the open ticket arm, and 84% of participants assigned a timed ticket used the shuttle.",
+      "At the first visit in Marshwick, the mean wait among shuttle users was 7 minutes shorter in the timed ticket arm than in the open ticket arm, and 91% of participants assigned a timed ticket used the shuttle.",
+      "Driftmere and Marshwick agreed on which ticket arm had the shorter mean wait among shuttle users at the first visit."
+    ],
+    "facts": [
+      "In Driftmere, 84% of participants assigned a timed ticket used the shuttle at the first visit.",
+      "At the first visit in Marshwick, shuttle users in the timed ticket arm waited an average of 7 minutes less than those in the open ticket arm.",
+      "In Marshwick, 91% of participants assigned a timed ticket used the shuttle at the first visit.",
+      "At the first visit in Driftmere, shuttle users in the timed ticket arm waited an average of 4 minutes less than those in the open ticket arm."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Among shuttle users at the first visit in Driftmere, the mean wait was 4 minutes shorter in the timed ticket arm than in the open ticket arm. At the first visit in Driftmere, 84% of participants assigned a timed ticket used the shuttle.",
+      "Among shuttle users at the first visit in Marshwick, the mean wait was 7 minutes shorter in the timed ticket arm than in the open ticket arm. At the first visit in Marshwick, 91% of participants assigned a timed ticket used the shuttle."
+    ],
+    "bibliography": [
+      {
+        "title": "Shuttle tickets at the first visit in the Driftmere trial",
+        "year": 2022
+      },
+      {
+        "title": "Shuttle tickets at the first visit in the Marshwick trial",
+        "year": 2023
+      }
+    ]
+  }
+]
