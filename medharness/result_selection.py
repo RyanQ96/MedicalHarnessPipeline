@@ -12,7 +12,13 @@ and select the claim_id for what it actually asserts, including a reference
 alone. Windows [start,end,text] locate possible mentions, not conclusions.
 Use none for missing, ambiguous, negated or conflicting evidence on either side.
 Decide same_observation ignoring order: require the same endpoint, groups,
-population, analysis and timing. Check intervening subjects and qualifiers.
+population, analysis and timing. An explicit reversal for the same observation
+is still the same observation. Select both IDs even in case of a reversal;
+selecting identifies a mention, it does not endorse its truth. Check the full
+text, including material outside the windows. Where requested, confirm
+endpoint_equivalent only if the different endpoint descriptions preserve every
+component and all scientific qualifiers. A changed severity, subtype, analysis,
+interval or population must not count as equivalent.
 Decide orientation by meaning: match for agreeing roles, contradiction for
 reversal, unresolved if uncertain. Never use list order, numbers, medians,
 benefit or preference to assign roles. Do no arithmetic. Separately judge
@@ -27,7 +33,21 @@ def schema(base, payload):
                   same_observation={"type": "boolean"},
                   orientation=dict(type="string", enum=["match", "contradiction", "unresolved"]),
                   **base["properties"])
+    if _needs_comparison(payload):
+        fields['endpoint_equivalent'] = {'type': 'boolean'}
     return dict(type="object", properties=fields, required=list(fields), additionalProperties=False)
+
+
+def _needs_comparison(payload):
+    if not isinstance(payload, dict):
+        return False
+    try:
+        return len(payload['source_options']) == 1 and any(
+            s['endpoint_context'][2].casefold() != c['endpoint_context'][2].casefold()
+            for s in payload['source_options'].values() for c in payload['claim_options'].values()
+        )
+    except (KeyError, AttributeError, TypeError, IndexError):
+        return False
 
 
 # Local role phrases. Consume whole labels, retaining group/arm descriptors.
@@ -69,6 +89,8 @@ def _context(text, before, after, directional):
     interval = _INTERVAL.match(after)
     if interval:
         after = after[interval.end():].strip(_PUNCT)
+        if directional and re.fullmatch(r'p\s*[=<>≤≥]\s*(?:\d+\.)?\d+', after, re.I):
+            after = ''
     if after:
         topic = re.fullmatch(r"for (?:the )?([^,;().]+)", after, re.I)
         if not topic:
@@ -79,6 +101,8 @@ def _context(text, before, after, directional):
         if len(topics) == 1:
             topic, = topics
             endpoint = topic[1]
+            if topic.re is _EVENT and ';' in before[topic.end():]:
+                return None  # never bridge a second observation after an event tally
             boundary = ";" if topic.re is _EVENT else " "
             before = before[:topic.start()] + boundary + before[topic.end():]
         elif not topics and not directional:
@@ -146,6 +170,15 @@ def _option(text, *, source):
         start = role.start()
     if len(role[0]) > 160 or not re.fullmatch(r"[\s,:=]*(?:(?:was|is|of)\s+)?", text[gap:point.start()], re.I):
         return None
+    # A parenthesized contrast has a local right boundary. Keep the entire
+    # line for the semantic judgment and the global uniqueness checks above;
+    # later descriptive summaries cannot supply fields for this effect.
+    if start < measure.start() and '(' in text[role.end():measure.start()]:
+        close = text.find(')', tail)
+        if close != -1 and not text[close + 1:].lstrip().startswith((',', 'for ', 'in ', 'among ')):
+            suffix = text[close + 1:].strip(' .')
+            if not suffix or suffix.startswith(';'):
+                end = close
     context = _context(text, text[:start], text[tail:end], start < measure.start())
     if not context:
         return None
@@ -179,6 +212,15 @@ def prepare(payload):
 
 def _listing(text, names):
     """A listing may corroborate names but never supply either role."""
+    # Group/arm in a descriptive tally can be expressed differently from
+    # the role mention. Never abbreviate an asserted role or infer one from
+    # this tally. Explicit named arms in the lead-in must form the same pair.
+    if all(re.fullmatch(r"[\w-]+ (?:group|arm)", name) for name in names):
+        labels = re.findall(r"(?<![\w-])([\w-]+) (?:group|arm)\b", text, re.I)
+        if labels:
+            return (sorted(x.casefold() for x in labels) == sorted(n.split()[0] for n in names)
+                    and len(re.findall(r"\b(?:group|arm)\b", text, re.I)) == 2
+                    and not re.search(r"\b(?:group|arm)\s+(?:alone|only|excluding|except|subgroup)\b", text, re.I))
     seen = []
     for name in names:
         text, count = re.subn(rd._literal(name), " ", text, flags=re.I)
@@ -205,6 +247,11 @@ def _intact(menu, options):
 
 def validate(payload, response):
     """Rebuild pointers from the original request. Return orientation only."""
+    compare_endpoint = _needs_comparison(payload)
+    if compare_endpoint and isinstance(response, dict):
+        response = response.copy()
+        if response.pop('endpoint_equivalent', None) is not True:
+            return 'unresolved'
     if (not isinstance(payload, dict) or set(payload) != {
             "evidence", "claim", "result_lines", "source_options", "claim_options"}
             or not isinstance(response, dict) or set(response) != {
@@ -228,9 +275,20 @@ def validate(payload, response):
     cand, other, asserted, earlier = claim
     arms = (num.casefold(), ref.casefold())
     endpoint = src["endpoint_context"][2].casefold()
+    target = cand['endpoint_context'][2].casefold()
+    if endpoint != target:
+        # One leading descriptor on a compound event may be redundant. Do
+        # not drop a component, an operator or reorder events. The separate
+        # semantic decision above must certify the full endpoint, too.
+        left, sep, suffix = endpoint.partition(' ')
+        if (not compare_endpoint or not sep or not left.isalpha() or suffix != target
+                or not re.fullmatch(r'\w[\w -]* (?:and|or) \w[\w -]*', target)
+                or left in {'severe', 'moderate', 'mild', 'first', 'new', 'recurrent',
+                            'fatal', 'nonfatal', 'confirmed', 'suspected', 'early', 'late'}):
+            return 'unresolved'
     if (sum(o.window["endpoint_context"][2].casefold() == endpoint for o in sources.values()) != 1
             or any(src[k][2].casefold() != cand[k][2].casefold()
-                   for k in ("endpoint_context", "measure", "estimate"))):
+                   for k in ("measure", "estimate"))):
         return "unresolved"
 
     # Reject ambiguous definitions. Never use an alias to complete a label.

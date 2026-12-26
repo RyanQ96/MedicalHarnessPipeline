@@ -587,6 +587,26 @@ LATE = ("The Cedar group and the Maple group had a rate ratio of 1.2 "
 
 
 class SelectionTest(unittest.TestCase):
+    def test_reference_only_with_local_interval_and_following_summary(self):
+        source = EVENTS.replace('Among', 'RESULTS: Among').replace('interruption or loss', 'power interruption or loss').replace('1.1–1.3).', '1.1 to 1.3; P<0.01); median runtime was 20 and 30 days.')
+        for label, expected in [('Maple', 'match'), ('Cedar', 'contradiction')]:
+            text = LATE.replace('Cedar group and the Maple group', 'Cedar arm and the Maple arm').replace('with the Maple', 'with the '+label)
+            data = request(selected(fixture(text, [source])))[1]
+            self.assertEqual(data['source_options']['S1']['endpoint_context'][2], 'power interruption or loss')
+            self.assertEqual(data['claim_options']['C1']['endpoint_context'][2], 'interruption or loss')
+            for vote in [pick(), pick(endpoint_equivalent=False), pick(endpoint_equivalent=1),
+                         pick(endpoint_equivalent=True, same_observation=False)]:
+                self.assertEqual(rs.validate(data, vote), 'unresolved')
+            self.assertEqual(rs.validate(data, pick(endpoint_equivalent=True)), expected)
+            for different in ['severe interruption or loss', 'interruption or delay', 'interruption and loss', 'interruption']:
+                changed = source.replace('power interruption or loss', different)
+                modified = request(selected(fixture(text, [changed])))[1]
+                self.assertEqual(rs.validate(modified, pick(endpoint_equivalent=True)), 'unresolved')
+            for bad in [source.replace('P<0.01', 'for delays'), source.replace('20 and 30 days', 'a rate ratio of 1.2'),
+                        source.replace('Maple group,', 'Elm group,'), source.replace('occurred;', 'occurred; losses were high;')]:
+                d = request(selected(fixture(text, [bad])))[1]
+                self.assertEqual(rs.validate(d, pick(endpoint_equivalent=True)), 'unresolved')
+
     def test_independent_windows_and_schema(self):
         f = selected(fixture(LATE, [EVENTS]))
         before = copy.deepcopy(f)
