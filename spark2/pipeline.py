@@ -70,14 +70,34 @@ have has had been were was are is be study studies trial trials analysis analyse
 respectively overall including include included within among across between during after before per""".split())
 
 
+_COMMON |= set("""et al but nor can could would will should either neither other others statistically statistical
+often generally typically likely possibly potentially mainly mostly largely particularly specifically further furthermore
+moreover thus therefore hence whether where when then so such only even still yet none any all some most many few
+several various certain given using used use via through into onto upon about over under up down out""".split())
+
+
+def _stem(w):
+    for suf in ("ations", "ation", "ings", "ing", "edly", "ed", "ies", "es", "s", "ly"):
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            return w[: -len(suf)]
+    return w
+
+
 def _revision_ok(original, revised, evidence_text):
-    """Accept a verifier rewrite if every added word is common or present in the cited evidence, and every added
-    number occurs in the evidence (blocks invented entities such as a swapped trial name)."""
-    ev_tok = _content_tokens(evidence_text)
-    new = _content_tokens(revised) - _content_tokens(original)
-    if any(w not in _COMMON and w not in ev_tok for w in new):
+    """Accept a verifier rewrite if every added word is common or present in the cited evidence (compared by stem,
+    so inflections pass), and every added number occurs in the evidence (blocks invented entities such as a
+    swapped trial name)."""
+    ev_tok = {_stem(w) for w in _content_tokens(evidence_text)}
+    orig = {_stem(w) for w in _content_tokens(original)}
+    common = {_stem(w) for w in _COMMON}
+    new = {_stem(w) for w in _content_tokens(revised)} - orig
+    if any(w not in common and w not in ev_tok for w in new):
         return False
     return not unsupported_numbers(revised, evidence_text + " " + original)
+
+
+def _same_text(a, b):
+    return re.sub(r"\W+", " ", (a or "").lower()).strip() == re.sub(r"\W+", " ", (b or "").lower()).strip()
 
 
 _deletion_only = None  # superseded by _revision_ok
@@ -149,7 +169,8 @@ SECONDARY_TITLE = re.compile(
     r"\b(analys[ie]s|insights?|secondary|post[- ]?hoc|subgroups?|pooled|patient[- ]level|according to|by baseline|"
     r"cost[- ]effectiveness|quality of life|health status|sub-?stud(?:y|ies)|exploratory|pre-?specified|"
     r"rationale|design of|protocol|baseline characteristics|long-term follow-up|extension|in relation to)\b", re.I)
-TOP_JOURNALS = ("new england journal of medicine", "n engl j med", "lancet", "jama", "bmj")
+TOP_JOURNALS = ("new england journal of medicine", "n engl j med", "lancet", "lancet (london, england)", "jama",
+                "bmj", "bmj (clinical research ed.)")
 
 
 REGISTRY_PATTERNS = ("{} clinicaltrials gov", "{} study clinicaltrials gov", "{} trial clinicaltrials gov",
@@ -204,13 +225,92 @@ def _primary_score(doc, ncts, earliest):
         b += 2.0
         if earliest and doc.get("year") == earliest:
             b += 1.5
-    if (doc.get("journal") or "").lower().startswith(TOP_JOURNALS):
+    jn = re.sub(r"^the\s+", "", (doc.get("journal") or "").lower()).strip()
+    if jn in TOP_JOURNALS or jn.startswith(("new england journal of medicine", "lancet (london")):
         b += 1.0
     if "Review" in pt or "Meta-Analysis" in pt:
         b -= 2.0
     if re.search(r"\b(rationale|design of|protocol)\b", title, re.I):
         b -= 3.0
     return b
+
+
+
+_AUTHOR_YEAR = re.compile(r"^[A-Z][A-Za-z'\-]+(?:\s(?:et al\.?|and [A-Z][A-Za-z'\-]+))?\s(?:19|20)\d{2}\b")
+_GENERIC_LABEL = {"trial", "trials", "study", "rct", "cohort", "analysis", "review", "meta-analysis", "substudy",
+                  "registry", "randomized", "randomised", "controlled", "phase", "the", "a", "an"}
+_DESIGN_SHORT = {"randomized controlled trial": "RCT", "meta-analysis": "meta-analysis", "systematic review": "review",
+                 "narrative review": "review", "cohort": "cohort", "case-control": "case-control study",
+                 "guideline/statement": "statement", "non-randomized trial": "trial", "animal study": "study",
+                 "in vitro/cell study": "study", "genetic/omics study": "study", "cross-sectional": "study"}
+
+
+_ACRO = re.compile(r"\b[A-Za-z]*(?:[A-Z][A-Za-z]*[A-Z0-9]|[A-Z][0-9])[A-Za-z0-9]*(?:-[A-Za-z0-9]+)*\b")
+_ACRO_STOP = {"RCT", "RCTS", "NEJM", "JAMA", "BMJ", "USA", "HIV", "COVID", "SARS", "MRI", "ICU", "DNA", "RNA", "IPD",
+              "OLE", "LTE", "QSP", "BMI", "CVD", "CHD", "GI", "UK", "US", "EU", "WHO", "FDA", "NIH"}
+
+
+def _label_chunks(label, surnames=()):
+    """(chunk, name_phrase, acronym_tokens) for the label head and each parenthetical part. Author surnames
+    (McDade, MacKenzie) are not acronyms."""
+    label = label or ""
+    parts = [re.split(r"[(\[]", label)[0]] + re.findall(r"[(\[]([^)\]]+)[)\]]", label)
+    sur = {x.lower() for x in surnames}
+    out = []
+    for part in parts:
+        words = [w for w in part.split() if w.lower().strip(".") not in _GENERIC_LABEL]
+        phrase = " ".join(words).strip()
+        toks = [t for t in _ACRO.findall(part) if len(t) >= 3 and t.upper() not in _ACRO_STOP
+                and not re.fullmatch(r"(?:19|20)\d{2}", t) and t.lower() not in sur
+                and not re.fullmatch(r"Ma?c[A-Z][a-z]+", t)]
+        out.append((part, phrase, toks))
+    return out
+
+
+def _label_names(label):
+    return [phrase for _, phrase, toks in _label_chunks(label) if toks]
+
+
+def _validate_label(study, pk, question_names):
+    """Keep only study names whose acronyms the paper itself prints (title or packet units) or the question names;
+    a label part with an acronym found nowhere (e.g. a different trial's name) is dropped, and a dropped head is
+    replaced by first author + year + design. Returns (study, removed_name_phrases, identity_unit_id, author_year)."""
+    label = study.get("label") or ""
+    text = f" {_norm_id(' '.join([pk.get('title') or ''] + [u['text'] for u in pk['units']]))} "
+    qtext = " ".join(f" {q} " for q in question_names)
+    surnames = [a.split()[0] for a in (pk.get("authors") or []) if a.split()]
+    chunks = _label_chunks(label, surnames)
+    au = (pk.get("authors") or [""])[0].split()
+    author_year = " ".join(x for x in [au[0] if au else "", str(pk.get("year") or "")] if x)
+    bad, good_names, kept = [], [], []
+    for i, (part, phrase, toks) in enumerate(chunks):
+        fails = [t for t in toks if f" {_norm_id(t)} " not in text and f" {_norm_id(t)} " not in qtext]
+        if fails:
+            bad.append(phrase or part.strip())
+            continue
+        kept.append((i, part.strip()))
+        if toks and phrase:
+            good_names.append(phrase)
+    if bad:
+        head = next((p for i, p in kept if i == 0), "")
+        if not head:
+            head = f"{author_year} {_DESIGN_SHORT.get(study.get('design') or '', 'study')}".strip()
+        extra = [p for i, p in kept if i > 0 and _norm_id(p) != _norm_id(author_year)]
+        study = dict(study, label=head + (f" ({'; '.join(extra)})" if extra else ""))
+    ident = None
+    for n in sorted(good_names, key=len, reverse=True):
+        toks = [t for t in _ACRO.findall(n) if len(t) >= 3 and t.upper() not in _ACRO_STOP]
+        if not toks:
+            continue
+        nn = f" {_norm_id(toks[0])} "
+        hits = [u for u in pk["units"] if nn in f" {_norm_id(u['text'])} "]
+        if hits:
+            hits.sort(key=lambda u: (0 if re.search(r"clinicaltrials|funded by|supported by|registration|registered|isrctn",
+                                                     u["text"], re.I) else 1, 0 if u.get("src") == "abstract" else 1,
+                                     len(u["text"])))
+            ident = hits[0]["id"]
+            break
+    return study, bad, ident, author_year
 
 
 class Pipeline:
@@ -316,11 +416,30 @@ class Pipeline:
             for i in sorted(range(len(cands)), key=lambda i: -(fs[i] + 0.5 * q_scores[i]))[: self.cfg["per_facet"]]:
                 if i not in chosen:
                     chosen.append(i)
-        for i in sorted(range(len(cands)), key=lambda i: -q_scores[i]):
+        # overall fill: question relevance, with evidence level breaking near-ties inside the saturated top band
+        # (dozens of narrative reviews reach the cross-encoder ceiling on broad questions) and a cap on narrative reviews
+        top_q = max(q_scores) if q_scores else 0.0
+
+        def level(i):
+            pt = set(cands[i][2].get("pub_types") or [])
+            if pt & {"Meta-Analysis", "Systematic Review", "Randomized Controlled Trial", "Practice Guideline", "Guideline",
+                     "Clinical Trial", "Clinical Trial, Phase III", "Multicenter Study"}:
+                return 1.0
+            if "Review" in pt:
+                return -1.0
+            return 0.0
+        reviews = sum(1 for i in chosen if level(i) < 0)
+        cap = self.cfg.get("max_narrative_reviews", 10)
+        for i in sorted(range(len(cands)), key=lambda i: -(q_scores[i] + (0.75 * level(i) if q_scores[i] >= top_q - 2.0 else 0.0))):
             if len(chosen) >= n_read:
                 break
-            if i not in chosen:
-                chosen.append(i)
+            if i in chosen:
+                continue
+            if level(i) < 0:
+                if reviews >= cap:
+                    continue
+                reviews += 1
+            chosen.append(i)
         ranked = [dict(key=cands[i][0], rrf=round(cands[i][1], 5), ce=round(q_scores[i], 3),
                        ce_facets=[round(fs[i], 3) for fs in f_scores], title=clip(cands[i][2].get("title"), 140),
                        year=cands[i][2].get("year"), chosen=(i in chosen)) for i in range(len(cands))]
@@ -343,15 +462,27 @@ class Pipeline:
         units = {u["id"]: u for u in pk["units"]}
         cards = []
         facet_ids = {f["id"] for f in plan["facets"]}
+        qn = f" {_norm_id(question)} "
+        question_names = {_norm_id(question)}
+        study, bad_names, ident, author_year = (out["study"], [], None, "")
+        if self.cfg.get("label_check", True):
+            study, bad_names, ident, author_year = _validate_label(dict(out["study"]), pk, question_names)
+            if bad_names:
+                out["label_removed"] = bad_names
         for j, f in enumerate(out.get("findings", []), 1):
             ev = [s for s in f.get("evidence", []) if s in units]
             ctx = [s for s in f.get("context", []) if s in units and s not in ev]
             if not ev or not f.get("claim"):
                 continue
-            ev, ctx, unfound, repaired = _repair_evidence(f["claim"] + " " + f.get("effect", ""), ev, ctx, units)
+            claim = f["claim"].strip()
+            for n in bad_names:  # a study name the paper never prints must not travel with its results
+                claim = re.sub(re.escape(n), author_year or "this study", claim, flags=re.I)
+            ev, ctx, unfound, repaired = _repair_evidence(claim, ev, ctx, units)
+            if ident and ident not in ev and ident not in ctx:
+                ctx = ctx + [ident]  # the unit that names the study travels with every card (verify + export)
             cards.append(dict(id=f"P{idx}.F{j}", paper_key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], year=pk["year"],
-                              title=pk["title"], study=out["study"], facets=[x for x in f.get("facets", []) if x in facet_ids],
-                              claim=f["claim"].strip(), outcome=f.get("outcome", ""), effect=f.get("effect", ""),
+                              title=pk["title"], study=study, facets=[x for x in f.get("facets", []) if x in facet_ids],
+                              claim=claim, outcome=f.get("outcome", ""), effect=f.get("effect", ""),
                               direction=f.get("direction", ""), evidence=ev, context=ctx, num_flags=unfound,
                               repaired=repaired))
         return out, cards
@@ -455,6 +586,23 @@ class Pipeline:
                 t = time.time(); emap = await self.evidence_map(qid, question, plan, cards); mark("map2", t)
         tr["cards"] = cards
         valid = {c["id"] for c in cards}
+        by_paper = {}
+        for c in cards:
+            by_paper.setdefault(c["id"].split(".")[0], []).append(c["id"])
+
+        def _expand(ids):  # the map sometimes cites a paper id (P12) instead of its cards: keep its first cards
+            out = []
+            for x in ids or []:
+                x = (x or "").strip()
+                if x in valid:
+                    out.append(x)
+                elif re.fullmatch(r"P\d+", x) and x in by_paper:
+                    out += by_paper[x][:2]
+            return list(dict.fromkeys(out))
+        for kp in emap.get("key_points", []):
+            kp["cards"] = _expand(kp.get("cards"))
+        for cf in emap.get("conflicts", []):
+            cf["cards"] = _expand(cf.get("cards"))
         for kp in emap.get("key_points", []):
             kp["cards"] = [c for c in kp["cards"] if c in valid]
         emap["key_points"] = [kp for kp in emap.get("key_points", []) if kp["cards"]]
@@ -474,25 +622,29 @@ class Pipeline:
             verdicts = await asyncio.gather(*[self.verify(qid, question, s, cards_by_id, packets_by_key) for s in draft])
             mark("verify", t)
             tr["verify"] = verdicts
-            final = []
-            used_elsewhere = {}
-            for x in draft:
-                for c in x["cards"]:
-                    used_elsewhere[c] = used_elsewhere.get(c, 0) + 1
+            final, pending = [], []
             for s, v in zip(draft, verdicts):
                 rev = (v.get("revised") or "").strip()
                 ev_text = " ".join(self._excerpt_block(cards_by_id[c], packets_by_key) for c in s["cards"])
-                if v.get("verdict") in ("supported", "error"):
+                ok_nums = not _hard_reject(unsupported_numbers(s["text"], ev_text))
+                if v.get("verdict") in ("supported", "error") and ok_nums:
                     s["verify_action"] = "keep"
                     final.append(s)
-                elif rev and not META.search(rev) and _revision_ok(s["text"], rev, ev_text):
+                elif (rev and not _same_text(rev, s["text"]) and not META.search(rev) and _revision_ok(s["text"], rev, ev_text)
+                      and not _hard_reject(unsupported_numbers(rev, ev_text))):
                     final.append(dict(text=rev, cards=s["cards"], revised_from=s["text"], verify_action="revise"))
-                else:  # objection without an acceptable rewrite: fall back to the cited cards' validated claims
-                    alt = [c for c in s["cards"] if used_elsewhere.get(c, 0) <= 1 and not _hard_reject(cards_by_id[c]["num_flags"])][:2]
-                    for c in alt:
-                        final.append(dict(text=cards_by_id[c]["claim"], cards=[c], revised_from=s["text"], verify_action="card_fallback"))
-                    if not alt:
-                        s["verify_action"] = "drop"
+                else:  # unresolved objection (or a number the excerpts lack): at most one validated card claim
+                    s["verify_action"] = "drop" if ok_nums else "number_drop"
+                    pending.append((len(final), s))
+            cited = {c for x in final for c in x["cards"]}
+            for pos, s in reversed(pending):
+                nums = numbers(s["text"])
+                cands = [c for c in s["cards"] if c not in cited and not _hard_reject(cards_by_id[c]["num_flags"])]
+                best = max(cands, key=lambda c: len(numbers(cards_by_id[c]["claim"]) & nums), default=None)
+                if best and (not nums or numbers(cards_by_id[best]["claim"]) & nums):
+                    cited.add(best)
+                    final.insert(pos, dict(text=cards_by_id[best]["claim"], cards=[best], revised_from=s["text"],
+                                           verify_action="card_fallback"))
         if self.cfg.get("identity_guard", True) and final:
             # a sentence that names a study none of its cited papers reports (label, title or packet text) binds
             # another study's result to that name: drop it (deterministic; the reader's own labels stay intact)
