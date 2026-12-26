@@ -1,26 +1,17 @@
-"""In-memory conditional suffix for one externally admitted reference repair."""
+"""Offline validation of a pre-scope state and the optional reference-repair suffix."""
 
 from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import dataclass
 from hashlib import sha256
-import json
 import time
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from medharness import (export, full_writer, llm, question_scope, reconsider, result_direction,
+from medharness import (export, full_writer, llm, reconsider, result_direction,
                         scope_synthesis as scope, study_binding, study_direction)
 from medharness.pipeline import State
-
-
-def _require(ok, message):
-    if not ok:
-        raise ValueError(message)
-
-
-def _bytes(value):
-    return json.dumps(value, ensure_ascii=False, allow_nan=False).encode()
+from .prefix import _bytes as _bytes, _require, review_inputs, validate_unedited
 
 
 def _replace(s, candidates, old, replacement):
@@ -139,6 +130,29 @@ def _route(transport, first, *, first_stage="scope_review"):
 
 
 @dataclass(frozen=True)
+class UneditedScope:
+    """Original G inputs for FrozenAppeal only. No prefix playback or transport."""
+
+    cfg: dict
+    state: State
+    papers: list
+    candidates: dict
+    expected_sha256: str
+
+
+def _review(case):
+    """Authenticate the original request offline before any optional edit."""
+    if type(case) is UneditedScope:
+        validate_unedited(case)
+    args, candidates, nodes, constraint = review_inputs(case)
+    cfg = case.cfg
+    h = SimpleNamespace(cfg=cfg, llm=llm.LLM(**cfg["llm"]))
+    base = _wire(study_binding.ask, h.llm, *args)
+    _require(sha256(base).hexdigest() == case.expected_sha256, "scope_review SHA mismatch")
+    return base, h, args, candidates, nodes, constraint
+
+
+@dataclass(frozen=True)
 class FrozenScope:
     cfg: dict
     state: State
@@ -149,41 +163,9 @@ class FrozenScope:
     expected_sha256: str
 
     def _prepare(self):
-        cfg, s = self.cfg, self.state
-        _require(cfg["scope_synthesis"]["view"] == "G" and cfg["reconsider"]["mode"] == "check"
-                 and cfg["reconsider"]["confirm"] is True and cfg["full_writer"]["enabled"] is True
-                 and cfg["full_writer"].get("outcome_map", "off") == "off", "wrong suffix settings")
-        _require(isinstance(self.papers, list) and len(set(self.papers)) == len(self.papers)
-                 and set(self.papers) <= s.docs.keys(), "invalid papers")
-        def structural(event):
-            # The original registration_carry._checked_suffix requires this
-            # historic bit in addition to accepted. Never import a rationale,
-            # decision on a changed row, or a vote for any new request.
-            if not event.get("response"):
-                return True
-            flag = event["response"]
-            return (event["stage"] == "study_check" and isinstance(flag, dict)
-                    and set(flag) == {"supported"} and type(flag["supported"]) is bool
-                    and (event.get("accepted") is not True or flag["supported"]))
-
-        _require(all(e["stage"] in ("report_read", "report_check", "report_merge", "study_map",
-                                    "study_check", "study_merge", "study_pick", "scope_selection")
-                     and structural(e)
-                     for e in s.events), "expected structural prefix only")
-        constraint = question_scope.years(s.question)
-        candidates = scope.eligible_candidates(s, constraint.accepts)
-        _require(_bytes(candidates) == _bytes(self.candidates), "frozen pool drift")
-        nodes = {e["key"]: e for e in s.events if e["stage"] == "study_map"}
-        # scope.prepare tail only. Its prefix would read papers and run more checks.
-        info = {key: scope.metadata(s, key, nodes) for r in candidates.values() for key in scope.keys(s, r)}
-        options = {i: dict(finding=r["text"], reports=scope.keys(s, r)) for i, r in candidates.items()}
-        data = dict(question=s.question, reports=info, options=options)
-        args = (scope._SCOPE, data, scope._SCOPE_SCHEMA, 1050)
-        h = SimpleNamespace(cfg=cfg, llm=llm.LLM(**cfg["llm"]))
-        base = _wire(study_binding.ask, h.llm, *args)
-        _require(sha256(base).hexdigest() == self.expected_sha256, "scope_review SHA mismatch")
-        cid = _replace(s, candidates, self.old, self.replacement)
-        options[cid]["finding"] = candidates[cid]["text"]
+        base, h, args, candidates, nodes, constraint = _review(self)
+        cid = _replace(self.state, candidates, self.old, self.replacement)
+        args[1]["options"][cid]["finding"] = candidates[cid]["text"]
         first = _wire(study_binding.ask, h.llm, *args)
         _require(first != base, "unchanged request")
         return first, h, args, candidates, nodes, constraint

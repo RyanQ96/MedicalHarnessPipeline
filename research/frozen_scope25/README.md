@@ -119,16 +119,64 @@ projected lists, `pre_edit_sha256` and the ordered stage-to-digest mapping
 `consumed_sha256` separately from replies. Keep all inputs fixed between calls.
 00 owns model access, budgets, duplicate checks, audit, use and scoring.
 
+## S16 · Appeal with the original G candidates
+
+Use one independent projection per case. Keep the original config, including
+`guard_challenged_fills`, and enable only `scope_synthesis.facet_appeal` with
+Boolean true on a private copy. The four digests below cover the **unedited**
+review, G pick, revision and metadata-only appeal, in that order.
+
+```python
+from copy import deepcopy
+from research.frozen_scope25.suffix import UneditedScope
+from research.frozen_scope25.appeal import FrozenAppeal
+
+cfg = deepcopy(original_cfg)
+cfg["scope_synthesis"]["facet_appeal"] = True
+case = UneditedScope(cfg, state, papers, candidates, expected_sha256=review_sha256)
+appeal = FrozenAppeal(case, facets=facets, selected=selected, challenged=challenged,
+                      direct_picked=[i for i in selected if i in picked],
+                      expected_sha256=consumed_sha256)
+raw = appeal.first_wire()
+result = appeal.run(transport, team_id=team_id, submission_id=submission_id)
+```
+
+`UneditedScope` holds data only. It has no edit, request or run method.
+Supply the structural state above, including the original answer and ordered
+evidence. Use native two-field cards with distinct span IDs. The helper checks
+the original sentence addresses even outside the challenge. Keep only the
+per-stage structural fields listed in `prefix.py`. Omit extra audits, reasons
+and raw outputs. Historical merge answers and the final pre-scope answer must
+agree at the last merge. If present, `scope_selection.papers` must match
+`papers` in order. No reference edit or unique study check is required.
+
+Both appeal methods verify the original review pin and all four consumed pins
+offline. Only the fresh evidence appeal and native downstream requests reach
+the callback. The new checkpoint uses `mode="unedited"` and
+`original_review_sha256` (equal to `consumed_sha256["scope_review"]`) in place
+of the repair's `pre_edit_sha256`. It also records `candidates_sha256` over the
+ordered pool bytes, `first_wire_sha256`, the effective `guard_challenged_fills`
+and the same four projected lists.
+
+Authenticate the original picker membership externally. The same four wires can
+result from different picks. Supply `selected` from native `preserve` and use the
+actual picker IDs for the intersection above. A challenged fill with a cleared
+objection stays withheld when the guard is on. Only a fresh second veto can put
+a challenged ID on the native recheck menu. The caller still enforces duplicate
+rejection across requests and cases. Run sequentially in a dedicated process.
+
 ## Synthetic device tests
 
-From this checkout on devvm45448 run
+From the checkout root run
 
 ```sh
+umask 077
 export CUDA_VISIBLE_DEVICES='' HIP_VISIBLE_DEVICES='' ROCR_VISIBLE_DEVICES=''
 export GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 GIT_ALLOW_PROTOCOL=''
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
 python3 -IBS research/frozen_scope25/test_suffix.py -v
 python3 -IBS research/frozen_scope25/test_appeal.py -v
+python3 -IBS research/frozen_scope25/test_unedited.py -v
 ```
 
 The standalone tests block socket audit events and use an empty `tantivy`

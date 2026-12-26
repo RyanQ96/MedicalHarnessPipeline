@@ -3,17 +3,14 @@ from copy import deepcopy
 from dataclasses import dataclass
 from hashlib import sha256
 import time
+from typing import Union
 
 from medharness import export, full_writer, llm, reconsider, scope_synthesis as scope, study_binding
-from .suffix import FrozenScope, _offline, _require, _route, _send, _wire
+from .prefix import _bytes, _ids, _require
+from .suffix import FrozenScope, UneditedScope, _offline, _review, _route, _send, _wire
 
 
 _CONSUMED = ("scope_review", "scope_pick", "scope_revision", "scope_appeal")
-
-
-def _ids(ids, allowed):
-    return (isinstance(ids, list) and all(isinstance(i, str) and i in allowed for i in ids)
-            and len(ids) == len(set(ids)))
 
 
 def _evidence(s, pool, challenged, proposals):
@@ -34,7 +31,7 @@ def _evidence(s, pool, challenged, proposals):
             _require(sum(e["stage"] == "study_map" and e["key"] == key for e in s.events) <= 1,
                      "ambiguous study map")
         reports = [(r.get("pmid") or r.get("pmcid"), r["evidence"]) for r in item["reports"]]
-        _require(reports == list(expected.items()), "appeal citation drift")
+        _require(_bytes(reports) == _bytes(list(expected.items())), "appeal citation drift")
 
 
 def _appeal_wire(client, request):
@@ -44,7 +41,7 @@ def _appeal_wire(client, request):
 
 @dataclass(frozen=True)
 class FrozenAppeal:
-    case: FrozenScope
+    case: Union[FrozenScope, UneditedScope]
     facets: list
     selected: list
     challenged: list
@@ -52,10 +49,15 @@ class FrozenAppeal:
     expected_sha256: list
 
     def _prepare(self):
+        _require(type(self.case) in (FrozenScope, UneditedScope), "invalid scope case")
         s = self.case.state
         _require(self.case.cfg["scope_synthesis"].get("facet_appeal") is True, "facet appeal disabled")
-        review, h, _, candidates, nodes, constraint = self.case._prepare()
+        if type(self.case) is UneditedScope:
+            review, h, _, candidates, nodes, constraint = _review(self.case)
+        else:
+            review, h, _, candidates, nodes, constraint = self.case._prepare()
         limit = h.cfg["focus"]["max_sentences"]
+        _require(type(limit) is int and limit > 0, "invalid selection limit")
         # Validate the projection as supplied. Never infer picks from the final witnesses.
         _require(isinstance(self.facets, list) and self.facets and all(
             isinstance(f, dict) and set(f) == {"part", "ids"} and isinstance(f["part"], str)
@@ -78,7 +80,8 @@ class FrozenAppeal:
         wires = [review, _wire(study_binding.ask, h.llm, *pick), _wire(study_binding.ask, h.llm, *revision),
                  _appeal_wire(verifier, original)]
         pins = [sha256(w).hexdigest() for w in wires]
-        _require(pins == self.expected_sha256, "consumed request SHA mismatch")
+        _require(isinstance(self.expected_sha256, list) and pins == self.expected_sha256,
+                 "consumed request SHA mismatch")
         request = scope._appeal_request(s, pool, nodes, challenged, facet_appeal=True)
         _evidence(s, pool, self.challenged, request["data"]["proposals"])
         first = _appeal_wire(verifier, request)
@@ -89,6 +92,19 @@ class FrozenAppeal:
         with _offline():
             return self._prepare()[0]
 
+    def _checkpoint(self, first, candidates):
+        if type(self.case) is UneditedScope:
+            settings = self.case.cfg["scope_synthesis"]
+            source = dict(mode="unedited", original_review_sha256=self.case.expected_sha256,
+                          candidates_sha256=sha256(_bytes(candidates)).hexdigest(),
+                          first_wire_sha256=sha256(first).hexdigest(),
+                          guard_challenged_fills=settings.get("guard_challenged_fills") is True)
+        else:
+            source = dict(pre_edit_sha256=self.case.expected_sha256)
+        return dict(**source, consumed_sha256=dict(zip(_CONSUMED, self.expected_sha256)),
+                    facets=deepcopy(self.facets), selected=self.selected, challenged=self.challenged,
+                    direct_picked=self.direct_picked)
+
     def run(self, transport, *, team_id, submission_id, citation_field="record_id"):
         with _offline():
             frozen = deepcopy(self)
@@ -97,10 +113,7 @@ class FrozenAppeal:
             s.log("scope_pool", time.time(), candidates=candidates, eligible=list(shared[0]), facets=frozen.facets,
                   years=vars(constraint), new_reports=frozen.case.papers)
             prefix = len(s.events)
-            checkpoint = dict(pre_edit_sha256=frozen.case.expected_sha256,
-                              consumed_sha256=dict(zip(_CONSUMED, frozen.expected_sha256)),
-                              facets=frozen.facets, selected=frozen.selected, challenged=frozen.challenged,
-                              direct_picked=frozen.direct_picked)
+            checkpoint = frozen._checkpoint(first, candidates)
 
             def fresh(stage, raw):
                 _require(stage not in _CONSUMED[:3] and sha256(raw).hexdigest() not in frozen.expected_sha256,
