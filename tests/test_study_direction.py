@@ -193,6 +193,22 @@ class StudyDirectionTest(unittest.TestCase):
         self.assertEqual(inverse["orientation"], "contradiction")
         self.assertFalse(inverse["accepted"])
 
+    def test_paired_descriptive_values_are_not_endpoints(self):
+        for a, b in [('Cedar', 'Maple'), ('Maple', 'Cedar')]:
+            intro = f'The values were 30 units for the {a} arm and 34.0 units for the {b} arm, and '
+            claim = intro + MID.lower().replace('maple', 'Maple')
+            f = case(claim, EVENTS.replace('34 in', '34.0 in'))
+            src = args(f)[1][0]['text']
+            self.assertTrue(check(f, vote(claim, src))['accepted'])
+            wrong = claim.replace('with the Maple', 'with the Cedar')
+            self.assertFalse(check(case(wrong, src), vote(wrong, src, asserted='Cedar group'))['accepted'])
+            for changed in ['For drag, ' + claim, claim.replace('and the rate', 'and for delay, the rate'),
+                            claim.replace('for the ' + b, 'for the Oak'), claim.replace('arm, and', 'arm only, and')]:
+                if 'Oak' not in changed:
+                    self.assertEqual(sd.prepare(f[0], changed, *args(f)[1:])[1], 'unsupported_reference')
+                self.assertEqual(sd.validate(sb.check_request(f[0], changed, *args(f)[1:])[1],
+                                             vote(changed, src), changed, *args(f)[1:]), 'unresolved')
+
     def test_endpoint_gates(self):
         for endpoint in ("drag", "interruption", "interruption and loss", "loss or interruption"):
             claim = CI.replace("interruption or loss", endpoint)

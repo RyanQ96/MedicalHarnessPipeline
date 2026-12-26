@@ -82,6 +82,22 @@ def _span(text, start, end):
     return [start, end, text[start:end]]
 
 
+def _prior_topic(text):
+    """Separate a paired value-for-arm listing from an earlier endpoint.
+
+    Only the two prepositions are masked for topic detection; keep the
+    original labels for the full listing/arm and semantic checks. A period
+    inside the second number is not the end of the first 'for' phrase.
+    """
+    value = r"\b\d+(?:[.·]\d+)?(?:%| [a-z]+)?"
+    arm = rf"(?:the )?{_NAME} (?:group|arm)"
+    pair = re.search(rf"{value} (for) {arm} and {value} (for) {arm}(?=,)", text, re.I)
+    if pair:
+        for group in (1, 2):
+            text = text[:pair.start(group)] + '   ' + text[pair.end(group):]
+    return _TOPIC.search(text)
+
+
 def _context(text, before, after, directional, middle=""):
     """Isolate one full endpoint and leave any tally for a separate arm check."""
     # A trailing endpoint can follow uncertainty, before the reference marker.
@@ -94,7 +110,7 @@ def _context(text, before, after, directional, middle=""):
     if middle:
         # Exactly one endpoint slot. Never splice across an earlier topic or
         # a second post-estimate phrase; the latter may only contain uncertainty.
-        if after or _EVENT.search(before) or _TOPIC.search(before):
+        if after or _EVENT.search(before) or _prior_topic(before):
             return None
         after = middle
     if after:
