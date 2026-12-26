@@ -119,14 +119,14 @@ def _send(transport, stage, raw):
         raise _Escape from error
 
 
-def _route(transport, first):
+def _route(transport, first, *, first_stage="scope_review"):
     native = scope._call
 
     def call(s, client, stage, *args):
         def chat(*a, **kw):
             start = time.time()
             raw = _wire(client.chat, *a, **kw)
-            if stage == "scope_review" and raw != first:
+            if stage == first_stage and raw != first:
                 raise ValueError("first wire drift")
             reply = _send(transport, stage, raw)
             usage = dict(model=client.model, prompt=reply["prompt"], completion=reply["completion"],

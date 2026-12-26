@@ -74,7 +74,7 @@ class Stop(BaseException):
     pass
 
 
-class DeviceTest(unittest.TestCase):
+class Device(unittest.TestCase):
     def setUp(self):
         if not hasattr(jsonschema, "Draft202012Validator"):
             adapter = patch.object(jsonschema, "Draft202012Validator", compatible, create=True)
@@ -87,6 +87,10 @@ class DeviceTest(unittest.TestCase):
                    reconsider=dict(mode="check", confirm=True),
                    full_writer=dict(enabled=True, order="uses_first", revision="preserve_explicit",
                                     relation_completion=True))
+        self.calls = []
+        self.case = self.make_case(cfg)
+
+    def make_case(self, cfg):
         s = State("toy", "How did the paper feeders compare on jams and noise?")
         for key, title, lines in [
                 ("a", "Feeder α", ["Both devices used paper.", "Jam risk ratio for Amber versus Indigo was 1.3.",
@@ -109,8 +113,7 @@ class DeviceTest(unittest.TestCase):
                          result_ids=old["spans"][:2], error=None, flags=[]),
                     dict(stage="study_merge", answer=[old]), dict(stage="study_merge", answer=s.answer)]
         self.base, pool = native_wire(cfg, s, ["a"])
-        self.case = FrozenScope(cfg, s, ["a"], pool, old, new, sha256(self.base).hexdigest())
-        self.calls = []
+        return FrozenScope(cfg, s, ["a"], pool, old, new, sha256(self.base).hexdigest())
 
     def scripted(self, stage, raw):
         self.calls.append((stage, raw))
@@ -134,6 +137,8 @@ class DeviceTest(unittest.TestCase):
     def execute(self, case=None, transport=None):
         return (case or self.case).run(transport or self.scripted, team_id="lab", submission_id="unit")
 
+
+class DeviceTest(Device):
     def test_native_suffix(self):
         before = deepcopy(self.case)
         body, user = json.loads(self.base), payload(self.base)

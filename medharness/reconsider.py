@@ -129,7 +129,7 @@ def verify(h, s, row, *, check_id=None):
                 novel=novel, flags=flags, linked=linked, date_ok=date_ok, **audit)
 
 
-def menu(h, s):
+def menu(h, s, *, frozen_challenged=None):
     """All selectors observe identical choices before any action outcomes exist."""
     stages = {e["stage"]: e for e in s.events}
     p = stages.get("scope_pool", {})
@@ -139,7 +139,8 @@ def menu(h, s):
         return {v["id"] for v in (stages.get(stage, {}).get("response") or {}).get("violations", [])
                 if v["reason"].strip()}
 
-    vetoed = flagged("scope_revision") & flagged("scope_appeal")
+    challenged = flagged("scope_revision") if frozen_challenged is None else set(frozen_challenged)
+    vetoed = challenged & flagged("scope_appeal")
     actions = {STOP: {}}
     if len(s.answer) < h.cfg["focus"]["max_sentences"]:
         for k, row in pool.items():
@@ -237,9 +238,9 @@ def filter_additions(h, s, prior, evidence):
     s.evidence = list(dict.fromkeys(evidence + [i for r in keep for i in r["spans"]]))
 
 
-def run(h, s):
+def run(h, s, *, frozen_challenged=None):
     prior, evidence = list(s.answer), list(s.evidence)
-    obs = menu(h, s)
+    obs = menu(h, s, frozen_challenged=frozen_challenged)
     execute(h, s, obs, choose(h, s, obs, h.cfg["reconsider"]["mode"]))
 
     if h.cfg["reconsider"].get("confirm"):

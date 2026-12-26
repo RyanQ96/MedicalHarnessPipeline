@@ -1,6 +1,8 @@
 # Frozen scope suffix
 
-Research only, pinned to MedHarness `8900183b180c7264104adbc7219f4de1ebae3f02`.
+## Start at scope review
+
+The original research helper is pinned to MedHarness `8900183b180c7264104adbc7219f4de1ebae3f02`.
 This starts immediately before `scope_review`. It measures no score or full-run cost.
 00 authenticates the reconstructed prefix, ordered assets, original request digest,
 old check and external admission of the repair. 00 also owns approval, duplicate
@@ -62,6 +64,61 @@ remain possible. The returned state is a deep copy with the historical prefix
 intact. Keep requests, events (which can contain reasons) and export in memory.
 The helper has no file output, index, endpoint, scoring or accounting backend.
 
+## Start at the evidence-linked appeal
+
+`FrozenAppeal` runs the opt-in appeal from `9a7e3d0` on a frozen projection.
+Use the same `FrozenScope` inputs above with `cfg["scope_synthesis"]["facet_appeal"] = True`.
+Only Boolean true enables the native switch. Preserve all other settings, including
+`guard_challenged_fills`. The default native path still uses the original appeal.
+
+```python
+from research.frozen_scope25.appeal import FrozenAppeal
+
+appeal = FrozenAppeal(case, facets=facets, selected=selected, challenged=challenged,
+                      direct_picked=direct_picked, expected_sha256=consumed_sha256)
+raw = appeal.first_wire()  # preflight only
+result = appeal.run(transport, team_id=team_id, submission_id=submission_id,
+                    citation_field="record_id")
+checkpoint = result["checkpoint"]
+fresh_events = result["state"].events[result["historical_events"]:]
+row = result["export"]
+```
+
+00 authenticates the state, sources, card edit, structural fields and request
+digests externally. Supply lists in the original order.
+
+- `facets` contains the cleaned parts and candidate IDs. `selected` contains the
+  result of native `preserve`. `challenged` is the nonempty subset in selection
+  order that went into the original appeal. With no challenge, native finish
+  skips the appeal and the conditional helper rejects the checkpoint.
+- `direct_picked` contains only selected IDs actually nominated by the picker,
+  in selection order. Supply an empty list if all were fills. The helper checks
+  consistency with `preserve`. The requests alone cannot distinguish a direct
+  pick from a fill that produced the same selection.
+- `case.expected_sha256` still pins the pre-edit review. `consumed_sha256` holds
+  four lowercase SHA-256 hex strings for the **post-edit** request bytes in order,
+  `scope_review`, `scope_pick`, `scope_revision`, then the original metadata-only
+  `scope_appeal`. Both methods reconstruct all four offline. None is sent or
+  answered. Pass no scope replies, objections or reasons.
+
+The first callback is `scope_appeal` with the verifier's native request bytes.
+Each ID must retain its original whole cited lines under their source reports.
+Missing, stale, repeated or over-budget citations and ambiguous map or passage
+ownership fail before transport. The native view supplies eligible identity
+context separately. Those context lines do not change the card's citation path.
+
+The same callback and interruption rules apply. Native merge and optional
+contrast use the fresh result. Reconsideration in `check` mode with confirmation
+intersects the frozen challenged IDs with fresh violations. No historical
+rationale is reconstructed, including for optional routing that requires both
+stages' reasons. The full writer and export run unchanged.
+
+The historical prefix includes the structural `scope_pool` rebuilt from the
+projection. The next event is the fresh appeal. `checkpoint` records the four
+projected lists, `pre_edit_sha256` and the ordered stage-to-digest mapping
+`consumed_sha256` separately from replies. Keep all inputs fixed between calls.
+00 owns model access, budgets, duplicate checks, audit, use and scoring.
+
 ## Synthetic device tests
 
 From this checkout on devvm45448 run
@@ -71,6 +128,7 @@ export CUDA_VISIBLE_DEVICES='' HIP_VISIBLE_DEVICES='' ROCR_VISIBLE_DEVICES=''
 export GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 GIT_ALLOW_PROTOCOL=''
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
 python3 -IBS research/frozen_scope25/test_suffix.py -v
+python3 -IBS research/frozen_scope25/test_appeal.py -v
 ```
 
 The standalone tests block socket audit events and use an empty `tantivy`

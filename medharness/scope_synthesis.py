@@ -420,6 +420,29 @@ def compare(h, s, records):
     return dict(text=text, spans=list(dict.fromkeys(records[a]["spans"] + records[b]["spans"])))
 
 
+def _pick_request(s, shared, view, limit):
+    schema = {"type": "object", "required": ["ids"], "properties": {
+        "ids": {"type": "array", "maxItems": limit, "items": {"type": "string", "enum": list(shared[0])}}}}
+    return _SELECT, presentation(s, shared, view), schema, 380
+
+
+def _revision_request(s, shared, selected):
+    pool, nodes, _ = shared
+    proposals = {i: dict(text=pool[i]["text"], reports=[
+        metadata(s, key, nodes) for key in keys(s, pool[i])]) for i in selected}
+    return _PRUNE, dict(question=s.question, proposals=proposals), _PRUNE_SCHEMA, 540
+
+
+def _appeal_request(s, pool, nodes, challenged, *, facet_appeal):
+    system = _REVIEW
+    if facet_appeal is True:
+        from . import scope_appeal
+        system = scope_appeal.SYSTEM
+        challenged = scope_appeal.view(s, pool, nodes, challenged)
+    return dict(system=system, data=dict(question=s.question, proposals=challenged),
+                schema=_PRUNE_SCHEMA, limit=1600)
+
+
 def finish(h, s, shared, view):
     pool, _, facets = shared
     start = time.time()
@@ -431,19 +454,23 @@ def finish(h, s, shared, view):
                     and all(bound.accepts(s.docs[k]) for k in keys(s, r))]
         s.log("scope_merge", start, view=view, selected=[], fallback=True, answer=s.answer)
         return
-    schema = {"type": "object", "required": ["ids"], "properties": {
-        "ids": {"type": "array", "maxItems": limit, "items": {"type": "string", "enum": list(pool)}}}}
-    out = _call(s, h.llm, "scope_pick", _SELECT, presentation(s, shared, view), schema, 380)
+    out = _call(s, h.llm, "scope_pick", *_pick_request(s, shared, view, limit))
     picked = out.get("ids", [])
     selected = preserve(picked, facets, pool, limit)
-    proposals = {i: dict(text=pool[i]["text"], reports=[
-        metadata(s, key, shared[1]) for key in keys(s, pool[i])]) for i in selected}
+    revision = _revision_request(s, shared, selected)
     # Recheck the proposed revision against the request. Only an explicit scope
     # violation can remove the final witness for a previously covered facet.
-    findings = _call(s, h.llm, "scope_revision", _PRUNE, dict(question=s.question, proposals=proposals),
-                     _PRUNE_SCHEMA, 540)
+    findings = _call(s, h.llm, "scope_revision", *revision)
     blocked = {r["id"] for r in findings.get("violations", []) if r["reason"].strip()}
-    blocked.intersection_update(selected)
+    challenged = {i: row for i, row in revision[1]["proposals"].items() if i in blocked}
+    appeal_and_merge(h, s, shared, view, picked=picked, selected=selected, challenged=challenged)
+
+
+def appeal_and_merge(h, s, shared, view, *, picked, selected, challenged):
+    """Resume with the ordered challenged proposals, without revision rationales."""
+    pool, nodes, _ = shared
+    limit = h.cfg["focus"]["max_sentences"]
+    blocked = set(challenged)
     # Preserve can nominate a facet witness that the picker never requested.
     # Clearing an objection is not a positive selection of that candidate.
     guarded = h.cfg.get("scope_synthesis", {}).get("guard_challenged_fills") is True
@@ -451,9 +478,10 @@ def finish(h, s, shared, view):
     if blocked:
         # Independent, question-conditioned check of proposed removals. The blind
         # evidence verifier receives neither this question nor this decision.
-        reconsider = _call(s, LLM(**h.cfg["verifier"]), "scope_appeal", _REVIEW,
-                           dict(question=s.question, proposals={i: proposals[i] for i in selected if i in blocked}),
-                           _PRUNE_SCHEMA, 1600)
+        request = _appeal_request(s, pool, nodes, challenged,
+                                  facet_appeal=h.cfg.get("scope_synthesis", {}).get("facet_appeal"))
+        reconsider = _call(s, LLM(**h.cfg["verifier"]), "scope_appeal", request["system"],
+                           request["data"], request["schema"], request["limit"])
         blocked.intersection_update(r["id"] for r in reconsider.get("violations", []) if r["reason"].strip())
     audit = {}
     if guarded:
