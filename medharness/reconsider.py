@@ -2,7 +2,7 @@
 import re
 import time
 
-from . import question_scope, report_reader, scope_synthesis as synth, study_binding
+from . import question_scope, report_reader, result_direction, scope_synthesis as synth, study_binding
 from .llm import LLM
 
 STOP, CHECK, WRITE = "STOP", "RECHECK_VERIFIER", "REWRITE"
@@ -52,7 +52,29 @@ def cited(s, row):
     return [s.spans[i]["text"] for i in row["spans"]]
 
 
-def verify(h, s, row):
+def with_title(s, row):
+    """A title can bind a trial name. Include it in the exported citations too."""
+    key, = synth.keys(s, row)
+    title = next((i for i, sp in s.spans.items() if sp["key"] == key and sp["view"] == "title"
+                  and sp["text"] and sp["text"] == s.docs[key]["title"]), None)
+    if title and title not in row["spans"]:
+        return dict(row, spans=row["spans"] + [title])
+    return row
+
+
+def source_request(cfg, s, row, *, check_id=None):
+    """Pure recheck_source arguments, after title attachment and before any verdict."""
+    if (check_id is not None and (cfg.get("reconsider") or {}).get("result_direction") is True
+            and (cfg.get("study_binding") or {}).get("question_conditioned") is True):
+        payload = result_direction.prepare(s.events, s.spans, check_id, row)
+        if payload is not None:
+            return (study_binding._VERIFY + result_direction.INSTRUCTION, payload,
+                    result_direction.schema(report_reader._CHECK_SCHEMA), 1536)
+    return (study_binding._VERIFY, dict(claim=row["text"], evidence=cited(s, row)),
+            report_reader._CHECK_SCHEMA, 1536)
+
+
+def verify(h, s, row, *, check_id=None):
     """Separate citation entailment from scope. Neither gets the original votes or rationales."""
     keys = synth.keys(s, row)
     if len(keys) != 1:
@@ -61,11 +83,11 @@ def verify(h, s, row):
     spans = [s.spans[i] for i in row["spans"]]
     results = [sp for sp in spans if sp["view"] != "title"]
     flags = report_reader.guard(row["text"], results, [sp for sp in spans if sp["view"] == "title"])
-    lines = cited(s, row)
-    claim = dict(claim=row["text"], evidence=lines)
+    request_args = source_request(h.cfg, s, row, check_id=check_id)
+    payload = request_args[1]
+    lines = payload["evidence"]
     verifier = LLM(**h.cfg["verifier"])
-    support = synth._call(s, verifier, "recheck_source", study_binding._VERIFY,
-                          claim, report_reader._CHECK_SCHEMA, 1536)
+    support = synth._call(s, verifier, "recheck_source", *request_args)
     requests = re.split(r"(?<=[?.!])\s+(?=[A-Z])", s.question.strip())
     scope = synth._call(s, h.llm, "recheck_scope", _SCOPE, dict(
         requests=dict(enumerate(requests, 1)), publication_year=doc.get("year"),
@@ -78,6 +100,16 @@ def verify(h, s, row):
         s.log("recheck_link", time.time(), request=requests[request - 1], span=row["spans"][line - 1])
     date_ok = question_scope.years(s.question).accepts(doc)
     supported = support.get("supported") is True and not flags
+    audit = {}
+    if "result_lines" in payload:
+        direction = result_direction.validate(payload, support)
+        audit["orientation"] = direction
+        if direction == "match":
+            source_line = support["source"]["line"]
+            audit["orientation_span"] = row["spans"][source_line - 1]
+            supported = supported and linked and line == source_line
+        else:
+            supported = False
     relevant = linked and date_ok
     novel = not s.answer
     if supported and relevant and s.answer and all(
@@ -87,7 +119,7 @@ def verify(h, s, row):
             schema(decision={"type": "string", "enum": ["add", "duplicate", "unclear"]}, reason=_STR), 1280)
         novel = decision.get("decision") == "add"
     return dict(accept=supported and relevant and novel, support=supported, scope=relevant,
-                novel=novel, flags=flags, linked=linked, date_ok=date_ok)
+                novel=novel, flags=flags, linked=linked, date_ok=date_ok, **audit)
 
 
 def menu(h, s):
@@ -148,13 +180,7 @@ def execute(h, s, obs, action):
     for cid in ids:
         if len(s.answer) >= h.cfg["focus"]["max_sentences"]:
             break
-        row = pool[cid]
-        key, = synth.keys(s, row)
-        # A title can bind a trial name. Include it in the exported citations too.
-        title = next((i for i, sp in s.spans.items() if sp["key"] == key and sp["view"] == "title"
-                      and sp["text"] and sp["text"] == s.docs[key]["title"]), None)
-        if title and title not in row["spans"]:
-            row = dict(row, spans=row["spans"] + [title])
+        row = with_title(s, pool[cid])
         if action == WRITE:
             out = synth._call(s, h.llm, "reconsider_write", _WRITE, dict(
                 question=s.question, proposed_finding=row["text"], evidence=cited(s, row)),
@@ -163,7 +189,10 @@ def execute(h, s, obs, action):
             if not 20 <= len(text) <= 620 or re.search(r"\[(?:E?\d+)(?:[, ]+E?\d+)*\]", text):
                 continue
             row = dict(text=text, spans=row["spans"])
-        verdict = verify(h, s, row)
+        if action == CHECK and (h.cfg.get("reconsider") or {}).get("result_direction") is True:
+            verdict = verify(h, s, row, check_id=cid)
+        else:
+            verdict = verify(h, s, row)
         s.log("reconsider_verdict", time.time(), cid=cid, row=row, **verdict)
         if verdict["accept"]:
             s.answer = s.answer + [row]
