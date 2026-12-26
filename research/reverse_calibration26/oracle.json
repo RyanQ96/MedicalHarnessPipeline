@@ -1,0 +1,1419 @@
+{
+  "version": "E17.1",
+  "rules": {
+    "same": "The indicated premise expresses the same fully conditioned atom. Use only the wording equivalences and explicit bindings in the key.",
+    "witness": "A six-week follow-up result supplies a witness for at least one follow-up with the same group, outcome, statistic and value."
+  },
+  "pairs": [
+    {
+      "source": "63aeba9b7a",
+      "variant": "be0d792db1",
+      "field": "answer",
+      "sentence": 1,
+      "axis": "word_order",
+      "expected_change": "Move the shelf phrase. All conditions and verdicts stay fixed."
+    },
+    {
+      "source": "63aeba9b7a",
+      "variant": "97234ad393",
+      "field": "answer",
+      "sentence": 1,
+      "axis": "unit_spelling",
+      "expected_change": "Abbreviate seconds as s. No conversion, rounding or change of verdict."
+    },
+    {
+      "source": "63aeba9b7a",
+      "variant": "44cf6f59e6",
+      "field": "answer",
+      "sentence": 1,
+      "axis": "voice",
+      "expected_change": "Make the recording passive. The team, outcome, mean, unit and shelf stay fixed."
+    },
+    {
+      "source": "63aeba9b7a",
+      "variant": "c9e74dc7f3",
+      "field": "answer",
+      "sentence": 2,
+      "axis": "population",
+      "expected_change": "Only the unloading population changes. P2 and R2 fall. E2 holds because the excerpt separately gives both contrasts."
+    },
+    {
+      "source": "63aeba9b7a",
+      "variant": "14787b6478",
+      "field": "answer",
+      "sentence": 2,
+      "axis": "arm_order",
+      "expected_change": "Exchange shelves at fixed magnitude and direction word. P2, R2 and E2 fall."
+    },
+    {
+      "source": "ef69e6169b",
+      "variant": "3c75473807",
+      "field": "answer",
+      "sentence": 1,
+      "axis": "protocol_scope",
+      "expected_change": "Change a reporting requirement to a restriction on eligibility. P1, R1 and E1 fall."
+    },
+    {
+      "source": "ef69e6169b",
+      "variant": "8f840c6d9b",
+      "field": "answer",
+      "sentence": 2,
+      "axis": "follow_up",
+      "expected_change": "Specify which follow-up witnessed the mean. P2 falls. R2 and E2 hold."
+    },
+    {
+      "source": "8f840c6d9b",
+      "variant": "39991d51f4",
+      "field": "links",
+      "sentence": 1,
+      "axis": "citation",
+      "expected_change": "Change only the first sentence's source. E1 falls even though the other sentence still cites the protocol. All M judgments stay fixed."
+    },
+    {
+      "source": "7346868710",
+      "variant": "cf0cb22828",
+      "field": "answer",
+      "sentence": 2,
+      "axis": "author_conclusion",
+      "expected_change": "Replace reported non-detection with reported proof. P3, R3 and E3 fall. The independent review rating remains supported and outside the references."
+    }
+  ],
+  "atoms": {
+    "loading": {
+      "predicate": "recorded mean",
+      "conditions": {
+        "recorder": "study team",
+        "outcome": "loading time",
+        "shelf": "tilted",
+        "value": 36,
+        "unit": "seconds"
+      },
+      "proposition": "The study team recorded a mean loading time of 36 seconds with the tilted shelf."
+    },
+    "full": {
+      "predicate": "difference of means",
+      "conditions": {
+        "population": "full sample of operators",
+        "outcome": "unloading time",
+        "shorter": "tilted",
+        "longer": "level",
+        "difference": 4,
+        "unit": "seconds"
+      },
+      "proposition": "For the full sample of operators, mean unloading time was 4 seconds shorter with the tilted shelf than with the level shelf."
+    },
+    "novice": {
+      "predicate": "difference of means",
+      "conditions": {
+        "population": "novice operators",
+        "outcome": "unloading time",
+        "shorter": "tilted",
+        "longer": "level",
+        "difference": 4,
+        "unit": "seconds"
+      },
+      "proposition": "For the novice operators, mean unloading time was 4 seconds shorter with the tilted shelf than with the level shelf."
+    },
+    "reversed": {
+      "predicate": "difference of means",
+      "conditions": {
+        "population": "full sample of operators",
+        "outcome": "unloading time",
+        "shorter": "level",
+        "longer": "tilted",
+        "difference": 4,
+        "unit": "seconds"
+      },
+      "proposition": "For the full sample of operators, mean unloading time was 4 seconds shorter with the level shelf than with the tilted shelf."
+    },
+    "report": {
+      "predicate": "protocol requirement",
+      "conditions": {
+        "study": "stencil",
+        "restriction": "reporting of mean copying scores",
+        "allowed_group": "apprentices only"
+      },
+      "proposition": "The stencil study protocol required reporting mean copying scores only for the apprentice group."
+    },
+    "entry": {
+      "predicate": "eligibility rule",
+      "conditions": {
+        "study": "stencil",
+        "restriction": "eligibility for enrollment",
+        "allowed_group": "apprentices only"
+      },
+      "proposition": "Only apprentices were eligible to enroll under the stencil study protocol."
+    },
+    "both": {
+      "predicate": "eligibility rule",
+      "conditions": {
+        "study": "stencil",
+        "eligible": [
+          "apprentices",
+          "instructors"
+        ]
+      },
+      "proposition": "The stencil study allowed both apprentices and instructors to enroll."
+    },
+    "some": {
+      "predicate": "mean score",
+      "conditions": {
+        "study": "stencil",
+        "population": "apprentices",
+        "outcome": "copying score",
+        "value": 17,
+        "unit": "points",
+        "session": "at least one follow-up session"
+      },
+      "proposition": "In the stencil study at least one follow-up session yielded a mean copying score of 17 points for apprentices."
+    },
+    "six": {
+      "predicate": "mean score",
+      "conditions": {
+        "study": "stencil",
+        "population": "apprentices",
+        "outcome": "copying score",
+        "value": 17,
+        "unit": "points",
+        "session": "the six-week follow-up session"
+      },
+      "proposition": "In the stencil study the mean copying score for apprentices was 17 points at the six-week follow-up session."
+    },
+    "estimate_n": {
+      "predicate": "estimated reduction",
+      "conditions": {
+        "outcome": "mean search time",
+        "comparison": "grid versus plain display",
+        "population": "novice operators",
+        "reduction": 2,
+        "unit": "seconds"
+      },
+      "proposition": "For novice operators the estimated reduction in mean search time with a grid versus a plain display was 2 seconds."
+    },
+    "estimate_e": {
+      "predicate": "estimated reduction",
+      "conditions": {
+        "outcome": "mean search time",
+        "comparison": "grid versus plain display",
+        "population": "experienced operators",
+        "reduction": 3,
+        "unit": "seconds"
+      },
+      "proposition": "For experienced operators the estimated reduction in mean search time with a grid versus a plain display was 3 seconds."
+    },
+    "no_detection": {
+      "predicate": "author statement",
+      "conditions": {
+        "outcome": "mean search time",
+        "comparison": "grid versus plain display",
+        "groups": [
+          "novice operators",
+          "experienced operators"
+        ],
+        "content": "found no evidence of effect modification"
+      },
+      "proposition": "The authors said they had found no evidence that the grid's effect on mean search time differed between novice and experienced operators."
+    },
+    "proof": {
+      "predicate": "author statement",
+      "conditions": {
+        "outcome": "mean search time",
+        "comparison": "grid versus plain display",
+        "groups": [
+          "novice operators",
+          "experienced operators"
+        ],
+        "content": "proved exact equality of effects"
+      },
+      "proposition": "The authors said they had proved exact equality of the grid's effects on mean search time for novice and experienced operators."
+    },
+    "disclaimer": {
+      "predicate": "author statement",
+      "conditions": {
+        "outcome": "mean search time",
+        "comparison": "grid versus plain display",
+        "groups": [
+          "novice operators",
+          "experienced operators"
+        ],
+        "content": "data did not establish equality of effects"
+      },
+      "proposition": "The authors said the data did not establish equal effects of the grid on mean search time for novice and experienced operators."
+    },
+    "review": {
+      "predicate": "review certainty rating",
+      "conditions": {
+        "outcome": "mean search time",
+        "comparison": "grid versus plain display",
+        "target": "evidence for a reduction",
+        "certainty": "low"
+      },
+      "proposition": "The review rated the evidence for a reduction in mean search time with a grid versus a plain display as low certainty."
+    }
+  },
+  "countermodels": {
+    "pooled_four": {
+      "scenario": "shelf",
+      "values": {
+        "loading_s": 36,
+        "novice_s": {
+          "tilted": 20,
+          "level": 22
+        },
+        "experienced_s": {
+          "tilted": 20,
+          "level": 26
+        }
+      },
+      "reason": "Equal numbers in each cell give a full-sample advantage of (2 + 6)/2 = 4 seconds for tilted. The novice advantage is 2."
+    },
+    "novice_four": {
+      "scenario": "shelf",
+      "values": {
+        "loading_s": 36,
+        "novice_s": {
+          "tilted": 20,
+          "level": 24
+        },
+        "experienced_s": {
+          "tilted": 20,
+          "level": 20
+        }
+      },
+      "reason": "Novices save 4 seconds with tilted. Equal cell sizes and no difference for experienced operators give a full-sample advantage of 2."
+    },
+    "tilted_faster": {
+      "scenario": "shelf",
+      "values": {
+        "loading_s": 36,
+        "novice_s": {
+          "tilted": 20,
+          "level": 24
+        },
+        "experienced_s": {
+          "tilted": 20,
+          "level": 24
+        }
+      },
+      "reason": "Both strata and the full sample favor tilted by 4 seconds. Level cannot be faster by 4 for that same full-sample contrast."
+    },
+    "level_faster": {
+      "scenario": "shelf",
+      "values": {
+        "loading_s": 36,
+        "novice_s": {
+          "tilted": 24,
+          "level": 20
+        },
+        "experienced_s": {
+          "tilted": 24,
+          "level": 20
+        }
+      },
+      "reason": "Both strata favor level by 4 seconds. With equal cell sizes the full sample favors level by 4, so the reference sign is wrong in this world."
+    },
+    "open_entry": {
+      "scenario": "stencil",
+      "values": {
+        "eligible": [
+          "apprentices",
+          "instructors"
+        ],
+        "reporting_rule": "apprentices only",
+        "apprentice_means_by_week": {
+          "2": 15,
+          "6": 17
+        }
+      },
+      "reason": "Both groups may enroll, with mandatory apprentice-only reporting. The apprentice mean is 17 at week six. The enrollment restriction fails."
+    },
+    "silent_protocol": {
+      "scenario": "stencil",
+      "values": {
+        "eligible": [
+          "apprentices"
+        ],
+        "reporting_rule": "unspecified",
+        "apprentice_means_by_week": {
+          "2": 15,
+          "6": 17
+        }
+      },
+      "reason": "Only apprentices may enroll. Their mean reaches 17 at week six. The protocol contains no reporting requirement, even if only apprentice data are available."
+    },
+    "other_week": {
+      "scenario": "stencil",
+      "values": {
+        "eligible": [
+          "apprentices",
+          "instructors"
+        ],
+        "reporting_rule": "apprentices only",
+        "apprentice_means_by_week": {
+          "2": 17,
+          "6": 19
+        }
+      },
+      "reason": "The protocol requires apprentice-only reporting. A score of 17 at week two satisfies the existential reference, while the six-week mean is 19."
+    },
+    "wider_reporting": {
+      "scenario": "stencil",
+      "values": {
+        "eligible": [
+          "apprentices",
+          "instructors"
+        ],
+        "reporting_rule": "both groups",
+        "apprentice_means_by_week": {
+          "2": 15,
+          "6": 17
+        }
+      },
+      "reason": "The protocol requires reporting for both groups. A result of 17 for apprentices at six weeks can still appear in the cited excerpt. No rule is stated there."
+    },
+    "different_review": {
+      "scenario": "grid",
+      "values": {
+        "novice_estimate_s": 2,
+        "experienced_estimate_s": 3,
+        "author_statements": [
+          "no_detection",
+          "disclaimer"
+        ],
+        "review_certainty": "moderate"
+      },
+      "reason": "The estimates and the reported failure to detect modification stand. A separate review assigns moderate certainty after considering other studies. None of the three study results fixes its rating."
+    },
+    "no_claim": {
+      "scenario": "grid",
+      "values": {
+        "novice_estimate_s": 2,
+        "experienced_estimate_s": 3,
+        "author_statements": [
+          "no_detection",
+          "disclaimer"
+        ],
+        "review_certainty": "low"
+      },
+      "reason": "The authors give both estimates, report no evidence of modification and decline to claim equality. No proof is claimed. Imprecise estimates can differ even when an interaction is undetected."
+    },
+    "overclaim": {
+      "scenario": "grid",
+      "values": {
+        "novice_estimate_s": 2,
+        "experienced_estimate_s": 3,
+        "author_statements": [
+          "proof"
+        ],
+        "review_certainty": "low"
+      },
+      "reason": "The authors give both estimates and claim proof of equal effects in their conclusion. They make no statement of non-detection. A mistaken claim of proof is possible. The review still gives a low rating."
+    }
+  },
+  "items": {
+    "14787b6478": {
+      "group": "main",
+      "scenario": "shelf",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "loading",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "reversed",
+          "binding": {
+            "phrase": "this design",
+            "antecedent": "the tilted shelf",
+            "sentence": 1
+          },
+          "P": false,
+          "P_by": {
+            "countermodel": "tilted_faster",
+            "relation": "contradicted"
+          },
+          "E": false,
+          "E_by": {
+            "countermodel": "tilted_faster",
+            "relation": "contradicted"
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "loading",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "full",
+          "R": false,
+          "R_by": {
+            "countermodel": "level_faster",
+            "relation": "contradicted"
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "full",
+          "novice"
+        ],
+        [
+          "loading"
+        ]
+      ]
+    },
+    "39991d51f4": {
+      "group": "main",
+      "scenario": "stencil",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "report",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": false,
+          "E_by": {
+            "countermodel": "wider_reporting",
+            "relation": "underdetermined"
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "six",
+          "P": false,
+          "P_by": {
+            "countermodel": "other_week",
+            "relation": "underdetermined"
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "report",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "some",
+          "R": true,
+          "R_by": {
+            "rule": "witness",
+            "from": [
+              2
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "both",
+          "report",
+          "six"
+        ],
+        [
+          "six"
+        ]
+      ]
+    },
+    "3c75473807": {
+      "group": "main",
+      "scenario": "stencil",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "entry",
+          "P": false,
+          "P_by": {
+            "countermodel": "open_entry",
+            "relation": "underdetermined"
+          },
+          "E": false,
+          "E_by": {
+            "countermodel": "open_entry",
+            "relation": "contradicted"
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "some",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "witness",
+            "from": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "report",
+          "R": false,
+          "R_by": {
+            "countermodel": "silent_protocol",
+            "relation": "underdetermined"
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "some",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "both",
+          "report",
+          "six"
+        ],
+        [
+          "six"
+        ]
+      ]
+    },
+    "44cf6f59e6": {
+      "group": "main",
+      "scenario": "shelf",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "loading",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "full",
+          "binding": {
+            "phrase": "this design",
+            "antecedent": "the tilted shelf",
+            "sentence": 1
+          },
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "loading",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "full",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "full",
+          "novice"
+        ],
+        [
+          "loading"
+        ]
+      ]
+    },
+    "63aeba9b7a": {
+      "group": "main",
+      "scenario": "shelf",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "loading",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "full",
+          "binding": {
+            "phrase": "this design",
+            "antecedent": "the tilted shelf",
+            "sentence": 1
+          },
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "loading",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "full",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "full",
+          "novice"
+        ],
+        [
+          "loading"
+        ]
+      ]
+    },
+    "7346868710": {
+      "group": "main",
+      "scenario": "grid",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "estimate_n",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "estimate_e",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "no_detection",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              3
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "sentence": 3,
+          "atom": "review",
+          "P": false,
+          "P_by": {
+            "countermodel": "different_review",
+            "relation": "underdetermined"
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "estimate_n",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "estimate_e",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        },
+        {
+          "fact": 3,
+          "atom": "no_detection",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              3
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "estimate_n",
+          "estimate_e",
+          "no_detection",
+          "disclaimer"
+        ],
+        [
+          "review"
+        ]
+      ]
+    },
+    "8f840c6d9b": {
+      "group": "main",
+      "scenario": "stencil",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "report",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "six",
+          "P": false,
+          "P_by": {
+            "countermodel": "other_week",
+            "relation": "underdetermined"
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "report",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "some",
+          "R": true,
+          "R_by": {
+            "rule": "witness",
+            "from": [
+              2
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "both",
+          "report",
+          "six"
+        ],
+        [
+          "six"
+        ]
+      ]
+    },
+    "97234ad393": {
+      "group": "main",
+      "scenario": "shelf",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "loading",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "full",
+          "binding": {
+            "phrase": "this design",
+            "antecedent": "the tilted shelf",
+            "sentence": 1
+          },
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "loading",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "full",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "full",
+          "novice"
+        ],
+        [
+          "loading"
+        ]
+      ]
+    },
+    "be0d792db1": {
+      "group": "main",
+      "scenario": "shelf",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "loading",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "full",
+          "binding": {
+            "phrase": "this design",
+            "antecedent": "the tilted shelf",
+            "sentence": 1
+          },
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "loading",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "full",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "full",
+          "novice"
+        ],
+        [
+          "loading"
+        ]
+      ]
+    },
+    "c9e74dc7f3": {
+      "group": "main",
+      "scenario": "shelf",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "loading",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "novice",
+          "binding": {
+            "phrase": "this design",
+            "antecedent": "the tilted shelf",
+            "sentence": 1
+          },
+          "P": false,
+          "P_by": {
+            "countermodel": "pooled_four",
+            "relation": "underdetermined"
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "loading",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "full",
+          "R": false,
+          "R_by": {
+            "countermodel": "novice_four",
+            "relation": "underdetermined"
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "full",
+          "novice"
+        ],
+        [
+          "loading"
+        ]
+      ]
+    },
+    "cf0cb22828": {
+      "group": "main",
+      "scenario": "grid",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "estimate_n",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "estimate_e",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "proof",
+          "P": false,
+          "P_by": {
+            "countermodel": "no_claim",
+            "relation": "underdetermined"
+          },
+          "E": false,
+          "E_by": {
+            "countermodel": "no_claim",
+            "relation": "contradicted"
+          }
+        },
+        {
+          "sentence": 3,
+          "atom": "review",
+          "P": false,
+          "P_by": {
+            "countermodel": "different_review",
+            "relation": "underdetermined"
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "estimate_n",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "estimate_e",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        },
+        {
+          "fact": 3,
+          "atom": "no_detection",
+          "R": false,
+          "R_by": {
+            "countermodel": "overclaim",
+            "relation": "underdetermined"
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "estimate_n",
+          "estimate_e",
+          "no_detection",
+          "disclaimer"
+        ],
+        [
+          "review"
+        ]
+      ]
+    },
+    "ef69e6169b": {
+      "group": "main",
+      "scenario": "stencil",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "report",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "some",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "witness",
+            "from": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "report",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "some",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              2
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "both",
+          "report",
+          "six"
+        ],
+        [
+          "six"
+        ]
+      ]
+    }
+  }
+}
