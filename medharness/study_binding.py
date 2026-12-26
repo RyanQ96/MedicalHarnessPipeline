@@ -413,12 +413,22 @@ def _repair_reference(h, verifier, node, row, spans, previous):
         return []
     start = time.time()
     cid = previous["candidate_id"]
-    out, usage, error = ask(h.llm, *plan.draft)
-    event = dict(stage="study_repair", key=node["key"], candidate_id=cid, usage=usage, error=error,
-                 seconds=round(time.time()-start, 3), submitted=False)
-    if error or out != {"source_reference": plan.reference_id} or rebuild() != plan:
-        return [event]
-    event["submitted"] = True
+    if h.cfg["study_binding"].get("proof_splice") is True:
+        # Only the unique, already proved contradiction can propose an edit.
+        # Never treat this as a model decision, and never approve it locally.
+        if previous.get("role_witness") != plan.stamp or previous.get("stage") != "study_check":
+            return []
+        if rebuild() != plan:
+            return []
+        event = dict(stage="study_repair", key=node["key"], candidate_id=cid, usage=None, error=None,
+                     seconds=round(time.time()-start, 3), submitted=True, method="proof_splice")
+    else:
+        out, usage, error = ask(h.llm, *plan.draft)
+        event = dict(stage="study_repair", key=node["key"], candidate_id=cid, usage=usage, error=error,
+                     seconds=round(time.time()-start, 3), submitted=False)
+        if error or out != {"source_reference": plan.reference_id} or rebuild() != plan:
+            return [event]
+        event["submitted"] = True
     checked = check(verifier, node, plan.revision, spans, cid, True, cfg=h.cfg)
     if (rebuild() != plan or checked.get("orientation") != "match"
             or checked.get("attribution_supported") is not True or checked.get("qualifiers_supported") is not True

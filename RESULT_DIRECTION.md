@@ -39,6 +39,10 @@ if plan is not None:
 
 Only the request tuples go to `ask`, never the plan. Rebuilding before submission and after verification checks for drift. Native contradictions include a local witness fingerprint. For sanitized replay, retain `accepted`, `error`, `repair`, `candidate_id`, `flags`, `candidate`, `result_ids`, `key`, `orientation`, `orientation_span` and `response={}`. No previous response is consulted. Without the fingerprint, replay requires a trusted frozen graph and spans: IDs alone cannot establish historical bytes. Neither mode proves the semantic judgments or authenticates a forged history. Device-only coverage: `tests/test_role_repair.py`.
 
+### Experimental alternative: propose only the unique locally proved substitution
+
+With all three switches above and `study_binding.proof_splice` literally `True`, step 1 is a local proposal, not a model call. The original `study_check` must have the matching witness stamp. Its contradiction already required distinct source roles, the asserted reference and a shared observation; local reconstruction must yield exactly one admissible substitution in the same source window. No choice is inferred from numbers or presumed benefit. The event records `method=proof_splice` and `usage=None`; step 2 is still mandatory and the verification request is identical to the one that would follow a correct model selection. There is no selector fallback. This does not validate the other facts or correct missing qualifiers. A replay with a newly calculated stamp is a conditional experiment on externally authenticated input, not a native full run or proof of the original check by itself.
+
 ## Hypothesis and scope
 
 A generic citation check can overlook a reversed ratio even if every number appears in the excerpts. Asking for the report's ordered arms before the candidate's ordered arms in the same check may expose that mismatch. A mistaken scope objection should still allow a supported recovery. These are hypotheses for coordinator testing. Only scripted behavior was checked here.

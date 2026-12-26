@@ -247,6 +247,68 @@ class RoleRepairTest(unittest.TestCase):
         self.assertEqual(s.answer, [dict(text=new, spans=path)])
         self.assertNotEqual(s.answer, original)
 
+    def test_local_splice_sends_only_the_same_fresh_audit(self):
+        for num, ref in [("Zircon", "Ash"), ("Ash", "Zircon")]:
+            source = f"The rate ratio for drag or slip was 1.2 for {num} versus {ref}."
+            claim = f"The rate ratio for drag or slip was 1.2 with {num} as reference."
+            args, draft, final = setup(claim, source, num, ref)
+            original, calls = retry(args, draft, final)
+            args[0]["study_binding"]["proof_splice"] = True
+            args[-1]["response"] = {}
+            before = deepcopy(args)
+            events, fresh = retry(args, RuntimeError("no selector"), final)
+            self.assertEqual(args, before)
+            self.assertEqual(fresh, calls[1:])
+            self.assertEqual(len(fresh), 1)
+            self.assertIsNone(events[0]["usage"])
+            self.assertEqual(events[0]["method"], "proof_splice")
+            self.assertTrue(events[1]["accepted"])
+            self.assertEqual(events[1]["candidate"], original[1]["candidate"])
+            self.assertEqual(events[1]["candidate"]["text"], claim.replace(num, ref))
+            for flag in (False, "true", 1, None):
+                args[0]["study_binding"]["proof_splice"] = flag
+                self.assertEqual(retry(args, draft, final)[1], calls)
+
+    def test_local_splice_no_unstamped_replay_or_second_repair(self):
+        args, draft, final = setup()
+        args[0]["study_binding"]["proof_splice"] = True
+        prev = args[-1]
+        for new in (sanitized(prev), dict(prev, stage=None), dict(prev, repair=True),
+                    dict(prev, role_witness="stale"), dict(prev, orientation="unresolved"),
+                    dict(prev, orientation_span="elsewhere")):
+            self.assertEqual(retry((*args[:-1], new), draft, final), ([], []))
+        args[3]["line1"]["text"] = "The devices were tested outside."
+        self.assertEqual(retry(args, draft, final), ([], []))
+
+    def test_local_splice_vetoes_survive(self):
+        args, _, final = setup()
+        args[0]["study_binding"]["proof_splice"] = True
+        for change in (dict(qualifiers_supported=False), dict(attribution_supported=False),
+                       dict(supported=False), dict(same_observation=False), dict(source_reference="unknown"),
+                       dict(claim_reference="unknown"), dict(source_numerator=final["source_reference"])):
+            events, calls = retry(args, None, dict(final, **change))
+            self.assertEqual([c[2] for c in calls], [1536])
+            self.assertFalse(events[-1]["accepted"])
+            self.assertEqual(events[-1]["response"], {})
+        self.assertFalse(retry(args, None, RuntimeError("offline"))[0][-1]["accepted"])
+
+    def test_local_splice_full_graph(self):
+        cfg, s, _, _ = case(REVERSE, EVENTS)
+        cfg["study_binding"].update(role_repair=True, proof_splice=True)
+        graph = dict(name="", identity=0, conditions=0,
+                     findings=[dict(text=REVERSE, result=[1], context=[2])])
+        _, _, final = setup()
+        calls = []
+        stub = chat([graph, dict(ids=["P1R1"]), vote(REVERSE, EVENTS, asserted="Cedar group"),
+                     final, dict(ids=["F2"])], calls)
+        h = SimpleNamespace(llm=stub, cfg=cfg)
+        with patch.object(sb, "LLM", return_value=stub):
+            sb.bind(h, s)
+            sb.correct(h, s)
+            sb.correct(h, s)
+        self.assertEqual([c[2] for c in calls], [2000, 360, 1536, 1536, 400])
+        self.assertEqual(s.answer, [dict(text=LATE, spans=["line0", "line1"])])
+
     def test_off_path_and_ordinary_correction_bytes(self):
         args, _, _ = setup()
         revision = dict(text=LATE, result=[1], context=[2])
