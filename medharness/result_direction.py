@@ -11,23 +11,45 @@ _DISPUTE = re.compile(
 _RATIO = re.compile(
     r"\b(?:(?i:(?:(?:hazard|risk|odds|rate|effect) )?ratio|relative risk)|"
     r"(?:a|c|s)?(?:HR|RR|OR|IRR))\b")
+_ROLE = re.compile(r"\b(?:reference(?! (?:range|interval))|referent|numerator|denominator)\b", re.I)
+_PAIR = r"(?:vs\.?|versus|relative to|compared (?:with|to)|against)"
+_COMPARATIVE = r"\b(?:higher|lower|greater|less|more|smaller|larger)\b"
+_DIRECTION = re.compile(_COMPARATIVE + r"[^;()]*?\bthan\b", re.I)
+_BREAK = re.compile(r"(?<!\bvs)\.\s", re.I)
+
+
+def _asserts_role(text):
+    """Route assertions, including incomplete ones. Pre-effect listings are not proof."""
+    measures = list(_RATIO.finditer(text))
+    if not measures:
+        return False
+    if _ROLE.search(text) or _DIRECTION.search(text):
+        return True
+    for m in measures:
+        tail = re.split(r"[;)]", _BREAK.split(text[m.end():], 1)[0], maxsplit=1)[0]
+        if re.search(r"\b" + _PAIR + r"(?=\s)", tail, re.I):
+            return True
+        if re.search(r"\brelative to\b[^;]*$", text[:m.start()], re.I):
+            return True
+    return False
+
 
 INSTRUCTION = """
 Audit the orientation of the reported ratio. First read the evidence independently.
 Only result_lines (1-based positions in evidence) can supply an effect. Give its
-position as line. Copy one complete contiguous clause as quote, including the full
-endpoint, ratio measure, point estimate and explicit arm roles for that estimate.
-Copy each field literally from that quote. Use the number alone for estimate.
-Then extract the candidate fields separately and literally from claim. Numerator is
-the arm measured relative to reference. Set explicit true only for a direct statement
-of those roles for this effect. Do not infer them from list order, medians, absolute
-values, treatment preference, significance, another endpoint, or the claim itself.
-Never calculate a reciprocal. Preserve negation, subgroup, timing and analysis.
-Use match only for the same endpoint, measure, estimate and ordered arms with explicit
-support and no conflicting result. Use contradiction for an explicit reversal on the
-same result. Use unresolved for ambiguous roles, missing context, uncertain aliases,
-or multiple candidate effects. Use zero, false and empty strings for absent fields.
-Independently return supported and reason for the whole claim as instructed."""
+position as line and copy the entire line verbatim as quote. Extract the literal
+endpoint, measure, point estimate (number only) and complete arm labels. Numerator
+is the arm measured relative to reference. Basis is ordered for an explicit effect
+contrast, directional for a direct comparative statement governing that ratio, or
+reference for a named reference. Require both roles in the report. Then read claim
+separately. For a reference-only assertion leave candidate numerator empty.
+Set single_result only for one unambiguous two-arm observation across the clauses,
+with the same endpoint, analysis, subgroup and time. Check negation and aliases.
+Never infer roles from list order, medians, values, preference, significance or
+another observation. Never calculate a reciprocal. Match requires direct support
+for every asserted role on that same result. Use contradiction for a reversal and
+unresolved for ambiguity or missing proof. Use zero, false and empty strings for
+missing fields. Independently verify supported and reason for the whole claim."""
 
 
 def schema(base):
@@ -36,8 +58,9 @@ def schema(base):
         return dict(type="object", properties=fields, required=list(fields), additionalProperties=False)
 
     string = {"type": "string"}
-    roles = dict(endpoint=string, measure=string, estimate=string, numerator=string,
-                 reference=string, explicit={"type": "boolean"})
+    roles = dict(endpoint=string, measure=string, estimate=string, numerator=string, reference=string,
+                 basis=dict(type="string", enum=["ordered", "directional", "reference", "unresolved"]),
+                 single_result={"type": "boolean"})
     return record(source=record(line={"type": "integer", "minimum": 0}, quote=string, **roles),
                   candidate=record(**roles),
                   orientation=dict(type="string", enum=["match", "contradiction", "unresolved"]),
@@ -95,7 +118,7 @@ def prepare(events, spans, cid, row):
 
     row includes the optional title. Empty result_lines means no usable proof.
     """
-    if not _RATIO.search(row["text"]):
+    if not _asserts_role(row["text"]):
         return None
     for i in range(len(events) - 1, -1, -1):
         pool = events[i]
@@ -109,55 +132,119 @@ def prepare(events, spans, cid, row):
 
 
 _FIELDS = ("endpoint", "measure", "estimate", "numerator", "reference")
-_CLAUSE_BREAK = re.compile(r";|(?<!\bvs)\.(?=\s)", re.I)
+_SIDE = {*_FIELDS, "basis", "single_result"}
+_NEGATIVE = re.compile(r"\b(?:not|never|neither|nor|without|false|no|failed to)\b", re.I)
+_VALUE = r"(?: was | of | is |[, :=]+)<estimate>"
+_MEASURE = r"<measure>(?: (?:for|of) <endpoint>)?"
+_ORDERED = r"(?: for | with | in | \()<numerator> " + _PAIR + r" <reference>\)?"
+_DIRECT = (_COMPARATIVE + r" (?:in |with |for )?<numerator> than "
+           r"(?:in |with |for )?<reference>\s*[(,] *$")
+_REFERENCE = (r"(?:^|[,;(] *|\b(?:with|using) )<reference> (?:as|was|is) (?:the )?(?:reference|referent)\b"
+              r"|\b(?:reference|referent)(?: arm| group)?(?: was | is |[:=] *)<reference>(?=[.,;)]|$)")
 
 
-def _quoted(line, quote):
-    """Do not crop a qualification, decimal or neighboring result into the witness."""
-    if not isinstance(quote, str) or not quote.strip() or line.count(quote) != 1:
-        return False
-    return any(part.strip().removesuffix(".") == quote.strip().removesuffix(".")
-               for part in _CLAUSE_BREAK.split(line))
-
-
-def _explicit(text, fields):
-    """Check literal, disjoint anchors and a direct ratio construction on each side."""
-    if (fields.get("explicit") is not True or _CLAUSE_BREAK.search(text)
-            or any(f"<{k}>" in text.casefold() for k in _FIELDS)
-            or _RATIO.findall(text) != [fields["measure"]]):
-        return False
+def _mark(text, side):
+    """Mask repeated literal labels without using their first occurrence as their role."""
+    text = text.strip()
+    if (side["single_result"] is not True or _RATIO.findall(text) != [side["measure"]]
+            or _NEGATIVE.search(text) or _BREAK.search(text) or re.search(r"<\w+>", text)
+            or len(_DIRECTION.findall(text)) > 1):
+        return ""
     locations = []
     for name in _FIELDS:
-        value = fields.get(name)
-        if not isinstance(value, str) or not re.search(r"\w", value) or value != value.strip():
-            return False
+        value = side[name]
+        if name == "numerator" and value == "":
+            continue
+        if not isinstance(value, str) or not re.search(r"\w", value) or value.strip() != value:
+            return ""
         token = r"(?<![\w-])" + re.escape(value) + r"(?![\w-])"
         if name == "estimate":
+            if not re.fullmatch(r"(?:\d*[.·])?\d+", value):
+                return ""
             token = r"(?<![.·])" + token + r"(?![.·]\d)"
         hits = list(re.finditer(token, text))
-        if len(hits) != 1:
-            return False
-        locations.append((*hits[0].span(), name))
-    if not re.fullmatch(r"(?:\d*[.·])?\d+", fields["estimate"]):
-        return False
-    # Mask only literal fields. Require the contrast to modify the effect itself.
-    # A separate ordered list or two arm values cannot establish this relation.
+        if not hits or (name in ("endpoint", "estimate") and len(hits) != 1):
+            return ""
+        locations.extend((*hit.span(), name) for hit in hits)
     pieces, end = [], 0
     for start, stop, name in sorted(locations):
         if start < end:
-            return False
-        pieces.extend((text[end:start].casefold(), f"<{name}>"))
+            return ""
+        pieces.extend((text[end:start], f"<{name}>"))
         end = stop
-    phrase = "".join(pieces) + text[end:].casefold()
-    measure = r"(?:<endpoint>(?:[:,]? (?:the )?|\s+\()<measure>|<measure> (?:for|of) <endpoint>)"
-    value = r"(?: was | of | is |[, :=]+)<estimate>"
-    pair = r"(?: for | with | in | \()<numerator> (?:vs\.?|versus|relative to|compared (?:with|to)) <reference>\)?"
-    reference = r"<reference> (?:as|was|is) (?:the )?reference\b"
-    if re.search(reference, phrase):
-        pair = r"(?: for | with | in )<numerator>"
-    # An arm at the end of the construction must not be a prefix of a longer label.
-    end_arm = r"(?=\s*(?:$|[.,;)\[]))"
-    return bool(re.search(measure + "(?:" + pair + value + "|" + value + pair + end_arm + ")", phrase))
+    pieces.append(text[end:])
+    return " ".join("".join(pieces).casefold().split())
+
+
+def _bound(text, side):
+    """Check anchors for the declared basis. Never derive roles from arm values."""
+    marked = _mark(text, side)
+    if not marked:
+        return False
+    before, after = marked.split("<measure>")
+    if "<endpoint>" not in before and not re.match(r" (?:for|of) <endpoint>", after):
+        return False
+    # An endpoint may govern a preceding values clause. Do not bridge another
+    # observation to get from that endpoint to the ratio.
+    prefix = before.partition("<endpoint>")[2]
+    if prefix.count(";") > 1 or re.search(r"\b(?:whereas|while|but)\b", prefix):
+        return False
+    if side["basis"] == "directional":
+        direct = re.search(_DIRECT, before)
+        if not direct or not re.match(_VALUE, after) or _ROLE.search(text):
+            return False
+        # A distinct subject before 'higher/lower' would change the endpoint.
+        listing, _, subject = before[:direct.start()].rpartition(";")
+        if ("<numerator>" in listing) != ("<reference>" in listing):
+            return False
+        subject = subject.strip()
+        head = re.sub(r"^the | (?:was|is|were)$", "", subject).strip()
+        return head == "<endpoint>" or head in side["measure"].casefold().split()
+    if _DIRECTION.search(text):
+        return False
+    # Only carry the endpoint over a semicolon into a bare measure, never
+    # a differently named outcome.
+    if ";" in prefix and prefix.rsplit(";", 1)[1].strip(" (") not in ("", "the"):
+        return False
+    if side["basis"] == "ordered":
+        if _ROLE.search(text):
+            return False
+        if ("<endpoint>" in before and ";" not in prefix
+                and prefix.strip(" ,:(") not in ("", "the")):
+            return False
+        arm = _ORDERED
+    elif side["basis"] == "reference":
+        if (len(_ROLE.findall(text)) != 1 or not re.search(_REFERENCE, marked)
+                or re.search(r"\b" + _PAIR + r"(?=\s)", after)):
+            return False
+        if not side["numerator"]:
+            return bool(re.search(_MEASURE + _VALUE, marked))
+        arm = r"(?: for | with | in )<numerator>"
+    else:
+        return False
+    return bool(re.search(_MEASURE + arm + _VALUE, marked)
+                or re.search(_MEASURE + _VALUE + arm + r"(?=[.,;)\[]|$)", marked))
+
+
+def _same_arms(payload, source, candidate):
+    """Check identity independently of direction. Never assign a role by elimination."""
+    arms = (source["numerator"], source["reference"])
+    for arm in arms:
+        # A repeated parenthetical definition is insufficient to resolve an alias.
+        alias = re.compile(r"\(\s*" + re.escape(arm) + r"\s*\)", re.I)
+        if sum(len(alias.findall(line)) for line in payload["evidence"]) > 1:
+            return False
+    # A reference alone is enough. If the claim also lists arm values, require
+    # both full names in that listing, in either order.
+    if candidate["numerator"]:
+        return True
+    claim = payload["claim"]
+    prefix = claim[:_RATIO.search(claim).start()]
+    labels = [re.compile(r"(?<![\w-])" + re.escape(arm) + r"(?![\w-])", re.I) for arm in arms]
+    if _ROLE.search(prefix) or candidate["endpoint"] not in prefix:
+        return True
+    between = prefix.partition(candidate["endpoint"])[2].strip(" ,:;(")
+    return between in ("", "the") or all(label.search(between) for label in labels)
 
 
 def validate(payload, response):
@@ -169,23 +256,22 @@ def validate(payload, response):
         return "unresolved"
     source, candidate = response["source"], response["candidate"]
     if (type(response["supported"]) is not bool or not isinstance(response["reason"], str)
-            or not isinstance(source, dict) or set(source) != {*_FIELDS, "line", "quote", "explicit"}
-            or not isinstance(candidate, dict) or set(candidate) != {*_FIELDS, "explicit"}):
+            or not isinstance(source, dict) or set(source) != _SIDE | {"line", "quote"}
+            or not isinstance(candidate, dict) or set(candidate) != _SIDE):
         return "unresolved"
     line, quote = source["line"], source["quote"]
     if (type(line) is not int or line not in payload["result_lines"]
-            or not _quoted(payload["evidence"][line - 1], quote)
-            or not _explicit(quote, source) or not _explicit(payload["claim"], candidate)):
+            or quote != payload["evidence"][line - 1] or not source["numerator"]
+            or not _bound(quote, source) or not _bound(payload["claim"], candidate)):
         return "unresolved"
     if any(source[k].casefold() != candidate[k].casefold() for k in ("endpoint", "measure", "estimate")):
         return "unresolved"
 
-    def pair(side):
-        return side["numerator"].casefold(), side["reference"].casefold()
-
-    a, b = pair(source), pair(candidate)
-    if a[0] == a[1] or b[0] == b[1]:
+    num, ref = source["numerator"].casefold(), source["reference"].casefold()
+    claimed_num, claimed_ref = candidate["numerator"].casefold(), candidate["reference"].casefold()
+    if (num == ref or claimed_ref not in (num, ref) or not _same_arms(payload, source, candidate)
+            or (claimed_num and {claimed_num, claimed_ref} != {num, ref})):
         return "unresolved"
-    if a == b[::-1] or response["orientation"] == "contradiction":
+    if claimed_ref == num or response["orientation"] == "contradiction":
         return "contradiction"
-    return "match" if a == b and response["orientation"] == "match" else "unresolved"
+    return "match" if response["orientation"] == "match" else "unresolved"

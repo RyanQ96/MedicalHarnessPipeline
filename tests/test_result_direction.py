@@ -49,9 +49,23 @@ def fixture(claim=None, results=None, context=None, reason="Arm order reversed. 
 
 def witness(quote=None, line=1, first="Copper", second="Silver"):
     fields = dict(endpoint="output", measure="ratio", estimate="0.82", numerator=first,
-                  reference=second, explicit=True)
+                  reference=second, basis="ordered", single_result=True)
     return dict(source=dict(fields, line=line, quote=quote or sentence(first, second)),
                 candidate=fields, orientation="match", supported=True, reason="")
+
+
+VALUES = "For output, the rates were 10 in Group Y and 14 in Group X"
+REPORT = VALUES + "; the rate was higher in Group X than in Group Y (rate ratio, 1.4; interval 1.1 to 1.7)."
+
+
+def reference_case(ref):
+    claim = VALUES + f" (rate ratio, 1.4; interval 1.1 to 1.7; {ref} as reference)."
+    common = dict(endpoint="output", measure="rate ratio", estimate="1.4", single_result=True)
+    out = dict(source=dict(common, line=1, quote=REPORT, basis="directional",
+                           numerator="Group X", reference="Group Y"),
+               candidate=dict(common, numerator="", reference=ref, basis="reference"),
+               orientation="match", supported=True, reason="")
+    return fixture(claim, [REPORT]), out
 
 
 def request(f):
@@ -83,6 +97,104 @@ def replay(f, out, *, line=1, decision="add", compatible=True, finish="stop"):
 
 
 class DirectionTest(unittest.TestCase):
+    def test_reference_only_counterfactual(self):
+        good, yes = reference_case("Group Y")
+        inverse, no = reference_case("Group X")
+        self.assertEqual(request(good)[1]["evidence"], request(inverse)[1]["evidence"])
+        self.assertEqual(verdict(good, yes), "match")
+        self.assertEqual(verdict(inverse, no), "contradiction")
+        self.assertEqual(verdict(inverse, yes), "unresolved")  # label occurs, but only in the listing
+        self.assertEqual(len(replay(good, yes)), 4)
+        self.assertEqual(good[1].answer[-1], good[2])
+        old = copy.deepcopy((inverse[1].answer, inverse[1].evidence))
+        self.assertEqual(len(replay(inverse, no)), 2)
+        self.assertEqual((inverse[1].answer, inverse[1].evidence), old)
+
+    def test_values_order_is_irrelevant(self):
+        for listing in ["For output, 14 in Group X and 10 in Group Y", "The endpoint was output"]:
+            good, out = reference_case("Group Y")
+            report = REPORT.replace(VALUES, listing)
+            out["source"]["quote"] = report
+            self.assertEqual(verdict(fixture(good[2]["text"], [report]), out), "match")
+
+    def test_reference_without_repeating_other_arm(self):
+        _, out = reference_case("Group Y")
+        for claim in ["The output rate ratio was 1.4 with Group Y as the reference.",
+                      "The output rate ratio 1.4 (reference: Group Y).",
+                      VALUES + "; rate ratio 1.4, using Group Y as reference."]:
+            self.assertEqual(verdict(fixture(claim, [REPORT]), out), "match", claim)
+
+    def test_forged_fields_on_repeated_mentions(self):
+        for side, edits in [
+                ("source", dict(numerator="Group Y", reference="Group X")),
+                ("source", dict(quote=REPORT.split("; ", 1)[1])),
+                ("source", dict(estimate="1.7")),
+                ("source", dict(basis="ordered")),
+                ("source", dict(single_result=False)),
+                ("candidate", dict(numerator="Group X")),
+                ("candidate", dict(single_result=False)),
+                ("candidate", dict(reference="Group X")),
+                ("candidate", dict(basis="ordered"))]:
+            f, out = reference_case("Group Y")
+            out[side].update(edits)
+            self.assertEqual(verdict(f, out), "unresolved", edits)
+        f, out = reference_case("Group Y")
+        out["source"].update(numerator="X", reference="Y")
+        out["candidate"].update(reference="Y")
+        self.assertEqual(verdict(f, out), "unresolved")
+        f, out = reference_case("Group Y")
+        out["source"].update(numerator="Group Y", reference="Group X")
+        out["candidate"].update(reference="Group X")
+        self.assertEqual(verdict(f, out), "unresolved")
+
+    def test_negation_and_distinct_observations(self):
+        for report in [REPORT.replace("was higher", "was not higher"),
+                       REPORT.replace("the rate was", "the delay was"),
+                       REPORT.replace("the rate was", "for delay the rate was"),
+                       REPORT.replace("Group X than", "Group X extended than"),
+                       REPORT.replace("Group Y (rate", "Group Y alone (rate"),
+                       REPORT.replace("the rate was", "the delay fell; the rate was"),
+                       REPORT.replace("the rate was", "the rate was lower in Group Y than Group X; the rate was"),
+                       REPORT.replace(" (rate ratio", "; delay (rate ratio")]:
+            good, out = reference_case("Group Y")
+            f = fixture(good[2]["text"], [report])
+            self.assertEqual(verdict(f, out), "unresolved")
+            out["source"]["quote"] = report
+            self.assertEqual(verdict(f, out), "unresolved", report)
+        good, out = reference_case("Group Y")
+        for claim in [good[2]["text"].replace("Group Y as", "Group Y extended as"),
+                      good[2]["text"].replace("Group Y as", "not Group Y as"),
+                      good[2]["text"].replace(" (rate ratio", "; delay (rate ratio"),
+                      good[2]["text"].replace("Group X", "Group Z")]:
+            self.assertEqual(verdict(fixture(claim, [REPORT]), out), "unresolved", claim)
+
+    def test_conflicting_alias_definitions(self):
+        f = fixture(sentence("C", "S"), [sentence("C", "S")],
+                    ["Copper (C) and Silver (S) were tested.", "Carbon (C) was also measured."])
+        self.assertEqual(verdict(f, witness(first="C", second="S")), "unresolved")
+
+    def test_ordered_and_directional_routing(self):
+        for claim in [REPORT, "The output ratio for Copper vs. Silver was 0.82.",
+                      "The output ratio was 0.82 for Silver relative to Copper.",
+                      "The output ratio was 0.82 (reference: Silver)."]:
+            self.assertIn("result_lines", request(fixture(claim))[1])
+        f, out = reference_case("Group Y")
+        out["candidate"] = {k: v for k, v in out["source"].items() if k not in ("line", "quote")}
+        self.assertEqual(verdict(fixture(REPORT, [REPORT]), out), "match")
+
+    def test_neutral_listing_uses_original_call(self):
+        for claim in [VALUES + " (rate ratio, 1.4; interval 1.1 to 1.7).",
+                      "Output was 14 vs 10 in Group X vs Group Y (rate ratio 1.4).",
+                      "Output was 14 in Group X compared with 10 in Group Y (rate ratio 1.4).",
+                      "Group X versus Group Y: output rate ratio 1.4.",
+                      "The output rate ratio was 1.4."]:
+            f = fixture(claim, [REPORT])
+            off = copy.deepcopy(f)
+            off[0]["reconsider"]["result_direction"] = False
+            self.assertEqual(request(f), request(off))
+            self.assertEqual(replay(f, dict(supported=True, reason="")),
+                             replay(off, dict(supported=True, reason="")))
+
     def test_payload_and_schema(self):
         f = fixture()
         before = copy.deepcopy(f)
@@ -111,7 +223,7 @@ class DirectionTest(unittest.TestCase):
         self.assertEqual(sum(map(len, data["evidence"])), 7200)
         self.assertEqual(data["result_lines"], [1, 2, 3, 4])
         self.assertEqual(json.loads(json.dumps(schema)), schema)
-        self.assertEqual(verdict(f, witness(claim)), "match")
+        self.assertEqual(verdict(f, witness(lines[0])), "match")
         item = dict(text=claim, result=data["result_lines"], context=[5])
         spans = list(f[1].spans.values())
         self.assertIsNotNone(rc.report_reader.proposal(spans, item))
@@ -148,7 +260,7 @@ class DirectionTest(unittest.TestCase):
         for ref, num, expected in [("Silver", "Copper", "match"), ("Copper", "Silver", "contradiction")]:
             quote = f"With {ref} as the reference, the output ratio for {num} was 0.82."
             out = witness(quote)
-            out["source"].update(numerator=num, reference=ref)
+            out["source"].update(numerator=num, reference=ref, basis="reference")
             self.assertEqual(verdict(fixture(results=[quote]), out), expected)
         for quote, expected in [
                 ("The ratio for output was 0.82 for Copper relative to Silver.", "match"),
@@ -191,7 +303,8 @@ class DirectionTest(unittest.TestCase):
         self.assertEqual(verdict(fixture(results=[sentence(value="0.821")]),
                                  witness(sentence()[:-1])), "unresolved")
         multiple = sentence(endpoint="delay")[:-1] + "; " + sentence()
-        self.assertEqual(verdict(fixture(results=[multiple]), witness()), "match")
+        self.assertEqual(verdict(fixture(results=[multiple]), witness()), "unresolved")
+        self.assertEqual(verdict(fixture(results=[multiple]), witness(multiple)), "unresolved")
 
     def test_another_challenge_cannot_supply_the_cue(self):
         f = fixture(reason="Different setting")
@@ -237,7 +350,7 @@ class DirectionTest(unittest.TestCase):
     def test_malformed_truncated_and_failed_source(self):
         for field, value in [("line", True), ("line", 0), ("line", 3), ("line", -1),
                              ("quote", "invented"), ("quote", "   "), ("endpoint", ""),
-                             ("estimate", "82"), ("numerator", "Cop"), ("explicit", 1)]:
+                             ("estimate", "82"), ("numerator", "Cop"), ("single_result", 1)]:
             out = witness()
             out["source"][field] = value
             self.assertEqual(verdict(fixture(), out), "unresolved")
