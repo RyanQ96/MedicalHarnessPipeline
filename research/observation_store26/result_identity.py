@@ -47,6 +47,27 @@ _SCOPE = (r"(?:extension|extended|sub[- ]?(?:study|cohort|group)|follow[- ]?up|p
           r"version|part|pilot|ancillary|satellite|plus|v\d+)")
 _PREFIX = re.compile(rf"\b{_SCOPE}(?:\s+(?:of|to|for|in))?(?:\s+the)?$", re.I)
 _SUFFIX = re.compile(rf"(?:(?:study|trial|cohort)\s+)?(?:(?i:{_SCOPE}|{_MEASURE})\b|[A-Z0-9])")
+_TRIAL_DESIGN = re.compile(
+    r"\s+(?:(?:randomi[sz]ed|controlled|clinical|multicent(?:er|re)|prospective|"
+    r"double[- ]blind|placebo[- ]controlled|open[- ]label)\s+){0,4}"
+    r"(?:study|trial|cohort)\b", re.I,
+)
+# Only a complete statistical expression disambiguates the letters CI. Keep the
+# original strings intact, including in all edge offsets and alias searches.
+_BOUND = r"[+−-]?(?:\d+(?:\.\d+)?|\.\d+)%?"
+_INTERVAL = re.compile(
+    rf"(?<![\w.])(?:[1-9]\d?(?:\.\d+)?)\s*%\s+(?P<token>CI)\s*[,;:]?\s+"
+    rf"{_BOUND}\s*(?:[{_DASH}]|\bto\b)\s*{_BOUND}(?![\w%]|\.\d)"
+)
+
+
+def _unclassified_labels(text):
+    """Mask only the operator, never another study, in the ambiguity check."""
+    return _INTERVAL.sub(
+        lambda m: m[0].replace(m["token"], "  "), text,
+    )
+
+
 _CONFLICT = re.compile(
     rf"\b(?:[A-Z](?:[A-Z0-9]|[{_DASH}][A-Z0-9])+|[A-Z]\w+\s+(?i:{_STUDY})|"
     rf"(?i:{_SCOPE}|pooled|combined analysis|(?:another|other|two|multiple) (?:study|studies|trials?))|"
@@ -125,7 +146,7 @@ def _study_definition(line, definition):
         return False
     return (re.search(rf"\b{_STUDY}(?: (?:[IVX]+|\d+))?$", value, re.I)
             or re.match(r"(?:Study|Trial) of ", value)
-            or re.match(r"\s+(?:study|trial|cohort)\b", line[end:], re.I))
+            or _TRIAL_DESIGN.match(line[end:]))
 
 
 def propose(node, spans, result_ids, context_ids, text):
@@ -170,7 +191,7 @@ def propose(node, spans, result_ids, context_ids, text):
             line = line[:match.start()] + "|" + line[match.end():]
         remaining.append(line)
     rest = "|".join(remaining)
-    if match[0] in rest or _CONFLICT.search(rest):
+    if match[0] in rest or _CONFLICT.search(_unclassified_labels(rest)):
         return []
     if any(d.name["text"] in rest and _study_definition(lines[d.name["sid"]], d)
            for d in definitions):

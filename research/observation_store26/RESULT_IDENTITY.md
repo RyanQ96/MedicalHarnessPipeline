@@ -77,6 +77,19 @@ pairs in the supplied index. A literal mention may still be background, or
 refer to a different analysis, group, time or outcome. All factual support
 and attribution require separate review.
 
+## S42b · Design cues and typed interval notation
+
+A bounded sequence of design adjectives between a printed parenthetical abbreviation
+and `study`, `cohort` or `trial` can now signal a study. It does not authorize
+scope modifiers. In the competing-label check only, a `CI` operator inside a
+percentage plus two numeric bounds is masked. A bare or incompletely qualified
+uppercase token is not excused. The original string, positions, symbols, duplicate
+and conflicting definitions, and result-alias lookup are unchanged. Neither the
+range nor any observation is clinically validated by this lexical test. In
+particular a reference to an original study is not proof that later follow-up
+measurements describe its original treatment period. The new tests are neutral
+notation checks, not independent clinical evidence.
+
 ## Synthetic check
 
 From this directory run `python3 -B -S -E -s -m unittest test_result_identity.py`.
