@@ -17,12 +17,13 @@ META = re.compile(r"\b(?:provided|available|retrieved|supplied|given) (?:studies
 CARD_MARK = re.compile(r"\s*[\[(](?:cards?\s*:?\s*)?(?:P\d+\.F\d+[,;\s]*)+[\])]", re.I)
 
 
-def _repair_evidence(claim, ev, ctx, units):
+def _repair_evidence(claim, ev, ctx, units, title=""):
     """Add the sentences that contain the claim's numbers when the cited ones lack them.
 
-    Keeps the reader's own evidence (it usually holds the result) and appends covering sentences.
+    Keeps the reader's own evidence (it usually holds the result) and appends covering sentences. Numbers printed
+    in the paper title count as found: every exported excerpt starts with the title.
     Returns (evidence, context, remaining_unfound_numbers, repaired_flag)."""
-    flagged = unsupported_numbers(claim, " ".join(units[s]["text"] for s in ev + ctx))
+    flagged = unsupported_numbers(claim, " ".join([title or ""] + [units[s]["text"] for s in ev + ctx]))
     if not flagged:
         return ev, ctx, [], False
     remaining, chosen = set(flagged), []
@@ -210,8 +211,11 @@ _NAME_CONNECTORS = {"and", "of", "the", "in", "for", "on", "with", "to", "a", "t
 def _name_shaped(n):
     """True for strings a paper would print as a study's name: every word is an acronym, a capitalized word or a
     number (connectors such as 'trial' or 'of' allowed). Descriptive phrases that merely contain a gene or
-    acronym ('AC3 knockout mice', '2008 CRISPR1 comparison') are not names."""
+    acronym ('AC3 knockout mice', '2008 CRISPR1 comparison') are not names, nor are the planner's year-led stand-ins
+    ('2022 Aldh1l1-CreERT2 study'): trial names end with a year ('IFM 2009') but do not start with one."""
     words = [w for w in re.sub(r"\([^)]*\)", " ", n).replace(",", " ").split() if re.search(r"\w", w)]
+    if words and re.fullmatch(r"(?:19|20)\d{2}", words[0]):
+        return False
     return bool(words) and all(re.search(r"[A-Z0-9]", w) or w.lower() in _NAME_CONNECTORS for w in words)
 
 
@@ -233,22 +237,42 @@ def _study_names(plan, cards=None):
 _NAME_STOP = {"rct", "hr", "ci", "or", "rr", "covid 19", "sars cov 2", "hiv", "usa", "uk", "fda", "nct"}
 
 
+_GUARD_GENERIC = {"the", "trial", "trials", "study", "studies", "cohort", "cohorts", "program", "programme", "registry",
+                  "investigators", "group"}
+
+
+def _core_name(n):
+    """'ION-2 trial' -> 'ION-2', 'the STRENGTH trial' -> 'STRENGTH', 'OPERA trials' -> 'OPERA': papers print the name,
+    not the planner's generic wrapper words."""
+    words = re.sub(r"\([^)]*\)", " ", n).split()
+    while words and words[0].lower().strip(",.;:") in _GUARD_GENERIC:
+        words.pop(0)
+    while words and words[-1].lower().strip(",.;:") in _GUARD_GENERIC:
+        words.pop()
+    return " ".join(words)
+
+
+def _mentions(text, name):
+    """The sentence names the study: normalized phrase match, and all-caps words in the name appear in capitals
+    ('STRENGTH' the trial, not 'muscle strength')."""
+    if f" {_norm_id(name)} " not in f" {_norm_id(text)} ":
+        return False
+    caps = [w for w in re.findall(r"[A-Za-z]+", name) if len(w) >= 2 and w.isupper()]
+    return all(re.search(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", text) for w in caps)
+
+
 def _named_mismatch(text, cids, cards_by_id, packets_by_key, names):
-    """Study names the sentence mentions that none of its cited papers reports in its card label, title or packet."""
-    sent = " " + re.sub(r"[^a-z0-9]+", " ", text.lower()) + " "
+    """Study names the sentence mentions that none of its cited papers reports in its card label, title, collective
+    author ('RE-COVER Study Group', as in label validation) or packet. Both sides use _mentions, so 'muscle strength'
+    neither names nor reports the STRENGTH trial."""
     blobs = []
     for cid in cids:
         c = cards_by_id.get(cid) or {}
         pk = packets_by_key.get(c.get("paper_key")) or {}
-        blob = " ".join([(c.get("study") or {}).get("label") or "", c.get("title") or "", pk.get("title") or ""] +
-                        [u["text"] for u in pk.get("units", [])])
-        blobs.append(" " + re.sub(r"[^a-z0-9]+", " ", blob.lower()) + " ")
-    bad = []
-    for n in names:
-        nn = " " + re.sub(r"[^a-z0-9]+", " ", n.lower()).strip() + " "
-        if nn in sent and blobs and not any(nn in b for b in blobs):
-            bad.append(n)
-    return bad
+        blobs.append(" ".join([(c.get("study") or {}).get("label") or "", c.get("title") or "", pk.get("title") or ""] +
+                              [a for a in pk.get("authors") or [] if not _person_author(a)] +
+                              [u["text"] for u in pk.get("units", [])]))
+    return [n for n in names if blobs and _mentions(text, n) and not any(_mentions(b, n) for b in blobs)]
 
 
 def _primary_score(doc, ncts, earliest):
@@ -285,7 +309,8 @@ _DESIGN_SHORT = {"randomized controlled trial": "RCT", "meta-analysis": "meta-an
 
 
 _ACRO = re.compile(r"\b[A-Za-z]*(?:[A-Z][A-Za-z]*[A-Z0-9]|[A-Z][0-9])[A-Za-z0-9]*(?:-[A-Za-z0-9]+)*\b")
-_ACRO_STOP = {"RCT", "RCTS", "NEJM", "JAMA", "BMJ", "USA", "HIV", "COVID", "SARS", "MRI", "ICU", "DNA", "RNA", "IPD",
+_ACRO_STOP = {"ITC", "NMA", "MAIC", "STC", "MITT", "ITT", "IPDMA", "RWE", "RWD", "HRQOL", "QOL", "ICER", "QALY", "SLR",
+              "RCT", "RCTS", "NEJM", "JAMA", "BMJ", "USA", "HIV", "COVID", "SARS", "MRI", "ICU", "DNA", "RNA", "IPD",
               "OLE", "LTE", "QSP", "BMI", "CVD", "CHD", "GI", "UK", "US", "EU", "WHO", "FDA", "NIH"}
 
 
@@ -301,7 +326,7 @@ def _label_chunks(label, surnames=()):
         phrase = " ".join(words).strip()
         toks = [t for t in _ACRO.findall(part) if len(t) >= 3 and t.upper() not in _ACRO_STOP
                 and not re.fullmatch(r"(?:19|20)\d{2}", t) and t.lower() not in sur
-                and not re.fullmatch(r"Ma?c[A-Z][a-z]+", t)]
+                and not re.fullmatch(r"Ma?c[A-Z][a-z]+", t) and not re.fullmatch(r"[IVXL]+", t)]
         out.append((part, phrase, toks))
     return out
 
@@ -331,15 +356,16 @@ def _validate_label(study, pk, question_names):
     label = study.get("label") or ""
     authors = pk.get("authors") or []
     collective = [a for a in authors if not _person_author(a)]  # 'EARLY-AF Investigators', 'FREEDOM Trial'
-    text = f" {_norm_id(' '.join([pk.get('title') or ''] + [u['text'] for u in pk['units']] + collective))} "
-    qtext = " ".join(f" {q} " for q in question_names)
+    # letter/digit runs compared apart: label 'EORTC1325' is printed as '(EORTC) 1325', 'CheckMate067' as 'CheckMate 067'
+    text = f" {_key_norm(' '.join([pk.get('title') or ''] + [u['text'] for u in pk['units']] + collective))} "
+    qtext = " ".join(f" {_split_num(q)} " for q in question_names)
     surnames = [a.split()[0] for a in authors if _person_author(a)]
     chunks = _label_chunks(label, surnames)
     au = (pk.get("authors") or [""])[0].split()
     author_year = " ".join(x for x in [au[0] if au else "", str(pk.get("year") or "")] if x)
     bad, good_names, kept = [], [], []
     for i, (part, phrase, toks) in enumerate(chunks):
-        fails = [t for t in toks if f" {_norm_id(t)} " not in text and f" {_norm_id(t)} " not in qtext]
+        fails = [t for t in toks if f" {_key_norm(t)} " not in text and f" {_key_norm(t)} " not in qtext]
         if fails:
             bad.append(phrase or part.strip())
             continue
@@ -354,29 +380,21 @@ def _validate_label(study, pk, question_names):
         study = dict(study, label=head + (f" ({'; '.join(extra)})" if extra else ""))
     ident = None
     for part, tok in good_names:  # the label head (the paper's own study) first, then parenthetical parts
-        lead = (re.match(r"[A-Za-z]+", tok) or re.match(r".*", tok)).group()
-        # a short all-caps word that is also English ('CLEAR', 'HELP', 'STOP') must appear in capitals
-        case = re.compile(rf"(?<![A-Za-z0-9]){re.escape(lead)}(?![a-z])") if (lead.isupper() and len(lead) <= 6 and lead == tok.split("-")[0]) else None
-        part_toks = {t for t in _split_num(_norm_id(part)).split()
-                     if t not in _GENERIC_LABEL and not re.fullmatch(r"(?:19|20)\d{2}", t)}
-        for key in _name_keys(part, tok):
-            hits = [u for u in pk["units"] if f" {key} " in f" {_split_num(_norm_id(u['text']))} "
-                    and (case is None or case.search(u["text"]))]
-            if hits:
-                hits.sort(key=lambda u: (0 if _REGISTRY_ID.search(u["text"]) else 1, 0 if u.get("src") == "abstract" else 1,
-                                         -len(part_toks & set(_split_num(_norm_id(u["text"])).split())),  # 'HELP OLE'
-                                         len(u["text"])))
-                ident = hits[0]["id"]
-                break
+        ident = _identity_unit(pk["units"], part, tok, label)
         if ident:
             break
     return study, bad, ident, author_year
 
 
-_REGISTRY_ID = re.compile(r"NCT\d{8}|ISRCTN\d+|ACTRN\d+|ChiCTR|EudraCT|UMIN\d+|DRKS\d+|jRCT|CTRI/|clinicaltrials\.gov", re.I)
-
-
-_NUMLIKE = re.compile(r"^(?:\d+(?:[:\-.]\d+)*[A-Z]?|[IVX]{1,4}|[A-Z]-?\d+[A-Z]?)$")  # 4:4, 084-01, 76K, II, S0777, B-31
+_NUMLIKE = re.compile(r"^(?:\d+(?:[:\-.]\d+)*[A-Z]{0,3}|[IVX]{1,4}|[A-Z]-?\d+[A-Z]?)$")  # 4:4, 084-01, 76K, 9LA, II, S0777
+_KEY_SKIP = _GENERIC_LABEL | {"study", "studies", "trials", "analysis", "subgroup", "update", "extension", "protocol",
+                              "post", "hoc", "secondary", "pooled", "report", "substudy", "sub-study", "follow-up"}
+_CONT_OK = {"clinicaltrials.gov", "trial", "trials", "study", "studies", "investigators", "group", "program", "programme",
+            "registry", "phase", "cohort", "and", "or"}
+_REG_TOK = re.compile(r"^(?:nct|isrctn|actrn|chictr|eudract|umin|drks|jrct|ctri|clinicaltrials)$")
+_REG_PHRASE = re.compile(r"\s*\(?\s*(?:Current Controlled Trials|(?:[A-Z][a-z]+\s+){0,3}(?:Clinical\s+)?Trials?\s+Regist\w*"
+                         r"|(?:[A-Z][a-z]+\s+){0,2}Registry\b|ClinicalTrials\.gov|ISRCTN|NCT\d|ACTRN|ChiCTR|EudraCT|UMIN|DRKS"
+                         r"|jRCT|CTRI)")  # 'LEAP Current Controlled Trials number', 'LoDoCo2 Australian New Zealand Clinical ...' 
 
 
 def _split_num(s):
@@ -384,28 +402,152 @@ def _split_num(s):
     return re.sub(r"(?<=\d)(?=[a-z])|(?<=[a-z])(?=\d)", " ", s)
 
 
+def _key_norm(s):
+    return _split_num(_norm_id(s))
+
+
 def _name_keys(part, tok):
-    """Normalized study-name keys to look for, most specific first: the acronym plus the number-like tokens that
-    follow it in the label ('TEMPO 4:4' -> 'tempo 4 4', 'HPTN 084-01' -> 'hptn 084 01', 'ACCENT II', 'SWOG S0777',
-    'CheckMate 76K'). Words ('Japanese subgroup', 'CABG', 'Pivotal') and durations ('5-year', '12m') are not part
-    of the key; 'VOYAGE 1/2' keys on 'voyage 1'; a list comma ends the key ('ASTERIA I, II'). A trailing year is tried
-    with and without ('IFM 2009' is a name, 'KEYNOTE-716 2022' is a label year). Matching the number keeps a sibling
-    trial ('TEMPO 3:4') or a funder line ('HPTN Leadership') out."""
+    """Study-name keys from the label part, most specific first, and whether the name carries a number.
+    word key: the acronym plus following name tokens ('CLEAR Outcomes', 'ACT HIV', 'TEMPO 4:4', 'HPTN 084-01',
+    'CheckMate 9LA'), stopping at lowercase, generic or design words, years and list commas; 'VOYAGE 1/2' and
+    'OPERA I/II' give one key per number. number key: the acronym plus number tokens only ('IMpassion031' for
+    'IMpassion031 Japanese subgroup', 'REDUCE-IT' for 'REDUCE-IT CABG')."""
     words = part.split()
     idx = next((i for i, w in enumerate(words) if w.strip("()[],;.") == tok), None)
-    key = [tok]
-    for w in words[idx + 1:] if idx is not None else []:
-        c = w.strip("()[];.").rstrip(",").split("/")[0]
-        if not c or not _NUMLIKE.match(c):
+    word, nums, has_num, alts = [tok], [tok], False, []
+    listed = idx is not None and re.search(r"[,;]$", words[idx].rstrip(")]"))  # 'ZOE-50, ZOE-70, and ZOE-HSCT'
+    for j, w in enumerate(words[idx + 1:] if idx is not None and not listed else []):
+        c = w.strip("()[];.").rstrip(",")
+        parts = c.split("/")
+        if not c or c.lower() in _KEY_SKIP or (re.fullmatch(r"(?:19|20)\d{2}", c) and j > 0):
             break
-        key.append(c)
-        if w.rstrip(")]").endswith(",") or "/" in w:
+        if re.match(r"\d", c) and not all(_NUMLIKE.match(x) for x in parts if x):
+            break  # durations such as '5-year' or '12m'
+        if not re.match(r"[0-9A-Z]", c):
             break
-    keys = [_split_num(_norm_id(" ".join(key)))]
-    while len(key) > 1 and re.fullmatch(r"(?:19|20)\d{2}", key[-1]):
-        key = key[:-1]
-        keys.append(_split_num(_norm_id(" ".join(key))))
-    return keys
+        if re.fullmatch(r"(?:19|20)\d{2}", c):  # 'IFM 2009' is a name, 'INMARK 2019' a label year: try both
+            alts = [" ".join(word + [c])]
+            break
+        if len(parts) > 1 and all(_NUMLIKE.match(x) for x in parts if x):
+            alts = [" ".join(word + [x]) for x in parts if x]
+            nums_alts = [" ".join(nums + [x]) for x in parts if x]
+            has_num = True
+            word = None
+            break
+        word.append(parts[0])
+        if _NUMLIKE.match(parts[0]) and nums is not None and len(nums) == len(word) - 1:
+            nums.append(parts[0])
+            has_num = True
+        if w.rstrip(")]").endswith(","):
+            break
+    keys = []
+    if word is None:
+        keys = alts + nums_alts
+    else:
+        keys = alts + [" ".join(word), " ".join(nums)]
+    out = []
+    for k in keys:
+        k = _key_norm(k)
+        if k and k not in out:
+            out.append(k)
+    return out, has_num
+
+
+def _strip_parens(t):
+    """Remove (nested) parenthetical and bracketed groups: 'OPG-deficient (OPG(-/-)) mice' -> 'OPG-deficient  mice'."""
+    prev = None
+    while prev != t:
+        prev, t = t, re.sub(r"\([^()]*\)|\[[^\[\]]*\]", " ", t)
+    return t
+
+
+def _after_parens(r):
+    """Text after any parenthetical groups that open right at the start of r: ' (Semaglutide ...) trial' -> ' trial'."""
+    while True:
+        m = re.match(r"\s*[(\[]", r)
+        if not m:
+            return r
+        depth, i = 0, m.end() - 1
+        while i < len(r):
+            depth += r[i] in "(["
+            depth -= r[i] in ")]"
+            if depth == 0:
+                break
+            i += 1
+        r = r[i + 1:]
+
+
+_CONT_DESC = {"japanese", "chinese", "korean", "asian", "european", "american", "african", "indian", "taiwanese",
+              "os", "pfs", "dfs", "efs", "rfs", "orr", "dor", "ttp", "mrd", "hr", "ci", "pp", "pk", "pd", "pro", "pros",
+              "data", "results", "population", "cohort", "cohorts", "participants", "patients"}
+
+
+def _name_hit(text, key, part, case_lead=None, siblings=False):
+    """Some occurrence of the normalized key in the text such that the first word is printed in capitals when
+    case_lead is set ('BENEFIT', not 'benefit'); and, with siblings=True (a bare acronym), the name is not part of
+    a different study's name: the next adjacent word (after any parenthetical expansion) is a lowercase word, a
+    number, a label word, a generic word or a registry phrase, not another name word ('CLEAR Harmony', 'CLEAR (...)
+    Harmony', 'SELECT-LIFE', 'SYMPLICITY HTN-3'), and the previous adjacent word is not an all-caps word ('LAST
+    ACT'; 'phase III' and stop acronyms excepted). Non-bare keys may also match with parentheticals removed
+    ('TEMPO (...) 3:4')."""
+    k = key.split()
+    label_toks = set(_key_norm(part).split())
+    for t in ((text,) if siblings else (text, _strip_parens(text))):
+        toks = list(re.finditer(r"[A-Za-z]+|\d+", t))
+        low = [m.group().lower() for m in toks]
+        for i in range(len(toks) - len(k) + 1):
+            if low[i:i + len(k)] != k or (case_lead and toks[i].group() != case_lead):
+                continue
+            if not siblings:
+                return True
+            rest = _after_parens(t[toks[i + len(k) - 1].end():])
+            m = re.match(r"[ \t\-]*([A-Za-z]+|\d+)", rest)
+            if m:
+                nx = m.group(1)
+                if (re.match(r"[A-Z]", nx) and nx.lower() not in label_toks and nx.lower() not in _CONT_OK
+                        and nx.lower() not in _CONT_DESC and nx.upper() not in _ACRO_STOP
+                        and not re.fullmatch(r"[IVX]{1,4}", nx) and not _REG_PHRASE.match(rest)):
+                    continue
+            if i > 0 and re.fullmatch(r"[ \t\-]*", t[toks[i - 1].end():toks[i].start()]):
+                pv = toks[i - 1].group()
+                if (len(pv) >= 2 and pv.isalpha() and pv.isupper() and pv.lower() not in label_toks
+                        and pv.lower() not in _CONT_OK and not re.fullmatch(r"[IVXLC]+", pv) and pv not in _ACRO_STOP):
+                    continue
+            return True
+    return False
+
+
+def _identity_unit(units, part, tok, label=""):
+    """The packet unit that prints the label's study name (see _name_keys), preferring a line where a registry id
+    follows the name, then abstract units, then units sharing more label words, then shorter ones. Words anywhere in
+    the label (e.g. its '(Japanese subpopulation)' part) never mark a sibling name."""
+    tok = next((w.strip("()[],;.") for w in part.split()
+                if re.search(rf"-{re.escape(tok)}(?:-|$)", w.strip("()[],;."))), tok)  # 'VTE' of 'Hokusai-VTE'
+    lead = (re.match(r"[A-Za-z]+", tok) or re.match(r".*", tok)).group()
+    keys, has_num = _name_keys(part, tok)
+    bare = _key_norm(tok)
+    part_toks = {t for t in _key_norm(part).split() if t not in _GENERIC_LABEL and not re.fullmatch(r"(?:19|20)\d{2}", t)}
+
+    def near_registry(u, key):
+        k = key.split()
+        for t in (u["text"], re.sub(r"\[[^\[\]]*\]", " ", u["text"]), _strip_parens(u["text"])):
+            toks = _key_norm(t).split()
+            for i in range(len(toks) - len(k) + 1):
+                if toks[i:i + len(k)] == k and any(_REG_TOK.match(x) for x in toks[i + len(k):i + len(k) + 12]):
+                    return True
+        return False
+
+    for key in keys:
+        is_bare = key == bare
+        if is_bare and has_num:
+            continue  # a numbered name never falls back to its bare acronym (TEMPO 4:4 vs TEMPO 3:4)
+        case_lead = lead if (len(key.split()) == 1 and lead.isupper() and len(lead) >= 2) else None
+        hits = [u for u in units if _name_hit(u["text"], key, f"{part} {label}", case_lead, siblings=is_bare)]
+        if hits:
+            hits.sort(key=lambda u: (0 if near_registry(u, key) else 1, 0 if u.get("src") == "abstract" else 1,
+                                     -len(part_toks & set(_key_norm(u["text"]).split())), len(u["text"])))
+            return hits[0]["id"]
+    return None
 
 
 class Pipeline:
@@ -582,7 +724,7 @@ class Pipeline:
             claim = f["claim"].strip()
             for n in bad_names:  # a study name the paper never prints must not travel with its results
                 claim = re.sub(re.escape(n), author_year or "this study", claim, flags=re.I)
-            ev, ctx, unfound, repaired = _repair_evidence(claim, ev, ctx, units)
+            ev, ctx, unfound, repaired = _repair_evidence(claim, ev, ctx, units, pk.get("title") or "")
             if ident and ident not in ev and ident not in ctx:
                 ctx = ctx + [ident]  # the unit that names the study travels with every card (verify + export)
             cards.append(dict(id=f"P{idx}.F{j}", paper_key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], year=pk["year"],
@@ -745,7 +887,8 @@ class Pipeline:
             mark("verify", t)
             tr["verify"] = verdicts
             final, pending = [], []
-            names = _study_names(plan) | {n for c in cards for n in _label_names((c.get("study") or {}).get("label"))}
+            names = ({c for n in _study_names(plan) for c in [_core_name(n)] if len(_norm_id(c)) >= 3}
+                     | {n for c in cards for n in _label_names((c.get("study") or {}).get("label"))})
             for s, v in zip(draft, verdicts):
                 rev = (v.get("revised") or "").strip()
                 ev_text = " ".join(self._excerpt_block(cards_by_id[c], packets_by_key) for c in s["cards"])
@@ -797,7 +940,8 @@ class Pipeline:
         if self.cfg.get("identity_guard", True) and final:
             # a sentence that names a study none of its cited papers reports (label, title or packet text) binds
             # another study's result to that name: drop it (deterministic; the reader's own labels stay intact)
-            names = {n for n in _study_names(plan, cards) if _name_shaped(n)}  # 'AC3 knockout mice' is not a name
+            names = {c for n in _study_names(plan, cards) if _name_shaped(n)  # 'AC3 knockout mice' is not a name
+                     for c in [_core_name(n)] if len(_norm_id(c)) >= 3}
             kept = []
             for s in final:
                 bad = _named_mismatch(s["text"], s["cards"], cards_by_id, packets_by_key, names)

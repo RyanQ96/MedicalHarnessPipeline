@@ -1,5 +1,6 @@
-"""Regression tests for the v2.1f fixes (no model, no index): collective authors in label validation, the identity
-guard's name filter, evidence repair that keeps the reader's own ids, and claim-side number matching."""
+"""Regression tests for the v2.1f-h fixes (no model, no index): collective authors in label validation, the identity
+guard's name filter, evidence repair that keeps the reader's own ids, the identity-unit picker, and claim-side number
+matching."""
 import unittest
 
 from spark2 import pipeline as P
@@ -51,7 +52,8 @@ class IdentityGuardNameTests(unittest.TestCase):
                   "phase 3 KEYNOTE-189 trial", "COMPASS (rivaroxaban)", "CheckMate 067", "Look AHEAD"]:
             self.assertTrue(P._name_shaped(n), n)
         for n in ["AC3 knockout mice", "CNGB1 knockout mice", "2008 CRISPR1 comparison", "conditional Atoh1 mutants",
-                  "2018 stage III pembrolizumab report", "2021 PTBP1 knockdown study", "BRCA1 carriers"]:
+                  "2018 stage III pembrolizumab report", "2021 PTBP1 knockdown study", "BRCA1 carriers",
+                  "2022 Aldh1l1-CreERT2 study"]:
             self.assertFalse(P._name_shaped(n), n)
 
     def test_guard_names_skip_descriptive_entities_but_keep_name_does_not(self):
@@ -143,6 +145,158 @@ class ClaimNumberTests(unittest.TestCase):
     def test_default_numbers_keep_parts_for_evidence(self):
         self.assertEqual(numbers("One hundred fifty"), {"1", "100", "50", "150"})
         self.assertEqual(numbers("One hundred fifty", parts=False), {"150"})
+
+
+class V21hIdentityPickerTests(unittest.TestCase):
+    def _ident(self, units, label, authors=("Smith A",), title="A trial."):
+        return P._validate_label(dict(label=label), _packet(units, list(authors), title=title), {"q"})[2]
+
+    def test_word_key_separates_named_siblings(self):
+        self.assertEqual(self._ident(["CLEAR Harmony showed LDL lowering.",
+                                      "The CLEAR Outcomes trial (NCT02993406) enrolled 13970 patients."],
+                                     "CLEAR Outcomes (Nissen 2023)"), "S2")
+        self.assertIsNone(self._ident(["CLEAR Harmony showed LDL lowering."], "CLEAR Outcomes (Nissen 2023)"))
+        self.assertEqual(self._ident(["JAVELIN Renal 101 showed benefit.",
+                                      "In JAVELIN Bladder 100, avelumab maintenance prolonged survival."],
+                                     "JAVELIN Bladder 100 (Powles 2020)"), "S2")
+
+    def test_numbered_name_never_falls_back_to_bare_acronym(self):
+        self.assertEqual(self._ident(["CheckMate 227 enrolled patients.",
+                                      "CheckMate 9LA (NCT03215706) was a randomized trial."],
+                                     "CheckMate 9LA (Paz-Ares 2021)"), "S2")
+        self.assertIsNone(self._ident(["CheckMate 227 enrolled patients."], "CheckMate 9LA (Paz-Ares 2021)"))
+
+    def test_adjacent_name_tokens_mark_a_different_study(self):
+        self.assertIsNone(self._ident(["The LAST ACT trial was stopped early."], "ACT HIV trial"))
+        self.assertIsNone(self._ident(["In SELECT-LIFE, weight fell."], "SELECT trial"))
+        self.assertEqual(self._ident(["The ACT HIV trial (NCT04315948) evaluated remdesivir."], "ACT HIV trial"), "S1")
+
+    def test_expansion_parentheticals_are_bridged(self):
+        self.assertEqual(self._ident(["TEMPO (Tolvaptan Efficacy and Safety in Management of ADPKD and Its Outcomes) 3:4 "
+                                      "was a 3-year trial."], "TEMPO 3:4 trial"), "S1")
+        self.assertEqual(self._ident(["CALGB (Alliance) 100104 randomized patients to lenalidomide maintenance."],
+                                     "CALGB 100104 (McCarthy 2012)"), "S1")
+        self.assertEqual(self._ident(["OPERA (ocrelizumab vs interferon) I and OPERA II were identical trials."],
+                                     "Hauser 2017 (OPERA I/II)"), "S1")
+        self.assertEqual(self._ident(["The SELECT (Semaglutide Effects on Cardiovascular Outcomes) trial enrolled 17604 "
+                                      "adults."], "SELECT trial"), "S1")
+
+    def test_design_abbreviation_is_not_a_study_name(self):
+        units = ["Matching-adjusted indirect comparison of adjuvant therapies.",
+                 "CheckMate 238 (NCT02388906) compared nivolumab with ipilimumab."]
+        study, bad, ident, _ = P._validate_label(dict(label="Weber 2018 ITC (CheckMate 238)"),
+                                                 _packet(units, ["Weber J"]), {"q"})
+        self.assertEqual(bad, [])
+        self.assertEqual(ident, "S2")
+
+    def test_phase_numeral_and_registry_phrases_do_not_mark_siblings(self):
+        self.assertEqual(self._ident(["In the phase III KEYNOTE-189 study (NCT02578680), pembrolizumab improved OS."],
+                                     "Rodriguez-Abreu 2021 (KEYNOTE-189 final analysis)"), "S1")
+        self.assertEqual(self._ident(["(Funded by ZonMw and others; LEAP Current Controlled Trials number, ISRCTN30518857.)"],
+                                     "LEAP trial (Verschuur 2019)"), "S1")
+        self.assertEqual(self._ident(["Trial Registration: ClinicalTrials.gov Identifiers: OPERA I (NCT01247324) and "
+                                      "OPERA II (NCT01412333)."], "Kappos 2020 pooled OPERA analysis"), "S1")
+
+    def test_spelling_variants_of_the_name(self):
+        self.assertEqual(self._ident(["Patients with VTE were included.", "The Hokusai-VTE trial is registered with "
+                                      "ClinicalTrials.gov, number NCT00986154."],
+                                     "Brekelmans 2016 post-hoc analysis of Hokusai-VTE"), "S2")
+        self.assertIsNone(self._ident(["The Hokusai VTE Cancer trial enrolled patients."], "Hokusai-VTE 2013 RCT"))
+        self.assertEqual(self._ident(["The European Organization for Research and Treatment of Cancer (EORTC) "
+                                      "1325/KEYNOTE-054 trial evaluated pembrolizumab."],
+                                     "Eggermont 2019 (EORTC1325/KEYNOTE-054)"), "S1")
+        self.assertEqual(self._ident(["The LEAP-study will provide insights into early levodopa."],
+                                     "LEAP protocol (Verschuur 2015)"), "S1")
+
+    def test_label_words_and_descriptors_are_not_sibling_names(self):
+        self.assertEqual(self._ident(["In the randomised Phase 3 IMpassion130 trial, atezolizumab plus nab-paclitaxel in "
+                                      "902 patients improved survival.",
+                                      "This study assessed atezo + nab-P in the IMpassion130 Japanese subpopulation."],
+                                     "Iwata 2019 subgroup analysis of IMpassion130 (Japanese subpopulation)"), "S2")
+        self.assertEqual(self._ident(["The extrapolation using ZUMA-7 OS data provided lower margins."],
+                                     "Perales 2025 review (ZUMA-7 secondary analysis)"), "S1")
+
+    def test_registry_line_preferred_across_list_commas_and_brackets(self):
+        self.assertEqual(self._ident(["About 12.3% of patients in the ZOE-50, ZOE-70, and ZOE-HSCT studies developed PHN.",
+                                      "ZOE-50 (NCT01165177), ZOE-70 (NCT01165229), and ZOE-HSCT (NCT01610414) were "
+                                      "phase III studies."], "Curran 2022 post hoc analysis of ZOE-50, ZOE-70, and ZOE-HSCT"),
+                         "S2")
+        self.assertEqual(self._ident(["In this prespecified analysis of DELIVER (Dapagliflozin Evaluation to Improve the "
+                                      "Lives of Patients With Preserved Ejection Fraction Heart Failure), we examined outcomes.",
+                                      "(DELIVER [Dapagliflozin Evaluation to Improve the Lives of Patients With Preserved "
+                                      "Ejection Fraction Heart Failure]; NCT03619213)."],
+                                     "Vaduganathan 2022 (DELIVER prespecified analysis)"), "S2")
+
+    def test_all_caps_name_is_case_sensitive(self):
+        self.assertIsNone(self._ident(["The benefit of belatacept was durable."], "BENEFIT trial"))
+        self.assertEqual(self._ident(["The benefit was durable.", "In BENEFIT, belatacept preserved GFR."],
+                                     "BENEFIT trial"), "S2")
+
+
+class V21hGuardTests(unittest.TestCase):
+    def _mismatch(self, text, unit_text, names, label="Smith 2014 RCT"):
+        cards = {"P1.F1": dict(paper_key="k1", study=dict(label=label), title="")}
+        packets = {"k1": dict(title="Results of a randomized trial.", units=[dict(text=unit_text)])}
+        return P._named_mismatch(text, ["P1.F1"], cards, packets, names)
+
+    def test_core_name_strips_generic_wrappers(self):
+        self.assertEqual(P._core_name("ION-2 trial"), "ION-2")
+        self.assertEqual(P._core_name("the STRENGTH trial"), "STRENGTH")
+        self.assertEqual(P._core_name("OPERA trials"), "OPERA")
+        self.assertEqual(P._core_name("HORIZON-PFT trial (zoledronic acid)"), "HORIZON-PFT")
+
+    def test_paper_printing_the_core_name_is_not_a_mismatch(self):
+        names = {P._core_name("ION-2 trial")}
+        self.assertEqual(self._mismatch("In the ION-2 trial, SVR12 was 94%.", "In ION-2, 440 patients were randomized.",
+                                        names), [])
+        self.assertEqual(self._mismatch("In the ION-2 trial, SVR12 was 94%.", "In ION-3, 647 patients were randomized.",
+                                        names), ["ION-2"])
+
+    def test_collective_author_reports_the_name(self):
+        cards = {"P1.F1": dict(paper_key="k1", study=dict(label="Schulman 2009 trial"), title="")}
+        packets = {"k1": dict(title="Dabigatran versus warfarin in the treatment of acute venous thromboembolism.",
+                              authors=["Schulman S", "Kearon C", "RE-COVER Study Group"],
+                              units=[dict(text="Dabigatran was noninferior to warfarin.")])}
+        self.assertEqual(P._named_mismatch("In RE-COVER, dabigatran was noninferior to warfarin.", ["P1.F1"], cards,
+                                           packets, {"RE-COVER"}), [])
+
+    def test_lowercase_word_is_not_the_trial(self):
+        names = {P._core_name("STRENGTH trial")}
+        self.assertEqual(self._mismatch("Omega-3 did not improve muscle strength.", "Grip strength was measured.", names),
+                         [])
+        self.assertEqual(self._mismatch("In the STRENGTH trial, omega-3 did not reduce events.",
+                                        "Grip strength was measured.", names), ["STRENGTH"])
+
+
+class V21hRepairAndNumberTests(unittest.TestCase):
+    def test_title_numbers_count_as_found(self):
+        units = {"S1": dict(text="Patients received the drug."), "S2": dict(text="Outcomes improved.")}
+        claim = "At 52 weeks, outcomes improved."
+        self.assertEqual(P._repair_evidence(claim, ["S2"], [], units)[2], ["52"])
+        ev, ctx, unfound, repaired = P._repair_evidence(claim, ["S2"], [], units,
+                                                        title="Anifrolumab in active SLE: 52-week results")
+        self.assertEqual((ev, ctx, unfound, repaired), (["S2"], [], [], False))
+
+    def test_compound_splits_at_and(self):
+        self.assertEqual(unsupported_numbers("Fifty-one and 58 patients responded", "51 and 58 patients responded"), [])
+        self.assertEqual(numbers("Fifty-one and 58", parts=False), {"51", "58"})
+        self.assertEqual(numbers("six and twelve months", parts=False), {"6", "12"})
+        self.assertEqual(numbers("one hundred and fifty", parts=False), {"150"})
+        self.assertEqual(numbers("nineteen hundred and eighty-four", parts=False), {"1984"})
+
+    def test_citation_after_digit_group_keeps_integer_value(self):
+        self.assertEqual(unsupported_numbers("had an estimated population of 16,287.",
+                                             "an estimated population of 16 287.26, 34 This pilot program"), [])
+
+    def test_comma_grouped_count_is_not_a_year(self):
+        self.assertEqual(unsupported_numbers("Of 1,952 patients, 224 (11%) had cirrhosis.",
+                                             "Of 1,925 patients, 224 (11%) had cirrhosis."), ["1952"])
+        self.assertEqual(unsupported_numbers("Of 1,952 patients", "Of 1 952 patients"), [])
+
+    def test_ten_digit_precision(self):
+        self.assertEqual(unsupported_numbers("an ICER of 67 416.54 per QALY", "an ICER of 67 416.50 per QALY"),
+                         ["67416.54"])
+        self.assertEqual(unsupported_numbers("5,230,189 people", "a total of 5 230 189 people"), [])
 
 
 if __name__ == "__main__":

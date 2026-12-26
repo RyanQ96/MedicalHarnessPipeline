@@ -1,0 +1,50 @@
+{
+ "what": "Deterministic replay of rule decisions (label/identity unit per read, evidence repair + hard reject per card, verify resolution per draft sentence, identity guard per pre-guard sentence) on the recorded LLM outputs of all runs/v2-*/traces (700 traces, 16,614 unique reads, 51,152 cards, 3,237 draft sentences). scripts/v2_replay.py",
+ "vs_v21e_6cf7a53d": {
+  "traces": 700,
+  "reads": 16614,
+  "cards": 51152,
+  "read:ident_same": 3041,
+  "read:ident_unit->other": 945,
+  "card:units_change": 6123,
+  "sentences": 3237,
+  "guard_sentences": 3224,
+  "card:old_rejected": 601,
+  "card:new_rejected": 592,
+  "read:ident_none->unit": 841,
+  "read:ident_unit->none": 70,
+  "read:label_change": 15,
+  "guard:old_drops": 27,
+  "guard:drop->keep": 21,
+  "guard:new_drops": 6,
+  "card:rejected->kept": 9
+ },
+ "vs_v21g_a0e72bef": {
+  "traces": 700,
+  "reads": 16614,
+  "cards": 51152,
+  "read:ident_same": 4695,
+  "sentences": 3237,
+  "guard_sentences": 3224,
+  "card:units_change": 1194,
+  "card:old_rejected": 601,
+  "card:new_rejected": 592,
+  "read:ident_unit->other": 117,
+  "read:ident_unit->none": 55,
+  "read:label_change": 8,
+  "read:ident_none->unit": 15,
+  "guard:old_drops": 14,
+  "guard:drop->keep": 8,
+  "guard:new_drops": 6,
+  "card:rejected->kept": 9
+ },
+ "audit_vs_v21g": {
+  "ident_unit_to_none": "55 flips / 20 unique: 53 correct removals (old unit matched a design abbreviation MAIC/NMA/ITC/IPDMA/MITT, a roman numeral 'phase III studies', or the LAST ACT sentence for ACT HIV); 2 accepted losses where the paper spells the name out ('Intergroupe Francophone du Myelome 2009', 'Hokusai Venous Thromboembolism (VTE) Cancer')",
+  "ident_unit_to_other": "117 flips / 58 unique: none names a wrong study; about half better (HELP OLE vs parent HELP, Hokusai VTE Cancer vs bare 'VTE', Global SYMPLICITY Registry vs 'Symplicity system', SOLO1 China cohort, CALGB (Alliance) 100104, CheckMate 238 vs 'This ITC', INPULSIS vs INPULSIS-ON, BENEFIT vs 'MRD benefit'), the rest equivalent",
+  "ident_none_to_unit": "15 flips / 7 unique: all correct (TEMPO (...) 3-4 bridged, pooled OPERA I and II, EVOLVE-MS-1)",
+  "guard": "14 -> 6 drops: 8 false drops fixed (core names 'OPERA trials', 'HORIZON-PFT trial', 'ION-2/3 trial', 'EAT trial'; RE-COVER printed only in the collective author), 0 new; the 6 left are correct (EARLY-AF on Kuniss 2021, STRENGTH on a review that never names it)",
+  "cards": "9 rejected -> kept (claim numbers printed in the title: BLUE-C 94%/91%, POLARIS phase 3), 0 kept -> rejected; 641 cards no longer get an extra repair unit for a title-printed number; 2 cards gain the unit covering a comma-grouped count (1,952)",
+  "labels": "8 changes, all 'Walsh 2025 MAIC' / 'Hersh 2025 MAIC' no longer rewritten (v2.1g replaced MAIC heads with 'RCT')",
+  "sentences": "0 verify-resolution flips"
+ }
+}

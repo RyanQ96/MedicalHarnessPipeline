@@ -90,6 +90,37 @@ def _compound_value(phrase):
     return total + cur if prev not in (None, "and") else None
 
 
+_COMMA_GROUPED = re.compile(r"^[-+]?\d{1,3}(?:,\d{3})+(?:[.\u00b7]\d+)?(?:\s?%)?$")
+
+
+def _fmt(v):
+    """Ten significant digits: '%g' (six) made 67416.54 equal 67416.50 and printed 5230189 as 5.23019e+06."""
+    return "%.10g" % v
+
+
+def _compound_segments(phrase):
+    """Split a run of number words at 'and' unless it follows hundred/thousand, dropping a trailing 'and':
+    'Fifty-one and 58' -> 'Fifty-one'; 'six and twelve' -> 'six', 'twelve'; 'one hundred and fifty' stays whole.
+    Returns (start, end) offsets into phrase."""
+    segs, cur, prev = [], [], None
+    for w in re.finditer(r"[A-Za-z]+", phrase):
+        t = w.group().lower()
+        if t == "and" and prev not in ("hundred", "thousand"):
+            segs.append(cur)
+            cur, prev = [], "and"
+            continue
+        cur.append((t, w.start(), w.end()))
+        prev = t
+    segs.append(cur)
+    out = []
+    for seg in segs:
+        while seg and seg[-1][0] == "and":
+            seg = seg[:-1]
+        if seg:
+            out.append((seg[0][1], seg[-1][2]))
+    return out
+
+
 def numbers(text, parts=True):
     return _numbers(text, parts)[0]
 
@@ -107,13 +138,22 @@ def _numbers(text, parts=True):
     text = re.sub(r"(?<![\d.])\.(\d)", r"0.\1", text)  # P = .017 -> 0.017
     out, vals, spans = set(), set(), []
     for m in _COMPOUND_RE.finditer(text):
-        v = _compound_value(m.group())
-        if v is not None:
-            vals.add(str(v))
-            spans.append(m.span())
+        for i, j in _compound_segments(m.group()):
+            seg = m.group()[i:j]
+            if len(re.findall(r"[A-Za-z]+", seg)) < 2:
+                continue  # single number words are read by _WORD_RE below
+            v = _compound_value(seg)
+            if v is not None:
+                vals.add(str(v))
+                spans.append((m.start() + i, m.start() + j))
     for m in _THOUSANDS.finditer(text):
         whole = m.group(1) + re.sub(r"\D", "", m.group(2))
-        vals.add(str(int(whole)) if not m.group(3) else "%g" % float(whole + "." + m.group(3)[1:]))
+        if m.group(3):
+            vals.add(_fmt(float(whole + "." + m.group(3)[1:])))
+            if parts:  # '16 287.26, 34': a sentence period followed by citation numbers reads as a decimal tail
+                out.add(str(int(whole)))
+        else:
+            vals.add(str(int(whole)))
         spans.append(m.span())
     out |= vals
     if not parts and spans:
@@ -133,7 +173,10 @@ def _numbers(text, parts=True):
             v = float(tok)
         except ValueError:
             continue
-        out.add(("%g" % v).lstrip("-"))
+        val = _fmt(v).lstrip("-")
+        out.add(val)
+        if _COMMA_GROUPED.match(m.group()):
+            vals.add(val)  # '1,952 patients' is a count: years are never written with a thousands comma
     return out, vals
 
 
