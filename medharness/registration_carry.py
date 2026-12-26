@@ -42,6 +42,56 @@ def _attribution(text, label, stem, digits):
                               r'|\b[A-Z][A-Z-]+[0-9]*\b|\b[A-Z][a-z-]+[ -]\d', rest))
 
 
+def _checked_suffix(state, index, node, paths, text, stem, digits):
+    """Only accept a trailing label on an otherwise byte-identical checked result.
+
+    This is not fuzzy attribution. No prior verdict may replace admission. The
+    candidate must come from an unmodified map finding on the selected path.
+    """
+    label = node['name']
+    suffix = ' in ' + label + '.'
+    if len(paths) != 1 or not text.endswith(suffix):
+        return False
+    rest = text[:-len(suffix)] + '.'
+    plain = normalize('NFKC', rest)
+    if (not rest.strip('.') or stem.casefold() in plain.casefold() or '?' in plain
+            or re.search(r'(?<!\d)0*' + digits + r'(?!\d)', plain)
+            or sb._MULTI.search(plain) or registry._CODE.search(plain.upper())
+            or re.search(r'\b(?:trials?|studies|study|reports?|papers?|cohorts?)\b', plain, re.I)):
+        return False
+    path, = paths
+    # Keep an exact, accepted, context-free result; do not revive a discarded
+    # candidate, borrow a different analysis, or attach another paper's lines.
+    if not any(f['text'] == rest and f['result'] == path and not f['context']
+               for f in node['findings']):
+        return False
+    proof = []
+    for event in state.events[index + 1:]:
+        if event['stage'] == 'scope_pool':
+            break
+        if (event['stage'] == 'study_check' and event['key'] == node['key']
+                and event['candidate'] == dict(text=rest, spans=path) and event['result_ids'] == path):
+            proof.append(event)
+    check, = proof
+    return (check['repair'] is False and check['accepted'] is True and not check['flags']
+            and not check['error'] and check['response']['supported'] is True)
+
+
+def _distinct_unselected(state, aliases, other, stem, digits):
+    """An unused, title-attested different numeric version is not this trial."""
+    key = other['key']
+    if other['error'] or any(state.spans[s]['key'] == key for s in aliases.values()):
+        return False
+    label = other['name']
+    m = re.fullmatch(re.escape(stem) + r'[ -](\d+)(?:-\d+)*', label.casefold())
+    if not m or len(m[1]) != len(digits) or int(m[1]) == int(digits):
+        return False
+    title = state.docs[key]['title']
+    return (other['edges'].get('identity') == [key + '#t'] and key + '#t' in other['sources']
+            and state.spans[key + '#t']['text'] == title and title.casefold().count(stem) == 1
+            and re.search(r'(?<![\w-])' + re.escape(label) + r'(?![\w-])', title) is not None)
+
+
 def _witness(state, aliases, paths, text):
     key, = {state.spans[s]['key'] for path in paths for s in path}
     maps = [(i, e) for i, e in enumerate(state.events) if e['stage'] == 'study_map']
@@ -54,7 +104,10 @@ def _witness(state, aliases, paths, text):
                 return None
     label = node['name']
     match = _LABEL.fullmatch(label)
-    if not match or not _attribution(text, label, *match.groups()) or not _replay(state, node):
+    if not match or not _replay(state, node):
+        return None
+    certified = _checked_suffix(state, index, node, paths, text, *match.groups())
+    if not certified and not _attribution(text, label, *match.groups()):
         return None
     sid, = node['edges']['identity']
     code, = node['registrations']
@@ -75,8 +128,11 @@ def _witness(state, aliases, paths, text):
         if other is node:
             continue
         name = other['name'].casefold()
-        if (stem in name or (name and name in text.casefold())
-                or code in (c.upper() for c in other['registrations']) or sid in other['sources']):
+        if stem in name and not (certified and _distinct_unselected(
+                state, aliases, other, stem, match[2])):
+            return None
+        if ((name and name in text.casefold()) or code in (c.upper() for c in other['registrations'])
+                or sid in other['sources']):
             return None
     declaration = state.spans[sid]['text']
     sponsor = sb._REGISTERED.fullmatch(declaration.strip())['sponsor'] or ''
