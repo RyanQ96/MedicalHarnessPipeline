@@ -1,0 +1,199 @@
+{
+ "dev34:r1e (v2.1e)": {
+  "GNF1": 73.69,
+  "GNF1_excerpt": 58.89,
+  "GNF1_strict": 42.28
+ },
+ "dev34:r1g": {
+  "GNF1": 68.85,
+  "GNF1_excerpt": 51.47,
+  "GNF1_strict": 39.73
+ },
+ "dev34:r1g2": {
+  "GNF1": 73.26,
+  "GNF1_excerpt": 57.3,
+  "GNF1_strict": 43.88
+ },
+ "dev34:mean(r1g,r1g2)": {
+  "GNF1": 71.06,
+  "GNF1_excerpt": 54.38,
+  "GNF1_strict": 41.81
+ },
+ "dev34:r1h": {
+  "GNF1": 69.56,
+  "GNF1_excerpt": 57.52,
+  "GNF1_strict": 42.06
+ },
+ "dev34:r1h2": {
+  "GNF1": 70.63,
+  "GNF1_excerpt": 54.61,
+  "GNF1_strict": 45.35
+ },
+ "dev34:mean(r1h,r1h2)": {
+  "GNF1": 70.09,
+  "GNF1_excerpt": 56.06,
+  "GNF1_strict": 43.7
+ },
+ "dev34:r1h vs r1e": {
+  "GNF1": [
+   -4.13,
+   -9.46,
+   0.9
+  ],
+  "GNF1_excerpt": [
+   -1.37,
+   -9.59,
+   7.83
+  ],
+  "GNF1_strict": [
+   -0.22,
+   -7.35,
+   7.13
+  ]
+ },
+ "dev34:r1h vs mean(g,g2)": {
+  "GNF1": [
+   -1.49,
+   -7.18,
+   3.88
+  ],
+  "GNF1_excerpt": [
+   3.13,
+   -5.49,
+   12.64
+  ],
+  "GNF1_strict": [
+   0.26,
+   -7.44,
+   8.13
+  ]
+ },
+ "dev34:mean(h,h2) vs r1e": {
+  "GNF1": [
+   -3.6,
+   -7.99,
+   0.77
+  ],
+  "GNF1_excerpt": [
+   -2.82,
+   -9.42,
+   4.07
+  ],
+  "GNF1_strict": [
+   1.43,
+   -4.15,
+   7.06
+  ]
+ },
+ "dev34:mean(h,h2) vs mean(g,g2)": {
+  "GNF1": [
+   -0.96,
+   -5.0,
+   2.83
+  ],
+  "GNF1_excerpt": [
+   1.68,
+   -4.45,
+   8.24
+  ],
+  "GNF1_strict": [
+   1.9,
+   -4.15,
+   8.15
+  ]
+ },
+ "dev34:NOISE r1h2 vs r1h": {
+  "GNF1": [
+   1.06,
+   -4.56,
+   6.64
+  ],
+  "GNF1_excerpt": [
+   -2.9,
+   -14.08,
+   7.87
+  ],
+  "GNF1_strict": [
+   3.28,
+   -6.29,
+   12.71
+  ]
+ },
+ "dev34:stratum:official": {
+  "r1e (v2.1e)": 17.77,
+  "r1g": 17.22,
+  "r1g2": 16.89,
+  "mean(r1g,r1g2)": 17.05,
+  "r1h": 15.65,
+  "r1h2": 12.7,
+  "mean(r1h,r1h2)": 14.18
+ },
+ "dev34:stratum:non-official": {
+  "r1e (v2.1e)": 85.68,
+  "r1g": 79.92,
+  "r1g2": 85.34,
+  "mean(r1g,r1g2)": 82.63,
+  "r1h": 81.11,
+  "r1h2": 83.04,
+  "mean(r1h,r1h2)": 82.08
+ },
+ "heldout40:v2.0": {
+  "GNF1": 76.74,
+  "GNF1_excerpt": 44.22,
+  "GNF1_strict": 34.54
+ },
+ "heldout40:v2.1e": {
+  "GNF1": 76.43,
+  "GNF1_excerpt": 56.68,
+  "GNF1_strict": 48.56
+ },
+ "heldout40:v2.1f": {
+  "GNF1": 82.34,
+  "GNF1_excerpt": 69.32,
+  "GNF1_strict": 60.13
+ },
+ "heldout40:v2.1g": {
+  "GNF1": 82.88,
+  "GNF1_excerpt": 69.59,
+  "GNF1_strict": 56.91
+ },
+ "heldout40:v2.1h": {
+  "GNF1": 82.46,
+  "GNF1_excerpt": 66.27,
+  "GNF1_strict": 54.86
+ },
+ "heldout40:v2.1h vs v2.1g": {
+  "GNF1": [
+   -0.42,
+   -4.39,
+   3.98
+  ],
+  "GNF1_excerpt": [
+   -3.33,
+   -8.6,
+   1.76
+  ],
+  "GNF1_strict": [
+   -2.05,
+   -9.84,
+   4.76
+  ]
+ },
+ "heldout40:v2.1h vs v2.1e": {
+  "GNF1": [
+   6.03,
+   -0.83,
+   14.04
+  ],
+  "GNF1_excerpt": [
+   9.58,
+   -1.49,
+   21.28
+  ],
+  "GNF1_strict": [
+   6.31,
+   -3.72,
+   17.52
+  ]
+ }
+}
