@@ -156,6 +156,7 @@ def deliver(harness, state, *, backend=None, shared_write=None):
     variant = option.get('outcome_map', 'off')
     rebind = option.get('evidence_rebind') is True
     local_vote = None
+    first_rows = rollback = None
 
     def ask(tag, system, data, schema, *, decode=None):
         nonlocal phase, local_vote
@@ -289,6 +290,8 @@ def deliver(harness, state, *, backend=None, shared_write=None):
                 decision = ask('complete', *relation_completion.request(payload, rows, plan))
                 rows, summary['relation_completion'] = relation_completion.apply(rows, plan, decision)
             else:
+                if bind_summary and option.get('reversible_completion') is True:
+                    first_rows = rows
                 revised = ask('complete', *comparison_completion.request(
                     payload['question'], payload['sources'], rows,
                     preserve=summary['revision'] == 'preserve_comparisons',
@@ -302,6 +305,17 @@ def deliver(harness, state, *, backend=None, shared_write=None):
                         state, payload, aliases, summary['uses'], rows)
         proposed = [dict(text=s['text'], spans=[aliases[k] for k in s['source_ids']]) for s in rows]
         summary['candidate'] = proposed
+        if first_rows is not None:
+            from . import reversible_completion
+            rollback = reversible_completion.propose(cfg, payload, aliases, summary)
+            if rollback is not None:
+                summary['reversible_completion'] = rollback
+                rollback.update(w2=list(proposed), rolled_back=[])
+                for position in rollback['proposed']:
+                    i = position - 1
+                    rows[i] = first_rows[i]
+                    proposed[i] = summary['first_draft'][i]
+                    rollback['rolled_back'].append(position)
         checks = protocol.admit(payload['sources'], rows, payload['question'], ask)
         summary.update(checks)
         if variant != 'off':
@@ -335,5 +349,8 @@ def deliver(harness, state, *, backend=None, shared_write=None):
             RuntimeError, ArithmeticError) as exc:
         summary.update(reason=phase + '_failure', error=type(exc).__name__)
     finally:
+        if rollback is not None:
+            for i in rollback['rolled_back']:
+                rollback['positions'][i - 1]['outcome'] = reversible_completion.outcome(summary, i)
         # Model durations are already counted once in the per-call events.
         state.log('full_writer', time.time(), elapsed=round(time.time() - start, 3), **summary)
