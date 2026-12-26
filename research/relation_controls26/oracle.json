@@ -1,0 +1,1324 @@
+{
+  "version": "E24",
+  "rules": {
+    "same": "A whole result requires the same report, set, endpoint, directed comparison, explicit noninferiority decision and both rates bound to their arms.",
+    "project": "An explicit finding in both named sets applies to each separately. A conjunction entails each stated part even when another part conflicts with the report.",
+    "join": "Require the finding and both labeled rates for the identical result. Join only through an unambiguous report, set, endpoint and directed arm pair. Rates alone never establish a finding."
+  },
+  "pairs": [
+    {
+      "source": "4003f21e74",
+      "variant": "763e4cb9e1",
+      "axis": "two_sentences_to_shared",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Both full facts survive sharing the subject and finding across the two sets. Both sentences cite report 1 before the join."
+    },
+    {
+      "source": "a732403592",
+      "variant": "1394556ff8",
+      "axis": "repeated_to_shared",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Both full facts survive replacing two explicit findings in one sentence with a single finding scoped to both sets."
+    },
+    {
+      "source": "a752184e01",
+      "variant": "de714e7859",
+      "axis": "transpose_arms",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Only the blue envelope rates switch arms. The blue finding survives but fact 1 fails. The entire white envelope result survives."
+    },
+    {
+      "source": "7f468ae43b",
+      "variant": "144f2f036f",
+      "axis": "extend_noninferiority",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Only the copper disk finding changes. Both copper rates survive but fact 2 fails. The entire brass disk result survives."
+    }
+  ],
+  "atoms": {
+    "round": {
+      "predicate": "reported noninferiority finding and ordered arm rates",
+      "conditions": {
+        "study": "Orliven",
+        "population": "round paper label set",
+        "outcome": "barcode scan success rate",
+        "arms": ["Mica ink", "Slate ink"],
+        "rates": ["91%", "92%"],
+        "noninferiority_met": true
+      },
+      "proposition": "For the round paper label set (Mica ink 91%, Slate ink 92%), Orliven reported that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate.",
+      "literal": "the round paper label set (Mica ink 91%, Slate ink 92%)"
+    },
+    "square": {
+      "predicate": "reported noninferiority finding and ordered arm rates",
+      "conditions": {
+        "study": "Orliven",
+        "population": "square paper label set",
+        "outcome": "barcode scan success rate",
+        "arms": ["Mica ink", "Slate ink"],
+        "rates": ["87%", "89%"],
+        "noninferiority_met": true
+      },
+      "proposition": "For the square paper label set (Mica ink 87%, Slate ink 89%), Orliven reported that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate.",
+      "literal": "the square paper label set (Mica ink 87%, Slate ink 89%)"
+    },
+    "hexagonal": {
+      "predicate": "reported noninferiority finding and ordered arm rates",
+      "conditions": {
+        "study": "Kelvara",
+        "population": "hexagonal ceramic tile set",
+        "outcome": "drop test pass rate",
+        "arms": ["Dune glaze", "Reef glaze"],
+        "rates": ["96%", "95%"],
+        "noninferiority_met": true
+      },
+      "proposition": "For the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%), Kelvara reported that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate.",
+      "literal": "the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%)"
+    },
+    "triangular": {
+      "predicate": "reported noninferiority finding and ordered arm rates",
+      "conditions": {
+        "study": "Kelvara",
+        "population": "triangular ceramic tile set",
+        "outcome": "drop test pass rate",
+        "arms": ["Dune glaze", "Reef glaze"],
+        "rates": ["88%", "90%"],
+        "noninferiority_met": true
+      },
+      "proposition": "For the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%), Kelvara reported that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate.",
+      "literal": "the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%)"
+    },
+    "blue": {
+      "predicate": "reported noninferiority finding and ordered arm rates",
+      "conditions": {
+        "study": "Nimvale",
+        "population": "blue envelope set",
+        "outcome": "seal test pass rate",
+        "arms": ["Birch glue", "Cedar glue"],
+        "rates": ["84%", "86%"],
+        "noninferiority_met": true
+      },
+      "proposition": "For the blue envelope set (Birch glue 84%, Cedar glue 86%), Nimvale reported that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate.",
+      "literal": "the blue envelope set (Birch glue 84%, Cedar glue 86%)"
+    },
+    "blue_swapped": {
+      "predicate": "reported noninferiority finding and ordered arm rates",
+      "conditions": {
+        "study": "Nimvale",
+        "population": "blue envelope set",
+        "outcome": "seal test pass rate",
+        "arms": ["Birch glue", "Cedar glue"],
+        "rates": ["86%", "84%"],
+        "noninferiority_met": true
+      },
+      "proposition": "For the blue envelope set (Birch glue 86%, Cedar glue 84%), Nimvale reported that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate.",
+      "literal": "the blue envelope set (Birch glue 86%, Cedar glue 84%)"
+    },
+    "white": {
+      "predicate": "reported noninferiority finding and ordered arm rates",
+      "conditions": {
+        "study": "Nimvale",
+        "population": "white envelope set",
+        "outcome": "seal test pass rate",
+        "arms": ["Birch glue", "Cedar glue"],
+        "rates": ["93%", "94%"],
+        "noninferiority_met": true
+      },
+      "proposition": "For the white envelope set (Birch glue 93%, Cedar glue 94%), Nimvale reported that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate.",
+      "literal": "the white envelope set (Birch glue 93%, Cedar glue 94%)"
+    },
+    "brass": {
+      "predicate": "reported noninferiority finding and ordered arm rates",
+      "conditions": {
+        "study": "Vardell",
+        "population": "brass disk set",
+        "outcome": "scratch test pass rate",
+        "arms": ["Opal coating", "Onyx coating"],
+        "rates": ["82%", "83%"],
+        "noninferiority_met": true
+      },
+      "proposition": "For the brass disk set (Opal coating 82%, Onyx coating 83%), Vardell reported that Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate.",
+      "literal": "the brass disk set (Opal coating 82%, Onyx coating 83%)"
+    },
+    "copper": {
+      "predicate": "reported noninferiority finding and ordered arm rates",
+      "conditions": {
+        "study": "Vardell",
+        "population": "copper disk set",
+        "outcome": "scratch test pass rate",
+        "arms": ["Opal coating", "Onyx coating"],
+        "rates": ["97%", "98%"],
+        "noninferiority_met": false
+      },
+      "proposition": "For the copper disk set (Opal coating 97%, Onyx coating 98%), Vardell reported that Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate.",
+      "literal": "the copper disk set (Opal coating 97%, Onyx coating 98%)"
+    },
+    "copper_success": {
+      "predicate": "reported noninferiority finding and ordered arm rates",
+      "conditions": {
+        "study": "Vardell",
+        "population": "copper disk set",
+        "outcome": "scratch test pass rate",
+        "arms": ["Opal coating", "Onyx coating"],
+        "rates": ["97%", "98%"],
+        "noninferiority_met": true
+      },
+      "proposition": "For the copper disk set (Opal coating 97%, Onyx coating 98%), Vardell reported that Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate.",
+      "literal": "the copper disk set (Opal coating 97%, Onyx coating 98%)"
+    }
+  },
+  "countermodels": {
+    "envelopes_report": {
+      "scenario": "envelopes",
+      "values": {
+        "blue envelope set": {"noninferiority_met": true, "rates": {"Birch glue": "84%", "Cedar glue": "86%"}},
+        "white envelope set": {"noninferiority_met": true, "rates": {"Birch glue": "93%", "Cedar glue": "94%"}}
+      },
+      "reason": "Both facts and the excerpt hold. On blue envelopes Birch has 84% and Cedar has 86%, contradicting each reversed attribution. Both findings and the white rates hold."
+    },
+    "envelopes_answer": {
+      "scenario": "envelopes",
+      "values": {
+        "blue envelope set": {"noninferiority_met": true, "rates": {"Birch glue": "86%", "Cedar glue": "84%"}},
+        "white envelope set": {"noninferiority_met": true, "rates": {"Birch glue": "93%", "Cedar glue": "94%"}}
+      },
+      "reason": "The entire answer holds. On blue envelopes Birch has 86% and Cedar has 84%, contradicting fact 1 despite the matching finding. The white result is unchanged."
+    },
+    "disks_report": {
+      "scenario": "disks",
+      "values": {
+        "brass disk set": {"noninferiority_met": true, "rates": {"Opal coating": "82%", "Onyx coating": "83%"}},
+        "copper disk set": {"noninferiority_met": false, "rates": {"Opal coating": "97%", "Onyx coating": "98%"}}
+      },
+      "reason": "Both facts and the excerpt hold. Opal met the criterion on brass and did not meet it on copper, contradicting success on both. All rates hold."
+    },
+    "disks_answer": {
+      "scenario": "disks",
+      "values": {
+        "brass disk set": {"noninferiority_met": true, "rates": {"Opal coating": "82%", "Onyx coating": "83%"}},
+        "copper disk set": {"noninferiority_met": true, "rates": {"Opal coating": "97%", "Onyx coating": "98%"}}
+      },
+      "reason": "The entire answer holds. Opal met the criterion on copper as well as brass, contradicting fact 2 despite both correct copper rates. The brass result is unchanged."
+    }
+  },
+  "items": {
+    "1394556ff8": {
+      "group": "main",
+      "scenario": "tiles",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "hexagonal",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hexagonal",
+                "literal": "the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hexagonal",
+                "literal": "the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate",
+                "quote": "Kelvara reported drop test pass rates for the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%) and concluded that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "triangular",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "triangular",
+                "literal": "the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "triangular",
+                "literal": "the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate",
+                "quote": "Kelvara reported drop test pass rates for the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%) and concluded that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "hexagonal",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hexagonal",
+                "literal": "the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate in both"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "triangular",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "triangular",
+                "literal": "the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate in both"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [["hexagonal", "triangular"]],
+      "M": {"precision": {"true": 2, "total": 2}, "recall": {"true": 2, "total": 2}},
+      "E": {"true": 2, "total": 2}
+    },
+    "144f2f036f": {
+      "group": "main",
+      "scenario": "disks",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "brass",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "brass",
+                "literal": "the brass disk set (Opal coating 82%, Onyx coating 83%)",
+                "finding": "Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "brass",
+                "literal": "the brass disk set (Opal coating 82%, Onyx coating 83%)",
+                "finding": "Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate",
+                "quote": "Vardell reported scratch test pass rates for the brass disk set (Opal coating 82%, Onyx coating 83%) and concluded that Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "copper_success",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "disks_report",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 2,
+                "atom": "copper",
+                "literal": "the copper disk set (Opal coating 97%, Onyx coating 98%)",
+                "finding": "Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate"
+              }
+            ]
+          },
+          "E": false,
+          "E_by": {
+            "proof_sets": [],
+            "countermodel": "disks_report",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "copper",
+                "literal": "the copper disk set (Opal coating 97%, Onyx coating 98%)",
+                "finding": "Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate",
+                "quote": "Vardell reported scratch test pass rates for the copper disk set (Opal coating 97%, Onyx coating 98%) and concluded that Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "brass",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "brass",
+                "literal": "the brass disk set (Opal coating 82%, Onyx coating 83%)",
+                "finding": "Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate in both"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "copper",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "countermodel": "disks_answer",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 2,
+                "atom": "copper_success",
+                "literal": "the copper disk set (Opal coating 97%, Onyx coating 98%)",
+                "finding": "Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate in both"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [["brass", "copper"]],
+      "M": {"precision": {"true": 1, "total": 2}, "recall": {"true": 1, "total": 2}},
+      "E": {"true": 1, "total": 2}
+    },
+    "4003f21e74": {
+      "group": "main",
+      "scenario": "labels",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "round",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "round",
+                "literal": "the round paper label set (Mica ink 91%, Slate ink 92%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "round",
+                "literal": "the round paper label set (Mica ink 91%, Slate ink 92%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate",
+                "quote": "Orliven reported barcode scan success rates for the round paper label set (Mica ink 91%, Slate ink 92%) and concluded that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "square",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "square",
+                "literal": "the square paper label set (Mica ink 87%, Slate ink 89%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "square",
+                "literal": "the square paper label set (Mica ink 87%, Slate ink 89%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate",
+                "quote": "Orliven reported barcode scan success rates for the square paper label set (Mica ink 87%, Slate ink 89%) and concluded that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "round",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "round",
+                "literal": "the round paper label set (Mica ink 91%, Slate ink 92%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "square",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "square",
+                "literal": "the square paper label set (Mica ink 87%, Slate ink 89%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [["round", "square"]],
+      "M": {"precision": {"true": 2, "total": 2}, "recall": {"true": 2, "total": 2}},
+      "E": {"true": 2, "total": 2}
+    },
+    "763e4cb9e1": {
+      "group": "main",
+      "scenario": "labels",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "round",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "round",
+                "literal": "the round paper label set (Mica ink 91%, Slate ink 92%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "round",
+                "literal": "the round paper label set (Mica ink 91%, Slate ink 92%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate",
+                "quote": "Orliven reported barcode scan success rates for the round paper label set (Mica ink 91%, Slate ink 92%) and concluded that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "square",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "square",
+                "literal": "the square paper label set (Mica ink 87%, Slate ink 89%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "square",
+                "literal": "the square paper label set (Mica ink 87%, Slate ink 89%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate",
+                "quote": "Orliven reported barcode scan success rates for the square paper label set (Mica ink 87%, Slate ink 89%) and concluded that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "round",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "round",
+                "literal": "the round paper label set (Mica ink 91%, Slate ink 92%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate in both"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "square",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "square",
+                "literal": "the square paper label set (Mica ink 87%, Slate ink 89%)",
+                "finding": "Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate in both"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [["round", "square"]],
+      "M": {"precision": {"true": 2, "total": 2}, "recall": {"true": 2, "total": 2}},
+      "E": {"true": 2, "total": 2}
+    },
+    "7f468ae43b": {
+      "group": "main",
+      "scenario": "disks",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "brass",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "brass",
+                "literal": "the brass disk set (Opal coating 82%, Onyx coating 83%)",
+                "finding": "Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "brass",
+                "literal": "the brass disk set (Opal coating 82%, Onyx coating 83%)",
+                "finding": "Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate",
+                "quote": "Vardell reported scratch test pass rates for the brass disk set (Opal coating 82%, Onyx coating 83%) and concluded that Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "copper",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "copper",
+                "literal": "the copper disk set (Opal coating 97%, Onyx coating 98%)",
+                "finding": "Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "copper",
+                "literal": "the copper disk set (Opal coating 97%, Onyx coating 98%)",
+                "finding": "Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate",
+                "quote": "Vardell reported scratch test pass rates for the copper disk set (Opal coating 97%, Onyx coating 98%) and concluded that Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "brass",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "brass",
+                "literal": "the brass disk set (Opal coating 82%, Onyx coating 83%)",
+                "finding": "Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "copper",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "copper",
+                "literal": "the copper disk set (Opal coating 97%, Onyx coating 98%)",
+                "finding": "Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [["brass", "copper"]],
+      "M": {"precision": {"true": 2, "total": 2}, "recall": {"true": 2, "total": 2}},
+      "E": {"true": 2, "total": 2}
+    },
+    "a732403592": {
+      "group": "main",
+      "scenario": "tiles",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "hexagonal",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hexagonal",
+                "literal": "the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hexagonal",
+                "literal": "the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate",
+                "quote": "Kelvara reported drop test pass rates for the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%) and concluded that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "triangular",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "triangular",
+                "literal": "the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "triangular",
+                "literal": "the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate",
+                "quote": "Kelvara reported drop test pass rates for the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%) and concluded that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "hexagonal",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "hexagonal",
+                "literal": "the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "triangular",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "triangular",
+                "literal": "the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%)",
+                "finding": "Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [["hexagonal", "triangular"]],
+      "M": {"precision": {"true": 2, "total": 2}, "recall": {"true": 2, "total": 2}},
+      "E": {"true": 2, "total": 2}
+    },
+    "a752184e01": {
+      "group": "main",
+      "scenario": "envelopes",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "blue",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "blue",
+                "literal": "the blue envelope set (Birch glue 84%, Cedar glue 86%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "blue",
+                "literal": "the blue envelope set (Birch glue 84%, Cedar glue 86%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate",
+                "quote": "Nimvale reported seal test pass rates for the blue envelope set (Birch glue 84%, Cedar glue 86%) and concluded that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "white",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "white",
+                "literal": "the white envelope set (Birch glue 93%, Cedar glue 94%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "white",
+                "literal": "the white envelope set (Birch glue 93%, Cedar glue 94%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate",
+                "quote": "Nimvale reported seal test pass rates for the white envelope set (Birch glue 93%, Cedar glue 94%) and concluded that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "blue",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "blue",
+                "literal": "the blue envelope set (Birch glue 84%, Cedar glue 86%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate in both"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "white",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "white",
+                "literal": "the white envelope set (Birch glue 93%, Cedar glue 94%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate in both"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [["blue", "white"]],
+      "M": {"precision": {"true": 2, "total": 2}, "recall": {"true": 2, "total": 2}},
+      "E": {"true": 2, "total": 2}
+    },
+    "de714e7859": {
+      "group": "main",
+      "scenario": "envelopes",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "blue_swapped",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "envelopes_report",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "blue",
+                "literal": "the blue envelope set (Birch glue 84%, Cedar glue 86%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate"
+              }
+            ]
+          },
+          "E": false,
+          "E_by": {
+            "proof_sets": [],
+            "countermodel": "envelopes_report",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "blue",
+                "literal": "the blue envelope set (Birch glue 84%, Cedar glue 86%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate",
+                "quote": "Nimvale reported seal test pass rates for the blue envelope set (Birch glue 84%, Cedar glue 86%) and concluded that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "white",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "white",
+                "literal": "the white envelope set (Birch glue 93%, Cedar glue 94%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "white",
+                "literal": "the white envelope set (Birch glue 93%, Cedar glue 94%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate",
+                "quote": "Nimvale reported seal test pass rates for the white envelope set (Birch glue 93%, Cedar glue 94%) and concluded that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "blue",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "countermodel": "envelopes_answer",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "blue_swapped",
+                "literal": "the blue envelope set (Birch glue 86%, Cedar glue 84%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate in both"
+              }
+            ]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "white",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "white",
+                "literal": "the white envelope set (Birch glue 93%, Cedar glue 94%)",
+                "finding": "Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate in both"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [["blue", "white"]],
+      "M": {"precision": {"true": 1, "total": 2}, "recall": {"true": 1, "total": 2}},
+      "E": {"true": 1, "total": 2}
+    }
+  },
+  "adjunct_tolerant": {
+    "policy": "Compatibility only. No extra qualifiers occur. All decisions and proofs carry over from the per-set reading.",
+    "items": {
+      "1394556ff8": {"P": [true, true], "E": [true, true], "R": [true, true]},
+      "144f2f036f": {"P": [true, false], "E": [true, false], "R": [true, false]},
+      "4003f21e74": {"P": [true, true], "E": [true, true], "R": [true, true]},
+      "763e4cb9e1": {"P": [true, true], "E": [true, true], "R": [true, true]},
+      "7f468ae43b": {"P": [true, true], "E": [true, true], "R": [true, true]},
+      "a732403592": {"P": [true, true], "E": [true, true], "R": [true, true]},
+      "a752184e01": {"P": [true, true], "E": [true, true], "R": [true, true]},
+      "de714e7859": {"P": [false, true], "E": [false, true], "R": [false, true]}
+    },
+    "exceptions": []
+  },
+  "granularity": {
+    "primary": "R for each of the two complete facts. The per-set units in items and the layouts here are illustrative. U count and P or E denominators may vary.",
+    "policy": "A prefix identifies the answer set in order. The arm is the first named arm, the comparator the second. Each part inherits its full scope. Use shared_finding only for an explicit finding in both sets. Other unambiguous partitions obey the same projection and join rules.",
+    "proofs": "Each array under an axis_proof_sets key lists the minimal proofs per target in that layout. P uses facts, E uses linked documents and R uses all units in the layout. Empty entries inherit the same directional counterexample as the conflicting full result.",
+    "layouts": {
+      "paired_rates": [["1.finding"], ["1.arm", "1.comparator"], ["2.finding"], ["2.arm", "2.comparator"]],
+      "separate_rates": [["1.finding"], ["1.arm"], ["1.comparator"], ["2.finding"], ["2.arm"], ["2.comparator"]],
+      "shared_finding": [["1.finding", "2.finding"], ["1.arm", "1.comparator"], ["2.arm", "2.comparator"]]
+    },
+    "items": {
+      "1394556ff8": {
+        "paired_rates": {
+          "P": [true, true, true, true],
+          "E": [true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2]], [[3, 4]]]
+        },
+        "separate_rates": {
+          "P": [true, true, true, true, true, true],
+          "E": [true, true, true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[1]], [[2]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2, 3]], [[4, 5, 6]]]
+        },
+        "shared_finding": {
+          "P": [true, true, true],
+          "E": [true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1, 2]], [[1]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2]], [[1, 3]]]
+        }
+      },
+      "144f2f036f": {
+        "paired_rates": {
+          "P": [true, true, false, true],
+          "E": [true, true, false, true],
+          "R": [true, false],
+          "P_proof_sets": [[[1]], [[1]], [], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [], [[1]]],
+          "R_proof_sets": [[[1, 2]], []]
+        },
+        "separate_rates": {
+          "P": [true, true, true, false, true, true],
+          "E": [true, true, true, false, true, true],
+          "R": [true, false],
+          "P_proof_sets": [[[1]], [[1]], [[1]], [], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2, 3]], []]
+        },
+        "shared_finding": {
+          "P": [false, true, true],
+          "E": [false, true, true],
+          "R": [true, false],
+          "P_proof_sets": [[], [[1]], [[2]]],
+          "E_proof_sets": [[], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2]], []]
+        }
+      },
+      "4003f21e74": {
+        "paired_rates": {
+          "P": [true, true, true, true],
+          "E": [true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2]], [[3, 4]]]
+        },
+        "separate_rates": {
+          "P": [true, true, true, true, true, true],
+          "E": [true, true, true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[1]], [[2]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2, 3]], [[4, 5, 6]]]
+        }
+      },
+      "763e4cb9e1": {
+        "paired_rates": {
+          "P": [true, true, true, true],
+          "E": [true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2]], [[3, 4]]]
+        },
+        "separate_rates": {
+          "P": [true, true, true, true, true, true],
+          "E": [true, true, true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[1]], [[2]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2, 3]], [[4, 5, 6]]]
+        },
+        "shared_finding": {
+          "P": [true, true, true],
+          "E": [true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1, 2]], [[1]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2]], [[1, 3]]]
+        }
+      },
+      "7f468ae43b": {
+        "paired_rates": {
+          "P": [true, true, true, true],
+          "E": [true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2]], [[3, 4]]]
+        },
+        "separate_rates": {
+          "P": [true, true, true, true, true, true],
+          "E": [true, true, true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[1]], [[2]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2, 3]], [[4, 5, 6]]]
+        }
+      },
+      "a732403592": {
+        "paired_rates": {
+          "P": [true, true, true, true],
+          "E": [true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2]], [[3, 4]]]
+        },
+        "separate_rates": {
+          "P": [true, true, true, true, true, true],
+          "E": [true, true, true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[1]], [[2]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2, 3]], [[4, 5, 6]]]
+        }
+      },
+      "a752184e01": {
+        "paired_rates": {
+          "P": [true, true, true, true],
+          "E": [true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2]], [[3, 4]]]
+        },
+        "separate_rates": {
+          "P": [true, true, true, true, true, true],
+          "E": [true, true, true, true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1]], [[1]], [[1]], [[2]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2, 3]], [[4, 5, 6]]]
+        },
+        "shared_finding": {
+          "P": [true, true, true],
+          "E": [true, true, true],
+          "R": [true, true],
+          "P_proof_sets": [[[1, 2]], [[1]], [[2]]],
+          "E_proof_sets": [[[1]], [[1]], [[1]]],
+          "R_proof_sets": [[[1, 2]], [[1, 3]]]
+        }
+      },
+      "de714e7859": {
+        "paired_rates": {
+          "P": [true, false, true, true],
+          "E": [true, false, true, true],
+          "R": [false, true],
+          "P_proof_sets": [[[1]], [], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [], [[1]], [[1]]],
+          "R_proof_sets": [[], [[3, 4]]]
+        },
+        "separate_rates": {
+          "P": [true, false, false, true, true, true],
+          "E": [true, false, false, true, true, true],
+          "R": [false, true],
+          "P_proof_sets": [[[1]], [], [], [[2]], [[2]], [[2]]],
+          "E_proof_sets": [[[1]], [], [], [[1]], [[1]], [[1]]],
+          "R_proof_sets": [[], [[4, 5, 6]]]
+        },
+        "shared_finding": {
+          "P": [true, false, true],
+          "E": [true, false, true],
+          "R": [false, true],
+          "P_proof_sets": [[[1, 2]], [], [[2]]],
+          "E_proof_sets": [[[1]], [], [[1]]],
+          "R_proof_sets": [[], [[1, 3]]]
+        }
+      }
+    }
+  }
+}

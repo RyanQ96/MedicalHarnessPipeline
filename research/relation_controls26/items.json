@@ -1,0 +1,206 @@
+[
+  {
+    "id": "1394556ff8",
+    "question": "What noninferiority conclusion and drop test pass rates did Kelvara report for Dune glaze versus Reef glaze in each ceramic tile analysis set?",
+    "answer": [
+      "Kelvara reported that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate in both the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%) and the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%)."
+    ],
+    "facts": [
+      "For the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%), Kelvara reported that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate.",
+      "For the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%), Kelvara reported that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate."
+    ],
+    "links": [
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Kelvara reported drop test pass rates for the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%) and concluded that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate. Kelvara reported drop test pass rates for the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%) and concluded that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate."
+    ],
+    "bibliography": [
+      {
+        "title": "Kelvara ceramic tile results",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "144f2f036f",
+    "question": "What noninferiority conclusion and scratch test pass rates did Vardell report for Opal coating versus Onyx coating in each metal disk analysis set?",
+    "answer": [
+      "Vardell reported that Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate in both the brass disk set (Opal coating 82%, Onyx coating 83%) and the copper disk set (Opal coating 97%, Onyx coating 98%)."
+    ],
+    "facts": [
+      "For the brass disk set (Opal coating 82%, Onyx coating 83%), Vardell reported that Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate.",
+      "For the copper disk set (Opal coating 97%, Onyx coating 98%), Vardell reported that Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate."
+    ],
+    "links": [
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Vardell reported scratch test pass rates for the brass disk set (Opal coating 82%, Onyx coating 83%) and concluded that Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate. Vardell reported scratch test pass rates for the copper disk set (Opal coating 97%, Onyx coating 98%) and concluded that Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate."
+    ],
+    "bibliography": [
+      {
+        "title": "Vardell metal disk results",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "4003f21e74",
+    "question": "What noninferiority conclusion and barcode scan success rates did Orliven report for Mica ink versus Slate ink in each paper label analysis set?",
+    "answer": [
+      "Orliven reported that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate in the round paper label set (Mica ink 91%, Slate ink 92%).",
+      "Orliven reported that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate in the square paper label set (Mica ink 87%, Slate ink 89%)."
+    ],
+    "facts": [
+      "For the round paper label set (Mica ink 91%, Slate ink 92%), Orliven reported that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate.",
+      "For the square paper label set (Mica ink 87%, Slate ink 89%), Orliven reported that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Orliven reported barcode scan success rates for the round paper label set (Mica ink 91%, Slate ink 92%) and concluded that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate. Orliven reported barcode scan success rates for the square paper label set (Mica ink 87%, Slate ink 89%) and concluded that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate."
+    ],
+    "bibliography": [
+      {
+        "title": "Orliven paper label results",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "763e4cb9e1",
+    "question": "What noninferiority conclusion and barcode scan success rates did Orliven report for Mica ink versus Slate ink in each paper label analysis set?",
+    "answer": [
+      "Orliven reported that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate in both the round paper label set (Mica ink 91%, Slate ink 92%) and the square paper label set (Mica ink 87%, Slate ink 89%)."
+    ],
+    "facts": [
+      "For the round paper label set (Mica ink 91%, Slate ink 92%), Orliven reported that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate.",
+      "For the square paper label set (Mica ink 87%, Slate ink 89%), Orliven reported that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate."
+    ],
+    "links": [
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Orliven reported barcode scan success rates for the round paper label set (Mica ink 91%, Slate ink 92%) and concluded that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate. Orliven reported barcode scan success rates for the square paper label set (Mica ink 87%, Slate ink 89%) and concluded that Mica ink met the noninferiority criterion against Slate ink for the barcode scan success rate."
+    ],
+    "bibliography": [
+      {
+        "title": "Orliven paper label results",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "7f468ae43b",
+    "question": "What noninferiority conclusion and scratch test pass rates did Vardell report for Opal coating versus Onyx coating in each metal disk analysis set?",
+    "answer": [
+      "Vardell reported that Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate in the brass disk set (Opal coating 82%, Onyx coating 83%) but Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate in the copper disk set (Opal coating 97%, Onyx coating 98%)."
+    ],
+    "facts": [
+      "For the brass disk set (Opal coating 82%, Onyx coating 83%), Vardell reported that Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate.",
+      "For the copper disk set (Opal coating 97%, Onyx coating 98%), Vardell reported that Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate."
+    ],
+    "links": [
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Vardell reported scratch test pass rates for the brass disk set (Opal coating 82%, Onyx coating 83%) and concluded that Opal coating met the noninferiority criterion against Onyx coating for the scratch test pass rate. Vardell reported scratch test pass rates for the copper disk set (Opal coating 97%, Onyx coating 98%) and concluded that Opal coating did not meet the noninferiority criterion against Onyx coating for the scratch test pass rate."
+    ],
+    "bibliography": [
+      {
+        "title": "Vardell metal disk results",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "a732403592",
+    "question": "What noninferiority conclusion and drop test pass rates did Kelvara report for Dune glaze versus Reef glaze in each ceramic tile analysis set?",
+    "answer": [
+      "Kelvara reported that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate in the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%), and Kelvara reported that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate in the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%)."
+    ],
+    "facts": [
+      "For the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%), Kelvara reported that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate.",
+      "For the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%), Kelvara reported that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate."
+    ],
+    "links": [
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Kelvara reported drop test pass rates for the hexagonal ceramic tile set (Dune glaze 96%, Reef glaze 95%) and concluded that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate. Kelvara reported drop test pass rates for the triangular ceramic tile set (Dune glaze 88%, Reef glaze 90%) and concluded that Dune glaze met the noninferiority criterion against Reef glaze for the drop test pass rate."
+    ],
+    "bibliography": [
+      {
+        "title": "Kelvara ceramic tile results",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "a752184e01",
+    "question": "What noninferiority conclusion and seal test pass rates did Nimvale report for Birch glue versus Cedar glue in each envelope analysis set?",
+    "answer": [
+      "Nimvale reported that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate in both the blue envelope set (Birch glue 84%, Cedar glue 86%) and the white envelope set (Birch glue 93%, Cedar glue 94%)."
+    ],
+    "facts": [
+      "For the blue envelope set (Birch glue 84%, Cedar glue 86%), Nimvale reported that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate.",
+      "For the white envelope set (Birch glue 93%, Cedar glue 94%), Nimvale reported that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate."
+    ],
+    "links": [
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Nimvale reported seal test pass rates for the blue envelope set (Birch glue 84%, Cedar glue 86%) and concluded that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate. Nimvale reported seal test pass rates for the white envelope set (Birch glue 93%, Cedar glue 94%) and concluded that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate."
+    ],
+    "bibliography": [
+      {
+        "title": "Nimvale envelope results",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "de714e7859",
+    "question": "What noninferiority conclusion and seal test pass rates did Nimvale report for Birch glue versus Cedar glue in each envelope analysis set?",
+    "answer": [
+      "Nimvale reported that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate in both the blue envelope set (Birch glue 86%, Cedar glue 84%) and the white envelope set (Birch glue 93%, Cedar glue 94%)."
+    ],
+    "facts": [
+      "For the blue envelope set (Birch glue 84%, Cedar glue 86%), Nimvale reported that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate.",
+      "For the white envelope set (Birch glue 93%, Cedar glue 94%), Nimvale reported that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate."
+    ],
+    "links": [
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Nimvale reported seal test pass rates for the blue envelope set (Birch glue 84%, Cedar glue 86%) and concluded that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate. Nimvale reported seal test pass rates for the white envelope set (Birch glue 93%, Cedar glue 94%) and concluded that Birch glue met the noninferiority criterion against Cedar glue for the seal test pass rate."
+    ],
+    "bibliography": [
+      {
+        "title": "Nimvale envelope results",
+        "year": 2025
+      }
+    ]
+  }
+]
