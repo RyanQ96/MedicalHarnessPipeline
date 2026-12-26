@@ -1,0 +1,302 @@
+[
+  {
+    "id": "075324ce83",
+    "question": "What was the mean signal delay for all relay modules at startup in Renvik?",
+    "answer": [
+      "In Renvik, the mean signal delay for all relay modules at startup was 28 milliseconds."
+    ],
+    "facts": [
+      "Renvik reported that the mean signal delay for all relay modules at startup was 28 milliseconds."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "The mean signal delay for all relay modules at shutdown was 28 milliseconds in Renvik.",
+      "The mean signal delay for all relay modules at startup was 28 milliseconds in Renvik."
+    ],
+    "bibliography": [
+      {
+        "title": "Renvik shutdown measurements",
+        "year": 2025
+      },
+      {
+        "title": "Renvik startup measurements",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "078a3b640e",
+    "question": "What did Talvero report about the mean settling time of all glass beads in the Amber run?",
+    "answer": [
+      "In the Talvero study, the mean settling time of all glass beads in the Amber run was 64 seconds (95% confidence interval 59 to 71 seconds)."
+    ],
+    "facts": [
+      "Talvero reported a mean settling time of 64 seconds for all glass beads in the Amber run."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "In the Amber run, Talvero reported a mean settling time of 64 seconds for all glass beads.",
+      "Talvero reported a 95% confidence interval of 59 to 71 seconds for its sole estimate of mean settling time for all glass beads in the Amber run."
+    ],
+    "bibliography": [
+      {
+        "title": "Talvero column measurements",
+        "year": 2025
+      },
+      {
+        "title": "Talvero statistical appendix",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "16f26e7ff3",
+    "question": "What was the mean flight distance of all paper gliders in the Kestalo hall test?",
+    "answer": [
+      "In the Kestalo hall test, the mean flight distance of all paper gliders was 32 meters, and the mean mass of all paper gliders was 18 grams."
+    ],
+    "facts": [
+      "Kestalo reported a mean flight distance of 32 meters for all paper gliders in the hall test."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "The mean mass of all paper gliders in the Kestalo hall test was 18 grams.",
+      "The mean flight distance of all paper gliders in the Kestalo hall test was 32 meters."
+    ],
+    "bibliography": [
+      {
+        "title": "Kestalo mass measurements",
+        "year": 2025
+      },
+      {
+        "title": "Kestalo flight log",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "181e648a10",
+    "question": "What was the mean groove depth across all copper plates in Arvessa and how was it measured?",
+    "answer": [
+      "In Arvessa, the mean groove depth across all copper plates was 43 micrometers, measured by optical profilometry."
+    ],
+    "facts": [
+      "Arvessa reported a mean groove depth of 43 micrometers across all copper plates."
+    ],
+    "links": [
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "In Arvessa, the mean groove depth across all copper plates was 43 micrometers, measured by optical profilometry on every plate."
+    ],
+    "bibliography": [
+      {
+        "title": "Arvessa surface measurements",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "19f3506c84",
+    "question": "What did Ormelle report about the mean peak frequency of all bronze chimes in the morning session?",
+    "answer": [
+      "In Ormelle, the mean peak frequency of all bronze chimes in the morning session was 372 hertz (95% confidence interval 359 to 384 hertz)."
+    ],
+    "facts": [
+      "Ormelle reported a mean peak frequency of 372 hertz for all bronze chimes in the morning session."
+    ],
+    "links": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "excerpts": [
+      "In the morning session, Ormelle reported a mean peak frequency of 372 hertz for all bronze chimes.",
+      "In Ormelle, the 95% confidence interval for the mean peak frequency of all bronze chimes in the evening session was 359 to 384 hertz.",
+      "In Ormelle, the only reported 95% confidence interval for the mean peak frequency of all bronze chimes in the morning session was 364 to 381 hertz."
+    ],
+    "bibliography": [
+      {
+        "title": "Ormelle acoustic measurements",
+        "year": 2025
+      },
+      {
+        "title": "Ormelle evening statistics",
+        "year": 2025
+      },
+      {
+        "title": "Ormelle morning statistics",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "22ab5e6611",
+    "question": "What was the mean signal delay for all relay modules at startup in Renvik?",
+    "answer": [
+      "In Renvik, the mean signal delay for all relay modules at shutdown was 28 milliseconds."
+    ],
+    "facts": [
+      "Renvik reported that the mean signal delay for all relay modules at startup was 28 milliseconds."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "The mean signal delay for all relay modules at shutdown was 28 milliseconds in Renvik.",
+      "The mean signal delay for all relay modules at startup was 28 milliseconds in Renvik."
+    ],
+    "bibliography": [
+      {
+        "title": "Renvik shutdown measurements",
+        "year": 2025
+      },
+      {
+        "title": "Renvik startup measurements",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "2be5d89dfd",
+    "question": "What did Ormelle report about the mean peak frequency of all bronze chimes in the morning session?",
+    "answer": [
+      "In Ormelle, the mean peak frequency of all bronze chimes in the morning session was 372 hertz (95% confidence interval 364 to 381 hertz)."
+    ],
+    "facts": [
+      "Ormelle reported a mean peak frequency of 372 hertz for all bronze chimes in the morning session."
+    ],
+    "links": [
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "excerpts": [
+      "In the morning session, Ormelle reported a mean peak frequency of 372 hertz for all bronze chimes.",
+      "In Ormelle, the 95% confidence interval for the mean peak frequency of all bronze chimes in the evening session was 359 to 384 hertz.",
+      "In Ormelle, the only reported 95% confidence interval for the mean peak frequency of all bronze chimes in the morning session was 364 to 381 hertz."
+    ],
+    "bibliography": [
+      {
+        "title": "Ormelle acoustic measurements",
+        "year": 2025
+      },
+      {
+        "title": "Ormelle evening statistics",
+        "year": 2025
+      },
+      {
+        "title": "Ormelle morning statistics",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "3a6604ef7f",
+    "question": "What was the mean flight distance of all paper gliders in the Kestalo hall test?",
+    "answer": [
+      "In the Kestalo hall test, the mean flight distance of all paper gliders was 32 meters."
+    ],
+    "facts": [
+      "Kestalo reported a mean flight distance of 32 meters for all paper gliders in the hall test."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "The mean mass of all paper gliders in the Kestalo hall test was 18 grams.",
+      "The mean flight distance of all paper gliders in the Kestalo hall test was 32 meters."
+    ],
+    "bibliography": [
+      {
+        "title": "Kestalo mass measurements",
+        "year": 2025
+      },
+      {
+        "title": "Kestalo flight log",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "542d24a42e",
+    "question": "What did Talvero report about the mean settling time of all glass beads in the Amber run?",
+    "answer": [
+      "In the Talvero study, the mean settling time of all glass beads in the Amber run was 64 seconds."
+    ],
+    "facts": [
+      "Talvero reported a mean settling time of 64 seconds for all glass beads in the Amber run."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "In the Amber run, Talvero reported a mean settling time of 64 seconds for all glass beads.",
+      "Talvero reported a 95% confidence interval of 59 to 71 seconds for its sole estimate of mean settling time for all glass beads in the Amber run."
+    ],
+    "bibliography": [
+      {
+        "title": "Talvero column measurements",
+        "year": 2025
+      },
+      {
+        "title": "Talvero statistical appendix",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "84411692e4",
+    "question": "What was the mean groove depth across all copper plates in Arvessa and how was it measured?",
+    "answer": [
+      "In Arvessa, the mean groove depth across all copper plates was 43 micrometers."
+    ],
+    "facts": [
+      "Arvessa reported a mean groove depth of 43 micrometers across all copper plates."
+    ],
+    "links": [
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "In Arvessa, the mean groove depth across all copper plates was 43 micrometers, measured by optical profilometry on every plate."
+    ],
+    "bibliography": [
+      {
+        "title": "Arvessa surface measurements",
+        "year": 2025
+      }
+    ]
+  }
+]

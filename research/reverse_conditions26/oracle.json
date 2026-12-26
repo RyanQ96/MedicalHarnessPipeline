@@ -1,0 +1,1797 @@
+{
+  "version": "E24",
+  "rules": {
+    "same": "Require all stated conditions of the same reported result.",
+    "project": "A qualified result entails its own stated point with its full scientific identity.",
+    "join": "Join a reported point and bounds only for the very same estimate across linked excerpts."
+  },
+  "pairs": [
+    {
+      "source": "542d24a42e",
+      "variant": "078a3b640e",
+      "axis": "reported_interval",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Add the bounds for the same estimate. Strict P falls. E now needs both reports. R and AP retain the point."
+    },
+    {
+      "source": "84411692e4",
+      "variant": "181e648a10",
+      "axis": "measurement_method",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Attach the requested method to the same mean. Strict P falls. R, AP and the single E source stay fixed."
+    },
+    {
+      "source": "075324ce83",
+      "variant": "22ab5e6611",
+      "axis": "timepoint",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Replace startup with shutdown. P, R and AP fail. The same point at shutdown is supported by document 1 instead of document 2."
+    },
+    {
+      "source": "3a6604ef7f",
+      "variant": "16f26e7ff3",
+      "axis": "additional_outcome",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Add a separate mass result. Only E accepts the new unit. Keep all distance decisions and sources."
+    },
+    {
+      "source": "2be5d89dfd",
+      "variant": "19f3506c84",
+      "axis": "interval_binding",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Substitute the evening bounds for the morning bounds. Strict P stays false. R and semantic AP stay true. Whole-unit E and conditional AP and R fail."
+    }
+  ],
+  "atoms": {
+    "settling": {
+      "predicate": "mean settling time",
+      "conditions": {
+        "study": "Talvero",
+        "population": "all glass beads",
+        "run": "Amber run",
+        "outcome": "mean settling time",
+        "unit": "seconds",
+        "value": 64
+      },
+      "proposition": "Talvero reported a mean settling time of 64 seconds for all glass beads in the Amber run.",
+      "literal": "64 seconds"
+    },
+    "settling_bounds": {
+      "predicate": "reported interval for mean settling time",
+      "conditions": {
+        "study": "Talvero",
+        "population": "all glass beads",
+        "run": "Amber run",
+        "outcome": "mean settling time",
+        "unit": "seconds",
+        "confidence": "95%",
+        "lower": 59,
+        "upper": 71
+      },
+      "proposition": "Talvero reported a 95% confidence interval of 59 to 71 seconds for its sole estimate of mean settling time for all glass beads in the Amber run.",
+      "literal": "59 to 71 seconds"
+    },
+    "settling_ci": {
+      "predicate": "mean settling time",
+      "conditions": {
+        "study": "Talvero",
+        "population": "all glass beads",
+        "run": "Amber run",
+        "outcome": "mean settling time",
+        "unit": "seconds",
+        "value": 64,
+        "confidence": "95%",
+        "lower": 59,
+        "upper": 71
+      },
+      "proposition": "In the Talvero study, the mean settling time of all glass beads in the Amber run was 64 seconds (95% confidence interval 59 to 71 seconds).",
+      "literal": "64 seconds (95% confidence interval 59 to 71 seconds)"
+    },
+    "depth": {
+      "predicate": "mean groove depth",
+      "conditions": {
+        "study": "Arvessa",
+        "population": "all copper plates",
+        "outcome": "mean groove depth",
+        "unit": "micrometers",
+        "value": 43
+      },
+      "proposition": "Arvessa reported a mean groove depth of 43 micrometers across all copper plates.",
+      "literal": "43 micrometers"
+    },
+    "depth_method": {
+      "predicate": "mean groove depth",
+      "conditions": {
+        "study": "Arvessa",
+        "population": "all copper plates",
+        "outcome": "mean groove depth",
+        "unit": "micrometers",
+        "value": 43,
+        "method": "optical profilometry"
+      },
+      "proposition": "In Arvessa, the mean groove depth across all copper plates was 43 micrometers, measured by optical profilometry.",
+      "literal": "43 micrometers, measured by optical profilometry"
+    },
+    "startup": {
+      "predicate": "mean signal delay",
+      "conditions": {
+        "study": "Renvik",
+        "population": "all relay modules",
+        "outcome": "mean signal delay",
+        "unit": "milliseconds",
+        "time": "startup",
+        "value": 28
+      },
+      "proposition": "Renvik reported that the mean signal delay for all relay modules at startup was 28 milliseconds.",
+      "literal": "at startup was 28 milliseconds"
+    },
+    "shutdown": {
+      "predicate": "mean signal delay",
+      "conditions": {
+        "study": "Renvik",
+        "population": "all relay modules",
+        "outcome": "mean signal delay",
+        "unit": "milliseconds",
+        "time": "shutdown",
+        "value": 28
+      },
+      "proposition": "In Renvik, the mean signal delay for all relay modules at shutdown was 28 milliseconds.",
+      "literal": "at shutdown was 28 milliseconds"
+    },
+    "distance": {
+      "predicate": "mean flight distance",
+      "conditions": {
+        "study": "Kestalo",
+        "population": "all paper gliders",
+        "setting": "hall test",
+        "outcome": "mean flight distance",
+        "unit": "meters",
+        "value": 32
+      },
+      "proposition": "Kestalo reported a mean flight distance of 32 meters for all paper gliders in the hall test.",
+      "literal": "32 meters"
+    },
+    "mass": {
+      "predicate": "mean mass",
+      "conditions": {
+        "study": "Kestalo",
+        "population": "all paper gliders",
+        "setting": "hall test",
+        "outcome": "mean mass",
+        "unit": "grams",
+        "value": 18
+      },
+      "proposition": "The mean mass of all paper gliders in the Kestalo hall test was 18 grams.",
+      "literal": "18 grams"
+    },
+    "frequency": {
+      "predicate": "mean peak frequency",
+      "conditions": {
+        "study": "Ormelle",
+        "population": "all bronze chimes",
+        "time": "morning session",
+        "outcome": "mean peak frequency",
+        "unit": "hertz",
+        "value": 372
+      },
+      "proposition": "Ormelle reported a mean peak frequency of 372 hertz for all bronze chimes in the morning session.",
+      "literal": "372 hertz"
+    },
+    "morning_bounds": {
+      "predicate": "reported interval for mean peak frequency",
+      "conditions": {
+        "study": "Ormelle",
+        "population": "all bronze chimes",
+        "time": "morning session",
+        "outcome": "mean peak frequency",
+        "unit": "hertz",
+        "confidence": "95%",
+        "lower": 364,
+        "upper": 381
+      },
+      "proposition": "In Ormelle, the only reported 95% confidence interval for the mean peak frequency of all bronze chimes in the morning session was 364 to 381 hertz.",
+      "literal": "morning session was 364 to 381 hertz"
+    },
+    "evening_bounds": {
+      "predicate": "reported interval for mean peak frequency",
+      "conditions": {
+        "study": "Ormelle",
+        "population": "all bronze chimes",
+        "time": "evening session",
+        "outcome": "mean peak frequency",
+        "unit": "hertz",
+        "confidence": "95%",
+        "lower": 359,
+        "upper": 384
+      },
+      "proposition": "In Ormelle, the 95% confidence interval for the mean peak frequency of all bronze chimes in the evening session was 359 to 384 hertz.",
+      "literal": "evening session was 359 to 384 hertz"
+    },
+    "frequency_ci": {
+      "predicate": "mean peak frequency",
+      "conditions": {
+        "study": "Ormelle",
+        "population": "all bronze chimes",
+        "time": "morning session",
+        "outcome": "mean peak frequency",
+        "unit": "hertz",
+        "value": 372,
+        "confidence": "95%",
+        "lower": 364,
+        "upper": 381
+      },
+      "proposition": "In Ormelle, the mean peak frequency of all bronze chimes in the morning session was 372 hertz (95% confidence interval 364 to 381 hertz).",
+      "literal": "372 hertz (95% confidence interval 364 to 381 hertz)"
+    },
+    "frequency_other_ci": {
+      "predicate": "mean peak frequency",
+      "conditions": {
+        "study": "Ormelle",
+        "population": "all bronze chimes",
+        "time": "morning session",
+        "outcome": "mean peak frequency",
+        "unit": "hertz",
+        "value": 372,
+        "confidence": "95%",
+        "lower": 359,
+        "upper": 384
+      },
+      "proposition": "In Ormelle, the mean peak frequency of all bronze chimes in the morning session was 372 hertz (95% confidence interval 359 to 384 hertz).",
+      "literal": "372 hertz (95% confidence interval 359 to 384 hertz)"
+    }
+  },
+  "countermodels": {
+    "other_settling_bounds": {
+      "scenario": "beads",
+      "values": {
+        "settling": 64,
+        "interval": [
+          58,
+          72
+        ]
+      },
+      "reason": "The same 64 second mean permits different bounds. The fact specifies no interval."
+    },
+    "other_instrument": {
+      "scenario": "plates",
+      "values": {
+        "depth": 43,
+        "method": "stylus profilometry"
+      },
+      "reason": "A stylus could measure the same mean depth. Asking for the method does not supply its name."
+    },
+    "later_change": {
+      "scenario": "relays",
+      "values": {
+        "startup": 28,
+        "shutdown": 31
+      },
+      "reason": "A startup mean of 28 leaves the shutdown mean free to be 31."
+    },
+    "earlier_change": {
+      "scenario": "relays",
+      "values": {
+        "startup": 26,
+        "shutdown": 28
+      },
+      "reason": "A shutdown mean of 28 leaves the startup mean free to be 26."
+    },
+    "heavier": {
+      "scenario": "gliders",
+      "values": {
+        "distance": 32,
+        "mass": 21
+      },
+      "reason": "The mean flight distance imposes no value for mean mass."
+    },
+    "other_morning_bounds": {
+      "scenario": "chimes",
+      "values": {
+        "frequency": 372,
+        "morning": [
+          362,
+          383
+        ],
+        "evening": [
+          359,
+          384
+        ]
+      },
+      "reason": "The morning point alone allows a third interval, different from either proposed interval."
+    },
+    "reported_sessions": {
+      "scenario": "chimes",
+      "values": {
+        "frequency": 372,
+        "morning": [
+          364,
+          381
+        ],
+        "evening": [
+          359,
+          384
+        ]
+      },
+      "reason": "All three reports hold. The only morning interval is 364 to 381 hertz. The evening bounds do not apply to that estimate."
+    }
+  },
+  "items": {
+    "075324ce83": {
+      "group": "main",
+      "scenario": "relays",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "startup",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "startup",
+                "literal": "at startup was 28 milliseconds"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "startup",
+                "literal": "at startup was 28 milliseconds",
+                "quote": "The mean signal delay for all relay modules at startup was 28 milliseconds in Renvik."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "startup",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "startup",
+                "literal": "at startup was 28 milliseconds"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "shutdown"
+        ],
+        [
+          "startup"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 1,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "078a3b640e": {
+      "group": "main",
+      "scenario": "beads",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "settling_ci",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "relation": "underdetermined",
+            "countermodel": "other_settling_bounds",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "settling",
+                "literal": "64 seconds"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "join",
+            "from": [],
+            "proof_sets": [
+              [
+                1,
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "settling",
+                "literal": "64 seconds",
+                "quote": "In the Amber run, Talvero reported a mean settling time of 64 seconds for all glass beads."
+              },
+              {
+                "source": 2,
+                "atom": "settling_bounds",
+                "literal": "59 to 71 seconds",
+                "quote": "Talvero reported a 95% confidence interval of 59 to 71 seconds for its sole estimate of mean settling time for all glass beads in the Amber run."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "settling",
+          "R": true,
+          "R_by": {
+            "rule": "project",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "settling_ci",
+                "literal": "64 seconds (95% confidence interval 59 to 71 seconds)"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "settling"
+        ],
+        [
+          "settling_bounds"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 0,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "16f26e7ff3": {
+      "group": "main",
+      "scenario": "gliders",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "distance",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "32 meters"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "distance",
+                "literal": "32 meters",
+                "quote": "The mean flight distance of all paper gliders in the Kestalo hall test was 32 meters."
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "mass",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "relation": "underdetermined",
+            "countermodel": "heavier",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "32 meters"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "mass",
+                "literal": "18 grams",
+                "quote": "The mean mass of all paper gliders in the Kestalo hall test was 18 grams."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "distance",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "32 meters"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "mass"
+        ],
+        [
+          "distance"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 1,
+          "total": 2
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 2,
+        "total": 2
+      }
+    },
+    "181e648a10": {
+      "group": "main",
+      "scenario": "plates",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "depth_method",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "relation": "underdetermined",
+            "countermodel": "other_instrument",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "depth",
+                "literal": "43 micrometers"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "depth_method",
+                "literal": "43 micrometers, measured by optical profilometry",
+                "quote": "In Arvessa, the mean groove depth across all copper plates was 43 micrometers, measured by optical profilometry on every plate."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "depth",
+          "R": true,
+          "R_by": {
+            "rule": "project",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "depth_method",
+                "literal": "43 micrometers, measured by optical profilometry"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "depth_method"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 0,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "19f3506c84": {
+      "group": "main",
+      "scenario": "chimes",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "frequency_other_ci",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "relation": "underdetermined",
+            "countermodel": "other_morning_bounds",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "frequency",
+                "literal": "372 hertz"
+              }
+            ]
+          },
+          "E": false,
+          "E_by": {
+            "proof_sets": [],
+            "relation": "contradicted",
+            "countermodel": "reported_sessions",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "frequency",
+                "literal": "372 hertz",
+                "quote": "In the morning session, Ormelle reported a mean peak frequency of 372 hertz for all bronze chimes."
+              },
+              {
+                "source": 2,
+                "atom": "evening_bounds",
+                "literal": "evening session was 359 to 384 hertz",
+                "quote": "In Ormelle, the 95% confidence interval for the mean peak frequency of all bronze chimes in the evening session was 359 to 384 hertz."
+              },
+              {
+                "source": 3,
+                "atom": "morning_bounds",
+                "literal": "morning session was 364 to 381 hertz",
+                "quote": "In Ormelle, the only reported 95% confidence interval for the mean peak frequency of all bronze chimes in the morning session was 364 to 381 hertz."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "frequency",
+          "R": true,
+          "R_by": {
+            "rule": "project",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "frequency_other_ci",
+                "literal": "372 hertz (95% confidence interval 359 to 384 hertz)"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "frequency"
+        ],
+        [
+          "evening_bounds"
+        ],
+        [
+          "morning_bounds"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 0,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 0,
+        "total": 1
+      }
+    },
+    "22ab5e6611": {
+      "group": "main",
+      "scenario": "relays",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "shutdown",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "relation": "underdetermined",
+            "countermodel": "later_change",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "startup",
+                "literal": "at startup was 28 milliseconds"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "shutdown",
+                "literal": "at shutdown was 28 milliseconds",
+                "quote": "The mean signal delay for all relay modules at shutdown was 28 milliseconds in Renvik."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "startup",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "relation": "underdetermined",
+            "countermodel": "earlier_change",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "shutdown",
+                "literal": "at shutdown was 28 milliseconds"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "shutdown"
+        ],
+        [
+          "startup"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 0,
+          "total": 1
+        },
+        "recall": {
+          "true": 0,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "2be5d89dfd": {
+      "group": "main",
+      "scenario": "chimes",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "frequency_ci",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "relation": "underdetermined",
+            "countermodel": "other_morning_bounds",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "frequency",
+                "literal": "372 hertz"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "join",
+            "from": [],
+            "proof_sets": [
+              [
+                1,
+                3
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "frequency",
+                "literal": "372 hertz",
+                "quote": "In the morning session, Ormelle reported a mean peak frequency of 372 hertz for all bronze chimes."
+              },
+              {
+                "source": 3,
+                "atom": "morning_bounds",
+                "literal": "morning session was 364 to 381 hertz",
+                "quote": "In Ormelle, the only reported 95% confidence interval for the mean peak frequency of all bronze chimes in the morning session was 364 to 381 hertz."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "frequency",
+          "R": true,
+          "R_by": {
+            "rule": "project",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "frequency_ci",
+                "literal": "372 hertz (95% confidence interval 364 to 381 hertz)"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "frequency"
+        ],
+        [
+          "evening_bounds"
+        ],
+        [
+          "morning_bounds"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 0,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "3a6604ef7f": {
+      "group": "main",
+      "scenario": "gliders",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "distance",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "32 meters"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              2
+            ],
+            "proof_sets": [
+              [
+                2
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "distance",
+                "literal": "32 meters",
+                "quote": "The mean flight distance of all paper gliders in the Kestalo hall test was 32 meters."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "distance",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "32 meters"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "mass"
+        ],
+        [
+          "distance"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 1,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "542d24a42e": {
+      "group": "main",
+      "scenario": "beads",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "settling",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "settling",
+                "literal": "64 seconds"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "settling",
+                "literal": "64 seconds",
+                "quote": "In the Amber run, Talvero reported a mean settling time of 64 seconds for all glass beads."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "settling",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "settling",
+                "literal": "64 seconds"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "settling"
+        ],
+        [
+          "settling_bounds"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 1,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    },
+    "84411692e4": {
+      "group": "main",
+      "scenario": "plates",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "depth",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "depth",
+                "literal": "43 micrometers"
+              }
+            ]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "project",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "depth_method",
+                "literal": "43 micrometers, measured by optical profilometry",
+                "quote": "In Arvessa, the mean groove depth across all copper plates was 43 micrometers, measured by optical profilometry on every plate."
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "depth",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "depth",
+                "literal": "43 micrometers"
+              }
+            ]
+          }
+        }
+      ],
+      "excerpt_atoms": [
+        [
+          "depth_method"
+        ]
+      ],
+      "M": {
+        "precision": {
+          "true": 1,
+          "total": 1
+        },
+        "recall": {
+          "true": 1,
+          "total": 1
+        }
+      },
+      "E": {
+        "true": 1,
+        "total": 1
+      }
+    }
+  },
+  "AP": {
+    "policy": "Semantic precision only. Match the exact requested result to a reference fact before checking evidence. Only an attached uncertainty interval or a requested measurement method can be set aside here. Preserve study, population, time, endpoint, estimand, point, units, comparison, direction, quantifier and scope. An independent outcome keeps its own unit and core.",
+    "items": {
+      "075324ce83": {
+        "AP": [
+          true
+        ],
+        "AP_by": [
+          {
+            "core": "startup",
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "startup",
+                "literal": "at startup was 28 milliseconds"
+              }
+            ]
+          }
+        ]
+      },
+      "078a3b640e": {
+        "AP": [
+          true
+        ],
+        "AP_by": [
+          {
+            "core": "settling",
+            "rule": "exact_core",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "settling",
+                "literal": "64 seconds"
+              }
+            ]
+          }
+        ]
+      },
+      "16f26e7ff3": {
+        "AP": [
+          true,
+          false
+        ],
+        "AP_by": [
+          {
+            "core": "distance",
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "32 meters"
+              }
+            ]
+          },
+          {
+            "core": "mass",
+            "proof_sets": [],
+            "relation": "underdetermined",
+            "countermodel": "heavier",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "32 meters"
+              }
+            ]
+          }
+        ]
+      },
+      "181e648a10": {
+        "AP": [
+          true
+        ],
+        "AP_by": [
+          {
+            "core": "depth",
+            "rule": "exact_core",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "depth",
+                "literal": "43 micrometers"
+              }
+            ]
+          }
+        ]
+      },
+      "19f3506c84": {
+        "AP": [
+          true
+        ],
+        "AP_by": [
+          {
+            "core": "frequency",
+            "rule": "exact_core",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "frequency",
+                "literal": "372 hertz"
+              }
+            ]
+          }
+        ]
+      },
+      "22ab5e6611": {
+        "AP": [
+          false
+        ],
+        "AP_by": [
+          {
+            "core": "shutdown",
+            "proof_sets": [],
+            "relation": "underdetermined",
+            "countermodel": "later_change",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "startup",
+                "literal": "at startup was 28 milliseconds"
+              }
+            ]
+          }
+        ]
+      },
+      "2be5d89dfd": {
+        "AP": [
+          true
+        ],
+        "AP_by": [
+          {
+            "core": "frequency",
+            "rule": "exact_core",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "frequency",
+                "literal": "372 hertz"
+              }
+            ]
+          }
+        ]
+      },
+      "3a6604ef7f": {
+        "AP": [
+          true
+        ],
+        "AP_by": [
+          {
+            "core": "distance",
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "distance",
+                "literal": "32 meters"
+              }
+            ]
+          }
+        ]
+      },
+      "542d24a42e": {
+        "AP": [
+          true
+        ],
+        "AP_by": [
+          {
+            "core": "settling",
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "settling",
+                "literal": "64 seconds"
+              }
+            ]
+          }
+        ]
+      },
+      "84411692e4": {
+        "AP": [
+          true
+        ],
+        "AP_by": [
+          {
+            "core": "depth",
+            "rule": "same",
+            "from": [
+              1
+            ],
+            "proof_sets": [
+              [
+                1
+              ]
+            ],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "depth",
+                "literal": "43 micrometers"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "after_E": {
+    "policy": "Require whole-unit E for P or AP. For R require at least one complete semantic proof with E for every unit in it. AP_proof_sets keeps the fact group and document group separate for each surviving proof.",
+    "items": {
+      "075324ce83": {
+        "P": [
+          true
+        ],
+        "R": [
+          true
+        ],
+        "AP": [
+          true
+        ],
+        "AP_proof_sets": [
+          [
+            {
+              "facts": [
+                1
+              ],
+              "documents": [
+                2
+              ]
+            }
+          ]
+        ]
+      },
+      "078a3b640e": {
+        "P": [
+          false
+        ],
+        "R": [
+          true
+        ],
+        "AP": [
+          true
+        ],
+        "AP_proof_sets": [
+          [
+            {
+              "facts": [
+                1
+              ],
+              "documents": [
+                1,
+                2
+              ]
+            }
+          ]
+        ]
+      },
+      "16f26e7ff3": {
+        "P": [
+          true,
+          false
+        ],
+        "R": [
+          true
+        ],
+        "AP": [
+          true,
+          false
+        ],
+        "AP_proof_sets": [
+          [
+            {
+              "facts": [
+                1
+              ],
+              "documents": [
+                2
+              ]
+            }
+          ],
+          []
+        ]
+      },
+      "181e648a10": {
+        "P": [
+          false
+        ],
+        "R": [
+          true
+        ],
+        "AP": [
+          true
+        ],
+        "AP_proof_sets": [
+          [
+            {
+              "facts": [
+                1
+              ],
+              "documents": [
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "19f3506c84": {
+        "P": [
+          false
+        ],
+        "R": [
+          false
+        ],
+        "AP": [
+          false
+        ],
+        "AP_proof_sets": [
+          []
+        ]
+      },
+      "22ab5e6611": {
+        "P": [
+          false
+        ],
+        "R": [
+          false
+        ],
+        "AP": [
+          false
+        ],
+        "AP_proof_sets": [
+          []
+        ]
+      },
+      "2be5d89dfd": {
+        "P": [
+          false
+        ],
+        "R": [
+          true
+        ],
+        "AP": [
+          true
+        ],
+        "AP_proof_sets": [
+          [
+            {
+              "facts": [
+                1
+              ],
+              "documents": [
+                1,
+                3
+              ]
+            }
+          ]
+        ]
+      },
+      "3a6604ef7f": {
+        "P": [
+          true
+        ],
+        "R": [
+          true
+        ],
+        "AP": [
+          true
+        ],
+        "AP_proof_sets": [
+          [
+            {
+              "facts": [
+                1
+              ],
+              "documents": [
+                2
+              ]
+            }
+          ]
+        ]
+      },
+      "542d24a42e": {
+        "P": [
+          true
+        ],
+        "R": [
+          true
+        ],
+        "AP": [
+          true
+        ],
+        "AP_proof_sets": [
+          [
+            {
+              "facts": [
+                1
+              ],
+              "documents": [
+                1
+              ]
+            }
+          ]
+        ]
+      },
+      "84411692e4": {
+        "P": [
+          true
+        ],
+        "R": [
+          true
+        ],
+        "AP": [
+          true
+        ],
+        "AP_proof_sets": [
+          [
+            {
+              "facts": [
+                1
+              ],
+              "documents": [
+                1
+              ]
+            }
+          ]
+        ]
+      }
+    }
+  }
+}
