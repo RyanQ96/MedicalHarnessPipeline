@@ -170,7 +170,9 @@ class Offline(unittest.TestCase):
         self.assertEqual(calls,['0','1']);self.assertEqual([x['ok']for x in rows],[True,False]);self.assertIs(g.cmd,cmd)
         self.assertEqual(rows[1]['sample'],{'mib':6,'util_pct':3,'cc':'8.0'})
     def test_locked_control(self):
-        self.assertTrue(q.HEAD=='f0e5bee9fc9298adf82d788eff19d0575e6a951b' and q.BASE=='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d' and cfg['full_writer'].get('relation_completion')and cfg['study_binding']['question_conditioned'] is True)
+        self.assertTrue(q.HEAD=='5bbfd79ba1e84af8cb8817785c1648767dcd5258' and q.BASE=='105d398ffe2c18dac0290cf3cfcc5dfe2735fe2d' and cfg['full_writer'].get('relation_completion')and cfg['study_binding']['question_conditioned'] is True)
+        self.assertIs(cfg['full_writer']['carry_registration'],True)
+        self.assertEqual(q.IDS,('W17_EXT_02',))
         self.assertNotIn('comparison_fidelity',cfg['full_writer'])
         self.assertNotIn('outcome_navigation',cfg['full_writer'])
         for k in ['llm','verifier']:
