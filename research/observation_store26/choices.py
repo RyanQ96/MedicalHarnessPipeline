@@ -31,12 +31,17 @@ Keep printed order even with counts. Use "" or [] for unknown fields. No clauses
 appraisal. JSON only."""
 
 
+def _key(number):
+    # Typographic equivalence only, not conversion between scales or units.
+    return number.replace('·', '.').replace('−', '-').replace(' ', '').replace('\t', '')
+
+
 def _menu(data, catalog):
     # Visit each S once in first eligible U/path order, retaining every eligible U.
     paths, leads = {}, {}
     for card in data["cards"]:
         uid, text = card["id"], card["text"]
-        leads[uid] = {text[slice(*v.at)] for v in anchors.occurrences(text)}
+        leads[uid] = {_key(text[slice(*v.at)]) for v in anchors.occurrences(text)}
         roles = data["roles"].get(uid)
         eligible = roles["result"] if roles else card["source_ids"]
         for sid in eligible:
@@ -48,14 +53,18 @@ def _menu(data, catalog):
         source = data["sources"][sid]
         for ident, occurrence in enumerate(catalog[sid], 1):
             value = source["text"][slice(*occurrence.at)]
-            priority = bool(occurrence.adjacent) or any(value in leads[u] for u in cards)
-            reports[source["record_id"]].append((not priority, len(items)))
+            key = _key(value)
+            match = any(key in leads[u] for u in cards)
+            marked = any(c in key for c in '.%‰')
+            tier = 0 if occurrence.adjacent else 1 if match and marked else 2 if match else 3
+            reports[source["record_id"]].append((tier, len(items)))
             items.append(dict(result=sid, estimate=ident, value=value, cards=cards))
 
-    # Round-robin ranked report queues for admission only. Display in native order.
-    ranked = [(depth, low_priority, index) for queue in reports.values()
-              for depth, (low_priority, index) in enumerate(sorted(queue))]
-    selected = sorted(index for _, _, index in sorted(ranked)[:16])
+    # Protect one opportunity per report. Then rank stronger source cues
+    # before report depth. Only the admission order changes, never source text.
+    ranked = [(0 if depth == 0 else 1, tier, depth, index) for queue in reports.values()
+              for depth, (tier, index) in enumerate(sorted(queue))]
+    selected = sorted(index for _, _, _, index in sorted(ranked)[:16])
     return [dict(id=f"V{i}", **items[index]) for i, index in enumerate(selected, 1)]
 
 

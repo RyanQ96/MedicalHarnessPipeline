@@ -16,12 +16,14 @@ offer's question, cards, sources, roles and complete `numbers`. An ordered
    Titles and context-only sources stay excluded. Visit each S at its first
    eligible path. Each (S, original occurrence ID) has one entry with every
    eligible U, even when values repeat.
-2. Group by native `record_id`. Within each report, prefer an exact printed
-   value also found by the same scanner in an eligible card's text, **or**
-   an occurrence with directly adjacent CI or P detected by S24d. These
-   signals have equal priority. Take one per report per round, breaking
-   ties within a round by priority and then native traversal order.
-3. Restore traversal order among retained entries and assign V1 through Vn.
+2. S24e.1 (rank-only): protect the strongest candidate of each `record_id`
+   first. Rank remaining candidates by tier, within-report depth and native
+   traversal order. Tiers: adjacent CI or P; matching marked number (decimal
+   or percent/per mille); other matching number; remaining numbers. For
+   admission only, normalize spaces, typographic minus and decimal middle
+   dot. Never convert units or values. This is a navigation heuristic and can
+   still omit important integers or over-prioritize incidental statistics.
+3. Restore traversal order among the first 16 and assign V1 through Vn.
    Each entry gives `id`, `result` (S), `estimate` (original one-based ID),
    `value` (literal), and `cards` (eligible U IDs). Order assigns no meaning.
 

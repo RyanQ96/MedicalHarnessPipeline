@@ -199,6 +199,21 @@ class Choices(unittest.TestCase):
         cue["analysis"] = "weighted analysis"
         self.assertEqual(self.check(reply)["bindings"][0]["id"], 17)
 
+    def test_overflow_prefers_adjacent_statistics_and_typographic_matches(self):
+        source = 'Sparkle: ' + '; '.join(str(i) for i in range(21, 38))
+        state = state_for(source + '; 4·3%; 4·5%; −2.71 (CI −3.2 to −2.1).')
+        state.answer[0]['text'] = source + '; 4.5%.'
+        add_report(state, 'gear', 'Dusk 88%.')
+        self.prepare(state)
+        values = [item['value'] for item in self.menu]
+        self.assertEqual(len(values), 16)
+        self.assertEqual(values[-3:], ['4·5%', '−2.71', '88%'])
+        self.assertNotIn('4·3%', values)
+        self.assertEqual(self.menu[-3]['estimate'], 19)
+        self.assertIn('4·3%', self.review.data['sources'][self.menu[-3]['result']]['text'])
+        self.assertNotEqual(store._key('4.5%'), store._key('4.5'))
+        self.assertNotEqual(store._key('−2.71'), store._key('2.71'))
+
     def test_local_and_writer_budgets(self):
         empty = state_for("Sparkle was steady.")
         self.assertIsNone(store.offer(empty, full_writer.project(empty)))
