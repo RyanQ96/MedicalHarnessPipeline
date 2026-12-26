@@ -205,6 +205,21 @@ class DeviceTest(unittest.TestCase):
                 self.execute(replace(c, candidates=candidates, expected_sha256=sha256(wire).hexdigest()))
         self.assertEqual(self.calls, [])
 
+    def test_only_historical_support_boolean_preserved_for_registration_carry(self):
+        self.case.state.events[2]["response"] = {"supported": True}
+        result = self.execute()
+        self.assertEqual(result["state"].events[2]["response"], {"supported": True})
+        self.assertEqual(result["state"].events[2]["candidate"], self.case.old)
+        self.assertFalse(result["state"].events[-1]["fallback"])
+        for fake in ({"supported": 1}, {"supported": True, "reason": "private"}, {"supported": False}):
+            self.case.state.events[2]["response"] = fake
+            with self.assertRaises(ValueError):
+                self.case.first_wire()
+        self.case.state.events[2]["response"] = {"supported": True}
+        self.case.state.events[0]["response"] = {"supported": True}
+        with self.assertRaises(ValueError):
+            self.case.first_wire()
+
     def test_duplicate_interrupt(self):
         self.execute()
         wires = dict(self.calls)

@@ -155,9 +155,20 @@ class FrozenScope:
                  and cfg["full_writer"].get("outcome_map", "off") == "off", "wrong suffix settings")
         _require(isinstance(self.papers, list) and len(set(self.papers)) == len(self.papers)
                  and set(self.papers) <= s.docs.keys(), "invalid papers")
+        def structural(event):
+            # The original registration_carry._checked_suffix requires this
+            # historic bit in addition to accepted. Never import a rationale,
+            # decision on a changed row, or a vote for any new request.
+            if not event.get("response"):
+                return True
+            flag = event["response"]
+            return (event["stage"] == "study_check" and isinstance(flag, dict)
+                    and set(flag) == {"supported"} and type(flag["supported"]) is bool
+                    and (event.get("accepted") is not True or flag["supported"]))
+
         _require(all(e["stage"] in ("report_read", "report_check", "report_merge", "study_map",
                                     "study_check", "study_merge", "study_pick", "scope_selection")
-                     and not e.get("response")
+                     and structural(e)
                      for e in s.events), "expected structural prefix only")
         constraint = question_scope.years(s.question)
         candidates = scope.eligible_candidates(s, constraint.accepts)

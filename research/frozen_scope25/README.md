@@ -24,7 +24,10 @@ fresh_events = final_state.events[result["historical_events"]:]
   and last pre-scope answer. Keep structural events in order, with historical
   merge answers. Allowed stages are `report_read/check/merge`, `study_map/pick/check/merge`
   (each suffix denotes a separate stage) and deterministic `scope_selection`.
-  Omit old responses, reasons, scope decisions, pool and writer events.
+  Omit old reasons, scope decisions, pool and writer events. For historical
+  study_check only, keep the authenticated single Boolean `response.supported`
+  if native `registration_carry` can use it as an additional old provenance
+  requirement. Do not copy it to new cards or use it to answer a fresh check.
 - `papers` is the original ordered list of unique report keys for `new_reports`.
   `candidates` is the ordered ID-to-card dict. Its UTF-8 JSON bytes
   (`ensure_ascii=False`, no sorting, default separators, no NaN) must match native
