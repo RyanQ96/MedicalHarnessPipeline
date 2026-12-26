@@ -1,0 +1,680 @@
+{
+  "version": "E24",
+  "rules": {
+    "same": "The premise states the complete target, with a centered dot or a period as decimal separator.",
+    "strict_limit": "Apply the prespecified rule to the matching upper limit for the same analysis set, endpoint and ordered difference. Both documents are necessary."
+  },
+  "pairs": [
+    {
+      "source": "2d461596b7",
+      "variant": "148feec306",
+      "axis": "arm_rate",
+      "field": "answer",
+      "sentence": 2,
+      "expected_change": "Copy the narrow tail's first-flight rate into its second flight. Only P3, E3 and R1 fall."
+    },
+    {
+      "source": "625907311a",
+      "variant": "dcc9b0f4eb",
+      "axis": "orientation",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Make matte the denominator without inverting the interval. The entire contrast loses P1, E1 and R1."
+    },
+    {
+      "source": "0ad97fc760",
+      "variant": "7663336873",
+      "axis": "decision_set",
+      "field": "answer",
+      "sentence": 1,
+      "expected_change": "Switch from pilot to validation. P1 and R1 become underdetermined. E1 is contradicted at equality."
+    }
+  ],
+  "atoms": {
+    "wide_first": {
+      "predicate": "landing proportion",
+      "conditions": {
+        "study": "Kestrelune",
+        "population": "paper gliders with both flights recorded",
+        "outcome": "landed inside the ring",
+        "arm": "wide tail",
+        "flight": "first",
+        "value": 75,
+        "unit": "percent"
+      },
+      "proposition": "Among Kestrelune paper gliders with a wide tail and both flights recorded, 75% landed inside the ring on the first flight.",
+      "literal": "75%"
+    },
+    "narrow_first": {
+      "predicate": "landing proportion",
+      "conditions": {
+        "study": "Kestrelune",
+        "population": "paper gliders with both flights recorded",
+        "outcome": "landed inside the ring",
+        "arm": "narrow tail",
+        "flight": "first",
+        "value": 60,
+        "unit": "percent"
+      },
+      "proposition": "Among Kestrelune paper gliders with a narrow tail and both flights recorded, 60% landed inside the ring on the first flight.",
+      "literal": "60%"
+    },
+    "narrow_second": {
+      "predicate": "landing proportion",
+      "conditions": {
+        "study": "Kestrelune",
+        "population": "paper gliders with both flights recorded",
+        "outcome": "landed inside the ring",
+        "arm": "narrow tail",
+        "flight": "second",
+        "value": 65,
+        "unit": "percent"
+      },
+      "proposition": "Among Kestrelune paper gliders with a narrow tail and both flights recorded, 65% landed inside the ring on the second flight.",
+      "literal": "65%"
+    },
+    "wide_second": {
+      "predicate": "landing proportion",
+      "conditions": {
+        "study": "Kestrelune",
+        "population": "paper gliders with both flights recorded",
+        "outcome": "landed inside the ring",
+        "arm": "wide tail",
+        "flight": "second",
+        "value": 80,
+        "unit": "percent"
+      },
+      "proposition": "Among Kestrelune paper gliders with a wide tail and both flights recorded, 80% landed inside the ring on the second flight.",
+      "literal": "80%"
+    },
+    "narrow_copy": {
+      "predicate": "landing proportion",
+      "conditions": {
+        "study": "Kestrelune",
+        "population": "paper gliders with both flights recorded",
+        "outcome": "landed inside the ring",
+        "arm": "narrow tail",
+        "flight": "second",
+        "value": 60,
+        "unit": "percent"
+      },
+      "proposition": "Among Kestrelune paper gliders with a narrow tail and both flights recorded, 60% landed inside the ring on the second flight.",
+      "literal": "60%"
+    },
+    "matte_gloss": {
+      "predicate": "confidence interval for a ratio",
+      "conditions": {
+        "study": "Glintmere",
+        "analysis": "primary",
+        "population": "all matte and gloss panels",
+        "outcome": "first-pass scan success proportion",
+        "numerator": "matte",
+        "denominator": "gloss",
+        "confidence": "95%",
+        "lower": "0.50",
+        "upper": "0.80"
+      },
+      "proposition": "Glintmere reported its primary 95% confidence interval of 0.50 to 0.80 for the ratio of first-pass scan success proportions (matte divided by gloss) among all matte and gloss panels.",
+      "literal": "95% confidence interval of 0.50 to 0.80"
+    },
+    "gloss_matte": {
+      "predicate": "confidence interval for a ratio",
+      "conditions": {
+        "study": "Glintmere",
+        "analysis": "primary",
+        "population": "all matte and gloss panels",
+        "outcome": "first-pass scan success proportion",
+        "numerator": "gloss",
+        "denominator": "matte",
+        "confidence": "95%",
+        "lower": "0.50",
+        "upper": "0.80"
+      },
+      "proposition": "Glintmere reported its primary 95% confidence interval of 0.50 to 0.80 for the ratio of first-pass scan success proportions (gloss divided by matte) among all matte and gloss panels.",
+      "literal": "95% confidence interval of 0.50 to 0.80"
+    },
+    "pilot_ni": {
+      "predicate": "noninferiority criterion met",
+      "conditions": {
+        "study": "Pinewick",
+        "outcome": "mean sorting time per tray",
+        "unit": "seconds",
+        "candidate": "Swift",
+        "comparator": "Plain",
+        "analysis": "pilot",
+        "margin": 3
+      },
+      "proposition": "In the Pinewick pilot set, Swift met the noninferiority criterion against Plain for mean sorting time per tray at the prespecified margin of 3 seconds.",
+      "literal": "3 seconds"
+    },
+    "pilot_limit": {
+      "predicate": "upper confidence limit",
+      "conditions": {
+        "study": "Pinewick",
+        "outcome": "mean sorting time per tray",
+        "unit": "seconds",
+        "difference": "Swift minus Plain",
+        "limit": "upper 95% confidence limit",
+        "analysis": "pilot",
+        "value": 2
+      },
+      "proposition": "In the Pinewick pilot set, the upper 95% confidence limit for the difference in mean sorting time per tray (Swift minus Plain) was 2 seconds.",
+      "literal": "2 seconds"
+    },
+    "validation_ni": {
+      "predicate": "noninferiority criterion met",
+      "conditions": {
+        "study": "Pinewick",
+        "outcome": "mean sorting time per tray",
+        "unit": "seconds",
+        "candidate": "Swift",
+        "comparator": "Plain",
+        "analysis": "validation",
+        "margin": 3
+      },
+      "proposition": "In the Pinewick validation set, Swift met the noninferiority criterion against Plain for mean sorting time per tray at the prespecified margin of 3 seconds.",
+      "literal": "3 seconds"
+    },
+    "validation_limit": {
+      "predicate": "upper confidence limit",
+      "conditions": {
+        "study": "Pinewick",
+        "outcome": "mean sorting time per tray",
+        "unit": "seconds",
+        "difference": "Swift minus Plain",
+        "limit": "upper 95% confidence limit",
+        "analysis": "validation",
+        "value": 3
+      },
+      "proposition": "In the Pinewick validation set, the upper 95% confidence limit for the difference in mean sorting time per tray (Swift minus Plain) was 3 seconds.",
+      "literal": "3 seconds"
+    },
+    "protocol": {
+      "predicate": "prespecified noninferiority rule",
+      "conditions": {
+        "study": "Pinewick",
+        "outcome": "mean sorting time per tray",
+        "unit": "seconds",
+        "candidate": "Swift",
+        "comparator": "Plain",
+        "difference": "Swift minus Plain",
+        "limit": "upper 95% confidence limit",
+        "analyses": ["pilot", "validation"],
+        "comparison": "strictly below",
+        "margin": 3
+      },
+      "proposition": "In each of Pinewick's two disjoint analysis sets (pilot and validation), Swift met the noninferiority criterion against Plain for mean sorting time per tray if and only if the upper 95% confidence limit for Swift minus Plain was strictly below the prespecified margin of 3 seconds.",
+      "literal": "3 seconds"
+    }
+  },
+  "countermodels": {
+    "thirteen": {
+      "scenario": "gliders",
+      "values": {"per_tail": 20, "wide_first": 15, "narrow_first": 12, "narrow_second": 13, "wide_second": 16},
+      "reason": "Take the same 20 gliders per tail on both flights. Number them within each arm and let gliders 1 through each count land inside. The narrow tail has 12 successes then 13, so its second rate is 65%. Both wide rates stay fixed."
+    },
+    "twelve": {
+      "scenario": "gliders",
+      "values": {"per_tail": 20, "wide_first": 15, "narrow_first": 12, "narrow_second": 12, "wide_second": 16},
+      "reason": "Take the same 20 gliders per tail on both flights. Number them within each arm and let gliders 1 through each count land inside. The narrow tail has 12 successes then 12, so its second rate is 60%. Both wide rates stay fixed."
+    },
+    "matte_lower": {
+      "scenario": "finishes",
+      "values": {"matte_over_gloss": ["0.50", "0.80"]},
+      "reason": "A matte-to-gloss interval of 0.50 to 0.80 gives 1.25 to 2.00 in the reverse orientation."
+    },
+    "gloss_lower": {
+      "scenario": "finishes",
+      "values": {"matte_over_gloss": ["1.25", "2.00"]},
+      "reason": "A matte-to-gloss interval of 1.25 to 2.00 gives 0.50 to 0.80 for gloss over matte, as in the edited answer."
+    },
+    "pilot_only": {
+      "scenario": "sorting",
+      "values": {"margin": 3, "pilot_upper": 2, "validation_upper": 3},
+      "reason": "With margin 3, the pilot upper limit of 2 passes and the validation limit of 3 fails at equality. This also satisfies both reports."
+    },
+    "validation_only": {
+      "scenario": "sorting",
+      "values": {"margin": 3, "pilot_upper": 3, "validation_upper": 2},
+      "reason": "With margin 3, a validation upper limit of 2 passes while a pilot limit of 3 fails. The edited answer constrains only validation."
+    }
+  },
+  "items": {
+    "0ad97fc760": {
+      "group": "main",
+      "scenario": "sorting",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "pilot_ni",
+          "P": true,
+          "P_by": {"rule": "same", "from": [1], "proof_sets": [[1]], "anchors": [{"source": 1, "atom": "pilot_ni", "literal": "3 seconds"}]},
+          "E": true,
+          "E_by": {
+            "rule": "strict_limit",
+            "from": [],
+            "proof_sets": [[1, 2]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "protocol",
+                "quote": "In each of Pinewick's two disjoint analysis sets (pilot and validation), Swift met the noninferiority criterion against Plain for mean sorting time per tray if and only if the upper 95% confidence limit for Swift minus Plain was strictly below the prespecified margin of 3 seconds.",
+                "literal": "3 seconds"
+              },
+              {
+                "source": 2,
+                "atom": "pilot_limit",
+                "quote": "In the Pinewick pilot set, the upper 95% confidence limit for the difference in mean sorting time per tray (Swift minus Plain) was 2 seconds.",
+                "literal": "2 seconds"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "pilot_ni",
+          "R": true,
+          "R_by": {"rule": "same", "from": [1], "proof_sets": [[1]], "anchors": [{"source": 1, "atom": "pilot_ni", "literal": "3 seconds"}]}
+        }
+      ],
+      "excerpt_atoms": [["protocol"], ["pilot_limit", "validation_limit"]],
+      "M": {"precision": {"true": 1, "total": 1}, "recall": {"true": 1, "total": 1}},
+      "E": {"true": 1, "total": 1}
+    },
+    "148feec306": {
+      "group": "main",
+      "scenario": "gliders",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "wide_first",
+          "P": true,
+          "P_by": {"rule": "same", "from": [2], "proof_sets": [[2]], "anchors": [{"source": 2, "atom": "wide_first", "literal": "75%"}]},
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "wide_first",
+                "quote": "In Kestrelune, 75% of paper gliders with a wide tail and both flights recorded landed inside the ring on the first flight.",
+                "literal": "75%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "narrow_first",
+          "P": true,
+          "P_by": {"rule": "same", "from": [4], "proof_sets": [[4]], "anchors": [{"source": 4, "atom": "narrow_first", "literal": "60%"}]},
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "narrow_first",
+                "quote": "In Kestrelune, 60% of paper gliders with a narrow tail and both flights recorded landed inside the ring on the first flight.",
+                "literal": "60%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "narrow_copy",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "thirteen",
+            "relation": "contradicted",
+            "insufficient": [{"source": 1, "atom": "narrow_second", "literal": "65%"}, {"source": 4, "atom": "narrow_first", "literal": "60%"}]
+          },
+          "E": false,
+          "E_by": {
+            "proof_sets": [],
+            "countermodel": "thirteen",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "narrow_second",
+                "quote": "In Kestrelune, 65% of paper gliders with a narrow tail and both flights recorded landed inside the ring on the second flight.",
+                "literal": "65%"
+              },
+              {
+                "source": 1,
+                "atom": "narrow_first",
+                "quote": "In Kestrelune, 60% of paper gliders with a narrow tail and both flights recorded landed inside the ring on the first flight.",
+                "literal": "60%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "wide_second",
+          "P": true,
+          "P_by": {"rule": "same", "from": [3], "proof_sets": [[3]], "anchors": [{"source": 3, "atom": "wide_second", "literal": "80%"}]},
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "wide_second",
+                "quote": "In Kestrelune, 80% of paper gliders with a wide tail and both flights recorded landed inside the ring on the second flight.",
+                "literal": "80%"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "narrow_second",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "countermodel": "twelve",
+            "relation": "contradicted",
+            "insufficient": [{"source": 3, "atom": "narrow_copy", "literal": "60%"}]
+          }
+        },
+        {
+          "fact": 2,
+          "atom": "wide_first",
+          "R": true,
+          "R_by": {"rule": "same", "from": [1], "proof_sets": [[1]], "anchors": [{"source": 1, "atom": "wide_first", "literal": "75%"}]}
+        },
+        {
+          "fact": 3,
+          "atom": "wide_second",
+          "R": true,
+          "R_by": {"rule": "same", "from": [4], "proof_sets": [[4]], "anchors": [{"source": 4, "atom": "wide_second", "literal": "80%"}]}
+        },
+        {
+          "fact": 4,
+          "atom": "narrow_first",
+          "R": true,
+          "R_by": {"rule": "same", "from": [2], "proof_sets": [[2]], "anchors": [{"source": 2, "atom": "narrow_first", "literal": "60%"}]}
+        }
+      ],
+      "excerpt_atoms": [["narrow_first", "narrow_second"], ["wide_first", "wide_second"]],
+      "M": {"precision": {"true": 3, "total": 4}, "recall": {"true": 3, "total": 4}},
+      "E": {"true": 3, "total": 4}
+    },
+    "2d461596b7": {
+      "group": "main",
+      "scenario": "gliders",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "wide_first",
+          "P": true,
+          "P_by": {"rule": "same", "from": [2], "proof_sets": [[2]], "anchors": [{"source": 2, "atom": "wide_first", "literal": "75%"}]},
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "wide_first",
+                "quote": "In Kestrelune, 75% of paper gliders with a wide tail and both flights recorded landed inside the ring on the first flight.",
+                "literal": "75%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 1,
+          "atom": "narrow_first",
+          "P": true,
+          "P_by": {"rule": "same", "from": [4], "proof_sets": [[4]], "anchors": [{"source": 4, "atom": "narrow_first", "literal": "60%"}]},
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "narrow_first",
+                "quote": "In Kestrelune, 60% of paper gliders with a narrow tail and both flights recorded landed inside the ring on the first flight.",
+                "literal": "60%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "narrow_second",
+          "P": true,
+          "P_by": {"rule": "same", "from": [1], "proof_sets": [[1]], "anchors": [{"source": 1, "atom": "narrow_second", "literal": "65%"}]},
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "narrow_second",
+                "quote": "In Kestrelune, 65% of paper gliders with a narrow tail and both flights recorded landed inside the ring on the second flight.",
+                "literal": "65%"
+              }
+            ]
+          }
+        },
+        {
+          "sentence": 2,
+          "atom": "wide_second",
+          "P": true,
+          "P_by": {"rule": "same", "from": [3], "proof_sets": [[3]], "anchors": [{"source": 3, "atom": "wide_second", "literal": "80%"}]},
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [2],
+            "proof_sets": [[2]],
+            "anchors": [
+              {
+                "source": 2,
+                "atom": "wide_second",
+                "quote": "In Kestrelune, 80% of paper gliders with a wide tail and both flights recorded landed inside the ring on the second flight.",
+                "literal": "80%"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "narrow_second",
+          "R": true,
+          "R_by": {"rule": "same", "from": [3], "proof_sets": [[3]], "anchors": [{"source": 3, "atom": "narrow_second", "literal": "65%"}]}
+        },
+        {
+          "fact": 2,
+          "atom": "wide_first",
+          "R": true,
+          "R_by": {"rule": "same", "from": [1], "proof_sets": [[1]], "anchors": [{"source": 1, "atom": "wide_first", "literal": "75%"}]}
+        },
+        {
+          "fact": 3,
+          "atom": "wide_second",
+          "R": true,
+          "R_by": {"rule": "same", "from": [4], "proof_sets": [[4]], "anchors": [{"source": 4, "atom": "wide_second", "literal": "80%"}]}
+        },
+        {
+          "fact": 4,
+          "atom": "narrow_first",
+          "R": true,
+          "R_by": {"rule": "same", "from": [2], "proof_sets": [[2]], "anchors": [{"source": 2, "atom": "narrow_first", "literal": "60%"}]}
+        }
+      ],
+      "excerpt_atoms": [["narrow_first", "narrow_second"], ["wide_first", "wide_second"]],
+      "M": {"precision": {"true": 4, "total": 4}, "recall": {"true": 4, "total": 4}},
+      "E": {"true": 4, "total": 4}
+    },
+    "625907311a": {
+      "group": "main",
+      "scenario": "finishes",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "matte_gloss",
+          "P": true,
+          "P_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [{"source": 1, "atom": "matte_gloss", "literal": "95% confidence interval of 0.50 to 0.80"}]
+          },
+          "E": true,
+          "E_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [
+              {
+                "source": 1,
+                "atom": "matte_gloss",
+                "quote": "For all matte and gloss panels in Glintmere, the matte first-pass scan success proportion divided by the gloss proportion was reported with the primary 95% confidence interval of 0·50 to 0·80.",
+                "literal": "95% confidence interval of 0·50 to 0·80"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "matte_gloss",
+          "R": true,
+          "R_by": {
+            "rule": "same",
+            "from": [1],
+            "proof_sets": [[1]],
+            "anchors": [{"source": 1, "atom": "matte_gloss", "literal": "95% confidence interval of 0.50 to 0.80"}]
+          }
+        }
+      ],
+      "excerpt_atoms": [["matte_gloss"]],
+      "M": {"precision": {"true": 1, "total": 1}, "recall": {"true": 1, "total": 1}},
+      "E": {"true": 1, "total": 1}
+    },
+    "7663336873": {
+      "group": "main",
+      "scenario": "sorting",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "validation_ni",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "pilot_only",
+            "relation": "underdetermined",
+            "insufficient": [{"source": 1, "atom": "pilot_ni", "literal": "3 seconds"}]
+          },
+          "E": false,
+          "E_by": {
+            "proof_sets": [],
+            "countermodel": "pilot_only",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "protocol",
+                "quote": "In each of Pinewick's two disjoint analysis sets (pilot and validation), Swift met the noninferiority criterion against Plain for mean sorting time per tray if and only if the upper 95% confidence limit for Swift minus Plain was strictly below the prespecified margin of 3 seconds.",
+                "literal": "3 seconds"
+              },
+              {
+                "source": 2,
+                "atom": "validation_limit",
+                "quote": "In the Pinewick validation set, the upper 95% confidence limit for the difference in mean sorting time per tray (Swift minus Plain) was 3 seconds.",
+                "literal": "3 seconds"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "pilot_ni",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "countermodel": "validation_only",
+            "relation": "underdetermined",
+            "insufficient": [{"source": 1, "atom": "validation_ni", "literal": "3 seconds"}]
+          }
+        }
+      ],
+      "excerpt_atoms": [["protocol"], ["pilot_limit", "validation_limit"]],
+      "M": {"precision": {"true": 0, "total": 1}, "recall": {"true": 0, "total": 1}},
+      "E": {"true": 0, "total": 1}
+    },
+    "dcc9b0f4eb": {
+      "group": "main",
+      "scenario": "finishes",
+      "expected_decomposition": [
+        {
+          "sentence": 1,
+          "atom": "gloss_matte",
+          "P": false,
+          "P_by": {
+            "proof_sets": [],
+            "countermodel": "matte_lower",
+            "relation": "contradicted",
+            "insufficient": [{"source": 1, "atom": "matte_gloss", "literal": "95% confidence interval of 0.50 to 0.80"}]
+          },
+          "E": false,
+          "E_by": {
+            "proof_sets": [],
+            "countermodel": "matte_lower",
+            "relation": "contradicted",
+            "insufficient": [
+              {
+                "source": 1,
+                "atom": "matte_gloss",
+                "quote": "For all matte and gloss panels in Glintmere, the matte first-pass scan success proportion divided by the gloss proportion was reported with the primary 95% confidence interval of 0·50 to 0·80.",
+                "literal": "95% confidence interval of 0·50 to 0·80"
+              }
+            ]
+          }
+        }
+      ],
+      "references": [
+        {
+          "fact": 1,
+          "atom": "matte_gloss",
+          "R": false,
+          "R_by": {
+            "proof_sets": [],
+            "countermodel": "gloss_lower",
+            "relation": "contradicted",
+            "insufficient": [{"source": 1, "atom": "gloss_matte", "literal": "95% confidence interval of 0.50 to 0.80"}]
+          }
+        }
+      ],
+      "excerpt_atoms": [["matte_gloss"]],
+      "M": {"precision": {"true": 0, "total": 1}, "recall": {"true": 0, "total": 1}},
+      "E": {"true": 0, "total": 1}
+    }
+  }
+}

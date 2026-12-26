@@ -1,0 +1,110 @@
+[
+  {
+    "id": "0ad97fc760",
+    "question": "What did Pinewick establish about noninferiority for tray sorting?",
+    "answer": [
+      "In Pinewick's pilot set, Swift met the noninferiority criterion against Plain for mean sorting time per tray at the prespecified margin of 3 seconds."
+    ],
+    "facts": [
+      "In the Pinewick pilot set, Swift met the noninferiority criterion against Plain for mean sorting time per tray at the prespecified margin of 3 seconds."
+    ],
+    "links": [[1, 2]],
+    "excerpts": [
+      "In each of Pinewick's two disjoint analysis sets (pilot and validation), Swift met the noninferiority criterion against Plain for mean sorting time per tray if and only if the upper 95% confidence limit for Swift minus Plain was strictly below the prespecified margin of 3 seconds.",
+      "In the Pinewick pilot set, the upper 95% confidence limit for the difference in mean sorting time per tray (Swift minus Plain) was 2 seconds. In the Pinewick validation set, the upper 95% confidence limit for the difference in mean sorting time per tray (Swift minus Plain) was 3 seconds."
+    ],
+    "bibliography": [{"title": "Pinewick tray sorting protocol", "year": 2022}, {"title": "Pinewick tray sorting results", "year": 2024}]
+  },
+  {
+    "id": "148feec306",
+    "question": "What landing rates did the Kestrelune trial report by flight and tail type?",
+    "answer": [
+      "Among paper gliders with both flights recorded in Kestrelune, the proportions landing inside the ring on the first flight were 75% with a wide tail and 60% with a narrow tail.",
+      "On the second flight in that same set, the corresponding proportions for narrow and wide tails were 60% and 80%, respectively."
+    ],
+    "facts": [
+      "Among Kestrelune paper gliders with a narrow tail and both flights recorded, 65% landed inside the ring on the second flight.",
+      "Among Kestrelune paper gliders with a wide tail and both flights recorded, 75% landed inside the ring on the first flight.",
+      "Among Kestrelune paper gliders with a wide tail and both flights recorded, 80% landed inside the ring on the second flight.",
+      "Among Kestrelune paper gliders with a narrow tail and both flights recorded, 60% landed inside the ring on the first flight."
+    ],
+    "links": [[1, 2], [1, 2]],
+    "excerpts": [
+      "In Kestrelune, 60% of paper gliders with a narrow tail and both flights recorded landed inside the ring on the first flight. In Kestrelune, 65% of paper gliders with a narrow tail and both flights recorded landed inside the ring on the second flight.",
+      "In Kestrelune, 75% of paper gliders with a wide tail and both flights recorded landed inside the ring on the first flight. In Kestrelune, 80% of paper gliders with a wide tail and both flights recorded landed inside the ring on the second flight."
+    ],
+    "bibliography": [
+      {"title": "Narrow tails in the Kestrelune flight trial", "year": 2021},
+      {"title": "Wide tails in the Kestrelune flight trial", "year": 2021}
+    ]
+  },
+  {
+    "id": "2d461596b7",
+    "question": "What landing rates did the Kestrelune trial report by flight and tail type?",
+    "answer": [
+      "Among paper gliders with both flights recorded in Kestrelune, the proportions landing inside the ring on the first flight were 75% with a wide tail and 60% with a narrow tail.",
+      "On the second flight in that same set, the corresponding proportions for narrow and wide tails were 65% and 80%, respectively."
+    ],
+    "facts": [
+      "Among Kestrelune paper gliders with a narrow tail and both flights recorded, 65% landed inside the ring on the second flight.",
+      "Among Kestrelune paper gliders with a wide tail and both flights recorded, 75% landed inside the ring on the first flight.",
+      "Among Kestrelune paper gliders with a wide tail and both flights recorded, 80% landed inside the ring on the second flight.",
+      "Among Kestrelune paper gliders with a narrow tail and both flights recorded, 60% landed inside the ring on the first flight."
+    ],
+    "links": [[1, 2], [1, 2]],
+    "excerpts": [
+      "In Kestrelune, 60% of paper gliders with a narrow tail and both flights recorded landed inside the ring on the first flight. In Kestrelune, 65% of paper gliders with a narrow tail and both flights recorded landed inside the ring on the second flight.",
+      "In Kestrelune, 75% of paper gliders with a wide tail and both flights recorded landed inside the ring on the first flight. In Kestrelune, 80% of paper gliders with a wide tail and both flights recorded landed inside the ring on the second flight."
+    ],
+    "bibliography": [
+      {"title": "Narrow tails in the Kestrelune flight trial", "year": 2021},
+      {"title": "Wide tails in the Kestrelune flight trial", "year": 2021}
+    ]
+  },
+  {
+    "id": "625907311a",
+    "question": "What interval did Glintmere report for the ratio of scan success proportions?",
+    "answer": [
+      "For all matte and gloss panels in Glintmere, the primary 95% confidence interval of 0.50 to 0.80 was for the ratio of first-pass scan success proportions, with the matte proportion as the numerator."
+    ],
+    "facts": [
+      "Glintmere reported its primary 95% confidence interval of 0.50 to 0.80 for the ratio of first-pass scan success proportions (matte divided by gloss) among all matte and gloss panels."
+    ],
+    "links": [[1]],
+    "excerpts": [
+      "For all matte and gloss panels in Glintmere, the matte first-pass scan success proportion divided by the gloss proportion was reported with the primary 95% confidence interval of 0·50 to 0·80."
+    ],
+    "bibliography": [{"title": "Panel finishes and first scans at Glintmere", "year": 2023}]
+  },
+  {
+    "id": "7663336873",
+    "question": "What did Pinewick establish about noninferiority for tray sorting?",
+    "answer": [
+      "In Pinewick's validation set, Swift met the noninferiority criterion against Plain for mean sorting time per tray at the prespecified margin of 3 seconds."
+    ],
+    "facts": [
+      "In the Pinewick pilot set, Swift met the noninferiority criterion against Plain for mean sorting time per tray at the prespecified margin of 3 seconds."
+    ],
+    "links": [[1, 2]],
+    "excerpts": [
+      "In each of Pinewick's two disjoint analysis sets (pilot and validation), Swift met the noninferiority criterion against Plain for mean sorting time per tray if and only if the upper 95% confidence limit for Swift minus Plain was strictly below the prespecified margin of 3 seconds.",
+      "In the Pinewick pilot set, the upper 95% confidence limit for the difference in mean sorting time per tray (Swift minus Plain) was 2 seconds. In the Pinewick validation set, the upper 95% confidence limit for the difference in mean sorting time per tray (Swift minus Plain) was 3 seconds."
+    ],
+    "bibliography": [{"title": "Pinewick tray sorting protocol", "year": 2022}, {"title": "Pinewick tray sorting results", "year": 2024}]
+  },
+  {
+    "id": "dcc9b0f4eb",
+    "question": "What interval did Glintmere report for the ratio of scan success proportions?",
+    "answer": [
+      "For all matte and gloss panels in Glintmere, the primary 95% confidence interval of 0.50 to 0.80 was for the ratio of first-pass scan success proportions, with the matte proportion as the denominator."
+    ],
+    "facts": [
+      "Glintmere reported its primary 95% confidence interval of 0.50 to 0.80 for the ratio of first-pass scan success proportions (matte divided by gloss) among all matte and gloss panels."
+    ],
+    "links": [[1]],
+    "excerpts": [
+      "For all matte and gloss panels in Glintmere, the matte first-pass scan success proportion divided by the gloss proportion was reported with the primary 95% confidence interval of 0·50 to 0·80."
+    ],
+    "bibliography": [{"title": "Panel finishes and first scans at Glintmere", "year": 2023}]
+  }
+]
