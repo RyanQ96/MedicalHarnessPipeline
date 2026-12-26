@@ -36,7 +36,8 @@ _OTHER = re.compile(
     r"exclusion|excluded|excluding|without|not|never|versus|vs)\b|\bp\s*[<=>]", re.I)
 _METHOD_VETO = re.compile(
     r"\b(?:CI|confidence interval|results?|conclusions?|significant\w*|hazard ratio|"
-    r"risk ratio|odds ratio|excluded|exclusion|ineligible|subgroup|post.hoc)\b|\bp\s*[<=>]", re.I)
+    r"risk ratio|odds ratio|exclu\w*|ineligible|subgroup|post.hoc|unless|except|"
+    r"not|never|analys[ie]s|analy[sz]ed|follow.up)\b|\bp\s*[<=>]", re.I)
 
 
 def missing(item, sources):
@@ -77,6 +78,8 @@ def _bound(text, value):
     number = only([m for m in _NUMBER.finditer(text) if protocol.numbers(m[0]) == {value}],
                   "numeric occurrence count")
     bound = _measurement(text, number)
+    require(not re.match(r"\s*(?:[-–—−]|to\b|through\b|and\b|or\b)\s*[<>≤≥=]*\s*\d",
+                         text[bound["end"]:], re.I), "compound bound")
     before = text[:bound["start"]].rsplit(";", 1)[-1]
     markers = list(_POPULATION.finditer(before))
     require(markers and not _OTHER.search(before[markers[-1].start():]), "population context")

@@ -15,9 +15,13 @@ identity: Do the observation and the enrollment design concern the same trial? R
 attribution and corroborating design, population or arm details. A name, title or number alone
 is insufficient. Distinguish background references and other studies.
 field: Does the sentence state an enrollment criterion matching the original method in variable,
-time, sign, inclusivity, value and unit? Distinguish doses, estimates, intervals and endpoints.
+time, sign, inclusivity, value and unit? Distinguish trial entry from selection for an analysis,
+site, subgroup or follow-up sample, and from doses, estimates, intervals and endpoints.
 population: Does that criterion apply to the exact analyzed population and phase of this
-observation without a subgroup, pooling or follow-up shift?
+observation without a subgroup, pooling or follow-up shift? Review every excerpt for restrictions.
+Check what "overall" refers to at the observation itself. It can mean overall within a selected
+site or subgroup. Separate subgroup analyses do not establish scope. Trial enrollment alone
+cannot establish who contributed to the observation. Do not borrow results from another excerpt.
 Use match, conflict or unknown for each. Use unknown for any gap or ambiguity. Copy case.
 Select source IDs independently for the observation, its trial attribution, the design report's
 named registration, the enrollment rule and the analyzed population. Use unknown if unclear.

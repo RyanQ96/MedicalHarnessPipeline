@@ -329,6 +329,192 @@ class BridgeTests(unittest.TestCase):
             self.closed(s, w)
 
 
+OVERALL = "Results: Overall, " + RESULT.replace("In the", "in the")
+GROUPS = "Methods: We examined treatment effects overall and in prespecified subgroups."
+ARMS = "Conclusions: Events were fewer among those assigned to amber than among those assigned to slate."
+
+
+class ScopeTests(unittest.TestCase):
+    def abstains(self, **kwargs):
+        s, w = fixture(**kwargs)
+        self.assertEqual(w["flags"][1], ["unlocated_number"])
+        audit = propose(s, w)
+        self.assertEqual(audit["status"], "abstain", audit)
+        self.assertEqual(audit["abstained"][0]["position"], 2)
+        self.assertIsNone(request(s, w, 2))
+
+    def test_separate_analyses_and_comparisons_independently(self):
+        for text, context in [
+            (OVERALL, GROUPS),
+            (OVERALL, "We examined outcomes overall and within subgroups defined by site."),
+            (RESULT.replace("In the VELVET trial", "In the overall VELVET trial population"),
+             "We examined the overall population and prespecified subgroups."),
+            (RESULT.replace("In the", "Overall in the"), "We evaluated outcomes overall and by subgroup."),
+            (RESULT.replace("trial,", "trial, overall,"), "We also examined subgroups by age and sex."),
+            (RESULT.replace("trial,", "trial, in the overall population,"),
+             "We conducted prespecified subgroup analyses."),
+            ("Among all randomized participants, 14 and 23 events occurred on amber and slate in the VELVET trial.",
+             "Subgroups were examined separately."),
+            (OVERALL, "Treatment effects were examined in subgroups defined by baseline risk."),
+            (OVERALL, "Results were consistent across subgroups."),
+        ]:
+            with self.subTest(text=text, context=context):
+                s, w = fixture(origin=result_article(text=text, extra=[context]))
+                p = offered(s, w)
+                self.assertEqual(p["observations"], [A+"#a0"])
+                self.assertNotIn(context, json.dumps(request(s, w, 2)))
+        for comparison in (ARMS, "The rate was lower among those who received amber.",
+                           "Rates were 8% among those in the amber arm and 9% among those in the slate arm.",
+                           "Results were similar among those randomized to either arm."):
+            with self.subTest(comparison=comparison):
+                s, w = fixture(design=design_article(extra=[comparison]))
+                self.assertEqual(offered(s, w)["additions"], [B+"#a1", B+"#a0"])
+                self.assertNotIn(comparison, json.dumps(request(s, w, 2)))
+
+    def test_attribution_in_context_still_requires_a_distinct_overall_result(self):
+        anchor = "In the VELVET trial, we examined outcomes across prespecified subgroups."
+        observation = "Overall, adults on amber had 14 events and those on slate had 23."
+        origin = article(A, "VELVET", [anchor, observation], 2, 3, [2])
+        p = offered(*fixture(origin=origin))
+        self.assertEqual(p["identity"]["result_anchor"], A+"#a0")
+        self.assertEqual(p["observations"], [A+"#a1"])
+        plain = observation.removeprefix("Overall, ")
+        self.abstains(origin=article(A, "VELVET", [anchor, plain], 2, 3, [2]))
+
+    def test_different_label_field_and_check_routes(self):
+        name = "THREAD-6"
+        observation = "In the THREAD-6 study, overall, 32 volunteers returned logs."
+        method = "We enrolled volunteers aged at least 28 years for training."
+        origin = result_article(name=name, text=observation, kind="report",
+                                extra=["Subgroup analyses were performed by region."])
+        design = design_article(name=name, method=method, declaration=DECL.replace("VELVET", name),
+                                kind="study", role="conditions", extra=[ARMS])
+        p = offered(*fixture(origin=origin, design=design,
+                             claim=observation.replace("volunteers", "volunteers aged 28 years or older")))
+        self.assertEqual(p["identity"]["basis"], "one_declaration")
+        self.assertEqual(p["condition"]["excerpt"]["operator"], ">=")
+        self.assertEqual(p["population_review"], "unknown")
+
+    def test_overall_cannot_be_supplied_by_another_line_or_paraphrase(self):
+        for origin in (
+            result_article(extra=[GROUPS, OVERALL]),
+            article(A, "VELVET", [GROUPS, RESULT, OVERALL], 3, 3, [2, 4]),
+            article(A, "VELVET", [RESULT, GROUPS], 2, 2, [], title="Overall trial results"),
+            result_article(text="Overall survival in the VELVET trial was 14 versus 23 months.", extra=[GROUPS]),
+            result_article(text="Results: Overall, in the VELVET trial, 14 and 23 adults were randomly assigned.",
+                           extra=[GROUPS]),
+        ):
+            self.abstains(origin=origin, claim="Overall, " + CLAIM)
+        origin = result_article(kind="report", extra=[GROUPS])
+        origin[3]["candidate"]["text"] = origin[4]["text"] = "Overall, " + RESULT
+        self.abstains(origin=origin)
+
+    def test_ambiguous_or_borrowed_observation(self):
+        extra = "There were 31 logs."
+        origin = article(A, "VELVET", [OVERALL, extra, GROUPS], 2, 2, [3], kind="report")
+        self.abstains(origin=origin, claim=CLAIM.replace("23", "31"))
+        self.abstains(origin=origin, claim=CLAIM.replace("23", "2031"))  # publication year
+        check = origin[3]
+        check.update(result_ids=origin[4]["spans"], context_ids=[])
+        self.abstains(origin=origin)
+
+    def test_overall_within_subset_or_uncertain(self):
+        for change in ("a subgroup of adults", "a subset of adults", "women", "eligible adults",
+                       "older adults", "high-risk adults", "adults over 45", "adults attending visits",
+                       "adults with complete data", "adults who completed follow-up",
+                       "adults from one site", "adults in the upper quartile", "only adults",
+                       "per-protocol adults", "possibly adults", "responders", "selected adults"):
+            with self.subTest(change=change):
+                self.abstains(origin=result_article(text=OVERALL.replace("adults", change), extra=[GROUPS]))
+        for context in ("We examined a subgroup.", "We examined subgroups by age in women.",
+                        "Subgroup analyses found a benefit.", "We examined subgroups of completers.",
+                        "We examined subgroups; these results are for the largest group.",
+                        "This analysis was confined to the eastern region.",
+                        "Participants with available measurements contributed to this analysis.",
+                        "We analyzed a sample of trial participants.",
+                        "Participants completing follow-up were analyzed.",
+                        "This report concerns the northern region.", "The overall scope was unclear.",
+                        "Overall results are for patients with follow-up.",
+                        "We analyzed 34 of 120 participants.", "The analysis was limited to returnees.",
+                        "The population comprised women.", "We selected participants at two sites."):
+            with self.subTest(context=context):
+                self.abstains(origin=result_article(text=OVERALL, extra=[GROUPS, context]))
+        for title in ("A subgroup analysis", "Outcomes at a single center", "A nested substudy"):
+            self.abstains(origin=article(A, "VELVET", [OVERALL, GROUPS], 2, 2, [], title=title))
+        for replacement in ("women", "older adults", "adults from a hospital", "adults who responded"):
+            self.abstains(origin=result_article(text=OVERALL, extra=[GROUPS]),
+                          claim=CLAIM.replace("adults", replacement))
+
+    def test_mixed_populations_and_identity_vetoes_survive_both_exceptions(self):
+        for conflict in ("We pooled observations.", "Pooling was prespecified.",
+                         "We combined populations.", "The cohorts were merged.", "We used VELVET and FROST.",
+                         "A joint analysis was performed.",
+                         "In the FROST trial, adults wore labels.", "The VELVET II study was similar.",
+                         "A separate trial used this design.", "Previously registered as NCT11111111."):
+            with self.subTest(conflict=conflict):
+                self.abstains(origin=result_article(text=OVERALL, extra=[GROUPS, conflict]),
+                              design=design_article(extra=[ARMS]))
+                self.abstains(origin=result_article(text=OVERALL, extra=[GROUPS]),
+                              design=design_article(extra=[ARMS, conflict]))
+        origin = result_article(text=OVERALL, extra=[GROUPS])
+        different = DECL.replace("VELVET", "FROST")
+        for other in (design_article(key="55110"),
+                      design_article(key="55111", name="FROST", declaration=different),
+                      design_article(key="55112", name="FROST", declaration=different.replace("9876", "1234"),
+                                     extra=["Registered as NCT98765432."])):
+            self.abstains(origin=origin, more=[other])
+        self.abstains(origin=origin, claim=CLAIM.replace("adults", "a subgroup of adults"))
+        self.abstains(origin=origin, claim=CLAIM.replace("adults", "pooled adults"))
+
+    def test_donor_exception_is_specific_to_separate_arm_comparison(self):
+        for text in ("Events were fewer among those with diaries.", "Among those adults, events occurred.",
+                     "Events were fewer among those in the older group.",
+                     "Events were fewer among those assigned to amber who completed follow-up.",
+                     "Events were fewer among those receiving amber with prior training.",
+                     "We randomized more among those assigned to amber.",
+                     "Events were fewer among those on amber than among those with baseline data.",
+                     "We enrolled more adults among those receiving amber.",
+                     "Events were fewer among those taking amber in this subgroup.",
+                     "Among those receiving amber, more adults were eligible."):
+            with self.subTest(text=text):
+                self.abstains(design=design_article(extra=[ARMS, text]))
+        self.abstains(design=design_article(title=ARMS))
+        self.abstains(design=design_article(title="A secondary analysis", extra=[ARMS]))
+        self.abstains(origin=result_article(text=OVERALL, extra=[ARMS]))
+        self.abstains(design=design_article(extra=[GROUPS]))
+        self.abstains(design=design_article(method=METHOD[:-1] + " among those receiving more amber."))
+
+    def test_require_trial_entry_and_exact_bound(self):
+        origin = result_article(text=OVERALL, extra=[GROUPS])
+        for method in ("We included adults with a baseline index ≤47% in the analysis.",
+                       "We did not enroll adults with a baseline index ≤47%.",
+                       "We enrolled adults unless their baseline index was ≤47%.",
+                       "We included previously randomized adults with a baseline index ≤47%.",
+                       "We randomly assigned adults with a baseline index ≤47% for secondary analysis.",
+                       "We enrolled adults with a baseline index ≤47% at follow-up.",
+                       *(METHOD.replace("≤47%", x) for x in ("<47%", "≥47%", "≤47 years",
+                                                              "≤47% or less", "≤47% reduction",
+                                                              "≤47%–50%", "≤47% to 52%"))):
+            with self.subTest(method=method):
+                self.abstains(origin=origin, design=design_article(method=method, extra=[ARMS]))
+        self.abstains(origin=origin, design=design_article(extra=[ARMS, METHOD.replace("47", "52")]))
+
+    def test_skipped_lines_can_veto_but_never_supply_scope_or_a_number(self):
+        padding = "Additional information " * 80  # longer than the reader's per-line limit
+        for key, conflict in ((B, METHOD.replace("47", "52")), (A, "We pooled the results.")):
+            s, w = fixture(origin=result_article(text=OVERALL, extra=[GROUPS]))
+            sent = request(s, w, 2)
+            self.assertIsNotNone(sent)
+            s.docs[key]["abstract"] += "\n" + padding + conflict
+            self.assertIsNone(request(s, w, 2))
+        s, w = fixture(origin=result_article(extra=[GROUPS]))
+        s.docs[A]["abstract"] += "\n" + padding + OVERALL
+        self.assertIsNone(request(s, w, 2))
+        s, w = fixture(origin=result_article(text=OVERALL, extra=[GROUPS]), claim=CLAIM.replace("23", "31"))
+        s.docs[A]["abstract"] += "\n" + padding + EXTRA
+        self.assertIsNone(request(s, w, 2))
+
+
 class ReviewTests(unittest.TestCase):
     def setUp(self):
         self.s, self.w = fixture()
@@ -356,6 +542,31 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(result["admission"], "not_run")
         self.assertEqual(result["pointers"]["enrollment"], B+"#a0")
         self.assertNotIn("candidate", result)
+
+    def test_on_path_caution_is_visible_bound_and_cannot_stand_for_the_population(self):
+        origin = article(A, "VELVET", [GROUPS, OVERALL, DECL], 4, 3, [2, 4], role="population")
+        s, w = fixture(origin=origin, design=design_article(extra=[ARMS]))
+        before = deepcopy((s, w))
+        p = offered(s, w)
+        self.assertEqual(p["population_sources"], [A+"#a1"])
+        self.assertEqual(p["identity"]["basis"], "two_declarations")
+        req = request(s, w, 2)
+        system, data, _ = req
+        self.assertIn("site", system)
+        self.assertIn("subgroup", system)
+        self.assertEqual(data["excerpts"][A+"#a0"]["text"], GROUPS)
+        self.assertEqual(set(data["excerpts"]), {*p["candidate"]["spans"], *p["additions"]})
+        self.assertNotIn(ARMS, json.dumps(req))
+        reply = dict(self.reply, case=data["case"], observation=A+"#a1", attribution=A+"#a2",
+                     analyzed_population=A+"#a1")
+        recorded = validate(s, w, 2, req, reply)
+        self.assertEqual((recorded["status"], recorded["admission"]), ("review_recorded", "not_run"))
+        for change in (dict(population="unknown"), dict(population="conflict"), dict(field="unknown"),
+                       dict(identity="unknown"), dict(observation=A+"#a0"), dict(analyzed_population=A+"#a0")):
+            self.assertEqual(validate(s, w, 2, req, dict(reply, **change))["status"], "abstain")
+        del data["excerpts"][A+"#a0"]
+        self.assertEqual(validate(s, w, 2, req, reply)["status"], "abstain")
+        self.assertEqual((s, w), before)
 
     def test_unknown_negative_wrong_role_wrong_quote_all_abstain(self):
         for name in ("identity", "field", "population"):

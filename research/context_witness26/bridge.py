@@ -4,15 +4,13 @@ import re
 
 from medharness import _writer_contract as protocol
 from medharness import primary, registry, report_identity, scope_appeal, study_binding as sb
+from medharness.pipeline import Harness
 
+from . import scope
 from .conditions import claim_bound, competing_bound, method_bound, possible_observation
 from .provenance import Evidence, INVALID, Refusal, only, project, require
 
 
-_RESTRICTED = re.compile(
-    r"\b(?:subgroups?|substud(?:y|ies)|subset|stratum|subpopulation|post.hoc|"
-    r"restricted to|only those|among those|per.protocol|completers|extension study|"
-    r"trials|studies|another (?:study|trial)|separate (?:study|trial))\b", re.I)
 _DECLARATION = re.compile(
     r"(?:Trial registration:\s*)?(?P<label>" + scope_appeal._TRIAL_ID + r")"
     r"(?: [Tt]rial| [Ss]tudy)? (?:registration|ClinicalTrials\.gov (?:number|identifier))"
@@ -32,18 +30,24 @@ def _declaration(state, node):
     return code, sid
 
 
-def _single(text, label):
+def _single(text, label, *, report=False):
     """Veto competing identities, including suffix drift. Never infer an ID here."""
+    text = " ".join(text.split())
     mentions = scope_appeal._TRIAL_MENTION.findall(text) + scope_appeal._ATTRIBUTION.findall(text)
+    trial = scope_appeal._TRIAL_ID
+    for pair in re.findall(rf"(?<![\w-])({trial})(?: (?:and|or|versus|&) |/)({trial})(?![\w-])", text):
+        if label in pair:
+            mentions.extend(pair)
     root = re.split("[ -]", label)[0]
     versions = re.findall(r"(?<![\w-])" + re.escape(root)
                           + r"(?:-[A-Z0-9]+)*(?: (?:[IVX]+|\d+[A-Z]?))?(?![\w-])", text)
     require(not (sb._MULTI.search(text) or report_identity._MULTIPLE.search(text)
-                 or _RESTRICTED.search(text)) and all(x == label for x in mentions + versions),
+                 or scope.RESTRICTED.search(text) or (not report and scope.CAUTION.search(text)))
+            and all(x == label for x in mentions + versions),
             "competing identity or analysis")
 
 
-def _screen(state, node):
+def _screen(state, node, *, donor=False):
     doc, label = state.docs[node["key"]], node["name"]
     require(not primary._EXCLUDE.intersection(doc.get("pub_types", []))
             and label not in {"TRIAL", "STUDY", "RCT", "NCT"}
@@ -51,9 +55,10 @@ def _screen(state, node):
             "report type")
     # Whole local article for vetoes only. Omitted lines cannot supply a witness.
     text = doc["title"] + "\n" + doc["abstract"]
-    _single(text, label)
+    _single(text, label, report=True)
     require(sorted(registry._CODE.findall(text.upper())) == sorted(node["registrations"]),
             "registration conflict")
+    return scope.separate_context(doc, label, donor=donor)
 
 
 def _attribution(state, node, card):
@@ -77,7 +82,7 @@ def _pair(state, index, cards, target, item, value, bound):
     key = state.spans[cards[target]["row"]["spans"][0]]["key"]
     report = index.report(key)
     node = report[2]
-    _screen(state, node)
+    subgroups = _screen(state, node)
     origin = index.card(target, cards[target], report)
     label = node["name"]
     for text in (item["text"], cards[target]["row"]["text"]):
@@ -87,8 +92,13 @@ def _pair(state, index, cards, target, item, value, bound):
     observations = [i for i in origin["result"] if possible_observation(state.spans[i])]
     require(observations, "missing observation")
     population_sources = set(observations)
-    for role in ("population", "conditions"):
-        population_sources.update(set(node["edges"].get(role, ())).intersection(origin["context"]))
+    if subgroups:
+        # A methods line about other analyses stays visible, never a population witness.
+        result = only(origin["result"], "ambiguous result")
+        scope.overall(state.spans[result]["text"], label)
+    else:
+        for role in ("population", "conditions"):
+            population_sources.update(set(node["edges"].get(role, ())).intersection(origin["context"]))
     if target_code:
         population_sources.discard(anchor)
 
@@ -108,7 +118,7 @@ def _pair(state, index, cards, target, item, value, bound):
     donor_report = index.report(other)
     donor = donor_report[2]
     require(donor["name"] == label, "different study label")
-    _screen(state, donor)
+    comparison = _screen(state, donor, donor=True)
     for field in ("pmcid", "doi"):
         a, b = state.docs[key].get(field), state.docs[other].get(field)
         require(not a or not b or a.casefold() != b.casefold(), "duplicate record")
@@ -117,8 +127,10 @@ def _pair(state, index, cards, target, item, value, bound):
             set(registry._CODE.findall(item["text"].upper())) <= {target_code}, "code drift")
     for k, uids in others.items():
         if k != other:
-            require(not any(code in state.spans[s]["text"].upper()
-                            for u in uids for s in cards[u]["row"]["spans"]), "other registration")
+            doc = state.docs[k]
+            require(code not in (doc["title"] + "\n" + (doc.get("abstract") or "")).upper()
+                    and not any(code in state.spans[s]["text"].upper()
+                                for u in uids for s in cards[u]["row"]["spans"]), "other registration")
 
     # Keep identity and enrollment on ONE checked path. Graph roles are
     # pointers into that path, never a license to use the rest of a report.
@@ -127,7 +139,13 @@ def _pair(state, index, cards, target, item, value, bound):
     methods = {s for s in roles.values() if value in protocol.numbers(state.spans[s]["text"])}
     method = only(methods, "method role count")
     measurement = method_bound(state.spans[method], value, bound)
-    lines = (state.spans[i] for article in (node, donor) for i in article["sources"])
+    if subgroups or comparison:
+        observation = only(observations, "ambiguous observation")
+        scope.check_extension(state.spans[method]["text"], item["text"], cards[target]["row"]["text"],
+                              value, state.spans[observation]["text"])
+    # A competing bound is a veto even if the reader skipped a long sentence.
+    lines = (sp for k in (key, other)
+             for sp in Harness.spans_of(None, dict(state.docs[k], passages={})))
     require(not competing_bound(lines, method, measurement), "other threshold")
     covering = [u for u in others[other]
                 if {method, registration} <= set(cards[u]["row"]["spans"])]
