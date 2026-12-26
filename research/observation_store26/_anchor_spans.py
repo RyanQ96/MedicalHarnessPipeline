@@ -12,9 +12,9 @@ from .binding import _JOIN, _SPLIT, _VS, _locations
 _DEC = r"(?:\d+(?:[.·]\d+)?|\.\d+)(?:[eE][+−-]?\d+)?"
 _NUM = rf"(?:[+−-][ \t]*)?{_DEC}(?:[ \t]*[%‰])?"
 _CMP = r"(?:[<>]=?|[≤≥])"
-_LEVEL = r"(?:\d+(?:\.\d+)?\s*%\s*)?"
-_CI = r"\b(?:CI\b|confidence interval\b(?:\s*\(CI\))?)"
-_LIMITS = rf"{_NUM}\s*(?:to|[,–—−-])\s*{_NUM}"
+_LEVEL = r"(?:\d+(?:\.\d+)?\s*(?:%|percent\b)\s*)?"
+_CI = r"\b(?:CI\b|confidence interval\b(?:\s*(?:\(CI\)|\[CI\]))?)"
+_LIMITS = rf"{_NUM}\s*(?:to|[,–—−-])\s*{_NUM}(?:\s+percent\b)?"
 _COUNT = (r"(?:\bn\s*[=:]\s*\d+(?:,\d{3})*|\d+\s*(?:/|\bof\b)\s*\d+"
           r"|\(\s*\d+\s*\)|\d+(?=\s*\(\s*\d+(?:\.\d+)?\s*%\s*\)))")
 _TOKEN = re.compile(
@@ -36,7 +36,21 @@ _AFTER = re.compile(
     re.I,
 )
 _END = re.compile(r"[ \t]*(?:$|[;)\]]|[.,](?!\d)|\(\s*p\b)", re.I)
-_GAP = re.compile(r"[ \t]*[)\]]?[ \t]*[,;]?[ \t]*[(\[]?[ \t]*")
+_GAP = re.compile(r"[ \t]*(?:percent\b[ \t]*)?[)\]]?[ \t]*[,;]?[ \t]*[(\[]?[ \t]*", re.I)
+_DOSE = re.compile(r"(?<![\w.])\d+(?:\.\d+)?[ -](?:mg|mcg|μg|kg|g|ml)\b", re.I)
+_SCHEDULE = re.compile(r"\bevery[ -]\d+[ -](?:weeks?|days?|months?|hours?)\b", re.I)
+
+
+def _duration_value(text, start, right):
+    """A measured duration is not a visit time. Keep only local explicit estimates."""
+    if not re.match(rf"\s+{_TIME}\b", right, re.I):
+        return False
+    recent = _SPLIT.split(text[:start])[-1][-220:]
+    if re.search(r"\b(?:follow[ -]?up|followed|visit|after|before|within|at|over|during|by|for)\s*$", recent, re.I):
+        return False
+    # Do not turn median follow-up or age into an endpoint by proximity.
+    return bool(re.search(r"\b(?:median|mean)\b[^;]*\b(?:survival|duration|latency|time|delay)\b", recent, re.I)
+                and not re.search(r"\b(?:follow[ -]?up|followed|age|visit)\b", recent, re.I))
 
 
 @dataclass(frozen=True)
@@ -56,7 +70,8 @@ def _candidate(text, token):
     left, right = text[max(0, a-64):a], text[b:b+64]
     return not (re.search(r"[\w.·+−×-]$|\d,$", left) or re.match(r"[\w×]|[.,·]\d", right)
                 or (token[0].isdigit() and re.search(r"\b(?:arm|group)\s*$", left, re.I))
-                or _BEFORE.search(left) or _AFTER.match(right)
+                or _BEFORE.search(left) or (_AFTER.match(right) and not _duration_value(text, a, right))
+                or re.match(r"-(?:mg|mcg|μg|kg|g|ml)\b", right, re.I)
                 or re.fullmatch(r"(?:18|19|20|21)\d\d", token[0]))
 
 
@@ -129,7 +144,11 @@ def _locate(text, label, role, window, first=0, start=0):
     intro = text[:first]
     colon = intro.find(":")
     heading = b <= colon and not _SPLIT.search(intro, 0, colon)
-    opening = role == "endpoint" and a == 0 and b <= first and not _SPLIT.search(intro)
+    # A shared endpoint may follow a lead-in like 'During treatment, the mean …'.
+    # Never project arm labels, analysis sets or a second endpoint over this boundary.
+    opening = (role == "endpoint" and b <= first and not _SPLIT.search(intro)
+               and (a == 0 or re.search(r"\b(?:mean|median|number|rate|incidence)\b", intro[:b], re.I))
+               and not _JOIN.search(intro[:a]))
     require((heading or opening) and ":" not in text[left:start]
             and not any(m[0] != ";" for m in _SPLIT.finditer(text, b, start)),
             "nonlocal " + role)
@@ -153,7 +172,8 @@ def _arms(text, arms, measure, window, values, index):
         left = _start(prefix, len(prefix))
     pair = [_locate(text, arm, "arm", (left, right)) for arm in arms]
     for arm in arms:
-        require(not _TOKEN.search(arm) and not _JOIN.search(arm), "compound arm")
+        non_dose = _DOSE.sub('', _SCHEDULE.sub('', arm))
+        require(not _TOKEN.search(non_dose) and not _JOIN.search(arm), "compound arm")
     if len(pair) == 1:
         a, b = pair[0]["at"]
         side = text[left:start] if b <= start else text[value.end:right]
@@ -182,6 +202,10 @@ def _arms(text, arms, measure, window, values, index):
         if n <= a < d <= start:
             bridge = text[n:a] + text[d:start]
         bridge = re.sub(_COUNT, "", bridge, flags=re.I)
+        # A printed acronym may repeat the exact local measure (not another statistic).
+        initials = ''.join(w[0] for w in re.findall(r'[a-zA-Z]+', measure['text'])).upper()
+        if 2 <= len(initials) <= 6:
+            bridge = re.sub(r'^\s*\(' + re.escape(initials) + r'\)', '', bridge)
         require(n <= start and re.fullmatch(r"[\s,=:()\[\]]*(?:for\s*)?(?:of|was)?[\s,=:()\[\]]*",
                                            bridge, re.I), "detached measure")
     return pair
