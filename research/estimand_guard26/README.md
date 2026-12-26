@@ -1,4 +1,12 @@
-# S19 · Checked result → Writer (for 00)
+# S19b · Checked result → Writer (for 00)
+
+The fallback for a paraphrased clause is restricted to a single alphabetic endpoint qualifier
+and three immediately following shared words. The combined phrase must occur uniquely before
+the identical estimate in both the result and card. Separately labeled CIs are compared by
+level and literal lower/upper limits, preserving precision and percent marks. These are
+necessary routing criteria only. A proposal still needs independent semantic and delivery
+checks. In particular a shared phrase does not imply semantic identity or grammatical fit.
+No shipping hook or automatic recovery is provided.
 
 This offline adapter asks whether a qualifier still governs the observation the Writer kept.
 The effect and its interval form one observation. A modifier belonging only to an omitted

@@ -32,7 +32,9 @@ For material_loss, give the role, result source ID and shortest exact continuous
 shared by that result excerpt and card (one to six words, letters, spaces and hyphens only).
 Use unknown if this is unavailable. Optionally give one unique interior claim word in before to
 insert the phrase and a space immediately before that word. Do so only for a single unambiguous
-observation if this recovers a literal clause in both texts without other changes. At most one
+observation. The restored clause must be literal in both texts, or the same exact endpoint phrase
+including at least three subsequent words must be explicit at the one estimate in both texts.
+Do not transfer modifiers between different outcomes or analyses. At most one
 insertion in the entire response. Otherwise leave before empty. For every other status use role
 none and empty source, phrase and before. Copy case."""
 
@@ -71,8 +73,12 @@ def _observation(text):
             return None
     else:
         return None
-    return dict(measure=ratios[0][0] if ratios else "", point=point[0],
-                interval=cis[0][0] if cis else "")
+    interval = ''
+    if cis:
+        # Match only parsed display punctuation. Keep the level, signs, digits,
+        # precision, limits and percent marks literally; never round or rescale.
+        interval = f"{ci['level']}% CI {ci['lo']} to {ci['hi']}"
+    return dict(measure=ratios[0][0] if ratios else '', point=point[0], interval=interval)
 
 
 def _bind(index, cards, claim):
@@ -163,6 +169,42 @@ def _quantities(text):
     return list(grounding._quantities(grounding._normalize(report_reader._plain(text))))
 
 
+def _endpoint_anchor(texts, new, start, review, obs):
+    """Permit a proposal, not an admission, on a paraphrased statistical sentence.
+
+    The estimate, interval and adjacent endpoint phrase must survive independently.
+    No interpretation of a reconstructed phrase as a scientific verdict.
+    """
+    require(review['role'] == 'endpoint' and obs['measure'] and obs['interval'], 'not an endpoint')
+    phrase = review['phrase']
+    require(len(phrase.split()) == 1 and phrase.isalpha(), 'not a single modifier')
+    suffix = new[start + len(phrase) + 1:]
+    words = re.match(r'[^\W\d_]+(?: [^\W\d_]+){2}\b', suffix)
+    require(words and not rd._NEGATIVE.search(words[0]), 'no unique endpoint phrase')
+    core = words[0]
+    require(_literal(core, new) == start + len(phrase) + 1, 'position')
+    for text in [new, *texts]:
+        left = _literal(phrase + ' ' + core, text)
+        require(_literal(core, text) == left + len(phrase) + 1 and _observation(text) == obs,
+                'different endpoint or effect')
+        require(re.search(r'\b(?:the|an?) $', text[:left], re.I), 'qualified head')
+        point = _literal(obs['point'], text)
+        between = text[left:point]
+        require(left < point and not re.search(r'[;:/!?]|\b(?:or|but|not|without|whereas)\b',
+                                               between, re.I), 'compound endpoint')
+        # A single conjunction joining two arm counts is not a second endpoint.
+        # Never extend this allowance to the edited sentence or to another prose clause.
+        parts = re.split(r'\band\b', between, flags=re.I)
+        if len(parts) > 1:
+            require(text != new and len(parts) == 2 and re.match(r'\s*(?:in |for )?\d', parts[1]),
+                    'compound endpoint')
+            quantities = [_quantities(part) for part in parts]
+            require(all(len(side) == 2 and side[0][2] == '' and side[1][2] == '%'
+                        for side in quantities), 'not a pair of arm counts')
+        require(not re.search(r'\b(?:without|not|excluding|except)\s+(?:the|an?) $',
+                              text[:left], re.I), 'negated endpoint')
+
+
 def _proposal(state, summary, pos, claim, card, review):
     phrase, anchor = review["phrase"], review["before"]
     old = claim["text"]
@@ -174,8 +216,11 @@ def _proposal(state, summary, pos, claim, card, review):
     insert = phrase + " "
     new = old[:start] + insert + old[start:]
     result = state.spans[review["source"]]
-    _clause(result["text"], new)
-    _clause(card["text"], new)
+    try:
+        _clause(result['text'], new)
+        _clause(card['text'], new)
+    except Refusal:
+        _endpoint_anchor([result['text'], card['text']], new, start, review, _observation(old))
     # A shared statistic cannot disambiguate coordinated outcomes. Extra
     # quantities could also have their own modifiers. Leave both for review.
     obs = _observation(old)
