@@ -37,8 +37,8 @@ main{display:grid;grid-template-columns:minmax(640px,1.15fr) minmax(420px,1fr);g
 .lanehdr{grid-column:1/-1;align-self:end;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);padding-top:7px;margin-top:4px}
 .lanehdr.first{border-top:none;margin-top:0;padding-top:0}
 #grid{grid-template-rows:auto}
-.node .b span.warnb{background:#fff4e5;border-color:#f0c27b;color:#8a4b00}.node .b span.b-bug{background:#fdecec;border-color:#e8a3a3;color:#9b1c1c}.node .b span.b-latent{background:#f3f3f3;border-color:#ccc;color:#555}.node .b span.b-perf{background:#eaf3ff;border-color:#9cc3f5;color:#174ea6}
-li.iss{border-radius:6px;padding:5px 8px;margin:6px 0;list-style:none;margin-left:-18px}li.iss-bug{background:#fdecec;border:1px solid #e8a3a3}li.iss-gap{background:#fff4e5;border:1px solid #f0c27b}li.iss-latent{background:#f5f5f5;border:1px solid #ddd}li.iss-perf{background:#eaf3ff;border:1px solid #9cc3f5}
+.node .b span.warnb{background:#fff4e5;border-color:#f0c27b;color:#8a4b00}.node .b span.b-bug{background:#fdecec;border-color:#e8a3a3;color:#9b1c1c}.node .b span.b-latent{background:#f3f3f3;border-color:#ccc;color:#555}.node .b span.b-perf{background:#eaf3ff;border-color:#9cc3f5;color:#174ea6}.node .b span.b-fixed{background:#e9f7ee;border-color:#9fd3b0;color:#1a7f37}
+li.iss{border-radius:6px;padding:5px 8px;margin:6px 0;list-style:none;margin-left:-18px}li.iss-bug{background:#fdecec;border:1px solid #e8a3a3}li.iss-fixed{background:#e9f7ee;border:1px solid #9fd3b0}li.iss-gap{background:#fff4e5;border:1px solid #f0c27b}li.iss-latent{background:#f5f5f5;border:1px solid #ddd}li.iss-perf{background:#eaf3ff;border:1px solid #9cc3f5}
 h3.sech{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:16px 0 4px}.note.warn{background:#fff4e5;border:1px solid #f0c27b;border-radius:6px;padding:6px 9px;color:#5a3b00}
 table.glance{border-collapse:collapse;width:100%;font-size:12.5px}table.glance th,table.glance td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}table.glance th{background:var(--panel)}table.glance tr.click{cursor:pointer}table.glance tr.click:hover{background:#eef4ff}
 .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
@@ -66,7 +66,7 @@ table.ex{border-collapse:collapse;width:100%;font-size:12px;margin:4px 0}table.e
 details summary{cursor:pointer;color:#1d6fe0;font-size:12.5px}
 </style></head><body>
 <header>
-<h1>SPARK Task 2 · v2.1e runtime pipeline <button id="glancebtn" class="hbtn">☰ at a glance</button><button id="walk" class="hbtn" title="Step through the stages with a real dev question">▶ walk through an example</button></h1>
+<h1>SPARK Task 2 · __VERSION__ runtime pipeline <button id="glancebtn" class="hbtn">☰ at a glance</button><button id="walk" class="hbtn" title="Step through the stages with a real dev question">▶ walk through an example</button></h1>
 <div class="sub" id="subline"></div>
 <div class="chips" id="chips"></div>
 <div class="legend">Click any box for what it does, its rules, the exact LLM prompt and schema, model, parameters, cost and a real example.
@@ -82,11 +82,11 @@ const S = JSON.parse(document.getElementById('spec').textContent);
 const byId = Object.fromEntries(S.nodes.map(n => [n.id, n]));
 const kindColor = {llm:'var(--llm)',code:'var(--code)',retrieval:'var(--ret)',model:'var(--model)',conditional:'var(--cond)',eval:'var(--eval)',resource:'var(--res)',io:'#111'};
 const kindName = {llm:'LLM call',code:'deterministic code',retrieval:'retrieval',model:'neural reranker',conditional:'conditional step',eval:'offline evaluation',resource:'model / index',io:'input'};
-const ISSUE = [[/^KNOWN BUG/, 'bug', '⚠ known bug'], [/^Known gap/, 'gap', 'gap'], [/^Latent bug/, 'latent', 'latent bug'], [/^(Bottleneck|Inefficiency)/, 'perf', 'bottleneck']];
+const ISSUE = [[/^KNOWN BUG/, 'bug', '⚠ known bug'], [/^Fixed in v2\.1[a-z\-]+/, 'fixed', '✓ fixed in v2.1f-h'], [/^Known gap/, 'gap', 'gap'], [/^Latent bug/, 'latent', 'latent bug'], [/^(Bottleneck|Inefficiency)/, 'perf', 'bottleneck']];
 const issueOf = r => (ISSUE.find(([re]) => re.test(r)) || [null, null, null]);
 const el = (tag, attrs={}, ...kids) => { const e = document.createElement(tag); for (const [k,v] of Object.entries(attrs)) { if (k==='class') e.className=v; else if (k==='html') e.innerHTML=v; else e.setAttribute(k,v); } for (const c of kids) { if (c==null) continue; e.append(c instanceof Node ? c : document.createTextNode(String(c))); } return e; };
 const t = S.timing, tot = S.totals;
-document.getElementById('subline').textContent = `Branch v2/evidence-cards · runtime code ${S.pipeline_commit} (${S.version}) · one LLM for every LLM stage · stats from the sealed held-out run (${S.questions_in_stats} questions, cold start on 4 H100s shared with another user's jobs).`;
+document.getElementById('subline').textContent = `Branch v2/evidence-cards · runtime code ${S.pipeline_commit} (${S.version}) · one LLM for every LLM stage · stats from the held-out run (${S.questions_in_stats} questions, a set used several times by now; cold start on 4 H100s shared with another user's jobs).`;
 const chips = [`LLM: Qwen3.5-35B-A3B FP8 · SGLang · temp 0 · thinking off`, `≈${tot.calls_per_q} LLM calls / question`, `≈${Math.round(tot.prompt_tok_per_q/1000)}K prompt + ${Math.round(tot.completion_tok_per_q/1000)}K completion tokens / question`,
   `cold start → all ${t.valid_exports} exports: ${t.cold_to_all_exports_s}s = ${t.amortized_cold_s_per_question} s/question`, `server cold start ${t.server_cold_start_s}s`, `latency with ${t.questions} in flight: mean ${t.latency_mean_s}s`, `reranker: MedCPT cross-encoder`, `retrieval: Tantivy BM25 (PubMed + PMC)`];
 const cw = document.getElementById('chips'); chips.forEach(c => cw.append(el('span', {}, c)));
@@ -102,7 +102,7 @@ for (const n of S.nodes) {
   if (n.cost) badges.append(el('span', {}, `${n.cost.calls_per_q} calls/q`));
   if (n.time_median_s != null) badges.append(el('span', {title: 'median stage wall time per question in the 40-question cold batch (all questions in flight together)'}, n.id==='retrieve' ? `~${n.time_median_s}s (steps 2–5)` : `~${n.time_median_s}s`));
   const cats = [...new Set((n.rules||[]).map(r => issueOf(r)[1]).filter(Boolean))];
-  for (const c of ['bug','gap','latent','perf']) if (cats.includes(c)) badges.append(el('span', {class:'warnb b-' + c, title:'see the Rules tab'}, ISSUE.find(x => x[1]===c)[2]));
+  for (const c of ['bug','fixed','gap','latent','perf']) if (cats.includes(c)) badges.append(el('span', {class:'warnb b-' + c, title:'see the Rules tab'}, ISSUE.find(x => x[1]===c)[2]));
   const d = el('div', {class:`node k-${n.kind}`, id:'n_'+n.id, style:`grid-row:${r};grid-column:${c}`}, el('div', {class:'t'}, n.title), el('div', {class:'s'}, n.short || ''), badges);
   d.addEventListener('click', () => select(n.id));
   grid.append(d);
@@ -214,7 +214,7 @@ function glance() {
   R.append(tb);
   R.append(el('p', {class:'note'}, `Median seconds are stage wall times per question measured in the cold 40-question batch, with all questions in flight at once on 4 GPUs shared with another user's jobs, so they include queueing. Whole batch: ${S.timing.cold_to_all_exports_s}s from server cold start to all ${S.timing.valid_exports} exports = ${S.timing.amortized_cold_s_per_question} s/question amortized; latency per question mean ${S.timing.latency_mean_s}s, max ${S.timing.latency_max_s}s.`));
   R.append(el('h3', {class:'sech'}, 'Issues found while building this diagram'));
-  R.append(el('div', {class:'note'}, 'Three rounds of sub-agents checked this diagram against the code and run data: round 1 (4 agents) ≈470 statements in the 21 boxes, 44 corrected; round 2 (5 agents, also covering the page text, edges and examples) ≈445 statements, 26 corrected; round 3 (1 agent, only the rewritten statements) ≈144 statements, 4 corrected. The issues below were then re-checked by replaying the held-out traces.'));
+  R.append(el('div', {class:'note'}, 'Four rounds of sub-agents checked this diagram against the code and run data: round 1 (4 agents) ≈470 statements in the 21 boxes, 44 corrected; round 2 (5 agents, also covering the page text, edges and examples) ≈445 statements, 26 corrected; round 3 (1 agent, only the rewritten statements) ≈144 statements, 4 corrected; round 4 (v2.1h update: 5 checkers against the v2.1h code and runs, each followed by a refuter) ≈660 statements, 25 corrected. The issues below were then re-checked by replaying the held-out traces.'));
   for (const [re_, cls, label] of ISSUE) { const items = S.nodes.flatMap(n => (n.rules||[]).filter(r => re_.test(r)).map(r => ({n, r}))); if (!items.length) continue;
     const u = el('ul', {class:'rules'}); for (const {n, r} of items) { const li = el('li', {class:'iss iss-' + cls}); const a = el('a', {href:'#'}, n.title); a.onclick = (ev) => { ev.preventDefault(); select(n.id, 'Rules'); }; let rest = r.replace(re_, ''); const m = rest.match(/^\s*\(([^)]*)\)\s*:\s*/); const ttl = m ? m[1] : ''; rest = m ? rest.slice(m[0].length) : rest.replace(/^[\s:]+/, '');
       li.append(a, ' — '); if (ttl) li.append(el('b', {}, ttl + ': ')); li.append(rest); u.append(li); }
@@ -224,5 +224,5 @@ document.getElementById('glancebtn').onclick = glance;
 requestAnimationFrame(() => { glance(); });
 </script></body></html>"""
 out = ROOT / "docs/v2/diagram/pipeline.html"
-out.write_text(HTML.replace("__DATA__", data))
+out.write_text(HTML.replace("__DATA__", data).replace("__VERSION__", spec["version"]))
 print("wrote", out, out.stat().st_size, "bytes")

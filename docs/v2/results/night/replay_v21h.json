@@ -39,7 +39,7 @@
   "card:rejected->kept": 9
  },
  "audit_vs_v21g": {
-  "ident_unit_to_none": "55 flips / 20 unique: 53 correct removals (old unit matched a design abbreviation MAIC/NMA/ITC/IPDMA/MITT, a roman numeral 'phase III studies', or the LAST ACT sentence for ACT HIV); 2 accepted losses where the paper spells the name out ('Intergroupe Francophone du Myelome 2009', 'Hokusai Venous Thromboembolism (VTE) Cancer')",
+  "ident_unit_to_none": "55 flips / 20 unique: 52 correct removals (23 design abbreviations MAIC/NMA/ITC/IPDMA/MITT, 23 phase numerals 'phase III studies', 5 the LAST ACT sentence for ACT HIV, 1 a gene construct 'Alpi-IRES-CreERT2') and 3 losses of correct units where the paper spells the name out ('Intergroupe Francophone du Myelome 2009' x2, 'Hokusai Venous Thromboembolism (VTE) Cancer' x1); counted per flip (the v2.1h commit message said 53 + 2, counting unique cases for the losses)",
   "ident_unit_to_other": "117 flips / 58 unique: none names a wrong study; about half better (HELP OLE vs parent HELP, Hokusai VTE Cancer vs bare 'VTE', Global SYMPLICITY Registry vs 'Symplicity system', SOLO1 China cohort, CALGB (Alliance) 100104, CheckMate 238 vs 'This ITC', INPULSIS vs INPULSIS-ON, BENEFIT vs 'MRD benefit'), the rest equivalent",
   "ident_none_to_unit": "15 flips / 7 unique: all correct (TEMPO (...) 3-4 bridged, pooled OPERA I and II, EVOLVE-MS-1)",
   "guard": "14 -> 6 drops: 8 false drops fixed (core names 'OPERA trials', 'HORIZON-PFT trial', 'ION-2/3 trial', 'EAT trial'; RE-COVER printed only in the collective author), 0 new; the 6 left are correct (EARLY-AF on Kuniss 2021, STRENGTH on a review that never names it)",
