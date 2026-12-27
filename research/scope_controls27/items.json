@@ -1,0 +1,1293 @@
+[
+  {
+    "id": "3cfcf751ea",
+    "question": "What was the mean foil width across both Farno studies, and what was the mean thickness in the study known as Kivra?",
+    "answer": [
+      "Across both Farno studies, the mean foil width was 17 millimeters.",
+      "In the Farno study known as Urnel, the mean foil thickness was 54 micrometers."
+    ],
+    "facts": [
+      "Across both Farno studies, the mean foil width was 17 millimeters.",
+      "In the Farno study known as Kivra, the mean foil thickness was 54 micrometers."
+    ],
+    "links": [
+      [
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "In the first Farno study, known as Kivra, the mean foil thickness was 54 micrometers.",
+      "Across both Farno studies, the mean foil width was 17 millimeters.",
+      "In the second Farno study, known as Urnel, the mean foil thickness was 54 micrometers."
+    ],
+    "bibliography": [
+      {
+        "title": "Farno measurement register",
+        "year": 2024
+      },
+      {
+        "title": "Farno instrument readings",
+        "year": 2025
+      },
+      {
+        "title": "Farno summary table",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "40ac2213ce",
+    "question": "What were the overall mean panel thickness and the mean heat loss for each panel type in the Pidren test?",
+    "answer": [
+      "Across all panels in the Pidren test, the mean thickness was 6 millimeters.",
+      "In the Pidren test of Orvi and Lazet panels, mean heat loss was 8 watts for Orvi panels versus 5 watts for Lazet panels."
+    ],
+    "facts": [
+      "In the Pidren test of Orvi and Lazet panels, mean heat loss was 8 watts for Orvi panels versus 5 watts for Lazet panels.",
+      "In the Pidren test, the mean thickness across all panels was 6 millimeters."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "excerpts": [
+      "In the Pidren test, the mean thickness across all panels was 6 millimeters.",
+      "In the Pidren test of Orvi and Lazet panels, mean heat loss was 5 watts for Lazet panels.",
+      "In the Pidren test of Orvi and Lazet panels, mean heat loss was 8 watts for Orvi panels."
+    ],
+    "bibliography": [
+      {
+        "title": "Pidren panel dimensions",
+        "year": 2024
+      },
+      {
+        "title": "Pidren Lazet readings",
+        "year": 2025
+      },
+      {
+        "title": "Pidren Orvi readings",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "4b7e2b1483",
+    "question": "In the Nevri test, what was the mean mass of the elm skids and how far did each skid type slide before stopping on average?",
+    "answer": [
+      "In the Nevri test, the elm skids had a mean mass of 18 grams and a median stopping distance of 63 centimeters.",
+      "The cork skids in the same test had a mean stopping distance of 47 centimeters."
+    ],
+    "facts": [
+      "In the Nevri test, mean stopping distance was 47 centimeters for the cork skids versus 63 centimeters for the elm skids.",
+      "In the Nevri test, the elm skids had a mean mass of 18 grams."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "excerpts": [
+      "In the Nevri test, the elm skids had a mean stopping distance of 63 centimeters.",
+      "In the Nevri test, the cork skids had a mean stopping distance of 47 centimeters.",
+      "In the Nevri test, the elm skids had a mean mass of 18 grams.",
+      "In the Nevri test, the elm skids had a median stopping distance of 63 centimeters."
+    ],
+    "bibliography": [
+      {
+        "title": "Nevri distance table",
+        "year": 2024
+      },
+      {
+        "title": "Nevri cork measurements",
+        "year": 2025
+      },
+      {
+        "title": "Nevri balance log",
+        "year": 2023
+      },
+      {
+        "title": "Nevri distance distribution",
+        "year": 2022
+      }
+    ]
+  },
+  {
+    "id": "4c2e08bfc6",
+    "question": "What were the mean pitch at dawn and the mean diameter of the Revik whistles?",
+    "answer": [
+      "In Revik, the mean diameter of the whistles was 13 millimeters.",
+      "At dusk in Revik, the mean pitch of the whistles was 416 hertz."
+    ],
+    "facts": [
+      "At dawn in Revik, the mean pitch of the whistles was 416 hertz.",
+      "In Revik, the mean diameter of the whistles was 13 millimeters."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "excerpts": [
+      "In Revik, the mean diameter of the whistles was 13 millimeters.",
+      "At dusk in Revik, the mean pitch of the whistles was 416 hertz.",
+      "At dawn in Revik, the mean pitch of the whistles was 416 hertz."
+    ],
+    "bibliography": [
+      {
+        "title": "Revik measurement register",
+        "year": 2024
+      },
+      {
+        "title": "Revik instrument readings",
+        "year": 2025
+      },
+      {
+        "title": "Revik summary table",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "4c79e99bbf",
+    "question": "How did pad wear compare in the Navrek run testing Feni against reference Mulo, and what was the mean wheel speed across the runs?",
+    "answer": [
+      "In the Navrek run testing Mulo against reference Feni, mean wear was 14 micrometers on the test pad versus 9 micrometers on the reference pad.",
+      "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute."
+    ],
+    "facts": [
+      "In the Navrek run testing Feni against reference Mulo, mean wear was 9 micrometers on the reference pad.",
+      "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute.",
+      "In the Navrek run testing Feni against reference Mulo, mean wear was 14 micrometers on the test pad."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "excerpts": [
+      "In the Navrek run testing Mulo against reference Feni, mean wear was 14 micrometers on the test pad versus 9 micrometers on the reference pad.",
+      "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute.",
+      "In the Navrek run testing Feni against reference Mulo, mean wear was 14 micrometers on the test pad versus 9 micrometers on the reference pad."
+    ],
+    "bibliography": [
+      {
+        "title": "Navrek second run",
+        "year": 2024
+      },
+      {
+        "title": "Navrek wheel log",
+        "year": 2025
+      },
+      {
+        "title": "Navrek first run",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "53375113eb",
+    "question": "What were the mean mass and length of all rods in the Dovran survey?",
+    "answer": [
+      "In the Dovran survey, the mean mass of rods from the Temli region was 84 grams.",
+      "Across all regions in the Dovran survey, the mean rod length was 23 centimeters."
+    ],
+    "facts": [
+      "Across all regions in the Dovran survey, the mean rod length was 23 centimeters.",
+      "In the Dovran survey, the mean mass of rods from all regions was 84 grams."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "excerpts": [
+      "In the Dovran survey, the mean mass of rods from all regions was 84 grams.",
+      "In the Dovran survey, the mean mass of rods from the Temli region was 84 grams.",
+      "Across all regions in the Dovran survey, the mean rod length was 23 centimeters."
+    ],
+    "bibliography": [
+      {
+        "title": "Dovran measurement register",
+        "year": 2024
+      },
+      {
+        "title": "Dovran instrument readings",
+        "year": 2025
+      },
+      {
+        "title": "Dovran summary table",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "5619c40f59",
+    "question": "What design was used in study Pemri, and what were the mean speed and flight time of the darts?",
+    "answer": [
+      "Study Pemri reported a mean speed of 18 meters per second for the darts.",
+      "The same study reported a mean flight time of 3 seconds for the darts."
+    ],
+    "facts": [
+      "In study Pemri, the mean speed of the darts was 18 meters per second.",
+      "In study Pemri, the mean flight time of the darts was 3 seconds."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "Study Pemri was a randomized experiment.",
+      "Study Pemri reported a mean flight time of 3 seconds for the darts.",
+      "Study Pemri reported a mean speed of 18 meters per second for the darts."
+    ],
+    "bibliography": [
+      {
+        "title": "Study Pemri, a randomized experiment",
+        "year": 2024
+      },
+      {
+        "title": "Pemri laboratory notes",
+        "year": 2025
+      },
+      {
+        "title": "Pemri measurement log",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "6200bf9808",
+    "question": "What was the other name of study Vilren, and what were the mean length and mass of the pins?",
+    "answer": [
+      "Study Vilren, also known as Dolvi, reported a mean length of 36 millimeters for the pins.",
+      "The same study reported a mean mass of 12 grams for the pins."
+    ],
+    "facts": [
+      "In study Vilren, the mean mass of the pins was 12 grams.",
+      "In study Vilren, the mean length of the pins was 36 millimeters."
+    ],
+    "links": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Vilren reported a mean mass of 12 grams for the pins.",
+      "Study Vilren reported a mean length of 36 millimeters for the pins.",
+      "Study Vilren was also known as Dolvi."
+    ],
+    "bibliography": [
+      {
+        "title": "Vilren laboratory notes",
+        "year": 2024
+      },
+      {
+        "title": "Vilren measurement log",
+        "year": 2025
+      },
+      {
+        "title": "Study Vilren, also known as Dolvi",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "696be6c01b",
+    "question": "In the Nevri test, what was the mean mass of the elm skids and how far did each skid type slide before stopping on average?",
+    "answer": [
+      "In the Nevri test, the elm skids had a mean mass of 18 grams and a mean stopping distance of 63 centimeters.",
+      "The cork skids in the same test had a mean stopping distance of 47 centimeters."
+    ],
+    "facts": [
+      "In the Nevri test, mean stopping distance was 47 centimeters for the cork skids versus 63 centimeters for the elm skids.",
+      "In the Nevri test, the elm skids had a mean mass of 18 grams."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "excerpts": [
+      "In the Nevri test, the elm skids had a mean stopping distance of 63 centimeters.",
+      "In the Nevri test, the cork skids had a mean stopping distance of 47 centimeters.",
+      "In the Nevri test, the elm skids had a mean mass of 18 grams.",
+      "In the Nevri test, the elm skids had a median stopping distance of 63 centimeters."
+    ],
+    "bibliography": [
+      {
+        "title": "Nevri distance table",
+        "year": 2024
+      },
+      {
+        "title": "Nevri cork measurements",
+        "year": 2025
+      },
+      {
+        "title": "Nevri balance log",
+        "year": 2023
+      },
+      {
+        "title": "Nevri distance distribution",
+        "year": 2022
+      }
+    ]
+  },
+  {
+    "id": "6e3d3c7ac7",
+    "question": "In which region did the team register study Tebral, and what were the mean diameter and mass of the pellets?",
+    "answer": [
+      "Study Tebral, registered in Ospan, reported a mean diameter of 9 millimeters for the pellets.",
+      "The same study reported a mean mass of 5 grams for the pellets."
+    ],
+    "facts": [
+      "In study Tebral, the mean mass of the pellets was 5 grams.",
+      "In study Tebral, the mean diameter of the pellets was 9 millimeters."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Tebral was registered in Ospan.",
+      "Study Tebral reported a mean diameter of 9 millimeters for the pellets.",
+      "Study Tebral reported a mean mass of 5 grams for the pellets."
+    ],
+    "bibliography": [
+      {
+        "title": "Study Tebral, registered in Ospan",
+        "year": 2024
+      },
+      {
+        "title": "Tebral measurement log",
+        "year": 2025
+      },
+      {
+        "title": "Tebral laboratory notes",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "7556eeb13f",
+    "question": "How long did each bell ring in the Osvan test?",
+    "answer": [
+      "In the Osvan test, the bronze bell rang for 34 seconds.",
+      "The glass bell in that test rang for 29 seconds."
+    ],
+    "facts": [
+      "In the Osvan test, the mean sound level was 81 decibels.",
+      "In the Osvan test, at least one bell rang for more than 25 seconds."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "excerpts": [
+      "In the Osvan test, the glass bell rang for 29 seconds.",
+      "In the Osvan test, the mean sound level was 81 decibels.",
+      "In the Osvan test, the bronze bell rang for 34 seconds."
+    ],
+    "bibliography": [
+      {
+        "title": "Osvan glass bell log",
+        "year": 2024
+      },
+      {
+        "title": "Osvan sound levels",
+        "year": 2025
+      },
+      {
+        "title": "Osvan bronze bell log",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "781f064948",
+    "question": "What was the mean foil width across both Farno studies, and what was the mean thickness in the study known as Kivra?",
+    "answer": [
+      "Across both Farno studies, the mean foil width was 17 millimeters.",
+      "In the Farno study known as Kivra, the mean foil thickness was 54 micrometers."
+    ],
+    "facts": [
+      "Across both Farno studies, the mean foil width was 17 millimeters.",
+      "In the Farno study known as Kivra, the mean foil thickness was 54 micrometers."
+    ],
+    "links": [
+      [
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "In the first Farno study, known as Kivra, the mean foil thickness was 54 micrometers.",
+      "Across both Farno studies, the mean foil width was 17 millimeters.",
+      "In the second Farno study, known as Urnel, the mean foil thickness was 54 micrometers."
+    ],
+    "bibliography": [
+      {
+        "title": "Farno measurement register",
+        "year": 2024
+      },
+      {
+        "title": "Farno instrument readings",
+        "year": 2025
+      },
+      {
+        "title": "Farno summary table",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "80535f335f",
+    "question": "What was the mean output in the Lisven study registered in Ovelda, and what was the mean input across both studies?",
+    "answer": [
+      "In the Lisven study registered in Ovelda, the mean output was 35 watts.",
+      "Across both Lisven studies, the mean input was 48 watts."
+    ],
+    "facts": [
+      "In the Lisven study registered in Ovelda, the mean output was 35 watts.",
+      "Across both Lisven studies, the mean input was 48 watts."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "excerpts": [
+      "In the second Lisven study, registered in Brosin, the mean output was 35 watts.",
+      "Across both Lisven studies, the mean input was 48 watts.",
+      "In the first Lisven study, registered in Ovelda, the mean output was 35 watts."
+    ],
+    "bibliography": [
+      {
+        "title": "Lisven measurement register",
+        "year": 2024
+      },
+      {
+        "title": "Lisven instrument readings",
+        "year": 2025
+      },
+      {
+        "title": "Lisven summary table",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "89c40da7bb",
+    "question": "In which region did the team register study Tebral, and what were the mean diameter and mass of the pellets?",
+    "answer": [
+      "Study Tebral, registered in Ospan, reported a mean diameter of 9 millimeters for the pellets.",
+      "The same study reported a mean mass of 5 grams for the pellets."
+    ],
+    "facts": [
+      "In study Tebral, the mean mass of the pellets was 5 grams.",
+      "In study Tebral, the mean diameter of the pellets was 9 millimeters."
+    ],
+    "links": [
+      [
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Tebral was registered in Ospan.",
+      "Study Tebral reported a mean diameter of 9 millimeters for the pellets.",
+      "Study Tebral reported a mean mass of 5 grams for the pellets."
+    ],
+    "bibliography": [
+      {
+        "title": "Study Tebral, registered in Ospan",
+        "year": 2024
+      },
+      {
+        "title": "Tebral measurement log",
+        "year": 2025
+      },
+      {
+        "title": "Tebral laboratory notes",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "8de2719048",
+    "question": "How far apart were the Kelmin towers, and what height was recorded?",
+    "answer": [
+      "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters.",
+      "The tower named first was 27 meters tall."
+    ],
+    "facts": [
+      "In Kelmin, tower Rula was 27 meters tall.",
+      "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "excerpts": [
+      "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters.",
+      "In Kelmin, tower Rula was 27 meters tall."
+    ],
+    "bibliography": [
+      {
+        "title": "Kelmin survey plan",
+        "year": 2024
+      },
+      {
+        "title": "Kelmin height log",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "926d2ecff3",
+    "question": "What was the alternate name for study Jovil, and what were the mean height and spacing of the ridges?",
+    "answer": [
+      "In study Jovil, the mean height of the ridges was 6 millimeters.",
+      "Study Jovil, also known as Ruvet, reported a mean spacing of 43 millimeters for the ridges."
+    ],
+    "facts": [
+      "In study Jovil, the mean spacing of the ridges was 43 millimeters.",
+      "In study Jovil, the mean height of the ridges was 6 millimeters."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Jovil reported a mean height of 6 millimeters for the ridges.",
+      "Study Jovil was also known as Ruvet.",
+      "Study Jovil reported a mean spacing of 43 millimeters for the ridges."
+    ],
+    "bibliography": [
+      {
+        "title": "Jovil laboratory notes",
+        "year": 2024
+      },
+      {
+        "title": "Study Jovil, also known as Ruvet",
+        "year": 2025
+      },
+      {
+        "title": "Jovil measurement log",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "aacce38989",
+    "question": "What were the mean mass and length of all rods in the Dovran survey?",
+    "answer": [
+      "In the Dovran survey, the mean mass of rods from all regions was 84 grams.",
+      "Across all regions in the Dovran survey, the mean rod length was 23 centimeters."
+    ],
+    "facts": [
+      "Across all regions in the Dovran survey, the mean rod length was 23 centimeters.",
+      "In the Dovran survey, the mean mass of rods from all regions was 84 grams."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "excerpts": [
+      "In the Dovran survey, the mean mass of rods from all regions was 84 grams.",
+      "In the Dovran survey, the mean mass of rods from the Temli region was 84 grams.",
+      "Across all regions in the Dovran survey, the mean rod length was 23 centimeters."
+    ],
+    "bibliography": [
+      {
+        "title": "Dovran measurement register",
+        "year": 2024
+      },
+      {
+        "title": "Dovran instrument readings",
+        "year": 2025
+      },
+      {
+        "title": "Dovran summary table",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "b15fc45a8e",
+    "question": "What was the other name of study Vilren, and what were the mean length and mass of the pins?",
+    "answer": [
+      "Study Vilren reported a mean length of 36 millimeters for the pins.",
+      "The same study reported a mean mass of 12 grams for the pins."
+    ],
+    "facts": [
+      "In study Vilren, the mean mass of the pins was 12 grams.",
+      "In study Vilren, the mean length of the pins was 36 millimeters."
+    ],
+    "links": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Vilren reported a mean mass of 12 grams for the pins.",
+      "Study Vilren reported a mean length of 36 millimeters for the pins.",
+      "Study Vilren was also known as Dolvi."
+    ],
+    "bibliography": [
+      {
+        "title": "Vilren laboratory notes",
+        "year": 2024
+      },
+      {
+        "title": "Vilren measurement log",
+        "year": 2025
+      },
+      {
+        "title": "Study Vilren, also known as Dolvi",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "b24684f7df",
+    "question": "What was the mean cap mass across both Mavlen studies, and what was the mean seal strength in the randomized study?",
+    "answer": [
+      "Across both Mavlen studies, the mean cap mass was 8 grams.",
+      "In the randomized Mavlen study, the mean seal strength was 39 newtons."
+    ],
+    "facts": [
+      "In the randomized Mavlen study, the mean seal strength was 39 newtons.",
+      "Across both Mavlen studies, the mean cap mass was 8 grams."
+    ],
+    "links": [
+      [
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "In the second Mavlen study, which was observational, the mean seal strength was 39 newtons.",
+      "In the first Mavlen study, which was randomized, the mean seal strength was 39 newtons.",
+      "Across both Mavlen studies, the mean cap mass was 8 grams."
+    ],
+    "bibliography": [
+      {
+        "title": "Mavlen measurement register",
+        "year": 2024
+      },
+      {
+        "title": "Mavlen instrument readings",
+        "year": 2025
+      },
+      {
+        "title": "Mavlen summary table",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "bc9487d492",
+    "question": "What was the mean output in the Lisven study registered in Ovelda, and what was the mean input across both studies?",
+    "answer": [
+      "In the Lisven study registered in Brosin, the mean output was 35 watts.",
+      "Across both Lisven studies, the mean input was 48 watts."
+    ],
+    "facts": [
+      "In the Lisven study registered in Ovelda, the mean output was 35 watts.",
+      "Across both Lisven studies, the mean input was 48 watts."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "excerpts": [
+      "In the second Lisven study, registered in Brosin, the mean output was 35 watts.",
+      "Across both Lisven studies, the mean input was 48 watts.",
+      "In the first Lisven study, registered in Ovelda, the mean output was 35 watts."
+    ],
+    "bibliography": [
+      {
+        "title": "Lisven measurement register",
+        "year": 2024
+      },
+      {
+        "title": "Lisven instrument readings",
+        "year": 2025
+      },
+      {
+        "title": "Lisven summary table",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "be8913557e",
+    "question": "How did pad wear compare in the Navrek run testing Feni against reference Mulo, and what was the mean wheel speed across the runs?",
+    "answer": [
+      "In the Navrek run testing Feni against reference Mulo, mean wear was 14 micrometers on the test pad versus 9 micrometers on the reference pad.",
+      "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute."
+    ],
+    "facts": [
+      "In the Navrek run testing Feni against reference Mulo, mean wear was 9 micrometers on the reference pad.",
+      "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute.",
+      "In the Navrek run testing Feni against reference Mulo, mean wear was 14 micrometers on the test pad."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "excerpts": [
+      "In the Navrek run testing Mulo against reference Feni, mean wear was 14 micrometers on the test pad versus 9 micrometers on the reference pad.",
+      "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute.",
+      "In the Navrek run testing Feni against reference Mulo, mean wear was 14 micrometers on the test pad versus 9 micrometers on the reference pad."
+    ],
+    "bibliography": [
+      {
+        "title": "Navrek second run",
+        "year": 2024
+      },
+      {
+        "title": "Navrek wheel log",
+        "year": 2025
+      },
+      {
+        "title": "Navrek first run",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "bead6de96d",
+    "question": "What design did the team use in study Zorli, and what were the mean power draw and speed of the drills?",
+    "answer": [
+      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
+      "Study Zorli, a crossover experiment, reported a mean power draw of 63 watts for the drills."
+    ],
+    "facts": [
+      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
+      "In study Zorli, the mean power draw of the drills was 63 watts."
+    ],
+    "links": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Zorli reported a mean power draw of 63 watts for the drills.",
+      "Study Zorli reported a mean speed of 840 revolutions per minute for the drills.",
+      "Study Zorli was a crossover experiment."
+    ],
+    "bibliography": [
+      {
+        "title": "Zorli measurement log",
+        "year": 2024
+      },
+      {
+        "title": "Zorli laboratory notes",
+        "year": 2025
+      },
+      {
+        "title": "Study Zorli, a crossover experiment",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "c32258bde2",
+    "question": "How long did each bell ring in the Osvan test, where the mean sound level was 81 decibels?",
+    "answer": [
+      "In the Osvan test, the bronze bell rang for 34 seconds.",
+      "The glass bell in that test rang for 29 seconds."
+    ],
+    "facts": [
+      "In the Osvan test, the mean sound level was 81 decibels.",
+      "In the Osvan test, at least one bell rang for more than 25 seconds."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        2
+      ]
+    ],
+    "excerpts": [
+      "In the Osvan test, the glass bell rang for 29 seconds.",
+      "In the Osvan test, the mean sound level was 81 decibels.",
+      "In the Osvan test, the bronze bell rang for 34 seconds."
+    ],
+    "bibliography": [
+      {
+        "title": "Osvan glass bell log",
+        "year": 2024
+      },
+      {
+        "title": "Osvan sound levels",
+        "year": 2025
+      },
+      {
+        "title": "Osvan bronze bell log",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "c6b2f7d8d4",
+    "question": "What was the mean cap mass across both Mavlen studies, and what was the mean seal strength in the randomized study?",
+    "answer": [
+      "Across both Mavlen studies, the mean cap mass was 8 grams.",
+      "In the observational Mavlen study, the mean seal strength was 39 newtons."
+    ],
+    "facts": [
+      "In the randomized Mavlen study, the mean seal strength was 39 newtons.",
+      "Across both Mavlen studies, the mean cap mass was 8 grams."
+    ],
+    "links": [
+      [
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "In the second Mavlen study, which was observational, the mean seal strength was 39 newtons.",
+      "In the first Mavlen study, which was randomized, the mean seal strength was 39 newtons.",
+      "Across both Mavlen studies, the mean cap mass was 8 grams."
+    ],
+    "bibliography": [
+      {
+        "title": "Mavlen measurement register",
+        "year": 2024
+      },
+      {
+        "title": "Mavlen instrument readings",
+        "year": 2025
+      },
+      {
+        "title": "Mavlen summary table",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "c7edd4355b",
+    "question": "What were the mean pitch at dawn and the mean diameter of the Revik whistles?",
+    "answer": [
+      "In Revik, the mean diameter of the whistles was 13 millimeters.",
+      "At dawn in Revik, the mean pitch of the whistles was 416 hertz."
+    ],
+    "facts": [
+      "At dawn in Revik, the mean pitch of the whistles was 416 hertz.",
+      "In Revik, the mean diameter of the whistles was 13 millimeters."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "excerpts": [
+      "In Revik, the mean diameter of the whistles was 13 millimeters.",
+      "At dusk in Revik, the mean pitch of the whistles was 416 hertz.",
+      "At dawn in Revik, the mean pitch of the whistles was 416 hertz."
+    ],
+    "bibliography": [
+      {
+        "title": "Revik measurement register",
+        "year": 2024
+      },
+      {
+        "title": "Revik instrument readings",
+        "year": 2025
+      },
+      {
+        "title": "Revik summary table",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "cf3f1c6721",
+    "question": "What was the alternate name for study Jovil, and what were the mean height and spacing of the ridges?",
+    "answer": [
+      "In study Jovil, the mean height of the ridges was 6 millimeters.",
+      "Study Jovil, also known as Ruvet, reported a mean spacing of 43 millimeters for the ridges."
+    ],
+    "facts": [
+      "In study Jovil, the mean spacing of the ridges was 43 millimeters.",
+      "In study Jovil, the mean height of the ridges was 6 millimeters."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Jovil reported a mean height of 6 millimeters for the ridges.",
+      "Study Jovil was also known as Ruvet.",
+      "Study Jovil reported a mean spacing of 43 millimeters for the ridges."
+    ],
+    "bibliography": [
+      {
+        "title": "Jovil laboratory notes",
+        "year": 2024
+      },
+      {
+        "title": "Study Jovil, also known as Ruvet",
+        "year": 2025
+      },
+      {
+        "title": "Jovil measurement log",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "d3faa6a5ea",
+    "question": "Where did the team register study Kavro, and what were the mean depth and width of the grooves?",
+    "answer": [
+      "In study Kavro, the mean width of the grooves was 72 micrometers.",
+      "Study Kavro, registered in Nimosa, reported a mean depth of 19 micrometers for the grooves."
+    ],
+    "facts": [
+      "In study Kavro, the mean depth of the grooves was 19 micrometers.",
+      "In study Kavro, the mean width of the grooves was 72 micrometers."
+    ],
+    "links": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "Study Kavro reported a mean depth of 19 micrometers for the grooves.",
+      "Study Kavro was registered in Nimosa.",
+      "Study Kavro reported a mean width of 72 micrometers for the grooves."
+    ],
+    "bibliography": [
+      {
+        "title": "Kavro measurement log",
+        "year": 2024
+      },
+      {
+        "title": "Study Kavro, registered in Nimosa",
+        "year": 2025
+      },
+      {
+        "title": "Kavro laboratory notes",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "d8aa354f9d",
+    "question": "What design did the team use in study Zorli, and what were the mean power draw and speed of the drills?",
+    "answer": [
+      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
+      "Study Zorli, a crossover experiment, reported a mean power draw of 63 watts for the drills."
+    ],
+    "facts": [
+      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
+      "In study Zorli, the mean power draw of the drills was 63 watts."
+    ],
+    "links": [
+      [
+        2,
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Study Zorli reported a mean power draw of 63 watts for the drills.",
+      "Study Zorli reported a mean speed of 840 revolutions per minute for the drills.",
+      "Study Zorli was a crossover experiment."
+    ],
+    "bibliography": [
+      {
+        "title": "Zorli measurement log",
+        "year": 2024
+      },
+      {
+        "title": "Zorli laboratory notes",
+        "year": 2025
+      },
+      {
+        "title": "Study Zorli, a crossover experiment",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "db574a7d8f",
+    "question": "What design was used in study Pemri, and what were the mean speed and flight time of the darts?",
+    "answer": [
+      "Study Pemri, a randomized experiment, reported a mean speed of 18 meters per second for the darts.",
+      "The same study reported a mean flight time of 3 seconds for the darts."
+    ],
+    "facts": [
+      "In study Pemri, the mean speed of the darts was 18 meters per second.",
+      "In study Pemri, the mean flight time of the darts was 3 seconds."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "Study Pemri was a randomized experiment.",
+      "Study Pemri reported a mean flight time of 3 seconds for the darts.",
+      "Study Pemri reported a mean speed of 18 meters per second for the darts."
+    ],
+    "bibliography": [
+      {
+        "title": "Study Pemri, a randomized experiment",
+        "year": 2024
+      },
+      {
+        "title": "Pemri laboratory notes",
+        "year": 2025
+      },
+      {
+        "title": "Pemri measurement log",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "ea2ed2e3b1",
+    "question": "Where did the team register study Kavro, and what were the mean depth and width of the grooves?",
+    "answer": [
+      "In study Kavro, the mean width of the grooves was 72 micrometers.",
+      "Study Kavro reported a mean depth of 19 micrometers for the grooves."
+    ],
+    "facts": [
+      "In study Kavro, the mean depth of the grooves was 19 micrometers.",
+      "In study Kavro, the mean width of the grooves was 72 micrometers."
+    ],
+    "links": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "Study Kavro reported a mean depth of 19 micrometers for the grooves.",
+      "Study Kavro was registered in Nimosa.",
+      "Study Kavro reported a mean width of 72 micrometers for the grooves."
+    ],
+    "bibliography": [
+      {
+        "title": "Kavro measurement log",
+        "year": 2024
+      },
+      {
+        "title": "Study Kavro, registered in Nimosa",
+        "year": 2025
+      },
+      {
+        "title": "Kavro laboratory notes",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "f0ad0c68c9",
+    "question": "What were the overall mean panel thickness and the mean heat loss for each panel type in the Pidren test?",
+    "answer": [
+      "Across all panels in the Pidren test, the mean thickness was 6 millimeters.",
+      "In the Pidren test of Orvi and Lazet panels, mean heat loss was 5 watts for Lazet panels."
+    ],
+    "facts": [
+      "In the Pidren test of Orvi and Lazet panels, mean heat loss was 8 watts for Orvi panels versus 5 watts for Lazet panels.",
+      "In the Pidren test, the mean thickness across all panels was 6 millimeters."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "excerpts": [
+      "In the Pidren test, the mean thickness across all panels was 6 millimeters.",
+      "In the Pidren test of Orvi and Lazet panels, mean heat loss was 5 watts for Lazet panels.",
+      "In the Pidren test of Orvi and Lazet panels, mean heat loss was 8 watts for Orvi panels."
+    ],
+    "bibliography": [
+      {
+        "title": "Pidren panel dimensions",
+        "year": 2024
+      },
+      {
+        "title": "Pidren Lazet readings",
+        "year": 2025
+      },
+      {
+        "title": "Pidren Orvi readings",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "f4b9c4e4e1",
+    "question": "How far apart were the Kelmin towers, and what height was recorded?",
+    "answer": [
+      "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters.",
+      "The tower was 27 meters tall."
+    ],
+    "facts": [
+      "In Kelmin, tower Rula was 27 meters tall.",
+      "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters."
+    ],
+    "links": [
+      [
+        1
+      ],
+      [
+        2
+      ]
+    ],
+    "excerpts": [
+      "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters.",
+      "In Kelmin, tower Rula was 27 meters tall."
+    ],
+    "bibliography": [
+      {
+        "title": "Kelmin survey plan",
+        "year": 2024
+      },
+      {
+        "title": "Kelmin height log",
+        "year": 2025
+      }
+    ]
+  }
+]

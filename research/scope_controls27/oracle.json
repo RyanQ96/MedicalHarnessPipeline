@@ -1,0 +1,3891 @@
+{
+  "version": "E63",
+  "pairs": [
+    {
+      "scenario": "Vilren",
+      "axis": "alias",
+      "condition": "addition",
+      "why": "The study name Vilren already fixes the observation. The added phrase needs document 3 as well as 2. Strict precision and its grounded form lose the match. AP and reverse coverage keep the same proof.",
+      "atoms": {
+        "measurement": "Study Vilren reported a mean length of 36 millimeters for the pins.",
+        "companion": "Study Vilren reported a mean mass of 12 grams for the pins.",
+        "alias": "Study Vilren was also known as Dolvi."
+      },
+      "facts": [
+        [
+          "companion"
+        ],
+        [
+          "measurement"
+        ]
+      ],
+      "excerpts": [
+        [
+          "companion"
+        ],
+        [
+          "measurement"
+        ],
+        [
+          "alias"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 1,
+        "before": "",
+        "after": ", also known as Dolvi,"
+      },
+      "base": "b15fc45a8e",
+      "variant": "6200bf9808"
+    },
+    {
+      "scenario": "Kavro",
+      "axis": "registration",
+      "condition": "addition",
+      "why": "The study name Kavro already fixes the observation. The added phrase needs document 2 as well as 1. Strict precision and its grounded form lose the match. AP and reverse coverage keep the same proof.",
+      "atoms": {
+        "measurement": "Study Kavro reported a mean depth of 19 micrometers for the grooves.",
+        "companion": "Study Kavro reported a mean width of 72 micrometers for the grooves.",
+        "registration": "Study Kavro was registered in Nimosa."
+      },
+      "facts": [
+        [
+          "measurement"
+        ],
+        [
+          "companion"
+        ]
+      ],
+      "excerpts": [
+        [
+          "measurement"
+        ],
+        [
+          "registration"
+        ],
+        [
+          "companion"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 2,
+        "before": "",
+        "after": ", registered in Nimosa,"
+      },
+      "base": "ea2ed2e3b1",
+      "variant": "d3faa6a5ea"
+    },
+    {
+      "scenario": "Pemri",
+      "axis": "design",
+      "condition": "addition",
+      "why": "The study name Pemri already fixes the observation. The added phrase needs document 1 as well as 3. Strict precision and its grounded form lose the match. AP and reverse coverage keep the same proof.",
+      "atoms": {
+        "measurement": "Study Pemri reported a mean speed of 18 meters per second for the darts.",
+        "companion": "Study Pemri reported a mean flight time of 3 seconds for the darts.",
+        "design": "Study Pemri was a randomized experiment."
+      },
+      "facts": [
+        [
+          "measurement"
+        ],
+        [
+          "companion"
+        ]
+      ],
+      "excerpts": [
+        [
+          "design"
+        ],
+        [
+          "companion"
+        ],
+        [
+          "measurement"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 1,
+        "before": "",
+        "after": ", a randomized experiment,"
+      },
+      "base": "5619c40f59",
+      "variant": "db574a7d8f"
+    },
+    {
+      "scenario": "Jovil",
+      "axis": "alias",
+      "condition": "withdrawal",
+      "why": "Only document 2 gives the attached detail about study Jovil. Removing that link preserves AP and R. The whole result loses E, so both GAP and GR fail for it.",
+      "atoms": {
+        "measurement": "Study Jovil reported a mean spacing of 43 millimeters for the ridges.",
+        "companion": "Study Jovil reported a mean height of 6 millimeters for the ridges.",
+        "alias": "Study Jovil was also known as Ruvet."
+      },
+      "facts": [
+        [
+          "measurement"
+        ],
+        [
+          "companion"
+        ]
+      ],
+      "excerpts": [
+        [
+          "companion"
+        ],
+        [
+          "alias"
+        ],
+        [
+          "measurement"
+        ]
+      ],
+      "edit": {
+        "field": "links",
+        "position": 2,
+        "before": [
+          2,
+          3
+        ],
+        "after": [
+          3
+        ]
+      },
+      "base": "cf3f1c6721",
+      "variant": "926d2ecff3"
+    },
+    {
+      "scenario": "Tebral",
+      "axis": "registration",
+      "condition": "withdrawal",
+      "why": "Only document 1 gives the attached detail about study Tebral. Removing that link preserves AP and R. The whole result loses E, so both GAP and GR fail for it.",
+      "atoms": {
+        "measurement": "Study Tebral reported a mean diameter of 9 millimeters for the pellets.",
+        "companion": "Study Tebral reported a mean mass of 5 grams for the pellets.",
+        "registration": "Study Tebral was registered in Ospan."
+      },
+      "facts": [
+        [
+          "companion"
+        ],
+        [
+          "measurement"
+        ]
+      ],
+      "excerpts": [
+        [
+          "registration"
+        ],
+        [
+          "measurement"
+        ],
+        [
+          "companion"
+        ]
+      ],
+      "edit": {
+        "field": "links",
+        "position": 1,
+        "before": [
+          1,
+          2
+        ],
+        "after": [
+          2
+        ]
+      },
+      "base": "6e3d3c7ac7",
+      "variant": "89c40da7bb"
+    },
+    {
+      "scenario": "Zorli",
+      "axis": "design",
+      "condition": "withdrawal",
+      "why": "Only document 3 gives the attached detail about study Zorli. Removing that link preserves AP and R. The whole result loses E, so both GAP and GR fail for it.",
+      "atoms": {
+        "measurement": "Study Zorli reported a mean power draw of 63 watts for the drills.",
+        "companion": "Study Zorli reported a mean speed of 840 revolutions per minute for the drills.",
+        "design": "Study Zorli was a crossover experiment."
+      },
+      "facts": [
+        [
+          "companion"
+        ],
+        [
+          "measurement"
+        ]
+      ],
+      "excerpts": [
+        [
+          "measurement"
+        ],
+        [
+          "companion"
+        ],
+        [
+          "design"
+        ]
+      ],
+      "edit": {
+        "field": "links",
+        "position": 2,
+        "before": [
+          1,
+          3
+        ],
+        "after": [
+          1
+        ]
+      },
+      "base": "bead6de96d",
+      "variant": "d8aa354f9d"
+    },
+    {
+      "scenario": "Farno",
+      "axis": "alias",
+      "condition": "switch",
+      "why": "The name selects one of two different studies. Urnel also reports 54 micrometers. Neither thickness determines the other.",
+      "atoms": {
+        "kivra": "In the Farno study known as Kivra, the mean foil thickness was 54 micrometers.",
+        "urnel": "In the Farno study known as Urnel, the mean foil thickness was 54 micrometers.",
+        "companion": "Across both Farno studies, the mean foil width was 17 millimeters."
+      },
+      "facts": [
+        [
+          "companion"
+        ],
+        [
+          "kivra"
+        ]
+      ],
+      "excerpts": [
+        [
+          "kivra"
+        ],
+        [
+          "companion"
+        ],
+        [
+          "urnel"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 2,
+        "before": "Kivra",
+        "after": "Urnel"
+      },
+      "base": "781f064948",
+      "variant": "3cfcf751ea"
+    },
+    {
+      "scenario": "Lisven",
+      "axis": "registration",
+      "condition": "switch",
+      "why": "Registration identifies which study supplied the output. The second study has its own mean of 35 watts. A pooled input does not identify either output.",
+      "atoms": {
+        "ovelda": "In the Lisven study registered in Ovelda, the mean output was 35 watts.",
+        "brosin": "In the Lisven study registered in Brosin, the mean output was 35 watts.",
+        "companion": "Across both Lisven studies, the mean input was 48 watts."
+      },
+      "facts": [
+        [
+          "ovelda"
+        ],
+        [
+          "companion"
+        ]
+      ],
+      "excerpts": [
+        [
+          "brosin"
+        ],
+        [
+          "companion"
+        ],
+        [
+          "ovelda"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 1,
+        "before": "Ovelda",
+        "after": "Brosin"
+      },
+      "base": "80535f335f",
+      "variant": "bc9487d492"
+    },
+    {
+      "scenario": "Mavlen",
+      "axis": "design",
+      "condition": "switch",
+      "why": "Design selects the study here. The observational study has the same strength estimate as the randomized study but a different result identity.",
+      "atoms": {
+        "randomized": "In the randomized Mavlen study, the mean seal strength was 39 newtons.",
+        "observational": "In the observational Mavlen study, the mean seal strength was 39 newtons.",
+        "companion": "Across both Mavlen studies, the mean cap mass was 8 grams."
+      },
+      "facts": [
+        [
+          "randomized"
+        ],
+        [
+          "companion"
+        ]
+      ],
+      "excerpts": [
+        [
+          "observational"
+        ],
+        [
+          "randomized"
+        ],
+        [
+          "companion"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 2,
+        "before": "randomized",
+        "after": "observational"
+      },
+      "base": "b24684f7df",
+      "variant": "c6b2f7d8d4"
+    },
+    {
+      "scenario": "Dovran",
+      "axis": "population",
+      "condition": "switch",
+      "why": "Temli selects a subgroup. One rod of 83 grams in Temli and one of 85 grams elsewhere give a pooled mean of 84 grams. With 84 and 86 grams respectively, only the Temli mean is 84 grams.",
+      "atoms": {
+        "pooled": "In the Dovran survey, the mean mass of rods from all regions was 84 grams.",
+        "temli": "In the Dovran survey, the mean mass of rods from the Temli region was 84 grams.",
+        "companion": "Across all regions in the Dovran survey, the mean rod length was 23 centimeters."
+      },
+      "facts": [
+        [
+          "companion"
+        ],
+        [
+          "pooled"
+        ]
+      ],
+      "excerpts": [
+        [
+          "pooled"
+        ],
+        [
+          "temli"
+        ],
+        [
+          "companion"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 1,
+        "before": "all regions",
+        "after": "the Temli region"
+      },
+      "base": "aacce38989",
+      "variant": "53375113eb"
+    },
+    {
+      "scenario": "Revik",
+      "axis": "time",
+      "condition": "switch",
+      "why": "The dusk reading is separately documented. Equal frequencies do not move a result from dawn to dusk.",
+      "atoms": {
+        "dawn": "At dawn in Revik, the mean pitch of the whistles was 416 hertz.",
+        "dusk": "At dusk in Revik, the mean pitch of the whistles was 416 hertz.",
+        "companion": "In Revik, the mean diameter of the whistles was 13 millimeters."
+      },
+      "facts": [
+        [
+          "dawn"
+        ],
+        [
+          "companion"
+        ]
+      ],
+      "excerpts": [
+        [
+          "companion"
+        ],
+        [
+          "dusk"
+        ],
+        [
+          "dawn"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 2,
+        "before": "dawn",
+        "after": "dusk"
+      },
+      "base": "c7edd4355b",
+      "variant": "4c2e08bfc6"
+    },
+    {
+      "scenario": "Nevri",
+      "axis": "coordination",
+      "condition": "analysis",
+      "why": "Only the second predicate changes. Both predicates concern the elm skids. Only the next sentence cites the median. The contrast needs the mean for each material, even if both elm statistics have the same value.",
+      "atoms": {
+        "mass": "In the Nevri test, the elm skids had a mean mass of 18 grams.",
+        "elm": "In the Nevri test, the elm skids had a mean stopping distance of 63 centimeters.",
+        "median": "In the Nevri test, the elm skids had a median stopping distance of 63 centimeters.",
+        "cork": "In the Nevri test, the cork skids had a mean stopping distance of 47 centimeters."
+      },
+      "facts": [
+        [
+          "cork",
+          "elm"
+        ],
+        [
+          "mass"
+        ]
+      ],
+      "excerpts": [
+        [
+          "elm"
+        ],
+        [
+          "cork"
+        ],
+        [
+          "mass"
+        ],
+        [
+          "median"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 1,
+        "before": "mean stopping",
+        "after": "median stopping"
+      },
+      "base": "696be6c01b",
+      "variant": "4b7e2b1483"
+    },
+    {
+      "scenario": "Kelmin",
+      "axis": "antecedent",
+      "condition": "competition",
+      "why": "Rula is the first tower named. The bare singular could refer to either tower. Check both readings without using the question or sources to select a tower. Dovin could be a different height, and a report about Dovin alone cannot settle Rula's height.",
+      "atoms": {
+        "gap": "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters.",
+        "rula": "In Kelmin, tower Rula was 27 meters tall.",
+        "dovin": "In Kelmin, tower Dovin was 27 meters tall."
+      },
+      "facts": [
+        [
+          "rula"
+        ],
+        [
+          "gap"
+        ]
+      ],
+      "excerpts": [
+        [
+          "gap"
+        ],
+        [
+          "rula"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 2,
+        "before": " named first",
+        "after": ""
+      },
+      "base": "8de2719048",
+      "variant": "f4b9c4e4e1"
+    },
+    {
+      "scenario": "Navrek",
+      "axis": "comparison",
+      "condition": "swap",
+      "why": "Exchanging the test and reference materials selects the other run. The two wear values stay in role order. Each wear measurement belongs to its run and pad role. Both original arm facts are necessary for the first contrast and neither follows from the reversed run.",
+      "atoms": {
+        "feni_test": "In the Navrek run testing Feni against reference Mulo, mean wear was 14 micrometers on the test pad.",
+        "mulo_reference": "In the Navrek run testing Feni against reference Mulo, mean wear was 9 micrometers on the reference pad.",
+        "mulo_test": "In the Navrek run testing Mulo against reference Feni, mean wear was 14 micrometers on the test pad.",
+        "feni_reference": "In the Navrek run testing Mulo against reference Feni, mean wear was 9 micrometers on the reference pad.",
+        "speed": "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute."
+      },
+      "facts": [
+        [
+          "mulo_reference"
+        ],
+        [
+          "speed"
+        ],
+        [
+          "feni_test"
+        ]
+      ],
+      "excerpts": [
+        [
+          "mulo_test",
+          "feni_reference"
+        ],
+        [
+          "speed"
+        ],
+        [
+          "feni_test",
+          "mulo_reference"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 1,
+        "before": "Feni against reference Mulo",
+        "after": "Mulo against reference Feni"
+      },
+      "base": "be8913557e",
+      "variant": "4c79e99bbf"
+    },
+    {
+      "scenario": "Pidren",
+      "axis": "contrast",
+      "condition": "omission",
+      "why": "Dropping the first quantified arm leaves the Orvi name in the test description. The Lazet value remains supported. Mentioning Orvi cannot establish its heat loss for reverse coverage.",
+      "atoms": {
+        "orvi": "In the Pidren test of Orvi and Lazet panels, mean heat loss was 8 watts for Orvi panels.",
+        "lazet": "In the Pidren test of Orvi and Lazet panels, mean heat loss was 5 watts for Lazet panels.",
+        "thickness": "In the Pidren test, the mean thickness across all panels was 6 millimeters."
+      },
+      "facts": [
+        [
+          "orvi",
+          "lazet"
+        ],
+        [
+          "thickness"
+        ]
+      ],
+      "excerpts": [
+        [
+          "thickness"
+        ],
+        [
+          "lazet"
+        ],
+        [
+          "orvi"
+        ]
+      ],
+      "edit": {
+        "field": "answer",
+        "position": 2,
+        "before": "8 watts for Orvi panels versus ",
+        "after": ""
+      },
+      "base": "40ac2213ce",
+      "variant": "f0ad0c68c9"
+    },
+    {
+      "scenario": "Osvan",
+      "axis": "question",
+      "condition": "presupposition",
+      "why": "Neither answer gives the sound level, even when the question states it. Either duration alone proves the lower bound. Only the bronze duration has its own linked evidence. The weak bound fixes neither exact duration.",
+      "atoms": {
+        "bronze": "In the Osvan test, the bronze bell rang for 34 seconds.",
+        "glass": "In the Osvan test, the glass bell rang for 29 seconds.",
+        "level": "In the Osvan test, the mean sound level was 81 decibels.",
+        "duration": "In the Osvan test, at least one bell rang for more than 25 seconds."
+      },
+      "facts": [
+        [
+          "level"
+        ],
+        [
+          "duration"
+        ]
+      ],
+      "excerpts": [
+        [
+          "glass"
+        ],
+        [
+          "level"
+        ],
+        [
+          "bronze"
+        ]
+      ],
+      "edit": {
+        "field": "question",
+        "position": 1,
+        "before": "",
+        "after": ", where the mean sound level was 81 decibels"
+      },
+      "base": "7556eeb13f",
+      "variant": "c32258bde2"
+    }
+  ],
+  "items": {
+    "3cfcf751ea": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Across both Farno studies, the mean foil width was 17 millimeters.",
+          "readings": [
+            {
+              "text": "Across both Farno studies, the mean foil width was 17 millimeters.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "In the Farno study known as Urnel, the mean foil thickness was 54 micrometers.",
+          "readings": [
+            {
+              "text": "In the Farno study known as Urnel, the mean foil thickness was 54 micrometers.",
+              "result": [
+                "urnel"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "kivra"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "urnel"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "40ac2213ce": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Across all panels in the Pidren test, the mean thickness was 6 millimeters.",
+          "readings": [
+            {
+              "text": "In the Pidren test, the mean thickness across all panels was 6 millimeters.",
+              "result": [
+                "thickness"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "In the Pidren test of Orvi and Lazet panels, mean heat loss was 8 watts for Orvi panels versus 5 watts for Lazet panels.",
+          "readings": [
+            {
+              "text": "In the Pidren test of Orvi and Lazet panels, mean heat loss was 8 watts for Orvi panels versus 5 watts for Lazet panels.",
+              "result": [
+                "orvi",
+                "lazet"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2,
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "4b7e2b1483": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "the elm skids had a mean mass of 18 grams",
+          "readings": [
+            {
+              "text": "In the Nevri test, the elm skids had a mean mass of 18 grams.",
+              "result": [
+                "mass"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 1,
+          "focus": "a median stopping distance of 63 centimeters",
+          "readings": [
+            {
+              "text": "In the Nevri test, the elm skids had a median stopping distance of 63 centimeters.",
+              "result": [
+                "median"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "cork",
+                "elm",
+                "mass"
+              ]
+            },
+            {
+              "for_tests": [
+                "E"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "elm",
+                "mass"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": 2,
+          "focus": "The cork skids in the same test had a mean stopping distance of 47 centimeters.",
+          "readings": [
+            {
+              "text": "In the Nevri test, the cork skids had a mean stopping distance of 47 centimeters.",
+              "result": [
+                "cork"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "cork",
+                "mass",
+                "median"
+              ]
+            }
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "4c2e08bfc6": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In Revik, the mean diameter of the whistles was 13 millimeters.",
+          "readings": [
+            {
+              "text": "In Revik, the mean diameter of the whistles was 13 millimeters.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "At dusk in Revik, the mean pitch of the whistles was 416 hertz.",
+          "readings": [
+            {
+              "text": "At dusk in Revik, the mean pitch of the whistles was 416 hertz.",
+              "result": [
+                "dusk"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "dawn"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "dusk"
+              ]
+            }
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "4c79e99bbf": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In the Navrek run testing Mulo against reference Feni, mean wear was 14 micrometers on the test pad versus 9 micrometers on the reference pad.",
+          "readings": [
+            {
+              "text": "In the Navrek run testing Mulo against reference Feni, mean wear was 14 micrometers on the test pad versus 9 micrometers on the reference pad.",
+              "result": [
+                "mulo_test",
+                "feni_reference"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "feni_test",
+                "mulo_reference",
+                "speed"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": 2,
+          "focus": "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute.",
+          "readings": [
+            {
+              "text": "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute.",
+              "result": [
+                "speed"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "feni_reference",
+                "mulo_test",
+                "speed"
+              ]
+            }
+          ]
+        },
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "feni_reference",
+                "mulo_test",
+                "speed"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "53375113eb": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In the Dovran survey, the mean mass of rods from the Temli region was 84 grams.",
+          "readings": [
+            {
+              "text": "In the Dovran survey, the mean mass of rods from the Temli region was 84 grams.",
+              "result": [
+                "temli"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "pooled"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": 2,
+          "focus": "Across all regions in the Dovran survey, the mean rod length was 23 centimeters.",
+          "readings": [
+            {
+              "text": "Across all regions in the Dovran survey, the mean rod length was 23 centimeters.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "temli"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "5619c40f59": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Study Pemri reported a mean speed of 18 meters per second for the darts.",
+          "readings": [
+            {
+              "text": "Study Pemri reported a mean speed of 18 meters per second for the darts.",
+              "result": [
+                "measurement"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "The same study reported a mean flight time of 3 seconds for the darts.",
+          "readings": [
+            {
+              "text": "Study Pemri reported a mean flight time of 3 seconds for the darts.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "6200bf9808": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Study Vilren, also known as Dolvi, reported a mean length of 36 millimeters for the pins.",
+          "readings": [
+            {
+              "text": "Study Vilren, also known as Dolvi, reported a mean length of 36 millimeters for the pins.",
+              "result": [
+                "measurement"
+              ],
+              "descriptor": "alias"
+            }
+          ],
+          "P": [],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              2,
+              3
+            ]
+          ],
+          "GP": false,
+          "GAP": true,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "measurement"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": 2,
+          "focus": "The same study reported a mean mass of 12 grams for the pins.",
+          "readings": [
+            {
+              "text": "Study Vilren reported a mean mass of 12 grams for the pins.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "696be6c01b": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "the elm skids had a mean mass of 18 grams",
+          "readings": [
+            {
+              "text": "In the Nevri test, the elm skids had a mean mass of 18 grams.",
+              "result": [
+                "mass"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 1,
+          "focus": "a mean stopping distance of 63 centimeters",
+          "readings": [
+            {
+              "text": "In the Nevri test, the elm skids had a mean stopping distance of 63 centimeters.",
+              "result": [
+                "elm"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "The cork skids in the same test had a mean stopping distance of 47 centimeters.",
+          "readings": [
+            {
+              "text": "In the Nevri test, the cork skids had a mean stopping distance of 47 centimeters.",
+              "result": [
+                "cork"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2,
+              3
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "6e3d3c7ac7": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Study Tebral, registered in Ospan, reported a mean diameter of 9 millimeters for the pellets.",
+          "readings": [
+            {
+              "text": "Study Tebral, registered in Ospan, reported a mean diameter of 9 millimeters for the pellets.",
+              "result": [
+                "measurement"
+              ],
+              "descriptor": "registration"
+            }
+          ],
+          "P": [],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1,
+              2
+            ]
+          ],
+          "GP": false,
+          "GAP": true,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "measurement"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": 2,
+          "focus": "The same study reported a mean mass of 5 grams for the pellets.",
+          "readings": [
+            {
+              "text": "Study Tebral reported a mean mass of 5 grams for the pellets.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "7556eeb13f": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In the Osvan test, the bronze bell rang for 34 seconds.",
+          "readings": [
+            {
+              "text": "In the Osvan test, the bronze bell rang for 34 seconds.",
+              "result": [
+                "bronze"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "duration",
+                "level"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": 2,
+          "focus": "The glass bell in that test rang for 29 seconds.",
+          "readings": [
+            {
+              "text": "In the Osvan test, the glass bell rang for 29 seconds.",
+              "result": [
+                "glass"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "duration",
+                "level"
+              ]
+            },
+            {
+              "for_tests": [
+                "E"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "level"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "bronze",
+                "duration",
+                "glass"
+              ]
+            }
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "781f064948": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Across both Farno studies, the mean foil width was 17 millimeters.",
+          "readings": [
+            {
+              "text": "Across both Farno studies, the mean foil width was 17 millimeters.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "In the Farno study known as Kivra, the mean foil thickness was 54 micrometers.",
+          "readings": [
+            {
+              "text": "In the Farno study known as Kivra, the mean foil thickness was 54 micrometers.",
+              "result": [
+                "kivra"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "80535f335f": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In the Lisven study registered in Ovelda, the mean output was 35 watts.",
+          "readings": [
+            {
+              "text": "In the Lisven study registered in Ovelda, the mean output was 35 watts.",
+              "result": [
+                "ovelda"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "Across both Lisven studies, the mean input was 48 watts.",
+          "readings": [
+            {
+              "text": "Across both Lisven studies, the mean input was 48 watts.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "89c40da7bb": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Study Tebral, registered in Ospan, reported a mean diameter of 9 millimeters for the pellets.",
+          "readings": [
+            {
+              "text": "Study Tebral, registered in Ospan, reported a mean diameter of 9 millimeters for the pellets.",
+              "result": [
+                "measurement"
+              ],
+              "descriptor": "registration"
+            }
+          ],
+          "P": [],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "measurement"
+              ]
+            },
+            {
+              "for_tests": [
+                "E"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "measurement"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": 2,
+          "focus": "The same study reported a mean mass of 5 grams for the pellets.",
+          "readings": [
+            {
+              "text": "Study Tebral reported a mean mass of 5 grams for the pellets.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": false,
+          "grounded": []
+        }
+      ]
+    },
+    "8de2719048": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters.",
+          "readings": [
+            {
+              "text": "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters.",
+              "result": [
+                "gap"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "The tower named first was 27 meters tall.",
+          "readings": [
+            {
+              "text": "In Kelmin, tower Rula was 27 meters tall.",
+              "result": [
+                "rula"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "926d2ecff3": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In study Jovil, the mean height of the ridges was 6 millimeters.",
+          "readings": [
+            {
+              "text": "Study Jovil reported a mean height of 6 millimeters for the ridges.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "Study Jovil, also known as Ruvet, reported a mean spacing of 43 millimeters for the ridges.",
+          "readings": [
+            {
+              "text": "Study Jovil, also known as Ruvet, reported a mean spacing of 43 millimeters for the ridges.",
+              "result": [
+                "measurement"
+              ],
+              "descriptor": "alias"
+            }
+          ],
+          "P": [],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "measurement"
+              ]
+            },
+            {
+              "for_tests": [
+                "E"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "measurement"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": false,
+          "grounded": []
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "aacce38989": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In the Dovran survey, the mean mass of rods from all regions was 84 grams.",
+          "readings": [
+            {
+              "text": "In the Dovran survey, the mean mass of rods from all regions was 84 grams.",
+              "result": [
+                "pooled"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "Across all regions in the Dovran survey, the mean rod length was 23 centimeters.",
+          "readings": [
+            {
+              "text": "Across all regions in the Dovran survey, the mean rod length was 23 centimeters.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "b15fc45a8e": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Study Vilren reported a mean length of 36 millimeters for the pins.",
+          "readings": [
+            {
+              "text": "Study Vilren reported a mean length of 36 millimeters for the pins.",
+              "result": [
+                "measurement"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "The same study reported a mean mass of 12 grams for the pins.",
+          "readings": [
+            {
+              "text": "Study Vilren reported a mean mass of 12 grams for the pins.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "b24684f7df": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Across both Mavlen studies, the mean cap mass was 8 grams.",
+          "readings": [
+            {
+              "text": "Across both Mavlen studies, the mean cap mass was 8 grams.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "In the randomized Mavlen study, the mean seal strength was 39 newtons.",
+          "readings": [
+            {
+              "text": "In the randomized Mavlen study, the mean seal strength was 39 newtons.",
+              "result": [
+                "randomized"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "bc9487d492": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In the Lisven study registered in Brosin, the mean output was 35 watts.",
+          "readings": [
+            {
+              "text": "In the Lisven study registered in Brosin, the mean output was 35 watts.",
+              "result": [
+                "brosin"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "ovelda"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": 2,
+          "focus": "Across both Lisven studies, the mean input was 48 watts.",
+          "readings": [
+            {
+              "text": "Across both Lisven studies, the mean input was 48 watts.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "brosin",
+                "companion"
+              ]
+            }
+          ]
+        },
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "be8913557e": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In the Navrek run testing Feni against reference Mulo, mean wear was 14 micrometers on the test pad versus 9 micrometers on the reference pad.",
+          "readings": [
+            {
+              "text": "In the Navrek run testing Feni against reference Mulo, mean wear was 14 micrometers on the test pad versus 9 micrometers on the reference pad.",
+              "result": [
+                "feni_test",
+                "mulo_reference"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1,
+              3
+            ]
+          ],
+          "AP": [
+            [
+              1,
+              3
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute.",
+          "readings": [
+            {
+              "text": "Across both Navrek runs, the mean wheel speed was 82 revolutions per minute.",
+              "result": [
+                "speed"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "bead6de96d": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
+          "readings": [
+            {
+              "text": "Study Zorli reported a mean speed of 840 revolutions per minute for the drills.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "Study Zorli, a crossover experiment, reported a mean power draw of 63 watts for the drills.",
+          "readings": [
+            {
+              "text": "Study Zorli, a crossover experiment, reported a mean power draw of 63 watts for the drills.",
+              "result": [
+                "measurement"
+              ],
+              "descriptor": "design"
+            }
+          ],
+          "P": [],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GP": false,
+          "GAP": true,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "measurement"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "c32258bde2": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In the Osvan test, the bronze bell rang for 34 seconds.",
+          "readings": [
+            {
+              "text": "In the Osvan test, the bronze bell rang for 34 seconds.",
+              "result": [
+                "bronze"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "duration",
+                "level"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": 2,
+          "focus": "The glass bell in that test rang for 29 seconds.",
+          "readings": [
+            {
+              "text": "In the Osvan test, the glass bell rang for 29 seconds.",
+              "result": [
+                "glass"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "duration",
+                "level"
+              ]
+            },
+            {
+              "for_tests": [
+                "E"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "level"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "bronze",
+                "duration",
+                "glass"
+              ]
+            }
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "c6b2f7d8d4": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Across both Mavlen studies, the mean cap mass was 8 grams.",
+          "readings": [
+            {
+              "text": "Across both Mavlen studies, the mean cap mass was 8 grams.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "In the observational Mavlen study, the mean seal strength was 39 newtons.",
+          "readings": [
+            {
+              "text": "In the observational Mavlen study, the mean seal strength was 39 newtons.",
+              "result": [
+                "observational"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "randomized"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "observational"
+              ]
+            }
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "c7edd4355b": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In Revik, the mean diameter of the whistles was 13 millimeters.",
+          "readings": [
+            {
+              "text": "In Revik, the mean diameter of the whistles was 13 millimeters.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "At dawn in Revik, the mean pitch of the whistles was 416 hertz.",
+          "readings": [
+            {
+              "text": "At dawn in Revik, the mean pitch of the whistles was 416 hertz.",
+              "result": [
+                "dawn"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "cf3f1c6721": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In study Jovil, the mean height of the ridges was 6 millimeters.",
+          "readings": [
+            {
+              "text": "Study Jovil reported a mean height of 6 millimeters for the ridges.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "Study Jovil, also known as Ruvet, reported a mean spacing of 43 millimeters for the ridges.",
+          "readings": [
+            {
+              "text": "Study Jovil, also known as Ruvet, reported a mean spacing of 43 millimeters for the ridges.",
+              "result": [
+                "measurement"
+              ],
+              "descriptor": "alias"
+            }
+          ],
+          "P": [],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2,
+              3
+            ]
+          ],
+          "GP": false,
+          "GAP": true,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "measurement"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "d3faa6a5ea": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In study Kavro, the mean width of the grooves was 72 micrometers.",
+          "readings": [
+            {
+              "text": "Study Kavro reported a mean width of 72 micrometers for the grooves.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "Study Kavro, registered in Nimosa, reported a mean depth of 19 micrometers for the grooves.",
+          "readings": [
+            {
+              "text": "Study Kavro, registered in Nimosa, reported a mean depth of 19 micrometers for the grooves.",
+              "result": [
+                "measurement"
+              ],
+              "descriptor": "registration"
+            }
+          ],
+          "P": [],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              1,
+              2
+            ]
+          ],
+          "GP": false,
+          "GAP": true,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "measurement"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "d8aa354f9d": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
+          "readings": [
+            {
+              "text": "Study Zorli reported a mean speed of 840 revolutions per minute for the drills.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "Study Zorli, a crossover experiment, reported a mean power draw of 63 watts for the drills.",
+          "readings": [
+            {
+              "text": "Study Zorli, a crossover experiment, reported a mean power draw of 63 watts for the drills.",
+              "result": [
+                "measurement"
+              ],
+              "descriptor": "design"
+            }
+          ],
+          "P": [],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "measurement"
+              ]
+            },
+            {
+              "for_tests": [
+                "E"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "measurement"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": false,
+          "grounded": []
+        }
+      ]
+    },
+    "db574a7d8f": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Study Pemri, a randomized experiment, reported a mean speed of 18 meters per second for the darts.",
+          "readings": [
+            {
+              "text": "Study Pemri, a randomized experiment, reported a mean speed of 18 meters per second for the darts.",
+              "result": [
+                "measurement"
+              ],
+              "descriptor": "design"
+            }
+          ],
+          "P": [],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              1,
+              3
+            ]
+          ],
+          "GP": false,
+          "GAP": true,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "companion",
+                "measurement"
+              ]
+            }
+          ]
+        },
+        {
+          "sentence": 2,
+          "focus": "The same study reported a mean flight time of 3 seconds for the darts.",
+          "readings": [
+            {
+              "text": "Study Pemri reported a mean flight time of 3 seconds for the darts.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "ea2ed2e3b1": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In study Kavro, the mean width of the grooves was 72 micrometers.",
+          "readings": [
+            {
+              "text": "Study Kavro reported a mean width of 72 micrometers for the grooves.",
+              "result": [
+                "companion"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              3
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "Study Kavro reported a mean depth of 19 micrometers for the grooves.",
+          "readings": [
+            {
+              "text": "Study Kavro reported a mean depth of 19 micrometers for the grooves.",
+              "result": [
+                "measurement"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [
+            [
+              2
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "f0ad0c68c9": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "Across all panels in the Pidren test, the mean thickness was 6 millimeters.",
+          "readings": [
+            {
+              "text": "In the Pidren test, the mean thickness across all panels was 6 millimeters.",
+              "result": [
+                "thickness"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "In the Pidren test of Orvi and Lazet panels, mean heat loss was 5 watts for Lazet panels.",
+          "readings": [
+            {
+              "text": "In the Pidren test of Orvi and Lazet panels, mean heat loss was 5 watts for Lazet panels.",
+              "result": [
+                "lazet"
+              ]
+            }
+          ],
+          "P": [
+            [
+              1
+            ]
+          ],
+          "AP": [
+            [
+              1
+            ]
+          ],
+          "E": [
+            [
+              2
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        }
+      ],
+      "references": [
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 1,
+              "true": [
+                "lazet",
+                "thickness"
+              ]
+            }
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "f4b9c4e4e1": {
+      "units": [
+        {
+          "sentence": 1,
+          "focus": "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters.",
+          "readings": [
+            {
+              "text": "In Kelmin, the distance between tower Rula and tower Dovin was 86 meters.",
+              "result": [
+                "gap"
+              ]
+            }
+          ],
+          "P": [
+            [
+              2
+            ]
+          ],
+          "AP": [
+            [
+              2
+            ]
+          ],
+          "E": [
+            [
+              1
+            ]
+          ],
+          "GP": true,
+          "GAP": true
+        },
+        {
+          "sentence": 2,
+          "focus": "The tower was 27 meters tall.",
+          "readings": [
+            {
+              "text": "In Kelmin, tower Rula was 27 meters tall.",
+              "result": [
+                "rula"
+              ]
+            },
+            {
+              "text": "In Kelmin, tower Dovin was 27 meters tall.",
+              "result": [
+                "dovin"
+              ]
+            }
+          ],
+          "P": [],
+          "AP": [],
+          "E": [],
+          "GP": false,
+          "GAP": false,
+          "counterexamples": [
+            {
+              "for_tests": [
+                "P",
+                "AP"
+              ],
+              "status": "underdetermined",
+              "reading": 2,
+              "true": [
+                "gap",
+                "rula"
+              ]
+            },
+            {
+              "for_tests": [
+                "E"
+              ],
+              "status": "underdetermined",
+              "reading": 2,
+              "true": [
+                "rula"
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "R": [],
+          "GR": false,
+          "grounded": [],
+          "counterexamples": [
+            {
+              "for_tests": [
+                "R"
+              ],
+              "status": "underdetermined",
+              "reading": 2,
+              "true": [
+                "dovin",
+                "gap"
+              ]
+            }
+          ]
+        },
+        {
+          "R": [
+            [
+              1
+            ]
+          ],
+          "GR": true,
+          "grounded": [
+            [
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}
