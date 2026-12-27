@@ -1,4 +1,4 @@
-"""Offline consistency checks for E63. Use python3 -IBS test_fixtures.py."""
+"""Offline consistency checks for E63b. Use python3 -IBS test_fixtures.py."""
 import copy
 import hashlib
 import itertools
@@ -17,6 +17,28 @@ KEY = ORACLE["items"]
 PAIRS = ORACLE["pairs"]
 AXES = ("alias", "registration", "design")
 DIRECTION = {"P": ("F", "U"), "AP": ("F", "core"), "E": ("D", "U"), "R": ("U", "F")}
+
+# E63 at 08fb277f. Everything after ", and " is retained verbatim in E63b.
+PARENT_QUESTIONS = {
+    "Vilren": ("What was the other name of study Vilren, and "
+               "what were the mean length and mass of the pins?"),
+    "Kavro": ("Where did the team register study Kavro, and "
+              "what were the mean depth and width of the grooves?"),
+    "Pemri": ("What design was used in study Pemri, and "
+              "what were the mean speed and flight time of the darts?"),
+    "Jovil": ("What was the alternate name for study Jovil, and "
+              "what were the mean height and spacing of the ridges?"),
+    "Tebral": ("In which region did the team register study Tebral, and "
+               "what were the mean diameter and mass of the pellets?"),
+    "Zorli": ("What design did the team use in study Zorli, and "
+              "what were the mean power draw and speed of the drills?"),
+}
+
+
+def content_id(item):
+    body = {k: v for k, v in item.items() if k != "id"}
+    raw = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:10]
 
 
 def numbered(xs):
@@ -211,22 +233,20 @@ class Bank(unittest.TestCase):
             self.assertEqual(len(scopes), len(joint_vocab))
 
     def test_frozen_interface(self):
-        self.assertEqual(ORACLE["version"], "E63")
+        self.assertEqual(ORACLE["version"], "E63b")
         for name, digest in (
-            ("items", "d57dab27f2ac985b2389e83988a5369ee44aaec2b8115a58799b963c26801af1"),
-            ("oracle", "177f6929616af78093fe25018d032d1cf3bbc67d75ea3bd7ea9f9e29ce6597bb"),
+            ("items", "969ed3bfd55059badf3f096421ebaf4b200588fbc4451b046e101cabaf9dd382"),
+            ("oracle", "462a7d3d0871d053909ae3cd6e4628c517a791a3593f42c413f45aff22187d26"),
         ):
             self.assertEqual(hashlib.sha256((HERE / (name + ".json")).read_bytes()).hexdigest(), digest)
         self.assertEqual(len(DATA), 32)
+        self.assertEqual(list(KEY), sorted(KEY))
         self.assertEqual([x["id"] for x in ITEMS], sorted(KEY))
         self.assertCountEqual(DATA, [p[v] for p in PAIRS for v in ("base", "variant")])
         for item in ITEMS:
-            body = dict(item)
-            pid = body.pop("id")
-            self.assertEqual(set(body), {"question", "answer", "facts", "links",
+            self.assertEqual(set(item), {"id", "question", "answer", "facts", "links",
                                          "excerpts", "bibliography"})
-            raw = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-            self.assertEqual(pid, hashlib.sha256(raw.encode("utf-8")).hexdigest()[:10])
+            self.assertEqual(item["id"], content_id(item))
             self.assertTrue(item["question"].endswith("?"))
             self.assertGreaterEqual(len(item["answer"]), 2)
             for s in item["answer"] + item["facts"] + item["excerpts"]:
@@ -240,6 +260,42 @@ class Bank(unittest.TestCase):
                 self.assertEqual(links, sorted(set(links)))
                 self.assertTrue(1 <= min(links) <= max(links) <= len(item["excerpts"]))
 
+    def test_parent_equivalence(self):
+        """Undo only the six paired question edits, derived IDs and version."""
+        packets = copy.deepcopy(DATA)
+        parent = copy.deepcopy(ORACLE)
+        parent["version"] = "E63"
+        self.assertEqual([p["scenario"] for p in parent["pairs"][:6]], list(PARENT_QUESTIONS))
+        for pair in parent["pairs"][:6]:
+            study = pair["scenario"]
+            original = PARENT_QUESTIONS[study]
+            _, measurements = original.split(", and ")
+            for side in ("base", "variant"):
+                pid = pair[side]
+                item = packets.pop(pid)
+                self.assertEqual(item["question"], f"In study {study}, {measurements}")
+                item["question"] = original
+                old_id = content_id(item)
+                self.assertNotIn(old_id, DATA)
+                self.assertNotIn(old_id, packets)
+                pair[side] = item["id"] = old_id
+                packets[old_id] = item
+                parent["items"][old_id] = parent["items"].pop(pid)
+        self.assertEqual(len(packets.keys() & DATA.keys()), 20)
+        items = [packets[pid] for pid in sorted(packets)]
+        parent["items"] = dict(sorted(parent["items"].items()))
+        for data, digest in (
+            (items, "d57dab27f2ac985b2389e83988a5369ee44aaec2b8115a58799b963c26801af1"),
+            (parent, "177f6929616af78093fe25018d032d1cf3bbc67d75ea3bd7ea9f9e29ce6597bb"),
+        ):
+            raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+
+        # Both lexical orders occurred in each descriptor group in E63.
+        for kind in ("addition", "switch", "withdrawal"):
+            group = [p for p in parent["pairs"] if p["axis"] in AXES and p["condition"] == kind]
+            self.assertEqual({p["base"] < p["variant"] for p in group}, {True, False})
+
     def test_pairs_and_balance(self):
         cells = [(p["axis"], p["condition"]) for p in PAIRS]
         grid = itertools.product(AXES, ("addition", "switch", "withdrawal"))
@@ -249,9 +305,10 @@ class Bank(unittest.TestCase):
             ("contrast", "omission"), ("question", "presupposition")])
         self.assertEqual(len({p["scenario"] for p in PAIRS}), 16)
         self.assertEqual(sum(p["base"] < p["variant"] for p in PAIRS), 8)
-        for kind in ("addition", "switch", "withdrawal"):
+        # Record the observed storage order. Allocation is randomized externally.
+        for kind, base_first in (("addition", 0), ("switch", 2), ("withdrawal", 3)):
             group = [p for p in PAIRS if p["axis"] in AXES and p["condition"] == kind]
-            self.assertEqual({p["base"] < p["variant"] for p in group}, {True, False})
+            self.assertEqual(sum(p["base"] < p["variant"] for p in group), base_first)
             self.assertEqual({p["edit"]["position"] for p in group}, {1, 2})
             targets = [KEY[p["base"]]["units"][p["edit"]["position"]-1] for p in group]
             self.assertEqual({u["AP"][0][0] for u in targets}, {1, 2})

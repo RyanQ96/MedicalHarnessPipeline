@@ -1,8 +1,23 @@
-# E63 · Scope and evidence controls
+# E63b · Scope and evidence controls
 
 These 16 independent pairs describe invented measurements. For a single input use
 one object from `items.json`. Keep its mate, the oracle, the tests and this guide
 separate. No study has been run.
+
+## Pre-administration correction
+
+In E63 (`08fb277f`), the questions for Vilren, Kavro, Pemri, Jovil, Tebral
+and Zorli explicitly requested a descriptor, so it could reasonably form an
+independent U. Both sides of each pair now ask only for the original two
+measurements in the named study. The 12 new content IDs follow from those
+questions. The other ten pairs retain their original packets and IDs.
+All 32 packets retain their oracle decisions and proofs.
+
+**Allocation must be randomized independently outside these files.** Before
+administration, preassign eight pairs base-first and eight variant-first.
+Never use SHA order for allocation. Lexical order happens to put the base
+first in 8 of 16 pairs, including 0 of 3 descriptor additions, 2 of 3
+descriptor switches and 3 of 3 descriptor withdrawals.
 
 ## Files and indexing
 
@@ -13,7 +28,8 @@ digits of SHA-256. The hash includes the question, sentence array `answer`,
 short reference strings `facts`, sentence citations `links`, excerpt strings
 `excerpts` and matching `bibliography` entries. All positions start at one.
 
-`oracle.json` uses its own E63 schema. The input format and content IDs follow E37.
+`oracle.json` uses the E63 schema with version `E63b`. The input format and
+content IDs follow E37.
 Given a decoded oracle `o` and a packet `p`, use `o["items"][p["id"]]` for the
 ordered `units` and `references` arrays. Reference order follows `facts`.
 
@@ -65,6 +81,10 @@ on the original U. R uses complete units regardless of P, AP or E.
 `GR` is true exactly when at least one such group remains. There is no
 alternative recall policy.
 
+In the single-arm Pidren variant, the retained Lazet measurement (5 watts)
+passes P via fact 1 and E via linked excerpt 2. Fact 1 requires both arms for
+R. Naming Orvi without its heat loss leaves that two-arm reference unproved.
+
 ## Counterexamples and limits
 
 Each failed semantic or evidence test has a `counterexamples` entry that
@@ -93,7 +113,8 @@ duration implies the bound, and other durations can also satisfy it.
 From the checkout root, run the following local check.
 
 ```sh
-export CUDA_VISIBLE_DEVICES='' HIP_VISIBLE_DEVICES=''
+umask 077
+export CUDA_VISIBLE_DEVICES='' HIP_VISIBLE_DEVICES='' ROCR_VISIBLE_DEVICES=''
 export GIT_NO_LAZY_FETCH=1 GIT_OPTIONAL_LOCKS=0 GIT_ALLOW_PROTOCOL=''
 python3 -IBS research/scope_controls27/test_fixtures.py -v
 ```
@@ -102,9 +123,14 @@ The JSON files are the frozen source. Tests pin their bytes and independently
 interpret this small English vocabulary, enumerate finite worlds, readings
 and premise subsets, and compare all proofs and counterexamples. They check
 numeric feasibility for the coupled quantities, single edits, paired invariants,
-balance, and deliberate corruptions in memory. The base occurs first in eight
-pairs. The 15 sentence-specific edits divide seven to eight between positions.
-The remaining edit changes only the question.
+balance, and deliberate corruptions in memory. The 15 sentence-specific edits
+divide seven to eight between positions. The remaining edit changes only the
+question.
+
+The parent-equivalence test checks both corrected questions per pair, restores
+the six original questions in memory, recomputes the affected IDs and restores
+the E63 version and sort order. It compares the SHA-256 digests of both
+reconstructed JSON files with the original digests without reading Git history.
 
 The checks assume the declared readings, distinct study and run assignments,
 and one reported value per scoped measurement. They cover these constructions

@@ -1,5 +1,87 @@
 [
   {
+    "id": "24b06993d3",
+    "question": "In study Tebral, what were the mean diameter and mass of the pellets?",
+    "answer": [
+      "Study Tebral, registered in Ospan, reported a mean diameter of 9 millimeters for the pellets.",
+      "The same study reported a mean mass of 5 grams for the pellets."
+    ],
+    "facts": [
+      "In study Tebral, the mean mass of the pellets was 5 grams.",
+      "In study Tebral, the mean diameter of the pellets was 9 millimeters."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Tebral was registered in Ospan.",
+      "Study Tebral reported a mean diameter of 9 millimeters for the pellets.",
+      "Study Tebral reported a mean mass of 5 grams for the pellets."
+    ],
+    "bibliography": [
+      {
+        "title": "Study Tebral, registered in Ospan",
+        "year": 2024
+      },
+      {
+        "title": "Tebral measurement log",
+        "year": 2025
+      },
+      {
+        "title": "Tebral laboratory notes",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "27d5d0d444",
+    "question": "In study Pemri, what were the mean speed and flight time of the darts?",
+    "answer": [
+      "Study Pemri, a randomized experiment, reported a mean speed of 18 meters per second for the darts.",
+      "The same study reported a mean flight time of 3 seconds for the darts."
+    ],
+    "facts": [
+      "In study Pemri, the mean speed of the darts was 18 meters per second.",
+      "In study Pemri, the mean flight time of the darts was 3 seconds."
+    ],
+    "links": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "excerpts": [
+      "Study Pemri was a randomized experiment.",
+      "Study Pemri reported a mean flight time of 3 seconds for the darts.",
+      "Study Pemri reported a mean speed of 18 meters per second for the darts."
+    ],
+    "bibliography": [
+      {
+        "title": "Study Pemri, a randomized experiment",
+        "year": 2024
+      },
+      {
+        "title": "Pemri laboratory notes",
+        "year": 2025
+      },
+      {
+        "title": "Pemri measurement log",
+        "year": 2023
+      }
+    ]
+  },
+  {
     "id": "3cfcf751ea",
     "question": "What was the mean foil width across both Farno studies, and what was the mean thickness in the study known as Kivra?",
     "answer": [
@@ -247,88 +329,6 @@
     ]
   },
   {
-    "id": "5619c40f59",
-    "question": "What design was used in study Pemri, and what were the mean speed and flight time of the darts?",
-    "answer": [
-      "Study Pemri reported a mean speed of 18 meters per second for the darts.",
-      "The same study reported a mean flight time of 3 seconds for the darts."
-    ],
-    "facts": [
-      "In study Pemri, the mean speed of the darts was 18 meters per second.",
-      "In study Pemri, the mean flight time of the darts was 3 seconds."
-    ],
-    "links": [
-      [
-        1,
-        3
-      ],
-      [
-        1,
-        2
-      ]
-    ],
-    "excerpts": [
-      "Study Pemri was a randomized experiment.",
-      "Study Pemri reported a mean flight time of 3 seconds for the darts.",
-      "Study Pemri reported a mean speed of 18 meters per second for the darts."
-    ],
-    "bibliography": [
-      {
-        "title": "Study Pemri, a randomized experiment",
-        "year": 2024
-      },
-      {
-        "title": "Pemri laboratory notes",
-        "year": 2025
-      },
-      {
-        "title": "Pemri measurement log",
-        "year": 2023
-      }
-    ]
-  },
-  {
-    "id": "6200bf9808",
-    "question": "What was the other name of study Vilren, and what were the mean length and mass of the pins?",
-    "answer": [
-      "Study Vilren, also known as Dolvi, reported a mean length of 36 millimeters for the pins.",
-      "The same study reported a mean mass of 12 grams for the pins."
-    ],
-    "facts": [
-      "In study Vilren, the mean mass of the pins was 12 grams.",
-      "In study Vilren, the mean length of the pins was 36 millimeters."
-    ],
-    "links": [
-      [
-        2,
-        3
-      ],
-      [
-        1,
-        3
-      ]
-    ],
-    "excerpts": [
-      "Study Vilren reported a mean mass of 12 grams for the pins.",
-      "Study Vilren reported a mean length of 36 millimeters for the pins.",
-      "Study Vilren was also known as Dolvi."
-    ],
-    "bibliography": [
-      {
-        "title": "Vilren laboratory notes",
-        "year": 2024
-      },
-      {
-        "title": "Vilren measurement log",
-        "year": 2025
-      },
-      {
-        "title": "Study Vilren, also known as Dolvi",
-        "year": 2023
-      }
-    ]
-  },
-  {
     "id": "696be6c01b",
     "question": "In the Nevri test, what was the mean mass of the elm skids and how far did each skid type slide before stopping on average?",
     "answer": [
@@ -371,47 +371,6 @@
       {
         "title": "Nevri distance distribution",
         "year": 2022
-      }
-    ]
-  },
-  {
-    "id": "6e3d3c7ac7",
-    "question": "In which region did the team register study Tebral, and what were the mean diameter and mass of the pellets?",
-    "answer": [
-      "Study Tebral, registered in Ospan, reported a mean diameter of 9 millimeters for the pellets.",
-      "The same study reported a mean mass of 5 grams for the pellets."
-    ],
-    "facts": [
-      "In study Tebral, the mean mass of the pellets was 5 grams.",
-      "In study Tebral, the mean diameter of the pellets was 9 millimeters."
-    ],
-    "links": [
-      [
-        1,
-        2
-      ],
-      [
-        1,
-        3
-      ]
-    ],
-    "excerpts": [
-      "Study Tebral was registered in Ospan.",
-      "Study Tebral reported a mean diameter of 9 millimeters for the pellets.",
-      "Study Tebral reported a mean mass of 5 grams for the pellets."
-    ],
-    "bibliography": [
-      {
-        "title": "Study Tebral, registered in Ospan",
-        "year": 2024
-      },
-      {
-        "title": "Tebral measurement log",
-        "year": 2025
-      },
-      {
-        "title": "Tebral laboratory notes",
-        "year": 2023
       }
     ]
   },
@@ -496,6 +455,47 @@
     ]
   },
   {
+    "id": "7bbfbd0527",
+    "question": "In study Zorli, what were the mean power draw and speed of the drills?",
+    "answer": [
+      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
+      "Study Zorli, a crossover experiment, reported a mean power draw of 63 watts for the drills."
+    ],
+    "facts": [
+      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
+      "In study Zorli, the mean power draw of the drills was 63 watts."
+    ],
+    "links": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Zorli reported a mean power draw of 63 watts for the drills.",
+      "Study Zorli reported a mean speed of 840 revolutions per minute for the drills.",
+      "Study Zorli was a crossover experiment."
+    ],
+    "bibliography": [
+      {
+        "title": "Zorli measurement log",
+        "year": 2024
+      },
+      {
+        "title": "Zorli laboratory notes",
+        "year": 2025
+      },
+      {
+        "title": "Study Zorli, a crossover experiment",
+        "year": 2023
+      }
+    ]
+  },
+  {
     "id": "80535f335f",
     "question": "What was the mean output in the Lisven study registered in Ovelda, and what was the mean input across both studies?",
     "answer": [
@@ -536,41 +536,42 @@
     ]
   },
   {
-    "id": "89c40da7bb",
-    "question": "In which region did the team register study Tebral, and what were the mean diameter and mass of the pellets?",
+    "id": "8c4507499f",
+    "question": "In study Kavro, what were the mean depth and width of the grooves?",
     "answer": [
-      "Study Tebral, registered in Ospan, reported a mean diameter of 9 millimeters for the pellets.",
-      "The same study reported a mean mass of 5 grams for the pellets."
+      "In study Kavro, the mean width of the grooves was 72 micrometers.",
+      "Study Kavro, registered in Nimosa, reported a mean depth of 19 micrometers for the grooves."
     ],
     "facts": [
-      "In study Tebral, the mean mass of the pellets was 5 grams.",
-      "In study Tebral, the mean diameter of the pellets was 9 millimeters."
+      "In study Kavro, the mean depth of the grooves was 19 micrometers.",
+      "In study Kavro, the mean width of the grooves was 72 micrometers."
     ],
     "links": [
       [
-        2
+        2,
+        3
       ],
       [
         1,
-        3
+        2
       ]
     ],
     "excerpts": [
-      "Study Tebral was registered in Ospan.",
-      "Study Tebral reported a mean diameter of 9 millimeters for the pellets.",
-      "Study Tebral reported a mean mass of 5 grams for the pellets."
+      "Study Kavro reported a mean depth of 19 micrometers for the grooves.",
+      "Study Kavro was registered in Nimosa.",
+      "Study Kavro reported a mean width of 72 micrometers for the grooves."
     ],
     "bibliography": [
       {
-        "title": "Study Tebral, registered in Ospan",
+        "title": "Kavro measurement log",
         "year": 2024
       },
       {
-        "title": "Tebral measurement log",
+        "title": "Study Kavro, registered in Nimosa",
         "year": 2025
       },
       {
-        "title": "Tebral laboratory notes",
+        "title": "Kavro laboratory notes",
         "year": 2023
       }
     ]
@@ -610,41 +611,42 @@
     ]
   },
   {
-    "id": "926d2ecff3",
-    "question": "What was the alternate name for study Jovil, and what were the mean height and spacing of the ridges?",
+    "id": "98715e8ea6",
+    "question": "In study Pemri, what were the mean speed and flight time of the darts?",
     "answer": [
-      "In study Jovil, the mean height of the ridges was 6 millimeters.",
-      "Study Jovil, also known as Ruvet, reported a mean spacing of 43 millimeters for the ridges."
+      "Study Pemri reported a mean speed of 18 meters per second for the darts.",
+      "The same study reported a mean flight time of 3 seconds for the darts."
     ],
     "facts": [
-      "In study Jovil, the mean spacing of the ridges was 43 millimeters.",
-      "In study Jovil, the mean height of the ridges was 6 millimeters."
+      "In study Pemri, the mean speed of the darts was 18 meters per second.",
+      "In study Pemri, the mean flight time of the darts was 3 seconds."
     ],
     "links": [
       [
         1,
-        2
+        3
       ],
       [
-        3
+        1,
+        2
       ]
     ],
     "excerpts": [
-      "Study Jovil reported a mean height of 6 millimeters for the ridges.",
-      "Study Jovil was also known as Ruvet.",
-      "Study Jovil reported a mean spacing of 43 millimeters for the ridges."
+      "Study Pemri was a randomized experiment.",
+      "Study Pemri reported a mean flight time of 3 seconds for the darts.",
+      "Study Pemri reported a mean speed of 18 meters per second for the darts."
     ],
     "bibliography": [
       {
-        "title": "Jovil laboratory notes",
+        "title": "Study Pemri, a randomized experiment",
         "year": 2024
       },
       {
-        "title": "Study Jovil, also known as Ruvet",
+        "title": "Pemri laboratory notes",
         "year": 2025
       },
       {
-        "title": "Jovil measurement log",
+        "title": "Pemri measurement log",
         "year": 2023
       }
     ]
@@ -685,47 +687,6 @@
       },
       {
         "title": "Dovran summary table",
-        "year": 2023
-      }
-    ]
-  },
-  {
-    "id": "b15fc45a8e",
-    "question": "What was the other name of study Vilren, and what were the mean length and mass of the pins?",
-    "answer": [
-      "Study Vilren reported a mean length of 36 millimeters for the pins.",
-      "The same study reported a mean mass of 12 grams for the pins."
-    ],
-    "facts": [
-      "In study Vilren, the mean mass of the pins was 12 grams.",
-      "In study Vilren, the mean length of the pins was 36 millimeters."
-    ],
-    "links": [
-      [
-        2,
-        3
-      ],
-      [
-        1,
-        3
-      ]
-    ],
-    "excerpts": [
-      "Study Vilren reported a mean mass of 12 grams for the pins.",
-      "Study Vilren reported a mean length of 36 millimeters for the pins.",
-      "Study Vilren was also known as Dolvi."
-    ],
-    "bibliography": [
-      {
-        "title": "Vilren laboratory notes",
-        "year": 2024
-      },
-      {
-        "title": "Vilren measurement log",
-        "year": 2025
-      },
-      {
-        "title": "Study Vilren, also known as Dolvi",
         "year": 2023
       }
     ]
@@ -852,15 +813,15 @@
     ]
   },
   {
-    "id": "bead6de96d",
-    "question": "What design did the team use in study Zorli, and what were the mean power draw and speed of the drills?",
+    "id": "c07a46c3a5",
+    "question": "In study Kavro, what were the mean depth and width of the grooves?",
     "answer": [
-      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
-      "Study Zorli, a crossover experiment, reported a mean power draw of 63 watts for the drills."
+      "In study Kavro, the mean width of the grooves was 72 micrometers.",
+      "Study Kavro reported a mean depth of 19 micrometers for the grooves."
     ],
     "facts": [
-      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
-      "In study Zorli, the mean power draw of the drills was 63 watts."
+      "In study Kavro, the mean depth of the grooves was 19 micrometers.",
+      "In study Kavro, the mean width of the grooves was 72 micrometers."
     ],
     "links": [
       [
@@ -869,25 +830,25 @@
       ],
       [
         1,
-        3
+        2
       ]
     ],
     "excerpts": [
-      "Study Zorli reported a mean power draw of 63 watts for the drills.",
-      "Study Zorli reported a mean speed of 840 revolutions per minute for the drills.",
-      "Study Zorli was a crossover experiment."
+      "Study Kavro reported a mean depth of 19 micrometers for the grooves.",
+      "Study Kavro was registered in Nimosa.",
+      "Study Kavro reported a mean width of 72 micrometers for the grooves."
     ],
     "bibliography": [
       {
-        "title": "Zorli measurement log",
+        "title": "Kavro measurement log",
         "year": 2024
       },
       {
-        "title": "Zorli laboratory notes",
+        "title": "Study Kavro, registered in Nimosa",
         "year": 2025
       },
       {
-        "title": "Study Zorli, a crossover experiment",
+        "title": "Kavro laboratory notes",
         "year": 2023
       }
     ]
@@ -1013,8 +974,89 @@
     ]
   },
   {
-    "id": "cf3f1c6721",
-    "question": "What was the alternate name for study Jovil, and what were the mean height and spacing of the ridges?",
+    "id": "cb3ea107e8",
+    "question": "In study Zorli, what were the mean power draw and speed of the drills?",
+    "answer": [
+      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
+      "Study Zorli, a crossover experiment, reported a mean power draw of 63 watts for the drills."
+    ],
+    "facts": [
+      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
+      "In study Zorli, the mean power draw of the drills was 63 watts."
+    ],
+    "links": [
+      [
+        2,
+        3
+      ],
+      [
+        1
+      ]
+    ],
+    "excerpts": [
+      "Study Zorli reported a mean power draw of 63 watts for the drills.",
+      "Study Zorli reported a mean speed of 840 revolutions per minute for the drills.",
+      "Study Zorli was a crossover experiment."
+    ],
+    "bibliography": [
+      {
+        "title": "Zorli measurement log",
+        "year": 2024
+      },
+      {
+        "title": "Zorli laboratory notes",
+        "year": 2025
+      },
+      {
+        "title": "Study Zorli, a crossover experiment",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "d3d901fbe7",
+    "question": "In study Vilren, what were the mean length and mass of the pins?",
+    "answer": [
+      "Study Vilren, also known as Dolvi, reported a mean length of 36 millimeters for the pins.",
+      "The same study reported a mean mass of 12 grams for the pins."
+    ],
+    "facts": [
+      "In study Vilren, the mean mass of the pins was 12 grams.",
+      "In study Vilren, the mean length of the pins was 36 millimeters."
+    ],
+    "links": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Vilren reported a mean mass of 12 grams for the pins.",
+      "Study Vilren reported a mean length of 36 millimeters for the pins.",
+      "Study Vilren was also known as Dolvi."
+    ],
+    "bibliography": [
+      {
+        "title": "Vilren laboratory notes",
+        "year": 2024
+      },
+      {
+        "title": "Vilren measurement log",
+        "year": 2025
+      },
+      {
+        "title": "Study Vilren, also known as Dolvi",
+        "year": 2023
+      }
+    ]
+  },
+  {
+    "id": "dddfb8080b",
+    "question": "In study Jovil, what were the mean height and spacing of the ridges?",
     "answer": [
       "In study Jovil, the mean height of the ridges was 6 millimeters.",
       "Study Jovil, also known as Ruvet, reported a mean spacing of 43 millimeters for the ridges."
@@ -1054,164 +1096,41 @@
     ]
   },
   {
-    "id": "d3faa6a5ea",
-    "question": "Where did the team register study Kavro, and what were the mean depth and width of the grooves?",
+    "id": "eb7e8e7e39",
+    "question": "In study Tebral, what were the mean diameter and mass of the pellets?",
     "answer": [
-      "In study Kavro, the mean width of the grooves was 72 micrometers.",
-      "Study Kavro, registered in Nimosa, reported a mean depth of 19 micrometers for the grooves."
+      "Study Tebral, registered in Ospan, reported a mean diameter of 9 millimeters for the pellets.",
+      "The same study reported a mean mass of 5 grams for the pellets."
     ],
     "facts": [
-      "In study Kavro, the mean depth of the grooves was 19 micrometers.",
-      "In study Kavro, the mean width of the grooves was 72 micrometers."
+      "In study Tebral, the mean mass of the pellets was 5 grams.",
+      "In study Tebral, the mean diameter of the pellets was 9 millimeters."
     ],
     "links": [
       [
-        2,
-        3
-      ],
-      [
-        1,
         2
-      ]
-    ],
-    "excerpts": [
-      "Study Kavro reported a mean depth of 19 micrometers for the grooves.",
-      "Study Kavro was registered in Nimosa.",
-      "Study Kavro reported a mean width of 72 micrometers for the grooves."
-    ],
-    "bibliography": [
-      {
-        "title": "Kavro measurement log",
-        "year": 2024
-      },
-      {
-        "title": "Study Kavro, registered in Nimosa",
-        "year": 2025
-      },
-      {
-        "title": "Kavro laboratory notes",
-        "year": 2023
-      }
-    ]
-  },
-  {
-    "id": "d8aa354f9d",
-    "question": "What design did the team use in study Zorli, and what were the mean power draw and speed of the drills?",
-    "answer": [
-      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
-      "Study Zorli, a crossover experiment, reported a mean power draw of 63 watts for the drills."
-    ],
-    "facts": [
-      "In study Zorli, the mean speed of the drills was 840 revolutions per minute.",
-      "In study Zorli, the mean power draw of the drills was 63 watts."
-    ],
-    "links": [
-      [
-        2,
-        3
-      ],
-      [
-        1
-      ]
-    ],
-    "excerpts": [
-      "Study Zorli reported a mean power draw of 63 watts for the drills.",
-      "Study Zorli reported a mean speed of 840 revolutions per minute for the drills.",
-      "Study Zorli was a crossover experiment."
-    ],
-    "bibliography": [
-      {
-        "title": "Zorli measurement log",
-        "year": 2024
-      },
-      {
-        "title": "Zorli laboratory notes",
-        "year": 2025
-      },
-      {
-        "title": "Study Zorli, a crossover experiment",
-        "year": 2023
-      }
-    ]
-  },
-  {
-    "id": "db574a7d8f",
-    "question": "What design was used in study Pemri, and what were the mean speed and flight time of the darts?",
-    "answer": [
-      "Study Pemri, a randomized experiment, reported a mean speed of 18 meters per second for the darts.",
-      "The same study reported a mean flight time of 3 seconds for the darts."
-    ],
-    "facts": [
-      "In study Pemri, the mean speed of the darts was 18 meters per second.",
-      "In study Pemri, the mean flight time of the darts was 3 seconds."
-    ],
-    "links": [
-      [
-        1,
-        3
       ],
       [
         1,
-        2
-      ]
-    ],
-    "excerpts": [
-      "Study Pemri was a randomized experiment.",
-      "Study Pemri reported a mean flight time of 3 seconds for the darts.",
-      "Study Pemri reported a mean speed of 18 meters per second for the darts."
-    ],
-    "bibliography": [
-      {
-        "title": "Study Pemri, a randomized experiment",
-        "year": 2024
-      },
-      {
-        "title": "Pemri laboratory notes",
-        "year": 2025
-      },
-      {
-        "title": "Pemri measurement log",
-        "year": 2023
-      }
-    ]
-  },
-  {
-    "id": "ea2ed2e3b1",
-    "question": "Where did the team register study Kavro, and what were the mean depth and width of the grooves?",
-    "answer": [
-      "In study Kavro, the mean width of the grooves was 72 micrometers.",
-      "Study Kavro reported a mean depth of 19 micrometers for the grooves."
-    ],
-    "facts": [
-      "In study Kavro, the mean depth of the grooves was 19 micrometers.",
-      "In study Kavro, the mean width of the grooves was 72 micrometers."
-    ],
-    "links": [
-      [
-        2,
         3
-      ],
-      [
-        1,
-        2
       ]
     ],
     "excerpts": [
-      "Study Kavro reported a mean depth of 19 micrometers for the grooves.",
-      "Study Kavro was registered in Nimosa.",
-      "Study Kavro reported a mean width of 72 micrometers for the grooves."
+      "Study Tebral was registered in Ospan.",
+      "Study Tebral reported a mean diameter of 9 millimeters for the pellets.",
+      "Study Tebral reported a mean mass of 5 grams for the pellets."
     ],
     "bibliography": [
       {
-        "title": "Kavro measurement log",
+        "title": "Study Tebral, registered in Ospan",
         "year": 2024
       },
       {
-        "title": "Study Kavro, registered in Nimosa",
+        "title": "Tebral measurement log",
         "year": 2025
       },
       {
-        "title": "Kavro laboratory notes",
+        "title": "Tebral laboratory notes",
         "year": 2023
       }
     ]
@@ -1257,6 +1176,46 @@
     ]
   },
   {
+    "id": "f35fa80b7d",
+    "question": "In study Jovil, what were the mean height and spacing of the ridges?",
+    "answer": [
+      "In study Jovil, the mean height of the ridges was 6 millimeters.",
+      "Study Jovil, also known as Ruvet, reported a mean spacing of 43 millimeters for the ridges."
+    ],
+    "facts": [
+      "In study Jovil, the mean spacing of the ridges was 43 millimeters.",
+      "In study Jovil, the mean height of the ridges was 6 millimeters."
+    ],
+    "links": [
+      [
+        1,
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Jovil reported a mean height of 6 millimeters for the ridges.",
+      "Study Jovil was also known as Ruvet.",
+      "Study Jovil reported a mean spacing of 43 millimeters for the ridges."
+    ],
+    "bibliography": [
+      {
+        "title": "Jovil laboratory notes",
+        "year": 2024
+      },
+      {
+        "title": "Study Jovil, also known as Ruvet",
+        "year": 2025
+      },
+      {
+        "title": "Jovil measurement log",
+        "year": 2023
+      }
+    ]
+  },
+  {
     "id": "f4b9c4e4e1",
     "question": "How far apart were the Kelmin towers, and what height was recorded?",
     "answer": [
@@ -1287,6 +1246,47 @@
       {
         "title": "Kelmin height log",
         "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "f5f25e6b96",
+    "question": "In study Vilren, what were the mean length and mass of the pins?",
+    "answer": [
+      "Study Vilren reported a mean length of 36 millimeters for the pins.",
+      "The same study reported a mean mass of 12 grams for the pins."
+    ],
+    "facts": [
+      "In study Vilren, the mean mass of the pins was 12 grams.",
+      "In study Vilren, the mean length of the pins was 36 millimeters."
+    ],
+    "links": [
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "excerpts": [
+      "Study Vilren reported a mean mass of 12 grams for the pins.",
+      "Study Vilren reported a mean length of 36 millimeters for the pins.",
+      "Study Vilren was also known as Dolvi."
+    ],
+    "bibliography": [
+      {
+        "title": "Vilren laboratory notes",
+        "year": 2024
+      },
+      {
+        "title": "Vilren measurement log",
+        "year": 2025
+      },
+      {
+        "title": "Study Vilren, also known as Dolvi",
+        "year": 2023
       }
     ]
   }
