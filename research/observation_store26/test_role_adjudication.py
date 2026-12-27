@@ -239,6 +239,33 @@ class RoleTest(unittest.TestCase):
         args[2]["rig#a0"]["text"] += " Published in 2073."
         self.skip(args, "original_flags")
 
+    def test_checked_count_decompositions_are_not_dates(self):
+        for line in ("METHODS: 4100 devices were split between rigs (n=2050) and (n=2050).",
+                     "A total of 3250 samples went to bins (n=750), (n=1000), (n=1500).",
+                     "3700 participants tried a switch (N = 1900) or lever (n=1800)."):
+            args = _case()
+            args[2]["rig#a0"]["text"] = line + " The narrow switches ran for 6 hours."
+            request, audit = self.prepare(args)
+            self.assertEqual(audit["status"], "role_ready")
+            self.assertIn(line, request[1]["contexts"][0])
+            self.no_check(args, dict(_YES, role="uncertain"))
+            native, prop, _ = role.apply(*args, _YES)
+            self.assertIn(line, native[1]["evidence"][0])
+            self.assertEqual(prop["text"], _TEXT.replace("2073 ", ""))
+
+    def test_count_does_not_license_conflicting_time_or_ambiguous_total(self):
+        for line in ("During 2060 participants used two rigs (n=1050) or (n=1010).",
+                     "4060 samples were split (n=2050) or (n=2011).",
+                     "4060 devices in 2018 used rigs (n=2050) or (n=2010).",
+                     "4060 samples were split (n=2050) or (n=2010). Reported in 2041.",
+                     "4060 samples. Other runs were (n=2050) or (n=2010).",
+                     "4060 samples: (n=2050), (n=2010), n=3.",
+                     "4060 samples were split (n=4060).",
+                     "4050 samples were split (n=1977) and (n=2073)."):
+            args = _case()
+            args[2]["rig#a0"]["text"] = line + " The narrow switches ran for 6 hours."
+            self.skip(args)
+
     def test_ambiguity_and_identifiers(self):
         for title in ("Jasper pooled analysis", "Jasper combined analysis of two trials",
                       "Jasper ZEST-2073", "Jasper ZEST study and DUSK study"):

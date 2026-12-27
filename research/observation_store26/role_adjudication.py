@@ -105,6 +105,32 @@ class _Alternative(NamedTuple):
                     result_ids=list(self.result_ids), context_ids=list(self.context_ids))
 
 
+def _competing_year(text):
+    """Do not date a disjoint, explicitly reconciled count decomposition.
+
+    Only a sentence-initial total with a count noun and complete (n=...) parts
+    on the same line can qualify. Keep the original text in BOTH requests.
+    No participant count is evidence for an endpoint analysis denominator.
+    """
+    tokens = list(re.finditer(r"(?<![\w.])\d{4}\b", text))
+    if not tokens:
+        return False
+    total = re.match(
+        r"\s*(?:[A-Z ]{2,24}:\s*)?(?:[Aa] total of )?([1-9][0-9]{3}) "
+        r"(?:participants|subjects|people|patients|volunteers|specimens|samples|units|devices|records)\b",
+        text,
+    )
+    if not total or tokens[0].span() != total.span(1):
+        return True
+    parts = list(re.finditer(r"\([nN]\s*=\s*([1-9][0-9]{0,3})\)", text))
+    if (len(parts) < 2 or sum(int(p[1]) for p in parts) != int(total[1])
+            or len(re.findall(r"\b[nN]\s*=", text)) != len(parts)
+            or re.search(r"[.!?](?:\s|$)|[\r\n]", text[:parts[-1].end()])):
+        return True
+    counts = {p.span(1) for p in parts}
+    return any(t.span() not in counts for t in tokens[1:])
+
+
 def _rebuild(node, row, spans, document):
     """Reconstruct from native inputs only, before considering any reply."""
     if not s60._original(node, row, spans):
@@ -124,7 +150,7 @@ def _rebuild(node, row, spans, document):
         return None, "ambiguous_source"
     if any(year in sp["text"] for sp in results + contexts):
         return None, "linked_year"
-    if any(re.search(r"(?<![\w.])\d{4}\b", sp["text"]) for sp in results + contexts):
+    if any(_competing_year(sp["text"]) for sp in results + contexts):
         return None, "conflicting_year"
 
     changed = original[:offset] + original[offset + 5:]

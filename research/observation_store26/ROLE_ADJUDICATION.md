@@ -57,8 +57,13 @@ unchanged. No lead, report noun, place, analysis or study name can authorize it.
 
 Local vetoes cover token boundaries, numeric or identifier adjacency, calendar,
 duration, range and quantity cues. The year must be absent even inside a code in
-linked evidence. Other possible dates block preparation. This conservatively
-excludes some four-digit counts, punctuation and uncommon formatting. Lexical
+linked evidence. Other possible dates block preparation. The only exception in
+linked evidence is a sentence-initial count with a count noun, optionally after
+an uppercase section label, and at least two explicit parenthesized n counts
+in that sentence whose sum exactly matches it. All other four-digit tokens
+and any literal occurrence of the publication year still block. This check
+neither edits evidence nor licenses using those counts as outcome denominators.
+It conservatively excludes other four-digit counts and uncommon formatting. Lexical
 checks cannot identify every count, time or study name in prose. Ambiguous
 readings that reach classification require abstention.
 
