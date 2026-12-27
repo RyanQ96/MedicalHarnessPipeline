@@ -661,12 +661,26 @@ def _validate_label(study, pk, question_names, study_names=()):
     chunks = _label_chunks(label, surnames)
     au = (pk.get("authors") or [""])[0].split()
     author_year = " ".join(x for x in [au[0] if au else "", str(pk.get("year") or "")] if x)
-    bad, good_names, kept = [], [], []
+    # question-named studies this paper prints (anywhere), and those it prints as its own (title, registry or funding
+    # line, collective author): only the latter may replace a wrong name
+    printed_q = [n for n in study_names or () if f" {_key_norm(n)} " in text]
+    own_txt = f" {_key_norm(' '.join([pk.get('title') or ''] + collective + [u['text'] for u in pk['units'] if re.search(r'clinicaltrials|registration|registered|funded by|trial number|isrctn|actrn', u['text'], re.I)]))} "
+    own_q = [n for n in printed_q if f" {_key_norm(n)} " in own_txt]
+
+    def question_ok(t):  # the question names it; but a paper that prints another of the question's studies is that study's report
+        k = _key_norm(t)
+        if f" {k} " not in qtext:
+            return False
+        return not any(_key_norm(n) != k and k not in _key_norm(n) and _key_norm(n) not in k for n in printed_q)
+
+    bad, good_names, kept, swap = [], [], [], None
     for i, (part, phrase, toks) in enumerate(chunks):
-        fails = [t for t in toks if f" {_key_norm(t)} " not in text and f" {_key_norm(t)} " not in qtext
+        fails = [t for t in toks if f" {_key_norm(t)} " not in text and not question_ok(t)
                  and not _spelled_out(t, raw)]  # spelled out: 'Diabetes Prevention Program' for DPP
         if fails:
             bad.append(phrase or part.strip())
+            if len(own_q) == 1 and any(f" {_key_norm(t)} " in qtext for t in fails):
+                swap = own_q[0]  # e.g. a BELINDA report the reader labelled with ZUMA-7, the question's other trial
             continue
         kept.append((i, part.strip()))
         if toks and phrase:
@@ -676,14 +690,18 @@ def _validate_label(study, pk, question_names, study_names=()):
         if not head:
             head = f"{author_year} {_DESIGN_SHORT.get(study.get('design') or '', 'study')}".strip()
         extra = [p for i, p in kept if i > 0 and _norm_id(p) != _norm_id(author_year)]
+        if swap and not any(f" {_key_norm(swap)} " in f" {_key_norm(p)} " for p in [head] + extra):
+            extra.append(swap)
         study = dict(study, label=head + (f" ({'; '.join(extra)})" if extra else ""))
+        if swap:
+            study["name_swap"] = swap
     ident = None
     for part, tok in good_names:  # the label head (the paper's own study) first, then parenthetical parts
         ident = _identity_unit(pk["units"], part, tok, label)
         if ident:
             break
     if not ident:  # a planner-named study the label carries but the acronym keys miss ('Clarity AD', 'TEMPO 3/4')
-        lab = f" {_key_norm(label)} "
+        lab = f" {_key_norm(study.get('label') or label)} "
         for n in sorted(study_names or (), key=len, reverse=True):
             if f" {_key_norm(n)} " in lab:
                 ident = _name_unit(pk["units"], n)
@@ -1040,7 +1058,7 @@ class Pipeline:
                 continue
             claim = f["claim"].strip()
             for n in bad_names:  # a study name the paper never prints must not travel with its results
-                claim = re.sub(re.escape(n), author_year or "this study", claim, flags=re.I)
+                claim = re.sub(re.escape(n), study.get("name_swap") or author_year or "this study", claim, flags=re.I)
             ev, ctx, unfound, repaired = _repair_evidence(claim, ev, ctx, units, pk.get("title") or "")
             if ident and ident not in ev and ident not in ctx:
                 ctx = ctx + [ident]  # the unit that names the study travels with every card (verify + export)

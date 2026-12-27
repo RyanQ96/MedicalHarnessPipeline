@@ -509,5 +509,33 @@ class V21jTests(unittest.TestCase):
                                              {"P1.F1": card}, {pk["key"]: pk}), {})
 
 
+class V21jQuestionNameTests(unittest.TestCase):
+    Q = "compare the zuma 7 and belinda trials of second line car t cell therapy"
+
+    def test_question_trial_on_the_other_trials_report_is_swapped(self):
+        pk = _packet(["The median event-free survival in both groups was 3.0 months.",
+                      "(Funded by Novartis; BELINDA ClinicalTrials.gov number, NCT03570892.)"], ["Bishop MR"],
+                     title="Second-Line Tisagenlecleucel or Standard Care in Aggressive B-Cell Lymphoma.")
+        study, bad, ident, _ = P._validate_label(dict(label="Bishop 2022 RCT (ZUMA-7)"), pk, {self.Q}, {"ZUMA-7", "BELINDA"})
+        self.assertEqual(bad, ["ZUMA-7"])
+        self.assertEqual(study["label"], "Bishop 2022 RCT (BELINDA)")
+        self.assertEqual(study["name_swap"], "BELINDA")
+        self.assertEqual(ident, "S2")
+
+    def test_question_trial_kept_when_the_paper_prints_no_other_question_trial(self):
+        pk = _packet(["Axicabtagene ciloleucel improved event-free survival."], ["Locke FL"],
+                     title="Axicabtagene Ciloleucel as Second-Line Therapy for Large B-Cell Lymphoma.")
+        study, bad, _, _ = P._validate_label(dict(label="Locke 2022 RCT (ZUMA-7)"), pk, {self.Q}, {"ZUMA-7", "BELINDA"})
+        self.assertEqual(bad, [])
+        self.assertEqual(study["label"], "Locke 2022 RCT (ZUMA-7)")
+
+    def test_a_trial_only_mentioned_in_the_body_is_not_swapped_in(self):
+        pk = _packet(["Results were consistent with those of BELINDA in routine care."], ["Garly R"],
+                     title="CAR T-cell therapy in routine care in Denmark.")
+        study, bad, _, _ = P._validate_label(dict(label="Garly 2023 cohort (ZUMA-7)"), pk, {self.Q}, {"ZUMA-7", "BELINDA"})
+        self.assertEqual(bad, ["ZUMA-7"])
+        self.assertNotIn("name_swap", study)
+
+
 if __name__ == "__main__":
     unittest.main()
