@@ -1,0 +1,149 @@
+{
+ "dev34:v2.1i": {
+  "GNF1": 69.89,
+  "GNF1_excerpt": 62.34,
+  "GNF1_strict": 45.45,
+  "GNP": 76.73,
+  "GNR": 70.98
+ },
+ "dev34:v2.1j": {
+  "GNF1": 74.12,
+  "GNF1_excerpt": 63.96,
+  "GNF1_strict": 48.67,
+  "GNP": 76.24,
+  "GNR": 76.34
+ },
+ "dev34:v2.1j-v2.1i": {
+  "GNF1": [
+   4.24,
+   0.59,
+   8.37
+  ],
+  "GNF1_excerpt": [
+   1.62,
+   -3.8,
+   7.29
+  ],
+  "GNF1_strict": [
+   3.22,
+   -4.16,
+   10.6
+  ],
+  "GNP": [
+   -0.48,
+   -3.45,
+   2.41
+  ],
+  "GNR": [
+   5.36,
+   0.88,
+   10.25
+  ]
+ },
+ "dev34:per_run_GNF1": {
+  "v2-dev34-r1i": 70.47,
+  "v2-dev34-r1i2": 69.3,
+  "v2-dev34-r1j1": 72.34,
+  "v2-dev34-r1j2": 75.91
+ },
+ "heldout40:v2.1i": {
+  "GNF1": 84.45,
+  "GNF1_excerpt": 73.21,
+  "GNF1_strict": 58.86,
+  "GNP": 82.94,
+  "GNR": 89.06
+ },
+ "heldout40:v2.1j": {
+  "GNF1": 81.05,
+  "GNF1_excerpt": 68.52,
+  "GNF1_strict": 56.96,
+  "GNP": 78.86,
+  "GNR": 87.81
+ },
+ "heldout40:v2.1j-v2.1i": {
+  "GNF1": [
+   -3.4,
+   -7.66,
+   0.56
+  ],
+  "GNF1_excerpt": [
+   -4.69,
+   -10.19,
+   0.55
+  ],
+  "GNF1_strict": [
+   -1.9,
+   -7.3,
+   3.45
+  ],
+  "GNP": [
+   -4.08,
+   -8.11,
+   0.02
+  ],
+  "GNR": [
+   -1.25,
+   -5.47,
+   2.66
+  ]
+ },
+ "heldout40:per_run_GNF1": {
+  "v2-heldout40-v21i": 83.42,
+  "v2-heldout40-v21i-r2": 85.48,
+  "v2-heldout40-v21j": 79.6,
+  "v2-heldout40-v21j-r2": 82.51
+ },
+ "timing": {
+  "v2-dev34-r1j1": {
+   "gpus": "1,5,6,7",
+   "valid_exports": 34,
+   "server_cold_start_s": 188.7,
+   "amortized_cold_s_per_question": 32.6,
+   "amortized_warm_s_per_question": 27.1,
+   "latency_mean_s": 758.0,
+   "failures": {},
+   "completion_tokens": 843356
+  },
+  "v2-dev34-r1j2": {
+   "gpus": "1,5,6,7",
+   "valid_exports": 34,
+   "server_cold_start_s": 186.2,
+   "amortized_cold_s_per_question": 30.8,
+   "amortized_warm_s_per_question": 25.3,
+   "latency_mean_s": 732.3,
+   "failures": {},
+   "completion_tokens": 825839
+  },
+  "v2-heldout40-v21j": {
+   "gpus": "1,5,6,7",
+   "valid_exports": 40,
+   "server_cold_start_s": 215.0,
+   "amortized_cold_s_per_question": 31.4,
+   "amortized_warm_s_per_question": 26.1,
+   "latency_mean_s": 867.9,
+   "failures": {},
+   "completion_tokens": 966222
+  },
+  "v2-heldout40-v21i-r2": {
+   "gpus": "0,1",
+   "valid_exports": 40,
+   "server_cold_start_s": 148.7,
+   "amortized_cold_s_per_question": 13.2,
+   "amortized_warm_s_per_question": 9.4,
+   "latency_mean_s": 313.8,
+   "failures": {},
+   "completion_tokens": 708943
+  },
+  "v2-heldout40-v21j-r2": {
+   "gpus": "2,3",
+   "valid_exports": 40,
+   "server_cold_start_s": 148.6,
+   "amortized_cold_s_per_question": 13.5,
+   "amortized_warm_s_per_question": 9.8,
+   "latency_mean_s": 329.8,
+   "failures": {},
+   "completion_tokens": 891761
+  }
+ },
+ "notes": "v2.1j = 03d99f23 (r1j1, r1j2, heldout v21j); heldout v21j-r2 = 5a8a00de~ (0cb5112c: + question-trial identity fix); v21i-r2 = c123ffaf from a git-archive copy. r1j1/r1j2/heldout-v21j ran under GPU contention (mamba cap 4-5/replica); v21i-r2 and v21j-r2 ran concurrently on 2 GPUs each under equal conditions: 13.2 vs 13.5 s/q amortized cold. Verdict: dev34 +4.2 [+0.6,+8.4], held-out -3.4 [-7.7,+0.6] (GNP -4.1); attribution of 16 held-out questions: 45 LLM variance, 10 judge variance, 1 map coverage; systematic footprints: reader extracts more peripheral cards (4.75->5.61 per read), review anchors 4->9, title-only populations 4->15 claims."
+}
