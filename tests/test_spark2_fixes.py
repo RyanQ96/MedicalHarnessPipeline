@@ -1,4 +1,4 @@
-"""Regression tests for the v2.1f-h fixes (no model, no index): collective authors in label validation, the identity
+"""Regression tests for the v2.1f-i fixes (no model, no index): collective authors in label validation, the identity
 guard's name filter, evidence repair that keeps the reader's own ids, the identity-unit picker, and claim-side number
 matching."""
 import unittest
@@ -297,6 +297,186 @@ class V21hRepairAndNumberTests(unittest.TestCase):
         self.assertEqual(unsupported_numbers("an ICER of 67 416.54 per QALY", "an ICER of 67 416.50 per QALY"),
                          ["67416.54"])
         self.assertEqual(unsupported_numbers("5,230,189 people", "a total of 5 230 189 people"), [])
+
+
+class V21iSpelledOutNameTests(unittest.TestCase):
+    def test_expansion_spans(self):
+        self.assertTrue(P._expansion_spans("DPP", "The Diabetes Prevention Program Research Group randomized adults."))
+        self.assertTrue(P._expansion_spans("USPSTF", "The U.S. Preventive Services Task Force recommends screening."))
+        self.assertTrue(P._expansion_spans("IFM", "The Intergroupe Francophone du Myelome 2009 trial."))
+        self.assertFalse(P._expansion_spans("DPP", "Rates of Diabetes. Prevention Program staff were trained."))
+        self.assertFalse(P._expansion_spans("DPP", "a diabetes prevention program was offered"))
+        self.assertFalse(P._expansion_spans("AD", "Alzheimer Disease"))  # fewer than 3 letters never match
+
+    def test_spelled_out_needs_all_letters_and_the_number(self):
+        self.assertTrue(P._spelled_out("HPTN084", "HIV Prevention Trials Network 084 demonstrated superiority."))
+        self.assertTrue(P._spelled_out("DPP-OS", "follow-up in the Diabetes Prevention Program Outcomes Study showed"))
+        self.assertFalse(P._spelled_out("DPP-OS", "the Diabetes Prevention Program (DPP) randomised clinical trial"))
+        self.assertFalse(P._spelled_out("EMN02", "patients at 172 centres of the European Myeloma Network."))
+        self.assertTrue(P._spelled_out("IFM", "The Intergroupe Francophone du Myelome 2009 trial", ["2009"]))
+        self.assertFalse(P._spelled_out("IFM", "The Intergroupe Francophone du Myelome 2005 trial", ["2009"]))
+
+    def test_spelled_out_acronym_keeps_the_label(self):
+        pk = _packet(["The Diabetes Prevention Program Research Group randomized 3234 adults.",
+                      "Lifestyle intervention reduced the incidence of diabetes by 58%."], ["Knowler WC"],
+                     title="Reduction in the incidence of type 2 diabetes with lifestyle intervention or metformin.")
+        study, bad, ident, _ = P._validate_label(dict(label="Knowler 2002 RCT (DPP)"), pk, {"question"})
+        self.assertEqual(bad, [])
+        self.assertEqual(study["label"], "Knowler 2002 RCT (DPP)")
+        self.assertEqual(ident, "S1")  # the unit that spells the name out
+
+    def test_spelled_out_numbered_name_gets_identity_unit(self):
+        pk = _packet(["Lenalidomide, bortezomib, and dexamethasone with transplantation improved survival.",
+                      "In the Intergroupe Francophone du Myelome 2009 trial, 700 patients were randomized."],
+                     ["Attal M", "IFM 2009 Study"])
+        study, bad, ident, _ = P._validate_label(dict(label="IFM 2009 (Attal 2017)"), pk, {"question"})
+        self.assertEqual(bad, [])
+        self.assertEqual(ident, "S2")
+
+    def test_plan_named_study_finds_its_registry_line(self):
+        pk = _packet(["Lecanemab reduced markers of amyloid in early Alzheimer's disease.",
+                      "(Funded by Eisai and Biogen; Clarity AD ClinicalTrials.gov number, NCT03887455.)"], ["van Dyck CH"],
+                     title="Lecanemab in Early Alzheimer's Disease.")
+        _, bad, ident, _ = P._validate_label(dict(label="Clarity AD (van Dyck 2023)"), pk, {"question"})
+        self.assertEqual((bad, ident), ([], None))  # no acronym token to key on
+        _, bad, ident, _ = P._validate_label(dict(label="Clarity AD (van Dyck 2023)"), pk, {"question"},
+                                             study_names={"Clarity AD"})
+        self.assertEqual((bad, ident), ([], "S2"))
+
+
+class V21iResolveTests(unittest.TestCase):
+    EV = ("Paper: Secondary surgical cytoreduction for recurrent ovarian cancer. (Coleman 2019) - Of the patients "
+          "assigned to surgery who underwent the procedure, 67% had complete gross resection. - (Funded by the National "
+          "Cancer Institute; GOG-0213 ClinicalTrials.gov number, NCT00565851.)")
+    LT = "GOG-0213 (Coleman 2019) Coleman 2019"
+    DRAFT = "In the 2019 GOG-0213 trial, 67% of patients assigned to surgery achieved complete gross resection."
+
+    def resolve(self, text, verdict, rev, names, ev=None, lt=None):
+        return P._resolve_sentence(text, verdict, rev, set(names), ev or self.EV, lt or self.LT)
+
+    def test_name_only_rewrite_keeps_the_original(self):
+        rev = "In the 2019 Coleman trial, 67% of patients assigned to surgery achieved complete gross resection."
+        self.assertEqual(self.resolve(self.DRAFT, "unsupported", rev, {"GOG-0213"}), ("keep_name", self.DRAFT))
+
+    def test_corrected_rewrite_gets_the_name_back(self):
+        rev = ("In the 2019 Coleman trial, 67% of patients assigned to surgery who underwent the procedure achieved "
+               "complete gross resection.")
+        self.assertEqual(self.resolve(self.DRAFT, "partially_supported", rev, {"GOG-0213"}),
+                         ("revise_name", "In the 2019 GOG-0213 trial, 67% of patients assigned to surgery who underwent "
+                                         "the procedure achieved complete gross resection."))
+
+    def test_placeholder_rewrite_is_no_rewrite(self):
+        self.assertEqual(self.resolve(self.DRAFT, "partially_supported", "...", {"GOG-0213"}), ("drop", None))
+
+    def test_hyphenated_name_shortened_is_a_name_only_rewrite(self):
+        ev = ("Paper: A Placebo-Controlled Trial of PCI for Stable Angina. (Rajkumar 2023) - Patients stopped all antianginal "
+              "medications. - (Funded by NIHR; ORBITA-2 ClinicalTrials.gov number, NCT03742050.)")
+        text = "In ORBITA-2, all antianginal medications were stopped."
+        self.assertEqual(self.resolve(text, "unsupported", "In ORBITA, all antianginal medications were stopped.",
+                                      {"ORBITA-2", "ORBITA"}, ev, "Rajkumar 2023 RCT (ORBITA-2) Rajkumar 2023"),
+                         ("keep_name", text))
+
+    def test_name_replaced_by_description_goes_before_the_head_noun(self):
+        ev = ("Paper: Efficacy of the Herpes Zoster Subunit Vaccine in Adults 70 Years of Age or Older. (Cunningham 2016) - "
+              "Solicited reactions occurred in 79.0% of vaccine recipients. - (Funded by GSK; ZOE-70 ClinicalTrials.gov "
+              "number, NCT01165229.)")
+        rev = "In the trial of adults 70 years of age or older, 79.0% of vaccine recipients reported solicited reactions."
+        self.assertEqual(self.resolve("In ZOE-70, 79.0% of vaccine recipients reported solicited reactions.", "unsupported",
+                                      rev, {"ZOE-70"}, ev, "ZOE-70 (Cunningham 2016) Cunningham 2016"),
+                         ("revise_name", "In the ZOE-70 trial of adults 70 years of age or older, 79.0% of vaccine "
+                                         "recipients reported solicited reactions."))
+
+    def test_dropped_opening_is_restored_and_recased(self):
+        ev = ("Paper: Oral apixaban for the treatment of acute venous thromboembolism. (Agnelli 2013) - Major bleeding "
+              "occurred in 0.6% of patients who received apixaban. - (Funded by Pfizer; AMPLIFY ClinicalTrials.gov number, "
+              "NCT00643201.)")
+        self.assertEqual(self.resolve("In AMPLIFY, major bleeding occurred in 0.6% of patients.", "partially_supported",
+                                      "Major bleeding occurred in 0.6% of patients who received apixaban.", {"AMPLIFY"},
+                                      ev, "AMPLIFY (Agnelli 2013) Agnelli 2013"),
+                         ("revise_name", "In AMPLIFY, major bleeding occurred in 0.6% of patients who received apixaban."))
+
+    def test_name_deleted_with_content_is_not_restored(self):
+        ev = ("Paper: DAPA-HF and DELIVER pooled. (Jhund 2022) - The effect of dapagliflozin did not vary by ejection "
+              "fraction. - DAPA-HF and DELIVER enrolled 11007 patients.")
+        text = ("Subgroup analyses within both trials, including by LVEF tertiles in DAPA-HF and LVEF groups in DELIVER, "
+                "demonstrated no significant heterogeneity in treatment effects.")
+        rev = "Subgroup analyses within both trials demonstrated no significant heterogeneity in treatment effects."
+        self.assertEqual(self.resolve(text, "partially_supported", rev, {"DAPA-HF", "DELIVER"}, ev, "Jhund 2022"),
+                         ("revise", rev))
+        ev2 = "Paper: RIVUR. (Hoberman 2014) - Prophylaxis reduced recurrent UTI. - The PREDICT trial enrolled infants."
+        text2 = "Prophylaxis reduces urinary tract infection (recurrent in RIVUR, first in PREDICT)."
+        rev2 = "Prophylaxis reduces urinary tract infection (recurrent in RIVUR)."
+        self.assertEqual(self.resolve(text2, "partially_supported", rev2, {"RIVUR", "PREDICT"}, ev2, "Hoberman 2014"),
+                         ("revise", rev2))
+
+
+class V21iWordNumberTests(unittest.TestCase):
+    def test_multiplier_words_are_not_numbers(self):
+        self.assertEqual(numbers("triple-negative, double-blind, single-arm, half-life 12 h", parts=False), {"12"})
+        self.assertEqual(numbers("half of the patients; twice daily; once weekly", parts=False), {"0.5", "1", "2"})
+        self.assertEqual(numbers("the four-year incidence; a two-fold rise; once-daily", parts=False), {"4", "2", "1"})
+        self.assertEqual(numbers("half-maximal inhibition", parts=False), set())
+        self.assertEqual(unsupported_numbers("In triple-negative breast cancer, 12 patients responded.",
+                                             "Twelve patients with TNBC responded."), [])
+
+
+class V21iVerifyPromptTests(unittest.TestCase):
+    def test_verifier_counts_registry_line_names_and_judges_support_only(self):
+        from spark2 import prompts
+        self.assertIn("funding or registration line", prompts.VERIFY_SYSTEM)
+        self.assertIn("Judge only whether the cited excerpts support this sentence", prompts.VERIFY_SYSTEM)
+
+
+class V21iStripLabelTests(unittest.TestCase):
+    def strip(self, text, papers, printed="Title of the paper. Results were reported."):
+        return P._strip_labels(text, papers, printed)
+
+    def test_author_and_year_labels_go(self):
+        self.assertEqual(self.strip("In the 2013 Sihvonen sham-controlled trial, eligibility required no osteoarthritis.",
+                                    [(["Sihvonen R", "Paavola M"], 2013)]),
+                         "In the sham-controlled trial, eligibility required no osteoarthritis.")
+        self.assertEqual(self.strip("In the Colombel 2010 trial of adults with Crohn's disease, 56.8% achieved remission.",
+                                    [(["Colombel JF"], 2010)]),
+                         "In the trial of adults with Crohn's disease, 56.8% achieved remission.")
+        self.assertEqual(self.strip("In the 2007 Hato et al. trial, recovery was 96.5% (p < 0.05).", [(["Hato N"], 2007)]),
+                         "In the trial, recovery was 96.5% (p < 0.05).")
+        self.assertEqual(self.strip("In the 2019 GOG-0213 trial, 67% achieved complete gross resection.", [(["Coleman RL"], 2019)]),
+                         "In the GOG-0213 trial, 67% achieved complete gross resection.")
+        self.assertEqual(self.strip("A 2018 analysis of the cohort found higher risk.", [(["Smith J"], 2018)]),
+                         "An analysis of the cohort found higher risk.")
+
+    def test_citation_groups_and_by_phrases_go(self):
+        self.assertEqual(self.strip("Stroke risk rose with hormone therapy (Gu 2024, Magliano 2006, WHI 2007).",
+                                    [(["Gu Y"], 2024), (["Rossouw JE"], 2007)]),
+                         "Stroke risk rose with hormone therapy.")
+        self.assertEqual(self.strip("In the 2011 randomized controlled trial (Louie et al.), fidaxomicin was noninferior.",
+                                    [(["Louie TJ"], 2011)]),
+                         "In the randomized controlled trial, fidaxomicin was noninferior.")
+        self.assertEqual(self.strip("In the 2024 study by Imperiale et al., the test had a sensitivity of 43.4%.",
+                                    [(["Imperiale TF"], 2024)]),
+                         "In the study, the test had a sensitivity of 43.4%.")
+        self.assertEqual(self.strip("In the experiments reported by Jiang et al., hTERT expression kept growth control.",
+                                    [(["Jiang XR"], 1999)]),
+                         "In the experiments, hTERT expression kept growth control.")
+        self.assertEqual(self.strip("In the 2013 Katz (METEOR) physical therapy trial, eligibility required osteoarthritis.",
+                                    [(["Katz JN"], 2013)]),
+                         "In the METEOR physical therapy trial, eligibility required osteoarthritis.")
+
+    def test_what_stays(self):
+        keep = [("The 2012 Kanfi et al. study found an effect in males, whereas the 2021 Roichman et al. study found it in both.",
+                 [(["Kanfi Y"], 2012), (["Roichman A"], 2021)]),  # the labels tell the studies apart
+                ("Hato reported a significant benefit, whereas Kawaguchi found none.", [(["Hato N"], 2007), (["Kawaguchi K"], 2007)]),
+                ("Among the Black participants in the trial, the hazard ratio was 0.80 (HR, 0.80; 95% CI, 0.70 to 0.91).",
+                 [(["Black DM"], 2007)]),
+                ("In the 2014 RIVUR trial, scarring did not differ.", [(["RIVUR Trial Investigators"], 2014)]),
+                ("Both the 2011 and 2012 trials met noninferiority (P = .003).", [(["Louie TJ"], 2011)])]
+        for text, papers in keep[:4]:
+            self.assertEqual(self.strip(text, papers), text.replace("In the 2014 RIVUR", "In the RIVUR") if "RIVUR" in text else text)
+        self.assertEqual(self.strip(*keep[4]), keep[4][0])
+        # a label the excerpt prints stays
+        self.assertEqual(self.strip("In the 2014 RIVUR trial, scarring did not differ.", [(["Hoberman A"], 2014)],
+                                    printed="RIVUR enrolled children between 2007 and 2011; published 2014"),
+                         "In the 2014 RIVUR trial, scarring did not differ.")
 
 
 if __name__ == "__main__":

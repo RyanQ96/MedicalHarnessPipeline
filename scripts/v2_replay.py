@@ -47,8 +47,12 @@ def load_rev(rev, tag):
     return sys.modules[f"{tag}.pipeline"]
 
 
-def replay_read(M, out, pk, question):
-    study, bad, ident, ay = M._validate_label(dict(out["study"]), pk, {M._norm_id(question)})
+def replay_read(M, out, pk, question, plan=None):
+    args = (dict(out["study"]), pk, {M._norm_id(question)})
+    if "study_names" in inspect.signature(M._validate_label).parameters:
+        names = {c for n in M._study_names(plan or {}) if M._name_shaped(n) for c in [M._core_name(n)] if len(M._norm_id(c)) >= 3}
+        args += (names,)
+    study, bad, ident, ay = M._validate_label(*args)
     units = {u["id"]: u for u in pk["units"]}
     takes_title = "title" in inspect.signature(M._repair_evidence).parameters
     cards = {}
@@ -92,6 +96,10 @@ def decide(M, pipe, s, v, names, cards_by_id, packets_by_key):
     if extra:
         ev_text += " " + " ".join(u["text"] for k, ids in extra.items() for u in packets_by_key[k]["units"] if u["id"] in ids)
     flagged = M.unsupported_numbers(s["text"], ev_text)
+    if hasattr(M, "_resolve_sentence"):
+        act, _ = M._resolve_sentence(s["text"], v.get("verdict"), v.get("revised"), names, ev_text,
+                                     M._identity_text(s["cards"], cards_by_id, packets_by_key))
+        return act, flagged
     ok_nums = not M._hard_reject(flagged)
     if rev and M._same_text(rev, s["text"]):
         v = dict(v, verdict="supported")
@@ -165,7 +173,7 @@ def main():
                 seen_reads.add(sig)
                 pk = pks[r["key"]]
                 units = {u["id"]: u["text"] for u in pk["units"]}
-                o, n = replay_read(B, out, pk, tr["question"]), replay_read(N, out, pk, tr["question"])
+                o, n = replay_read(B, out, pk, tr["question"], tr.get("plan")), replay_read(N, out, pk, tr["question"], tr.get("plan"))
                 C["reads"] += 1
                 base = dict(run=tag, paper=r["key"], title=pk.get("title"), raw_label=out["study"].get("label"))
                 if o["bad"] != n["bad"]:

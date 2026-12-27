@@ -39,8 +39,10 @@ def passage_units(text):
 _WORDNUM = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
                                              "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
 _WORDNUM.update(thirty="30", forty="40", fifty="50", sixty="60", seventy="70", eighty="80", ninety="90", hundred="100",
-                half="0.5", once="1", twice="2", thrice="3", single="1", double="2", triple="3")
-_WORD_RE = re.compile(r"\b(" + "|".join(_WORDNUM) + r")\b", re.I)
+                half="0.5", once="1", twice="2", thrice="3")
+# 'single', 'double', 'triple' are adjectives in this literature ('triple-negative', 'double-blind', 'single-arm'), and
+# 'half-life' / 'half-maximal' are not halves: none of them is read as a number ('four-year' and 'two-fold' still are)
+_WORD_RE = re.compile(r"\b(?!half-)(" + "|".join(_WORDNUM) + r")\b", re.I)
 
 
 _UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "

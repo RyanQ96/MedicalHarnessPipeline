@@ -4,6 +4,7 @@ One model for every LLM stage. Evidence cards are atomic, condition-complete fin
 verbatim sentence ids of their source paper, so citations and excerpts are derived mechanically.
 """
 import asyncio
+import difflib
 import json
 import re
 import time
@@ -127,6 +128,192 @@ def _same_text(a, b):
 
 
 _deletion_only = None  # superseded by _revision_ok
+
+_RENAME_OK = set("""trial trials study studies randomized randomised controlled clinical phase cohort analysis analyses
+investigators et al by this that same earlier later multicenter multicentre international pivotal report reported paper
+group led conducted""".split())
+
+
+def _identity_words(label_text):
+    """Stems of the cited papers' identity words, with the parts of hyphenated names ('orbita-2' gives 'orbita')."""
+    toks = _content_tokens(label_text)
+    return {_stem(w) for t in toks for w in [t, *t.split("-")] if w}
+
+
+def _rename_allowed(label_text):
+    return {_stem(w) for w in _RENAME_OK | _COMMON} | _identity_words(label_text)
+
+
+def _name_only_rewrite(original, revised, label_text):
+    """True when everything a rewrite adds is a generic stand-in for a study name ('the trial', 'the 2019 Coleman
+    trial', 'the study by X et al.'): generic study words, common words, or words of the cited papers' identity
+    (labels, first authors, years). A rewrite that also adds content ('... who underwent the procedure') is a
+    correction, not a name-only rewrite."""
+    allowed = _rename_allowed(label_text)
+    added = {_stem(w) for w in _content_tokens(revised)} - {_stem(w) for w in _content_tokens(original)}
+    return all(w in allowed for w in added)
+
+
+_HEAD = {"trial", "trials", "study", "studies", "cohort", "analysis", "registry", "program", "programme", "substudy"}
+
+
+def _restore_names(original, revised, names, label_text):
+    """Put study names that a rewrite dropped back into it. Only a segment of the original that holds a name and
+    otherwise just frame words (articles, years, generic study words, identity words) is restored: verbatim when
+    the rewrite replaced it by a stand-in ('the 2019 Coleman trial') or deleted it in front of a generic head noun
+    ('the 2014 trial of ...'); in front of the head noun when the rewrite replaced it by a description ('the trial
+    of adults 70 years of age or older'). A name deleted together with content words is not restored: the rewrite
+    may have removed that study's claim. Every other edit of the rewrite is kept."""
+    allowed = _rename_allowed(label_text)
+    frame = {_stem(w) for w in _RENAME_OK | _STOP} | _identity_words(label_text)
+    name_keys = {re.sub(r"[^a-z0-9]", "", w.lower()) for n in names for w in n.split()}
+    o, r = original.split(), revised.split()
+    key = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+    bare = lambda w: re.sub(r"^\W+|\W+$", "", w)
+    sm = difflib.SequenceMatcher(a=[key(w) for w in o], b=[key(w) for w in r], autojunk=False)
+    out, recase = [], False
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        seg_o, seg_r = o[i1:i2], r[j1:j2]
+        named = tag in ("delete", "replace") and any(f" {_norm_id(n)} " in f" {_norm_id(' '.join(seg_o))} " for n in names)
+        rest = [w for w in seg_o if key(w) and key(w) not in name_keys]
+        if named and all(re.fullmatch(r"(?:19|20)\d\d", key(w)) or _stem(key(w)) in frame for w in rest):
+            stand_in = all(_stem(w) in allowed for w in _content_tokens(" ".join(seg_r)))
+            nxt = key(r[j2]) if j2 < len(r) else ""
+            if tag == "delete" and i1 == 0 and seg_o[-1].endswith(","):  # a dropped opening 'In NAME,'
+                out += seg_o
+                recase = True
+                continue
+            if stand_in and (tag == "replace" or nxt in _HEAD):
+                out += seg_o
+                continue
+            head = next((k for k, w in enumerate(seg_r) if key(w) in _HEAD), None)
+            name = [bare(w) for w in seg_o if key(w) in name_keys]
+            if tag == "replace" and head is not None:
+                out += seg_r[:head] + name + seg_r[head:]
+                continue
+            if tag == "replace" and nxt in _HEAD:
+                out += seg_r + name
+                continue
+        if recase and seg_r and tag != "delete":  # the rewrite capitalised the word after the dropped opening
+            first = seg_r[0]
+            seg_r = [first[:1].lower() + first[1:] if first[1:2].islower() else first] + seg_r[1:]
+        recase = recase and tag == "delete"
+        if tag != "delete":
+            out += seg_r
+    return " ".join(out)
+
+
+def _resolve_sentence(text, verdict, rev, names, ev_text, label_text):
+    """What verify resolution does with one draft sentence. names: question study names (core) and card-label names;
+    ev_text: the cited excerpt blocks (plus same-paper number units); label_text: identity words of the cited papers.
+    Returns (action, final text or None)."""
+    rev = (rev or "").strip()
+    if not re.search(r"[A-Za-z0-9]", rev):  # a placeholder such as "..." is no rewrite
+        rev = ""
+    ok_nums = not _hard_reject(unsupported_numbers(text, ev_text))
+    if rev and _same_text(rev, text):  # an unchanged "revision" is not an objection worth acting on
+        verdict = "supported"
+    # a rewrite that strips a study name the cited excerpts do print is an identity false alarm
+    ev_norm = f" {_norm_id(ev_text)} "
+    stripped = [n for n in names if f" {_norm_id(n)} " in f" {_norm_id(text)} "
+                and f" {_norm_id(n)} " not in f" {_norm_id(rev)} "] if rev else []
+    name_alarm = bool(stripped) and all(f" {_norm_id(n)} " in ev_norm for n in stripped)
+    keep_ok = name_alarm and ok_nums and _revision_ok(rev, text, ev_text)
+    if keep_ok and _name_only_rewrite(text, rev, label_text):
+        return "keep_name", text
+    if verdict in ("supported", "error") and ok_nums:
+        return "keep", text
+    if (rev and not _same_text(rev, text) and not META.search(rev) and _revision_ok(text, rev, ev_text)
+            and not _hard_reject(unsupported_numbers(rev, ev_text))):
+        if name_alarm:  # keep the rewrite's correction, give the printed name back
+            restored = _restore_names(text, rev, stripped, label_text)
+            if (all(f" {_norm_id(n)} " in f" {_norm_id(restored)} " for n in stripped)
+                    and not _hard_reject(unsupported_numbers(restored, ev_text))):
+                return "revise_name", restored
+        return "revise", rev
+    if keep_ok:  # the rewrite itself is unusable: the original, whose name the excerpts print
+        return "keep_name", text
+    return ("drop" if ok_nums else "number_drop"), None
+
+
+_LABEL_HEAD = (r"(?:trials?|stud(?:y|ies)|cohorts?|analys[ie]s|meta-analys[ie]s|reviews?|reports?|experiments?|models?|"
+               r"data|RCTs?|series|investigations?|substudy|extension)")
+_DET = r"(?:[Tt]he|[Aa]n?|[Bb]oth|[Tt]hese|[Tt]hose|[Tt]his|[Tt]hat|[Tt]wo|[Tt]hree|[Ee]ach)"
+_LINK = r"(?!(?:in|of|on|at|to|for|with|by|from|and|or|the|a|an)\b)"
+
+
+def _surname(author):
+    t = (author or "").split()
+    return " ".join(t[:-1]) if len(t) >= 2 else (author or "")
+
+
+def _strip_labels(text, papers, printed):
+    """Remove study labels made of a cited paper's first-author surname or publication year when the cited excerpts do
+    not print them: readers and judges see only the excerpts, where such a label is unsupported identity. Handles
+    citation parentheticals ('(Gu 2024, Magliano 2006)', '(Louie et al.)'), 'by' phrases ('the study by Imperiale et
+    al.'), and labels in front of a head noun ('the 2013 Sihvonen sham-controlled trial' -> 'the sham-controlled
+    trial'). A surname used as a subject ('Hato reported ...') is left alone. papers: [(authors, year)] of the cited
+    papers; printed: the text of their excerpts (title and units)."""
+    names = {_surname(au[0]) for au, _ in papers if au and _person_author(au[0])}
+    names = sorted((n for n in names if len(n) >= 2 and not re.search(rf"(?<!\w){re.escape(n)}(?!\w)", printed)), key=len, reverse=True)
+    years = sorted({str(y) for _, y in papers if y and not re.search(rf"\b{y}\b", printed)})
+    out = text
+    yr = r"(?:19|20)\d\d[a-z]?"
+
+    def paren(m):  # a citation group: only author / name-year items, at least one an author label
+        items = [x.strip() for x in re.split(r"[;,]", m.group(1)) if x.strip()]
+        item_re = rf"[A-Z][\w'\u2019\-]+(?:\s+(?:and|&)\s+[A-Z][\w'\u2019\-]+)?(?:\s+et\s+al\.?)?(?:\s+\(?{yr}\)?)?|{yr}"
+        if not items or not all(re.fullmatch(item_re, x) for x in items):
+            return m.group(0)
+        if any(re.search(r"\bet\s+al\b", x) or any(x.startswith(n) for n in names)
+               or re.fullmatch(rf"[A-Z][a-z][\w'\u2019\-]*\s+\(?{yr}\)?", x) for x in items):  # 'Gu 2024', not 'WHI 2007'
+            return ""
+        return m.group(0)
+    out = re.sub(r"\s*\(([^()]*)\)", paren, out)
+    # a sentence that tells two or more studies apart by these labels keeps them (only its citation groups go)
+    hit = {i for i, (au, y) in enumerate(papers)
+           if (au and _surname(au[0]) in names and re.search(rf"(?<!\w){re.escape(_surname(au[0]))}(?!\w)", text))
+           or (str(y) in years and re.search(rf"\b{_DET}\s+(?:same\s+)?{y}\b", text))}
+    others = {m.group(1) for m in re.finditer(r"([A-Z][\w'\u2019\-]+)\s+et\s+al\b", text)} - {_surname(au[0]) for au, _ in papers if au}
+    if len(hit) + len(others) < 2:
+        if names:
+            N = "|".join(re.escape(n) for n in names)
+            by = rf"(?:\s+(?:reported|conducted|led|published|described|performed))?\s+by\s+(?:{N})"
+            out = re.sub(rf"(\b{_LABEL_HEAD}){by}(?:\s+et\s+al\.?)?(?:,?\s*\(?{yr}\)?)?", r"\1", out)
+            out = re.sub(rf"(\b{_DET}\s+(?:same\s+)?(?:{yr}\s+)?)(?:{N})(?:\s+et\s+al\.?)?(?:\s+{yr})?"
+                         rf"(?=(?:\s+{_LINK}[a-z][\w\-'\u2019]*){{0,4}}\s+{_LABEL_HEAD}\b)", r"\1", out)
+            out = re.sub(rf"(\b{_DET}\s+(?:{yr}\s+)?)(?:{N})\s+\(([A-Z][A-Z0-9\-]{{2,}})\)", r"\1\2", out)  # 'the Katz (METEOR) trial'
+        out = re.sub(rf"(?:\s+(?:reported|conducted|led|published|described|performed))?\s+by\s+[A-Z][\w'\u2019\-]+\s+et\s+al\.?"
+                     rf"(?:,?\s*\(?{yr}\)?)?", "", out)
+        out = re.sub(rf"(\b{_DET}\s+(?:same\s+)?(?:{yr}\s+)?)[A-Z][\w'\u2019\-]+\s+et\s+al\.?(?:\s+{yr})?"
+                     rf"(?=(?:\s+{_LINK}[a-z][\w\-'\u2019]*){{0,4}}\s+{_LABEL_HEAD}\b)", r"\1", out)  # 'the Lei et al. study'
+        if years:
+            Y = "|".join(years)
+
+            def drop_year(m):  # 'a 2022 analysis' -> 'an analysis'
+                det = m.group(1)
+                if det.strip() in ("a", "A") and re.match(r"[aeioAEIO]", out[m.end():m.end() + 1]):
+                    det = det.replace("a", "an").replace("A", "An")
+                return det
+            out = re.sub(rf"(\b{_DET}\s+(?:same\s+)?)(?:{Y})\s+(?=(?!(?:and|or|to|through|versus|vs)\b)[A-Za-z])", drop_year, out)
+    if out == text:
+        return text
+    out = re.sub(r"\s+([,;:)]|\.(?!\d))", r"\1", re.sub(r"\(\s+", "(", re.sub(r"\s{2,}", " ", out))).strip()
+    out = re.sub(r",\s*,", ",", out)
+    if text.rstrip().endswith(".") and not out.endswith("."):
+        out = out.rstrip(",;: ") + "."
+    return out[:1].upper() + out[1:]
+
+
+def _identity_text(cids, cards_by_id, packets_by_key):
+    """Identity words of the cited papers: card labels, first-author surnames and years."""
+    out = []
+    for cid in cids:
+        c = cards_by_id.get(cid) or {}
+        pk = packets_by_key.get(c.get("paper_key")) or {}
+        au = (pk.get("authors") or [""])[0].split(" ")[0] if pk.get("authors") else ""
+        out += [(c.get("study") or {}).get("label") or "", au, str(pk.get("year") or c.get("year") or "")]
+    return " ".join(out)
 
 
 def _facet_list(plan):
@@ -349,7 +536,62 @@ def _person_author(a):
             and not _COLLECTIVE_WORDS.search(a))
 
 
-def _validate_label(study, pk, question_names):
+_EXP_SKIP = {"of", "and", "for", "in", "the", "on", "with", "to", "du", "de", "des", "la", "le", "et", "a", "an", "by", "at"}
+
+
+def _expansion_spans(acr, text):
+    """Spans of text whose capitalized words' initials spell the acronym's letters, connector words skipped and no
+    sentence break inside: 'Diabetes Prevention Program' for DPP, 'U.S. Preventive Services Task Force' for USPSTF,
+    'Intergroupe Francophone du Myelome' for IFM. Acronyms of fewer than 3 letters never match."""
+    letters = re.sub(r"[^A-Za-z]", "", acr or "").upper()
+    if not 3 <= len(letters) <= 12:
+        return []
+    ws = list(re.finditer(r"[A-Za-z][A-Za-z'\u2019\-]*", text or ""))
+    spans = []
+    for i, m in enumerate(ws):
+        if m.group()[0] != letters[0]:
+            continue
+        k, j, last = 0, i, i
+        while j < len(ws) and k < len(letters):
+            w = ws[j].group()
+            if w[0] == letters[k]:
+                k, last = k + 1, j
+            elif not (k > 0 and w.lower() in _EXP_SKIP):
+                break
+            j += 1
+        seg = (text or "")[ws[i].start():ws[last].end()]
+        if k == len(letters) and not re.search(r"(?<![A-Z])[.;:!?]\s|[;:!?]\s", seg):
+            spans.append((ws[i].start(), ws[last].end()))
+    return spans
+
+
+def _spelled_out(tok, text, rest=()):
+    """Spans where text spells out all of tok's letters (see _expansion_spans) and prints tok's digit runs and the
+    name's remaining words right after it: 'HIV Prevention Trials Network 084' for HPTN 084, 'Intergroupe Francophone
+    du Myelome 2009' for IFM 2009; 'Diabetes Prevention Program' alone is not DPP-OS, 'European Myeloma Network'
+    alone is not EMN02."""
+    need = re.findall(r"\d+", tok) + list(rest)
+    out = []
+    for i, j in _expansion_spans(tok, text):
+        after = _key_norm(text[j:]).split()[:len(need) + 2]
+        if all(x in after for x in need):
+            out.append((i, j))
+    return out
+
+
+def _name_unit(units, name):
+    """The packet unit that prints a study name as a whole phrase (registry/funding line first, then abstract, then
+    shortest): used when the label's acronym tokens find none, e.g. 'Clarity AD' (no 3-letter acronym token)."""
+    k = _key_norm(name)
+    if len(k) < 3:
+        return None
+    hits = [u for u in units if f" {k} " in f" {_key_norm(u['text'])} "]
+    hits.sort(key=lambda u: (0 if re.search(r"clinicaltrials|registration|registered|funded by", u["text"], re.I) else 1,
+                             0 if u.get("src") == "abstract" else 1, len(u["text"])))
+    return hits[0]["id"] if hits else None
+
+
+def _validate_label(study, pk, question_names, study_names=()):
     """Keep only study names whose acronyms the paper itself prints (title or packet units) or the question names;
     a label part with an acronym found nowhere (e.g. a different trial's name) is dropped, and a dropped head is
     replaced by first author + year + design. Returns (study, removed_name_phrases, identity_unit_id, author_year)."""
@@ -357,7 +599,8 @@ def _validate_label(study, pk, question_names):
     authors = pk.get("authors") or []
     collective = [a for a in authors if not _person_author(a)]  # 'EARLY-AF Investigators', 'FREEDOM Trial'
     # letter/digit runs compared apart: label 'EORTC1325' is printed as '(EORTC) 1325', 'CheckMate067' as 'CheckMate 067'
-    text = f" {_key_norm(' '.join([pk.get('title') or ''] + [u['text'] for u in pk['units']] + collective))} "
+    raw = ' '.join([pk.get('title') or ''] + [u['text'] for u in pk['units']] + collective)
+    text = f" {_key_norm(raw)} "
     qtext = " ".join(f" {_split_num(q)} " for q in question_names)
     surnames = [a.split()[0] for a in authors if _person_author(a)]
     chunks = _label_chunks(label, surnames)
@@ -365,7 +608,8 @@ def _validate_label(study, pk, question_names):
     author_year = " ".join(x for x in [au[0] if au else "", str(pk.get("year") or "")] if x)
     bad, good_names, kept = [], [], []
     for i, (part, phrase, toks) in enumerate(chunks):
-        fails = [t for t in toks if f" {_key_norm(t)} " not in text and f" {_key_norm(t)} " not in qtext]
+        fails = [t for t in toks if f" {_key_norm(t)} " not in text and f" {_key_norm(t)} " not in qtext
+                 and not _spelled_out(t, raw)]  # spelled out: 'Diabetes Prevention Program' for DPP
         if fails:
             bad.append(phrase or part.strip())
             continue
@@ -383,6 +627,13 @@ def _validate_label(study, pk, question_names):
         ident = _identity_unit(pk["units"], part, tok, label)
         if ident:
             break
+    if not ident:  # a planner-named study the label carries but the acronym keys miss ('Clarity AD', 'TEMPO 3/4')
+        lab = f" {_key_norm(label)} "
+        for n in sorted(study_names or (), key=len, reverse=True):
+            if f" {_key_norm(n)} " in lab:
+                ident = _name_unit(pk["units"], n)
+                if ident:
+                    break
     return study, bad, ident, author_year
 
 
@@ -547,6 +798,16 @@ def _identity_unit(units, part, tok, label=""):
             hits.sort(key=lambda u: (0 if near_registry(u, key) else 1, 0 if u.get("src") == "abstract" else 1,
                                      -len(part_toks & set(_key_norm(u["text"]).split())), len(u["text"])))
             return hits[0]["id"]
+    # the paper spells the name out ('The Intergroupe Francophone du Myelome 2009 trial' for IFM 2009): all of the
+    # token's letters, then its digits and the name's remaining words; a numbered name whose number cannot be
+    # checked this way never matches
+    rest = keys[0].split()[len(bare.split()):] if keys else []
+    checkable = bool(rest or re.search(r"\d", tok)) or not has_num
+    hits = [u for u in units if checkable and _spelled_out(tok, u["text"], rest)]
+    if hits:
+        hits.sort(key=lambda u: (0 if re.search(r"clinicaltrials|registration|registered|funded by", u["text"], re.I) else 1,
+                                 0 if u.get("src") == "abstract" else 1, len(u["text"])))
+        return hits[0]["id"]
     return None
 
 
@@ -713,7 +974,8 @@ class Pipeline:
         question_names = {_norm_id(question)}
         study, bad_names, ident, author_year = (out["study"], [], None, "")
         if self.cfg.get("label_check", True):
-            study, bad_names, ident, author_year = _validate_label(dict(out["study"]), pk, question_names)
+            study_names = {c for n in _study_names(plan) if _name_shaped(n) for c in [_core_name(n)] if len(_norm_id(c)) >= 3}
+            study, bad_names, ident, author_year = _validate_label(dict(out["study"]), pk, question_names, study_names)
             if bad_names:
                 out["label_removed"] = bad_names
         for j, f in enumerate(out.get("findings", []), 1):
@@ -890,32 +1152,21 @@ class Pipeline:
             names = ({c for n in _study_names(plan) for c in [_core_name(n)] if len(_norm_id(c)) >= 3}
                      | {n for c in cards for n in _label_names((c.get("study") or {}).get("label"))})
             for s, v in zip(draft, verdicts):
-                rev = (v.get("revised") or "").strip()
                 ev_text = " ".join(self._excerpt_block(cards_by_id[c], packets_by_key) for c in s["cards"])
                 extra = _number_units(s["text"], ev_text, s["cards"], cards_by_id, packets_by_key)
                 if extra:  # numbers stated elsewhere in the same cited paper: cite those units too
                     s["extra_units"] = extra
                     ev_text += " " + " ".join(u["text"] for k, ids in extra.items() for u in packets_by_key[k]["units"] if u["id"] in ids)
-                ok_nums = not _hard_reject(unsupported_numbers(s["text"], ev_text))
-                if rev and _same_text(rev, s["text"]):  # an unchanged "revision" is not an objection worth acting on
-                    v = dict(v, verdict="supported")
-                # a rewrite that only strips a study name the cited excerpts do print is an identity false alarm
-                ev_norm = f" {_norm_id(ev_text)} "
-                stripped = [n for n in names if f" {_norm_id(n)} " in f" {_norm_id(s['text'])} "
-                            and f" {_norm_id(n)} " not in f" {_norm_id(rev)} "] if rev else []
-                name_alarm = bool(stripped) and all(f" {_norm_id(n)} " in ev_norm for n in stripped)
-                if name_alarm and ok_nums and _revision_ok(rev, s["text"], ev_text):
-                    s["verify_action"] = "keep_name"
+                action, text = _resolve_sentence(s["text"], v.get("verdict"), v.get("revised"), names, ev_text,
+                                                 _identity_text(s["cards"], cards_by_id, packets_by_key))
+                if action in ("keep", "keep_name"):
+                    s["verify_action"] = action
                     final.append(s)
-                elif v.get("verdict") in ("supported", "error") and ok_nums:
-                    s["verify_action"] = "keep"
-                    final.append(s)
-                elif (rev and not _same_text(rev, s["text"]) and not META.search(rev) and _revision_ok(s["text"], rev, ev_text)
-                      and not _hard_reject(unsupported_numbers(rev, ev_text))):
-                    final.append(dict(text=rev, cards=s["cards"], revised_from=s["text"], verify_action="revise",
+                elif action in ("revise", "revise_name"):
+                    final.append(dict(text=text, cards=s["cards"], revised_from=s["text"], verify_action=action,
                                       extra_units=s.get("extra_units", {})))
                 else:  # unresolved objection (or a number the excerpts lack): at most one validated card claim
-                    s["verify_action"] = "drop" if ok_nums else "number_drop"
+                    s["verify_action"] = action
                     pending.append((len(final), s))
             stated = set().union(*[numbers(x["text"]) for x in final]) if final else set()
             for pos, s in reversed(pending):
@@ -966,6 +1217,21 @@ class Pipeline:
                         break
                     if c["paper_key"] not in {cards_by_id[x["cards"][0]]["paper_key"] for x in final} and not _hard_reject(c["num_flags"]):
                         final.append(dict(text=c["claim"], cards=[c["id"]], verify_action="empty_fallback"))
+        if self.cfg.get("strip_labels", True):  # author/year labels the cited excerpts do not print
+            for i, s in enumerate(final):
+                papers, printed = [], []
+                for cid in s["cards"]:
+                    c = cards_by_id.get(cid)
+                    pk = packets_by_key.get(c["paper_key"]) if c else None
+                    if not pk:
+                        continue
+                    papers.append((pk.get("authors") or [], pk.get("year")))
+                    units = {u["id"]: u["text"] for u in pk["units"]}
+                    ids = c["evidence"] + c["context"] + list((s.get("extra_units") or {}).get(pk["key"], []))
+                    printed += [pk.get("title") or ""] + [units[x] for x in ids if x in units]
+                new = _strip_labels(s["text"], papers, " ".join(printed))
+                if new != s["text"]:
+                    final[i] = dict(s, text=new, label_stripped_from=s["text"])
         tr["final"] = final
         tr["packets"] = [dict(key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], title=pk["title"], year=pk["year"],
                               journal=pk["journal"], authors=pk["authors"][:4], fulltext=pk["fulltext"], units=pk["units"])
