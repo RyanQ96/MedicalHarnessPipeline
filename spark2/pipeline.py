@@ -1300,13 +1300,15 @@ class Pipeline:
                 final[i] = dict(s, extra_units=eu, title_units=extra)
         if self.cfg.get("strip_labels", True):  # author/year labels the cited excerpts do not print
             for i, s in enumerate(final):
-                papers, printed = [], []
+                papers, printed, seen_pk = [], [], set()
                 for cid in s["cards"]:
                     c = cards_by_id.get(cid)
                     pk = packets_by_key.get(c["paper_key"]) if c else None
                     if not pk:
                         continue
-                    papers.append((pk.get("authors") or [], pk.get("year")))
+                    if pk["key"] not in seen_pk:  # one entry per paper: two cards of one paper are not two studies
+                        seen_pk.add(pk["key"])
+                        papers.append((pk.get("authors") or [], pk.get("year")))
                     units = {u["id"]: u["text"] for u in pk["units"]}
                     ids = c["evidence"] + c["context"] + list((s.get("extra_units") or {}).get(pk["key"], []))
                     printed += [pk.get("title") or ""] + [units[x] for x in ids if x in units]
