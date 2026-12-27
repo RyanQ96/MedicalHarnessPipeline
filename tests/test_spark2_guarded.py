@@ -4,8 +4,28 @@ import json
 import unittest
 from copy import deepcopy
 
-from spark2.guarded import guard
+from spark2.guarded import AXES, _accept, guard
 from spark2.pipeline import to_submission
+
+
+class WholeProtocol(unittest.TestCase):
+    def test_each_axis_is_required(self):
+        ok = dict.fromkeys(AXES, "pass")
+        self.assertTrue(_accept(ok))
+        for key in AXES:
+            for value in [None, False, True, "fail", "unclear", "PASS"]:
+                self.assertFalse(_accept({**ok, key: value}))
+            self.assertFalse(_accept({k: v for k, v in ok.items() if k != key}))
+
+    def test_no_shortcuts(self):
+        for x in [
+            dict(accept=True, reason=""),
+            None,
+            {},
+            dict(error="timeout"),
+            {**dict.fromkeys(AXES, "pass"), "redundant": True},
+        ]:
+            self.assertFalse(_accept(x))
 
 
 class Votes:
@@ -21,7 +41,7 @@ class Votes:
         if tag == "guard_local":
             return dict(supported=self.local, witnesses=self.ids, reason="fixture")
         assert tag == "guard_whole"
-        return dict(accept=self.whole, reason="fixture")
+        return dict.fromkeys(options["schema"]["required"], "pass" if self.whole else "fail")
 
 
 def example():
