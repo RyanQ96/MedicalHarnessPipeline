@@ -1,0 +1,264 @@
+{
+ "dev34:r1h": {
+  "GNF1": 69.56,
+  "GNF1_excerpt": 57.52,
+  "GNF1_strict": 42.06,
+  "GNP": 74.49,
+  "GNR": 70.87
+ },
+ "dev34:r1h2": {
+  "GNF1": 70.63,
+  "GNF1_excerpt": 54.61,
+  "GNF1_strict": 45.35,
+  "GNP": 75.24,
+  "GNR": 72.02
+ },
+ "dev34:mean(r1h,r1h2)": {
+  "GNF1": 70.09,
+  "GNF1_excerpt": 56.06,
+  "GNF1_strict": 43.7,
+  "GNP": 74.87,
+  "GNR": 71.45
+ },
+ "dev34:r1i": {
+  "GNF1": 70.47,
+  "GNF1_excerpt": 61.73,
+  "GNF1_strict": 43.82,
+  "GNP": 75.5,
+  "GNR": 71.85
+ },
+ "dev34:r1i2": {
+  "GNF1": 69.3,
+  "GNF1_excerpt": 62.96,
+  "GNF1_strict": 47.08,
+  "GNP": 77.96,
+  "GNR": 70.11
+ },
+ "dev34:mean(r1i,r1i2)": {
+  "GNF1": 69.89,
+  "GNF1_excerpt": 62.34,
+  "GNF1_strict": 45.45,
+  "GNP": 76.73,
+  "GNR": 70.98
+ },
+ "dev34:r1i vs mean(h,h2)": {
+  "GNF1": [
+   0.38,
+   -3.46,
+   4.16
+  ],
+  "GNF1_excerpt": [
+   5.67,
+   -0.13,
+   12.45
+  ],
+  "GNF1_strict": [
+   0.11,
+   -5.5,
+   5.78
+  ],
+  "GNP": [
+   0.63,
+   -3.62,
+   5.29
+  ],
+  "GNR": [
+   0.4,
+   -4.93,
+   5.7
+  ]
+ },
+ "dev34:mean(i,i2) vs mean(h,h2)": {
+  "GNF1": [
+   -0.21,
+   -3.97,
+   3.47
+  ],
+  "GNF1_excerpt": [
+   6.28,
+   0.46,
+   12.9
+  ],
+  "GNF1_strict": [
+   1.74,
+   -4.12,
+   7.73
+  ],
+  "GNP": [
+   1.86,
+   -1.78,
+   6.02
+  ],
+  "GNR": [
+   -0.47,
+   -5.49,
+   4.62
+  ]
+ },
+ "dev34:NOISE r1i2 vs r1i": {
+  "GNF1": [
+   -1.17,
+   -9.19,
+   5.67
+  ],
+  "GNF1_excerpt": [
+   1.22,
+   -7.5,
+   8.77
+  ],
+  "GNF1_strict": [
+   3.27,
+   -6.54,
+   13.01
+  ],
+  "GNP": [
+   2.46,
+   -2.41,
+   7.76
+  ],
+  "GNR": [
+   -1.74,
+   -10.59,
+   5.88
+  ]
+ },
+ "dev34:stratum:official": {
+  "r1h": 15.65,
+  "r1h2": 12.7,
+  "mean(r1h,r1h2)": 14.18,
+  "r1i": 13.73,
+  "r1i2": 18.5,
+  "mean(r1i,r1i2)": 16.11
+ },
+ "dev34:stratum:non-official": {
+  "r1h": 81.11,
+  "r1h2": 83.04,
+  "mean(r1h,r1h2)": 82.08,
+  "r1i": 82.63,
+  "r1i2": 80.19,
+  "mean(r1i,r1i2)": 81.41
+ },
+ "heldout40:v2.1h": {
+  "GNF1": 82.46,
+  "GNF1_excerpt": 66.27,
+  "GNF1_strict": 54.86,
+  "GNP": 80.9,
+  "GNR": 86.88
+ },
+ "heldout40:v2.1i": {
+  "GNF1": 83.42,
+  "GNF1_excerpt": 72.85,
+  "GNF1_strict": 58.39,
+  "GNP": 82.59,
+  "GNR": 87.19
+ },
+ "heldout40:v2.1i vs v2.1h": {
+  "GNF1": [
+   0.97,
+   -4.38,
+   6.16
+  ],
+  "GNF1_excerpt": [
+   6.58,
+   -1.16,
+   15.23
+  ],
+  "GNF1_strict": [
+   3.53,
+   -3.05,
+   10.1
+  ],
+  "GNP": [
+   1.69,
+   -4.41,
+   7.54
+  ],
+  "GNR": [
+   0.31,
+   -5.31,
+   5.94
+  ]
+ },
+ "timing": {
+  "v2-dev34-r1h": {
+   "gpus": "0,2,3,4",
+   "questions": 34,
+   "valid_exports": 34,
+   "server_cold_start_s": 182.6,
+   "batch_wall_s": 255.4,
+   "cold_to_all_exports_s": 438.0,
+   "amortized_cold_s_per_question": 12.9,
+   "amortized_warm_s_per_question": 7.5,
+   "latency_mean_s": 170.0,
+   "latency_max_s": 246.0,
+   "failures": {}
+  },
+  "v2-dev34-r1h2": {
+   "gpus": "0,2,3,4",
+   "questions": 34,
+   "valid_exports": 34,
+   "server_cold_start_s": 175.8,
+   "batch_wall_s": 275.9,
+   "cold_to_all_exports_s": 451.7,
+   "amortized_cold_s_per_question": 13.3,
+   "amortized_warm_s_per_question": 8.1,
+   "latency_mean_s": 170.3,
+   "latency_max_s": 265.4,
+   "failures": {}
+  },
+  "v2-heldout40-v21h": {
+   "gpus": "0,2,3,4",
+   "questions": 40,
+   "valid_exports": 40,
+   "server_cold_start_s": 209.8,
+   "batch_wall_s": 280.5,
+   "cold_to_all_exports_s": 490.3,
+   "amortized_cold_s_per_question": 12.3,
+   "amortized_warm_s_per_question": 7.0,
+   "latency_mean_s": 219.7,
+   "latency_max_s": 269.7,
+   "failures": {}
+  },
+  "v2-dev34-r1i": {
+   "gpus": "4,5,6,7",
+   "questions": 34,
+   "valid_exports": 34,
+   "server_cold_start_s": 152.4,
+   "batch_wall_s": 227.0,
+   "cold_to_all_exports_s": 379.5,
+   "amortized_cold_s_per_question": 11.2,
+   "amortized_warm_s_per_question": 6.7,
+   "latency_mean_s": 163.8,
+   "latency_max_s": 214.1,
+   "failures": {}
+  },
+  "v2-dev34-r1i2": {
+   "gpus": "4,5,6,7",
+   "questions": 34,
+   "valid_exports": 34,
+   "server_cold_start_s": 146.9,
+   "batch_wall_s": 209.1,
+   "cold_to_all_exports_s": 355.9,
+   "amortized_cold_s_per_question": 10.5,
+   "amortized_warm_s_per_question": 6.1,
+   "latency_mean_s": 152.8,
+   "latency_max_s": 197.9,
+   "failures": {}
+  },
+  "v2-heldout40-v21i": {
+   "gpus": "4,5,6,7",
+   "questions": 40,
+   "valid_exports": 40,
+   "server_cold_start_s": 152.2,
+   "batch_wall_s": 286.4,
+   "cold_to_all_exports_s": 438.6,
+   "amortized_cold_s_per_question": 11.0,
+   "amortized_warm_s_per_question": 7.2,
+   "latency_mean_s": 192.5,
+   "latency_max_s": 272.9,
+   "failures": {}
+  }
+ },
+ "code": "v2.1i = commit c123ffaf (base v2.1h = 485eaa8b/b1c5eb94)",
+ "verdict": "v2.1i accepted as baseline: primary GNF1 level on dev34 (-0.2 [-4.0,+3.5]) and held-out (+1.0 [-4.4,+6.2]); excerpt GNF1 +6.3 [+0.5,+12.9] dev34 and +6.6 [-1.2,+15.2] held-out; strict +1.7 / +3.5 (n.s.)"
+}
