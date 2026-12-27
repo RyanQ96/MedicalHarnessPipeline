@@ -86,6 +86,32 @@ _LABEL = re.compile(
     r"|\b(?:sentence|position|source|card|excerpt|id|ref|[su])[_ -]*\d+\b", re.I)
 
 
+# A pre-existing, evidenced unit like 8 W/m² is not a new M2 evidence ID.
+# Exempt only the denominator in this one scan; preserve actual text for all
+# other checks. This is a lexical disambiguation, not proof of a measurement.
+_PER_METRE = re.compile(
+    r"(?<![\w.,+−-])\d+(?:\.\d+)?[ ]*(?:[kcmμnu]?(?:g|W|J|mol))/m[23]\b")
+
+
+def _has_id(plain, row, sources):
+    def amounts(text):
+        return [m.group() for m in _PER_METRE.finditer(unicodedata.normalize('NFKC', text))]
+
+    original = amounts(row['text'])
+    if not original:
+        return bool(delta._IDENTIFIER.search(plain))
+    cited = {q for sid in row['source_ids'] for q in amounts(sources[sid]['text'])}
+
+    def check(match):
+        amount = match.group()
+        if amount not in original or amount not in cited:
+            return amount
+        original.remove(amount)
+        return amount[:-2] + 'metre'
+
+    return bool(delta._IDENTIFIER.search(_PER_METRE.sub(check, plain)))
+
+
 def _sentence_error(text, row, sources):
     old = row["text"]
     plain = unicodedata.normalize("NFKC", text)
@@ -98,7 +124,7 @@ def _sentence_error(text, row, sources):
     before, after = delta._normalized(old), delta._normalized(text)
     if before == after:
         return "no_op"
-    if (delta._IDENTIFIER.search(plain) or _LABEL.search(plain)
+    if (_has_id(plain, row, sources) or _LABEL.search(plain)
             or delta._embedded(after) - delta._embedded(before)):
         return "identifier"
     if wc.numbers(old) - wc.numbers(text):
