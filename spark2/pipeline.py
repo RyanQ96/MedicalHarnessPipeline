@@ -970,6 +970,11 @@ class Pipeline:
         tr["packets"] = [dict(key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], title=pk["title"], year=pk["year"],
                               journal=pk["journal"], authors=pk["authors"][:4], fulltext=pk["fulltext"], units=pk["units"])
                          for pk in packets]
+        if self.cfg.get("guarded_revision", False):
+            from .guarded import guard
+            t = time.time()
+            await guard(tr, self.llm)
+            mark("guarded_revision", t)
         tr["timings"]["total"] = round(time.time() - t0, 2)
         return tr
 
