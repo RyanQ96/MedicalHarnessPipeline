@@ -87,15 +87,31 @@ def _stem(w):
     return w
 
 
+_REV_COMMON = set("""another one ones case cases following approximately about around nearly roughly almost those these
+this that which whose there here both either each every same similar different respective corresponding relative
+comparable total among""".split())
+
+
 def _revision_ok(original, revised, evidence_text):
-    """Accept a verifier rewrite if every added word is common or present in the cited evidence (compared by stem,
-    so inflections pass), and every added number occurs in the evidence (blocks invented entities such as a
-    swapped trial name)."""
-    ev_tok = {_stem(w) for w in _content_tokens(evidence_text)}
+    """Accept a verifier rewrite if every added word is common or present in the cited evidence (compared by stem, so
+    inflections pass; a lowercase word of 5+ letters also passes when it and an evidence word are the same stem with
+    different suffixes: 'treated' / 'treatment'), and every added number occurs in the evidence. Capitalized words, names and tokens with
+    digits must match exactly, which blocks invented entities such as a swapped trial name."""
+    ev_raw = _content_tokens(evidence_text)
+    ev_tok = {_stem(w) for w in ev_raw}
+    ev_alpha = [w for w in ev_raw if w.isalpha() and len(w) >= 5]
     orig = {_stem(w) for w in _content_tokens(original)}
-    common = {_stem(w) for w in _COMMON}
-    new = {_stem(w) for w in _content_tokens(revised)} - orig
-    if any(w not in common and w not in ev_tok for w in new):
+    common = {_stem(w) for w in _COMMON | _REV_COMMON}
+    for tok in re.findall(r"[A-Za-z0-9][A-Za-z0-9.%\-]*", revised or ""):
+        w0 = tok.strip(".,;:()[]")
+        w = w0.lower()
+        if not w or w in _STOP:
+            continue
+        st = _stem(w)
+        if st in orig or st in common or st in ev_tok:
+            continue
+        if w0.isalpha() and w0.islower() and len(st) >= 5 and any(t.startswith(st) or st.startswith(_stem(t)) for t in ev_alpha):
+            continue  # one word is the other's stem plus a suffix; a misspelling ('prophaxis') does not pass
         return False
     return not unsupported_numbers(revised, evidence_text + " " + original)
 
@@ -120,6 +136,42 @@ def _number_units(text, ev_text, cids, cards_by_id, packets_by_key, cap=2):
             if got:
                 out.setdefault(pk["key"], []).append(u["id"])
                 missing -= got
+    return out
+
+
+def _title_term_units(text, cids, cards_by_id, packets_by_key, cap=2):
+    """Units of the cited papers that print the sentence's specific words (names, places, gene or variant symbols) found
+    only in a cited title: the title may identify a paper but never support its results or populations, so the one
+    unit that states all of them is cited too (same-paper, verbatim). Returns {paper_key: [unit ids]}."""
+    skip = {_stem(w) for w in _COMMON | _RENAME_OK | _REV_COMMON}
+    # specific words only: names, places, gene/variant symbols (capitals or digits as written, not sentence-initial)
+    toks = re.findall(r"[A-Za-z0-9][A-Za-z0-9\-]*", text or "")[1:]
+    sent = {_stem(w.lower()) for w in toks if re.search(r"[A-Z0-9]", w) and not re.fullmatch(r"[\d.%\-]+", w)} - skip
+    titles, have = set(), set()
+    for cid in cids:
+        c = cards_by_id.get(cid) or {}
+        pk = packets_by_key.get(c.get("paper_key")) or {}
+        titles |= {_stem(w) for w in _content_tokens(pk.get("title") or "")}
+        ids = set(c.get("evidence", []) + c.get("context", []))
+        have |= {_stem(w) for u in pk.get("units", []) if u["id"] in ids for w in _content_tokens(u["text"])}
+    missing = (sent & titles) - have
+    out = {}
+    for cid in cids:
+        if not missing or sum(len(v) for v in out.values()) >= cap:
+            break
+        c = cards_by_id.get(cid) or {}
+        pk = packets_by_key.get(c.get("paper_key")) or {}
+        used = set(c.get("evidence", []) + c.get("context", [])) | set(out.get(pk.get("key"), []))
+        best = None
+        for u in pk.get("units", []):
+            if u["id"] in used:
+                continue
+            got = missing & {_stem(w) for w in _content_tokens(u["text"])}
+            if got == missing and (best is None or (u.get("src") == "abstract", -len(u["text"])) > best[0]):
+                best = ((u.get("src") == "abstract", -len(u["text"])), u)  # only a unit that states all of them
+        if best:
+            out.setdefault(pk["key"], []).append(best[1]["id"])
+            missing = set()
     return out
 
 
@@ -296,6 +348,9 @@ def _strip_labels(text, papers, printed):
                     det = det.replace("a", "an").replace("A", "An")
                 return det
             out = re.sub(rf"(\b{_DET}\s+(?:same\s+)?)(?:{Y})\s+(?=(?!(?:and|or|to|through|versus|vs)\b)[A-Za-z])", drop_year, out)
+    if years:  # a year right before a trial name is redundant with the name, also when the sentence compares studies
+        Y = "|".join(years)
+        out = re.sub(rf"(\b(?:{_DET}|and|or)\s+(?:same\s+)?)(?:{Y})\s+(?=[A-Z][A-Za-z\-]*[A-Z0-9])", r"\1", out)
     if out == text:
         return text
     out = re.sub(r"\s+([,;:)]|\.(?!\d))", r"\1", re.sub(r"\(\s+", "(", re.sub(r"\s{2,}", " ", out))).strip()
@@ -350,7 +405,7 @@ def _card_block(c, with_study=True):
                          ("comparator", "comparator"), ("follow-up", "follow_up")] if s.get(v))
         if ctx:
             lines.append(f"  study: {ctx}")
-    lines.append(f"  claim: {c['claim']}")
+    lines.append(f"  claim: {'(background) ' if c.get('direction') == 'background' else ''}{c['claim']}")
     if c.get("effect"):
         lines.append(f"  effect: {c['effect']}")
     return "\n".join(lines)
@@ -372,7 +427,7 @@ def _cards_by_paper(cards):
                           ("comparator", "comparator"), ("follow-up", "follow_up")] if s.get(v))
         lines = [head] + ([f"  study: {pico}"] if pico else [])
         for c in cs:
-            lines.append(f"  [{c['id']}] (facets {', '.join(c['facets']) or '-'}) {c['claim']}" +
+            lines.append(f"  [{c['id']}] (facets {', '.join(c['facets']) or '-'}){' (background)' if c.get('direction') == 'background' else ''} {c['claim']}" +
                          (f" | effect: {c['effect']}" if c.get("effect") else ""))
         blocks.append("\n".join(lines))
     return "\n\n".join(blocks)
@@ -1035,7 +1090,8 @@ class Pipeline:
         units = {u["id"]: u for u in pk["units"]}
         sids = card["evidence"] + card["context"]
         au = (pk.get("authors") or [""])[0].split(" ")[0]
-        ident = f"Paper: {pk.get('title') or ''} ({au} {pk.get('year') or ''}; {card['study'].get('design', '')}; " \
+        # no reader-assigned design here: a design word ('randomized') must be supported by the paper's own text
+        ident = f"Paper: {pk.get('title') or ''} ({au} {pk.get('year') or ''}; " \
                 f"{'PMID ' + str(pk['pmid']) if pk.get('pmid') else pk.get('pmcid')})"
         return f"{ident}\n" + "\n".join(f"- {units[s]['text']}" for s in sids if s in units)
 
@@ -1217,6 +1273,13 @@ class Pipeline:
                         break
                     if c["paper_key"] not in {cards_by_id[x["cards"][0]]["paper_key"] for x in final} and not _hard_reject(c["num_flags"]):
                         final.append(dict(text=c["claim"], cards=[c["id"]], verify_action="empty_fallback"))
+        for i, s in enumerate(final):  # words only a cited title prints: cite the same-paper unit that states them
+            extra = _title_term_units(s["text"], s["cards"], cards_by_id, packets_by_key)
+            if extra:
+                eu = {k: list(v) for k, v in (s.get("extra_units") or {}).items()}
+                for k, ids in extra.items():
+                    eu[k] = list(dict.fromkeys(eu.get(k, []) + ids))
+                final[i] = dict(s, extra_units=eu, title_units=extra)
         if self.cfg.get("strip_labels", True):  # author/year labels the cited excerpts do not print
             for i, s in enumerate(final):
                 papers, printed = [], []

@@ -57,6 +57,7 @@ Output (in this order):
   * context: ids of sentence(s) needed to support the conditions in the claim (design, population, intervention, follow-up) when they are not in the evidence sentences; [] if not needed.
   * effect: the numeric result as reported ("" if none); direction: the qualitative direction.
 - A review, meta-analysis or guideline that directly addresses a facet may contribute 1-2 of its central conclusions as findings (direction descriptive), stated as that review's conclusion.
+- Background (optional): at most one extra finding with direction "background" when one of the paper's sentences states established context that the answer to the question needs: the mechanism or molecular target of the question's main intervention or exposure, or the role of the question's main entity in the disease or process. Its claim states that fact generally (no study attribution); evidence = that sentence. Never use it for this paper's own results.
 - Keep the source's strength of claim (may, suggest, propose, associated) and its analysis-set or denominator clauses (e.g. "among patients who underwent surgery") exactly. Do not add the question's terms (species, organism, isoform, disease, population) unless the cited sentences state them.
 - When the abstract and the full text report different numbers for the same result, use the abstract's numbers.
 - If the paper reports nothing that helps answer any facet, return an empty findings list.
@@ -74,14 +75,14 @@ READ_SCHEMA = {
             "comparator": {"type": "string"},
             "follow_up": {"type": "string"},
         }, "required": ["design", "label", "population", "intervention_or_exposure", "comparator", "follow_up"]},
-        "findings": {"type": "array", "maxItems": 6, "items": {"type": "object", "properties": {
+        "findings": {"type": "array", "maxItems": 7, "items": {"type": "object", "properties": {
             "evidence": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"type": "string"}},
             "claim": {"type": "string"},
             "context": {"type": "array", "maxItems": 3, "items": {"type": "string"}},
             "effect": {"type": "string"},
             "outcome": {"type": "string"},
             "direction": {"type": "string", "enum": ["increase", "decrease", "no_difference", "association",
-                                                       "no_association", "descriptive", "mechanism", "other"]},
+                                                       "no_association", "descriptive", "mechanism", "background", "other"]},
             "facets": {"type": "array", "items": {"type": "string"}},
         }, "required": ["evidence", "claim", "context", "effect", "outcome", "direction", "facets"]}},
     },
@@ -91,13 +92,13 @@ READ_SCHEMA = {
 # ------------------------------------------------------------------ 4. cross-study evidence map
 MAP_SYSTEM = """You are a senior evidence-synthesis methodologist. You receive a question, its facets, and evidence cards grouped by paper (paper id P#, identity, design, year, journal, title; then its cards P#.F# with claim and effect).
 Reason across studies before any writing (write brief working notes first, max ~120 words):
-- First choose 2-4 anchor papers that together best answer the question as a whole: directly on the question's population/intervention/outcome or mechanism, authoritative (guideline or evidence review, systematic review/meta-analysis, landmark primary study, reference atlas); prefer recent work only when the question asks about recent findings. If the question names specific studies, the anchors are the primary reports of those studies. If one paper directly addresses every facet in the question's exact scope, it may be the only anchor. Expert reference answers are usually built from a few such sources.
+- First choose 2-4 anchor papers that together best answer the question as a whole: directly on the question's population/intervention/outcome or mechanism, authoritative (guideline or evidence review, systematic review/meta-analysis, landmark primary study, reference atlas); prefer recent work only when the question asks about recent findings. A recent comprehensive review that addresses several facets is a strong anchor. If the question names specific studies, the anchors are the primary reports of those studies. If one paper directly addresses every facet in the question's exact scope, it may be the only anchor. Expert reference answers are usually built from a few such sources.
 - For each facet decide whether the cards answer it (answered/partial/unanswered) and which cards are the best direct evidence: prefer the primary report of a trial over reviews or secondary papers repeating its results, then larger and higher-level designs, and results matching the question's population/intervention/outcome/time/analysis.
 - Build the answer plan as ordered key points. The first key point directly answers the question. Each key point is one proposition stated in its cards' own terms: keep each card's qualifiers (population, dose, formulation, route, time point, analysis set) and strength (may, suggests, associated); never link separate results causally and never generalize beyond what a cited card states. Group cards that report the same result (agreement), and make separate points for results that differ. Cite at most 3 cards per key point, the most direct and specific first; card ids look like P3.F2 (never cite a bare paper id such as P3).
 - If the question names specific studies and the cards of their primary reports answer the requested items, build those key points only from those cards (no pooled, secondary or review cards) unless the question asks for them.
 - Identify genuine conflicts or mixed evidence between studies (different directions/significance for the same question) and state them as juxtaposed results. Give a reason only if the question asks why or a card states the reason for this exact comparison. Do not call differences in outcome or population a conflict unless they bear on the same question.
-- Leave out cards that are off-question, redundant or weaker duplicates. Do not plan background statements that are not needed to answer the question. Plan at most one recommendation or guideline statement unless the question asks for recommendations or clinical decision-making.
-- Order key points by centrality: the direct answer first, then the findings a domain expert would consider essential (best-supported, most authoritative, most directly on the question). If the question names specific studies or asks for specific values, plan every requested item (at most 10 key points). If the question is open-ended, plan only the 3-6 most central key points, built from the anchor papers' cards; use a non-anchor card only for a facet the anchors do not address. Drop peripheral findings even if they are true.
+- Leave out cards that are off-question, redundant or weaker duplicates. Cards marked (background) give established context, not results: plan at most one background key point (kind background), only when the question asks broadly about the mechanisms, role or effects of an intervention, exposure or entity (no specific studies, items or values requested), placed right after the direct answer; otherwise plan none. Plan at most one recommendation or guideline statement unless the question asks for recommendations or clinical decision-making.
+- Order key points by centrality: the direct answer first, then the findings a domain expert would consider essential (best-supported, most authoritative, most directly on the question). If the question names specific studies or asks for specific values, plan every requested item (at most 10 key points). If the question is open-ended (it asks broadly, without listing specific studies, items or values to report), plan the 4-8 most central key points: the anchors' central results, plus the central result of each other directly relevant paper whose cards add something the anchors do not state (another main outcome, a mechanism step, a harm, or an effect modifier such as timing, dose, formulation or baseline risk; a null result on a main outcome such as mortality counts). Drop peripheral findings and weaker duplicates even if they are true.
 - missing: important facets that no card answers; followup_queries: up to 4 BM25 keyword queries that could find the missing evidence (empty if nothing important is missing).
 Return JSON only."""
 
@@ -112,7 +113,7 @@ MAP_SCHEMA = {
             "cards": {"type": "array", "items": {"type": "string"}}}, "required": ["facet", "status", "cards"]}},
         "key_points": {"type": "array", "minItems": 1, "maxItems": 10, "items": {"type": "object", "properties": {
             "point": {"type": "string"},
-            "kind": {"type": "string", "enum": ["direct_answer", "finding", "comparison", "conflict", "uncertainty"]},
+            "kind": {"type": "string", "enum": ["direct_answer", "background", "finding", "comparison", "conflict", "uncertainty"]},
             "cards": {"type": "array", "minItems": 1, "items": {"type": "string"}}},
             "required": ["point", "kind", "cards"]}},
         "conflicts": {"type": "array", "maxItems": 6, "items": {"type": "object", "properties": {
@@ -129,8 +130,9 @@ WRITE_SYSTEM = """You write the final answer of a biomedical evidence synthesis:
 You receive the question, an answer plan (key points with card ids), conflicts, and the evidence cards.
 
 Rules:
-- Every key point of the answer plan must appear in the answer: one sentence per key point, merging two key points only when they state the same result. Write the fewest sentences that answer the question completely. If the question names specific studies or asks for specific values, include every requested item (usually 3-8 sentences). If the question is open-ended, write 3-6 sentences (about 80-160 words) on the most central findings only. Never more than 10 sentences. The first sentence directly answers the question. Each sentence must add new information: no repetition, no closing summary that restates earlier sentences.
+- Every key point of the answer plan must appear in the answer: one sentence per key point, merging two key points only when they state the same result. Write the fewest sentences that answer the question completely. If the question names specific studies or asks for specific values, include every requested item (usually 3-8 sentences). If the question is open-ended, write 4-8 sentences (about 100-200 words) on the most central findings only. Never more than 10 sentences. The first sentence directly answers the question. Each sentence must add new information: no repetition, no closing summary that restates earlier sentences.
 - Cover what the question asks and nothing else: leave out findings that are true but do not address the question (they count as errors).
+- A background key point becomes one short general sentence of established context, without a study identity, right after the first sentence.
 - Every sentence must be fully supported by the cards it cites (1-3 cards per sentence). Cite cards by id in the "cards" field only; never mention card ids in the text.
 - One result per sentence, stated like a reference fact: the study identity, population/subgroup, both arms of a comparison together in the same sentence, outcome, time point and the effect. Do not add outcomes, subgroups, p-values or sample sizes the question does not ask for. If the question asks whether studies agree, answer that once in the first sentence.
 - Keep each result's own conditions: population/subgroup, intervention vs comparator, outcome, time point, and the effect measure with numbers and units exactly as in the cards (arm percentages, HR/OR/RR/difference with 95% CI; "percentage points" stays "percentage points"). Never transfer a condition or number from one result to another; never invent or compute numbers.
@@ -153,7 +155,7 @@ WRITE_SCHEMA = {
 
 # ------------------------------------------------------------------ 6. verify one sentence
 VERIFY_SYSTEM = """You are a strict but fair fact-checker for a biomedical evidence synthesis.
-Given one answer sentence and the verbatim source excerpts it cites (each block starts with the paper's bibliographic identity: title, first author, year, design), first list in "problems" every element of the sentence that the excerpts do not support ("" if none), then decide whether the excerpts support every factual element of the sentence: entities, direction of effect, numbers, population, comparator, outcome, time point, and study identity/design.
+Given one answer sentence and the verbatim source excerpts it cites (each block starts with the paper's bibliographic identity: title, first author, year), first list in "problems" every element of the sentence that the excerpts do not support ("" if none), then decide whether the excerpts support every factual element of the sentence: entities, direction of effect, numbers, population, comparator, outcome, time point, and study identity/design.
 - supported: everything in the sentence is stated in or directly entailed by the excerpts (paraphrase is fine). A trial or study name is acceptable when the excerpts or the identity line make clear the paper reports that study (a review or secondary paper may report results of a named trial). A name printed anywhere in a cited excerpt, including a funding or registration line such as "(Funded by ...; NAME ClinicalTrials.gov number ...)", identifies that paper's study: it supports the name, so never delete or replace such a name.
 - partially_supported: the core claim is supported but some element is not (e.g. a number, time window, population, or an extra clause).
 - unsupported: the core claim is not supported.

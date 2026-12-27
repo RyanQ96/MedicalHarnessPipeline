@@ -1,4 +1,4 @@
-"""Regression tests for the v2.1f-i fixes (no model, no index): collective authors in label validation, the identity
+"""Regression tests for the v2.1f-j fixes (no model, no index): collective authors in label validation, the identity
 guard's name filter, evidence repair that keeps the reader's own ids, the identity-unit picker, and claim-side number
 matching."""
 import unittest
@@ -477,6 +477,36 @@ class V21iStripLabelTests(unittest.TestCase):
         self.assertEqual(self.strip("In the 2014 RIVUR trial, scarring did not differ.", [(["Hoberman A"], 2014)],
                                     printed="RIVUR enrolled children between 2007 and 2011; published 2014"),
                          "In the 2014 RIVUR trial, scarring did not differ.")
+
+
+class V21jTests(unittest.TestCase):
+    def test_revision_ok_accepts_inflections_and_function_words_not_new_names(self):
+        ev = ("Paper: Ibrutinib resistance in chronic lymphocytic leukemia (Lampson 2021; PMID 1) - Patients receiving "
+              "ibrutinib treatment developed BTK mutations. Antibiotic prophylaxis reduced infection.")
+        self.assertTrue(P._revision_ok("BTK mutations were found.",
+                                       "BTK mutations were found in approximately one case of leukemia treated with ibrutinib.", ev))
+        self.assertFalse(P._revision_ok("X with prophylaxis.", "X with prophaxis.", ev))  # a misspelling
+        self.assertFalse(P._revision_ok("In the trial, X.", "In the KEYNOTE-407 trial, X.", "KEYNOTE-189 trial results"))
+        self.assertFalse(P._revision_ok("In the trial, X.", "In the randomized trial, X.", ev))  # design not in the text
+
+    def test_year_before_a_trial_name_goes_even_when_comparing(self):
+        self.assertEqual(P._strip_labels("The 2019 GOG-0213 and 2021 DESKTOP III trials disagree on survival.",
+                                         [(["Coleman RL"], 2019), (["Harter P"], 2021)], ""),
+                         "The GOG-0213 and DESKTOP III trials disagree on survival.")
+        self.assertEqual(P._strip_labels("Resection was 75.5% in the 2021 DESKTOP III trial and 67% in the 2019 GOG-0213 trial.",
+                                         [(["Harter P"], 2021), (["Coleman RL"], 2019)], ""),
+                         "Resection was 75.5% in the DESKTOP III trial and 67% in the GOG-0213 trial.")
+
+    def test_title_only_specific_word_cites_the_unit_that_states_it(self):
+        pk = _packet(["Efficacy against severe gastroenteritis was 78.9%.",
+                      "In Chinese infants, RV5 was efficacious against severe RVGE.", "Adverse events were similar."],
+                     ["Mo Z"], title="Efficacy of a pentavalent rotavirus vaccine in Chinese infants.")
+        card = dict(id="P1.F1", paper_key=pk["key"], evidence=["S1"], context=[])
+        out = P._title_term_units("In the Chinese trial, efficacy against severe gastroenteritis was 78.9%.", ["P1.F1"],
+                                  {"P1.F1": card}, {pk["key"]: pk})
+        self.assertEqual(out, {pk["key"]: ["S2"]})
+        self.assertEqual(P._title_term_units("Efficacy against severe gastroenteritis was 78.9%.", ["P1.F1"],
+                                             {"P1.F1": card}, {pk["key"]: pk}), {})
 
 
 if __name__ == "__main__":
