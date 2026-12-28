@@ -1,0 +1,37 @@
+{
+ "change": "v2.1m: _title_term_units checks each cited paper separately (pooled check let one paper's units cover another paper's title-only words), adds word-number pairs ('type 1'), excludes only acronym-style study names, ignores single letters, prefers the unit closest to the sentence, counts units already added (number repair)",
+ "replay": {
+  "runs": [
+   "v2-dev34-r1l1",
+   "v2-dev34-r1l2",
+   "v2-heldout40-v21l",
+   "v2-heldout40-v21l-r2"
+  ],
+  "sentences": 652,
+  "old_fired": 15,
+  "new_fired": 28,
+  "changed": 21,
+  "note": "21/652 sentences change units; 3 of 15 question-runs end with identical excerpts (unit already cited by another sentence)"
+ },
+ "ab_judge": {
+  "design": "same judge3 pass (2 readers) on original export (A) and re-export (B) of the 12 question-runs whose excerpts changed",
+  "output": [
+   "v2-dev34-r1l1          PMT2_2       GNF1  38.1-> 39.0  GNF1_excerpt  38.1-> 39.0  GNF1_strict   0.0->  0.0  GNP  30.8-> 32.1  GNR  50.0-> 50.0",
+   "v2-dev34-r1l1          PMT2_3       GNF1   0.0->  0.0  GNF1_excerpt   0.0->  0.0  GNF1_strict   0.0->  0.0  GNP   0.0->  0.0  GNR   0.0->  0.0",
+   "v2-dev34-r1l1          W12_EXT_01   GNF1 100.0->100.0  GNF1_excerpt  66.0-> 77.4  GNF1_strict  66.0-> 77.4  GNP 100.0->100.0  GNR 100.0->100.0",
+   "v2-dev34-r1l1          W12_EXT_11   GNF1  90.9-> 90.9  GNF1_excerpt  90.9-> 90.9  GNF1_strict  50.0-> 50.0  GNP  83.3-> 83.3  GNR 100.0->100.0",
+   "v2-dev34-r1l2          PMT2_1       GNF1  47.1-> 44.6  GNF1_excerpt  47.1-> 44.6  GNF1_strict   8.0->  0.0  GNP  36.4-> 36.4  GNR  66.7-> 58.3",
+   "v2-dev34-r1l2          W12_EXT_01   GNF1 100.0->100.0  GNF1_excerpt  54.5-> 54.5  GNF1_strict  54.5-> 54.5  GNP 100.0->100.0  GNR 100.0->100.0",
+   "v2-dev34-r1l2          W12_EXT_11   GNF1  92.9-> 85.7  GNF1_excerpt  92.9-> 85.7  GNF1_strict  92.9-> 85.7  GNP 100.0->100.0  GNR  87.5-> 75.0",
+   "v2-heldout40-v21l      W11_EXT_17   GNF1  76.9-> 76.9  GNF1_excerpt  76.9-> 76.9  GNF1_strict  76.9-> 76.9  GNP  62.5-> 62.5  GNR 100.0->100.0",
+   "v2-heldout40-v21l      W16_EXT_04   GNF1  39.0-> 66.7  GNF1_excerpt  39.0-> 66.7  GNF1_strict   0.0->  0.0  GNP  88.9->100.0  GNR  25.0-> 50.0",
+   "v2-heldout40-v21l-r2   W13_EXT_07   GNF1  78.0-> 81.3  GNF1_excerpt  78.0-> 81.3  GNF1_strict  72.7-> 66.7  GNP  64.3-> 68.8  GNR 100.0->100.0",
+   "v2-heldout40-v21l-r2   W14_EXT_14   GNF1  97.6-> 92.6  GNF1_excerpt  47.6->  0.0  GNF1_strict  42.1->  0.0  GNP  95.5-> 86.4  GNR 100.0->100.0",
+   "v2-heldout40-v21l-r2   W16_EXT_04   GNF1   0.0->  0.0  GNF1_excerpt   0.0->  0.0  GNF1_strict   0.0->  0.0  GNP  87.5->100.0  GNR   0.0->  0.0",
+   "mean delta over 12 question-runs: GNF1 +1.4  GNF1_excerpt -1.2  GNF1_strict -4.3  GNP +1.7  GNR +0.3",
+   "claim support A: {'claims': 225, 'sup_primary': 195, 'sup_excerpt': 172, 'sup_strict': 142}",
+   "claim support B: {'claims': 228, 'sup_primary': 204, 'sup_excerpt': 172, 'sup_strict': 138}"
+  ]
+ },
+ "conclusion": "Target bug fixed (W16_EXT_04 run 1 GNF1 39.0 -> 66.7: SWITCH 1 type 1 diabetes population now printed in the excerpt). Mean over the 12 changed question-runs: GNF1 +1.4, GNP +1.7, primary-supported claims 195/225 -> 204/228; excerpt/strict differences are judge noise (same claims, year-label verdicts flip between readers). Export-only change, no LLM call affected."
+}

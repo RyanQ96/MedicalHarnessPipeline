@@ -509,6 +509,38 @@ class V21jTests(unittest.TestCase):
                                              {"P1.F1": card}, {pk["key"]: pk}), {})
 
 
+class V21lTitleTermTests(unittest.TestCase):
+    """Title-only words are checked paper by paper; the paper's own study name never blocks the repair."""
+
+    def _two_papers(self, a_units, b_units):
+        a = dict(_packet(a_units, ["Roe A"], title="Drug X vs Drug Y in Patients With Type 1 Diabetes: The ALPHA-1 Randomized Trial."), key="A")
+        b = dict(_packet(b_units, ["Doe B"], title="Drug X vs Drug Y in Patients With Type 2 Diabetes: The ALPHA-2 Randomized Trial."), key="B")
+        cards = {"PA.F1": dict(id="PA.F1", paper_key="A", evidence=["S2"], context=[], study=dict(label="ALPHA-1")),
+                 "PB.F1": dict(id="PB.F1", paper_key="B", evidence=["S2"], context=[], study=dict(label="ALPHA-2"))}
+        return cards, {"A": a, "B": b}
+
+    def test_word_printed_by_one_paper_does_not_cover_the_other(self):
+        cards, pks = self._two_papers(
+            ["Among adults with type 1 diabetes, drug X lowered hypoglycemia.", "Severe hypoglycemia was 10% vs 17%."],
+            ["The trial enrolled adults with type 2 diabetes.", "Adults with type 2 diabetes had 1.6% vs 2.4% severe events."])
+        out = P._title_term_units("ALPHA-1 (Type 1 diabetes) and ALPHA-2 (Type 2 diabetes) both showed fewer events with drug X.",
+                                  ["PA.F1", "PB.F1"], cards, pks)
+        self.assertEqual(out, {"A": ["S1"]})
+
+    def test_word_number_term_needs_its_number(self):
+        cards, pks = self._two_papers(
+            ["A subgroup also had type 2 diabetes.", "Severe hypoglycemia was 10% vs 17%.", "All had type 1 diabetes for over 2 years."],
+            ["Adults with type 2 diabetes were enrolled.", "Adults with type 2 diabetes had 1.6% vs 2.4% severe events."])
+        out = P._title_term_units("In ALPHA-1, in type 1 diabetes, severe hypoglycemia was 10% vs 17%.", ["PA.F1"], cards, pks)
+        self.assertEqual(out, {"A": ["S3"]})
+
+    def test_nothing_added_when_the_cited_units_print_it(self):
+        cards, pks = self._two_papers(
+            ["Background.", "Among adults with type 1 diabetes, severe hypoglycemia was 10% vs 17%."], ["x", "y"])
+        self.assertEqual(P._title_term_units("In ALPHA-1 (Type 1 diabetes), severe hypoglycemia was 10% vs 17%.",
+                                             ["PA.F1"], cards, pks), {})
+
+
 class V21jQuestionNameTests(unittest.TestCase):
     Q = "compare the zuma 7 and belinda trials of second line car t cell therapy"
 

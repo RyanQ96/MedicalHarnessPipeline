@@ -139,39 +139,65 @@ def _number_units(text, ev_text, cids, cards_by_id, packets_by_key, cap=2):
     return out
 
 
-def _title_term_units(text, cids, cards_by_id, packets_by_key, cap=2):
-    """Units of the cited papers that print the sentence's specific words (names, places, gene or variant symbols) found
-    only in a cited title: the title may identify a paper but never support its results or populations, so the one
-    unit that states all of them is cited too (same-paper, verbatim). Returns {paper_key: [unit ids]}."""
+_BIGRAM_RE = re.compile(r"\b([a-z][a-z\-]*)\s+(\d+[a-z]?)\b")
+_BIGRAM_SKIP = set("least most about nearly approximately phase part arm arms cohort cohorts study trial trials".split())
+
+
+def _word_number_pairs(text):
+    """'type 1', 'stage 3', 'grade 2': a word followed by a number, lowercased (the number tells them apart)."""
+    return {f"{a} {b}" for a, b in _BIGRAM_RE.findall((text or "").lower()) if a not in _BIGRAM_SKIP and a not in _STOP}
+
+
+def _title_term_units(text, cids, cards_by_id, packets_by_key, cap=2, extra_units=None):
+    """Units of the cited papers that print the sentence's specific words (names, places, gene or variant symbols,
+    word-number terms such as 'type 1') found only in that paper's title: the title may identify a paper but never
+    support its results or populations, so a same-paper unit that states them is cited too (verbatim). Checked paper
+    by paper: a word one cited paper prints does not cover another paper whose title alone has it. The paper's own
+    study name is left to the identity units. Returns {paper_key: [unit ids]}."""
     skip = {_stem(w) for w in _COMMON | _RENAME_OK | _REV_COMMON}
     # specific words only: names, places, gene/variant symbols (capitals or digits as written, not sentence-initial)
     toks = re.findall(r"[A-Za-z0-9][A-Za-z0-9\-]*", text or "")[1:]
-    sent = {_stem(w.lower()) for w in toks if re.search(r"[A-Z0-9]", w) and not re.fullmatch(r"[\d.%\-]+", w)} - skip
-    titles, have = set(), set()
+    sent = {_stem(w.lower()) for w in toks if re.search(r"[A-Z0-9]", w) and not re.fullmatch(r"[\d.%\-]+", w) and len(w) > 1} - skip
+    sent_pairs = _word_number_pairs(text)
+    sent_words = {_stem(w) for w in _content_tokens(text)}
+    papers = {}  # paper key -> [packet, cited unit ids, study labels]
     for cid in cids:
         c = cards_by_id.get(cid) or {}
         pk = packets_by_key.get(c.get("paper_key")) or {}
-        titles |= {_stem(w) for w in _content_tokens(pk.get("title") or "")}
-        ids = set(c.get("evidence", []) + c.get("context", []))
-        have |= {_stem(w) for u in pk.get("units", []) if u["id"] in ids for w in _content_tokens(u["text"])}
-    missing = (sent & titles) - have
+        if not pk:
+            continue
+        ent = papers.setdefault(pk["key"], [pk, set(), []])
+        ent[1] |= set(c.get("evidence", []) + c.get("context", []))
+        ent[2].append((c.get("study") or {}).get("label") or "")
+    for key, extra in (extra_units or {}).items():  # units already added to the excerpt (e.g. number repair)
+        if key in papers:
+            papers[key][1] |= set(extra)
     out = {}
-    for cid in cids:
-        if not missing or sum(len(v) for v in out.values()) >= cap:
-            break
-        c = cards_by_id.get(cid) or {}
-        pk = packets_by_key.get(c.get("paper_key")) or {}
-        used = set(c.get("evidence", []) + c.get("context", [])) | set(out.get(pk.get("key"), []))
-        best = None
-        for u in pk.get("units", []):
-            if u["id"] in used:
-                continue
-            got = missing & {_stem(w) for w in _content_tokens(u["text"])}
-            if got == missing and (best is None or (u.get("src") == "abstract", -len(u["text"])) > best[0]):
-                best = ((u.get("src") == "abstract", -len(u["text"])), u)  # only a unit that states all of them
-        if best:
-            out.setdefault(pk["key"], []).append(best[1]["id"])
-            missing = set()
+    for key, (pk, ids, labels) in papers.items():
+        title = pk.get("title") or ""
+        # the study's own name (acronym-like label tokens such as 'SWITCH' or 'ALPHA-1'), left to the identity units;
+        # descriptive label words ('Mo 2017 RCT (Chinese trial)') still need a unit
+        own = {_stem(x.lower()) for t in re.findall(r"[A-Za-z0-9][A-Za-z0-9\-]*", " ".join(labels))
+               if len(re.findall(r"[A-Z]", t)) >= 2 or (re.search(r"[A-Z]", t) and re.search(r"\d", t))
+               for x in [t, *t.split("-")] if x}
+        utext = " ".join(u["text"] for u in pk.get("units", []) if u["id"] in ids)
+        miss = ((sent & {_stem(w) for w in _content_tokens(title)}) - {_stem(w) for w in _content_tokens(utext)} - own)
+        miss |= {t for t in (sent_pairs & _word_number_pairs(title)) - _word_number_pairs(utext) if _stem(t.split()[0]) not in own}
+        while miss and sum(len(v) for v in out.values()) < cap:
+            best = None
+            for u in pk.get("units", []):
+                if u["id"] in ids or u["id"] in out.get(key, []):
+                    continue
+                words = {_stem(w) for w in _content_tokens(u["text"])}
+                got = miss & (words | _word_number_pairs(u["text"]))
+                # most missing terms first, then the unit closest to the sentence (a result, not background)
+                rank = (len(got), len(words & sent_words), u.get("src") == "abstract", -len(u["text"]))
+                if got and (best is None or rank > best[0]):
+                    best = (rank, u, got)
+            if not best:
+                break
+            out.setdefault(key, []).append(best[1]["id"])
+            miss -= best[2]
     return out
 
 
@@ -1292,7 +1318,7 @@ class Pipeline:
                     if c["paper_key"] not in {cards_by_id[x["cards"][0]]["paper_key"] for x in final} and not _hard_reject(c["num_flags"]):
                         final.append(dict(text=c["claim"], cards=[c["id"]], verify_action="empty_fallback"))
         for i, s in enumerate(final):  # words only a cited title prints: cite the same-paper unit that states them
-            extra = _title_term_units(s["text"], s["cards"], cards_by_id, packets_by_key)
+            extra = _title_term_units(s["text"], s["cards"], cards_by_id, packets_by_key, extra_units=s.get("extra_units"))
             if extra:
                 eu = {k: list(v) for k, v in (s.get("extra_units") or {}).items()}
                 for k, ids in extra.items():
