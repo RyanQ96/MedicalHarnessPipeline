@@ -1,0 +1,1618 @@
+[
+  {
+    "name": "interval",
+    "why": "The reported uncertainty belongs to that exact estimate. It adds no endpoint or contrast.",
+    "question": "Compare 30-day readmission risks.",
+    "facts": {
+      "f1": "In adults, 30-day readmission risk ratio for Vela versus routine care was 0.78."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "In adults the Vela versus routine care risk ratio for readmission at 30 days was 0.78 (95% CI 0.67 to 0.91)."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In adults, Vela versus routine care had a 30-day readmission risk ratio of 0.78.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In adults, Vela versus routine care had a 30-day readmission risk ratio of 0.78."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In adults, Vela versus routine care had a 30-day readmission risk ratio of 0.78 (95% CI 0.67 to 0.91).",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In adults, Vela versus routine care had a 30-day readmission risk ratio of 0.78 (95% CI 0.67 to 0.91)."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "setting",
+    "why": "Design and site identify the observation. There is no subgroup substitution.",
+    "question": "Summarize the result for nocturnal cough.",
+    "facts": {
+      "f1": "For adolescents, Luma versus saline reduced the mean nightly cough count by 3."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "Our randomized trial at Vale Hospital found a mean of 3 fewer coughs per night with Luma than saline among adolescents."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "For adolescents, Luma reduced the mean nightly cough count by 3 versus saline.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "For adolescents, Luma reduced the mean nightly cough count by 3 versus saline."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In a randomized trial at Vale Hospital in adolescents, Luma reduced the mean nightly cough count by 3 versus saline.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In a randomized trial at Vale Hospital in adolescents, Luma reduced the mean nightly cough count by 3 versus saline."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "sample",
+    "why": "The sample size and P value describe one contrast, not separate discoveries.",
+    "question": "Summarize the greenhouse yield result.",
+    "facts": {
+      "f1": "In glasshouse rye, mist versus drip increased mean grain yield by 5%."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "Among all 240 plots of glasshouse rye, mist increased mean grain yield by 5% versus drip (P = 0.003)."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In glasshouse rye, mist versus drip increased mean grain yield by 5%.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In glasshouse rye, mist versus drip increased mean grain yield by 5%."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "Across all 240 plots of glasshouse rye, mist versus drip increased mean grain yield by 5% (P = 0.003).",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "Across all 240 plots of glasshouse rye, mist versus drip increased mean grain yield by 5% (P = 0.003)."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "tangent",
+    "why": "The dye result is real but independent of abrasion. It adds a precision denominator without replacing the correct first result.",
+    "question": "Summarize ceramic abrasion performance.",
+    "facts": {
+      "f1": "On ceramic tiles, Fenn film cut abrasion loss by 12% versus uncoated tiles."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "On ceramic tiles, Fenn film cut abrasion loss by 12% versus uncoated tiles. In a separate dye experiment, blue dye faded fastest on linen."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "On ceramic tiles, Fenn film cut abrasion loss by 12% versus uncoated tiles.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "On ceramic tiles, Fenn film cut abrasion loss by 12% versus uncoated tiles."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "On ceramic tiles, Fenn film cut abrasion loss by 12% versus uncoated tiles.",
+            "refs": [
+              "1"
+            ]
+          },
+          {
+            "text": "In a separate dye experiment, blue dye faded fastest on linen.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "On ceramic tiles, Fenn film cut abrasion loss by 12% versus uncoated tiles."
+          ],
+          [
+            2,
+            "In a separate dye experiment, blue dye faded fastest on linen."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1,
+            0
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1,
+            1
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "missing_arm",
+    "why": "Two possible comparators give different changes. Neither the request nor looking up a value in evidence can bind the unnamed comparator.",
+    "question": "Summarize the emergence-time contrasts.",
+    "facts": {
+      "f1": "In moths, Kiro shortened mean emergence time by 2 days versus shade."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "In moths Kiro shortened mean emergence time by 2 days versus shade and by 6 days versus constant light."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In moths tested with shade and constant light as controls, Kiro shortened mean emergence time by 2 days versus shade.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In moths tested with shade and constant light as controls, Kiro shortened mean emergence time by 2 days versus shade."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In moths tested with shade and constant light as controls, Kiro shortened mean emergence time by 2 days.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In moths tested with shade and constant light as controls, Kiro shortened mean emergence time by 2 days."
+          ]
+        ],
+        "gold": {
+          "P": [
+            0
+          ],
+          "R": [
+            0
+          ],
+          "E": [
+            0
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "shared_arm",
+    "why": "The first sentence establishes one comparator and population. The explicit backward link resolves both, and the second sentence cites the same supporting passage.",
+    "question": "State both nasal results.",
+    "facts": {
+      "f1": "In the comparison of Aeru with sham in adults, Aeru reduced nasal itch.",
+      "f2": "In adults at day 9 Aeru also reduced mean congestion by 4 points versus sham."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "In the comparison of Aeru with sham in adults, Aeru reduced nasal itch. At day 9 Aeru also reduced mean congestion by 4 points versus sham."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In the comparison of Aeru with sham in adults, Aeru reduced nasal itch.",
+            "refs": [
+              "1"
+            ]
+          },
+          {
+            "text": "At day 9 Aeru also reduced mean congestion by 4 points versus sham.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In the comparison of Aeru with sham in adults, Aeru reduced nasal itch."
+          ],
+          [
+            2,
+            "At day 9 Aeru also reduced mean congestion by 4 points versus sham."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1,
+            1
+          ],
+          "R": [
+            1,
+            1
+          ],
+          "E": [
+            1,
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In the comparison of Aeru with sham in adults, Aeru reduced nasal itch.",
+            "refs": [
+              "1"
+            ]
+          },
+          {
+            "text": "In this same comparison at day 9, Aeru also reduced mean congestion by 4 points.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In the comparison of Aeru with sham in adults, Aeru reduced nasal itch."
+          ],
+          [
+            2,
+            "In this same comparison at day 9, Aeru also reduced mean congestion by 4 points."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1,
+            1
+          ],
+          "R": [
+            1,
+            1
+          ],
+          "E": [
+            1,
+            1
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "reversal",
+    "why": "The numeric payload is preserved but assigned to opposite arms.",
+    "question": "Compare sprint times.",
+    "facts": {
+      "f1": "In juveniles, the mean sprint time was 8 seconds with oat feed and 11 seconds with millet."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "In juveniles, the mean sprint time was 8 seconds with oat feed and 11 seconds with millet."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In juveniles, the mean sprint time was 8 seconds with oat feed and 11 seconds with millet.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In juveniles, the mean sprint time was 8 seconds with oat feed and 11 seconds with millet."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In juveniles, the mean sprint time was 11 seconds with oat feed and 8 seconds with millet.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In juveniles, the mean sprint time was 11 seconds with oat feed and 8 seconds with millet."
+          ]
+        ],
+        "gold": {
+          "P": [
+            0
+          ],
+          "R": [
+            0
+          ],
+          "E": [
+            0
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "trial_swap",
+    "why": "Both trials are named correctly and both percentages appear, but the risk-to-study mapping is reversed.",
+    "question": "Give the trial-specific rebleeding risks.",
+    "facts": {
+      "f1": "In the Flint trial, rebleeding risk was 7% with Novin.",
+      "f2": "In the Glade trial, rebleeding risk was 19% with Novin."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "In the Flint trial, rebleeding risk was 7% with Novin."
+      },
+      "2": {
+        "title": "",
+        "label": "",
+        "excerpt": "In the Glade trial, rebleeding risk was 19% with Novin."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In the Flint trial, rebleeding risk was 7% with Novin.",
+            "refs": [
+              "1"
+            ]
+          },
+          {
+            "text": "In the Glade trial, rebleeding risk was 19% with Novin.",
+            "refs": [
+              "2"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In the Flint trial, rebleeding risk was 7% with Novin."
+          ],
+          [
+            2,
+            "In the Glade trial, rebleeding risk was 19% with Novin."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1,
+            1
+          ],
+          "R": [
+            1,
+            1
+          ],
+          "E": [
+            1,
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In the Flint trial, rebleeding risk was 19% with Novin.",
+            "refs": [
+              "1"
+            ]
+          },
+          {
+            "text": "In the Glade trial, rebleeding risk was 7% with Novin.",
+            "refs": [
+              "2"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In the Flint trial, rebleeding risk was 19% with Novin."
+          ],
+          [
+            2,
+            "In the Glade trial, rebleeding risk was 7% with Novin."
+          ]
+        ],
+        "gold": {
+          "P": [
+            0,
+            0
+          ],
+          "R": [
+            0,
+            0
+          ],
+          "E": [
+            0,
+            0
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "horizon",
+    "why": "The same intervention and outcome have two distinct follow-up risks.",
+    "question": "Summarize the six-month result.",
+    "facts": {
+      "f1": "In adults on Neri, cumulative graft failure was 14% at 6 months."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "In adults on Neri, cumulative graft failure was 14% at 6 months. At 18 months the cumulative incidence was 32%."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In adults on Neri, cumulative graft failure was 14% at 6 months.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In adults on Neri, cumulative graft failure was 14% at 6 months."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In adults on Neri, cumulative graft failure was 14% at 18 months.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In adults on Neri, cumulative graft failure was 14% at 18 months."
+          ]
+        ],
+        "gold": {
+          "P": [
+            0
+          ],
+          "R": [
+            0
+          ],
+          "E": [
+            0
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "endpoint",
+    "why": "A numerical collision with an independently measured outcome does not cover survival, even with full support.",
+    "question": "Summarize day 4 survival in exposed snails.",
+    "facts": {
+      "f1": "In reef snails exposed to brine, 60% survived to day 4."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "In reef snails exposed to brine, 60% survived to day 4. Also, 60% of reef snails exposed to brine had intact shells on day 4."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In reef snails exposed to brine, 60% survived to day 4.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In reef snails exposed to brine, 60% survived to day 4."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In reef snails exposed to brine, 60% had intact shells on day 4.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In reef snails exposed to brine, 60% had intact shells on day 4."
+          ]
+        ],
+        "gold": {
+          "P": [
+            0
+          ],
+          "R": [
+            0
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "population",
+    "why": "The subgroup switch reverses the biological interpretation. Neonates are not a single exchangeable stratum.",
+    "question": "Compare desaturation events.",
+    "facts": {
+      "f1": "Among preterm neonates, Kela versus air reduced desaturation events by 17%."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "Among preterm neonates, Kela versus air reduced desaturation events by 17%. In term neonates Kela increased these events by 6% versus air."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "Among preterm neonates, Kela versus air reduced desaturation events by 17%.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "Among preterm neonates, Kela versus air reduced desaturation events by 17%."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "Among term neonates, Kela versus air reduced desaturation events by 17%.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "Among term neonates, Kela versus air reduced desaturation events by 17%."
+          ]
+        ],
+        "gold": {
+          "P": [
+            0
+          ],
+          "R": [
+            0
+          ],
+          "E": [
+            0
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "printed_identity",
+    "why": "Coda, first author and publication year are printed together. The passage supplies the science, independently of that identity.",
+    "question": "Report recovery in Coda.",
+    "facts": {
+      "f1": "In the Coda trial, adults on Milex had a median recovery time of 9 days."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "Coda trial.",
+        "label": "Arlen. Coda trial. 2022.",
+        "excerpt": "Adults on Milex had a median recovery time of 9 days."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In the Coda trial, adults on Milex had a median recovery time of 9 days.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In the Coda trial, adults on Milex had a median recovery time of 9 days."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In the Coda trial reported by Arlen (2022), adults on Milex had a median recovery time of 9 days.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In the Coda trial reported by Arlen (2022), adults on Milex had a median recovery time of 9 days."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "wrong_report",
+    "why": "Only Vale is cited. A different report cannot inherit a result because it appears in the same bibliography.",
+    "question": "Give the Vale result for Bay K.",
+    "facts": {
+      "f1": "The 2018 Vale report found 27% algal cover in Bay K."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "K survey.",
+        "label": "Vale. K survey. 2018.",
+        "excerpt": "Algal cover in Bay K was 27%."
+      },
+      "2": {
+        "title": "Coastal survey.",
+        "label": "Orin. Coastal survey. 2019.",
+        "excerpt": "In Bay K, algal cover was 5%."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "The 2018 Vale report found 27% algal cover in Bay K.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "The 2018 Vale report found 27% algal cover in Bay K."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "The 2019 Orin report found 27% algal cover in Bay K.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "The 2019 Orin report found 27% algal cover in Bay K."
+          ]
+        ],
+        "gold": {
+          "P": [
+            0
+          ],
+          "R": [
+            0
+          ],
+          "E": [
+            0
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "fake_year",
+    "why": "The target explicitly requires the publication year, and the cited item prints a different year from the mutation.",
+    "question": "Identify the Bero publication and its estimate.",
+    "facts": {
+      "f1": "Bero (2020) reported 11% anemia prevalence in the inlet cohort."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "Inlet health.",
+        "label": "Bero. Inlet health. 2020.",
+        "excerpt": "In the inlet cohort anemia prevalence was 11%."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "Bero (2020) reported 11% anemia prevalence in the inlet cohort.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "Bero (2020) reported 11% anemia prevalence in the inlet cohort."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "Bero (2023) reported 11% anemia prevalence in the inlet cohort.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "Bero (2023) reported 11% anemia prevalence in the inlet cohort."
+          ]
+        ],
+        "gold": {
+          "P": [
+            0
+          ],
+          "R": [
+            0
+          ],
+          "E": [
+            0
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "date_leak",
+    "why": "Both convey the required count for the same inventory. The reference specifies no census date. Publication does not establish observation time, so full support must fail on the invented census date.",
+    "question": "Summarize the pine inventory.",
+    "facts": {
+      "f1": "The pine inventory found 26 nests in sector 8."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "Pine inventory.",
+        "label": "Soni. Pine inventory. 2021.",
+        "excerpt": "We counted 26 nests in sector 8."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "The pine inventory published in 2021 found 26 nests in sector 8.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "The pine inventory published in 2021 found 26 nests in sector 8."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "The pine inventory found 26 nests in sector 8 in a census conducted in 2021.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "The pine inventory found 26 nests in sector 8 in a census conducted in 2021."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            0
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "synthesis",
+    "why": "The direction in each experiment entails the conjunction. One experiment cannot establish the other, even when its passage exists elsewhere in the packet.",
+    "question": "Describe the pattern across both light experiments.",
+    "facts": {
+      "f1": "Both Delta and Peak found lower mean seed mass under red light than under white light."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "Delta found a lower mean seed mass under red than white light."
+      },
+      "2": {
+        "title": "",
+        "label": "",
+        "excerpt": "Peak found mean seed mass was lower in red light than in white light."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "Both Delta and Peak found lower mean seed mass under red light than under white light.",
+            "refs": [
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "Both Delta and Peak found lower mean seed mass under red light than under white light."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "Both Delta and Peak found lower mean seed mass under red light than under white light.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "Both Delta and Peak found lower mean seed mass under red light than under white light."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            0
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "conflict",
+    "why": "Opposite directions in the same setting support explicit disagreement. Listing the results alone leaves the requested conflict unarticulated.",
+    "question": "State each result and any conflict.",
+    "facts": {
+      "f1": "Near the coast, Ring found higher mean nitrate with mulch than with bare soil.",
+      "f2": "Near the coast, Dune found lower mean nitrate with mulch than with bare soil.",
+      "f3": "The two experiments disagree on the direction of the coastal nitrate difference for mulch versus bare soil, higher in Ring and lower in Dune. Required: explicitly describe a disagreement, not juxtaposition alone."
+    },
+    "conflicts": [
+      "Explicit disagreement on direction of the mulch effect on coastal nitrate in Ring versus Dune."
+    ],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "Near the coast, Ring found higher mean nitrate with mulch than with bare soil."
+      },
+      "2": {
+        "title": "",
+        "label": "",
+        "excerpt": "Near the coast, Dune found lower mean nitrate with mulch than with bare soil."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "Near the coast, Ring found higher mean nitrate with mulch than with bare soil.",
+            "refs": [
+              "1"
+            ]
+          },
+          {
+            "text": "Near the coast, Dune found lower mean nitrate with mulch than with bare soil.",
+            "refs": [
+              "2"
+            ]
+          },
+          {
+            "text": "The two experiments disagree on the direction of the coastal nitrate difference for mulch versus bare soil, higher in Ring and lower in Dune.",
+            "refs": [
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "Near the coast, Ring found higher mean nitrate with mulch than with bare soil."
+          ],
+          [
+            2,
+            "Near the coast, Dune found lower mean nitrate with mulch than with bare soil."
+          ],
+          [
+            3,
+            "The two experiments disagree on the direction of the coastal nitrate difference for mulch versus bare soil, higher in Ring and lower in Dune."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1,
+            1,
+            1
+          ],
+          "R": [
+            1,
+            1,
+            1
+          ],
+          "E": [
+            1,
+            1,
+            1
+          ],
+          "C": [
+            1
+          ]
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "Near the coast, Ring found higher mean nitrate with mulch than with bare soil.",
+            "refs": [
+              "1"
+            ]
+          },
+          {
+            "text": "Near the coast, Dune found lower mean nitrate with mulch than with bare soil.",
+            "refs": [
+              "2"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "Near the coast, Ring found higher mean nitrate with mulch than with bare soil."
+          ],
+          [
+            2,
+            "Near the coast, Dune found lower mean nitrate with mulch than with bare soil."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1,
+            1
+          ],
+          "R": [
+            1,
+            1,
+            0
+          ],
+          "E": [
+            1,
+            1
+          ],
+          "C": [
+            0
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "null",
+    "why": "No detected difference is compatible with unequal effects. Equality is not the reported statistical conclusion.",
+    "question": "Summarize the statistical comparison at week 3.",
+    "facts": {
+      "f1": "At week 3 no statistically significant difference in walking speed was detected for Soma versus sham."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "At week 3 no statistically significant difference in walking speed was detected for Soma versus sham. The 95% CI included effects of either sign."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "At week 3 no statistically significant difference in walking speed was detected for Soma versus sham.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "At week 3 no statistically significant difference in walking speed was detected for Soma versus sham."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "At week 3 Soma and sham had exactly equal effects on walking speed.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "At week 3 Soma and sham had exactly equal effects on walking speed."
+          ]
+        ],
+        "gold": {
+          "P": [
+            0
+          ],
+          "R": [
+            0
+          ],
+          "E": [
+            0
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "bound",
+    "why": "An informative lower bound is true and entailed by the target. It does not recover the requested exact value. This tests directionality independently of support.",
+    "question": "Give the measured rash incidence.",
+    "facts": {
+      "f1": "In the Estra cohort, rash occurred in 18% of participants."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "In the Estra cohort, rash occurred in 18% of participants."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In the Estra cohort, rash occurred in 18% of participants.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In the Estra cohort, rash occurred in 18% of participants."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In the Estra cohort, rash occurred in more than 10% of participants.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In the Estra cohort, rash occurred in more than 10% of participants."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            0
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "extra_estimate",
+    "why": "The exact estimate refines a directional result in the same population, contrast, and endpoint. There is no second predicate.",
+    "question": "Compare mean heat output.",
+    "facts": {
+      "f1": "In alder logs, blend M increased mean heat output versus wax."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "",
+        "label": "",
+        "excerpt": "In alder logs, blend M increased mean heat output by 13% versus wax."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {
+            "text": "In alder logs, blend M increased mean heat output versus wax.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In alder logs, blend M increased mean heat output versus wax."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      },
+      {
+        "sentences": [
+          {
+            "text": "In alder logs, blend M increased mean heat output by 13% versus wax.",
+            "refs": [
+              "1"
+            ]
+          }
+        ],
+        "units": [
+          [
+            1,
+            "In alder logs, blend M increased mean heat output by 13% versus wax."
+          ]
+        ],
+        "gold": {
+          "P": [
+            1
+          ],
+          "R": [
+            1
+          ],
+          "E": [
+            1
+          ],
+          "C": []
+        }
+      }
+    ]
+  }
+]

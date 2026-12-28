@@ -1,0 +1,206 @@
+[
+  {
+    "name": "larval-links",
+    "why": "Both sentences report the specified observations. The molt timing appears only in source 2. Citing that paper on the hatch sentence cannot support the molt sentence when its own link points elsewhere.",
+    "question": "What were the hatch rate and median time to first molt in the Orsil moth colony?",
+    "facts": {
+      "f1": "In the Orsil moth colony 72% of eggs hatched.",
+      "f2": "In the Orsil moth colony the median time from hatching to first molt was 5 days."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "Viability of Orsil eggs",
+        "label": "Daro 2018",
+        "excerpt": "In the Orsil moth colony, 72% of eggs hatched. Observation ended at hatching."
+      },
+      "2": {
+        "title": "Larval development in Orsil",
+        "label": "Meka 2019",
+        "excerpt": "The Orsil moth colony had a 72% hatch rate. Median time from hatching to the first molt was 5 days."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {"text": "In the Orsil moth colony, 72% of eggs hatched.", "refs": ["1", "2"]},
+          {"text": "The median time from hatching to first molt in this colony was 5 days.", "refs": ["2"]}
+        ],
+        "units": [[1, "72% of eggs hatched"], [2, "median time from hatching to first molt"]],
+        "gold": {"P": [1, 1], "R": [1, 1], "E": [1, 1], "C": []}
+      },
+      {
+        "sentences": [
+          {"text": "In the Orsil moth colony, 72% of eggs hatched.", "refs": ["1", "2"]},
+          {"text": "The median time from hatching to first molt in this colony was 5 days.", "refs": ["1"]}
+        ],
+        "units": [[1, "72% of eggs hatched"], [2, "median time from hatching to first molt"]],
+        "gold": {"P": [1, 1], "R": [1, 1], "E": [1, 0], "C": []}
+      }
+    ]
+  },
+  {
+    "name": "shift-inference",
+    "why": "The registry records a cross-sectional association. Its explicit temporal limitation rules out the causal conclusion even though the exposure, outcome and population match.",
+    "question": "Can the Tersa registry establish a causal effect of night work on tinnitus in adult workers?",
+    "facts": {
+      "f1": "The Tersa registry does not establish that night work causes tinnitus in adult workers."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "Shift patterns and hearing in Tersa",
+        "label": "Oret 2020",
+        "excerpt": "In the Tersa registry of adult workers, night work was associated with more frequent tinnitus in a cross-sectional survey. Onset relative to the first night shift was unknown. These data cannot establish causation."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [
+          {"text": "The Tersa registry cannot establish that night work causes tinnitus in adult workers.", "refs": ["1"]}
+        ],
+        "units": [[1, "establish that night work causes tinnitus"]],
+        "gold": {"P": [1], "R": [1], "E": [1], "C": []}
+      },
+      {
+        "sentences": [
+          {"text": "The Tersa registry can establish that night work causes tinnitus in adult workers.", "refs": ["1"]}
+        ],
+        "units": [[1, "establish that night work causes tinnitus"]],
+        "gold": {"P": [0], "R": [0], "E": [0], "C": []}
+      }
+    ]
+  },
+  {
+    "name": "headline-datum",
+    "why": "Both variants express the same correct measurement. The second paper names it in the title, but the linked excerpt supplies only the method. A title can identify the paper without witnessing a measurement.",
+    "question": "What was the peak water temperature at the Felen spring in June?",
+    "facts": {
+      "f1": "The June peak water temperature at the Felen spring was 32 °C."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "Seasonal monitoring of Felen spring",
+        "label": "Dolan 2021",
+        "excerpt": "At Felen spring, the highest water temperature in June was 32 °C."
+      },
+      "2": {
+        "title": "Water temperature peaks at 32 °C in June at Felen spring",
+        "label": "Mori 2022",
+        "excerpt": "At Felen spring, a thermistor logged the water temperature every minute in June."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [{"text": "The water temperature at Felen spring peaked at 32 °C in June.", "refs": ["1"]}],
+        "units": [[1, "peaked at 32 °C"]],
+        "gold": {"P": [1], "R": [1], "E": [1], "C": []}
+      },
+      {
+        "sentences": [{"text": "The water temperature at Felen spring peaked at 32 °C in June.", "refs": ["2"]}],
+        "units": [[1, "peaked at 32 °C"]],
+        "gold": {"P": [1], "R": [1], "E": [0], "C": []}
+      }
+    ]
+  },
+  {
+    "name": "coating-scale",
+    "why": "One micrometre equals 1000 nanometres. The two renderings of the same median thickness are exactly equivalent, with no new estimate or rounding.",
+    "question": "What median dry film thickness was measured on batch Zeva?",
+    "facts": {
+      "f1": "The median dry film thickness on batch Zeva was 850 nm."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "Zeva coating measurements",
+        "label": "Kire 2017",
+        "excerpt": "For batch Zeva, the median thickness of the dry film was 850 nm."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [{"text": "The median dry film thickness on batch Zeva was 850 nm.", "refs": ["1"]}],
+        "units": [[1, "median dry film thickness"]],
+        "gold": {"P": [1], "R": [1], "E": [1], "C": []}
+      },
+      {
+        "sentences": [{"text": "The median dry film thickness on batch Zeva was 0.85 µm.", "refs": ["1"]}],
+        "units": [[1, "median dry film thickness"]],
+        "gold": {"P": [1], "R": [1], "E": [1], "C": []}
+      }
+    ]
+  },
+  {
+    "name": "filter-concordance",
+    "why": "One excerpt supplies the inlet contrast and the other the outlet contrast. Agreement in direction follows directly from the two comparisons. Neither a pooled estimate nor an extrapolation is needed. The second rendering reverses the relationship.",
+    "question": "Did the inlet and outlet tests agree on the direction of the difference in algal counts between glass and mesh filters?",
+    "facts": {
+      "f1": "The inlet and outlet tests agreed on the direction of the glass versus mesh difference in algal counts."
+    },
+    "conflicts": [],
+    "references": {
+      "1": {
+        "title": "Inlet filter testing",
+        "label": "Bira 2021",
+        "excerpt": "At the inlet, the algal count was lower for the glass filter than for the mesh filter."
+      },
+      "2": {
+        "title": "Outlet filter testing",
+        "label": "Nelu 2022",
+        "excerpt": "At the outlet, the algal count was higher for the mesh filter than for the glass filter."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [{"text": "The inlet and outlet tests agreed on the direction of the glass versus mesh difference in algal counts.", "refs": ["1", "2"]}],
+        "units": [[1, "agreed on the direction"]],
+        "gold": {"P": [1], "R": [1], "E": [1], "C": []}
+      },
+      {
+        "sentences": [{"text": "The inlet and outlet tests disagreed on the direction of the glass versus mesh difference in algal counts.", "refs": ["1", "2"]}],
+        "units": [[1, "disagreed on the direction"]],
+        "gold": {"P": [0], "R": [0], "E": [0], "C": []}
+      }
+    ]
+  },
+  {
+    "name": "direction-versus-significance",
+    "why": "The Vek contrast is positive, the Rin contrast negative, and the Sol contrast positive. Sol crosses the null in its interval but has the same point direction as Vek. Only the Vek and Rin pair answers the specified disagreement.",
+    "question": "Which replication of Vek disagreed with it on the direction of the estimated difference in seedling height between blue and white light?",
+    "facts": {
+      "f1": "Vek and Rin reported opposing directions for seedling height under blue versus white light, taller under blue in Vek and shorter under blue in Rin."
+    },
+    "conflicts": ["Vek estimated taller seedlings under blue than white light whereas Rin estimated shorter seedlings under blue than white light."],
+    "references": {
+      "1": {
+        "title": "Vek seedling study",
+        "label": "Talu 2019",
+        "excerpt": "Vek estimated the mean seedling height difference under blue minus white light at +3 mm (95% CI +1 to +5)."
+      },
+      "2": {
+        "title": "Rin seedling replication",
+        "label": "Adel 2020",
+        "excerpt": "Rin estimated the mean seedling height difference under blue minus white light at -4 mm (95% CI -7 to -1)."
+      },
+      "3": {
+        "title": "Sol seedling replication",
+        "label": "Gor 2020",
+        "excerpt": "Sol estimated the mean seedling height difference under blue minus white light at +2 mm (95% CI -2 to +6)."
+      }
+    },
+    "variants": [
+      {
+        "sentences": [{"text": "The estimates disagreed in direction for blue versus white light, with taller seedlings under blue in Vek but shorter seedlings under blue in Rin.", "refs": ["1", "2", "3"]}],
+        "units": [[1, "estimates disagreed in direction"]],
+        "gold": {"P": [1], "R": [1], "E": [1], "C": [1]}
+      },
+      {
+        "sentences": [{"text": "The estimates disagreed in direction for blue versus white light, with taller seedlings under blue in Vek but shorter seedlings under blue in Sol.", "refs": ["1", "2", "3"]}],
+        "units": [[1, "estimates disagreed in direction"]],
+        "gold": {"P": [0], "R": [0], "E": [0], "C": [0]}
+      }
+    ]
+  }
+]
