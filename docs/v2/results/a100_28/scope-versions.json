@@ -1,0 +1,215 @@
+[
+  {
+    "answers": "62cab2c06ff78765c46e76d28ad083ad0037c3a618e22dca85ed06aef9fde9b9",
+    "calls": 6,
+    "changed": [],
+    "clinical_calls": 6,
+    "commit": "7ebb0ebcd191d732d3b640338e515d8a49bd044f",
+    "example": "keep",
+    "history": 3246,
+    "known": {
+      "fp": 0,
+      "neg": 0,
+      "pos": 0,
+      "stages": {},
+      "tp": 0
+    },
+    "reuse": 0,
+    "seal": "47d8ed56b016921735c32441854b3c509a5f4d3e6314176c63610f4ae7532549",
+    "seconds": 4.105731368006673,
+    "startup": 82.927988741023,
+    "states": [
+      "keep",
+      "keep",
+      "keep",
+      "keep",
+      "keep",
+      "not_routed",
+      "keep",
+      "not_routed"
+    ],
+    "transfer": {
+      "fp": 0,
+      "neg": 0,
+      "pos": 0,
+      "stages": {},
+      "tp": 0
+    },
+    "version": 1,
+    "wire": "3734043eae9543f87360367a677278dbe55270d78ec857a0e94af5a2dcb76a91"
+  },
+  {
+    "answers": "62cab2c06ff78765c46e76d28ad083ad0037c3a618e22dca85ed06aef9fde9b9",
+    "calls": 7,
+    "changed": [],
+    "clinical_calls": 1,
+    "commit": "960e277aae356958fa98f94883dbfd5e728d8687",
+    "example": "reject_local",
+    "history": 3253,
+    "known": {
+      "fp": 0,
+      "neg": 4,
+      "pos": 2,
+      "stages": {
+        "reject_local": 6
+      },
+      "tp": 0
+    },
+    "reuse": 6,
+    "seal": "7b181a3c34d592146cb9f604ff7492541507fee40c5e74848a50e848209dfb14",
+    "seconds": 1.403525241999887,
+    "startup": 82.11702558200341,
+    "states": [
+      "keep",
+      "reject_local",
+      "keep",
+      "keep",
+      "keep",
+      "not_routed",
+      "keep",
+      "not_routed"
+    ],
+    "transfer": {
+      "fp": 0,
+      "neg": 0,
+      "pos": 0,
+      "stages": {},
+      "tp": 0
+    },
+    "version": 2,
+    "wire": "d5d05ea843a3ea74f2aa64a828aa7ee12aef8d8d55be7bde5f108462dff96f25"
+  },
+  {
+    "answers": "62cab2c06ff78765c46e76d28ad083ad0037c3a618e22dca85ed06aef9fde9b9",
+    "calls": 16,
+    "changed": [],
+    "clinical_calls": 1,
+    "commit": "924f4d8b4af7e2262b246873e346a29b4033b4a1",
+    "example": "reject_local",
+    "history": 3269,
+    "known": {
+      "fp": 0,
+      "neg": 4,
+      "pos": 2,
+      "stages": {
+        "reject_local": 6
+      },
+      "tp": 0
+    },
+    "reuse": 6,
+    "seal": "895d6c1d586d1bf834b51524329eb6718ae7cbb6f93114664e00cc300fc69438",
+    "seconds": 1.5212368369684555,
+    "startup": 83.60886437102454,
+    "states": [
+      "keep",
+      "reject_local",
+      "keep",
+      "keep",
+      "keep",
+      "not_routed",
+      "keep",
+      "not_routed"
+    ],
+    "transfer": {
+      "fp": 0,
+      "neg": 5,
+      "pos": 5,
+      "stages": {
+        "keep": 3,
+        "reject_local": 7
+      },
+      "tp": 0
+    },
+    "version": 3,
+    "wire": "22ad0be1797ced53a856947ea63c3ab8e6982c8c885d835d25f34a50cecdc35d"
+  },
+  {
+    "answers": "62cab2c06ff78765c46e76d28ad083ad0037c3a618e22dca85ed06aef9fde9b9",
+    "calls": 24,
+    "changed": [],
+    "clinical_calls": 1,
+    "commit": "e7b7cd5a90d0bc6316e1252650c50995f7ce14a7",
+    "example": "reject_local",
+    "history": 3293,
+    "known": {
+      "fp": 0,
+      "neg": 4,
+      "pos": 2,
+      "stages": {
+        "accept": 2,
+        "reject_local": 4
+      },
+      "tp": 2
+    },
+    "reuse": 6,
+    "seal": "3caeae765e29eba52be4da93ce2c1da56b5f625a481106dc0992e85cb8d944e3",
+    "seconds": 1.2360971880261786,
+    "startup": 83.69449368596543,
+    "states": [
+      "keep",
+      "reject_local",
+      "keep",
+      "keep",
+      "keep",
+      "not_routed",
+      "keep",
+      "not_routed"
+    ],
+    "transfer": {
+      "fp": 0,
+      "neg": 5,
+      "pos": 5,
+      "stages": {
+        "accept": 5,
+        "reject_local": 5
+      },
+      "tp": 5
+    },
+    "version": 4,
+    "wire": "42b3ddbb7024e0042e8f31fddcba61befd0112fa298724fe002d9daf75cd1b3c"
+  },
+  {
+    "answers": "20283c2dcdc8ac6bc87c6e06b37c1f6bd3ade981379797b82e8c624a69389302",
+    "calls": 17,
+    "changed": [
+      "W16_EXT_03"
+    ],
+    "clinical_calls": 2,
+    "commit": "7e73c326995d8fcdf8e9d7bfb08a22bd6f0ea0fd",
+    "example": "accept",
+    "history": 3310,
+    "known": {
+      "fp": 0,
+      "neg": 0,
+      "pos": 0,
+      "stages": {},
+      "tp": 0
+    },
+    "reuse": 6,
+    "seal": "56e29872232c6742f1863d420b4c0c42c0e99990ce6a5232ef83984a595e8512",
+    "seconds": 2.8501786809647456,
+    "startup": 83.27732467802707,
+    "states": [
+      "keep",
+      "accept",
+      "keep",
+      "keep",
+      "keep",
+      "not_routed",
+      "keep",
+      "not_routed"
+    ],
+    "transfer": {
+      "fp": 0,
+      "neg": 5,
+      "pos": 5,
+      "stages": {
+        "accept": 5,
+        "reject_local": 5
+      },
+      "tp": 5
+    },
+    "version": 5,
+    "wire": "db74ca6f59652119f9c69d0d55dfefd71a5f6013d794d5926790624002bf2f7f"
+  }
+]
