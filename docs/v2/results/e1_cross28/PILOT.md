@@ -53,7 +53,7 @@ python3 -BS -m spark2.e1 score --run "$RUN" --lock "$LOCK" > "$SUMMARY"
   Conflict counts remain separate, without an invented competition weight.
 * Submit both readings even in disagreement. Reject missing/malformed data,
   duplicate IDs, stale inventories, empty or redundant proof groups, cross-
-  sentence or nonliteral witnesses, mixed receipts and modified packets.
+  sentence or nonliteral witnesses and modified packets.
   The lock binds inputs and packet bytes. Vote hashes are reproducibility
   receipts, not attestations of model identity or session independence.
   `check` validates syntax and links, never gives accuracy feedback. Only
@@ -61,8 +61,22 @@ python3 -BS -m spark2.e1 score --run "$RUN" --lock "$LOCK" > "$SUMMARY"
 
 ### Optional paired comparison
 
-Run this after both sealed input bundles have complete votes. It checks the
-two manifests and packets again. Use `evaluation` to compare **different
+For paired pilots, have each assigned reader seal their own files **before**
+handoff, retaining the printed digest with the assignment. This is a
+prospective safeguard added after calibration. The base scorer verifies
+inputs and returns vote hashes. By itself it cannot detect an IR1/E1 response
+swap on the same item IDs. The paired tool additionally checks the original
+packet plus vote binding. This detects accidental file mix-ups after sealing
+but cannot attest which reader created a response or detect a pre-seal swap.
+
+```sh
+# Run in each reader's own context, replacing r1 with r2 for the second.
+python3 -BS -m scripts.e1_pair seal --packet "$RUN/r1.txt" \
+  --votes "$RUN/r1.jsonl" --out "$RUN/r1.seal"
+```
+
+After both runs have complete votes and receipts, run the comparison.
+It checks the two manifests, packets and receipts. Use `evaluation` to compare **different
 rules on identical exports and inventories**, or `generation` for one fixed
 rule on two exports. Both require the same questions, gold digest and title
 policy. The two pilot arms should be prepared from identically ordered files.

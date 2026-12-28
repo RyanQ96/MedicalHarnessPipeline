@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from spark2.e1 import encode, prepare, inventory, read, unpack
-from scripts.e1_pair import paired
+from scripts.e1_pair import paired, seal
 
 
 def run(path, rule, *, word="Atom", prompt="Field", fact="Target", title=True):
@@ -30,9 +30,10 @@ def run(path, rule, *, word="Atom", prompt="Field", fact="Target", title=True):
             E=[{"1": "Sample"}] if word == "Atom" or r == "r1" else [{}],
             C=[],
             X=[],
-            note="test",
+            note="fixture " + rule,
         )
         (path / f"{r}.jsonl").write_text(encode(row))
+        seal(path / f"{r}.txt", path / f"{r}.jsonl", path / f"{r}.seal")
     return path, token
 
 
@@ -59,3 +60,18 @@ class PairTest(unittest.TestCase):
             ]:
                 with self.subTest(right=right[0]), self.assertRaises(ValueError):
                     paired(*left, *right, axis)
+
+    def test_seal_rejects_swapped_votes_and_packet_receipts(self):
+        with TemporaryDirectory(dir=".") as d:
+            root = Path(d)
+            a = run(root / "a", "e1")
+            b = run(root / "b", "ir1")
+            with self.assertRaises(FileExistsError):
+                seal(a[0] / "r1.txt", a[0] / "r1.jsonl", a[0] / "r1.seal")
+            # The two valid responses can share schema, order and IDs.
+            for suffix in ("jsonl", "seal"):
+                (a[0] / ("r1." + suffix)).write_bytes(
+                    (b[0] / ("r1." + suffix)).read_bytes()
+                )
+                with self.assertRaisesRegex(ValueError, "receipt mismatch"):
+                    paired(*a, *b, "evaluation")

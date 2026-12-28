@@ -5,12 +5,45 @@ import json
 from pathlib import Path
 from statistics import mean
 
-from spark2.e1 import METRICS, decode, read, require, score, unpack
+from spark2.e1 import (
+    METRICS,
+    decode,
+    encode,
+    read,
+    read_votes,
+    require,
+    score,
+    sha,
+    unpack,
+)
+
+
+def binding(packet_sha, vote_sha):
+    return sha(encode(["paired-v1", packet_sha, vote_sha]))
+
+
+def seal(packet, votes, out):
+    """Reader closeout before handoff, using only the assigned files."""
+    prompt = read(packet)
+    data = read(votes)
+    read_votes(prompt, data)
+    digest = binding(sha(prompt), sha(data))
+    with out.open("x", encoding="utf-8") as f:
+        print(digest, file=f)
+    return digest
 
 
 def _load(folder, lock):
     result = score(folder, lock)
-    file = decode(read(folder / "manifest.json"))
+    manifest = read(folder / "manifest.json")
+    require(sha(manifest) == lock, "manifest changed")
+    file = decode(manifest)
+    for reader, vote_sha in result["receipts"].items():
+        expected = binding(file["readers"][reader]["sha256"], vote_sha)
+        require(
+            read(folder / f"{reader}.seal") == expected + "\n",
+            f"{reader} receipt mismatch",
+        )
     _, items = unpack(read(folder / "r1.txt"))
     targets = {
         file["readers"]["r1"]["mapping"][x["id"]]: {
@@ -61,9 +94,18 @@ def paired(left, left_lock, right, right_lock, axis):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("axis", choices=["generation", "evaluation"])
-    p.add_argument("--left", required=True, type=Path)
-    p.add_argument("--right", required=True, type=Path)
-    p.add_argument("--left-lock", required=True)
-    p.add_argument("--right-lock", required=True)
-    print(json.dumps(paired(**vars(p.parse_args())), indent=2, ensure_ascii=False))
+    sub = p.add_subparsers(dest="axis", required=True)
+    receipt = sub.add_parser("seal")
+    for flag in ("packet", "votes", "out"):
+        receipt.add_argument("--" + flag, required=True, type=Path)
+    for axis in ("generation", "evaluation"):
+        cmd = sub.add_parser(axis)
+        cmd.add_argument("--left", required=True, type=Path)
+        cmd.add_argument("--right", required=True, type=Path)
+        cmd.add_argument("--left-lock", required=True)
+        cmd.add_argument("--right-lock", required=True)
+    args = p.parse_args()
+    if args.axis == "seal":
+        print(seal(args.packet, args.votes, args.out))
+    else:
+        print(json.dumps(paired(**vars(args)), indent=2, ensure_ascii=False))
