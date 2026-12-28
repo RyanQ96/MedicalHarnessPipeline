@@ -557,17 +557,25 @@ class Pipeline:
                         followup=True, n_read_followup=8, think_map=False, think_write=False,
                         verify=True, max_read_tokens=3000, rerank_threads=None, anchors=True)
         self.cfg.update(cfg or {})
+        self.fast = None
+        if self.cfg.get("bound_throughput"):
+            if (not self.cfg["verify"] or not self.cfg["anchors"] or not self.cfg["followup"]
+                    or self.cfg.get("guarded_revision") or not self.cfg.get("identity_guard", True)):
+                raise ValueError("bound_throughput needs the full evidence path without G1")
+            from . import throughput
+            self.fast = throughput
 
     # ---------------------------------------------------------------- stages
     async def plan(self, qid, question):
-        msgs = [{"role": "system", "content": P.PLAN_SYSTEM}, {"role": "user", "content": f"Question: {question}"}]
+        system, schema = (self.fast.PLAN_INSTRUCTION, self.fast.PLAN) if self.fast else (P.PLAN_SYSTEM, P.PLAN_SCHEMA)
+        msgs = [{"role": "system", "content": system}, {"role": "user", "content": f"Question: {question}"}]
         try:
-            plan = await self.llm.chat(msgs, schema=P.PLAN_SCHEMA, max_tokens=2048, tag="plan", qid=qid)
+            plan = await self.llm.chat(msgs, schema=schema, max_tokens=2048, tag="plan", qid=qid)
         except Exception:  # degenerate (looping) output: one brief re-plan with a changed input, then a minimal plan
             brief = msgs[:1] + [{"role": "user", "content": f"Question: {question}\n\nBe brief: at most 6 facets, at most 4 "
                                                             "entity_expansions (one short sentence each), at most 8 short queries."}]
             try:
-                plan = await self.llm.chat(brief, schema=P.PLAN_SCHEMA, max_tokens=3000, tag="plan", qid=qid, retries=2)
+                plan = await self.llm.chat(brief, schema=schema, max_tokens=3000, tag="plan", qid=qid, retries=2)
                 plan["replanned"] = True
             except Exception:
                 plan = dict(question_type="other", answer_shape="", facets=[{"id": "f1", "need": question}], entities=[],
@@ -700,10 +708,11 @@ class Pipeline:
         return ranked, packets
 
     async def read(self, qid, question, plan, pk, idx):
-        msgs = [{"role": "system", "content": P.READ_SYSTEM},
+        system, schema = (self.fast.READ_INSTRUCTION, self.fast.READ) if self.fast else (P.READ_SYSTEM, P.READ_SCHEMA)
+        msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nPaper:\n{_paper_text(pk)}"}]
         try:
-            out = await self.llm.chat(msgs, schema=P.READ_SCHEMA, max_tokens=self.cfg["max_read_tokens"], tag="read", qid=qid)
+            out = await self.llm.chat(msgs, schema=schema, max_tokens=self.cfg["max_read_tokens"], tag="read", qid=qid)
         except Exception as e:  # one unreadable paper must not sink the question
             return dict(paper=pk["key"], error=str(e)[:200]), []
         units = {u["id"]: u for u in pk["units"]}
@@ -737,6 +746,8 @@ class Pipeline:
     async def evidence_map(self, qid, question, plan, cards):
         body = _cards_by_paper(cards)
         system, schema = (P.MAP_SYSTEM, P.MAP_SCHEMA) if self.cfg["anchors"] else (P.MAP_SYSTEM_NOANCHOR, P.MAP_SCHEMA_NOANCHOR)
+        if self.fast:
+            system = self.fast.MAP_INSTRUCTION
         msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nEvidence cards:\n{body}"}]
         return await self.llm.chat(msgs, schema=schema, max_tokens=6000 if self.cfg["think_map"] else 3000,
@@ -755,7 +766,7 @@ class Pipeline:
         conf_txt = "\n".join(f"- {c['description']} (reasons: {c['reasons']}) [cards: {', '.join(c['cards'])}]"
                              for c in emap["conflicts"]) or "- none identified"
         body = "\n\n".join(_card_block(c) for c in keep)
-        msgs = [{"role": "system", "content": P.WRITE_SYSTEM},
+        msgs = [{"role": "system", "content": self.fast.WRITE_INSTRUCTION if self.fast else P.WRITE_SYSTEM},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nAnswer plan:\n{plan_txt}\n\n"
                                             f"Conflicts / uncertainty:\n{conf_txt}\n\nEvidence cards:\n{body}"}]
         out = await self.llm.chat(msgs, schema=P.WRITE_SCHEMA, max_tokens=6000 if self.cfg["think_write"] else 2500,
@@ -881,7 +892,13 @@ class Pipeline:
         cards_by_id = {c["id"]: c for c in cards}
         packets_by_key = {pk["key"]: pk for pk in packets}
         final = draft
-        if self.cfg["verify"] and draft:
+        if self.fast and draft:
+            t = time.time()
+            tr["verify"], final = await self.fast.verify_batch(
+                self.llm, qid, plan, draft, cards_by_id, packets_by_key
+            )
+            mark("verify", t)
+        elif self.cfg["verify"] and draft:
             t = time.time()
             verdicts = await asyncio.gather(*[self.verify(qid, question, s, cards_by_id, packets_by_key) for s in draft])
             mark("verify", t)
@@ -952,6 +969,8 @@ class Pipeline:
                 else:
                     kept.append(s)
             final = kept
+        if self.fast and not final:
+            raise RuntimeError("no independently supported final sentence; refusing unchecked fallback")
         if not final and cards:  # never deliver an empty answer when usable evidence exists
             tr["empty_fallback"] = True
             seen = set()
