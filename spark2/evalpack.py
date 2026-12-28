@@ -62,7 +62,7 @@ def build(run, gold_paths):
                                     key_elements=x.get("key_elements"), source_pmid=x.get("source_pmid"),
                                     source_span=x.get("source_span")) for x in g["nuggets"]],
             reference_conflicts=g.get("conflicts", []),
-            reference_answer=official.get(qid, ""),
+            reference_answer=official.get(qid) or g.get("reference_answer", ""),  # official samples, else authored sets (OS)
             answer_text=row["response_str"].split("\nReferences\n")[0],
             answer_sentences=sents,
             references={k: dict(record_id=v.get("record_id") or v.get("citation"), excerpt=v["ref_excerpt"]) for k, v in refs.items()},

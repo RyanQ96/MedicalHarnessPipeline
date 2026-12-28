@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "note": "v2 local benchmark registry: every set used for v2 decisions, its role, strata and file hashes",
+ "sets": {
+  "dev34": {
+   "role": "development (prompt and rule iteration allowed); 6 official SPARK samples + 28 project questions",
+   "questions": "v2_final34_questions.jsonl",
+   "gold": "v2_final34_gold.jsonl",
+   "n": 34,
+   "nuggets": 153,
+   "strata": {
+    "official_sample": 6,
+    "project": 28
+   },
+   "sha256": {
+    "v2_final34_questions.jsonl": "33b6317d10273310b246a57560cf7175b5f88dc11905382609eb4f56c5150cdd",
+    "v2_final34_gold.jsonl": "15d94f06f486181291aa1e5218eb60543b481cbab25c0b90e894e730eb4a5058"
+   }
+  },
+  "heldout40": {
+   "role": "held-out (sealed 40 EXT questions; used repeatedly for version decisions, so no longer fully independent)",
+   "questions": "v2_heldout40_questions.jsonl",
+   "gold": "v2_heldout40_gold.jsonl",
+   "n": 40,
+   "nuggets": 160,
+   "sha256": {
+    "v2_heldout40_questions.jsonl": "8e57219340bcf37778ed01316c5c30689aac2db043a5d451653c36d17e3c07d5",
+    "v2_heldout40_gold.jsonl": "f67754651b46de95d40697d6143539828f6885b8af82eb30d938ced4ba4d779c"
+   }
+  }
+ }
+}

@@ -541,6 +541,17 @@ class V21lTitleTermTests(unittest.TestCase):
                                              ["PA.F1"], cards, pks), {})
 
 
+class OpenCoverageVariantTests(unittest.TestCase):
+    def test_variant_differs_only_in_the_open_ended_rule(self):
+        from spark2 import prompts as PR
+        self.assertNotEqual(PR.MAP_SYSTEM, PR.MAP_SYSTEM_COVERAGE)
+        self.assertIn("plan the 4-8 most central key points", PR.MAP_SYSTEM_COVERAGE)
+        self.assertIn("plan only the 3-6 most central key points", PR.MAP_SYSTEM)
+        self.assertIn("write 4-8 sentences", PR.WRITE_SYSTEM_COVERAGE)
+        self.assertEqual(PR.WRITE_SYSTEM.replace("write 3-6 sentences (about 80-160 words)", "write 4-8 sentences (about 100-200 words)"),
+                         PR.WRITE_SYSTEM_COVERAGE)
+
+
 class V21jQuestionNameTests(unittest.TestCase):
     Q = "compare the zuma 7 and belinda trials of second line car t cell therapy"
 

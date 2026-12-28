@@ -151,6 +151,28 @@ WRITE_SCHEMA = {
     "required": ["sentences"],
 }
 
+# Open-ended coverage variant (the v2.1j/v2.1k rule), off by default (cfg open_coverage): it cost held-out precision on
+# narrow multi-part questions and is re-evaluated on the official-style set. Built by replacement so it tracks the base.
+_COV_MAP = [
+    ("prefer recent work only when the question asks about recent findings. If the question names",
+     "prefer recent work only when the question asks about recent findings. A recent comprehensive review that addresses several facets is a strong anchor. If the question names"),
+    ("If the question is open-ended, plan only the 3-6 most central key points, built from the anchor papers' cards; use a non-anchor card only for a facet the anchors do not address. Drop peripheral findings even if they are true.",
+     "If the question is open-ended (it asks broadly, without listing specific studies, items or values to report), plan the 4-8 most central key points: the anchors' central results, plus the central result of each other directly relevant paper whose cards add something the anchors do not state (another main outcome, a mechanism step, a harm, or an effect modifier such as timing, dose, formulation or baseline risk; a null result on a main outcome such as mortality counts). Drop peripheral findings and weaker duplicates even if they are true."),
+]
+_COV_WRITE = [("If the question is open-ended, write 3-6 sentences (about 80-160 words) on the most central findings only.",
+               "If the question is open-ended, write 4-8 sentences (about 100-200 words) on the most central findings only.")]
+
+
+def _replaced(text, pairs):
+    for a, b in pairs:
+        assert text.count(a) == 1, a[:60]
+        text = text.replace(a, b)
+    return text
+
+
+MAP_SYSTEM_COVERAGE = _replaced(MAP_SYSTEM, _COV_MAP)
+WRITE_SYSTEM_COVERAGE = _replaced(WRITE_SYSTEM, _COV_WRITE)
+
 # ------------------------------------------------------------------ 6. verify one sentence
 VERIFY_SYSTEM = """You are a strict but fair fact-checker for a biomedical evidence synthesis.
 Given one answer sentence and the verbatim source excerpts it cites (each block starts with the paper's bibliographic identity: title, first author, year), first list in "problems" every element of the sentence that the excerpts do not support ("" if none), then decide whether the excerpts support every factual element of the sentence: entities, direction of effect, numbers, population, comparator, outcome, time point, and study identity/design.

@@ -66,7 +66,7 @@ class Retriever:
             jobs.append(("pubmed", q, self.pool.submit(self.pubmed_search, q, k_pubmed, year_lo, year_hi)))
             if self.pmc:
                 jobs.append(("pmc", q, self.pool.submit(self.pmc_search, q, k_pmc)))
-        fused, docs, pmc_only = defaultdict(float), {}, {}
+        fused, docs, pmc_only, best = defaultdict(float), {}, {}, {}
         for kind, q, fut in jobs:
             seen = set()
             rank = 0
@@ -83,6 +83,7 @@ class Retriever:
                 seen.add(key)
                 rank += 1
                 fused[key] += 1.0 / (rrf_k + rank)
+                best[key] = min(best.get(key, rank), rank)  # best rank in any single (query x index) ranking
         out = []
         for key, score in sorted(fused.items(), key=lambda x: -x[1]):
             doc = docs.get(key)
@@ -98,6 +99,7 @@ class Retriever:
                     y = doc.get("year")
                     if y and ((year_lo and y < year_lo) or (year_hi and y > year_hi)):
                         continue
+            doc["_best_rank"] = best[key]
             out.append((key, score, doc))
         return out
 

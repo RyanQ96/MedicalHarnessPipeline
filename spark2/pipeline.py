@@ -981,7 +981,11 @@ class Pipeline:
     def _retrieve_sync(self, question, plan, exclude=(), queries=None, focus=None, n_read=None):
         queries = list(dict.fromkeys((queries or (plan["queries"] + [question]))))
         cands = self.ret.multi_search(queries, year_lo=plan.get("year_min"), year_hi=plan.get("year_max"))
-        cands = [c for c in cands if c[0] not in exclude][: self.cfg["n_candidates"]]
+        pool = [c for c in cands if c[0] not in exclude]
+        cands = pool[: self.cfg["n_candidates"]]
+        slots = self.cfg.get("rank_slots", 0)
+        if slots:  # a paper in the top `slots` of any single query's ranking stays a candidate even when fusion cuts it
+            cands += [c for c in pool[self.cfg["n_candidates"]:] if c[2].get("_best_rank", 10 ** 9) <= slots]
         nct_of = {}
         if queries is None or not focus:  # first round: add named-study candidates
             extra, nct_of = self._named_study_candidates(plan, cands)
@@ -1098,6 +1102,8 @@ class Pipeline:
     async def evidence_map(self, qid, question, plan, cards):
         body = _cards_by_paper(cards)
         system, schema = (P.MAP_SYSTEM, P.MAP_SCHEMA) if self.cfg["anchors"] else (P.MAP_SYSTEM_NOANCHOR, P.MAP_SCHEMA_NOANCHOR)
+        if self.cfg.get("open_coverage") and self.cfg["anchors"]:
+            system = P.MAP_SYSTEM_COVERAGE
         msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nEvidence cards:\n{body}"}]
         return await self.llm.chat(msgs, schema=schema, max_tokens=6000 if self.cfg["think_map"] else 3000,
@@ -1116,7 +1122,7 @@ class Pipeline:
         conf_txt = "\n".join(f"- {c['description']} (reasons: {c['reasons']}) [cards: {', '.join(c['cards'])}]"
                              for c in emap["conflicts"]) or "- none identified"
         body = "\n\n".join(_card_block(c) for c in keep)
-        msgs = [{"role": "system", "content": P.WRITE_SYSTEM},
+        msgs = [{"role": "system", "content": P.WRITE_SYSTEM_COVERAGE if self.cfg.get("open_coverage") else P.WRITE_SYSTEM},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nAnswer plan:\n{plan_txt}\n\n"
                                             f"Conflicts / uncertainty:\n{conf_txt}\n\nEvidence cards:\n{body}"}]
         out = await self.llm.chat(msgs, schema=P.WRITE_SCHEMA, max_tokens=6000 if self.cfg["think_write"] else 2500,
