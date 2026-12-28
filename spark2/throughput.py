@@ -69,6 +69,11 @@ def _issues(vote):
 
 
 def material(sent, cards, packets, entities):
+    return _material(sent, cards, packets, entities, sectioned=False)[:3]
+
+
+def _material(sent, cards, packets, entities, *, sectioned):
+    """Keep section labels out of number support and local edit validation."""
     from .pipeline import _identity_units, _number_units, unsupported_numbers, _hard_reject
     used = {}
     for cid in sent['cards']:
@@ -76,15 +81,18 @@ def material(sent, cards, packets, entities):
         used.setdefault(card['paper_key'], set()).update(card['evidence'] + card['context'])
     if not used:
         raise ValueError('uncited assertion')
-    def bundle():
+    def bundle(show_sections=False):
         chunks = []
         for key, ids in used.items():
             pk = packets[key]
-            lines = [u['text'] for u in pk['units'] if u['id'] in ids]
+            lines = [(f"[{u['section']}] " if show_sections and u.get('section') else '') + u['text']
+                     for u in pk['units'] if u['id'] in ids]
             if not lines or not ids <= {u['id'] for u in pk['units']}:
                 raise ValueError('missing or empty excerpt')
             authors = ', '.join((pk.get('authors') or [])[:3])
             ident = f"Paper: {pk.get('title') or ''} | {authors} | {pk.get('year') or ''}"
+            if show_sections and pk.get('pub_types'):
+                ident += ' | Publication types: ' + ', '.join(pk['pub_types'][:6])
             chunks.append(ident + '\n' + '\n'.join('- ' + line for line in lines))
         return '\n\n'.join(chunks)
     initial = deepcopy(used)
@@ -97,13 +105,14 @@ def material(sent, cards, packets, entities):
         used[key].update(ids)
     text = bundle()
     added = {k: sorted(ids - initial[k]) for k, ids in used.items() if ids - initial[k]}
-    return text, added, not _hard_reject(unsupported_numbers(sent['text'], text))
+    ok = not _hard_reject(unsupported_numbers(sent['text'], text))
+    return text, added, ok, bundle(show_sections=True) if sectioned else text
 
 
-async def verify_batch(llm, qid, plan, draft, cards, packets, *, policy=None):
+async def verify_batch(llm, qid, plan, draft, cards, packets, *, policy=None, analysis_roles=None):
     from .pipeline import META, _revision_ok, _same_text, unsupported_numbers, _hard_reject
     entities = [e['entity'] for e in plan.get('entity_expansions', []) if e.get('named_study')]
-    check = policy.CHECK_INSTRUCTION if policy else CHECK_INSTRUCTION
+    check = (analysis_roles or policy).CHECK_INSTRUCTION if policy else CHECK_INSTRUCTION
     # Identical assertions and citations may share a check. Failed checks are never retried.
     pending = {}
     async def ask(system, payload, schema, limit, tag):
@@ -114,10 +123,10 @@ async def verify_batch(llm, qid, plan, draft, cards, packets, *, policy=None):
                                                          max_tokens=limit, retries=1))
         return await pending[key]
     async def one(sent):
-        ev, extra, ok = material(sent, cards, packets, entities)
+        ev, extra, ok, sources = _material(sent, cards, packets, entities, sectioned=bool(analysis_roles))
         text = sent['text']
         def message(line):
-            return f'Statement: {line}\n\nCited sources:\n{ev}'
+            return f'Statement: {line}\n\nCited sources:\n{sources}'
         record = dict(verdict='error', revised='', problems='', extra_units=extra)
         try:
             vote = await ask(check, message(text), CHECK, 256, 'verify')

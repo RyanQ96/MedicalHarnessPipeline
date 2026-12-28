@@ -17,7 +17,7 @@ META = re.compile(r"\b(?:provided|available|retrieved|supplied|given) (?:studies
 CARD_MARK = re.compile(r"\s*[\[(](?:cards?\s*:?\s*)?(?:P\d+\.F\d+[,;\s]*)+[\])]", re.I)
 
 
-def _repair_evidence(claim, ev, ctx, units, title=""):
+def _repair_evidence(claim, ev, ctx, units, title="", *, context_limit=3):
     """Add the sentences that contain the claim's numbers when the cited ones lack them.
 
     Keeps the reader's own evidence (it usually holds the result) and appends covering sentences. Numbers printed
@@ -40,7 +40,7 @@ def _repair_evidence(claim, ev, ctx, units, title=""):
     order = list(units)
     room = max(0, 4 - len(ev))  # the reader's own evidence always stays; covering units fill evidence up to 4
     new_ev = sorted(set(ev) | set(chosen[:room]), key=order.index)
-    new_ctx = [x for x in ctx if x not in new_ev][:3]
+    new_ctx = [x for x in ctx if x not in new_ev][:context_limit]
     new_ctx += [c for c in chosen[room:] if c not in new_ev and c not in new_ctx]  # the rest travel as context
     return new_ev, new_ctx, sorted(remaining), True
 
@@ -588,7 +588,15 @@ class Pipeline:
             self.anchored = anchored
         if self.cfg.get("secondary_scope") and not self.anchored:
             raise ValueError("secondary_scope requires anchored_synthesis")
-        self.instructions = self.anchored or self.fast
+        self.roles = None
+        if self.cfg.get("analysis_roles"):
+            required = ("secondary_scope", "subset_witness", "scope_binding", "scope_bridge")
+            if not self.anchored or not all(self.cfg.get(key) for key in required):
+                raise ValueError("analysis_roles requires anchored_synthesis and " + ", ".join(required))
+            from . import analysis_roles
+            self.roles = analysis_roles
+        self.instructions = self.roles or self.anchored or self.fast
+        self.render_cards = self.roles.render if self.roles else _cards_by_paper
 
     # ---------------------------------------------------------------- stages
     async def plan(self, qid, question):
@@ -733,7 +741,7 @@ class Pipeline:
         return ranked, packets
 
     async def read(self, qid, question, plan, pk, idx):
-        system, schema = (self.instructions.READ_INSTRUCTION, self.fast.READ) if self.fast else (P.READ_SYSTEM, P.READ_SCHEMA)
+        system, schema = (self.instructions.READ_INSTRUCTION, (self.roles or self.fast).READ) if self.fast else (P.READ_SYSTEM, P.READ_SCHEMA)
         msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nPaper:\n{_paper_text(pk)}"}]
         try:
@@ -758,7 +766,12 @@ class Pipeline:
             for n in bad_names:  # a study name the paper never prints must not travel with its results
                 pattern = rf"(?<!\w){re.escape(n)}(?!\w)" if self.anchored else re.escape(n)
                 claim = re.sub(pattern, author_year or "this study", claim, flags=re.I)
-            ev, ctx, unfound, repaired = _repair_evidence(claim, ev, ctx, units, pk.get("title") or "")
+            if self.roles:
+                # Pointers supplement the existing context budget. Numeric repair
+                # must neither erase these witnesses nor create an estimate link.
+                roles, ctx = self.roles.links(f, units, ctx)
+            ev, ctx, unfound, repaired = _repair_evidence(
+                claim, ev, ctx, units, pk.get("title") or "", context_limit=None if self.roles else 3)
             if ident and ident not in ev and ident not in ctx:
                 ctx = ctx + [ident]  # the unit that names the study travels with every card (verify + export)
             cards.append(dict(id=f"P{idx}.F{j}", paper_key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], year=pk["year"],
@@ -768,10 +781,12 @@ class Pipeline:
                               repaired=repaired))
             if self.anchored:
                 self.anchored.attach(cards[-1], pk, units)
+            if self.roles:
+                self.roles.attach(cards[-1], roles, units)
         return out, cards
 
     async def evidence_map(self, qid, question, plan, cards):
-        body = _cards_by_paper(cards)
+        body = self.render_cards(cards)
         system, schema = (P.MAP_SYSTEM, P.MAP_SCHEMA) if self.cfg["anchors"] else (P.MAP_SYSTEM_NOANCHOR, P.MAP_SCHEMA_NOANCHOR)
         if self.fast:
             system = self.instructions.MAP_INSTRUCTION
@@ -794,7 +809,7 @@ class Pipeline:
                              for c in emap["conflicts"]) or "- none identified"
         if self.anchored:
             ids = {c["id"] for c in keep}
-        body = _cards_by_paper(keep) if self.anchored else "\n\n".join(_card_block(c) for c in keep)
+        body = self.render_cards(keep) if self.anchored else "\n\n".join(_card_block(c) for c in keep)
         msgs = [{"role": "system", "content": self.instructions.WRITE_INSTRUCTION if self.fast else P.WRITE_SYSTEM},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nAnswer plan:\n{plan_txt}\n\n"
                                             f"Conflicts / uncertainty:\n{conf_txt}\n\nEvidence cards:\n{body}"}]
@@ -939,7 +954,8 @@ class Pipeline:
         if self.fast and draft:
             t = time.time()
             tr["verify"], final = await self.fast.verify_batch(
-                self.llm, qid, plan, draft, cards_by_id, packets_by_key, policy=self.anchored
+                self.llm, qid, plan, draft, cards_by_id, packets_by_key,
+                policy=self.anchored, analysis_roles=self.roles
             )
             mark("verify", t)
         elif self.cfg["verify"] and draft:
@@ -1014,7 +1030,7 @@ class Pipeline:
                     kept.append(s)
             final = kept
         if self.anchored:
-            final = list(self.anchored.distinct(final, cards_by_id))
+            final = list(self.instructions.distinct(final, cards_by_id))
         if self.fast and not final:
             raise RuntimeError("no independently supported final sentence; refusing unchecked fallback")
         if not final and cards:  # never deliver an empty answer when usable evidence exists

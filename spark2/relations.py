@@ -243,6 +243,9 @@ async def refine(tr, llm):
     if anchored:
         from .anchored import CONTRAST, REPORT
         guidance = f'\n{REPORT} {CONTRAST} Check spelling and comparator direction for each side independently.'
+        if tr['cfg'].get('analysis_roles'):
+            from .analysis_roles import COMPARISON
+            guidance += '\nCompare analyzed populations, not enrollment. ' + COMPARISON
         for fact in facts:
             card = cards[fact['id']]
             fact.update(design=card['study'].get('design'), publication_types=card.get('publication_types', []))
