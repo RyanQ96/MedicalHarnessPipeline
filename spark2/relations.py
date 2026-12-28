@@ -169,6 +169,61 @@ def _view(tr):
     return view
 
 
+def _context_pairs(text):
+    # A query term is a search hint, never a scientific witness. Don't bridge
+    # punctuation, dose numbers or source boundaries to construct fake phrases.
+    return {tuple(re.split(r'\s+', m.group(1).casefold())) for m in re.finditer(
+        r'(?=\b([A-Za-z]{4,}\s+[A-Za-z]{4,})\b)', text)}
+
+
+def contextualize(tr, row, cards):
+    """Retrieve one witness per study for a previously unattested common phrase.
+
+    This only proposes *verbatim* context and does not accept the relation. Never
+    borrow an observation from another report. The downstream semantic checks
+    still need to establish that this is a property of each actual intervention.
+    """
+    keys = list(dict.fromkeys(cards[i]['paper_key'] for i in row['cards']))
+    pk = {p['key']: p for p in tr['packets'] if p['key'] in keys}
+    local = _view(dict(tr, final=[row], export={}))[0]['evidence']
+    terms = _context_pairs(row['text']) & _context_pairs(tr['question'])
+    for block in local:
+        terms -= _context_pairs(block['excerpt'])
+    if not terms:
+        return {}
+    anchors = {}
+    for k, block in zip(keys, local, strict=True):
+        names = ' '.join(cards[i]['study'].get('intervention_or_exposure', '')
+                         for i in row['cards'] if cards[i]['paper_key'] == k)
+        anchors[k] = set(re.findall(r'\b[a-z]{6,}\b', names.casefold())) & set(
+            re.findall(r'\b[a-z]{6,}\b', block['excerpt'].casefold()))
+    alternatives = []
+    for term in sorted(terms):
+        selected = {}
+        for k in keys:
+            valid = []
+            for u in pk[k]['units']:
+                if (term not in _context_pairs(u['text']) or re.search(
+                        r'discussion|references|related work', u.get('section', ''), re.I)):
+                    continue
+                overlap = (anchors[k] - set(term)) & set(re.findall(r'\b[a-z]{6,}\b', u['text'].casefold()))
+                if overlap:
+                    valid.append((len(u['text']), u['id']))
+            if not valid:
+                break
+            selected[k] = min(valid)[1]
+        if len(selected) == len(keys):
+            alternatives.append(selected)
+    if not alternatives:
+        return {}
+    if any(g != alternatives[0] for g in alternatives):
+        raise ValueError('ambiguous_context')
+    extra = row.setdefault('extra_units', {})
+    for k, sid in alternatives[0].items():
+        extra[k] = sorted(set(extra.get(k, [])) | {sid})
+    return alternatives[0]
+
+
 async def refine(tr, llm):
     q, qid = tr['question'], tr['qid']
     old = tr['final']
@@ -207,6 +262,8 @@ async def refine(tr, llm):
                     if key in common:
                         extra.setdefault(key, set()).update(units)
             row['extra_units'] = {k: sorted(ids) for k, ids in extra.items()}
+        if tr.get('cfg', {}).get('relation_context'):
+            audit['context'] = [contextualize(tr, row, cards) for row in changes]
         candidate = dict(tr, final=after, export={})
         before_view, after_view = _view(dict(tr, export={})), _view(candidate)
         # If editing a synthesis removes source units that the retained statements
