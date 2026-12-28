@@ -68,7 +68,7 @@ def _issues(vote):
     return [k for k in AXES if vote[k] != 'pass']
 
 
-def material(sent, cards, packets, entities):
+def material(sent, cards, packets, entities, *, study_witness=False):
     from .pipeline import _identity_units, _number_units, unsupported_numbers, _hard_reject
     used = {}
     for cid in sent['cards']:
@@ -88,10 +88,11 @@ def material(sent, cards, packets, entities):
             chunks.append(ident + '\n' + '\n'.join('- ' + line for line in lines))
         return '\n\n'.join(chunks)
     initial = deepcopy(used)
-    for cid in sent['cards']:
-        card = cards[cid]
-        key = card['paper_key']
-        used[key].update(_identity_units(sent['text'], card, packets[key], used[key], entities))
+    if not study_witness:  # witness cards already carry the checked identity and arm units
+        for cid in sent['cards']:
+            card = cards[cid]
+            key = card['paper_key']
+            used[key].update(_identity_units(sent['text'], card, packets[key], used[key], entities))
     extra = _number_units(sent['text'], bundle(), sent['cards'], cards, packets)
     for key, ids in (extra or {}).items():
         used[key].update(ids)
@@ -100,9 +101,11 @@ def material(sent, cards, packets, entities):
     return text, added, not _hard_reject(unsupported_numbers(sent['text'], text))
 
 
-async def verify_batch(llm, qid, plan, draft, cards, packets):
+async def verify_batch(llm, qid, plan, draft, cards, packets, *, witness=None):
     from .pipeline import META, _revision_ok, _same_text, unsupported_numbers, _hard_reject
     entities = [e['entity'] for e in plan.get('entity_expansions', []) if e.get('named_study')]
+    check, schema = (witness.CHECK_INSTRUCTION, witness.CHECK) if witness else (CHECK_INSTRUCTION, CHECK)
+    repair = witness.REPAIR_INSTRUCTION if witness else REPAIR_INSTRUCTION
     # Identical assertions and citations may share a check. Failed checks are never retried.
     pending = {}
     async def ask(system, payload, schema, limit, tag):
@@ -113,31 +116,37 @@ async def verify_batch(llm, qid, plan, draft, cards, packets):
                                                          max_tokens=limit, retries=1))
         return await pending[key]
     async def one(sent):
-        ev, extra, ok = material(sent, cards, packets, entities)
+        ev, extra, ok = material(sent, cards, packets, entities, study_witness=bool(witness))
+
+        def issues(vote, line):
+            if witness:
+                return witness.issues(vote, line, sent, cards, packets, plan, extra)
+            return _issues(vote)
+
         text = sent['text']
         def message(line):
             return f'Statement: {line}\n\nCited sources:\n{ev}'
         record = dict(verdict='error', revised='', problems='', extra_units=extra)
         try:
-            vote = await ask(CHECK_INSTRUCTION, message(text), CHECK, 256, 'verify')
+            vote = await ask(check, message(text), schema, 256, 'verify')
             record['axes'] = vote
-            bad = _issues(vote)
+            bad = issues(vote, text)
             if not ok and 'numbers' not in bad:
                 bad.append('numbers')
             if not bad:
                 record['verdict'] = 'supported'
                 return record, dict(sent, extra_units=extra, verify_action='keep')
             record.update(verdict='unsupported', problems=','.join(bad))
-            correction = await ask(REPAIR_INSTRUCTION, message(text) + '\nIssues: ' + record['problems'],
+            correction = await ask(repair, message(text) + '\nIssues: ' + record['problems'],
                                    REPAIR, 1024, 'repair')
             rev = correction['revised'].strip()
             record['revised'] = rev
             if (not rev or _same_text(rev, text) or META.search(rev) or not _revision_ok(text, rev, ev)
                     or _hard_reject(unsupported_numbers(rev, ev))):
                 return record, None
-            recheck = await ask(CHECK_INSTRUCTION, message(rev), CHECK, 256, 'verify')
+            recheck = await ask(check, message(rev), schema, 256, 'verify')
             record['recheck'] = recheck
-            if _issues(recheck):
+            if issues(recheck, rev):
                 return record, None
             record['verdict'] = 'partially_supported'
             return record, dict(sent, text=rev, revised_from=text, extra_units=extra, verify_action='revise')

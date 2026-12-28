@@ -169,7 +169,7 @@ def _card_block(c, with_study=True):
     return "\n".join(lines)
 
 
-def _cards_by_paper(cards):
+def _cards_by_paper(cards, packets=None):
     """Map input: one header per paper (identity, design, year, journal, title, study PICO), then its cards."""
     groups = {}
     for c in cards:
@@ -178,12 +178,17 @@ def _cards_by_paper(cards):
     for pid, cs in groups.items():
         c0, s = cs[0], cs[0]["study"]
         ident = f"PMID {c0['pmid']}" if c0.get("pmid") else c0.get("pmcid", "")
+        title = packets[c0["paper_key"]]["title"] if packets is not None else clip(c0.get("title", ""), 200)
         head = (f"[{pid}] {s.get('label') or c0['paper_key']} — {s.get('design', '')} — {c0.get('year') or ''} — {ident}\n"
-                f"  title: {clip(c0.get('title', ''), 200)}")
+                f"  title: {title}")
         pico = "; ".join(f"{k}: {clip(s.get(v, ''), 140)}" for k, v in
                          [("population", "population"), ("intervention", "intervention_or_exposure"),
                           ("comparator", "comparator"), ("follow-up", "follow_up")] if s.get(v))
         lines = [head] + ([f"  study: {pico}"] if pico else [])
+        if packets is not None:
+            pk = packets[c0["paper_key"]]
+            lines.append(f"  report: {s['role']}")
+            lines.extend(f"  source: {u['text']}" for u in pk["units"] if u["id"] in s["witness"])
         for c in cs:
             lines.append(f"  [{c['id']}] (facets {', '.join(c['facets']) or '-'}) {c['claim']}" +
                          (f" | effect: {c['effect']}" if c.get("effect") else ""))
@@ -555,7 +560,7 @@ class Pipeline:
         self.llm, self.ret, self.rr = llm, retriever, reranker
         self.cfg = dict(n_candidates=200, n_read=30, per_facet=3, per_entity=2, n_passages=6, max_units=60,
                         followup=True, n_read_followup=8, think_map=False, think_write=False,
-                        verify=True, max_read_tokens=3000, rerank_threads=None, anchors=True)
+                        verify=True, max_read_tokens=3000, rerank_threads=None, anchors=True, study_witness=False)
         self.cfg.update(cfg or {})
         self.fast = None
         if self.cfg.get("bound_throughput"):
@@ -564,10 +569,18 @@ class Pipeline:
                 raise ValueError("bound_throughput needs the full evidence path without G1")
             from . import throughput
             self.fast = throughput
+        self.witness = None
+        if self.cfg["study_witness"]:
+            if not self.fast or not self.cfg.get("label_check", True):
+                raise ValueError("study_witness requires bound_throughput and label checks")
+            from . import witness
+            self.witness = witness
 
     # ---------------------------------------------------------------- stages
     async def plan(self, qid, question):
         system, schema = (self.fast.PLAN_INSTRUCTION, self.fast.PLAN) if self.fast else (P.PLAN_SYSTEM, P.PLAN_SCHEMA)
+        if self.witness:
+            system = self.witness.PLAN_INSTRUCTION
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": f"Question: {question}"}]
         try:
             plan = await self.llm.chat(msgs, schema=schema, max_tokens=2048, tag="plan", qid=qid)
@@ -709,8 +722,12 @@ class Pipeline:
 
     async def read(self, qid, question, plan, pk, idx):
         system, schema = (self.fast.READ_INSTRUCTION, self.fast.READ) if self.fast else (P.READ_SYSTEM, P.READ_SCHEMA)
+        clues = ""
+        if self.witness:
+            system, schema = self.witness.READ_INSTRUCTION, self.witness.READ
+            clues = self.witness.targets(plan)
         msgs = [{"role": "system", "content": system},
-                {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nPaper:\n{_paper_text(pk)}"}]
+                {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}{clues}\n\nPaper:\n{_paper_text(pk)}"}]
         try:
             out = await self.llm.chat(msgs, schema=schema, max_tokens=self.cfg["max_read_tokens"], tag="read", qid=qid)
         except Exception as e:  # one unreadable paper must not sink the question
@@ -721,7 +738,9 @@ class Pipeline:
         qn = f" {_norm_id(question)} "
         question_names = {_norm_id(question)}
         study, bad_names, ident, author_year = (out["study"], [], None, "")
-        if self.cfg.get("label_check", True):
+        if self.witness:
+            study = self.witness.bind(study, pk, plan)
+        elif self.cfg.get("label_check", True):
             study, bad_names, ident, author_year = _validate_label(dict(out["study"]), pk, question_names)
             if bad_names:
                 out["label_removed"] = bad_names
@@ -736,6 +755,8 @@ class Pipeline:
             ev, ctx, unfound, repaired = _repair_evidence(claim, ev, ctx, units, pk.get("title") or "")
             if ident and ident not in ev and ident not in ctx:
                 ctx = ctx + [ident]  # the unit that names the study travels with every card (verify + export)
+            if self.witness:
+                ctx += [sid for sid in study["witness"] if sid not in ev and sid not in ctx]
             cards.append(dict(id=f"P{idx}.F{j}", paper_key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], year=pk["year"],
                               title=pk["title"], study=study, facets=[x for x in f.get("facets", []) if x in facet_ids],
                               claim=claim, outcome=f.get("outcome", ""), effect=f.get("effect", ""),
@@ -743,17 +764,17 @@ class Pipeline:
                               repaired=repaired))
         return out, cards
 
-    async def evidence_map(self, qid, question, plan, cards):
-        body = _cards_by_paper(cards)
+    async def evidence_map(self, qid, question, plan, cards, packets=None):
+        body = _cards_by_paper(cards, packets)
         system, schema = (P.MAP_SYSTEM, P.MAP_SCHEMA) if self.cfg["anchors"] else (P.MAP_SYSTEM_NOANCHOR, P.MAP_SCHEMA_NOANCHOR)
         if self.fast:
-            system = self.fast.MAP_INSTRUCTION
+            system = (self.witness or self.fast).MAP_INSTRUCTION
         msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nEvidence cards:\n{body}"}]
         return await self.llm.chat(msgs, schema=schema, max_tokens=6000 if self.cfg["think_map"] else 3000,
                                    think=self.cfg["think_map"], tag="map", qid=qid)
 
-    async def write(self, qid, question, plan, emap, cards):
+    async def write(self, qid, question, plan, emap, cards, packets=None):
         used = []
         for kp in emap["key_points"]:
             used += kp["cards"]
@@ -765,11 +786,18 @@ class Pipeline:
                              for i, kp in enumerate(emap["key_points"], 1))
         conf_txt = "\n".join(f"- {c['description']} (reasons: {c['reasons']}) [cards: {', '.join(c['cards'])}]"
                              for c in emap["conflicts"]) or "- none identified"
-        body = "\n\n".join(_card_block(c) for c in keep)
-        msgs = [{"role": "system", "content": self.fast.WRITE_INSTRUCTION if self.fast else P.WRITE_SYSTEM},
+        if self.witness:
+            body = _cards_by_paper(keep, packets)
+            ids = {c["id"] for c in keep}
+            schema = self.witness.write_schema(keep)
+        else:
+            body = "\n\n".join(_card_block(c) for c in keep)
+            schema = P.WRITE_SCHEMA
+        system = (self.witness or self.fast).WRITE_INSTRUCTION if self.fast else P.WRITE_SYSTEM
+        msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nAnswer plan:\n{plan_txt}\n\n"
                                             f"Conflicts / uncertainty:\n{conf_txt}\n\nEvidence cards:\n{body}"}]
-        out = await self.llm.chat(msgs, schema=P.WRITE_SCHEMA, max_tokens=6000 if self.cfg["think_write"] else 2500,
+        out = await self.llm.chat(msgs, schema=schema, max_tokens=6000 if self.cfg["think_write"] else 2500,
                                   think=self.cfg["think_write"], tag="write", qid=qid)
         sents = []
         for s in out["sentences"]:
@@ -820,10 +848,14 @@ class Pipeline:
         if not cards:  # nothing usable was read: one broader retry with the plan's queries before giving up
             tr["no_cards_round1"] = True
         t = time.time()
+
+        packets_by_key = {pk["key"]: pk for pk in packets}
+        source_args = {"packets": packets_by_key} if self.witness else {}
+
         empty_map = dict(notes="no cards", facet_status=[], key_points=[], conflicts=[],
                          missing=[f["need"] for f in plan["facets"]], followup_queries=plan["queries"][:4])
         try:
-            emap = await self.evidence_map(qid, question, plan, cards) if cards else empty_map
+            emap = await self.evidence_map(qid, question, plan, cards, **source_args) if cards else empty_map
         except Exception as e:  # never lose the question to one failed synthesis call
             emap = dict(empty_map, notes=f"map failed: {str(e)[:120]}", followup_queries=[])
             tr["map_failed"] = True
@@ -842,12 +874,13 @@ class Pipeline:
             tr["followup"] = dict(queries=emap["followup_queries"], missing=emap["missing"],
                                   reads=[dict(key=pk["key"], fulltext=pk["fulltext"], out=r) for pk, (r, _) in zip(packets2, reads2)])
             packets += packets2
+            packets_by_key.update((pk["key"], pk) for pk in packets2)
             mark("followup_read", t)
             if new_cards:
                 cards += new_cards
                 t = time.time()
                 try:
-                    emap = await self.evidence_map(qid, question, plan, cards)
+                    emap = await self.evidence_map(qid, question, plan, cards, **source_args)
                 except Exception:
                     tr["map2_failed"] = True
                 mark("map2", t)
@@ -882,7 +915,7 @@ class Pipeline:
         tr["map"] = emap
         t = time.time()
         try:
-            draft, write_raw = await self.write(qid, question, plan, emap, cards) if cards else ([], None)
+            draft, write_raw = await self.write(qid, question, plan, emap, cards, **source_args) if cards else ([], None)
         except Exception as e:
             draft, write_raw = [], {"error": str(e)[:200]}
             tr["write_failed"] = True
@@ -890,12 +923,11 @@ class Pipeline:
         tr["draft"] = draft
         tr["write_raw"] = write_raw
         cards_by_id = {c["id"]: c for c in cards}
-        packets_by_key = {pk["key"]: pk for pk in packets}
         final = draft
         if self.fast and draft:
             t = time.time()
             tr["verify"], final = await self.fast.verify_batch(
-                self.llm, qid, plan, draft, cards_by_id, packets_by_key
+                self.llm, qid, plan, draft, cards_by_id, packets_by_key, witness=self.witness
             )
             mark("verify", t)
         elif self.cfg["verify"] and draft:
@@ -1067,7 +1099,7 @@ def to_submission(tr, team_id="medharness", submission_id="v2", identity_units=T
             n = refnum.setdefault(key, str(len(refnum) + 1))
             used_units.setdefault(key, set()).update(c["evidence"] + c["context"])
             used_units[key].update((s.get("extra_units") or {}).get(key, []))
-            if identity_units and key in packets:
+            if identity_units and key in packets and not tr.get("cfg", {}).get("study_witness"):
                 extra = _identity_units(s["text"], c, packets[key], used_units[key], entities)
                 if extra:
                     used_units[key].update(extra)
