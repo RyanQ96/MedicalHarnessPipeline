@@ -910,6 +910,29 @@ def _identity_unit(units, part, tok, label=""):
     return None
 
 
+def _anchor_depth_plan(emap, cards, k=3, per=3, cap=10):
+    """Broad questions: official-style answers report several specific findings of a few key papers. Add, for each of
+    the map's first k anchor papers, up to `per` of its question-linked cards that no key point cites yet, as their own
+    key points (the map's key points stay first; total capped). Returns (emap, added card ids)."""
+    kps = list(emap.get("key_points", []))
+    cited = {c for kp in kps for c in kp.get("cards", [])}
+    by_paper = {}
+    for c in cards:
+        by_paper.setdefault(c["id"].split(".")[0], []).append(c)
+    anchors = [a.get("paper") for a in emap.get("anchor_papers", []) if a.get("paper") in by_paper][:k]
+    added = []
+    for p in anchors:
+        n = 0
+        for c in sorted(by_paper[p], key=lambda c: int(c["id"].split(".F")[1]) if ".F" in c["id"] else 0):
+            if len(kps) >= cap or n >= per:
+                break
+            if c["id"] in cited or not c.get("facets") or c.get("direction") == "background":
+                continue
+            kps.append(dict(point=c["claim"], kind="finding", cards=[c["id"]], source="anchor_depth"))
+            cited.add(c["id"]); added.append(c["id"]); n += 1
+    return dict(emap, key_points=kps), added
+
+
 def is_broad_question(question):
     """Official question form: one sentence (the official samples are all single questions; project questions with
     explicit multi-part asks have 2-4 sentences)."""
@@ -1066,7 +1089,13 @@ class Pipeline:
                         reviews += level(i) < 0
                         chosen.append(i)
                         pos[k] += 1
-        for i in sorted(range(len(cands)), key=lambda i: -(q_scores[i] + (0.75 * level(i) if q_scores[i] >= top_q - 2.0 else 0.0))):
+        # broad (single-sentence) questions: official references are mostly PMC open-access papers with full text in the
+        # whitelist (9 of 11 in-corpus official references), and full text carries the specific findings such answers
+        # use; cfg ft_prior adds that preference to the fill score (off by default)
+        ft = self.cfg.get("ft_prior", 0.0) if is_broad_question(question) else 0.0
+        has_ft = [bool(ft) and self.ret.has_fulltext(cands[i][2].get("pmcid")) for i in range(len(cands))]
+        for i in sorted(range(len(cands)), key=lambda i: -(q_scores[i] + (0.75 * level(i) if q_scores[i] >= top_q - 2.0 else 0.0)
+                                                            + (ft if has_ft[i] else 0.0))):
             if len(chosen) >= n_read:
                 break
             if i in chosen:
@@ -1266,6 +1295,9 @@ class Pipeline:
         emap["key_points"] = [kp for kp in emap.get("key_points", []) if kp["cards"]]
         for cf in emap.get("conflicts", []):
             cf["cards"] = [c for c in cf["cards"] if c in valid]
+        if self.cfg.get("anchor_plan") and is_broad_question(question) and emap.get("key_points"):
+            emap, added = _anchor_depth_plan(emap, cards, k=self.cfg.get("anchor_k", 3), per=self.cfg.get("anchor_per", 3))
+            tr["anchor_plan_added"] = added
         tr["map"] = emap
         t = time.time()
         try:

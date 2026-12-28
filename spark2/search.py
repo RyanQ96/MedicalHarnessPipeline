@@ -55,6 +55,15 @@ class Retriever:
     def get_pubmed(self, pmid):
         return self.pubmed.get("pmid", str(pmid))
 
+    def has_fulltext(self, pmcid):
+        """True when the article's full text is in the PMC whitelist index (cached)."""
+        if not pmcid or not self.pmc:
+            return False
+        cache = self.__dict__.setdefault("_ft_cache", {})
+        if pmcid not in cache:
+            cache[pmcid] = self.pmc.get("pmcid", pmcid) is not None
+        return cache[pmcid]
+
     def get_pubmed_by_pmcid(self, pmcid):
         return self.pubmed.get("pmcid", pmcid)
 

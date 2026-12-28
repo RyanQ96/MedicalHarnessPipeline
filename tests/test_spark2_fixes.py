@@ -567,6 +567,17 @@ class BroadModeTests(unittest.TestCase):
         self.assertIn("related findings of the same paper may share a sentence", PR.WRITE_SYSTEM_BROAD)
 
 
+class AnchorDepthPlanTests(unittest.TestCase):
+    def test_adds_uncited_question_linked_cards_of_anchors_only(self):
+        cards = [dict(id="P1.F1", claim="a1", facets=["f1"]), dict(id="P1.F2", claim="a2", facets=["f1"]),
+                 dict(id="P1.F3", claim="a3", facets=[]), dict(id="P2.F1", claim="b1", facets=["f2"]),
+                 dict(id="P3.F1", claim="c1", facets=["f1"])]
+        emap = dict(anchor_papers=[dict(paper="P1"), dict(paper="P2")], key_points=[dict(point="x", kind="finding", cards=["P1.F1", "P3.F1"])])
+        out, added = P._anchor_depth_plan(emap, cards, k=3, per=3)
+        self.assertEqual(added, ["P1.F2", "P2.F1"])
+        self.assertEqual([kp["cards"] for kp in out["key_points"]], [["P1.F1", "P3.F1"], ["P1.F2"], ["P2.F1"]])
+
+
 class V21jQuestionNameTests(unittest.TestCase):
     Q = "compare the zuma 7 and belinda trials of second line car t cell therapy"
 
