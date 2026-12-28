@@ -183,6 +183,43 @@ def report(label, pooled):
             )
 
 
+def check_paths(pooled):
+    obj = decode(read(HERE / "paths.json"))
+    require(
+        obj["aggregate_sha256"] == sha(read(HERE / "aggregate.json")),
+        "different pooled inputs",
+    )
+    require(set(obj["counts"]) == {"e1", "ir1", "judge3"}, "missing path audit")
+    for method, d in obj["counts"].items():
+        counts = pooled["counts"][method]
+        require(all(type(x) is int and x >= 0 for x in d.values()), "bad path count")
+        n = d["variants"]
+        require(
+            n == counts["variants"] and d["targets"] == counts["R.bits"],
+            "wrong path totals",
+        )
+        require(
+            d["same_groups"] <= d["targets"]
+            and n - d["R"] <= d["targets"] - d["same_groups"],
+            "inconsistent groups",
+        )
+        require(
+            all(d["identical"] <= d[k] <= n for k in "PRECX"),
+            "inconsistent path agreement",
+        )
+        require(d["missing"] == counts["R.TN"] + counts["R.FN"], "wrong missing proofs")
+        require(
+            sum(d[k] for k in ("alternatives", "joint", "single", "missing"))
+            == 2 * d["targets"],
+            "proof count",
+        )
+        require(
+            d["multi_source_claims"] <= counts["E.TP"] + counts["E.FP"],
+            "wrong multisource count",
+        )
+    return obj["counts"]
+
+
 def main():
     sections = load()
     for name in SOURCES:
@@ -190,6 +227,15 @@ def main():
     pooled = combine(sections)
     report("combined", pooled)
     print("Shadow gate (clear / tie / blocked dimensions)", gate(pooled))
+    print(
+        "Exploratory structural agreement (variants, targets with identical R groups)"
+    )
+    for name, d in check_paths(pooled).items():
+        print(
+            name,
+            ratio(d["identical"], d["variants"]),
+            ratio(d["same_groups"], d["targets"]),
+        )
 
 
 if __name__ == "__main__":
