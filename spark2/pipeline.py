@@ -586,6 +586,8 @@ class Pipeline:
                 raise ValueError("anchored_synthesis requires bound_throughput, outcome_relations, relation_context and label_check")
             from . import anchored
             self.anchored = anchored
+        if self.cfg.get("secondary_scope") and not self.anchored:
+            raise ValueError("secondary_scope requires anchored_synthesis")
         self.instructions = self.anchored or self.fast
 
     # ---------------------------------------------------------------- stages
@@ -1042,6 +1044,11 @@ class Pipeline:
             t = time.time()
             await refine(tr, self.llm)
             mark("outcome_relations", t)
+        if self.cfg.get("secondary_scope"):
+            from . import scope
+            t = time.time()
+            await scope.refine(tr, self.llm)
+            mark("secondary_scope", t)
         tr["timings"]["total"] = round(time.time() - t0, 2)
         return tr
 

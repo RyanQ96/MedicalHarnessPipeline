@@ -159,6 +159,33 @@ class TestCandidate(unittest.TestCase):
         self.assertEqual([s['text'] for s in tr['final']], [FIRST, SECOND])
         self.assertNotIn('parallel filtration', str(pipeline.to_submission(tr)['references']))
 
+    def test_optional_scope_runs_only_after_relation_export(self):
+        class Recap(Script):
+            async def chat(self, messages, **kw):
+                tag = kw['tag']
+                if tag.startswith('scope_'):
+                    self.calls.append((tag, messages, kw))
+                    if tag == 'scope_propose':
+                        return dict(action='remove', index=3, alternative=4, old='', new='', unit='')
+                    return dict.fromkeys(kw['schema']['required'], 'pass')
+                reply = await super().chat(messages, **kw)
+                if tag == 'map':
+                    reply['key_points'].append(dict(kind='finding', point='Recap', cards=['P2.F1']))
+                return reply
+
+        with self.assertRaises(ValueError):
+            pipeline.Pipeline(None, None, None, dict(secondary_scope=True))
+        client = Recap()
+        pipe = pipeline.Pipeline(client, Retrieval(), Retrieval(), dict(FLAGS, secondary_scope=True))
+        tr = asyncio.run(pipe.run('example', QUESTION))
+        self.assertEqual([tag for tag, _, _ in client.calls[-4:]],
+                         ['relation_whole', 'scope_propose', 'scope_local', 'scope_whole'])
+        self.assertEqual(tr['scope_audit']['state'], 'accept')
+        self.assertIn('secondary_scope', tr['timings'])
+        obj = pipeline.to_submission(tr)
+        self.assertEqual([s['text'] for s in tr['final']], [FIRST, SECOND, CONTRAST])
+        self.assertNotIn('Review', obj['response_str'])
+
     def test_runner_persists_failure_without_reusing_trace(self):
         with TemporaryDirectory(dir='.') as tmp:
             out = Path(tmp)
