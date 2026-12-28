@@ -601,6 +601,12 @@ class Pipeline:
                 raise ValueError("result_focus requires analysis_roles")
             from . import result_focus
             self.focus = result_focus
+        self.focus_writer = self.focus
+        if self.cfg.get("paragraph_writer"):
+            if not self.focus:
+                raise ValueError("paragraph_writer requires result_focus")
+            from . import paragraph_writer
+            self.focus_writer = paragraph_writer
         self.instructions = self.roles or self.anchored or self.fast
         self.render_cards = self.roles.render if self.roles else _cards_by_paper
 
@@ -812,9 +818,9 @@ class Pipeline:
             used += cf["cards"]
         ids = {c["id"] for c in cards}
         keep = [c for c in cards if c["id"] in set(used)] or cards
-        if self.focus:
-            system = self.focus.WRITE_INSTRUCTION
-            plan_txt, schema = self.focus.writer_plan(emap)
+        if self.focus_writer:
+            system = self.focus_writer.WRITE_INSTRUCTION
+            plan_txt, schema = self.focus_writer.writer_plan(emap)
             plan_block = f"Answer plan:\n{plan_txt}"
         else:
             system = self.instructions.WRITE_INSTRUCTION if self.fast else P.WRITE_SYSTEM
@@ -832,7 +838,7 @@ class Pipeline:
         out = await self.llm.chat(msgs, schema=schema, max_tokens=6000 if self.cfg["think_write"] else 2500,
                                   think=self.cfg["think_write"], tag="write", qid=qid)
         sents = []
-        for s in (self.focus.writer_rows(out, emap) if self.focus else out["sentences"]):
+        for s in (self.focus_writer.writer_rows(out, emap) if self.focus_writer else out["sentences"]):
             cs = [c for c in dict.fromkeys(s.get("cards", [])) if c in ids]
             text = CARD_MARK.sub("", s.get("text", "")).strip()
             if self.anchored and set(cs) != set(s["cards"]):
