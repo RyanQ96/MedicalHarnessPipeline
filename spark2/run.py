@@ -48,7 +48,7 @@ async def main_async(a):
     from medharness import pilot
 
     from .llm import LLM, usage_summary
-    from .pipeline import Pipeline, to_submission
+    from .pipeline import FailedSynthesis, Pipeline, to_submission
     from .search import Reranker, Retriever
 
     out = Path(a.out)
@@ -67,12 +67,14 @@ async def main_async(a):
     async def one(qid, q):
         async with sem:
             t = time.time()
+            tr = None
+            path = out / "traces" / f"{qid}.json"
             try:
                 tr = await pipe.run(qid, q)
                 tr["usage"] = usage_summary(llm.ledger, qid)
                 tr["started_at"], tr["finished_at"] = t, time.time()
                 row = to_submission(tr, submission_id=a.submission_id)
-                (out / "traces" / f"{qid}.json").write_text(json.dumps(tr, ensure_ascii=False, indent=1))
+                path.write_text(json.dumps(tr, ensure_ascii=False, indent=1))
                 rows[qid], traces[qid] = row, tr
                 print(f"[done] {qid} {time.time() - t:.1f}s sentences={len(tr['final'])} refs={len(row['references'])} "
                       f"calls={tr['usage']['calls']} in={tr['usage']['prompt_tokens']} out={tr['usage']['completion_tokens']}",
@@ -80,6 +82,14 @@ async def main_async(a):
             except Exception as e:
                 import traceback
                 failures[qid] = f"{type(e).__name__}: {e}"
+                if pipe.anchored:
+                    failed = e.trace if isinstance(e, FailedSynthesis) else tr
+                    if failed is None:
+                        failed = dict(qid=qid, question=q, cfg=pipe.cfg)
+                    failed.setdefault("failure", failures[qid])
+                    failed.update(final=[], usage=usage_summary(llm.ledger, qid),
+                                  started_at=t, finished_at=time.time())
+                    path.write_text(json.dumps(failed, ensure_ascii=False, indent=1))
                 traceback.print_exc()
                 print(f"[fail] {qid}: {e}", flush=True)
 

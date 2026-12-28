@@ -100,9 +100,10 @@ def material(sent, cards, packets, entities):
     return text, added, not _hard_reject(unsupported_numbers(sent['text'], text))
 
 
-async def verify_batch(llm, qid, plan, draft, cards, packets):
+async def verify_batch(llm, qid, plan, draft, cards, packets, *, policy=None):
     from .pipeline import META, _revision_ok, _same_text, unsupported_numbers, _hard_reject
     entities = [e['entity'] for e in plan.get('entity_expansions', []) if e.get('named_study')]
+    check = policy.CHECK_INSTRUCTION if policy else CHECK_INSTRUCTION
     # Identical assertions and citations may share a check. Failed checks are never retried.
     pending = {}
     async def ask(system, payload, schema, limit, tag):
@@ -119,7 +120,7 @@ async def verify_batch(llm, qid, plan, draft, cards, packets):
             return f'Statement: {line}\n\nCited sources:\n{ev}'
         record = dict(verdict='error', revised='', problems='', extra_units=extra)
         try:
-            vote = await ask(CHECK_INSTRUCTION, message(text), CHECK, 256, 'verify')
+            vote = await ask(check, message(text), CHECK, 256, 'verify')
             record['axes'] = vote
             bad = _issues(vote)
             if not ok and 'numbers' not in bad:
@@ -128,14 +129,21 @@ async def verify_batch(llm, qid, plan, draft, cards, packets):
                 record['verdict'] = 'supported'
                 return record, dict(sent, extra_units=extra, verify_action='keep')
             record.update(verdict='unsupported', problems=','.join(bad))
-            correction = await ask(REPAIR_INSTRUCTION, message(text) + '\nIssues: ' + record['problems'],
-                                   REPAIR, 1024, 'repair')
-            rev = correction['revised'].strip()
+            payload = message(text) + '\nIssues: ' + record['problems']
+            if policy:
+                if not policy.repairable(sent, bad):
+                    return record, None
+                edit = await ask(policy.REPAIR_INSTRUCTION, payload, policy.REPAIR, 256, 'repair')
+                record['edit'] = edit
+                rev = policy.patch(text, edit)
+            else:
+                correction = await ask(REPAIR_INSTRUCTION, payload, REPAIR, 1024, 'repair')
+                rev = correction['revised'].strip()
             record['revised'] = rev
             if (not rev or _same_text(rev, text) or META.search(rev) or not _revision_ok(text, rev, ev)
                     or _hard_reject(unsupported_numbers(rev, ev))):
                 return record, None
-            recheck = await ask(CHECK_INSTRUCTION, message(rev), CHECK, 256, 'verify')
+            recheck = await ask(check, message(rev), CHECK, 256, 'verify')
             record['recheck'] = recheck
             if _issues(recheck):
                 return record, None
