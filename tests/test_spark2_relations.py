@@ -33,7 +33,8 @@ class Client:
 
 
 def proposal(at=0, ids=('P1.F1','P2.F1'), text='Both studies favored active treatment for recovery.'):
-    return dict(replace=at, sentences=[dict(text=text, cards=list(ids))])
+    return dict(replace=at, outcomes=[dict(endpoint='recovery', aspect='direction', comparison='consistent',
+                                          coverage='misdirected' if at else 'missing', text=text, cards=list(ids))])
 
 
 class TestRelations(unittest.TestCase):
@@ -75,13 +76,40 @@ class TestRelations(unittest.TestCase):
 
     def test_two_sentences_one_unsafe_rolls_back(self):
         p = proposal()
-        p['sentences'].append(dict(text='There was no effect on toxicity.', cards=['P1.F1','P2.F1']))
+        p['outcomes'].append(dict(p['outcomes'][0], endpoint='toxicity', text='There was no effect on toxicity.'))
         data, client = self.probe([p, self.local, dict(self.local, outcomes='fail')])
         self.assertEqual(data['relation_audit']['state'], 'reject_local')
         self.assertEqual(len(client.calls), 3)
 
+    def test_safe_append_only_missing_outcome(self):
+        p = proposal()
+        p['outcomes'].append(dict(p['outcomes'][0], endpoint='death', coverage='insufficient', text=''))
+        data, client = self.probe([p, self.local, self.whole])
+        self.assertEqual(data['relation_audit']['state'], 'accept')
+        self.assertEqual(len(client.calls), 3)
+
+    def test_deny_unsupported_edits(self):
+        for p in [dict(proposal(), replace=1), proposal(text='Both agreed [P2.F1].'),
+                  proposal(text='Both agreed [1].'), proposal(text='From P1.F1 and P2.F1, both agreed.')]:
+            data, _ = self.probe([p])
+            self.assertEqual(data['relation_audit']['state'], 'reject_structure')
+
+    def test_preserve_original_units(self):
+        data = case()
+        old = dict(data['cards'][0], id='P1.F2', evidence=['S2'])
+        data['cards'].append(old)
+        data['final'].append(dict(text='Rates varied across the studies.', cards=['P1.F2','P2.F1']))
+        frozen = deepcopy(data['final'])
+        client = Client([proposal(at=3)])
+        asyncio.run(r.refine(data, client))
+        self.assertEqual(data['relation_audit']['error'], 'would_lose_witness')
+        self.assertEqual(data['final'], frozen)
+        self.assertEqual(len(client.calls), 1)
+
     def test_no_content_requests(self):
-        data, _ = self.probe([dict(replace=0, sentences=[])])
+        p = proposal(text='')
+        p['outcomes'][0]['coverage'] = 'covered'
+        data, _ = self.probe([p])
         self.assertEqual(data['relation_audit']['state'], 'keep')
         data = case();data['question'] = 'What were the rates?'
         client = Client([])
