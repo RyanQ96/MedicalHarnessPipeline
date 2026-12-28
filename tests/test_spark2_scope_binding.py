@@ -64,6 +64,19 @@ class TestScopeBinding(unittest.TestCase):
             self.run_case(model, 'reject_local')
             self.assertNotIn('scope_whole', model.requests)
 
+    def test_repeated_result_scope_is_not_a_second_analysis(self):
+        t = fixture(result='In the sensor subset, the express route reduced arrival delay by 8% versus control.')
+        t['cfg'].update(scope_binding=True, scope_bridge=True)
+        model = Gate()
+        asyncio.run(scope.refine(t, model))
+        self.assertEqual(t['scope_audit']['state'], 'accept')
+        self.assertEqual(model.requests['scope_local']['old_lead'], 'Within NORTH')
+        self.assertNotIn('finding', model.requests['scope_local'])
+        t = fixture(result='In the other subset, the express route reduced arrival delay by 8% versus control.')
+        t['cfg'].update(scope_binding=True, scope_bridge=True)
+        asyncio.run(scope.refine(t, Gate()))
+        self.assertEqual(t['scope_audit']['state'], 'keep')
+
     def test_whole_veto_discards_extra_units_too(self):
         self.run_case(Gate(veto=True), 'reject_whole')
 

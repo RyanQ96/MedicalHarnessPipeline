@@ -123,6 +123,12 @@ def _subset_candidate(rows, routed, statements):
             m = pattern.match(line)
             if m:
                 candidates.append((key, m.group(1), line[m.end():]))
+        if len(candidates) > 1 and len({v[1].casefold() for v in candidates}) == 1:
+            # A result may restate the same subset in its opening clause.
+            # Do not treat that repetition as a competing population.
+            candidates = [v for v in candidates if re.search(
+                r'\b(?:analys\w*|analyz\w*|estimat\w*|examin\w*|evaluat\w*|'
+                r'investigat\w*|compar\w*|assess\w*|measur\w*)\b', v[2], re.I)]
         if len(candidates) != 1:
             continue
         key, phrase, predicate = candidates[0]
