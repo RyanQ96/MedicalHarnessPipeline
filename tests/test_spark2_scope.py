@@ -95,6 +95,22 @@ class TestScope(unittest.TestCase):
         asyncio.run(scope.refine(tr, Script(REMOVE)))
         self.assertEqual(tr['scope_audit']['state'], 'accept')
 
+    def test_qualify_keeps_report_and_requires_same_source(self):
+        tr = trace(BROAD, 'Secondary analysis')
+        tr['final'][0]['text'] = 'Within NORTH, North reduced delay by 8% versus control.'
+        tr['packets'][0]['units'][1]['text'] = 'In the sensor subset, we evaluated the response.'
+        op = dict(EDIT, action='qualify', old='Within NORTH', new='sensor subset')
+        answer, _ = self.apply(deepcopy(tr), op)
+        self.assertIn('Within NORTH (sensor subset), North reduced delay by 8% versus control.',
+                      answer['sentences'][0]['sentence1']['text'])
+        self.apply(deepcopy(tr), op, 'scope', 'reject_local')
+        self.apply(deepcopy(tr), op, 'preservation', 'reject_whole')
+        for proposal in [dict(op, new='adult subset'), dict(op, unit='2:s2'),
+                         dict(op, old='North'), dict(op, new='8% subgroup')]:
+            self.apply(deepcopy(tr), proposal, state='error')
+        tr['final'][0]['cards'].append('b')
+        self.apply(tr, op, state='error')
+
     def test_local_and_whole_veto_both_operations(self):
         for op, text in [(EDIT, BROAD), (REMOVE, RECAP)]:
             for axis, state in [('arms', 'reject_local'), ('requested_coverage', 'reject_whole'),

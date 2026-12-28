@@ -21,11 +21,14 @@ PROPOSE = RULES + """
 Inspect the routed sentences in context, including mixed citations. Routing can be wrong. Choose
 one clear secondary-report defect or keep if uncertain. Prefer narrow: replace one short unique
 scope phrase (old) with a verbatim qualifier (new) from one linked unit of that sentence, giving
-its unit key. Change only population, analysis set or attribution scope. Never change studies, arms,
+its unit key. If the trial is named in a short opening clause and a subgroup qualifier was omitted,
+choose qualify: set old to the opening clause before the first comma, new to a literal subgroup
+noun phrase (no leading preposition), and unit to its sentence-specific source unit key. The trial
+attribution is retained and new appears in parentheses. Never change studies, arms,
 values, conclusions or primary clauses. Only remove a wholly ancillary, misleading or redundant
 recap if another retained sentence independently answers the question and covers every requested
 finding in it. Give that alternative's original index. Never remove a unique or mixed core result.
-Use index 0 for keep, alternative 0 unless removing, and empty old/new/unit unless narrowing."""
+Use index 0 for keep, alternative 0 unless removing, and empty old/new/unit unless narrowing or qualifying."""
 LOCAL = RULES + """
 Check this change independently. Pass only if the original has a real scope or ancillary defect.
 Verify the entire replacement (for removal, the retained alternative) against its OWN units,
@@ -47,7 +50,7 @@ WHOLE_AXES = ('improvement', 'preservation', 'requested_coverage', 'no_unique_lo
               'agreement', 'source_binding')
 SPAN = dict(type='string', maxLength=80)
 INDEX = dict(type='integer', minimum=0, maximum=14)
-PROPOSAL = _object(dict(action=dict(type='string', enum=['keep', 'narrow', 'remove']),
+PROPOSAL = _object(dict(action=dict(type='string', enum=['keep', 'narrow', 'qualify', 'remove']),
                         index=INDEX, alternative=INDEX, old=SPAN, new=SPAN, unit=SPAN))
 
 
@@ -66,6 +69,19 @@ def _route(row, sources, cards, packets):
 def _narrow(text, edit, sources):
     old, new = edit['old'], edit['new']
     witness = next((s['units'][edit['unit']] for s in sources if edit['unit'] in s['units']), '')
+    if edit['action'] == 'qualify':
+        lead, sep, rest = text.partition(', ')
+        # The omitted phrase is not a substitute for the report label. Preserve
+        # every original token and permit a single source-bound population NP.
+        if (len(sources) != 1 or not sep or old != lead or not rest or not 1 < len(old.split()) <= 8
+                or not re.match(r'^(?:In|Within|Among|For)\s', lead)
+                or not re.fullmatch(r'[A-Za-z][A-Za-z -]{2,70}', new)
+                or not re.search(r'\b(?:subgroup|subset|subpopulation|subcohort)\b', new, re.I)
+                or re.search(r'^(?:in|within|among|for)\b|\b(?:all|entire|not|except|versus|or)\b', new, re.I)
+                or not re.search(r'(?<!\w)' + re.escape(new) + r'(?!\w)', witness)
+                or new.lower() in text.lower() or new != new.strip() or len(new.split()) < 2):
+            raise ValueError('unsafe or unwitnessed scope qualifier')
+        return f'{lead} ({new}), {rest}'
     changed = anchored.patch(text, edit)
     # Permit expansion of an existing phrase or replacement of generic scope words.
     generic = {'in', 'among', 'of', 'all', 'the', 'entire', 'overall', 'randomized', 'randomised', 'population',
@@ -120,7 +136,7 @@ async def refine(tr, llm):
             raise ValueError('bad target')
         target = rows[i-1]
         after = rows.copy()
-        if action == 'narrow' and alt == 0:
+        if action in ('narrow', 'qualify') and alt == 0:
             text = _narrow(target['text'], proposal, statements[i]['sources'])
             after[i-1] = dict(target, text=text, verify_action='scope_narrow')
             replacement = dict(statements[i], text=text)
