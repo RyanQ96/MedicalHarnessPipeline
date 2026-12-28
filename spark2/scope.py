@@ -214,6 +214,10 @@ async def refine(tr, llm):
         else:
             raise ValueError('invalid operation or missing alternative')
         audit.update(original=target, candidate=None if alt else after[i-1])
+        if 'subset_candidate' in audit and tr['cfg'].get('scope_binding'):
+            from . import scope_binding
+            await scope_binding.verify(llm, tr, audit, proposal, after, cards, packets, _submission)
+            return
         before, proposed = _submission(tr, rows), _submission(tr, after)
         local = dict(question=question, action=action, original=statements[i], replacement=replacement)
         extra = SUBSET_CHECK if 'subset_candidate' in audit else ''
