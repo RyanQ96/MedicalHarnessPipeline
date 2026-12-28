@@ -185,6 +185,9 @@ _BROAD_WRITE = [
      "If the question is open-ended, write 4-7 information-dense sentences (about 120-220 words): related findings of the same paper may share one sentence (for example a list of subtypes with their markers, or the steps of one mechanism); keep every specific entity, marker, gene, number and mechanism step of the cited cards."),
     ("- One result per sentence, stated like a reference fact:",
      "- One result per sentence (in open-ended answers, related findings of the same paper may share a sentence), stated like a reference fact:"),
+    # official-style answers carry each result's specifics; the narrow-question rule below would drop them
+    ("Do not add outcomes, subgroups, p-values or sample sizes the question does not ask for.",
+     "Keep the key specifics each cited card states for its result (effect sizes, percentages, counts, named genes, residues, markers, cell types, loci); do not add subgroups or analyses the cards do not tie to the question."),
 ]
 MAP_SYSTEM_BROAD = _replaced(MAP_SYSTEM, _BROAD_MAP)
 WRITE_SYSTEM_BROAD = _replaced(WRITE_SYSTEM, _BROAD_WRITE)
