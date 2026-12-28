@@ -143,7 +143,7 @@ def verify(llm, text, excerpts, *, normalize_age=True, percent_decimal=False):
     except (OSError, RuntimeError, ValueError, KeyError, IndexError, TypeError):
         return unavailable, None
     if isinstance(usage, dict):
-        usage = {k: usage[k] for k in ("model", "prompt", "completion", "seconds", "finish", "error") if k in usage}
+        usage = {k: usage[k] for k in ("model", "prompt", "completion", "seconds", "finish", "error", "ticket") if k in usage}
     else:
         usage = None
     if ((usage or {}).get("finish") == "length" or not isinstance(out, dict)

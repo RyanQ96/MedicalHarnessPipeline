@@ -545,7 +545,7 @@ class Harness:
     def initial(self, qid, question, plan=None):
         return self.from_draft(self.draft(qid, question, plan))
 
-    def run(self, qid, question, plan=None, *, shared_write=None):
+    def run(self, qid, question, plan=None, *, shared_write=None, writer_backend=None):
         binding = self.cfg.get("condition_graph")
         early = self.cfg.get("question_graph")
         if binding and early:
@@ -578,7 +578,10 @@ class Harness:
             shadow(state)
         if self.cfg.get('full_writer', {}).get('enabled') is True:
             from .full_writer import deliver
-            deliver(self, state, shared_write=shared_write)
+            if writer_backend is None:
+                deliver(self, state, shared_write=shared_write)
+            else:
+                deliver(self, state, shared_write=shared_write, backend=writer_backend)
         return state
 
     def finish_initial(self, s, acquired):

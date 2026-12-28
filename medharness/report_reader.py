@@ -183,6 +183,11 @@ def inspect_report(h, verifier, question, lines, year=None):
     items = out.get("findings", [])
     events.append(dict(stage="report_read", key=lines[0]["key"], seconds=round(time.time()-start, 3),
                        sources=[sp["id"] for sp in lines], usage=usage, error=error))
+    # B0.2 maps every admitted report from these same lines, regardless of
+    # which proposals pass. Overlap that independent read with verification.
+    maps = getattr(h, "study_maps", None)
+    if maps is not None:
+        maps.submit(lines)
     if error or not isinstance(items, list):
         return events
     for item in items[:5]:

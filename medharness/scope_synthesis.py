@@ -148,7 +148,8 @@ def _read_extra(h, s, papers):
     if not new:
         return
     # A replay needs no index or encoder. Use the same abstract splitter as a full harness.
-    reader = SimpleNamespace(cfg=h.cfg, llm=h.llm, spans_of=lambda doc: Harness.spans_of(h, doc))
+    reader = SimpleNamespace(cfg=h.cfg, llm=h.llm, spans_of=lambda doc: Harness.spans_of(h, doc),
+                             study_maps=getattr(h, "study_maps", None))
     cache = report_reader.read(reader, s, new)
     batches = []
     for lines, events in cache.values():
@@ -156,7 +157,7 @@ def _read_extra(h, s, papers):
         s.events.extend(events)
         batches.append(lines)
     with ThreadPoolExecutor(3) as pool:
-        s.events.extend(pool.map(lambda lines: study_binding.map_report(h.llm, lines), batches))
+        s.events.extend(study_binding.map_reports(h, pool, batches))
 
 
 def _call(s, llm, stage, system, data, schema, limit):
@@ -481,5 +482,9 @@ def finish(h, s, shared, view):
 
 def update(h, state, view="G"):
     """Opt-in stage after a W11 run. The independent experiment shares prepare() across arms."""
-    finish(h, state, prepare(h, state), view)
+    shared = prepare(h, state)
+    checkpoint = getattr(h, "scope_checkpoint", None)
+    if checkpoint is not None:
+        checkpoint(state, shared, view)
+    finish(h, state, shared, view)
     return state

@@ -240,12 +240,20 @@ def supplement(h, s):
     combine(h, s, events, "supplement")
 
 
+def map_reports(h, pool, batches):
+    """Always consume in report order, before assigning candidate addresses."""
+    maps = getattr(h, "study_maps", None)
+    if maps is not None:
+        return map(maps.take, batches)
+    return pool.map(lambda lines: map_report(h.llm, lines), batches)
+
+
 def bind(h, s):
     cfg = h.cfg["study_binding"]
     reads = {e["key"]: [s.spans[i] for i in e["sources"]] for e in s.events if e["stage"] == "report_read"}
     verifier = LLM(**h.cfg["verifier"])
     with ThreadPoolExecutor(cfg["workers"]) as pool:
-        nodes = list(pool.map(lambda lines: map_report(h.llm, lines), reads.values()))
+        nodes = list(map_reports(h, pool, reads.values()))
         s.events.extend(nodes)
         options = {f"P{i}R{j}": (node, row) for i, node in enumerate(nodes, 1)
                    for j, row in enumerate(node["findings"], 1)}
