@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "note": "v2 local benchmark registry: every set used for v2 decisions, its role, strata and file hashes",
  "sets": {
   "dev34": {
@@ -81,6 +81,28 @@
     "v2_osdev_gold.jsonl": "f017005f7bf02c59728ec38a05122cd521f8f133e781fba309b6d37adbe9a722"
    },
    "sealed": "2026-12-28"
+  },
+  "osdev_c": {
+   "role": "official-style development set (prompt and rule iteration allowed; disjoint from OS25 by PMIDs and topics); calibrated variant (official answer length)",
+   "questions": "v2_osdev_questions.jsonl",
+   "gold": "v2_osdev_c_gold.jsonl",
+   "n": 28,
+   "nuggets": 184,
+   "sha256": {
+    "v2_osdev_c_gold.jsonl": "1c8b9de92a4d51b4522f6a8862b489213e6baa0ee4624df9acc36729c38a742e"
+   },
+   "calibrated_from": "v2_osdev_gold.jsonl"
+  },
+  "os25_c": {
+   "role": "sealed official-style evaluation (aggregate scores only; no prompt tuning on its items); calibrated variant (official answer length)",
+   "questions": "v2_os25_questions.jsonl",
+   "gold": "v2_os25_c_gold.jsonl",
+   "n": 25,
+   "nuggets": 166,
+   "sha256": {
+    "v2_os25_c_gold.jsonl": "1cce82f3375be2f99d242af7ada2ceb7ddbdea4171867e5411bcecbfa3f198c4"
+   },
+   "calibrated_from": "v2_os25_gold.jsonl"
   }
  }
 }
