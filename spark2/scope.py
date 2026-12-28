@@ -98,6 +98,66 @@ def _narrow(text, edit, sources):
     return changed
 
 
+def _subset_candidate(rows, routed, statements):
+    """Enumerate omitted governing analysis phrases, not generic subset mentions.
+
+    A search hit is a proposed edit only. A reviewer must bind the actual
+    endpoint and estimate to this precise analysis, not to the parent trial.
+    """
+    matches = []
+    pattern = re.compile(
+        r'^(?:In|Within|Among|For) (?:the )?([A-Za-z][A-Za-z -]{1,55} '
+        r'(?:subset|subgroup|subcohort|subpopulation)),\s+', re.I)
+    for i in routed:
+        s = statements[i]
+        text, blocks = s['text'], s['sources']
+        lead, sep, result = text.partition(', ')
+        if (len(blocks) != 1 or not sep or not result or not 1 < len(lead.split()) <= 8
+                or not re.match(r'^(?:In|Within|Among|For)\s', lead)
+                or rows[i-1].get('verify_action') == 'relation'
+                or re.search(r'\b(?:all|entire|overall|subgroup|subset|subpopulation|subcohort)\b', text, re.I)):
+            continue
+        units = blocks[0]['units']
+        candidates = []
+        for key, line in units.items():
+            m = pattern.match(line)
+            if m:
+                candidates.append((key, m.group(1), line[m.end():]))
+        if len(candidates) != 1:
+            continue
+        key, phrase, predicate = candidates[0]
+        descriptor = phrase.rsplit(' ', 1)[0]
+        if descriptor.lower() in text.lower():
+            continue
+        # Use the linguistic role and shared outcome vocabulary for routing;
+        # do not transfer the effect of an unrestricted primary population.
+        if not re.search(r'\b(?:analys\w*|analyz\w*|estimat\w*|examin\w*|evaluat\w*|'
+                         r'investigat\w*|compar\w*|assess\w*|measur\w*)\b', predicate, re.I):
+            continue
+        def terms(line):
+            return set(re.findall(r'\b[a-zA-Z]{4,}\b', line.lower())) - {
+                'with', 'from', 'within', 'versus', 'control', 'trial', 'across', 'that', 'were',
+                'these', 'patients', 'participants', 'between', 'groups', 'under', 'among'}
+        if len(terms(predicate) & terms(result)) < 2:
+            continue
+        edit = dict(action='qualify', index=i, alternative=0, old=lead, new=phrase, unit=key)
+        try:
+            _narrow(text, edit, blocks)
+        except ValueError:
+            continue
+        matches.append(edit)
+    return matches[0] if len(matches) == 1 else None
+
+
+SUBSET_CHECK = '''
+This candidate was retrieved by lexical overlap. Treat it as untrusted. Determine which
+analysis and outcome the numeric finding comes from. An introductory subgroup phrase does
+NOT govern another outcome, the whole trial, another time point or a different arm. Require
+a source method defining the analysis, a linked result and no evidence that the result
+instead describes the parent cohort. A different subgroup mentioned in the same paper is
+not enough. If either the endpoint or its governing population is ambiguous, reject.'''
+
+
 def _submission(tr, rows):
     # Materialize the real export on a scratch trace. Exclude IDs used only for bookkeeping.
     obj = to_submission(dict(tr, final=rows, export={}))
@@ -128,6 +188,11 @@ async def refine(tr, llm):
         audit['proposal'] = proposal
         if set(proposal) != set(PROPOSAL['required']):
             raise ValueError('bad proposal')
+        if proposal['action'] == 'keep' and tr.get('cfg', {}).get('subset_witness'):
+            candidate = _subset_candidate(rows, audit['routed'], statements)
+            if candidate:
+                audit['subset_candidate'] = candidate
+                proposal = candidate
         action, i, alt = proposal['action'], proposal['index'], proposal['alternative']
         if action == 'keep':
             audit['state'] = 'keep'
@@ -151,12 +216,13 @@ async def refine(tr, llm):
         audit.update(original=target, candidate=None if alt else after[i-1])
         before, proposed = _submission(tr, rows), _submission(tr, after)
         local = dict(question=question, action=action, original=statements[i], replacement=replacement)
-        vote = audit['local'] = await _check(llm, qid, 'scope_local', LOCAL, local, axes)
+        extra = SUBSET_CHECK if 'subset_candidate' in audit else ''
+        vote = audit['local'] = await _check(llm, qid, 'scope_local', LOCAL + extra, local, axes)
         if not _pass(vote, axes):
             audit['state'] = 'reject_local'
             return
         pair = dict(question=question, action=action, change_at=i, before=before, proposed=proposed)
-        vote = audit['whole'] = await _check(llm, qid, 'scope_whole', WHOLE, pair, WHOLE_AXES)
+        vote = audit['whole'] = await _check(llm, qid, 'scope_whole', WHOLE + extra, pair, WHOLE_AXES)
         if not _pass(vote, WHOLE_AXES):
             audit['state'] = 'reject_whole'
             return
