@@ -90,6 +90,29 @@ class Model:
 
 
 class WitnessTests(unittest.TestCase):
+    def test_compact_switch_leaves_each_generation_path_unchanged(self):
+        for t3 in (False, True):
+            upstream = []
+            for compact in (False, True):
+                response = read()
+                if not t3:
+                    response['study'].pop('role')
+                    response['study'].pop('witness')
+                verdict = vote(['ORBIT-7', '2019', 'novalorin'])
+                if compact or not t3:
+                    verdict.pop('names')
+                if compact:
+                    verdict['intervention'] = 'pass'
+                search = Search(papers()[:1])
+                model = Model(plan=[PLAN], read=[response], map=[mapping(['P1.F2'])],
+                              write=[dict(sentences=[dict(text=TEXT, cards=['P1.F2'])])], verify=[verdict])
+                cfg = dict(CFG, study_witness=t3, compact_verify=compact)
+                tr = asyncio.run(pipeline.Pipeline(model, search, search, cfg).run('mock', QUESTION))
+                self.assertEqual(tr['final'][0]['text'], TEXT)
+                self.assertEqual([c[0] for c in model.calls], ['plan', 'read', 'map', 'write', 'verify'])
+                upstream.append(model.calls[:-1])
+            self.assertEqual(upstream[0], upstream[1])
+
     def test_opt_in_only(self):
         self.assertFalse(pipeline.Pipeline(None, None, None).cfg['study_witness'])
         self.assertIsNone(pipeline.Pipeline(None, None, None, dict(bound_throughput=True)).witness)

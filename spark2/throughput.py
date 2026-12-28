@@ -101,11 +101,14 @@ def material(sent, cards, packets, entities, *, study_witness=False):
     return text, added, not _hard_reject(unsupported_numbers(sent['text'], text))
 
 
-async def verify_batch(llm, qid, plan, draft, cards, packets, *, witness=None):
+async def verify_batch(llm, qid, plan, draft, cards, packets, *, witness=None, compact_verify=False):
     from .pipeline import META, _revision_ok, _same_text, unsupported_numbers, _hard_reject
     entities = [e['entity'] for e in plan.get('entity_expansions', []) if e.get('named_study')]
-    check, schema = (witness.CHECK_INSTRUCTION, witness.CHECK) if witness else (CHECK_INSTRUCTION, CHECK)
-    repair = witness.REPAIR_INSTRUCTION if witness else REPAIR_INSTRUCTION
+    policy = witness
+    if compact_verify:
+        from . import compact as policy
+    check, schema = (policy.CHECK_INSTRUCTION, policy.CHECK) if policy else (CHECK_INSTRUCTION, CHECK)
+    repair = policy.REPAIR_INSTRUCTION if policy else REPAIR_INSTRUCTION
     # Identical assertions and citations may share a check. Failed checks are never retried.
     pending = {}
     async def ask(system, payload, schema, limit, tag):
@@ -116,11 +119,16 @@ async def verify_batch(llm, qid, plan, draft, cards, packets, *, witness=None):
                                                          max_tokens=limit, retries=1))
         return await pending[key]
     async def one(sent):
-        ev, extra, ok = material(sent, cards, packets, entities, study_witness=bool(witness))
+        try:
+            ev, extra, ok = material(sent, cards, packets, entities, study_witness=bool(witness))
+        except (KeyError, ValueError, TypeError) as error:
+            if not compact_verify:
+                raise
+            return dict(verdict='error', problems=str(error)[:180], revised='', extra_units={}), None
 
-        def issues(vote, line):
-            if witness:
-                return witness.issues(vote, line, sent, cards, packets, plan, extra)
+        def issues(vote, line, **kwargs):
+            if policy:
+                return policy.issues(vote, line, sent, cards, packets, plan, extra, **kwargs)
             return _issues(vote)
 
         text = sent['text']
@@ -144,9 +152,19 @@ async def verify_batch(llm, qid, plan, draft, cards, packets, *, witness=None):
             if (not rev or _same_text(rev, text) or META.search(rev) or not _revision_ok(text, rev, ev)
                     or _hard_reject(unsupported_numbers(rev, ev))):
                 return record, None
-            recheck = await ask(check, message(rev), schema, 256, 'verify')
+            if compact_verify:
+                if not policy.preserves(text, rev, bad, sent, cards, ev):
+                    record['repair_veto'] = 'loss of supported values or arm terms'
+                    return record, None
+                context = f"Original: {text}\nIssues: {record['problems']}\n\n"
+                recheck = await ask(policy.RECHECK_INSTRUCTION, context + message(rev), policy.RECHECK, 256, 'verify')
+            else:
+                recheck = await ask(check, message(rev), schema, 256, 'verify')
             record['recheck'] = recheck
-            if issues(recheck, rev):
+            objections = issues(recheck, rev, recheck=True) if compact_verify else issues(recheck, rev)
+            if objections:
+                if compact_verify:
+                    record['repair_veto'] = ','.join(objections)
                 return record, None
             record['verdict'] = 'partially_supported'
             return record, dict(sent, text=rev, revised_from=text, extra_units=extra, verify_action='revise')

@@ -48,18 +48,44 @@ async def main_async(a):
     from medharness import pilot
 
     from .llm import LLM, usage_summary
-    from .pipeline import Pipeline, to_submission
-    from .search import Reranker, Retriever
+    from .pipeline import Pipeline, UnsupportedDraft, to_submission
 
+    cfg = json.loads(a.cfg) if a.cfg else {}
+    compact = cfg.get("compact_verify", False)
+    qids = a.qids.split(",") if a.qids else None
+    frozen = {}
+    if a.frozen_traces:
+        if not compact or not cfg.get("bound_throughput"):
+            raise ValueError("--frozen-traces requires bound_throughput and compact_verify")
+        for path in a.frozen_traces:
+            source = json.loads(Path(path).read_text(encoding="utf-8"))
+            qid = source["qid"]
+            if qids and qid not in qids:
+                continue
+            if qid in frozen:
+                raise ValueError(f"duplicate frozen qid {qid}")
+            frozen[qid] = source
+        questions = [(key, tr["question"]) for key, tr in frozen.items()]
+    else:
+        questions = load_questions(a.questions, qids)
     out = Path(a.out)
+    if compact:
+        keys = {key for key, _ in questions}
+        if not keys or len(keys) != len(questions) or (qids and set(qids) != keys):
+            raise ValueError("empty, duplicate or missing question IDs")
+        if any(not isinstance(k, str) or not k or Path(k).name != k for k in keys):
+            raise ValueError("unsafe question ID")
+        if out.exists() and any(out.iterdir()):
+            raise ValueError("use a fresh output directory for compact verification")
     (out / "traces").mkdir(parents=True, exist_ok=True)
-    questions = load_questions(a.questions, a.qids.split(",") if a.qids else None)
     t_load = time.time()
-    retriever = Retriever(a.pubmed_index, a.pmc_index)
-    reranker = Reranker(a.reranker, device=a.rerank_device)
+    retriever = reranker = None
+    if not a.frozen_traces:
+        from .search import Reranker, Retriever
+        retriever = Retriever(a.pubmed_index, a.pmc_index)
+        reranker = Reranker(a.reranker, device=a.rerank_device)
     t_ready = time.time()
     llm = LLM(url=a.llm_url, max_inflight=a.max_inflight)
-    cfg = json.loads(a.cfg) if a.cfg else {}
     pipe = Pipeline(llm, retriever, reranker, cfg)
     sem = asyncio.Semaphore(a.concurrency)
     rows, traces, failures = {}, {}, {}
@@ -68,7 +94,7 @@ async def main_async(a):
         async with sem:
             t = time.time()
             try:
-                tr = await pipe.run(qid, q)
+                tr = await pipe.verify_frozen(frozen[qid]) if frozen else await pipe.run(qid, q)
                 tr["usage"] = usage_summary(llm.ledger, qid)
                 tr["started_at"], tr["finished_at"] = t, time.time()
                 row = to_submission(tr, submission_id=a.submission_id)
@@ -80,6 +106,12 @@ async def main_async(a):
             except Exception as e:
                 import traceback
                 failures[qid] = f"{type(e).__name__}: {e}"
+                if isinstance(e, UnsupportedDraft):
+                    failed = dict(e.trace, error=failures[qid], usage=usage_summary(llm.ledger, qid),
+                                  started_at=t, finished_at=time.time())
+                    folder = out / "failures"
+                    folder.mkdir(exist_ok=True)
+                    (folder / f"{qid}.json").write_text(json.dumps(failed, ensure_ascii=False, indent=1))
                 traceback.print_exc()
                 print(f"[fail] {qid}: {e}", flush=True)
 
@@ -94,7 +126,7 @@ async def main_async(a):
     audit = pilot.audit(ordered) if ordered else {}
     lat = {qid: round(tr["finished_at"] - tr["started_at"], 1) for qid, tr in traces.items()}
     summary = dict(
-        questions=len(questions), completed=len(rows), failures=failures,
+        questions=len(questions), completed=len(rows), failures=failures, frozen_draft=bool(frozen),
         process_start_to_end_s=round(t_end - T_PROCESS, 1), index_and_reranker_load_s=round(t_ready - t_load, 1),
         batch_wall_s=round(t_end - t_batch, 1), batch_wall_per_question_s=round((t_end - t_batch) / max(1, len(questions)), 1),
         latency_s=lat, latency_mean_s=round(sum(lat.values()) / max(1, len(lat)), 1),
@@ -106,11 +138,14 @@ async def main_async(a):
     (out / "ledger.jsonl").write_text("\n".join(json.dumps(r) for r in llm.ledger) + "\n")
     print(json.dumps({k: summary[k] for k in ("questions", "completed", "batch_wall_s", "batch_wall_per_question_s",
                                                "latency_mean_s")}), flush=True)
+    return int(bool(compact and len(rows) != len(questions)))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--questions", nargs="+", required=True)
+    inputs = ap.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--questions", nargs="+")
+    inputs.add_argument("--frozen-traces", nargs="+", help="Verify existing T1/T3 trace JSON files only")
     ap.add_argument("--out", required=True)
     ap.add_argument("--qids", default="")
     ap.add_argument("--concurrency", type=int, default=16)
@@ -122,7 +157,7 @@ def main():
     ap.add_argument("--rerank-device", default=os.environ.get("SPARK2_RERANK_DEVICE", "cuda:0"))
     ap.add_argument("--submission-id", default="v2")
     ap.add_argument("--cfg", default="", help="JSON overrides for Pipeline.cfg")
-    asyncio.run(main_async(ap.parse_args()))
+    raise SystemExit(asyncio.run(main_async(ap.parse_args())))
 
 
 if __name__ == "__main__":

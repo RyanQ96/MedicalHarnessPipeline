@@ -266,18 +266,23 @@ def _mentions(text, name):
     return all(re.search(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", text) for w in caps)
 
 
-def _named_mismatch(text, cids, cards_by_id, packets_by_key, names):
+def _named_mismatch(text, cids, cards_by_id, packets_by_key, names, *, bylines=False):
     """Study names the sentence mentions that none of its cited papers reports in its card label, title, collective
     author ('RE-COVER Study Group', as in label validation) or packet. Both sides use _mentions, so 'muscle strength'
     neither names nor reports the STRENGTH trial."""
     blobs = []
+    printed_surnames = set()
     for cid in cids:
         c = cards_by_id.get(cid) or {}
         pk = packets_by_key.get(c.get("paper_key")) or {}
+        if bylines:
+            printed_surnames.update(a.rsplit(" ", 1)[0].rstrip(",") for a in (pk.get("authors") or [])[:3]
+                                    if _person_author(a))
         blobs.append(" ".join([(c.get("study") or {}).get("label") or "", c.get("title") or "", pk.get("title") or ""] +
                               [a for a in pk.get("authors") or [] if not _person_author(a)] +
                               [u["text"] for u in pk.get("units", [])]))
-    return [n for n in names if blobs and _mentions(text, n) and not any(_mentions(b, n) for b in blobs)]
+    return [n for n in names if blobs and n not in printed_surnames and _mentions(text, n)
+            and not any(_mentions(b, n) for b in blobs)]
 
 
 def _primary_score(doc, ncts, earliest):
@@ -555,6 +560,13 @@ def _identity_unit(units, part, tok, label=""):
     return None
 
 
+class UnsupportedDraft(RuntimeError):
+    """A failed run whose source packets and checks are safe to retain for diagnosis."""
+    def __init__(self, trace):
+        super().__init__("no independently supported final sentence; refusing unchecked fallback")
+        self.trace = trace
+
+
 class Pipeline:
     def __init__(self, llm, retriever, reranker, cfg=None):
         self.llm, self.ret, self.rr = llm, retriever, reranker
@@ -563,6 +575,8 @@ class Pipeline:
                         verify=True, max_read_tokens=3000, rerank_threads=None, anchors=True, study_witness=False)
         self.cfg.update(cfg or {})
         self.fast = None
+        if self.cfg.get("compact_verify") and not self.cfg.get("bound_throughput"):
+            raise ValueError("compact_verify requires bound_throughput")
         if self.cfg.get("bound_throughput"):
             if (not self.cfg["verify"] or not self.cfg["anchors"] or not self.cfg["followup"]
                     or self.cfg.get("guarded_revision") or not self.cfg.get("identity_guard", True)):
@@ -922,12 +936,45 @@ class Pipeline:
         mark("write", t)
         tr["draft"] = draft
         tr["write_raw"] = write_raw
+        return await self._finish(tr, packets, t0)
+
+    async def verify_frozen(self, source):
+        """Re-enter at the draft boundary. Never copy old verdicts, final text or usage."""
+        if not self.cfg.get("compact_verify"):
+            raise ValueError("frozen verification requires compact_verify")
+        t0 = time.time()
+        origin = source.get("cfg") or {}
+        cards, packets = source["cards"], source["packets"]
+        witnessed = origin.get("study_witness", any("witness" in c["study"] for c in cards))
+        if len({c["id"] for c in cards}) != len(cards) or len({p["key"] for p in packets}) != len(packets):
+            raise ValueError("duplicate card or paper key in frozen draft")
+        if any(_hard_reject(c.get("num_flags", [])) for c in cards):
+            raise ValueError("rejected numeric card in frozen draft")
+        draft = [dict(text=s["text"], cards=list(s["cards"])) for s in source["draft"]]
+        if any(not s["text"].strip() or META.search(s["text"]) for s in draft):
+            raise ValueError("invalid frozen statement")
+        tr = dict(qid=source["qid"], question=source["question"], plan=source["plan"], cards=cards,
+                  draft=draft, cfg=dict(self.cfg, study_witness=witnessed), draft_cfg=origin,
+                  frozen_draft=True, timings={})
+        return await self._finish(tr, packets, t0)
+
+    async def _finish(self, tr, packets, t0):
+        qid, question, plan, draft, cards = (tr[k] for k in ("qid", "question", "plan", "draft", "cards"))
+        packets_by_key = {pk["key"]: pk for pk in packets}
+
+        def mark(name, since):
+            tr["timings"][name] = round(time.time() - since, 2)
+
         cards_by_id = {c["id"]: c for c in cards}
         final = draft
         if self.fast and draft:
             t = time.time()
+            witness_policy = None
+            if tr["cfg"]["study_witness"]:
+                from . import witness as witness_policy
             tr["verify"], final = await self.fast.verify_batch(
-                self.llm, qid, plan, draft, cards_by_id, packets_by_key, witness=self.witness
+                self.llm, qid, plan, draft, cards_by_id, packets_by_key, witness=witness_policy,
+                compact_verify=self.cfg.get("compact_verify", False)
             )
             mark("verify", t)
         elif self.cfg["verify"] and draft:
@@ -993,7 +1040,8 @@ class Pipeline:
                      for c in [_core_name(n)] if len(_norm_id(c)) >= 3}
             kept = []
             for s in final:
-                bad = _named_mismatch(s["text"], s["cards"], cards_by_id, packets_by_key, names)
+                bad = _named_mismatch(s["text"], s["cards"], cards_by_id, packets_by_key, names,
+                                      bylines=self.cfg.get("compact_verify", False))
                 if bad:
                     s["verify_action"] = "identity_drop"
                     s["identity_mismatch"] = bad
@@ -1001,8 +1049,13 @@ class Pipeline:
                 else:
                     kept.append(s)
             final = kept
+        tr["packets"] = [dict(key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], title=pk["title"], year=pk["year"],
+                              journal=pk["journal"], authors=pk["authors"][:4], fulltext=pk["fulltext"], units=pk["units"])
+                         for pk in packets]
         if self.fast and not final:
-            raise RuntimeError("no independently supported final sentence; refusing unchecked fallback")
+            tr["final"] = []
+            mark("total", t0)
+            raise UnsupportedDraft(tr)
         if not final and cards:  # never deliver an empty answer when usable evidence exists
             tr["empty_fallback"] = True
             seen = set()
@@ -1018,9 +1071,6 @@ class Pipeline:
                     if c["paper_key"] not in {cards_by_id[x["cards"][0]]["paper_key"] for x in final} and not _hard_reject(c["num_flags"]):
                         final.append(dict(text=c["claim"], cards=[c["id"]], verify_action="empty_fallback"))
         tr["final"] = final
-        tr["packets"] = [dict(key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], title=pk["title"], year=pk["year"],
-                              journal=pk["journal"], authors=pk["authors"][:4], fulltext=pk["fulltext"], units=pk["units"])
-                         for pk in packets]
         if self.cfg.get("guarded_revision", False):
             from .guarded import guard
             t = time.time()
@@ -1099,7 +1149,8 @@ def to_submission(tr, team_id="medharness", submission_id="v2", identity_units=T
             n = refnum.setdefault(key, str(len(refnum) + 1))
             used_units.setdefault(key, set()).update(c["evidence"] + c["context"])
             used_units[key].update((s.get("extra_units") or {}).get(key, []))
-            if identity_units and key in packets and not tr.get("cfg", {}).get("study_witness"):
+            if identity_units and key in packets and not (tr.get("cfg", {}).get("study_witness")
+                                                        or tr.get("cfg", {}).get("compact_verify")):
                 extra = _identity_units(s["text"], c, packets[key], used_units[key], entities)
                 if extra:
                     used_units[key].update(extra)
