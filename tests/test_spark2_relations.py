@@ -32,86 +32,94 @@ class Client:
         return step
 
 
-def proposal(at=0, ids=('P1.F1','P2.F1'), text='Both studies favored active treatment for recovery.'):
-    return dict(replace=at, outcomes=[dict(endpoint='recovery', aspect='direction', comparison='consistent',
-                                          coverage='misdirected' if at else 'missing', text=text, cards=list(ids))])
+def binding(at=0, ids=('P1.F1','P2.F1'), text='Both studies favored active treatment for recovery.'):
+    return dict(replace=at, sentences=[dict(text=text, cards=list(ids))])
+
+
+def plan(**kwargs):
+    row = dict(endpoint='recovery', cards=['P1.F1','P2.F1'], comparison='consistent',
+               aspect='direction', coverage='missing', text='')
+    return dict(replace=0, outcomes=[dict(row, **kwargs)])
 
 
 class TestRelations(unittest.TestCase):
     local = dict.fromkeys(r.LOCAL_AXES, 'pass')
     whole = dict.fromkeys(r.WHOLE_AXES, 'pass')
 
-    def probe(self, steps):
-        data = case()
+    def probe(self, steps, data=None):
+        if data is None:
+            data = case()
+        original = deepcopy(data['final'])
         client = Client(steps)
         asyncio.run(r.refine(data, client))
         self.assertNotIn('Decoy', str(client.calls))
         self.assertNotIn('Uncited material', str(client.calls))
         self.assertTrue(all(k['retries'] == 1 for _, k in client.calls))
         if data['relation_audit']['state'] != 'accept':
-            self.assertEqual(case()['final'], data['final'])
-        return data, client
+            self.assertEqual(original, data['final'])
+        return data, [v['tag'] for _, v in client.calls]
 
     def test_both_verifications(self):
-        data, client = self.probe([proposal(), self.local, self.whole])
-        self.assertEqual(data['relation_audit']['state'], 'accept')
-        self.assertEqual(data['final'][:-1], case()['final'])
-        self.assertEqual(r.to_submission(data)['sentences'][-1]['sentence3']['supported_citations'], ['1', '2'])
-        self.assertEqual(len(client.calls), 3)
+        for p in (plan(), plan(coverage='covered'), plan(comparison='incomparable')):
+            data, tags = self.probe([p, binding(), self.local, self.whole])
+            self.assertEqual(data['relation_audit']['state'], 'accept')
+            self.assertEqual(data['final'][:-1], case()['final'])
+            self.assertEqual(r.to_submission(data)['sentences'][-1]['sentence3']['supported_citations'], ['1', '2'])
+            self.assertEqual(tags, ['relation_propose','relation_bind','relation_local','relation_whole'])
 
     def test_negative_votes_and_errors(self):
-        for steps in ([proposal(), {}], [proposal(), dict(self.local, scope='unclear')],
-                      [proposal(), self.local, dict(self.whole, preservation='fail')],
-                      [proposal(), self.local, RuntimeError('no response')]):
-            data, _ = self.probe(steps)
+        for tail in ([{}], [dict(self.local, scope='unclear')],
+                     [self.local, dict(self.whole, preservation='fail')],
+                     [self.local, RuntimeError('no response')]):
+            data, _ = self.probe([plan(), binding(), *tail])
             self.assertNotEqual(data['relation_audit']['state'], 'accept')
 
     def test_structural_gate(self):
-        for p in [proposal(1), proposal(-1), proposal(4), proposal(ids=['P1.F1','P3.F1']),
-                  proposal(ids=['P1.F1','P1.F1']), proposal(text='Recovery was 81%.'),
-                  proposal(text=case()['final'][0]['text'])]:
-            data, client = self.probe([p])
+        for b in [binding(1), binding(-1), binding(4), binding(ids=['P1.F1','P3.F1']),
+                  binding(ids=['P1.F1','P1.F1']), binding(text='Recovery was 81%.'),
+                  binding(text=case()['final'][0]['text']), binding(text='Both agreed [P2.F1].'),
+                  binding(text='Both agreed [1].'), binding(text='From P1.F1 and P2.F1, both agreed.')]:
+            data, tags = self.probe([plan(), b])
             self.assertEqual(data['relation_audit']['state'], 'reject_structure')
-            self.assertEqual(len(client.calls), 1)
+            self.assertEqual(len(tags), 2)
 
     def test_two_sentences_one_unsafe_rolls_back(self):
-        p = proposal()
-        p['outcomes'].append(dict(p['outcomes'][0], endpoint='toxicity', text='There was no effect on toxicity.'))
-        data, client = self.probe([p, self.local, dict(self.local, outcomes='fail')])
+        b = binding()
+        b['sentences'].append(dict(text='There was no effect on toxicity.', cards=['P1.F1','P2.F1']))
+        data, tags = self.probe([plan(), b, self.local, dict(self.local, outcomes='fail')])
         self.assertEqual(data['relation_audit']['state'], 'reject_local')
-        self.assertEqual(len(client.calls), 3)
+        self.assertEqual(tags[-2:], ['relation_local']*2)
 
     def test_safe_append_only_missing_outcome(self):
-        p = proposal()
-        p['outcomes'].append(dict(p['outcomes'][0], endpoint='death', coverage='insufficient', text=''))
-        data, client = self.probe([p, self.local, self.whole])
+        p = plan()
+        p['outcomes'].append(dict(p['outcomes'][0], endpoint='death', cards=['P1.F1']))
+        data, _ = self.probe([p, binding(), self.local, self.whole])
         self.assertEqual(data['relation_audit']['state'], 'accept')
-        self.assertEqual(len(client.calls), 3)
-
-    def test_deny_unsupported_edits(self):
-        for p in [dict(proposal(), replace=1), proposal(text='Both agreed [P2.F1].'),
-                  proposal(text='Both agreed [1].'), proposal(text='From P1.F1 and P2.F1, both agreed.')]:
-            data, _ = self.probe([p])
-            self.assertEqual(data['relation_audit']['state'], 'reject_structure')
+        self.assertEqual([i['endpoint']for i in data['relation_audit']['gaps']], ['recovery'])
 
     def test_preserve_original_units(self):
         data = case()
-        old = dict(data['cards'][0], id='P1.F2', evidence=['S2'])
-        data['cards'].append(old)
+        data['cards'].append(dict(data['cards'][0], id='P1.F2', evidence=['S2']))
         data['final'].append(dict(text='Rates varied across the studies.', cards=['P1.F2','P2.F1']))
-        frozen = deepcopy(data['final'])
-        client = Client([proposal(at=3)])
-        asyncio.run(r.refine(data, client))
+        data, tags = self.probe([plan(), binding(at=3)], data)
         self.assertEqual(data['relation_audit']['error'], 'would_lose_witness')
-        self.assertEqual(data['final'], frozen)
-        self.assertEqual(len(client.calls), 1)
+        self.assertEqual(len(tags), 2)
 
     def test_no_content_requests(self):
-        p = proposal(text='')
-        p['outcomes'][0]['coverage'] = 'covered'
-        data, _ = self.probe([p])
+        data = case()
+        data['final'].extend(binding()['sentences'])
+        data, tags = self.probe([plan(coverage='covered')], data)
+        self.assertEqual(tags, ['relation_propose'])
         self.assertEqual(data['relation_audit']['state'], 'keep')
         data = case();data['question'] = 'What were the rates?'
         client = Client([])
         asyncio.run(r.refine(data, client))
         self.assertEqual(client.calls, [])
+
+    def test_no_edited_answer_without_witness(self):
+        for p in [plan(coverage='insufficient'), plan(cards=['P1.F1'])]:
+            data, tags = self.probe([p])
+            self.assertEqual(tags, ['relation_propose'])
+            self.assertEqual(data['relation_audit']['state'], 'keep')
+        data, _ = self.probe([plan(), dict(replace=0, sentences=[])])
+        self.assertEqual(data['relation_audit']['state'], 'no_binding')
