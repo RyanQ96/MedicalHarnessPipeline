@@ -595,6 +595,12 @@ class Pipeline:
                 raise ValueError("analysis_roles requires anchored_synthesis and " + ", ".join(required))
             from . import analysis_roles
             self.roles = analysis_roles
+        self.focus = None
+        if self.cfg.get("result_focus"):
+            if not self.roles:
+                raise ValueError("result_focus requires analysis_roles")
+            from . import result_focus
+            self.focus = result_focus
         self.instructions = self.roles or self.anchored or self.fast
         self.render_cards = self.roles.render if self.roles else _cards_by_paper
 
@@ -788,12 +794,15 @@ class Pipeline:
     async def evidence_map(self, qid, question, plan, cards):
         body = self.render_cards(cards)
         system, schema = (P.MAP_SYSTEM, P.MAP_SCHEMA) if self.cfg["anchors"] else (P.MAP_SYSTEM_NOANCHOR, P.MAP_SCHEMA_NOANCHOR)
-        if self.fast:
+        if self.focus:
+            system, schema = self.focus.MAP_INSTRUCTION, self.focus.map_schema(cards)
+        elif self.fast:
             system = self.instructions.MAP_INSTRUCTION
         msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nEvidence cards:\n{body}"}]
-        return await self.llm.chat(msgs, schema=schema, max_tokens=6000 if self.cfg["think_map"] else 3000,
-                                   think=self.cfg["think_map"], tag="map", qid=qid)
+        result = await self.llm.chat(msgs, schema=schema, max_tokens=6000 if self.cfg["think_map"] else 3000,
+                                     think=self.cfg["think_map"], tag="map", qid=qid)
+        return self.focus.normalize(result, cards) if self.focus else result
 
     async def write(self, qid, question, plan, emap, cards):
         used = []
@@ -803,26 +812,35 @@ class Pipeline:
             used += cf["cards"]
         ids = {c["id"] for c in cards}
         keep = [c for c in cards if c["id"] in set(used)] or cards
-        plan_txt = "\n".join(f"{i}. ({kp['kind']}) {kp['point']}  [cards: {', '.join(x for x in kp['cards'] if x in ids)}]"
-                             for i, kp in enumerate(emap["key_points"], 1))
-        conf_txt = "\n".join(f"- {c['description']} (reasons: {c['reasons']}) [cards: {', '.join(c['cards'])}]"
-                             for c in emap["conflicts"]) or "- none identified"
+        if self.focus:
+            system = self.focus.WRITE_INSTRUCTION
+            plan_txt, schema = self.focus.writer_plan(emap)
+            plan_block = f"Answer plan:\n{plan_txt}"
+        else:
+            system = self.instructions.WRITE_INSTRUCTION if self.fast else P.WRITE_SYSTEM
+            schema = P.WRITE_SCHEMA
+            plan_txt = "\n".join(f"{i}. ({kp['kind']}) {kp['point']}  [cards: {', '.join(x for x in kp['cards'] if x in ids)}]"
+                                 for i, kp in enumerate(emap["key_points"], 1))
+            conf_txt = "\n".join(f"- {c['description']} (reasons: {c['reasons']}) [cards: {', '.join(c['cards'])}]"
+                                 for c in emap["conflicts"]) or "- none identified"
+            plan_block = f"Answer plan:\n{plan_txt}\n\nConflicts / uncertainty:\n{conf_txt}"
         if self.anchored:
             ids = {c["id"] for c in keep}
         body = self.render_cards(keep) if self.anchored else "\n\n".join(_card_block(c) for c in keep)
-        msgs = [{"role": "system", "content": self.instructions.WRITE_INSTRUCTION if self.fast else P.WRITE_SYSTEM},
-                {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nAnswer plan:\n{plan_txt}\n\n"
-                                            f"Conflicts / uncertainty:\n{conf_txt}\n\nEvidence cards:\n{body}"}]
-        out = await self.llm.chat(msgs, schema=P.WRITE_SCHEMA, max_tokens=6000 if self.cfg["think_write"] else 2500,
+        msgs = [{"role": "system", "content": system},
+                {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\n{plan_block}\n\nEvidence cards:\n{body}"}]
+        out = await self.llm.chat(msgs, schema=schema, max_tokens=6000 if self.cfg["think_write"] else 2500,
                                   think=self.cfg["think_write"], tag="write", qid=qid)
         sents = []
-        for s in out["sentences"]:
+        for s in (self.focus.writer_rows(out, emap) if self.focus else out["sentences"]):
             cs = [c for c in dict.fromkeys(s.get("cards", [])) if c in ids]
             text = CARD_MARK.sub("", s.get("text", "")).strip()
             if self.anchored and set(cs) != set(s["cards"]):
                 continue
             if text and cs and not META.search(text):
                 sents.append(dict(text=text, cards=cs))
+                if self.focus:
+                    sents[-1].update(endpoint=s['endpoint'], synthesis=s['synthesis'])
         return sents, out
 
     def _excerpt_block(self, card, packets_by_key):
@@ -845,10 +863,29 @@ class Pipeline:
 
     # ---------------------------------------------------------------- orchestration
     async def run(self, qid, question):
+        return await self._execute(qid, question)
+
+    async def run_from_map(self, frozen):
+        """Replay a T5 first-map boundary. Return a fresh trace, as run() does."""
+        if not self.roles:
+            raise ValueError("run_from_map requires analysis_roles")
+        return await self._execute(frozen['qid'], frozen['question'], frozen=frozen)
+
+    async def _execute(self, qid, question, *, frozen=None):
         t0 = time.time()
         tr = dict(qid=qid, question=question, cfg=self.cfg, timings={})
+        def mark(name, since):
+            tr["timings"][name] = round(time.time() - since, 2)
+
         try:
-            return await self._run(qid, question, tr, t0)
+            if frozen is not None:
+                from .result_focus import first_round
+                tr['frozen_from'] = 'first_map'
+                plan, packets, cards = first_round(frozen)
+                tr.update(plan=plan, packets=packets, cards=cards)
+            else:
+                plan, packets, cards = await self._first_read(qid, question, tr, mark)
+            return await self._synthesize(qid, question, tr, t0, mark, plan, packets, cards, frozen=frozen is not None)
         except Exception as error:
             if not self.anchored:
                 raise
@@ -856,11 +893,7 @@ class Pipeline:
             tr["timings"]["total"] = round(time.time() - t0, 2)
             raise FailedSynthesis(tr, error) from error
 
-    async def _run(self, qid, question, tr, t0):
-
-        def mark(name, since):
-            tr["timings"][name] = round(time.time() - since, 2)
-
+    async def _first_read(self, qid, question, tr, mark):
         t = time.time(); plan = await self.plan(qid, question); mark("plan", t); tr["plan"] = plan
         t = time.time()
         ranked, packets = await asyncio.to_thread(self._retrieve_sync, question, plan)
@@ -873,6 +906,9 @@ class Pipeline:
         tr["cards_rejected"] = [c for c in all_cards if _hard_reject(c["num_flags"])]
         tr["reads"] = [dict(key=pk["key"], rank=pk["rank"], fulltext=pk["fulltext"], n_units=len(pk["units"]), out=r)
                        for pk, (r, _) in zip(packets, reads)]
+        return plan, packets, cards
+
+    async def _synthesize(self, qid, question, tr, t0, mark, plan, packets, cards, *, frozen):
         if not cards:  # nothing usable was read: one broader retry with the plan's queries before giving up
             tr["no_cards_round1"] = True
         t = time.time()
@@ -883,8 +919,12 @@ class Pipeline:
         except Exception as e:  # never lose the question to one failed synthesis call
             emap = dict(empty_map, notes=f"map failed: {str(e)[:120]}", followup_queries=[])
             tr["map_failed"] = True
+            if frozen or self.focus:
+                raise
         mark("map", t)
         tr["map_round1"] = emap
+        if frozen and emap.get("followup_queries"):
+            raise RuntimeError("frozen first map requested unavailable followup; no retrieval or replay of later reads")
         if self.cfg["followup"] and emap.get("followup_queries") and emap.get("missing"):
             t = time.time()
             seen = {pk["key"] for pk in packets}
@@ -947,15 +987,22 @@ class Pipeline:
         tr["write_raw"] = write_raw
         cards_by_id = {c["id"]: c for c in cards}
         packets_by_key = {pk["key"]: pk for pk in packets}
-        tr["packets"] = [dict(key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], title=pk["title"], year=pk["year"],
-                              journal=pk["journal"], authors=pk["authors"][:4], fulltext=pk["fulltext"], units=pk["units"])
-                         for pk in packets]
+        if frozen:
+            # Saved packets omit the publication types seen by verify_batch;
+            # T5 cards carry exactly the same first six, even for JSON replay.
+            types = {c['paper_key']: c['publication_types'] for c in cards}
+            packets_by_key = {k: dict(pk, pub_types=pk.get('pub_types', types.get(k, [])))
+                              for k, pk in packets_by_key.items()}
+        else:
+            tr["packets"] = [dict(key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], title=pk["title"], year=pk["year"],
+                                  journal=pk["journal"], authors=pk["authors"][:4], fulltext=pk["fulltext"], units=pk["units"])
+                             for pk in packets]
         final = draft
         if self.fast and draft:
             t = time.time()
             tr["verify"], final = await self.fast.verify_batch(
                 self.llm, qid, plan, draft, cards_by_id, packets_by_key,
-                policy=self.anchored, analysis_roles=self.roles
+                policy=self.anchored, analysis_roles=self.roles, focus=self.focus
             )
             mark("verify", t)
         elif self.cfg["verify"] and draft:

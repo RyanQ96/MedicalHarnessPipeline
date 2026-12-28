@@ -76,7 +76,7 @@ def _bridge(row, edit, cards, packets):
     return dict(row, extra_units=extra)
 
 
-async def verify(llm, tr, audit, edit, after, cards, packets, submission):
+async def verify(llm, tr, audit, edit, after, cards, packets, submission, *, guidance=''):
     i = edit['index'] - 1
     old = tr['final'][i]
     if tr['cfg'].get('scope_bridge'):
@@ -117,7 +117,7 @@ eligibility or allocation. A trial including some subset participants does not i
 estimate to them. Choose none if no restriction governs the result. Use distinct IDs for distinct roles.''')
         props = dict(enrollment=_enum(*sorted(method_ids), 'none'), **props)
         props['method'] = _enum(*sorted(method_ids), 'none')
-    vote = audit['binding'] = await _call(llm, tr['qid'], 'scope_local', prompt, payload, _object(props), 256)
+    vote = audit['binding'] = await _call(llm, tr['qid'], 'scope_local', prompt + guidance, payload, _object(props), 256)
     if separate_roles and (vote.get('enrollment') not in method_ids | {'none'}
                            or vote.get('enrollment') in {vote.get('method'), vote.get('result')}):
         audit['state'] = 'reject_local'
@@ -131,7 +131,7 @@ estimate to them. Choose none if no restriction governs the result. Use distinct
         return
     audit['local'] = {k: vote[k] for k in CHECKS}
     data = dict(question=tr['question'], change_at=i + 1, before=before, proposed=proposed)
-    whole = audit['whole'] = await _check(llm, tr['qid'], 'scope_whole', PAIR, data, PAIR_CHECKS)
+    whole = audit['whole'] = await _check(llm, tr['qid'], 'scope_whole', PAIR + guidance, data, PAIR_CHECKS)
     if not _pass(whole, PAIR_CHECKS):
         audit['state'] = 'reject_whole'
         return

@@ -177,7 +177,8 @@ async def refine(tr, llm):
     audit = tr['scope_audit'] = dict(state='not_routed', routed=[])
     try:
         rows, question, qid = tr['final'], tr['question'], tr['qid']
-        if not question.strip() or not 1 <= len(rows) <= 14 or tr.get('failure'):
+        focus = tr.get('cfg', {}).get('result_focus')
+        if not question.strip() or not rows or (not focus and len(rows) > 14) or tr.get('failure'):
             raise ValueError('invalid submission')
         cards = {c['id']: c for c in tr['cards']}
         packets = {p['key']: p for p in tr['packets']}
@@ -189,8 +190,14 @@ async def refine(tr, llm):
                 audit['routed'].append(i)
         if not audit['routed']:
             return
-        proposal = await _call(llm, qid, 'scope_propose', PROPOSE, dict(
-            question=question, statements=statements, routed=audit['routed']), PROPOSAL, 256)
+        guidance, schema = '', PROPOSAL
+        if focus:
+            from . import result_focus
+            guidance = '\n' + result_focus.BINDING + '\nPreserve unique protocol detail, eligibility, uncertainty and requested pooled tests.'
+            index = dict(INDEX, maximum=len(rows))
+            schema = _object(dict(PROPOSAL['properties'], index=index, alternative=index))
+        proposal = await _call(llm, qid, 'scope_propose', PROPOSE + guidance, dict(
+            question=question, statements=statements, routed=audit['routed']), schema, 256)
         audit['proposal'] = proposal
         if set(proposal) != set(PROPOSAL['required']):
             raise ValueError('bad proposal')
@@ -214,6 +221,9 @@ async def refine(tr, llm):
             axes = LOCAL_AXES + ('only_witnessed_narrowing',)
         elif action == 'remove' and alt in statements and alt != i and all(
                 proposal[k] == '' for k in ('old', 'new', 'unit')):
+            if focus and result_focus.protected(target, rows[alt-1], tr['map']):
+                audit['state'] = 'protected_result'
+                return
             after.pop(i-1)
             replacement = statements[alt]
             axes = LOCAL_AXES + ('entirely_auxiliary', 'alternative_covers_requested', 'primary_preserved')
@@ -222,11 +232,11 @@ async def refine(tr, llm):
         audit.update(original=target, candidate=None if alt else after[i-1])
         if 'subset_candidate' in audit and tr['cfg'].get('scope_binding'):
             from . import scope_binding
-            await scope_binding.verify(llm, tr, audit, proposal, after, cards, packets, _submission)
+            await scope_binding.verify(llm, tr, audit, proposal, after, cards, packets, _submission, guidance=guidance)
             return
         before, proposed = _submission(tr, rows), _submission(tr, after)
         local = dict(question=question, action=action, original=statements[i], replacement=replacement)
-        extra = SUBSET_CHECK if 'subset_candidate' in audit else ''
+        extra = (SUBSET_CHECK if 'subset_candidate' in audit else '') + guidance
         vote = audit['local'] = await _check(llm, qid, 'scope_local', LOCAL + extra, local, axes)
         if not _pass(vote, axes):
             audit['state'] = 'reject_local'

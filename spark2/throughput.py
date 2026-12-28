@@ -109,10 +109,11 @@ def _material(sent, cards, packets, entities, *, sectioned):
     return text, added, ok, bundle(show_sections=True) if sectioned else text
 
 
-async def verify_batch(llm, qid, plan, draft, cards, packets, *, policy=None, analysis_roles=None):
+async def verify_batch(llm, qid, plan, draft, cards, packets, *, policy=None, analysis_roles=None, focus=None):
     from .pipeline import META, _revision_ok, _same_text, unsupported_numbers, _hard_reject
     entities = [e['entity'] for e in plan.get('entity_expansions', []) if e.get('named_study')]
-    check = (analysis_roles or policy).CHECK_INSTRUCTION if policy else CHECK_INSTRUCTION
+    check = (focus or analysis_roles or policy).CHECK_INSTRUCTION if policy else CHECK_INSTRUCTION
+    schema, issues = (focus.CHECK, focus.issues) if focus else (CHECK, _issues)
     # Identical assertions and citations may share a check. Failed checks are never retried.
     pending = {}
     async def ask(system, payload, schema, limit, tag):
@@ -129,9 +130,9 @@ async def verify_batch(llm, qid, plan, draft, cards, packets, *, policy=None, an
             return f'Statement: {line}\n\nCited sources:\n{sources}'
         record = dict(verdict='error', revised='', problems='', extra_units=extra)
         try:
-            vote = await ask(check, message(text), CHECK, 256, 'verify')
+            vote = await ask(check, message(text), schema, 256, 'verify')
             record['axes'] = vote
-            bad = _issues(vote)
+            bad = issues(vote)
             if not ok and 'numbers' not in bad:
                 bad.append('numbers')
             if not bad:
@@ -152,9 +153,9 @@ async def verify_batch(llm, qid, plan, draft, cards, packets, *, policy=None, an
             if (not rev or _same_text(rev, text) or META.search(rev) or not _revision_ok(text, rev, ev)
                     or _hard_reject(unsupported_numbers(rev, ev))):
                 return record, None
-            recheck = await ask(check, message(rev), CHECK, 256, 'verify')
+            recheck = await ask(check, message(rev), schema, 256, 'verify')
             record['recheck'] = recheck
-            if _issues(recheck):
+            if issues(recheck):
                 return record, None
             record['verdict'] = 'partially_supported'
             return record, dict(sent, text=rev, revised_from=text, extra_units=extra, verify_action='revise')

@@ -81,13 +81,13 @@ async def _bind(q, qid, gaps, old, cards, llm, guidance=''):
     return dict(sentences=rows, replace=at)
 
 
-def _gaps(plan, old, cards):
+def _gaps(plan, old, cards, *, focus=False):
     """Demand a concrete bidirectional witness before trusting a 'covered' label.
 
     A common trial mentioned in a sentence about *other* findings isn't enough.
     Only decide whether to request independent binding, never whether to accept.
     """
-    if not 1 <= len(plan['outcomes']) <= 2:
+    if not (0 if focus else 1) <= len(plan['outcomes']) <= 2:
         raise ValueError('bad_outcomes')
     linked = {cid for s in old for cid in s['cards']}
     gaps = []
@@ -99,7 +99,7 @@ def _gaps(plan, old, cards):
         if len(sources) < 2 or item['coverage'] == 'insufficient':
             continue
         if item['coverage'] == 'covered':
-            if any({cards[k]['paper_key'] for k in ids.intersection(row['cards'])} == sources for row in old):
+            if focus or any({cards[k]['paper_key'] for k in ids.intersection(row['cards'])} == sources for row in old):
                 continue
         elif item['coverage'] not in ('missing', 'misdirected'):
             raise ValueError('bad_coverage')
@@ -111,7 +111,7 @@ def _pass(values, axes):
     return isinstance(values, dict) and set(values) == set(axes) and all(values[x] == 'pass' for x in axes)
 
 
-def apply_proposal(original, proposal, cards):
+def apply_proposal(original, proposal, cards, *, max_rows=10):
     """No unlinked sources, single-sided additions, introduced numbers or unique-number loss."""
     at = proposal['replace']
     if type(at) is not int or not 0 <= at <= len(original):
@@ -136,7 +136,8 @@ def apply_proposal(original, proposal, cards):
             raise ValueError('repeat')
         changes.append(dict(text=text, cards=ids, verify_action='relation'))
     after = original[:at - 1] + changes + original[at:] if at else original + changes
-    if len(after) > 10 or not before <= set().union(*(numbers(s['text']) for s in after)):
+    if ((max_rows is not None and len(after) > max_rows)
+            or not before <= set().union(*(numbers(s['text']) for s in after))):
         raise ValueError('would_lose_numbers_or_overflow')
     if at:
         needed = {cards[i]['paper_key'] for i in original[at - 1]['cards']}
@@ -250,21 +251,48 @@ async def refine(tr, llm):
             card = cards[fact['id']]
             fact.update(design=card['study'].get('design'), publication_types=card.get('publication_types', []))
     try:
-        proposal = await _call(llm, qid, 'relation_propose', PLAN + guidance,
-                               dict(question=q, statements=statements, facts=facts), _schema(linked, len(old)), 960)
+        system, schema = PLAN, _schema(linked, len(old))
+        whole_system, whole_axes = WHOLE, WHOLE_AXES
+        focus = tr.get('cfg', {}).get('result_focus')
+        if focus:
+            from . import result_focus
+            guidance += '\n' + result_focus.BINDING
+            system = result_focus.RELATION_PLAN
+            outcomes = schema['properties']['outcomes']
+            outcomes['minItems'] = 0
+            outcomes['items']['properties']['endpoint'] = dict(
+                type='string', enum=list(dict.fromkeys(s['endpoint'] for s in old)))
+            for statement, row in zip(statements, old):
+                statement.update(endpoint=row['endpoint'], synthesis=row['synthesis'])
+            whole_system += '\n' + result_focus.RELATION_WHOLE
+            whole_axes += ('necessary_change', 'single_conclusion', 'unique_retained')
+        proposal = await _call(llm, qid, 'relation_propose', system + guidance,
+                               dict(question=q, statements=statements, facts=facts), schema, 960)
         audit['proposal'] = proposal
-        gaps = _gaps(proposal, old, cards)
+        gaps = _gaps(proposal, old, cards, focus=focus)
         audit['gaps'] = gaps
         if not gaps:
             audit['state'] = 'keep'
             return
-        proposal = await _bind(q, qid, gaps, old, cards, llm, guidance)
+        if focus:
+            proposal = result_focus.relation_edit(proposal, gaps, old)
+        else:
+            proposal = await _bind(q, qid, gaps, old, cards, llm, guidance)
         audit['binding'] = proposal
         if not proposal['sentences'] and proposal['replace'] == 0:
             audit['state'] = 'no_binding'
             return
-        after, changes = apply_proposal(old, proposal, cards)
-        start = proposal['replace'] - 1 if proposal['replace'] else len(old)
+        after, changes = apply_proposal(old, proposal, cards, max_rows=None if focus else 10)
+        change_at = proposal['replace'] or len(old) + 1
+        if focus:
+            for row, gap in zip(changes, gaps, strict=True):
+                row.update(endpoint=gap['endpoint'], synthesis=True)
+                if not proposal['replace']:
+                    # Keep the comparison beside its support, not as a closing recap.
+                    after.remove(row)
+                    at = next(i for i, s in enumerate(after) if s['endpoint'] == row['endpoint'])
+                    after.insert(at, row)
+            change_at = [after.index(row) + 1 for row in changes]
         # The new sentence can cite only its own linked material. Reuse relevant
         # source units previously bound to those exact cards; never the whole packet.
         for row in changes:
@@ -304,11 +332,11 @@ async def refine(tr, llm):
             return
         def compact(rows):
             return [dict(text=x['text'], sources=x['citations']) for x in rows]
-        whole = await _check(llm, qid, 'relation_whole', WHOLE + guidance,
+        whole = await _check(llm, qid, 'relation_whole', whole_system + guidance,
                              dict(question=q, before=compact(before_view), proposed=compact(after_view),
-                                  change_at=start+1, changed_evidence=views), WHOLE_AXES)
+                                  change_at=change_at, changed_evidence=views), whole_axes)
         audit['whole'] = whole
-        if not _pass(whole, WHOLE_AXES):
+        if not _pass(whole, whole_axes):
             audit['state'] = 'reject_whole'
             return
         tr['final'] = after
