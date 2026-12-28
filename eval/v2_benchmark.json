@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "note": "v2 local benchmark registry: every set used for v2 decisions, its role, strata and file hashes",
  "sets": {
   "dev34": {
@@ -52,6 +52,33 @@
    "sha256": {
     "v2_os25_questions.jsonl": "9952917435b67f36856860decc80dc58ebe4c8d6b2596a3cac91f30f75778be5",
     "v2_os25_gold.jsonl": "66459255c7fb11811ee0c5b80dd722ebb4f965c1e8d94be05482cb92fd29c19c"
+   },
+   "sealed": "2026-12-28"
+  },
+  "osdev": {
+   "role": "official-style development set (prompt and rule iteration allowed; disjoint from OS25 by PMIDs and topics)",
+   "questions": "v2_osdev_questions.jsonl",
+   "gold": "v2_osdev_gold.jsonl",
+   "n": 28,
+   "nuggets": 224,
+   "strata": {
+    "oncology": 4,
+    "cardiometabolic": 5,
+    "infect_immun": 5,
+    "neuro": 5,
+    "molecular": 4,
+    "population": 5
+   },
+   "forms": {
+    "mechanism": 6,
+    "recent_advances": 6,
+    "clinical_effect": 6,
+    "molecular_changes": 6,
+    "enumeration": 4
+   },
+   "sha256": {
+    "v2_osdev_questions.jsonl": "2bc38b21021a7b7069e57f42b491de41227aafbc57fcc52ca0dd4c257182a72a",
+    "v2_osdev_gold.jsonl": "f017005f7bf02c59728ec38a05122cd521f8f133e781fba309b6d37adbe9a722"
    },
    "sealed": "2026-12-28"
   }

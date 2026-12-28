@@ -133,6 +133,7 @@ def main():
     ap.add_argument("--date", required=True)
     ap.add_argument("--max", type=int, default=24)
     ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--role", default="sealed official-style evaluation (aggregate scores only; no prompt tuning on its items)")
     a = ap.parse_args()
     pm, pmc = _pubmed(), _pmc()
     prior, prior_q = prior_pmids(), prior_questions()
@@ -181,7 +182,7 @@ def main():
     json.dump(man, open(os.path.join(ROOT, "data", a.name, "locked", "manifest.json"), "w"), indent=1, ensure_ascii=False)
     reg_path = os.path.join(ROOT, "eval", "v2_benchmark.json")
     reg = json.load(open(reg_path)) if os.path.exists(reg_path) else dict(version=1, sets={})
-    reg["sets"][a.name] = dict(role="sealed official-style evaluation (aggregate scores only; no prompt tuning on its items)",
+    reg["sets"][a.name] = dict(role=a.role,
                                questions=os.path.basename(qfile), gold=os.path.basename(gfile), n=man["n"], nuggets=man["nuggets"],
                                strata=man["strata"], forms=man["forms"], sha256=sha, sealed=a.date)
     reg["version"] = reg.get("version", 1) + (1 if a.name in reg["sets"] else 0)
