@@ -994,6 +994,13 @@ class Pipeline:
             t = time.time()
             await guard(tr, self.llm)
             mark("guarded_revision", t)
+        if self.cfg.get("outcome_relations"):
+            if not self.fast:
+                raise ValueError("outcome_relations requires the bound_throughput verifier")
+            from .relations import refine
+            t = time.time()
+            await refine(tr, self.llm)
+            mark("outcome_relations", t)
         tr["timings"]["total"] = round(time.time() - t0, 2)
         return tr
 
