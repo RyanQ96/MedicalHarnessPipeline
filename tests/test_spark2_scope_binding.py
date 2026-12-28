@@ -77,6 +77,24 @@ class TestScopeBinding(unittest.TestCase):
         asyncio.run(scope.refine(t, Gate()))
         self.assertEqual(t['scope_audit']['state'], 'keep')
 
+    def test_distinguish_eligibility_from_analysis(self):
+        for fields, expected in [({'enrollment': '1:s0'}, 'accept'),
+                                 ({'enrollment': '1:s1', 'method': '1:s0'}, 'reject_local'),
+                                 ({'enrollment': '1:s1'}, 'reject_local'),
+                                 ({'enrollment': '1:s0', 'method': 'none'}, 'reject_local')]:
+            t = fixture()
+            t['cfg'].update(scope_binding=True, scope_bridge=True)
+            units = t['packets'][0]['units']
+            units[0]['section'] = 'Methods'
+            units[1]['section'] = 'Results'
+            units.insert(0, dict(id='s0', text='NORTH enrolled commuters, including sensor users.',
+                                 section='Methods'))
+            t['cards'][0]['context'].append('s0')
+            model = Gate(fields)
+            asyncio.run(scope.refine(t, model))
+            self.assertEqual(t['scope_audit']['state'], expected, t['scope_audit'])
+            self.assertEqual(model.requests['scope_local']['report_sections']['1:s0'], 'Methods')
+
     def test_whole_veto_discards_extra_units_too(self):
         self.run_case(Gate(veto=True), 'reject_whole')
 

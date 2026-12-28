@@ -106,7 +106,22 @@ async def verify(llm, tr, audit, edit, after, cards, packets, submission):
                 if '1:' + u['id'] in units and u.get('section')}
     payload = dict(proposed=row['text'], report=source, report_sections=sections,
                    named_subset=edit['new'], old_lead=edit['old'])
-    vote = audit['binding'] = await _call(llm, tr['qid'], 'scope_local', BIND, payload, _object(props), 256)
+    prompt = BIND
+    method_ids = {key for key, section in sections.items() if 'method' in section.lower()}
+    separate_roles = len(method_ids) > 1 and edit['unit'] in method_ids
+    if separate_roles:
+        prompt = BIND.replace('method: unit ID for the methods defining the population of this analysis, or none.',
+            '''enrollment: unit ID that defines who was originally enrolled or assigned; none if absent.
+method: separate unit ID explicitly defining the analysis restriction for this outcome, not broad
+eligibility or allocation. A trial including some subset participants does not itself restrict its
+estimate to them. Choose none if no restriction governs the result. Use distinct IDs for distinct roles.''')
+        props = dict(enrollment=_enum(*sorted(method_ids), 'none'), **props)
+        props['method'] = _enum(*sorted(method_ids), 'none')
+    vote = audit['binding'] = await _call(llm, tr['qid'], 'scope_local', prompt, payload, _object(props), 256)
+    if separate_roles and (vote.get('enrollment') not in method_ids | {'none'}
+                           or vote.get('enrollment') in {vote.get('method'), vote.get('result')}):
+        audit['state'] = 'reject_local'
+        return
     result_ids = {'1:' + unit for cid in old['cards'] for unit in cards[cid]['evidence']}
     if (set(vote) != set(props) or vote['method'] != edit['unit'] or vote['result'] == edit['unit']
             or vote['result'] not in result_ids or vote['estimate_population'] != 'named_subset'
