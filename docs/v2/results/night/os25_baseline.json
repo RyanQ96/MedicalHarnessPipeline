@@ -1,0 +1,198 @@
+{
+ "set": "OS25 (sealed official-style, 25 q, 200 nuggets)",
+ "versions": {
+  "v2.1m": {
+   "runs": [
+    "v2-os25-m1",
+    "v2-os25-m2"
+   ],
+   "macro_per_run": [
+    {
+     "GNP": 0.35004938788994516,
+     "GNR": 0.0875,
+     "GNF1": 0.11856960438362606,
+     "GNP_strict": 0.17847530857515376,
+     "GNR_strict": 0.0875,
+     "GNF1_strict": 0.08344718483695746,
+     "SNP": 0.3722887955411175,
+     "SNR": 0.09,
+     "SNF1": 0.12359660756456145,
+     "GNR_partial": 0.2925,
+     "GNP_excerpt": 0.35004938788994516,
+     "GNR_excerpt": 0.0875,
+     "GNF1_excerpt": 0.11856960438362606
+    },
+    {
+     "GNP": 0.3423444572757587,
+     "GNR": 0.0725,
+     "GNF1": 0.10131701643414964,
+     "GNP_strict": 0.18403093429233067,
+     "GNR_strict": 0.0725,
+     "GNF1_strict": 0.08212579724328518,
+     "SNP": 0.38188371657641434,
+     "SNR": 0.0875,
+     "SNF1": 0.1181877137475062,
+     "GNR_partial": 0.27125,
+     "GNP_excerpt": 0.3423444572757587,
+     "GNR_excerpt": 0.0725,
+     "GNF1_excerpt": 0.10131701643414964
+    }
+   ],
+   "timing": [
+    {
+     "gpus": "0,1",
+     "n_gpus": 2,
+     "questions": 25,
+     "valid_exports": 25,
+     "server_cold_start_s": 195.1,
+     "batch_wall_s": 1252.2,
+     "cold_to_all_exports_s": 1447.3,
+     "amortized_cold_s_per_question": 57.9,
+     "amortized_warm_s_per_question": 50.1,
+     "gpu_hours_cold_to_exports": 0.804,
+     "latency_mean_s": 1073.6,
+     "latency_max_s": 1240.8,
+     "failures": {},
+     "usage": {
+      "calls": 969,
+      "failed_attempts": 27,
+      "prompt_tokens": 1926289,
+      "completion_tokens": 605397
+     }
+    },
+    {
+     "gpus": "0,1",
+     "n_gpus": 2,
+     "questions": 25,
+     "valid_exports": 25,
+     "server_cold_start_s": 192.9,
+     "batch_wall_s": 1154.7,
+     "cold_to_all_exports_s": 1347.6,
+     "amortized_cold_s_per_question": 53.9,
+     "amortized_warm_s_per_question": 46.2,
+     "gpu_hours_cold_to_exports": 0.749,
+     "latency_mean_s": 1021.5,
+     "latency_max_s": 1143.9,
+     "failures": {},
+     "usage": {
+      "calls": 965,
+      "failed_attempts": 15,
+      "prompt_tokens": 1881745,
+      "completion_tokens": 566511
+     }
+    }
+   ]
+  },
+  "v2.1m+open_coverage": {
+   "runs": [
+    "v2-os25-cov1",
+    "v2-os25-cov2"
+   ],
+   "macro_per_run": [
+    {
+     "GNP": 0.3270192413470337,
+     "GNR": 0.09,
+     "GNF1": 0.11546491748611222,
+     "GNP_strict": 0.14940824948169384,
+     "GNR_strict": 0.09,
+     "GNF1_strict": 0.08289945047337775,
+     "SNP": 0.3654348257626181,
+     "SNR": 0.095,
+     "SNF1": 0.1251593675034084,
+     "GNR_partial": 0.2975,
+     "GNP_excerpt": 0.3270192413470337,
+     "GNR_excerpt": 0.09,
+     "GNF1_excerpt": 0.11546491748611222
+    },
+    {
+     "GNP": 0.3542090527291766,
+     "GNR": 0.0675,
+     "GNF1": 0.09082031620376094,
+     "GNP_strict": 0.1989557945494478,
+     "GNR_strict": 0.0675,
+     "GNF1_strict": 0.06075187374850958,
+     "SNP": 0.38128928622117475,
+     "SNR": 0.0725,
+     "SNF1": 0.10129455382578792,
+     "GNR_partial": 0.2625,
+     "GNP_excerpt": 0.3542090527291766,
+     "GNR_excerpt": 0.0675,
+     "GNF1_excerpt": 0.09082031620376094
+    }
+   ],
+   "timing": [
+    {
+     "gpus": "2,3",
+     "n_gpus": 2,
+     "questions": 25,
+     "valid_exports": 25,
+     "server_cold_start_s": 195.1,
+     "batch_wall_s": 1254.5,
+     "cold_to_all_exports_s": 1449.5,
+     "amortized_cold_s_per_question": 58.0,
+     "amortized_warm_s_per_question": 50.2,
+     "gpu_hours_cold_to_exports": 0.805,
+     "latency_mean_s": 1055.1,
+     "latency_max_s": 1243.4,
+     "failures": {},
+     "usage": {
+      "calls": 1000,
+      "failed_attempts": 24,
+      "prompt_tokens": 1956285,
+      "completion_tokens": 591343
+     }
+    },
+    {
+     "gpus": "2,3",
+     "n_gpus": 2,
+     "questions": 25,
+     "valid_exports": 25,
+     "server_cold_start_s": 192.9,
+     "batch_wall_s": 1066.6,
+     "cold_to_all_exports_s": 1259.4,
+     "amortized_cold_s_per_question": 50.4,
+     "amortized_warm_s_per_question": 42.7,
+     "gpu_hours_cold_to_exports": 0.7,
+     "latency_mean_s": 965.7,
+     "latency_max_s": 1055.5,
+     "failures": {},
+     "usage": {
+      "calls": 979,
+      "failed_attempts": 11,
+      "prompt_tokens": 1893025,
+      "completion_tokens": 537397
+     }
+    }
+   ]
+  }
+ },
+ "paired_cov_minus_m": {
+  "GNF1": [
+   -0.7,
+   -4.7,
+   2.8
+  ],
+  "GNP": [
+   -0.6,
+   -4.6,
+   3.4
+  ],
+  "GNR": [
+   -0.1,
+   -3.5,
+   2.8
+  ]
+ },
+ "funnel_run1_v2.1m": [
+  "v2-os25-m1: nuggets 200 | source read 148 (74%) | source carded 148 (74%) | source cited in answer 111 (56%) | judged full 18.0 (9%) full+supported 17.5 (9%) partial 82.0",
+  "   furthest stage 'not_read': 52 nuggets, full+supported 1.0 (2%), partial 17.5",
+  "   furthest stage 'carded': 37 nuggets, full+supported 2.0 (5%), partial 12.5",
+  "   furthest stage 'cited': 111 nuggets, full+supported 14.5 (13%), partial 52.0"
+ ],
+ "depth_run1_v2.1m": [
+  "v2-os25-m1: nuggets with source read 148 | span in packet 107 (72%) | key elements in that paper's cards 62% | in final answer 29% | judged full 11%",
+  "   when span in packet (107): key elements in cards 73%, in final 34%"
+ ],
+ "selection": "gold sources in pool 48/50, chosen 36/50 (replay of run 1 plans); rank_slots 10 recovers 0",
+ "conclusion": "Official-style questions are the main gap (GNF1 ~11 vs ~83 on narrow held-out questions). The open-coverage rule does not help here either (paired -0.7). Losses: 26% of nuggets' sources never read; when the source is cited, only 13% of its nuggets are fully written (key elements: 73% in cards, 34% in the answer): depth per source, not breadth."
+}
