@@ -194,6 +194,20 @@ MAP_SYSTEM_BROAD = _replaced(MAP_SYSTEM, _BROAD_MAP)
 WRITE_SYSTEM_BROAD = _replaced(WRITE_SYSTEM, _BROAD_WRITE)
 WRITE_SYSTEM_BROAD_SPECIFICS = _replaced(WRITE_SYSTEM_BROAD, _BROAD_SPECIFICS)
 
+# variants for broad questions (cfg read_method, focal_deep, write_method; off by default). Official-style references state
+# how each key result was established ("Using targeted and whole-exome sequencing ...", "Whole-cell and ciliary patch-clamp
+# recordings identified ..."); the reader dropped that framing, so method key elements went missing (OS-dev_c partials).
+_READ_METHOD = [("For mechanistic/biological results state the model system (human tissue, cell line, mouse) and the observed relation.",
+                 "For mechanistic/biological results state how the result was established as the paper states it (the method or assay, e.g. \"using whole-exome sequencing\", \"in patch-clamp recordings\", \"by single-cell RNA-seq\"), the model system (human tissue, cell line, mouse) and the observed relation.")]
+READ_SYSTEM_METHOD = _replaced(READ_SYSTEM, _READ_METHOD)
+# focal deep read: a second read of a focal full-text paper with many more passages, for results the first read missed
+_READ_DEEP = [("You read ONE paper (numbered verbatim sentences) and extract the results it reports that help answer the question.",
+               "You read ONE paper (numbered verbatim sentences: its abstract and many full-text passages) and extract the results it reports that help answer the question. Some of its results were already extracted (listed after the paper): extract only OTHER results of this paper's own study, preferring its specific experimental or clinical results (what was done, in which model or population, and what was found) over background.")]
+READ_SYSTEM_DEEP = _replaced(READ_SYSTEM_METHOD, _READ_DEEP)
+_WRITE_METHOD = [("stated like a reference fact: the study identity,",
+                  "stated like a reference fact: how the result was established when the card states it (method or assay, model system or study design), the study identity,")]
+WRITE_SYSTEM_BROAD_METHOD = _replaced(WRITE_SYSTEM_BROAD, _WRITE_METHOD)
+
 # ------------------------------------------------------------------ 6. verify one sentence
 VERIFY_SYSTEM = """You are a strict but fair fact-checker for a biomedical evidence synthesis.
 Given one answer sentence and the verbatim source excerpts it cites (each block starts with the paper's bibliographic identity: title, first author, year), first list in "problems" every element of the sentence that the excerpts do not support ("" if none), then decide whether the excerpts support every factual element of the sentence: entities, direction of effect, numbers, population, comparator, outcome, time point, and study identity/design.

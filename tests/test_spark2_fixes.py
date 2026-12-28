@@ -578,6 +578,66 @@ class AnchorDepthPlanTests(unittest.TestCase):
         self.assertEqual([kp["cards"] for kp in out["key_points"]], [["P1.F1", "P3.F1"], ["P1.F2"], ["P2.F1"]])
 
 
+class FocalDeepTests(unittest.TestCase):
+    def test_focal_papers_are_round1_anchors_fulltext_first(self):
+        packets = [dict(key="k1", rank=1, fulltext=False), dict(key="k2", rank=2, fulltext=True),
+                   dict(key="k3", rank=3, fulltext=True), dict(key="k4", rank=4, fulltext=False)]
+        emap = dict(anchor_papers=[dict(paper="P1"), dict(paper="P3"), dict(paper="P1"), dict(paper="P9"), dict(paper="P2")])
+        self.assertEqual([pk["key"] for pk in P._focal_packets(emap, packets, k=2)], ["k3", "k2"])
+        self.assertEqual([pk["key"] for pk in P._focal_packets(emap, packets, k=5)], ["k3", "k2", "k1"])
+        self.assertEqual(P._focal_packets(dict(anchor_papers=[]), packets), [])
+
+    def test_deep_packet_keeps_original_ids_and_appends_new_units(self):
+        class FakeRet:
+            def get_pubmed(self, pmid):
+                return dict(pmid=pmid, pmcid="PMC1", abstract="", title="t")
+
+            def get_pubmed_by_pmcid(self, pmcid):
+                return None
+
+            def packet(self, doc, q, n_passages=6, max_units=60):
+                texts = ["Abstract sentence one.", "Results sentence A.", "Results sentence B.", "Results sentence C."]
+                return dict(units=[dict(text=t, section="Body", src="pmc", id=f"S{i}") for i, t in enumerate(texts, 1)])
+
+        pipe = P.Pipeline(None, FakeRet(), None, cfg=dict(deep_units=3))
+        pk = dict(key="1", pmid="1", pmcid="PMC1", fulltext=True, title="t", year=2020,
+                  units=[dict(id="S1", text="Abstract sentence one.", section="Abstract", src="abstract"),
+                         dict(id="S2", text="Results sentence B.", section="Body", src="pmc")])
+        dpk = pipe._deep_packet(pk, "q")
+        self.assertEqual([(u["id"], u["text"]) for u in dpk["units"]],
+                         [("S1", "Abstract sentence one."), ("S2", "Results sentence B."), ("S3", "Results sentence A.")])
+        self.assertEqual(dpk["deep_added"], 1)
+        self.assertIsNone(pipe._deep_packet(dict(pk, fulltext=False), "q"))
+
+    def test_dedup_against_drops_repeats_of_the_same_paper(self):
+        old = [dict(claim="Glis2 inactivation suppressed cyst formation in Pkd1 mouse models.", evidence=["S6"])]
+        new = [dict(claim="In Pkd1 mouse models, Glis2 inactivation suppressed cyst formation.", evidence=["S40"]),
+               dict(claim="Glis2 antisense oligonucleotides reduced cyst cell proliferation.", evidence=["S6"]),
+               dict(claim="Glis2 antisense oligonucleotides reduced inflammatory and pro-fibrotic changes.", evidence=["S52", "S53"])]
+        self.assertEqual([c["evidence"] for c in P._dedup_against(new, old)], [["S52", "S53"]])
+
+    def test_focal_depth_plan_alternates_first_and_deep_results(self):
+        cards = [dict(id="P2.F1", paper_key="b", claim="b1", facets=["f1"]), dict(id="P2.F2", paper_key="b", claim="b2", facets=["f1"]),
+                 dict(id="P2.F3", paper_key="b", claim="b3", facets=["f1"], direction="background"),
+                 dict(id="P2.D1", paper_key="b", claim="bd1", facets=["f2"]), dict(id="P2.D2", paper_key="b", claim="bd2", facets=["f2"]),
+                 dict(id="P5.F1", paper_key="e", claim="e1", facets=["f1"]), dict(id="P5.D1", paper_key="e", claim="ed1", facets=[]),
+                 dict(id="P7.F1", paper_key="g", claim="g1", facets=["f1"])]
+        emap = dict(key_points=[dict(point="x", kind="finding", cards=["P2.F1"])])
+        out, added = P._focal_depth_plan(emap, cards, ["b", "e"], per=3, cap=10)
+        self.assertEqual(added, ["P2.F2", "P2.D1", "P2.D2", "P5.F1"])
+        out, added = P._focal_depth_plan(emap, cards, ["b", "e"], per=3, cap=3)
+        self.assertEqual(added, ["P2.F2", "P2.D1"])
+
+    def test_method_variants_extend_the_base_prompts(self):
+        from spark2 import prompts as PR
+        self.assertIn("how the result was established", PR.READ_SYSTEM_METHOD)
+        self.assertIn("already extracted", PR.READ_SYSTEM_DEEP)
+        self.assertIn("how the result was established", PR.READ_SYSTEM_DEEP)
+        self.assertIn("how the result was established when the card states it", PR.WRITE_SYSTEM_BROAD_METHOD)
+        self.assertNotIn("how the result was established", PR.READ_SYSTEM)
+        self.assertNotIn("how the result was established", PR.WRITE_SYSTEM_BROAD)
+
+
 class V21jQuestionNameTests(unittest.TestCase):
     Q = "compare the zuma 7 and belinda trials of second line car t cell therapy"
 

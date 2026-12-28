@@ -940,12 +940,67 @@ def is_broad_question(question):
     return len(parts) == 1
 
 
+def _focal_packets(emap, packets, k=2):
+    """Broad questions: the reference reports a few papers in depth, mostly open-access full-text papers (official samples:
+    5/6 read reference papers had full text vs 15% of other read papers). Focal papers = the round-1 map's anchors (paper
+    labels P<rank> of the round-1 packets), full-text ones first, at most k."""
+    by_rank = {f"P{pk['rank']}": pk for pk in packets if pk.get("rank")}
+    seen, anchors = set(), []
+    for a in emap.get("anchor_papers", []) or []:
+        pk = by_rank.get((a or {}).get("paper"))
+        if pk and pk["key"] not in seen:
+            seen.add(pk["key"])
+            anchors.append(pk)
+    return ([pk for pk in anchors if pk.get("fulltext")] + [pk for pk in anchors if not pk.get("fulltext")])[:k]
+
+
+def _dedup_against(new, old, thr=0.6):
+    """Drop deep-read cards that repeat a card of the same paper (same evidence sentences or near-identical claim)."""
+    seen = [({_stem(w) for w in _content_tokens(c["claim"])}, set(c["evidence"])) for c in old]
+    out = []
+    for c in new:
+        t, ev = {_stem(w) for w in _content_tokens(c["claim"])}, set(c["evidence"])
+        if any((t and ot and len(t & ot) / len(t | ot) >= thr) or (ev and ev <= oev) for ot, oev in seen):
+            continue
+        out.append(c)
+        seen.append((t, ev))
+    return out
+
+
+def _focal_depth_plan(emap, cards, focal_keys, per=3, cap=10):
+    """After a focal deep read the re-map still plans ~5 key points and leaves most deep-read results unused. Add, for
+    each focal paper, up to `per` of its question-linked cards that no key point cites yet, alternating first-read
+    (abstract-level) and deep-read (full-text) results; the map's key points stay first; total capped.
+    Returns (emap, added card ids)."""
+    kps = list(emap.get("key_points", []))
+    cited = {c for kp in kps for c in kp.get("cards", [])}
+    added = []
+    for key in focal_keys:
+        own = [c for c in cards if c["paper_key"] == key and c["id"] not in cited and c.get("facets")
+               and c.get("direction") != "background"]
+        first, deep = [c for c in own if ".D" not in c["id"]], [c for c in own if ".D" in c["id"]]
+        order = [c for i in range(max(len(first), len(deep))) for c in (first[i:i + 1] + deep[i:i + 1])]
+        for c in order[:per]:
+            if len(kps) >= cap:
+                break
+            kps.append(dict(point=c["claim"], kind="finding", cards=[c["id"]], source="focal_depth"))
+            cited.add(c["id"])
+            added.append(c["id"])
+    return dict(emap, key_points=kps), added
+
+
+async def _none():
+    return None
+
+
 class Pipeline:
     def __init__(self, llm, retriever, reranker, cfg=None):
         self.llm, self.ret, self.rr = llm, retriever, reranker
         self.cfg = dict(n_candidates=200, n_read=30, per_facet=3, per_entity=2, n_passages=6, max_units=60,
                         followup=True, n_read_followup=8, think_map=False, think_write=False,
-                        verify=True, max_read_tokens=3000, rerank_threads=None, anchors=True)
+                        verify=True, max_read_tokens=3000, rerank_threads=None, anchors=True,
+                        # broad-question variants (off): focal deep read of the anchors' full text, method framing
+                        focal_deep=False, focal_k=2, deep_passages=20, deep_units=160, read_method=False, write_method=False)
         self.cfg.update(cfg or {})
 
     # ---------------------------------------------------------------- stages
@@ -1117,9 +1172,12 @@ class Pipeline:
                 packets.append(pk)
         return ranked, packets
 
-    async def read(self, qid, question, plan, pk, idx):
-        msgs = [{"role": "system", "content": P.READ_SYSTEM},
-                {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nPaper:\n{_paper_text(pk)}"}]
+    async def read(self, qid, question, plan, pk, idx, system=None, id_tag="F", extra=""):
+        if system is None:
+            system = P.READ_SYSTEM_METHOD if self.cfg.get("read_method") and is_broad_question(question) else P.READ_SYSTEM
+        msgs = [{"role": "system", "content": system},
+                {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nPaper:\n{_paper_text(pk)}"
+                                            + (f"\n\n{extra}" if extra else "")}]
         try:
             out = await self.llm.chat(msgs, schema=P.READ_SCHEMA, max_tokens=self.cfg["max_read_tokens"], tag="read", qid=qid)
         except Exception as e:  # one unreadable paper must not sink the question
@@ -1146,7 +1204,7 @@ class Pipeline:
             ev, ctx, unfound, repaired = _repair_evidence(claim, ev, ctx, units, pk.get("title") or "")
             if ident and ident not in ev and ident not in ctx:
                 ctx = ctx + [ident]  # the unit that names the study travels with every card (verify + export)
-            cards.append(dict(id=f"P{idx}.F{j}", paper_key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], year=pk["year"],
+            cards.append(dict(id=f"P{idx}.{id_tag}{j}", paper_key=pk["key"], pmid=pk["pmid"], pmcid=pk["pmcid"], year=pk["year"],
                               title=pk["title"], study=study, facets=[x for x in f.get("facets", []) if x in facet_ids],
                               claim=claim, outcome=f.get("outcome", ""), effect=f.get("effect", ""),
                               direction=f.get("direction", ""), evidence=ev, context=ctx, num_flags=unfound,
@@ -1180,7 +1238,8 @@ class Pipeline:
         body = "\n\n".join(_card_block(c) for c in keep)
         write_system = P.WRITE_SYSTEM_COVERAGE if self.cfg.get("open_coverage") else P.WRITE_SYSTEM
         if self.cfg.get("broad_mode") and is_broad_question(question):
-            write_system = P.WRITE_SYSTEM_BROAD_SPECIFICS if self.cfg.get("broad_specifics") else P.WRITE_SYSTEM_BROAD
+            write_system = (P.WRITE_SYSTEM_BROAD_SPECIFICS if self.cfg.get("broad_specifics") else
+                            P.WRITE_SYSTEM_BROAD_METHOD if self.cfg.get("write_method") else P.WRITE_SYSTEM_BROAD)
         msgs = [{"role": "system", "content": write_system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nAnswer plan:\n{plan_txt}\n\n"
                                             f"Conflicts / uncertainty:\n{conf_txt}\n\nEvidence cards:\n{body}"}]
@@ -1193,6 +1252,29 @@ class Pipeline:
             if text and cs and not META.search(text):
                 sents.append(dict(text=text, cards=cs))
         return sents, out
+
+    def _deep_packet(self, pk, focus_q):
+        """The same paper with many more full-text passages. The original units keep their ids (existing cards stay valid)
+        and the new units follow them, so the deep packet can replace the original one everywhere."""
+        if not pk.get("pmcid") or not pk.get("fulltext"):
+            return None
+        doc = ((self.ret.get_pubmed(pk["pmid"]) if pk.get("pmid") else None) or self.ret.get_pubmed_by_pmcid(pk["pmcid"])
+               or dict(pmid=pk.get("pmid"), pmcid=pk["pmcid"], title=pk.get("title") or "", abstract="", year=pk.get("year"),
+                       journal=pk.get("journal") or "", authors=pk.get("authors") or [], pub_types=pk.get("pub_types") or []))
+        cap = self.cfg.get("deep_units", 160)
+        deep = self.ret.packet(doc, focus_q, n_passages=self.cfg.get("deep_passages", 20), max_units=cap + len(pk["units"]))
+        have = {u["text"] for u in pk["units"]}
+        units = [dict(u) for u in pk["units"]]
+        for u in deep["units"]:
+            if len(units) >= cap:
+                break
+            if u["text"] in have:
+                continue
+            have.add(u["text"])
+            units.append(dict(u, id=f"S{len(units) + 1}"))
+        if len(units) == len(pk["units"]):
+            return None
+        return dict(pk, units=units, deep_added=len(units) - len(pk["units"]))
 
     def _excerpt_block(self, card, packets_by_key):
         pk = packets_by_key[card["paper_key"]]
@@ -1245,28 +1327,68 @@ class Pipeline:
             tr["map_failed"] = True
         mark("map", t)
         tr["map_round1"] = emap
-        if self.cfg["followup"] and emap.get("followup_queries") and emap.get("missing"):
-            t = time.time()
+        do_followup = bool(self.cfg["followup"] and emap.get("followup_queries") and emap.get("missing"))
+        do_deep = bool(self.cfg.get("focal_deep") and cards and emap.get("anchor_papers") and is_broad_question(question))
+
+        async def followup_round():
+            t1 = time.time()
             seen = {pk["key"] for pk in packets}
             ranked2, packets2 = await asyncio.to_thread(
                 self._retrieve_sync, question, plan, seen, emap["followup_queries"], emap["missing"],
                 self.cfg["n_read_followup"])
             base = len(packets)
             reads2 = await asyncio.gather(*[self.read(qid, question, plan, pk, base + i) for i, pk in enumerate(packets2, 1)])
-            new_cards = [c for _, cs in reads2 for c in cs if not _hard_reject(c["num_flags"])]
-            tr["cards_rejected"] += [c for _, cs in reads2 for c in cs if _hard_reject(c["num_flags"])]
-            tr["followup"] = dict(queries=emap["followup_queries"], missing=emap["missing"],
-                                  reads=[dict(key=pk["key"], fulltext=pk["fulltext"], out=r) for pk, (r, _) in zip(packets2, reads2)])
-            packets += packets2
-            mark("followup_read", t)
-            if new_cards:
-                cards += new_cards
-                t = time.time()
-                try:
-                    emap = await self.evidence_map(qid, question, plan, cards)
-                except Exception:
-                    tr["map2_failed"] = True
-                mark("map2", t)
+            mark("followup_read", t1)
+            return packets2, reads2
+
+        async def deep_round():  # second read of the focal full-text papers with many more passages
+            t1 = time.time()
+            focal = _focal_packets(emap, packets, k=self.cfg.get("focal_k", 2))
+            focus_q = question + " " + " ".join(f["need"] for f in plan["facets"])
+            deeps = await asyncio.to_thread(lambda: [self._deep_packet(pk, focus_q) for pk in focal])
+            jobs = []
+            for pk, dpk in zip(focal, deeps):
+                if dpk:
+                    have = [c["claim"] for c in cards if c["paper_key"] == pk["key"]]
+                    extra = ("Already extracted from this paper (do not repeat these results):\n"
+                             + "\n".join(f"- {x}" for x in have)) if have else ""
+                    jobs.append((pk, dpk, self.read(qid, question, plan, dpk, pk["rank"], system=P.READ_SYSTEM_DEEP,
+                                                    id_tag="D", extra=extra)))
+            outs = await asyncio.gather(*[j[2] for j in jobs])
+            mark("deep_read", t1)
+            return focal, [(pk, dpk, o) for (pk, dpk, _), o in zip(jobs, outs)]
+
+        new_cards = []
+        if do_followup or do_deep:
+            fu_res, deep_res = await asyncio.gather(followup_round() if do_followup else _none(),
+                                                    deep_round() if do_deep else _none())
+            if fu_res:
+                packets2, reads2 = fu_res
+                new_cards += [c for _, cs in reads2 for c in cs if not _hard_reject(c["num_flags"])]
+                tr["cards_rejected"] += [c for _, cs in reads2 for c in cs if _hard_reject(c["num_flags"])]
+                tr["followup"] = dict(queries=emap["followup_queries"], missing=emap["missing"],
+                                      reads=[dict(key=pk["key"], fulltext=pk["fulltext"], out=r) for pk, (r, _) in zip(packets2, reads2)])
+                packets += packets2
+            if deep_res:
+                focal, items = deep_res
+                info = dict(papers=[pk["key"] for pk in focal], deep=[])
+                for pk, dpk, (r, cs) in items:
+                    tr["cards_rejected"] += [c for c in cs if _hard_reject(c["num_flags"])]
+                    ok = _dedup_against([c for c in cs if not _hard_reject(c["num_flags"])],
+                                        [c for c in cards if c["paper_key"] == pk["key"]])
+                    packets[:] = [dpk if x["key"] == pk["key"] else x for x in packets]  # superset, same unit ids
+                    new_cards += ok
+                    info["deep"].append(dict(key=pk["key"], units_before=len(pk["units"]), units_after=len(dpk["units"]),
+                                             cards_read=len(cs), cards_new=len(ok), out=r))
+                tr["focal"] = info
+        if new_cards:
+            cards += new_cards
+            t = time.time()
+            try:
+                emap = await self.evidence_map(qid, question, plan, cards)
+            except Exception:
+                tr["map2_failed"] = True
+            mark("map2", t)
         tr["cards"] = cards
         valid = {c["id"] for c in cards}
         by_paper = {}
@@ -1298,6 +1420,10 @@ class Pipeline:
         if self.cfg.get("anchor_plan") and is_broad_question(question) and emap.get("key_points"):
             emap, added = _anchor_depth_plan(emap, cards, k=self.cfg.get("anchor_k", 3), per=self.cfg.get("anchor_per", 3))
             tr["anchor_plan_added"] = added
+        if self.cfg.get("focal_plan") and tr.get("focal") and emap.get("key_points"):
+            emap, added = _focal_depth_plan(emap, cards, tr["focal"]["papers"], per=self.cfg.get("focal_per", 3),
+                                            cap=self.cfg.get("focal_cap", 10))
+            tr["focal_plan_added"] = added
         tr["map"] = emap
         t = time.time()
         try:

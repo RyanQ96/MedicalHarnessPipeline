@@ -49,9 +49,6 @@ class Retriever:
             return []
         return self.pmc.search(q, k, must=[self.pmc.term("pmcid", pmcid)])
 
-    def has_fulltext(self, pmcid):
-        return bool(self.pmc and pmcid and self.pmc.get("pmcid", pmcid))
-
     def get_pubmed(self, pmid):
         return self.pubmed.get("pmid", str(pmid))
 
