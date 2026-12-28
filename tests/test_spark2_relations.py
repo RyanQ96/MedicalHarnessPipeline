@@ -53,57 +53,67 @@ class TestRelations(unittest.TestCase):
         client = Client(steps)
         asyncio.run(r.refine(data, client))
         self.assertNotIn('Decoy', str(client.calls))
-        self.assertNotIn('Uncited material', str(client.calls))
+        if not any(s.get('extra_units') for s in original):
+            self.assertNotIn('Uncited material', str(client.calls))
         self.assertTrue(all(k['retries'] == 1 for _, k in client.calls))
         if data['relation_audit']['state'] != 'accept':
             self.assertEqual(original, data['final'])
         return data, [v['tag'] for _, v in client.calls]
 
     def test_both_verifications(self):
-        for p in (plan(), plan(coverage='covered'), plan(comparison='incomparable')):
-            data, tags = self.probe([p, binding(), self.local, self.whole])
+        text = binding()['sentences'][0]['text']
+        for p in (plan(text=text), plan(text=text, comparison='incomparable')):
+            data, tags = self.probe([p, self.local, self.whole])
             self.assertEqual(data['relation_audit']['state'], 'accept')
             self.assertEqual(data['final'][:-1], case()['final'])
             self.assertEqual(r.to_submission(data)['sentences'][-1]['sentence3']['supported_citations'], ['1', '2'])
-            self.assertEqual(tags, ['relation_propose','relation_bind','relation_local','relation_whole'])
+            self.assertEqual(tags, ['relation_propose','relation_local','relation_whole'])
+        data, tags = self.probe([plan(coverage='covered'), dict(text=text), self.local, self.whole])
+        self.assertEqual(tags, ['relation_propose','relation_bind','relation_local','relation_whole'])
+        self.assertEqual(data['relation_audit']['state'], 'accept')
 
     def test_negative_votes_and_errors(self):
         for tail in ([{}], [dict(self.local, scope='unclear')],
                      [self.local, dict(self.whole, preservation='fail')],
                      [self.local, RuntimeError('no response')]):
-            data, _ = self.probe([plan(), binding(), *tail])
+            data, _ = self.probe([plan(text='The studies agreed.'), *tail])
             self.assertNotEqual(data['relation_audit']['state'], 'accept')
 
     def test_structural_gate(self):
+        data = case()
         for b in [binding(1), binding(-1), binding(4), binding(ids=['P1.F1','P3.F1']),
                   binding(ids=['P1.F1','P1.F1']), binding(text='Recovery was 81%.'),
                   binding(text=case()['final'][0]['text']), binding(text='Both agreed [P2.F1].'),
-                  binding(text='Both agreed [1].'), binding(text='From P1.F1 and P2.F1, both agreed.')]:
-            data, tags = self.probe([plan(), b])
-            self.assertEqual(data['relation_audit']['state'], 'reject_structure')
-            self.assertEqual(len(tags), 2)
+                  binding(text='Both agreed [1].'), binding(text='From P1.F1 and P2.F1, both agreed.'),
+                  binding(text='Not finished'), binding(text='A sentence. Another.'),
+                  binding(text='The estimates (95% CI.')]:
+            with self.assertRaises(ValueError):
+                r.apply_proposal(data['final'], b, {x['id']:x for x in data['cards']})
 
     def test_two_sentences_one_unsafe_rolls_back(self):
-        b = binding()
-        b['sentences'].append(dict(text='There was no effect on toxicity.', cards=['P1.F1','P2.F1']))
-        data, tags = self.probe([plan(), b, self.local, dict(self.local, outcomes='fail')])
+        p = plan(text='The studies agreed.')
+        p['outcomes'].append(dict(p['outcomes'][0], text='There was no effect on toxicity.', endpoint='toxicity'))
+        data, tags = self.probe([p, self.local, dict(self.local, outcomes='fail')])
         self.assertEqual(data['relation_audit']['state'], 'reject_local')
         self.assertEqual(tags[-2:], ['relation_local']*2)
 
     def test_safe_append_only_missing_outcome(self):
-        p = plan()
+        p = plan(text='Both trials showed improved recovery.')
         p['outcomes'].append(dict(p['outcomes'][0], endpoint='death', cards=['P1.F1']))
-        data, _ = self.probe([p, binding(), self.local, self.whole])
+        data, _ = self.probe([p, self.local, self.whole])
         self.assertEqual(data['relation_audit']['state'], 'accept')
         self.assertEqual([i['endpoint']for i in data['relation_audit']['gaps']], ['recovery'])
 
     def test_preserve_original_units(self):
         data = case()
-        data['cards'].append(dict(data['cards'][0], id='P1.F2', evidence=['S2']))
-        data['final'].append(dict(text='Rates varied across the studies.', cards=['P1.F2','P2.F1']))
-        data, tags = self.probe([plan(), binding(at=3)], data)
-        self.assertEqual(data['relation_audit']['error'], 'would_lose_witness')
-        self.assertEqual(len(tags), 2)
+        recap = dict(text='The rates differed.', cards=['P1.F1','P2.F1'], extra_units={'East':['S2']})
+        data['final'].append(recap)
+        p = plan(text='Both studies favored active treatment for recovery.')
+        p['replace'] = 1
+        data, tags = self.probe([p, self.local, self.whole], data)
+        self.assertEqual(data['relation_audit']['binding']['replace'], 3)
+        self.assertEqual(data['final'][:2], case()['final'])
+        self.assertEqual(data['final'][-1]['extra_units'], {'East':['S2']})
 
     def test_no_content_requests(self):
         data = case()
