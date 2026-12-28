@@ -910,6 +910,13 @@ def _identity_unit(units, part, tok, label=""):
     return None
 
 
+def is_broad_question(question):
+    """Official question form: one sentence (the official samples are all single questions; project questions with
+    explicit multi-part asks have 2-4 sentences)."""
+    parts = [x for x in re.split(r"(?<=[?.!])\s+(?=[A-Z(])", (question or "").strip()) if x.strip()]
+    return len(parts) == 1
+
+
 class Pipeline:
     def __init__(self, llm, retriever, reranker, cfg=None):
         self.llm, self.ret, self.rr = llm, retriever, reranker
@@ -1041,6 +1048,24 @@ class Pipeline:
             return 0.0
         reviews = sum(1 for i in chosen if level(i) < 0)
         cap = self.cfg.get("max_narrative_reviews", 10)
+        # saturated question score (broad questions: dozens of candidates at the cross-encoder ceiling): the question
+        # score no longer ranks them, so fill round-robin over the facets' own rankings (cfg facet_fill, off by default)
+        band = self.cfg.get("saturation_band", 1.0)
+        saturated = sum(1 for x in q_scores if x >= top_q - band) >= self.cfg.get("saturation_min", 15)
+        if saturated and self.cfg.get("n_read_saturated") and not exclude:  # broad first-round retrieval: read more papers
+            n_read = max(n_read, self.cfg["n_read_saturated"])
+        if self.cfg.get("facet_fill") and saturated and f_scores:
+            orders = [sorted(range(len(cands)), key=lambda i, fs=fs: -(fs[i] + 0.5 * q_scores[i])) for fs in f_scores]
+            pos = [0] * len(orders)
+            while len(chosen) < n_read and any(p < len(o) for p, o in zip(pos, orders)):
+                for k, o in enumerate(orders):
+                    while pos[k] < len(o) and (o[pos[k]] in chosen or (level(o[pos[k]]) < 0 and reviews >= cap)):
+                        pos[k] += 1
+                    if pos[k] < len(o) and len(chosen) < n_read:
+                        i = o[pos[k]]
+                        reviews += level(i) < 0
+                        chosen.append(i)
+                        pos[k] += 1
         for i in sorted(range(len(cands)), key=lambda i: -(q_scores[i] + (0.75 * level(i) if q_scores[i] >= top_q - 2.0 else 0.0))):
             if len(chosen) >= n_read:
                 break
@@ -1104,6 +1129,8 @@ class Pipeline:
         system, schema = (P.MAP_SYSTEM, P.MAP_SCHEMA) if self.cfg["anchors"] else (P.MAP_SYSTEM_NOANCHOR, P.MAP_SCHEMA_NOANCHOR)
         if self.cfg.get("open_coverage") and self.cfg["anchors"]:
             system = P.MAP_SYSTEM_COVERAGE
+        if self.cfg.get("broad_mode") and self.cfg["anchors"] and is_broad_question(question):
+            system = P.MAP_SYSTEM_BROAD
         msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nEvidence cards:\n{body}"}]
         return await self.llm.chat(msgs, schema=schema, max_tokens=6000 if self.cfg["think_map"] else 3000,
@@ -1122,7 +1149,10 @@ class Pipeline:
         conf_txt = "\n".join(f"- {c['description']} (reasons: {c['reasons']}) [cards: {', '.join(c['cards'])}]"
                              for c in emap["conflicts"]) or "- none identified"
         body = "\n\n".join(_card_block(c) for c in keep)
-        msgs = [{"role": "system", "content": P.WRITE_SYSTEM_COVERAGE if self.cfg.get("open_coverage") else P.WRITE_SYSTEM},
+        write_system = P.WRITE_SYSTEM_COVERAGE if self.cfg.get("open_coverage") else P.WRITE_SYSTEM
+        if self.cfg.get("broad_mode") and is_broad_question(question):
+            write_system = P.WRITE_SYSTEM_BROAD
+        msgs = [{"role": "system", "content": write_system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nAnswer plan:\n{plan_txt}\n\n"
                                             f"Conflicts / uncertainty:\n{conf_txt}\n\nEvidence cards:\n{body}"}]
         out = await self.llm.chat(msgs, schema=P.WRITE_SCHEMA, max_tokens=6000 if self.cfg["think_write"] else 2500,

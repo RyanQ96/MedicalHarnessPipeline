@@ -552,6 +552,21 @@ class OpenCoverageVariantTests(unittest.TestCase):
                          PR.WRITE_SYSTEM_COVERAGE)
 
 
+class BroadModeTests(unittest.TestCase):
+    def test_gate_is_the_single_question_form(self):
+        self.assertTrue(P.is_broad_question("How does menopausal hormone therapy (HT) affect cardiovascular risk in postmenopausal women?"))
+        self.assertTrue(P.is_broad_question("What are the new findings in VEGF tumor angiogenesis since 2019?"))
+        self.assertFalse(P.is_broad_question("How do two trials compare? Give the hazard ratio for each. Report adverse events."))
+        self.assertFalse(P.is_broad_question("What did trial A report? For each arm, give the percentage."))
+
+    def test_broad_variants_change_only_the_open_ended_rules(self):
+        from spark2 import prompts as PR
+        self.assertIn("build the plan around 2-3 anchor papers in depth", PR.MAP_SYSTEM_BROAD)
+        self.assertEqual(len(PR.MAP_SYSTEM_BROAD.split("\n")), len(PR.MAP_SYSTEM.split("\n")))
+        self.assertIn("4-7 information-dense sentences", PR.WRITE_SYSTEM_BROAD)
+        self.assertIn("related findings of the same paper may share a sentence", PR.WRITE_SYSTEM_BROAD)
+
+
 class V21jQuestionNameTests(unittest.TestCase):
     Q = "compare the zuma 7 and belinda trials of second line car t cell therapy"
 

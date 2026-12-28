@@ -36,6 +36,7 @@ def main():
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--gold", nargs="+", required=True)
     ap.add_argument("--slots", nargs="+", type=int, default=[0, 5])
+    ap.add_argument("--variants", default="", help='JSON {"name": {cfg overrides}}; replaces --slots')
     ap.add_argument("--out", required=True)
     ap.add_argument("--device", default="cuda:0")
     a = ap.parse_args()
@@ -44,6 +45,7 @@ def main():
     from spark2.search import Reranker, Retriever
     ret, rr = Retriever("data/index/pubmed", "data/index/pmc"), Reranker("data/models/medcpt", device=a.device)
     gold = gold_pmids(a.gold)
+    variants = json.loads(a.variants) if a.variants else {k: {"rank_slots": k} for k in a.slots}
     rows = []
     for run in a.runs:
         for f in sorted(glob.glob(f"runs/{run}/traces/*.json")):
@@ -53,8 +55,8 @@ def main():
                 continue
             g = gold[qid]
             in_corpus = [p for p in g if ret.get_pubmed(p)]
-            for k in a.slots:
-                pipe = Pipeline(None, ret, rr, cfg={"rank_slots": k})
+            for k, cfg in variants.items():
+                pipe = Pipeline(None, ret, rr, cfg=cfg)
                 t0 = time.time()
                 ranked, _ = pipe._retrieve_sync(tr["question"], tr["plan"])
                 pool = {r["key"] for r in ranked}
@@ -62,12 +64,12 @@ def main():
                 rows.append(dict(run=run, qid=qid, slots=k, pool=len(pool), gold=len(g), gold_in_corpus=len(in_corpus),
                                  gold_pool=[p for p in in_corpus if p in pool], gold_chosen=[p for p in in_corpus if p in chosen],
                                  secs=round(time.time() - t0, 2)))
-            print(qid, [(r["slots"], r["pool"], len(r["gold_pool"]), len(r["gold_chosen"])) for r in rows[-len(a.slots):]], flush=True)
+            print(qid, [(r["slots"], r["pool"], len(r["gold_pool"]), len(r["gold_chosen"])) for r in rows[-len(variants):]], flush=True)
     json.dump(rows, open(a.out, "w"), indent=1)
-    for k in a.slots:
+    for k in variants:
         rs = [r for r in rows if r["slots"] == k]
         gi = sum(r["gold_in_corpus"] for r in rs)
-        print(f"slots={k:3d}: pool {sum(r['pool'] for r in rs) / len(rs):6.1f}  gold in corpus {gi}  "
+        print(f"variant={k}: pool {sum(r['pool'] for r in rs) / len(rs):6.1f}  gold in corpus {gi}  "
               f"in pool {sum(len(r['gold_pool']) for r in rs)} ({100 * sum(len(r['gold_pool']) for r in rs) / max(gi, 1):.1f}%)  "
               f"chosen {sum(len(r['gold_chosen']) for r in rs)} ({100 * sum(len(r['gold_chosen']) for r in rs) / max(gi, 1):.1f}%)  "
               f"secs/q {sum(r['secs'] for r in rs) / len(rs):.1f}")

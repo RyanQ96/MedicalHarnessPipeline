@@ -173,6 +173,22 @@ def _replaced(text, pairs):
 MAP_SYSTEM_COVERAGE = _replaced(MAP_SYSTEM, _COV_MAP)
 WRITE_SYSTEM_COVERAGE = _replaced(WRITE_SYSTEM, _COV_WRITE)
 
+# Broad-question depth variant (cfg broad_mode; applied only to single-sentence questions, the official question form):
+# official-style reference answers synthesize a few key papers in depth (several specific findings each), so the plan is
+# built around 2-3 anchors' specific findings instead of one finding from each of many papers. Off by default.
+_BROAD_MAP = [
+    ("If the question is open-ended, plan only the 3-6 most central key points, built from the anchor papers' cards; use a non-anchor card only for a facet the anchors do not address. Drop peripheral findings even if they are true.",
+     "If the question is open-ended, build the plan around 2-3 anchor papers in depth: for each anchor, plan its 2-4 most important specific findings for this question (keep the specific entities, subtypes, markers, genes, numbers and mechanism steps its cards state), then add at most 2 key points from other papers, only for a facet the anchors do not address. Drop peripheral findings and weaker duplicates even if they are true."),
+]
+_BROAD_WRITE = [
+    ("If the question is open-ended, write 3-6 sentences (about 80-160 words) on the most central findings only.",
+     "If the question is open-ended, write 4-7 information-dense sentences (about 120-220 words): related findings of the same paper may share one sentence (for example a list of subtypes with their markers, or the steps of one mechanism); keep every specific entity, marker, gene, number and mechanism step of the cited cards."),
+    ("- One result per sentence, stated like a reference fact:",
+     "- One result per sentence (in open-ended answers, related findings of the same paper may share a sentence), stated like a reference fact:"),
+]
+MAP_SYSTEM_BROAD = _replaced(MAP_SYSTEM, _BROAD_MAP)
+WRITE_SYSTEM_BROAD = _replaced(WRITE_SYSTEM, _BROAD_WRITE)
+
 # ------------------------------------------------------------------ 6. verify one sentence
 VERIFY_SYSTEM = """You are a strict but fair fact-checker for a biomedical evidence synthesis.
 Given one answer sentence and the verbatim source excerpts it cites (each block starts with the paper's bibliographic identity: title, first author, year), first list in "problems" every element of the sentence that the excerpts do not support ("" if none), then decide whether the excerpts support every factual element of the sentence: entities, direction of effect, numbers, population, comparator, outcome, time point, and study identity/design.
