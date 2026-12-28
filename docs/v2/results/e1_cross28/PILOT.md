@@ -58,3 +58,19 @@ python3 -BS -m spark2.e1 score --run "$RUN" --lock "$LOCK" > "$SUMMARY"
   receipts, not attestations of model identity or session independence.
   `check` validates syntax and links, never gives accuracy feedback. Only
   the assigned reader may correct formatting before submission.
+
+### Optional paired comparison
+
+Run this after both sealed input bundles have complete votes. It checks the
+two manifests and packets again. Use `evaluation` to compare **different
+rules on identical exports and inventories**, or `generation` for one fixed
+rule on two exports. Both require the same questions, gold digest and title
+policy. The two pilot arms should be prepared from identically ordered files.
+All metrics are fractions. The output reports each question and the mean
+right-minus-left delta. This helper does not elect a rubric.
+
+```sh
+python3 -BS -m scripts.e1_pair evaluation \
+  --left "$LEFT" --left-lock "$LEFT_LOCK" \
+  --right "$RIGHT" --right-lock "$RIGHT_LOCK"
+```
