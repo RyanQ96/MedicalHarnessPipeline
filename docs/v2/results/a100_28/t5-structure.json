@@ -1,0 +1,411 @@
+{
+ "T1": {
+  "by_question": {
+   "W12_EXT_01": {
+    "cards": 88,
+    "draft": 4,
+    "mapped": 4,
+    "relations": 0,
+    "repeats": 5,
+    "sentences": 4,
+    "ten": 0,
+    "words": 121
+   },
+   "W12_EXT_11": {
+    "cards": 93,
+    "draft": 4,
+    "mapped": 4,
+    "relations": 0,
+    "repeats": 0,
+    "sentences": 4,
+    "ten": 0,
+    "words": 153
+   },
+   "W14_EXT_01": {
+    "cards": 108,
+    "draft": 4,
+    "mapped": 4,
+    "relations": 0,
+    "repeats": 2,
+    "sentences": 4,
+    "ten": 0,
+    "words": 113
+   },
+   "W14_EXT_11": {
+    "cards": 56,
+    "draft": 5,
+    "mapped": 5,
+    "relations": 0,
+    "repeats": 5,
+    "sentences": 4,
+    "ten": 0,
+    "words": 126
+   },
+   "W16_EXT_03": {
+    "cards": 144,
+    "draft": 6,
+    "mapped": 7,
+    "relations": 0,
+    "repeats": 6,
+    "sentences": 5,
+    "ten": 0,
+    "words": 202
+   },
+   "W16_EXT_06": {
+    "cards": 44,
+    "draft": 3,
+    "mapped": 3,
+    "relations": 0,
+    "repeats": 1,
+    "sentences": 3,
+    "ten": 0,
+    "words": 122
+   },
+   "W17_EXT_02": {
+    "cards": 71,
+    "draft": 7,
+    "mapped": 7,
+    "relations": 0,
+    "repeats": 6,
+    "sentences": 7,
+    "ten": 0,
+    "words": 191
+   },
+   "W17_EXT_07": {
+    "cards": 40,
+    "draft": 5,
+    "mapped": 5,
+    "relations": 0,
+    "repeats": 0,
+    "sentences": 4,
+    "ten": 0,
+    "words": 129
+   }
+  },
+  "stages": {
+   "map": [
+    8,
+    71720,
+    8602
+   ],
+   "plan": [
+    8,
+    7262,
+    6040
+   ],
+   "read": [
+    234,
+    400711,
+    82470
+   ],
+   "repair": [
+    3,
+    2097,
+    167
+   ],
+   "verify": [
+    39,
+    25682,
+    1482
+   ],
+   "write": [
+    8,
+    22416,
+    3008
+   ]
+  },
+  "totals": {
+   "cards": 644,
+   "draft": 38,
+   "mapped": 39,
+   "relations": 0,
+   "repeats": 25,
+   "sentences": 35,
+   "ten": 0,
+   "words": 1157
+  }
+ },
+ "T4": {
+  "by_question": {
+   "W12_EXT_01": {
+    "cards": 91,
+    "draft": 4,
+    "mapped": 4,
+    "relations": 0,
+    "repeats": 9,
+    "sentences": 4,
+    "ten": 0,
+    "words": 161
+   },
+   "W12_EXT_11": {
+    "cards": 88,
+    "draft": 4,
+    "mapped": 4,
+    "relations": 0,
+    "repeats": 2,
+    "sentences": 4,
+    "ten": 0,
+    "words": 154
+   },
+   "W14_EXT_01": {
+    "cards": 63,
+    "draft": 3,
+    "mapped": 3,
+    "relations": 0,
+    "repeats": 3,
+    "sentences": 3,
+    "ten": 0,
+    "words": 133
+   },
+   "W14_EXT_11": {
+    "cards": 59,
+    "draft": 5,
+    "mapped": 5,
+    "relations": 1,
+    "repeats": 5,
+    "sentences": 5,
+    "ten": 0,
+    "words": 159
+   },
+   "W16_EXT_03": {
+    "cards": 143,
+    "draft": 6,
+    "mapped": 6,
+    "relations": 0,
+    "repeats": 3,
+    "sentences": 5,
+    "ten": 0,
+    "words": 151
+   },
+   "W16_EXT_06": {
+    "cards": 32,
+    "draft": 3,
+    "mapped": 3,
+    "relations": 0,
+    "repeats": 0,
+    "sentences": 3,
+    "ten": 0,
+    "words": 111
+   },
+   "W17_EXT_02": {
+    "cards": 48,
+    "draft": 6,
+    "mapped": 6,
+    "relations": 0,
+    "repeats": 10,
+    "sentences": 6,
+    "ten": 0,
+    "words": 194
+   },
+   "W17_EXT_07": {
+    "cards": 48,
+    "draft": 5,
+    "mapped": 5,
+    "relations": 2,
+    "repeats": 0,
+    "sentences": 7,
+    "ten": 0,
+    "words": 270
+   }
+  },
+  "stages": {
+   "map": [
+    8,
+    74745,
+    7577
+   ],
+   "plan": [
+    8,
+    8022,
+    5715
+   ],
+   "read": [
+    237,
+    435389,
+    78368
+   ],
+   "relation_bind": [
+    1,
+    495,
+    45
+   ],
+   "relation_local": [
+    5,
+    6268,
+    262
+   ],
+   "relation_propose": [
+    7,
+    12279,
+    1227
+   ],
+   "relation_whole": [
+    3,
+    8579,
+    144
+   ],
+   "verify": [
+    36,
+    29586,
+    1368
+   ],
+   "write": [
+    8,
+    22660,
+    3115
+   ]
+  },
+  "totals": {
+   "cards": 572,
+   "draft": 36,
+   "mapped": 36,
+   "relations": 3,
+   "repeats": 32,
+   "sentences": 37,
+   "ten": 0,
+   "words": 1333
+  }
+ },
+ "T5": {
+  "by_question": {
+   "W12_EXT_01": {
+    "cards": 57,
+    "draft": 6,
+    "mapped": 8,
+    "relations": 0,
+    "repeats": 4,
+    "sentences": 5,
+    "ten": 0,
+    "words": 142
+   },
+   "W12_EXT_11": {
+    "cards": 76,
+    "draft": 6,
+    "mapped": 10,
+    "relations": 1,
+    "repeats": 3,
+    "sentences": 5,
+    "ten": 1,
+    "words": 152
+   },
+   "W14_EXT_01": {
+    "cards": 33,
+    "draft": 4,
+    "mapped": 10,
+    "relations": 2,
+    "repeats": 0,
+    "sentences": 6,
+    "ten": 1,
+    "words": 239
+   },
+   "W14_EXT_11": {
+    "cards": 58,
+    "draft": 6,
+    "mapped": 7,
+    "relations": 0,
+    "repeats": 0,
+    "sentences": 5,
+    "ten": 0,
+    "words": 150
+   },
+   "W16_EXT_03": {
+    "cards": 119,
+    "draft": 10,
+    "mapped": 10,
+    "relations": 0,
+    "repeats": 16,
+    "sentences": 10,
+    "ten": 1,
+    "words": 295
+   },
+   "W16_EXT_06": {
+    "cards": 31,
+    "draft": 4,
+    "mapped": 8,
+    "relations": 0,
+    "repeats": 3,
+    "sentences": 4,
+    "ten": 0,
+    "words": 144
+   },
+   "W17_EXT_02": {
+    "cards": 34,
+    "draft": 7,
+    "mapped": 10,
+    "relations": 0,
+    "repeats": 2,
+    "sentences": 7,
+    "ten": 1,
+    "words": 198
+   },
+   "W17_EXT_07": {
+    "cards": 32,
+    "draft": 7,
+    "mapped": 10,
+    "relations": 2,
+    "repeats": 0,
+    "sentences": 9,
+    "ten": 1,
+    "words": 290
+   }
+  },
+  "stages": {
+   "map": [
+    8,
+    93860,
+    10181
+   ],
+   "plan": [
+    8,
+    8966,
+    5810
+   ],
+   "read": [
+    234,
+    504374,
+    78057
+   ],
+   "relation_local": [
+    5,
+    7290,
+    262
+   ],
+   "relation_propose": [
+    7,
+    14320,
+    1318
+   ],
+   "relation_whole": [
+    3,
+    10053,
+    143
+   ],
+   "scope_propose": [
+    6,
+    24678,
+    195
+   ],
+   "verify": [
+    50,
+    58308,
+    1900
+   ],
+   "write": [
+    8,
+    30158,
+    4097
+   ]
+  },
+  "totals": {
+   "cards": 440,
+   "draft": 50,
+   "mapped": 73,
+   "relations": 5,
+   "repeats": 28,
+   "sentences": 51,
+   "ten": 5,
+   "words": 1610
+  }
+ },
+ "archive": "9ce6e1915e8e9526b33cc12977060961dc53f6e05bb79cb319b2f7a098541c97"
+}
