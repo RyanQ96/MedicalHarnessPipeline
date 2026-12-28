@@ -1180,7 +1180,7 @@ class Pipeline:
         body = "\n\n".join(_card_block(c) for c in keep)
         write_system = P.WRITE_SYSTEM_COVERAGE if self.cfg.get("open_coverage") else P.WRITE_SYSTEM
         if self.cfg.get("broad_mode") and is_broad_question(question):
-            write_system = P.WRITE_SYSTEM_BROAD
+            write_system = P.WRITE_SYSTEM_BROAD_SPECIFICS if self.cfg.get("broad_specifics") else P.WRITE_SYSTEM_BROAD
         msgs = [{"role": "system", "content": write_system},
                 {"role": "user", "content": f"Question: {question}\n\nFacets:\n{_facet_list(plan)}\n\nAnswer plan:\n{plan_txt}\n\n"
                                             f"Conflicts / uncertainty:\n{conf_txt}\n\nEvidence cards:\n{body}"}]
